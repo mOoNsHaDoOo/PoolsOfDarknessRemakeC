@@ -160,7 +160,6 @@ void AdvanceTime(int16_t count, int16_t unit)
     uint16_t clock[TU_COUNT + 2];   /* + 2: units 7 and 8 (out of range) land here; in
                                      * the original they change the saved frame pointer,
                                      * which lies above the array as these two words do */
-    int8_t u;
     uint8_t n;
 
     clock[TU_FRACTION] = GameVars->clock_fraction;

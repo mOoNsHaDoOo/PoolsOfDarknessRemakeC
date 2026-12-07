@@ -115,7 +115,6 @@ void TempleHealMenu(void)
 {
     struct HealMenuState m;
     char text[12];
-    TextLine *line;
     uint8_t i, width, colour;
     int8_t choice, done;
 

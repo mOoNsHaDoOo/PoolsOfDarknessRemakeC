@@ -39,7 +39,7 @@ void BreathPoison(struct Player *monster, struct Effect *breath)
             FindConeTargets(x, y, TargetX, TargetY, 0xff, 3);
             if (SpellTargetCount != 0) {
                 DamageType = DAMAGE_POISON;
-                PlayerMessage(monster, (uint8_t *)MsgBreathesPoison, 10, 1);
+                PlayerMessage(monster, MsgBreathesPoison, 10, 1);
                 dir = DirectionToward(monster, FirstSpellTarget);
                 ShowCombatantPanel(monster);
                 CenterOnCombatant(monster, dir, 1, 0);

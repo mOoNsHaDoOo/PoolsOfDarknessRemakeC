@@ -28,7 +28,7 @@ void GazeAttack(struct Player *monster)
         return;
     AreaSpell = 1;
     DamageType = DAMAGE_GAZE;
-    PlayerMessage(monster, (uint8_t *)MsgGazes4, 10, 1);
+    PlayerMessage(monster, MsgGazes4, 10, 1);
     dir = DirectionToward(monster, FirstSpellTarget);
     CenterOnCombatant(monster, dir, 1, 0);
     LoadMissileFrames(MISSILE_GAZE);

@@ -49,7 +49,7 @@ void DrawGadgets(int16_t all)
  * index); `idle', if given, is called between the events and ends the
  * dialog too when it returns a value >= 0.
  */
-int16_t RunGadgets(uint8_t *idle)
+int16_t RunGadgets(int16_t (*idle)(void))
 {
     int32_t caller_d2 = __builtin_getreg(REG_D2);
     int16_t result;
@@ -65,7 +65,7 @@ int16_t RunGadgets(uint8_t *idle)
         if (result >= 0)
             return result;
         if (idle != NULL) {
-            result = (int16_t)(*(CODE *)idle)();
+            result = idle();
             if (result >= 0)
                 return result;
         }

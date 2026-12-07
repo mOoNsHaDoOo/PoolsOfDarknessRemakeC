@@ -14,8 +14,8 @@
 extern __far char EmptyTitle3[];        /* $1418E "" */
 extern __far char MsgTeammateDying[];   /* $142AC */
 
-extern uint8_t *CombatMenuText;           /* $73546 entries of the combat menu */
-extern uint8_t *TextGoOnFighting;         /* $734C6 question: go on fighting? */
+extern char *CombatMenuText;              /* $73546 entries of the combat menu */
+extern char *TextGoOnFighting;            /* $734C6 question: go on fighting? */
 extern void CheckCombatantInCloud(struct Player *pl, int16_t p2, int16_t p3);  /* assembler */
 
 

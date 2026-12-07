@@ -29,7 +29,7 @@ extern __far char MsgScrollsDropped[];   /* $35B74 */
 /* reads the file part of an item; true on an error */
 static int8_t read_item(int16_t file, struct Item *it)
 {
-    return FileRead(file, &it->type, ITEM_FILE_PART) != ITEM_FILE_PART;
+    return (int8_t)(FileRead(file, &it->type, ITEM_FILE_PART) != ITEM_FILE_PART);
 }
 
 /*
@@ -181,5 +181,5 @@ int8_t ReadCharacterFile(int16_t file)
     LoadTarget->next = NULL;
     if (!error && dropped)
         ShowMessageLine(MsgScrollsDropped, 4, 0);
-    return !error;
+    return (int8_t)!error;
 }

@@ -48,6 +48,29 @@ slink  (SMALLCODE SMALLDATA, sc.lib per gli helper aritmetici)  -> build/pod
 * Riferimenti PC-relativi tra moduli diversi diventano assoluti (SAS asm non
   accetta `jsr esterno(pc)`); i salti corti diventano `.w`.
 
+## Build nativo con smake
+
+Su un Amiga (o sotto vamos) con SAS/C 6.58 installato basta, dalla
+cartella del progetto:
+
+```
+smake
+```
+
+`smakefile` e la lista di link `pod.lnk` sono generati da
+`tools/gen_smakefile.py` con gli stessi file e le stesse opzioni del
+Makefile: gli oggetti vanno accanto ai sorgenti (`src/*.o`, `asm/*.o`, così
+non serve creare cartelle) e l'eseguibile è `pod`, identico byte per byte a
+`build/pod`. smake ha un limite alla lunghezza di una riga (continuazioni
+comprese): gli oggetti sono quindi raggruppati per dieci, e ogni oggetto
+dipende solo dal suo sorgente, dal suo header e dagli header comuni; dopo
+aver cambiato un altro header serve `smake clean`. Dopo aver aggiunto o
+tolto un file sorgente si rigenera con `python3 tools/gen_smakefile.py`
+(`--check` dice se i due file sono aggiornati). Sotto vamos:
+`tools/vsc smake`.
+
+Tutti i moduli compilano senza nessun avviso, senza bisogno di `IGNORE`.
+
 ## Il ciclo di conversione (`tools/iterate.sh`)
 
 1. `tools/ghidra2c.py` converte il decompilato Ghidra in C (salta le funzioni

@@ -17,7 +17,6 @@ typedef struct ItemType ItemType;
 typedef struct Item Item;
 typedef struct CombatTurn CombatTurn;
 typedef struct Player Player;
-typedef struct GameVars GameVars;
 typedef struct Gadget Gadget;
 typedef struct TextLine TextLine;
 

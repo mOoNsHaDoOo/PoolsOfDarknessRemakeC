@@ -90,7 +90,7 @@ void LoadSprite(int16_t sprite, int16_t picture, int16_t distance, uint8_t *show
                 RedrawView();
             }
             if (GameVars->dungeon_area) {
-                LoadPicFile((uint8_t *)SpriteFileName, spr, 1, &EventPicture);
+                LoadPicFile(SpriteFileName, spr, 1, &EventPicture);
                 shown[0] = 1;
                 EncounterSpriteLoaded = 1;
             }
@@ -103,7 +103,7 @@ void LoadSprite(int16_t sprite, int16_t picture, int16_t distance, uint8_t *show
     }
     if (!shown[1] && pic != 0xff && (dist == 0 || spr == 0xff) && GameMode == GM_EXPLORE) {
         YesNoKeys = 1;
-        LoadPicFile((uint8_t *)PicFileName, pic, 0, &EventPicture);
+        LoadPicFile(PicFileName, pic, 0, &EventPicture);
         shown[1] = 1;
         DrawPicFrame(3, 3, 1, 0);
         EventPictureShown = 1;

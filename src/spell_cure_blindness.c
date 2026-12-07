@@ -14,5 +14,5 @@ extern __far char MsgCanSee[];          /* $41496 */
 void SpellCureBlindness(void)
 {
     if (CureEffect(FirstSpellTarget, EF_BLIND))
-        ShowCombatHit(FirstSpellTarget, 1, (uint8_t *)MsgCanSee);
+        ShowCombatHit(FirstSpellTarget, 1, MsgCanSee);
 }

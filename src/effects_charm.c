@@ -191,7 +191,7 @@ void EffectZapAttackers(struct Player *pl, struct Effect *ef, int16_t removing)
     if (DamageAmount > 0) {
         saved_type = DamageType;
         DamageType = DMG_MAGIC;
-        PlayerMessage(CurrentPlayer, (uint8_t *)MsgGetsZapped, 10, 1);
+        PlayerMessage(CurrentPlayer, MsgGetsZapped, 10, 1);
         DamagePlayer(CurrentPlayer, DamageAmount, 0, 0);
         DamageAmount = saved_amount;
         DamageType = saved_type;

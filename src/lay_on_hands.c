@@ -26,8 +26,8 @@ extern __far char FmtUnaffected[];       /* $33E69 */
 /* a paladin, or a former paladin whose old class works again */
 static int8_t is_paladin(struct Player *pl)
 {
-    return pl->char_class == CLASS_PALADIN ||
-           (pl->level_former[CL_PALADIN] != 0 && FormerClassActive(pl));
+    return (int8_t)(pl->char_class == CLASS_PALADIN ||
+                    (pl->level_former[CL_PALADIN] != 0 && FormerClassActive(pl)));
 }
 
 /*
@@ -37,8 +37,8 @@ int8_t CanLayOnHands(struct Player *pl)
 {
     struct Effect *found;
 
-    return is_paladin(pl) && GameMode != GM_COMBAT && pl->status == 0 &&
-           !FindEffect(pl, EF_LAID_ON_HANDS, &found);
+    return (int8_t)(is_paladin(pl) && GameMode != GM_COMBAT && pl->status == 0 &&
+                    !FindEffect(pl, EF_LAID_ON_HANDS, &found));
 }
 
 /*
@@ -46,8 +46,8 @@ int8_t CanLayOnHands(struct Player *pl)
  */
 int8_t CanCureDisease(struct Player *pl)
 {
-    return is_paladin(pl) && GameMode != GM_COMBAT && pl->status == 0 &&
-           pl->cure_disease_uses != 0;
+    return (int8_t)(is_paladin(pl) && GameMode != GM_COMBAT && pl->status == 0 &&
+                    pl->cure_disease_uses != 0);
 }
 
 /*

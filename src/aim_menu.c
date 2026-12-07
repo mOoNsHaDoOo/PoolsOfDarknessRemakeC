@@ -13,8 +13,8 @@
 #include "pod_game.h"
 
 extern uint8_t AttackedAlly;                 /* $76D45 the party attacked an ally */
-extern uint8_t *AttackAllyQuestion;                /* $733EE question: attack an ally? */
-extern uint8_t *AimMenuText;                /* $7354E entries of the aiming menu */
+extern char *AttackAllyQuestion;                   /* $733EE question: attack an ally? */
+extern char *AimMenuText;                   /* $7354E entries of the aiming menu */
 
 extern __far char FmtRangeValue[];      /* $1A404 */
 

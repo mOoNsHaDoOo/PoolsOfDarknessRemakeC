@@ -29,11 +29,11 @@ void SpellProtectionFromFire(void)
     if ((uint8_t)ClassLevel(target, CL_RANGER) != 0) {
         param = (uint8_t)SpellCasterLevel(SPELL_PROT_FROM_FIRE, 0);
         ApplySpellEffect(target, EF_RESIST_FIRE_DRUID, 0, param, 0, 0, 0,
-                         (uint8_t *)MsgIsProtected2);
+                         MsgIsProtected2);
     } else {
         param = (uint8_t)ClassLevel(target, CL_RANGER);
         duration = SpellDuration(SPELL_PROT_FROM_FIRE);
         ApplySpellEffect(target, EF_FIRE_RESISTANT_SPELL, duration, param, 0, 0, 0,
-                         (uint8_t *)MsgIsProtected22);
+                         MsgIsProtected22);
     }
 }

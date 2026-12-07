@@ -125,7 +125,7 @@ static int8_t group_can_move(uint8_t wall_dir)
 
     wx = DeployGroupX[PlacingSide] + PartyX;
     wy = DeployGroupY[PlacingSide] + PartyY;
-    return GameMode == GM_OVERLAND || CombatWallBetween(wx, wy, wall_dir) != 1;
+    return (int8_t)(GameMode == GM_OVERLAND || CombatWallBetween(wx, wy, wall_dir) != 1);
 }
 
 /*
@@ -235,7 +235,7 @@ int8_t PlaceCombatantInSpiral(int16_t index_word)
         if (!out)
             placed = TryPlaceCombatant(index, x, y, gx, gy, alt);
     } while (!placed && !failed);
-    return !failed;
+    return (int8_t)!failed;
 }
 
 /*

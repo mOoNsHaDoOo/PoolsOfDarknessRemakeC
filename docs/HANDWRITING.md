@@ -95,8 +95,12 @@ volte): deve non elencarne nessuna.
 I prototipi usano i tipi veri: `char *` per i testi, `void *` o
 `uint8_t *` per i buffer, puntatori a struttura per i record. Una chiamata
 non ha bisogno di cast se gli argomenti hanno già il tipo giusto; SAS/C
-segnala ogni discordanza con il Warning 88 ("argument type incorrect"), e
-nei `.clog` di `build/cobj/` non ne deve restare nessuno. Un cast resta
+segnala ogni discordanza con il Warning 88 ("argument type incorrect"); non
+distingue però `char` da `uint8_t`, quindi un testo va dichiarato `char *`
+anche se il compilatore tace. I `.clog` di `build/cobj/` non devono
+contenere nessun avviso: un `return` che restringe un valore al tipo della
+funzione ha il cast esplicito (`return (int8_t)(a == b);`), una costante
+con nome locale non riusa il nome di una costante di un header. Un cast resta
 solo dove l'originale usa davvero un oggetto come un altro (un intero come
 puntatore, un indirizzo di codice come dato, una sovrapposizione di
 record), e in quel caso un commento spiega perché.

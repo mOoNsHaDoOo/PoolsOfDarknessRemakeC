@@ -27,7 +27,7 @@ extern uint8_t LoadGameRequested;       /* $74E12 */
 /* encounters and monsters */
 
 #define MAX_COMBATANTS_FIRST    0x30    /* LOAD MONSTER is ignored from here on */
-#define MAX_COMBATANTS          0x3f    /* no copies beyond this */
+#define MAX_MONSTER_COPIES      0x3f    /* no copies beyond this */
 #define SIDE_MONSTERS           1
 
 /* arithmetic opcodes */
@@ -301,7 +301,7 @@ void EclLoadMonster(void)
     last->next = NULL;
     LoadedMonsterCount++;
 
-    for (n++; n <= count && LoadedMonsterCount < MAX_COMBATANTS; ) {
+    for (n++; n <= count && LoadedMonsterCount < MAX_MONSTER_COPIES; ) {
         PoolAlloc(&copy, sizeof(struct Player), &PlayerPool);
         last->next = copy;
         last = last->next;

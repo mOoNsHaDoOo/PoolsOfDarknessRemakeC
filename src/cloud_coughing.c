@@ -30,7 +30,7 @@ void CloudCoughing(struct Player *pl, struct Effect *ef, int16_t removing)
     if (pl->turn == NULL || GameMode != GM_COMBAT)
         return;
     if (pl->turn->can_use_items)
-        PlayerMessage(pl, (uint8_t *)MsgIsCoughing, 10, 1);
+        PlayerMessage(pl, MsgIsCoughing, 10, 1);
     pl->turn->can_use_items = 0;
     pl->turn->can_cast = 0;
     RecalcStats(pl);

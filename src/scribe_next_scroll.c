@@ -80,5 +80,5 @@ int8_t ScribeNextScroll(struct Player *pl, uint8_t *learned)
             }
         }
     }
-    return next_level;
+    return (int8_t)next_level;
 }

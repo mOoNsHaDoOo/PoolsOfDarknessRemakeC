@@ -139,10 +139,10 @@ static void join_scrolls(struct Item *bundle)
  * and effect of the other item with themselves, always equal.) */
 static int8_t same_kind(struct Item *a, struct Item *b)
 {
-    return a->name_word[0] == b->name_word[0] && a->name_word[1] == b->name_word[1] &&
-           a->name_word[2] == b->name_word[2] && a->type == b->type &&
-           a->bonus == b->bonus && a->save_bonus == b->save_bonus &&
-           a->cursed == b->cursed && a->spell_slot[1] < 2;
+    return (int8_t)(a->name_word[0] == b->name_word[0] && a->name_word[1] == b->name_word[1] &&
+                    a->name_word[2] == b->name_word[2] && a->type == b->type &&
+                    a->bonus == b->bonus && a->save_bonus == b->save_bonus &&
+                    a->cursed == b->cursed && a->spell_slot[1] < 2);
 }
 
 /*

@@ -15,9 +15,9 @@
 #define SPELL_RAISE_DEAD    0x4b
 #define EF_POISON_DAMAGE    0x16    /* the effect removed with the poison */
 
-extern uint8_t *TempleCannotRaiseText;  /* $7345A not a race that can be raised */
-extern uint8_t *TempleGoneText;         /* $7345E the character is gone for good */
-extern uint8_t *TempleNotDeadText;      /* $73462 the character is not dead */
+extern char *TempleCannotRaiseText;     /* $7345A not a race that can be raised */
+extern char *TempleGoneText;            /* $7345E the character is gone for good */
+extern char *TempleNotDeadText;         /* $73462 the character is not dead */
 
 extern __far char MsgNotPoisoned[];     /* $4A60A */
 

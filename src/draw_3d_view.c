@@ -386,7 +386,7 @@ void Draw3DView(int16_t x, int16_t y, int16_t facing)
 void LoadBackdrop(int16_t wall_set)
 {
     SetPictureGroup(PICTURE_GROUP_VIEW);
-    LoadPicture((uint8_t *)StrBackdrop, (uint8_t)wall_set, 0, SkyColour, &BackdropPicture);
+    LoadPicture(StrBackdrop, (uint8_t)wall_set, 0, SkyColour, &BackdropPicture);
     BackdropHookNop();          /* the original passes $90, $20 and the picture data */
     BackdropChanged = 1;
 }

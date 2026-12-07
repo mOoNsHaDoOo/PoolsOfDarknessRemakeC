@@ -38,12 +38,12 @@ extern __far char FmtSpellsTitle[];      /* $33CC8 */
 /* the item would join the group "it" */
 static int8_t same_group(struct Item *it, struct Item *item)
 {
-    return it->name_word[0] == item->name_word[0] && it->name_word[1] == item->name_word[1] &&
-           it->name_word[2] == item->name_word[2] && it->type == item->type &&
-           it->bonus == item->bonus && it->save_bonus == item->save_bonus &&
-           it->cursed == item->cursed && it->weight == item->weight &&
-           it->spell_slot[1] == item->spell_slot[1] && it->spell_slot[1] < 2 &&
-           it->spell_slot[2] == item->spell_slot[2] && it->spell_slot[3] == item->spell_slot[3];
+    return (int8_t)(it->name_word[0] == item->name_word[0] && it->name_word[1] == item->name_word[1] &&
+                    it->name_word[2] == item->name_word[2] && it->type == item->type &&
+                    it->bonus == item->bonus && it->save_bonus == item->save_bonus &&
+                    it->cursed == item->cursed && it->weight == item->weight &&
+                    it->spell_slot[1] == item->spell_slot[1] && it->spell_slot[1] < 2 &&
+                    it->spell_slot[2] == item->spell_slot[2] && it->spell_slot[3] == item->spell_slot[3]);
 }
 
 /*

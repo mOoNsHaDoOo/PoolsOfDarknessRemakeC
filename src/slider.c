@@ -46,6 +46,14 @@ extern __far char StrInputDevice[];     /* $59B48 */
  * whole register: the high word is whatever the callee left there (sic) */
 #define BYTE_RESULT(r)  ((int32_t)(((r) & 0xffff0000L) | (uint16_t)(int16_t)(int8_t)(r)))
 
+/* SliderArrowRepeat and SliderDragKnob return a byte, but the original
+ * keeps the whole D0 they leave: they are called as returning a long */
+typedef int32_t (*ArrowRepeatD0)(Gadget *slider, int16_t x, int16_t y, int16_t picture,
+                                 int16_t step);
+typedef int32_t (*DragKnobD0)(Gadget *slider, int16_t grab_offset);
+#define ARROW_REPEAT_D0  ((ArrowRepeatD0)SliderArrowRepeat)
+#define DRAG_KNOB_D0     ((DragKnobD0)SliderDragKnob)
+
 /*
  * GadgetBroadcast   [$58d6a]
  * Sends a message to the gadgets first..last.
@@ -336,13 +344,13 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
         VirtualDistance(slider->x, slider->y, arg1, arg2, &dx, &dy);
         if (vertical) {
             if (dy < 0) {
-                result = (*(CODE *)SliderArrowRepeat)(slider, slider->x, slider->y - 6,
-                                                      0x17, -1);
+                result = ARROW_REPEAT_D0(slider, slider->x, slider->y - 6,
+                                         0x17, -1);
                 return BYTE_RESULT(result);
             }
             if (dy > slider->width + 4) {
-                result = (*(CODE *)SliderArrowRepeat)(slider, slider->x,
-                                                      slider->y + slider->width + 2, 0x15, 1);
+                result = ARROW_REPEAT_D0(slider, slider->x,
+                                         slider->y + slider->width + 2, 0x15, 1);
                 return BYTE_RESULT(result);
             }
             knob = SliderKnobPos(slider, *slider->value);
@@ -351,13 +359,13 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
             start = slider->y;
         } else {
             if (dx < 0) {
-                result = (*(CODE *)SliderArrowRepeat)(slider, slider->x - 5, slider->y,
-                                                      0xc, -1);
+                result = ARROW_REPEAT_D0(slider, slider->x - 5, slider->y,
+                                         0xc, -1);
                 return BYTE_RESULT(result);
             }
             if (dx > slider->width + 4) {
-                result = (*(CODE *)SliderArrowRepeat)(slider, slider->x + slider->width + 5,
-                                                      slider->y, 0xe, 1);
+                result = ARROW_REPEAT_D0(slider, slider->x + slider->width + 5,
+                                         slider->y, 0xe, 1);
                 return BYTE_RESULT(result);
             }
             knob = SliderKnobPos(slider, *slider->value);
@@ -366,12 +374,12 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
         }
         /* arg1: the mouse along the slider; before the knob, on it, after */
         if (arg1 < knob)
-            result = (*(CODE *)SliderArrowRepeat)(slider, start, knob, -1, -2);
+            result = ARROW_REPEAT_D0(slider, start, knob, -1, -2);
         else if (arg1 >= end)
-            result = (*(CODE *)SliderArrowRepeat)(slider, end, start + slider->width + 4,
-                                                  -1, 2);
+            result = ARROW_REPEAT_D0(slider, end, start + slider->width + 4,
+                                     -1, 2);
         else
-            result = (*(CODE *)SliderDragKnob)(slider, knob - arg1);
+            result = DRAG_KNOB_D0(slider, knob - arg1);
         return BYTE_RESULT(result);
 
     case GMSG_ACTIVATE:

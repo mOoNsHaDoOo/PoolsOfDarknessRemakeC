@@ -51,5 +51,5 @@ void ParalyzingPoison(Player *attacker, int16_t unused, int16_t bonus)
     ActionTarget = attacker->turn->target;
     saved = SavingThrow(ActionTarget, 0, (int8_t)bonus);
     ApplySpellEffect(ActionTarget, EF_HELD, 10, 12, 0, SAVE_NEGATES, saved,
-                     (uint8_t *)MsgParalyzedByPoison);
+                     MsgParalyzedByPoison);
 }

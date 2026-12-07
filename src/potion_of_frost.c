@@ -30,7 +30,7 @@ void PotionOfFrost(void)
     uint8_t param;            /* parameter of the effect, from StrengthRaises */
 
     if (StrengthRaises(FirstSpellTarget, FROST_GIANT_STRENGTH, 0, &param))
-        PlayerMessage(FirstSpellTarget, (uint8_t *)MsgFrostStronger, 10, 1);
+        PlayerMessage(FirstSpellTarget, MsgFrostStronger, 10, 1);
     AddEffect(FirstSpellTarget, EF_GIANT_STRENGTH, RollDice(1, 4) * 10 + 40, param, 1);
     RecomputeStat(FirstSpellTarget, AB_STR);
 }

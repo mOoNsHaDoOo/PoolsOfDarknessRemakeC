@@ -5,6 +5,6 @@
 #define POD_DRAW_GADGETS_H
 
 void DrawGadgets(int16_t all);
-int16_t RunGadgets(uint8_t *idle);
+int16_t RunGadgets(int16_t (*idle)(void));
 
 #endif

@@ -6,3 +6,6 @@ ghidra_proj/
 __pycache__/
 *.pyc
 *.bundle
+*.o
+/pod
+/pod.map

@@ -157,7 +157,7 @@ void CountPartyAilments(uint16_t *dead, uint16_t *cursed, uint16_t *blind, uint1
  */
 int8_t IsPlayerOkay(struct Player *pl)
 {
-    return pl->status == STATUS_OKAY;
+    return (int8_t)(pl->status == STATUS_OKAY);
 }
 
 /*

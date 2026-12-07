@@ -31,7 +31,7 @@ void SpellConfusion(void)
         target = SpellTargets[i];
         saved = SavingThrow(target, SAVE_VS_SPELL, 0);
         ApplySpellEffect(target, EF_CONFUSED, SpellDuration(SPELL_CONFUSION), 0, 0, 1, saved,
-                         (uint8_t *)MsgIsConfused2);
+                         MsgIsConfused2);
     }
     AreaSpell = 0;
 }

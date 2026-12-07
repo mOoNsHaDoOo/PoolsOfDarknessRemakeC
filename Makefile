@@ -9,7 +9,7 @@
 
 VSC     = tools/vsc
 CFLAGS  = DATA=NEAR CODE=NEAR SHORTINTEGERS NOSTACKCHECK NOVERSION NOICONS \
-          IDIR=include IGNORE=51+93+100+147+154+161+181+225+317
+          IDIR=include
 ASMS    = $(wildcard asm/m*.asm)
 DASMS   = $(sort $(wildcard asm/data*.asm))
 DOBJ    = $(patsubst asm/%.asm,build/obj/%.o,$(DASMS))

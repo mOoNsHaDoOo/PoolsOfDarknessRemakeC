@@ -70,12 +70,15 @@ Ogni modulo è `src/<nome>.c` scritto a mano: nomi veri per parametri e
 variabili, strutture, costanti con nome, commenti; l'interfaccia è in
 `include/<nome>.h`. Ogni variabile globale ha una sola dichiarazione, con
 un solo tipo: in `include/pod_vars.h` se la usano più moduli, nel suo `.c`
-se la usa un modulo solo (`tools/globals.py` lo controlla); le strutture usate da più moduli (mappa del
-combattimento, corpi, nubi, liste di bersagli, tabelle della creazione dei
-personaggi, ...) sono in `include/pod_shared.h`, i registri custom in
-`include/pod_custom.h`. I tipi interi sono quelli di `stdint.h`
+se la usa un modulo solo (`tools/globals.py` lo controlla); le strutture
+usate da più moduli (mappa del combattimento, corpi, nubi, liste di
+bersagli, tabelle della creazione dei personaggi, ...) sono in
+`include/pod_shared.h`, i registri custom in `include/pod_custom.h`. I tipi interi sono quelli di `stdint.h`
 (`include/pod_stdint.h` li definisce per SAS/C, altrove include
-`<stdint.h>`). Le regole sono in `docs/HANDWRITING.md`.
+`<stdint.h>`). I prototipi hanno i tipi veri (testi `char *`, buffer
+`void *`, puntatori a struttura, typedef per i puntatori a funzione) e
+SAS/C compila tutti i moduli senza nessun avviso. Le regole sono in
+`docs/HANDWRITING.md`.
 
 `tools/ghidra2c.py` riconosce le funzioni scritte a mano dal commento
 `Nome   [$indirizzo]` e le toglie dall'assembler. La riscrittura è stata
@@ -242,7 +245,9 @@ Requisiti: SAS/C 6.58 installato (variabile `SASC`, default
 make -j4
 ```
 
-Il risultato è `build/pod`. Per il round trip byte-exact dell'originale:
+Il risultato è `build/pod`. Con smake di SAS/C (su Amiga, o sotto vamos con
+`tools/vsc smake`) lo `smakefile` produce lo stesso eseguibile, `pod`.
+Per il round trip byte-exact dell'originale:
 
 ```bash
 make verify

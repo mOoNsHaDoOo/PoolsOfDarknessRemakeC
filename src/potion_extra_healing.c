@@ -24,5 +24,5 @@ extern __far char MsgPotionExtraHealed[];   /* $42F74 */
 void PotionOfExtraHealing(void)
 {
     if (HealPlayer(FirstSpellTarget, RollDice(HEAL_DICE, HEAL_SIDES) + HEAL_BONUS, 0))
-        ShowCombatHit(FirstSpellTarget, 1, (uint8_t *)MsgPotionExtraHealed);
+        ShowCombatHit(FirstSpellTarget, 1, MsgPotionExtraHealed);
 }

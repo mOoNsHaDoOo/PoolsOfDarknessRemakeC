@@ -20,7 +20,7 @@
 extern char    *DiskPromptArg;                 /* $73884 name of the game disk: set, never read here */
 
 /* directory scan */
-extern uint8_t *ScanDirPattern;           /* $75098 extension wanted (NULL: any) */
+extern char *ScanDirPattern;              /* $75098 extension wanted (NULL: any) */
 extern uint8_t ScanWantFiles;             /* $7509C */
 extern uint8_t ScanWantDirs;              /* $7509D */
 

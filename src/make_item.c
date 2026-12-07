@@ -92,8 +92,8 @@ struct Item *MakeItem(int16_t type, int16_t word1, int16_t word2, int16_t word3,
 {
     struct Item *it;
 
-    PoolAlloc((uint8_t *)&it, ITEM_SIZE, &ItemPool);
-    SetMem((uint8_t *)it, ITEM_SIZE, 0);
+    PoolAlloc(&it, ITEM_SIZE, &ItemPool);
+    SetMem(it, ITEM_SIZE, 0);
     it->type = (uint8_t)type;
     it->name_word[0] = (uint8_t)word1;
     it->name_word[1] = (uint8_t)word2;
@@ -129,7 +129,7 @@ int8_t BandageDying(int16_t bandage)
         if ((int8_t)bandage) {
             pl->status = STATUS_UNCONSCIOUS;
             pl->turn->rounds_below_zero = 0;
-            PlayerMessage(pl, (uint8_t *)MsgIsBandaged, 10, 1);
+            PlayerMessage(pl, MsgIsBandaged, 10, 1);
             bandage = 0;
         }
     }

@@ -34,7 +34,7 @@ extern __far char MsgCausesSeriousWounds[]; /* $1C4BB */
 
 #define MAP_LAST_COLUMN   49
 #define MAP_LAST_ROW      24
-#define MAP_ROWS          24     /* CombatSpellTargets wants a row below this */
+#define TARGET_ROWS       24     /* CombatSpellTargets wants a row below this (not MAP_ROWS) */
 
 /* directions (index of DirDX/DirDY) */
 #define DIR_NORTH         0
@@ -479,7 +479,7 @@ int8_t CombatSpellTargets(int16_t spell_w, struct TargetSel *aim)
             py = (int8_t)from_y;
             range = (uint8_t)SpellRange(spell);
             if (cx + dx < 0 || cx + dx > MAP_LAST_COLUMN ||
-                cy + dy < 0 || cy + dy >= MAP_ROWS)
+                cy + dy < 0 || cy + dy >= TARGET_ROWS)
                 continue;
             if (LineOfSight(cx + dx, cy + dy, &px, &py, &range)) {
                 best_dx = dx;

@@ -11,7 +11,7 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-extern uint8_t *TargetMenuText;                /* $73552 entries Target, Center, Exit */
+extern char *TargetMenuText;                   /* $73552 entries Target, Center, Exit */
 
 extern __far char FmtRangeTab[];        /* $1AA1C */
 

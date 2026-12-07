@@ -44,5 +44,5 @@ int8_t MemorizeNextSpell(struct Player *pl, uint8_t *learned)
             *learned = 1;
         }
     }
-    return next_level;
+    return (int8_t)next_level;
 }

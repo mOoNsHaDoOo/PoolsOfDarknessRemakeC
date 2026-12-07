@@ -54,8 +54,10 @@ struct TimeRequest {
     uint32_t micros;
 };
 #define NT_MESSAGE          5
+#ifndef TR_ADDREQUEST               /* as in devices/timer.h */
 #define TR_ADDREQUEST       9
 #define TR_GETSYSTIME       10
+#endif
 
 int32_t GetTicks(void);
 void CloseTimer(void);

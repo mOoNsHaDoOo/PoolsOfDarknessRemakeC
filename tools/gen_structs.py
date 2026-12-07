@@ -19,6 +19,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIZES = {'UBYTE': 1, 'BYTE': 1, 'char': 1, 'UWORD': 2, 'WORD': 2, 'ULONG': 4, 'LONG': 4}
 
 
+
+NO_TYPEDEF = {'GameVars'}
+
 def ftype_size(t, structs):
     if t.endswith('*'):
         return 4
@@ -77,6 +80,10 @@ def main():
          ' */',
          '#ifndef POD_STRUCTS_H', '#define POD_STRUCTS_H', '']
     for s in spec['structs']:
+        # no typedef where a global has the name of its record (GameVars
+        # points to struct GameVars): the two would clash
+        if s['name'] in NO_TYPEDEF:
+            continue
         H.append('typedef struct %s %s;' % (s['name'], s['name']))
     H.append('')
     G = []

@@ -30,7 +30,7 @@ extern __far char MsgTrainingOff[];     /* $278BF */
 /* the current member is a human who may change class */
 static int8_t can_change_class(void)
 {
-    return IsHuman(CurrentPlayer) && HumanFormerClass(CurrentPlayer) == FORMER_CLASS_CAN_CHANGE;
+    return (int8_t)(IsHuman(CurrentPlayer) && HumanFormerClass(CurrentPlayer) == FORMER_CLASS_CAN_CHANGE);
 }
 
 /*

@@ -49,7 +49,7 @@ struct VaultHeader {
 /* money and items left in the vault (the treasure records) */
 extern uint8_t  VaultHasItems;            /* $779D2 */
 extern uint16_t  VaultItemCountVar;        /* $7502C */
-extern uint8_t *VaultMenuText;                /* $73592 entries of the vault menu */
+extern char *VaultMenuText;                   /* $73592 entries of the vault menu */
 extern uint16_t  LoadedFrame;                /* $7385A frame loaded ($FFFF none) */
 extern struct PictureSlot *GenFramePicture; /* $7502E */
 

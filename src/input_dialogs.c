@@ -468,7 +468,7 @@ void InitMusic(void)
     } while (v < MUSIC_VOICES);
     CurrentSong = -1;
     MusicEnabled = 1;
-    MusicTickHook = NULL;
+    MusicTickHook = 0;
 }
 
 /*

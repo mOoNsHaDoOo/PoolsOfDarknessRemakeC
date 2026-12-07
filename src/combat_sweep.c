@@ -52,7 +52,7 @@ int8_t CombatSweep(Player *attacker, Player *target)
 
     if (weak > attacker->turn->sweep_attacks)
         weak = attacker->turn->sweep_attacks;
-    PlayerMessage(attacker, (uint8_t *)MsgSweeps, 10, 1);
+    PlayerMessage(attacker, MsgSweeps, 10, 1);
     if (SWEEP_TARGET(1) != target) {
         SWEEP_INDEX(target_pos) = SWEEP_INDEX(1);
         SWEEP_INDEX(1) = (uint8_t)CombatantIndex(target);

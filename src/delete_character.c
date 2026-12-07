@@ -9,8 +9,8 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-extern uint8_t *DeleteTitleText;  /* $7336E "delete a character:" */
-extern uint8_t *DeleteMenuText;  /* $73526 its entries */
+extern char *DeleteTitleText;     /* $7336E "delete a character:" */
+extern char *DeleteMenuText;     /* $73526 its entries */
 
 extern __far char FmtInParty2[];        /* $285DC "* %s" */
 extern __far char FmtDeleteForever[];   /* $285E1 */

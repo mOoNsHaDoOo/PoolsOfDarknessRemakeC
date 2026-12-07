@@ -22,8 +22,8 @@ void ElixirOfYouth(void)
     pl->age -= RollDice(1, 4) + 1;
     if (pl->age < YOUNGEST_AGE) {
         pl->age = YOUNGEST_AGE;
-        PlayerMessage(pl, (uint8_t *)MsgNowEighteen, 10, 1);
+        PlayerMessage(pl, MsgNowEighteen, 10, 1);
     } else {
-        PlayerMessage(pl, (uint8_t *)MsgBecomesYounger, 10, 1);
+        PlayerMessage(pl, MsgBecomesYounger, 10, 1);
     }
 }

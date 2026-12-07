@@ -24,7 +24,6 @@
 /* the battlefield                                                     */
 
 #define VIEW_SIZE         7     /* cells of the visible window, each way */
-#define MAX_COMBATANTS   60
 
 /* terrain codes of the map cells (index of CombatTerrain) */
 #define TERRAIN_DEFAULT  0x15   /* drawn for codes out of the table */

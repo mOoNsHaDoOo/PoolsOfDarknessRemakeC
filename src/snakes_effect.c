@@ -117,7 +117,7 @@ void SnakesEffect(struct Player *pl, struct Effect *ef, int16_t removing)
         ef->param -= attacks;
     else
         RemoveEffect(pl, EF_HARRASSED_BY_SNAKES, NULL);
-    ShowCombatHit(pl, 1, (uint8_t *)MsgFightingSnakes);
+    ShowCombatHit(pl, 1, MsgFightingSnakes);
     ClearMessageArea();
     ResetCombatTurn(pl);
 }

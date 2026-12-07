@@ -199,7 +199,7 @@ int8_t MaxPossibleHitPoints(struct Player *pl)
     else if (pl->dual_class_level == 0)
         total = 0;
     result = (uint8_t)total;
-    return result;
+    return (int8_t)result;
 }
 
 /*
@@ -658,7 +658,7 @@ int8_t ListBoxMove(int16_t delta, struct ListBox *box)
             ListBoxSelect(box->selected + delta, 0, box);
         }
     }
-    return before == box->selected;
+    return (int8_t)(before == box->selected);
 }
 
 /*

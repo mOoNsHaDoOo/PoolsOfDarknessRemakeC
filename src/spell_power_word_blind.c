@@ -38,7 +38,7 @@ void SpellPowerWordBlind(void)
         if (target->hp_max <= MAX_TOTAL_HP && target->hp_max + total <= MAX_TOTAL_HP) {
             total += target->hp_max;
             ApplySpellEffect(target, EF_BLIND, SpellDuration(CastingSpell), 0, 0, 0, 0,
-                             (uint8_t *)MsgIsBlinded);
+                             MsgIsBlinded);
         }
     }
 }

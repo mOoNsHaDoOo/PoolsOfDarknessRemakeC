@@ -11,7 +11,7 @@
 #define EF_FIRE_SHIELD_70    0x70   /* effect $70, added with both shields */
 
 extern char *FireShieldTitle;           /* $7348A title of the choice */
-extern uint8_t *FireShieldMenuText;     /* $734FE entries: hot, cold */
+extern char *FireShieldMenuText;        /* $734FE entries: hot, cold */
 extern __far char MsgHotShield[];       /* $42AFC */
 extern __far char NoMsgHotShield[];     /* $42B09 "" */
 extern __far char MsgColdShield[];      /* $42B0A */

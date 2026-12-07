@@ -27,10 +27,10 @@ void AddNpcToParty(int16_t monster)
 
     if (GameVars->party_count >= MAX_PARTY)
         return;
-    PoolAlloc((uint8_t *)&npc, PLAYER_SIZE, &PlayerPool);
+    PoolAlloc(&npc, PLAYER_SIZE, &PlayerPool);
     ReadMonsterRecord(number, 1, npc);
     AddToParty(npc);
     npc->control |= CONTROL_NPC;
     npc->id = number;
-    LoadCombatSprites((uint8_t *)CombatPicPrefix, number, npc->icon_slot);
+    LoadCombatSprites(CombatPicPrefix, number, npc->icon_slot);
 }

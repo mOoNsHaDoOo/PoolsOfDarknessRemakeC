@@ -461,8 +461,6 @@ void SexGadgetClick(void)
  */
 void ClassGadgetClick(void)
 {
-    int8_t found;
-
     NewCharacter->char_class = (uint8_t)(ClassListChoice - 1);
     switch ((uint16_t)(ClassListChoice - 1)) {
     case CC_KNIGHT:

@@ -167,7 +167,6 @@ int8_t LineOfSight(int16_t from_x, int16_t from_y, int8_t *to_x, int8_t *to_y, u
     struct Line path;
     int8_t x = (int8_t)from_x, y = (int8_t)from_y;
     uint16_t range;
-    uint8_t eye;
     int8_t arrived;
 
     range = *distance * 2 + 1;

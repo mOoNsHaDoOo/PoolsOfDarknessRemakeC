@@ -10,8 +10,10 @@
 
 #include "pod_stdint.h"
 
+#ifndef POD_STRUCTS_H          /* there they are typedefs already */
 struct Player;
 struct TextLine;
+#endif
 
 /* ------------------------------------------------------------------ */
 /* combat map                                                          */

@@ -13,7 +13,7 @@
  */
 #include "pod.h"
 
-#define NO_GROUP         0xff
+#define NO_GROUP         (-1)
 #define SEEK_FROM_START  0
 #define SEEK_FROM_HERE   1
 #define SEEK_FROM_END    2
@@ -126,7 +126,7 @@ int8_t ReadFileIntoGroup(int16_t file, int32_t size)
     if (!GrowLastGroup(size + ((size & 1) ? 1 : 0)))
         return 0;
     return (int8_t)(FileReadLong(file, (ResourceTable[ResourceGroupCount - 1] + old_size), size)
-                  == size);
+                           == size);
 }
 
 /*

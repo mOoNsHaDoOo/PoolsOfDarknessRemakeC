@@ -14,5 +14,5 @@ extern __far char MsgDiseaseCured[];    /* $414E6 */
 void SpellCureDisease(void)
 {
     if (CureDiseaseEffects())
-        PlayerMessage(FirstSpellTarget, (uint8_t *)MsgDiseaseCured, 10, 0);
+        PlayerMessage(FirstSpellTarget, MsgDiseaseCured, 10, 0);
 }

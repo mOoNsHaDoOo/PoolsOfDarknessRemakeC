@@ -12,7 +12,7 @@
 #define CLOUD_KILL       0x1c
 #define PERMANENT_EFFECT 0xff       /* Effect.param: cannot be dispelled */
 #define EFFECT_LEVEL     0x1f       /* Effect.param: level of the caster */
-#define CLOUD_DISPELLED  0xff       /* Cloud.duration: gone at the next ageing */
+#define CLOUD_DISPELLED  (-1)       /* Cloud.duration: gone at the next ageing */
 
 
 #define DispelChance  SpellWorkA         /* in % */

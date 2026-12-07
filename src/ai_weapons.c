@@ -437,7 +437,7 @@ void DealDamage(struct Player *attacker, struct Player *defender, int16_t kind, 
 {
     char text[82];
     uint8_t row;
-    int32_t number;
+    char *number;
 
     switch ((uint8_t)kind) {
     case ATTACK_BACKSTAB: strcpy(text, MsgBackstabs);     break;

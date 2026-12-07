@@ -43,7 +43,7 @@ extern __far char MsgScrollsDropped2[];  /* $35FC6 */
 
 static int8_t read_item(int16_t file, struct Item *it)
 {
-    return FileRead(file, it, sizeof(struct Item)) != sizeof(struct Item);
+    return (int8_t)(FileRead(file, it, sizeof(struct Item)) != sizeof(struct Item));
 }
 
 /* the scroll gets the type and name words of this game */
@@ -207,5 +207,5 @@ int8_t ReadImportCharacter(int16_t file)
             RecomputeStat(LoadTarget, 0);
         LoadTarget->can_advance_level = CanAdvanceLevel(LoadTarget);
     }
-    return !error;
+    return (int8_t)!error;
 }

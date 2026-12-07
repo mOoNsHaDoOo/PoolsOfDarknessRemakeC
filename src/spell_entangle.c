@@ -30,7 +30,7 @@ void SpellEntangle(void)
             target = SpellTargets[i];
             saved = SavingThrow(target, SAVE_VS_SPELL, 0);
             ApplySpellEffect(target, EF_BEFUDDLED, SpellDuration(SPELL_ENTANGLE), 0, 0, 1, saved,
-                             (uint8_t *)MsgIsEntangled);
+                             MsgIsEntangled);
         }
     }
     AreaSpell = 0;

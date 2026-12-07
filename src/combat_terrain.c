@@ -133,7 +133,7 @@ int8_t CombatWallBetween(int16_t x_word, int16_t y_word, int16_t dir_word)
     back = (dir + 4) % 8;
     here = OutsideArea(x, y, dir);
     there = OutsideArea(x + DirDX[dir], y + DirDY[dir], back);
-    return here | there;
+    return (int8_t)(here | there);
 }
 
 /*
@@ -369,7 +369,7 @@ int8_t WildernessTerrainFlags(void)
 
     copy.table = TerrainFlagTable;
     copy.frame_pointer = __builtin_getreg(REG_A5);
-    return copy.table.flags[CombatTerrainKind];
+    return (int8_t)copy.table.flags[CombatTerrainKind];
 }
 
 /*
@@ -568,13 +568,13 @@ void LoadCombatBackdrop(void)
     uint8_t style;
 
     if (GameVars->dungeon_area) {
-        LoadCombatTileset((uint8_t *)DungeonTileset, CurrentWallSet, 0);
+        LoadCombatTileset(DungeonTileset, CurrentWallSet, 0);
     } else {
         if (GameVars->area_style == 1 || GameVars->area_style == 2)
             style = GameVars->area_style;
         else
             style = 0;
-        LoadCombatTileset((uint8_t *)WildernessTileset, style, 0);
+        LoadCombatTileset(WildernessTileset, style, 0);
     }
     Combatants.map->cursor_mark = 0;
     Combatants.map->cursor_shape = 1;

@@ -96,7 +96,7 @@ void ModifyCharacter(void)
     if (CurrentPlayer->experience != START_XP_1 &&
         CurrentPlayer->experience != START_XP_2 &&
         CurrentPlayer->experience != START_XP_3 &&
-        GetProgramArg(3) != (char *)ModifyCheatWord) {              /* sic */
+        GetProgramArg(3) != ModifyCheatWord) {      /* sic: compares the pointers */
         ShowMessageLine(FmtCannotModify, 4, 0, CurrentPlayer->name, MsgCannotBeModified);
         return;
     }

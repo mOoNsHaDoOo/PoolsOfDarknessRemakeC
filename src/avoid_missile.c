@@ -34,7 +34,7 @@ void AvoidMissile(struct Player *pl, int16_t chance)
     if ((uint8_t)CombatantDistance(CurrentPlayer, pl) <= 1)
         return;
     if (RollDice(1, 100) <= (uint8_t)chance) {
-        PlayerMessage(pl, (uint8_t *)MsgAvoidsIt, 10, 1);
+        PlayerMessage(pl, MsgAvoidsIt, 10, 1);
         DamageAmount = 0;
         HitRollValue = -1;
         AttacksLeft--;
