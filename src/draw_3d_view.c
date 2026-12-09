@@ -12,15 +12,10 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-
-
-/* directions (0 north, 2 east, 4 south, 6 west) */
-#define DIR_NORTH           0
-#define DIR_EAST            2
-#define DIR_SOUTH           4
-#define DIR_WEST            6
 
 /* EclArea: areas with no wrap around their edges */
 #define ECL_AREA_NONE       0
@@ -29,7 +24,6 @@
 #define VIEW_GRID           11          /* cells of the view, each way */
 #define VIEW_SLOTS          10
 
-#define PICTURE_GROUP_VIEW  0x32
 #define MAP_ICON_SET        0xca
 
 
@@ -121,10 +115,6 @@ int8_t CanMove(int16_t x, int16_t y, int16_t dir)
     }
     return (int8_t)passage;
 }
-
-/* SAS/C built-in: the value of a register (4: D4) */
-extern long __builtin_getreg(int reg);
-#define REG_D4  4
 
 /*
  * WallType   [$4b1de]
@@ -385,7 +375,7 @@ void Draw3DView(int16_t x, int16_t y, int16_t facing)
  */
 void LoadBackdrop(int16_t wall_set)
 {
-    SetPictureGroup(PICTURE_GROUP_VIEW);
+    SetPictureGroup(DISK_PICTURES);
     LoadPicture(StrBackdrop, (uint8_t)wall_set, 0, SkyColour, &BackdropPicture);
     BackdropHookNop();          /* the original passes $90, $20 and the picture data */
     BackdropChanged = 1;

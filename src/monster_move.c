@@ -8,26 +8,20 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
 
 extern __far char FmtMoveLeftPadded[];  /* $16F4A */
 extern __far char FmtMoveLeft2[];       /* $16F67 */
 
 extern uint8_t StepTurns[][6];           /* $70D42 [deviation][try] turn of the try-th step */
-/* SAS/C built-in: the value of a register (see MonsterMove) */
-extern long __builtin_getreg(int);
-#define REG_D5  5
 
 extern void CheckCombatantInCloud(struct Player *pl, int16_t p2, int16_t p3);  /* assembler */
 
 #define AllyBoldness     MoraleValue
 #define BlockedSteps     MonsterMoveCount
-#define IMPASSABLE       0xff
 
-#define CLASS_CLERIC     0
 #define CLASS_DRUID      1
-#define CLASS_PALADIN    3
-#define CLASS_RANGER     4
 #define CLASS_IS_THIEF   5      /* Player.char_class: thieves do not walk up to the enemy */
 
 #define STEP_TRIES       6      /* tries 1..5 */
@@ -47,7 +41,7 @@ int8_t AiTryTurnUndead(struct Player *pl)
         return 0;
     range = 0xd;
     if (pl->turn->turned_undead < UndeadMonsterCount &&
-        ((uint8_t)ClassLevel(pl, CLASS_CLERIC) > 0 || (uint8_t)ClassLevel(pl, CLASS_PALADIN) > 2) &&
+        ((uint8_t)ClassLevel(pl, CL_CLERIC) > 0 || (uint8_t)ClassLevel(pl, CL_PALADIN) > 2) &&
         FindUndead(pl, &found, &range)) {
         turned = 1;
         TurnUndead(pl);
@@ -90,8 +84,8 @@ int8_t AiTryCast(struct Player *pl)
     result = 0;
     spell = AiChooseSpell(pl);      /* the original also passes a pointer it ignores */
     sum = (uint8_t)ClassLevel(pl, CL_FIGHTER);   /* sic: 2 is the magic-user as a spell class */
-    sum += (uint8_t)ClassLevel(pl, CLASS_PALADIN);
-    sum += (uint8_t)ClassLevel(pl, CLASS_RANGER);
+    sum += (uint8_t)ClassLevel(pl, CL_PALADIN);
+    sum += (uint8_t)ClassLevel(pl, CL_RANGER);
     sum += (uint8_t)ClassLevel(pl, CLASS_DRUID);
     levels = (uint8_t)sum << 2;
     if (spell && RollDice(1, 100) > levels && RollDice(1, 5) <= SpellTable[spell].ai_level)

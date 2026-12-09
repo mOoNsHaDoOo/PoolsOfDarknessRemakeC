@@ -5,15 +5,10 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-/* SAS/C built-in (as <dos.h>, which clashes with pod_types.h): the value
- * a register holds at this point */
-extern int32_t __builtin_getreg(int);
-#define getreg __builtin_getreg
-#define REG_D2 2
-
-#define ITEM_CONTAINER   'I'    /* Item.type: a bundle holding other items */
 #define MAX_BUNDLED      120    /* items the party can keep in bundles */
 #define PRICE_COLUMN      30    /* the prices end at this column of a line */
 

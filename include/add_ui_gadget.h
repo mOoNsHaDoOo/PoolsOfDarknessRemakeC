@@ -29,6 +29,10 @@
 #define G_POSITION       GMSG_POSITION  /* x, y */
 #define G_WIDTH          GMSG_WIDTH
 
+/* virtual coordinates of the dialogs (see VirtualDistance) */
+#define G_CENTRE         0x1f44 /* the centre */
+#define BUTTON_X         0x1f9e /* the column of buttons on the right */
+
 void MainHookNop(void);
 GadgetHandler *SetGadgetClass(int16_t class_number, GadgetHandler *handler);
 void BeginGadgets(void);

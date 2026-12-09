@@ -10,6 +10,15 @@
 #define FILE_DELETE    3    /* open an existing file, then delete it */
 #define FILE_CREATE    4    /* create a new file */
 
+/* disks (letters) of TryLoadFile / LoadFromDisk */
+#define DISK_POD       0x31 /* the game disk with the files ('1') */
+#define DISK_PICTURES  0x32 /* disk '2': the pictures (SetPictureGroup) */
+#define DISK_SAVE      'S'  /* disk of the saved games */
+
+/* DriveOfDisk: one slot per disk */
+#define SAVE_DISK_SLOT 4
+#define MAX_DRIVE      2    /* last drive tried */
+
 /* callback: int8_t callback(int16_t file, uint8_t *path), non zero when done */
 int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, FileCallback callback);
 

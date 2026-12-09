@@ -5,9 +5,9 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 #define SPELL_FUMBLE    0x56
-#define SAVE_VS_SPELL   4       /* index of Player.saving_throw */
 
 
 extern __far char MsgIsClumsy[];        /* $42BDA */

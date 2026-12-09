@@ -9,8 +9,6 @@
  */
 #include "pod.h"
 
-#define SIG_GLIB            0x474c4942L     /* 'GLIB' */
-
 
 extern __far char MsgTooManySignatures[];           /* $519A6 */
 

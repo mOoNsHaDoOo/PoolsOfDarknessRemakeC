@@ -13,7 +13,6 @@
  */
 #include "pod.h"
 
-#define RESOURCE_IDS      48    /* entries of ResourceIndex */
 #define NOT_LOADED        0x80  /* bit 7 of a ResourceIndex entry */
 
 

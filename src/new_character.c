@@ -8,6 +8,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern uint16_t SavedIconSlot;            /* $749A0 icon slot of the character, kept during the editor */
 
@@ -15,19 +16,13 @@ extern struct RaceAges RaceAgeTable[];          /* $7119C */
 
 extern __far char MsgCharacterName[];   /* $1E6B4 */
 
-#define PLAYER_SIZE      0x194  /* bytes of a Player record */
 #define ICON_SLOT_EDITED 0x0f   /* icon slot used by the editor */
-#define ICON_SMALL       1
-#define ICON_LARGE       2
 
 /* Player.char_class */
 enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIEF,
        CC_MONK, CC_CLERIC_FIGHTER, CC_CLERIC_FIGHTER_MAGE, CC_CLERIC_RANGER,
        CC_CLERIC_MAGE, CC_CLERIC_THIEF, CC_FIGHTER_MAGE, CC_FIGHTER_THIEF,
        CC_FIGHTER_MAGE_THIEF, CC_MAGE_THIEF };
-
-/* Player.race */
-enum { RACE_ELF, RACE_HALF_ELF, RACE_DWARF, RACE_GNOME, RACE_HALFLING, RACE_HUMAN };
 
 /* permanent effects given at creation (no names in EffectNames) */
 #define EF_RANGER_TRAIT      0x69
@@ -41,9 +36,6 @@ enum { RACE_ELF, RACE_HALF_ELF, RACE_DWARF, RACE_GNOME, RACE_HALFLING, RACE_HUMA
 
 #define START_XP_DOUBLE      750000L  /* multi-class characters start with experience */
 #define START_XP_TRIPLE      500000L
-
-/* the minimum of the character's class for an ability */
-#define CLASS_MIN(pl, ab)    (ClassMinAbilities[(int8_t)(pl)->char_class].ability[ab])
 
 #define PERMANENT(pl, ef)    AddEffect((pl), (ef), 0, 0xff, 0)
 

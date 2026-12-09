@@ -8,7 +8,6 @@
 #include "pod_game.h"
 
 #define DAMAGE_PETRIFY   0x40     /* DamageType */
-#define SAVE_VS_SPELL    4
 
 
 extern __far char MsgTurnedToStone3[];    /* $43754 */

@@ -11,26 +11,20 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_keys.h"
+#include "pod_game.h"
 
 extern __far char EmptyPicName[];       /* $301E2 "" */
 extern __far char EmptyChoiceTitle3[];  /* $3046E "" */
 extern __far char FmtJournalEntry[];    /* $305E2 (%s: number of the entry) */
 extern __far char EmptyChoiceTitle4[];  /* $30608 "" */
 
-/* operands of the current command (index 1..) */
-#define EclStringBuffer    EclStrings[1]
-
 /* the interpreter */
 extern uint8_t EclPrevOpcode;           /* $77A1F */
-#define CMP_EQUAL       0
-#define CMP_NOT_EQUAL   1
 
 /* entry points of the area program (read by EclStartArea) */
 
 /* game state */
 
-#define KEY_SOUND        0x13           /* Ctrl-S: sound on/off */
-#define KEY_MUSIC        0x14           /* Ctrl-T: music on/off */
 #define KEY_ABORT_DEMO   0x60           /* '`' */
 
 #define EXPLORE_CAMP     4              /* answer of ExploreMenu */
@@ -38,8 +32,6 @@ extern uint8_t EclPrevOpcode;           /* $77A1F */
 
 #define AREA_DEMO        4              /* program of the demo */
 #define AREA_START       16             /* program of a new game */
-
-#define CONTROL_NPC      0x80
 
 /* data without a name before (names given for this module) */
 

@@ -10,6 +10,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 #include "inventory_vars.h"
 
 
@@ -19,11 +20,7 @@ extern __far char MsgTooManyBundles[];   /* $329EF */
 extern __far char MsgNothingToJoin[];    /* $32A01 */
 extern __far char MsgCannotJoin[];       /* $32A2A */
 
-#define ITEM_CONTAINER   'I'    /* Item.type: a bundle of scrolls */
-#define ITEM_SCROLL      0x27   /* Item.type of the scrolls */
-#define ITEM_SCROLL2     0x28
 #define BUNDLE_MAX       10     /* scrolls in a bundle */
-#define PARTY_SCROLLS_MAX 120   /* scrolls in bundles plus loose ones */
 #define GROUP_MAX        255    /* pieces in a group of items */
 
 /* name words of a new bundle */

@@ -3,6 +3,8 @@
 #ifndef POD_ADD_CHARACTER_MENU_H
 #define POD_ADD_CHARACTER_MENU_H
 
+#define MARK_IN_PARTY    '*'    /* first character of the line of a member of the party */
+
 int8_t IsNameInParty(char *name);
 void AddCharacterMenu(void);
 

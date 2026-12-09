@@ -9,9 +9,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-#define PLAYER_SIZE       0x194
-#define EFFECT_SIZE       0x0a
-#define ITEM_SIZE         0x46
 #define LOAD_GROUP_MONSTERS 0x32
 
 extern __far char MonsterFileName[];     /* $3684E name of the monster file */

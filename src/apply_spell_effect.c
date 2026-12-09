@@ -11,7 +11,6 @@
 
 extern __far char MsgIsUnaffected[];    /* $23B90 */
 
-#define SAVE_NEGATES    1               /* save_kind: a successful save avoids the effect */
 #define EV_SPELL        9               /* TriggerEvent: a spell reaches the character */
 
 /*

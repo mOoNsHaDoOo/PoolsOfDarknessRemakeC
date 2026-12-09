@@ -7,6 +7,7 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_shared.h"
 #include "pod_vars.h"
 #include "pod_game.h"
@@ -18,10 +19,6 @@ extern __far char FmtTwoStrings3[];     /* $137ED "%s%s" */
 extern __far char FmtThreeStrings2[];   /* $137F2 "%s%s%s" */
 
 #define CLOUD_SIZE  0x22
-
-/* SAS/C built-in: the value of a register (see CheckOldAge) */
-extern long __builtin_getreg(int);
-#define REG_D6  6
 
 
 extern uint16_t RaceMaxAge[];              /* $70CA4 oldest age of each race */
@@ -37,7 +34,6 @@ extern char *TextNoWitness;               /* $737EE nobody alive saw it */
 extern char *TextWitnessWeeps;            /* $737F2 after the name of the one witness */
 extern char *TextMournersSearch;          /* $737F6 several witnesses: before the name */
 extern char *TextMournersBody;            /* $737FA several witnesses: after the name */
-#define STATUS_RUNNING   3      /* fled from the combat */
 #define STATUS_OLD_AGE   8      /* KnockOut: dead of old age */
 #define FIRST_COMBAT_ICON 0x94  /* icons $94-$98 loaded for the combat */
 #define LAST_COMBAT_ICON  0x98
@@ -45,17 +41,16 @@ extern char *TextMournersBody;            /* $737FA several witnesses: after the
 /* the text box of the death of old age */
 #define AGE_BOX_LEFT    0x17
 #define AGE_BOX_TOP     14
-#define AGE_BOX_RIGHT   0x26
 #define AGE_BOX_BOTTOM  0x15
 
 static void clear_box(void)
 {
-    ClearTextArea(AGE_BOX_LEFT, AGE_BOX_TOP, AGE_BOX_RIGHT, AGE_BOX_BOTTOM);
+    ClearTextArea(AGE_BOX_LEFT, AGE_BOX_TOP, BOX_RIGHT, AGE_BOX_BOTTOM);
 }
 
 static void show_box(int16_t color, char *text)
 {
-    PrintTextBox(AGE_BOX_LEFT, AGE_BOX_TOP, AGE_BOX_RIGHT, AGE_BOX_BOTTOM, color, 0, 1, text);
+    PrintTextBox(AGE_BOX_LEFT, AGE_BOX_TOP, BOX_RIGHT, AGE_BOX_BOTTOM, color, 0, 1, text);
     ShowMessageAndWait(10, 0, TextPressToContinue);
 }
 

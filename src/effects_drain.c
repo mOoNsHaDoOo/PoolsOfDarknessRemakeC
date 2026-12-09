@@ -17,9 +17,6 @@ extern __far char MsgGazes[];           /* $25136 */
 extern __far char MsgReflectsIt[];      /* $2513F */
 extern __far char MsgTurnedToStone[];   /* $2514C */
 
-#define DMG_FIRE         0x01
-#define DMG_COLD         0x02
-
 #define CREATURE_BIT2    0x04   /* creature_flags */
 #define CREATURE_BIT5    0x20
 
@@ -28,11 +25,8 @@ extern __far char MsgTurnedToStone[];   /* $2514C */
 
 /* petrifying gaze */
 #define STONE_GAZE_AIM          0x82    /* ChooseSpellTargetsHook: targets as for spell $82 */
-#define EF_GAZE_REFLECTABLE     0x3b    /* the gazer's gaze can be reflected */
-#define EF_REFLECTS_GAZE        0x48    /* the target reflects gazes */
 #define EF_STONE_IMMUNE_A       0x7e    /* the target cannot be petrified */
 #define EF_STONE_IMMUNE_B       0x4f
-#define SAVE_VS_PETRIFY         1
 
 /* a missile from one creature to another on the combat map */
 static void gaze_missile(struct Player *from, struct Player *to)

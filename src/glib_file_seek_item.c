@@ -10,7 +10,6 @@
  */
 #include "pod.h"
 
-#define SEEK_FROM_START    0
 #define SEEK_FROM_CURRENT  1
 
 

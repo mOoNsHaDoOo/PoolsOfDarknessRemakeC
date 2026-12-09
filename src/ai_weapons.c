@@ -41,18 +41,13 @@ extern __far char MsgIsKilled[];        /* $1832A */
 
 /* ItemType.slot */
 #define SLOT_WEAPON         0
-#define SLOT_SHIELD         1
 
 /* ItemType.weapon_flags */
 #define WF_NEEDS_ARROWS     0x01        /* with WF_LAUNCHER: shoots arrows (readied[11]) */
 #define WF_LAUNCHER         0x08        /* bow or sling: needs ammunition */
-#define WF_THROWN           0x10        /* thrown weapon: is its own ammunition */
 #define WF_MELEE_TOO        0x04        /* with WF_THROWN: also strikes in melee */
 #define WF_NEEDS_BOLTS      0x80        /* with WF_LAUNCHER: shoots bolts (readied[12]) */
 #define WF_NO_AMMO_NEEDED   0x0a        /* flags of a launcher that needs no ammunition */
-
-#define SLOT_ARROWS         11          /* Player.readied[] */
-#define SLOT_BOLTS          12
 
 /* effects (EffectNames entries without a name) */
 #define EFX_NEEDS_PLUS2     0x7d        /* hit only by weapons +2 */
@@ -63,17 +58,12 @@ extern __far char MsgIsKilled[];        /* $1832A */
 #define EFX_RESISTS_BLUNT   0x42        /* half damage from damage kinds 0 and 1 */
 #define EFX_RESISTS_OTHER   0x43        /* half damage from damage kinds with bit 7 */
 
-#define MEMORIZED_SIZE      0x8d        /* entries of Player.memorized */
-#define SPELL_SELECTED      0x80        /* selected, not memorized yet */
-
 #define STATUS_REMOVED      10          /* taken out of the combat */
 #define CF2_NO_DEATH_TEXT   0x08        /* Player.creature_flags2: no "dying"/"killed" line */
 
 #define EVENT_ATTACKER      4           /* TriggerEvent: damage rolled by the attacker */
 #define EVENT_DEFENDER      5           /* ... and taken by the defender */
-#define EVENT_ROUND_ATTACKS 0x12        /* attacks of the round computed */
 
-#define DIR_NONE            8           /* ProbeCombatStep: look at the square itself */
 #define INIT_MAX            20
 
 /*
@@ -209,9 +199,9 @@ void AiReadyBestWeapon(struct Player *pl, struct Player *target)
             ammo = best_missile;
         if (flags & WF_LAUNCHER) {
             if (flags & WF_NEEDS_ARROWS)
-                ammo = pl->readied[SLOT_ARROWS];
+                ammo = pl->readied[RD_ARROWS];
             if (flags & WF_NEEDS_BOLTS)
-                ammo = pl->readied[SLOT_BOLTS];
+                ammo = pl->readied[RD_BOLTS];
         }
     }
     if (ammo != NULL || flags == WF_NO_AMMO_NEEDED)

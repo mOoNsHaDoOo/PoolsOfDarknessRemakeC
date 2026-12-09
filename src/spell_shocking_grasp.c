@@ -6,9 +6,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
-
-#define STATUS_ANIMATED  1      /* Player.status: animated dead */
-#define RACE_MONSTER     6      /* Player.race */
+#include "pod_game.h"
 
 #define SleepHitDice   SpellWorkA        /* hit dice the spell can still put to sleep */
 #define SleepCost      SpellWorkB        /* hit dice of the target */

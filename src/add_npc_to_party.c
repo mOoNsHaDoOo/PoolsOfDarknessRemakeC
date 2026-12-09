@@ -7,10 +7,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
-
-#define MAX_PARTY       8
-#define PLAYER_SIZE     0x194
-#define CONTROL_NPC     0x80     /* Player.control: not a player character */
+#include "pod_game.h"
 
 extern __far char CombatPicPrefix[];     /* $368D6 prefix of the combat picture files */
 

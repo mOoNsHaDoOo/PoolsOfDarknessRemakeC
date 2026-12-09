@@ -7,10 +7,6 @@
 
 #include "pod_shared.h"
 
-#define MAP_WIDTH        50
-#define MAP_HEIGHT       25
-
-
 /* The stack arguments of InFrontArc and FindInArea, as their workers
  * read them. */
 struct ArcArgs {

@@ -13,10 +13,6 @@
 extern __far char FmtLongNumber[];      /* $3B7F4 "%l" */
 extern __far char FmtAppendChar3[];      /* $3B7F7 "%s%c" */
 
-#define KEY_BACKSPACE   8
-#define KEY_RETURN      13
-#define KEY_BACKQUOTE   '`'             /* works as Esc */
-#define STATUS_ROW      0x18
 #define COLOUR_INPUT    15
 
 /*

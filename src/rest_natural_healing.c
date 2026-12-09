@@ -20,9 +20,6 @@ extern char *RestTimeMenuText;            /* $7350A entries of the rest time men
 /* entries of the rest time menu */
 enum { REST_GO, REST_DAYS, REST_HOURS, REST_MINUTES, REST_ADD, REST_SUBTRACT, REST_EXIT };
 
-
-#define NO_CHOICE    0xff
-
 /*
  * RestTimeMenu   [$12cda]
  * The player picks the unit to change (days, hours or minutes, shown

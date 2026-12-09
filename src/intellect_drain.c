@@ -7,13 +7,12 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char MsgLosesIntellect[];  /* $254F6 */
 extern __far char MsgLostASpell3[];      /* $25506 */
 
-#define MEMORIZED_SIZE   0x8d   /* entries in Player.memorized */
-#define SPELL_SELECTED   0x80   /* selected, not memorized yet */
 #define DAMAGE_KIND_HALVED_80   0x80    /* ItemType.damage_kind bit */
 
 /*

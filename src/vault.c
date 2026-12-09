@@ -11,8 +11,8 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_keys.h"
+#include "pod_game.h"
 
-#define ITEM_CONTAINER   'I'    /* Item.type: holds other items (contents) */
 #define ITEM_RECORD      0x14   /* bytes of an item saved in the vault: from Item.type */
 #define VAULT_ITEMS      200    /* item records in the vault file (padded) */
 #define MONEY_SIZE       12     /* bytes of the money left in the vault */

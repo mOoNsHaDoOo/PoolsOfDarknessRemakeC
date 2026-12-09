@@ -12,7 +12,6 @@
 #include "pod_keys.h"
 
 #define HEAL_MENU_ENTRIES   11
-#define COLOUR_WHITE        0xf
 #define COLOUR_WOUNDED      10
 #define TEXT_ROW            0x13
 

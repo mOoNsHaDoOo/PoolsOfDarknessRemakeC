@@ -10,18 +10,16 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_amiga.h"
+#include "pod_keys.h"
 #include <stdarg.h>
 
-#define MODE_OLDFILE        1005
-#define MODE_NEWFILE        1006
 #define OFFSET_BEGINNING    -1
-#define OFFSET_CURRENT      0
 #define OFFSET_END          1
 #define MEMF_PUBLIC         1L
 #define MEMF_LARGEST_PUBLIC 0x20001L
 #define ALLOC_RESERVE       0x38    /* memory left free by AllocBlock */
 #define RECORD_SHIFT        7       /* FileSeekRecord: records of 128 bytes */
-#define KEY_BACKSPACE       8
 #define DEBUG_LINE_SIZE     256
 
 extern struct AllocHeader *AllocBlockList;      /* $73E4E */

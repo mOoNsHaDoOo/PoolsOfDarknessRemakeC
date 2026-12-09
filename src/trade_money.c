@@ -21,15 +21,6 @@ extern __far char FmtCoinLine[];         /* $3361D "%s%s%s" */
 extern __far char EmptyCoinText2[];      /* $33624 "" */
 extern __far char FmtCoinPrompt[];       /* $33625 "%s%s%s" */
 
-#define COIN_KINDS       3
-#define COIN_COLUMN      18     /* the amounts end in this column */
-#define ENTRY_EXIT       1      /* answer of the coin menu: exit */
-
-/* the coins of kind n (platinum, gems, jewelry) of the character: the
- * three words Player.platinum, gems, jewelry seen as one array (the
- * original indexes them so, with whatever kind ParseCoinType gives) */
-#define COINS(pl, n)     (((struct PlayerCoins *)&(pl)->platinum)->amount[n])
-
 /*
  * TradeMoney   [$3335c]
  */

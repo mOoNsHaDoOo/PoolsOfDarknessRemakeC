@@ -6,9 +6,9 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 #define CF2_CHARMABLE    0x02     /* Player.creature_flags2: can be charmed */
-#define SAVE_VS_SPELL    4
 
 
 extern __far char MsgCharmUnaffected2[];  /* $43B1E */

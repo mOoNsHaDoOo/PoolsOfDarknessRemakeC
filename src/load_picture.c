@@ -19,14 +19,6 @@ extern int8_t PictureGroup;                /* $721B0 disk group the pictures are
 extern __far char FmtLibraryName[];      /* $2C2E0 "%s.tlb" */
 extern __far char FmtPictureName[];      /* $2C2E7 "%s%d%03d" */
 
-/* PictureLoadMode */
-#define READ_INTO_GROUP     0           /* the entry is read into the group */
-#define READ_NEW_GLIB       1           /* a new glib with the entry as item 0 */
-#define READ_WITH_MASK      2           /* ... and entry id + $80 as item 1 */
-
-#define GLIB_TYPE           0x54494c45  /* 'TILE' */
-#define FIRST_GROUP         2           /* resource group of PictureSlots[0] */
-
 /*
  * FreePicture   [$2bff6]
  * Frees the resource of the picture *handle and empties the handle.

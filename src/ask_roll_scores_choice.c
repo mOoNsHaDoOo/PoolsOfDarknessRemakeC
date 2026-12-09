@@ -13,8 +13,6 @@ extern __far char RerollText[];         /* $1E799 */
 extern __far char RollModifyText[];     /* $1E7A6 */
 extern __far char RollExitText[];       /* $1E7AD */
 
-#define BUTTON_X         0x1f9e
-
 /*
  * AskRollScoresChoice   [$1e6c4]
  * Done (D), Reroll Stats (R), Modify (M), Exit (E, #): returns the

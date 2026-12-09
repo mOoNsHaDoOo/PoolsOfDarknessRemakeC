@@ -7,7 +7,9 @@
 
 #include "pod_shared.h"
 
-
+/* ModifyField: the field being edited */
+#define FIELD_NAME       6
+#define FIELD_HP         7
 
 void SetModifyFieldClicked(int16_t clicked);
 int8_t ModifyFieldClicked(void);

@@ -8,6 +8,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 /* labels of the gadgets */
@@ -50,7 +51,6 @@ extern __far char CreationExitText[];         /* $1FC95 */
 #define LEFT_COLUMN      0x1f46
 #define CLASS_COLUMN     0x1f86
 
-#define RACE_HUMAN       5
 #define CC_FIGHTER       2
 
 /* one radio button with the text colour of the editor */

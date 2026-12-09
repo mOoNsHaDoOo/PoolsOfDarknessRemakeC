@@ -11,18 +11,12 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern __far char DungeonTileset[];     /* $1585A "DungCom1" */
 extern __far char WildernessTileset[];  /* $15863 "WildCom1" */
-
-/* SAS/C built-in: the value of a register (see CombatBlockNorthWest) */
-extern long __builtin_getreg(int);
-#define REG_D2  2
-#define REG_D3  3
-#define REG_D5  5
-#define REG_D7  7
-#define REG_A5  13
 
 extern int8_t CombatMapOffsetX;           /* $75F1E dungeon square being drawn, from the party */
 extern int8_t CombatMapOffsetY;           /* $75F1F */
@@ -37,18 +31,10 @@ extern uint8_t CombatTerrainKind;         /* $75F2A terrain kind of the wilderne
 #define MAP_AT(x, y)    (Combatants.map->cell[y][x])
 #define TILE_KIND(t)    (CombatTileInfo[t].kind)
 
-/* directions (DirDX/DirDY) */
-#define DIR_NORTH   0
-#define DIR_EAST    2
-#define DIR_SOUTH   4
-#define DIR_WEST    6
-
 /* wall codes (OutsideArea, CombatWallBetween) */
 #define WALL_NONE   0
 #define WALL_SOLID  1
 #define WALL_DOOR   3
-
-#define AREA_SIZE   16          /* a dungeon area is 16 x 16 squares */
 
 /* tiles of the combat map (tileset pictures, see TILE_KIND) */
 #define TILE_FLOOR       0x16   /* SetCombatMapTile adds 1 */

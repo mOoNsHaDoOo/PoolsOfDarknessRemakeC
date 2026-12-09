@@ -40,10 +40,6 @@ extern __far char MsgPunctuation[];      /* $2CDDA */
 
 #define PALETTE_SIZE     0x60
 #define DRAW_ANIMATION   2
-#define STATUS_ROW       0x18
-#define MESSAGE_ROW      0x17
-#define BACKGROUND_LOW   6               /* background of the rows from 23 */
-#define COLOUR_NORMAL    10
 
 /*
  * PictureFrameCount   [$2c418]

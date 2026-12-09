@@ -12,9 +12,6 @@
 
 extern __far char MsgActivePicture[];    /* $2C412 name of the glib */
 
-#define GLIB_TYPE           0x54494c45  /* 'TILE' */
-#define FIRST_GROUP         2           /* resource group of PictureSlots[0] */
-
 /*
  * CreateEmptyPicture   [$2c384]
  * Takes a free picture slot for *handle (freeing the old picture) and

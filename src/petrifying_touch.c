@@ -12,8 +12,6 @@
 
 extern __far char MsgTurnedToStone2[];  /* $253AA */
 
-#define SAVE_VS_PETRIFY     1
-
 /*
  * EffectPoisonAttack   [$25344]
  * The target of the attack is poisoned (no bonus to its saving throw).

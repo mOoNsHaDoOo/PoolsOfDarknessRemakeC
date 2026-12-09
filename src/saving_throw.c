@@ -10,6 +10,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern uint8_t KnockOutEndsEffects[15];   /* $70E5C: effects that end when knocked out */
 
@@ -20,9 +21,6 @@ extern __far char MsgIsCured[];         /* $231B8 */
 #define CRITICAL_ABOVE      16
 
 #define EF_DOOMED           0x76        /* every saving throw fails */
-
-#define CONTROL_CHARMED     0xb3        /* Player.control of a charmed combatant */
-#define STATUS_RUNNING      3           /* LeaveCombat: fled, keeps his hit points */
 
 /* events (TriggerEvent) */
 #define EV_TO_HIT           10

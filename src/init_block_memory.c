@@ -9,9 +9,9 @@
  * against the original by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_amiga.h"
 
 #define KEEP_FREE        0xa000         /* memory left to the system */
-#define MEMF_CHIP        2
 #define MEMF_LARGEST     0x20000
 
 

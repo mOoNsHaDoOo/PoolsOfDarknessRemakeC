@@ -13,7 +13,6 @@
 #include "pod_keys.h"
 
 #define SPELL_RESURRECTION      0x69
-#define EF_POISON_DAMAGE        0x16
 
 /* entries of the temple menu */
 enum { TEMPLE_HEAL, TEMPLE_VIEW, TEMPLE_RESTORE_PARTY, TEMPLE_EXIT };
@@ -32,7 +31,6 @@ enum { TEMPLE_HEAL, TEMPLE_VIEW, TEMPLE_RESTORE_PARTY, TEMPLE_EXIT };
 #define SKY_EVENING             2
 #define SKY_DAY_ALT             3
 #define SKY_OTHER               4
-#define PICTURE_GROUP_VIEW      0x32
 
 
 extern char *TempleMenuText;            /* $7358E */
@@ -251,7 +249,7 @@ void DrawSkyGround(void)
     }
     if (PrevSkyGroundFrame != SkyGroundFrame) {
         FreePicture(&SkyGroundPicture);
-        SetPictureGroup(PICTURE_GROUP_VIEW);
+        SetPictureGroup(DISK_PICTURES);
         LoadPicture(StrSkyGround, SkyGroundFrame, 0, 7, &SkyGroundPicture);
         BackdropHookNop();      /* the original passes $90, $20, SkyGroundPalette */
         BackdropShown = 1;

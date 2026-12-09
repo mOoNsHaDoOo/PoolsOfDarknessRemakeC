@@ -15,10 +15,6 @@
 #define SOUND_SAMPLE_LAST 13
 #define SOUND_SONG_1     14     /* 14..21: song n - 14 of the music module */
 #define SOUND_SONG_LAST  21
-#define SOUND_STOP     0xff     /* stop the music */
-
-#define SOUNDS_SIZE   0xec00    /* size of the block for SOUNDS.GLB */
-#define DISK_POD        0x31    /* disk of the files ('1') */
 
 #define ModuleLoad   MusicLoadPerf          /* loads the music module from a file */
 

@@ -6,11 +6,9 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-#define MAX_USES           3
 #define DMG_BREATH_POISON  0x20   /* DamageType: dragon breath only (no poison bit) */
-#define SAVE_VS_BREATH     3
-#define MISSILE_BREATH     0x13
 
 
 extern __far char MsgBreathesPoison[];   /* $449B8 */
@@ -43,7 +41,7 @@ void BreathPoison(struct Player *monster, struct Effect *breath)
                 dir = DirectionToward(monster, FirstSpellTarget);
                 ShowCombatantPanel(monster);
                 CenterOnCombatant(monster, dir, 1, 0);
-                LoadMissileFrames(MISSILE_BREATH);
+                LoadMissileFrames(MISSILE_RAY);
                 ty = CombatantY(FirstSpellTarget);
                 tx = CombatantX(FirstSpellTarget);
                 y = CombatantY(monster);

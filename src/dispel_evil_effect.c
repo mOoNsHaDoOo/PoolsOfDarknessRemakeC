@@ -12,8 +12,6 @@
 extern __far char MsgIsDispelled[];        /* $24854 */
 extern __far char MsgResistsDispelEvil[];  /* $24861 */
 
-#define CREATURE_EVIL       0x01    /* creature_flags */
-#define SAVE_VS_SPELL       4       /* kind of saving throw */
 #define EF_DISPEL_EVIL_HIT  0x20
 
 /*

@@ -41,14 +41,6 @@ extern char *TextMagicOff;                /* $733FA status: magic off */
 enum { CMB_MOVE, CMB_AIM, CMB_USE, CMB_CAST, CMB_TURN, CMB_GUARD, CMB_QUICK, CMB_DELAY,
        CMB_BANDAGE, CMB_VIEW, CMB_SPEED, CMB_END };
 
-/* keys of the combat menu (with SpecialChoiceFlag) */
-#define KEY_CTRL(c)      ((c) & 0x1f)
-#define KEY_SPACE        ' '
-#define KEY_BACKQUOTE    '`'
-
-#define CLASS_CLERIC     0
-#define CLASS_PALADIN    3
-
 /*
  * BuildTurnOrder   [$137fa]
  * Inserts the party members in TurnOrder by initiative (higher first,
@@ -284,8 +276,8 @@ void PlayerCombatTurn(struct Player *pl)
                 BeginCasting(0, 0, &menu.done);
                 break;
             case CMB_TURN:
-                if (((uint8_t)ClassLevel(pl, CLASS_CLERIC) > 0 ||
-                     (uint8_t)ClassLevel(pl, CLASS_PALADIN) > 2) &&
+                if (((uint8_t)ClassLevel(pl, CL_CLERIC) > 0 ||
+                     (uint8_t)ClassLevel(pl, CL_PALADIN) > 2) &&
                     pl->turn->turned_undead < UndeadMonsterCount) {
                     TurnUndead(pl);
                     menu.done = ResetCombatTurn(pl);

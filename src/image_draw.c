@@ -11,6 +11,7 @@
  * against the original by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 
 #define PLANES(format)   (((format) & 0xf0) == 0 ? 4 : ((format) & 0xf0) == 0xe0 ? 5 : 1)
 #define KIND(format)     ((format) & 0x0f)
@@ -19,10 +20,6 @@
 #define DRAW_MASKED      1
 #define LINE_BYTES       200    /* DrawRLEImage: one unpacked row */
 #define CHUNKY_STRIDE    40     /* ChunkyToPlanar4: bytes per plane row */
-
-/* the builtin of SAS/C that reads a register (dos.h: getreg) */
-extern long __builtin_getreg(int);
-#define REG_D0  0
 
 /* an image of a composite (IMG_COMPOSITE) */
 struct ImagePart {

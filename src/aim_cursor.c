@@ -26,12 +26,9 @@ extern uint16_t AimKey;                    /* $76E50 answer of the aiming menu *
 extern __far char MsgGodsIntervene[];   /* $1B452 */
 
 
-#define NEAR_INDEX(n)     NearCombatants[(n) - 1]
 #define AIM_ENTRY_COMBATANT()  COMBATANT(AimTargets[AimTargetIndex].combatant)
 #define AIM_ENTRY_POS()        CombatantPos[AimTargets[AimTargetIndex].combatant]
 
-#define DIR_NONE          8
-#define SIDE_OPPONENTS    1
 #define CHEAT_ARG         3             /* GetProgramArg: the cheat word */
 
 /* AimCycleTarget: move AimTargetIndex by step, wrapping around */
@@ -66,7 +63,7 @@ struct Player *AimCycleTarget(int16_t step, struct Player *aimer)
     AimPrevY = (int8_t)AIM_ENTRY_POS().y;
     step_index(dir);
     c = AIM_ENTRY_COMBATANT();
-    if (dir != 0 && c->combat_side != SIDE_OPPONENTS) {
+    if (dir != 0 && c->combat_side != SIDE_MONSTERS) {
         found = 0;
         for (LoopCounter = 0; LoopCounter < (int16_t)AimTargetCount && !found; LoopCounter++) {
             if (c->combat_side != 0) {
@@ -356,7 +353,7 @@ int8_t GodsIntervene(void)
         return 0;
     ShowStatus(MsgGodsIntervene);
     for (pl = PartyList; pl != NULL; pl = pl->next) {
-        if (pl->combat_side == SIDE_OPPONENTS) {
+        if (pl->combat_side == SIDE_MONSTERS) {
             pl->active = 0;
             pl->status = STATUS_DEAD;
             CombatantPos[(uint8_t)CombatantIndex(pl)].shape = 0;

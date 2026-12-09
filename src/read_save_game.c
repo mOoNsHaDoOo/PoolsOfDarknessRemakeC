@@ -9,13 +9,9 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-#define PLAYER_SIZE      0x194
-#define GAMEVARS_SAVED   0x400   /* bytes of GameVars saved (from +1) */
-#define POSITION_SIZE    6       /* PartyX and the bytes after it */
-#define CONTROL_NPC      0x80
 #define AREA_STYLE_FRAME0 4      /* this area style uses frame 0 */
-#define FILE_SAVE_GAME   'S'     /* LoadFromDisk: kind of file */
 
 
 extern __far char CombatPicPrefix2[];    /* $36B72 prefix of the combat picture files */
@@ -67,7 +63,7 @@ void LoadSavedGame(char *file_name)
 {
     PrevAreaStyle = GameVars->area_style;
     VaultSlot = SaveSlotLetter;
-    LoadFromDisk(FILE_SAVE_GAME, file_name, 0, (FileCallback)ReadSaveGame);
+    LoadFromDisk(DISK_SAVE, file_name, 0, (FileCallback)ReadSaveGame);
 
     for (; CurrentPlayer != NULL; CurrentPlayer = CurrentPlayer->next) {
         if (CurrentPlayer->control < CONTROL_NPC)

@@ -6,9 +6,8 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-#define SPELL_SELECTED   0x80
-#define SPELL_ID_MASK    0x7f
 #define MAX_LINES        0x8d   /* SpellListCounts entries shifted */
 #define MAX_IDS          0x87   /* SpellMenuIds entries shifted */
 

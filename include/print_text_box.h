@@ -3,6 +3,8 @@
 #ifndef POD_PRINT_TEXT_BOX_H
 #define POD_PRINT_TEXT_BOX_H
 
+#define BOX_RIGHT        0x26   /* right column of the message boxes */
+
 void PrintTextBox(int16_t left, int16_t top, int16_t right, int16_t bottom, int16_t colour, int16_t background,
                   int16_t clear, char *text);
 void PrintSpacesAt(int16_t column, int16_t row, int16_t colour, int16_t count);

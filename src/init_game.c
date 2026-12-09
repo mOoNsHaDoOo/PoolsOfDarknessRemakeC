@@ -18,7 +18,6 @@ extern __far char NameTileLibrary[];    /* $2DBE0 */
 extern __far char NameComSpr[];         /* $2DBE7 picture with the combat sprites */
 extern __far char NameItemsDat[];       /* $2DBEE file of the item types */
 
-#define DISK_GROUP          0x31        /* resource group of the game files */
 #define ITEM_TYPES_SIZE     0x800       /* bytes of ITEMS.DAT */
 
 /* memory blocks */
@@ -94,13 +93,13 @@ void InitGame(void)
 {
     uint8_t i;
 
-    LoadPaletteFile(DISK_GROUP, NamePalette);
+    LoadPaletteFile(DISK_POD, NamePalette);
     ResetDoubleClickTimer();
     PrintAtColour(0x1fa0, 0x1f40, 11, MsgLoadingWait);
-    LoadTileLibrary(DISK_GROUP, NameTileLibrary, 0);
+    LoadTileLibrary(DISK_POD, NameTileLibrary, 0);
     /* the original pushes three words; the fourth one LoadResourcePalette
      * reads is the group (0x31) still on the stack from the call before */
-    LoadResourcePalette(0, 0, 0, DISK_GROUP);
+    LoadResourcePalette(0, 0, 0, DISK_POD);
     LoadSounds();
     ClearPictureSlots();
     InstallButtonClass();
@@ -189,7 +188,7 @@ void InitGame(void)
     StudyState.year_passed = 0;
 
     /* combat icons 15-36 and 52-73 come from the COMSPR picture */
-    SetPictureGroup(DISK_GROUP);
+    SetPictureGroup(DISK_POD);
     LoadPicture(NameComSpr, -1, 1, 0, &ComSprPicture);
     for (i = 15; i <= 36; i++) {
         CopyGlibEntry(ComSprPicture, i - 15, 1, CombatIconPic, i);
@@ -197,7 +196,7 @@ void InitGame(void)
     }
     FreePicture(&ComSprPicture);
 
-    LoadFromDisk(DISK_GROUP, NameItemsDat, 0, (FileCallback)ReadItemTypes);
+    LoadFromDisk(DISK_POD, NameItemsDat, 0, (FileCallback)ReadItemTypes);
     BackdropShown = 0;
     BackdropChanged = 0;
     InitSpellHandlers();

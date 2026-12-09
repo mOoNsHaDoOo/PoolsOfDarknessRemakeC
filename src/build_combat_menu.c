@@ -19,20 +19,11 @@ extern char *TextGoOnFighting;            /* $734C6 question: go on fighting? */
 extern void CheckCombatantInCloud(struct Player *pl, int16_t p2, int16_t p3);  /* assembler */
 
 
-#define MEMORIZED_SIZE   0x8d
-#define SPELL_ID_MASK    0x7f
-
-#define CLASS_CLERIC     0
-#define CLASS_PALADIN    3
-
 /* entries of the combat menu (see combat_main_loop.c) */
 enum { CMB_MOVE, CMB_AIM, CMB_USE, CMB_CAST, CMB_TURN, CMB_GUARD, CMB_QUICK, CMB_DELAY,
        CMB_BANDAGE, CMB_VIEW, CMB_SPEED, CMB_END };
 
-#define KEY_CTRL(c)      ((c) & 0x1f)
-
 /* menu modes of SetMenuMode */
-#define MENU_MODE_MOVING   4
 #define MENU_MODE_STILL    0xb
 
 /* a dying member bleeds to death after this many rounds */
@@ -66,7 +57,7 @@ void BuildCombatMenu(struct Player *pl, uint8_t *choice)
     }
     if (has_spells && pl->turn->can_cast && !GameVars->no_magic)
         MenuAddEntry(CMB_CAST, &count);
-    if (((uint8_t)ClassLevel(pl, CLASS_CLERIC) > 0 || (uint8_t)ClassLevel(pl, CLASS_PALADIN) > 2) &&
+    if (((uint8_t)ClassLevel(pl, CL_CLERIC) > 0 || (uint8_t)ClassLevel(pl, CL_PALADIN) > 2) &&
         pl->turn->turned_undead < UndeadMonsterCount)
         MenuAddEntry(CMB_TURN, &count);
     if (!HasRangedWeapon(pl) || IsThrowingWeaponReadied(pl))

@@ -10,6 +10,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern char *ItemNameWords[];                /* $735AE words the item names are made of */
 extern uint8_t ExploreFrameFlag;                  /* $77935 flag of the exploration frame */
@@ -27,21 +28,11 @@ extern __far char MsgPluralSpace[];      /* $28CB6 "s" and a space */
 extern __far char MsgWordSpace2[];       /* $28CB9 after a word (no plural) */
 
 /* ItemType.weapon_flags */
-#define WF_USES_ARROWS      0x01    /* ammunition: readied[RD_ARROWS] */
 #define WF_DEX_TO_HIT       0x02    /* missile: dexterity bonus to hit */
-#define WF_STRENGTH         0x04    /* strength bonuses apply */
-#define WF_USES_BOLTS       0x80    /* ammunition: readied[RD_BOLTS] */
-
-/* Player.readied slots used here */
-#define RD_WEAPON           0
-#define RD_ARROWS           11
-#define RD_BOLTS            12
 
 /* ItemType.slot values used here */
-#define SLOT_SHIELD         1
 #define SLOT_ARMOR          2
 #define SLOT_BRACERS        7
-#define SLOT_RING           9
 
 /* ItemType.armor_class: bit 7 the item protects, bits 0-6 its armour value */
 #define AC_PROTECTS         0x80
@@ -53,10 +44,6 @@ extern __far char MsgWordSpace2[];       /* $28CB9 after a word (no plural) */
 #define ACP_RING            3
 #define ACP_BRACERS         4
 #define ACP_ARMOR           5
-
-/* item types named here */
-#define IT_SPELL_HOLDER     0x49    /* 'I': a bundle of spell items (quantity is a count) */
-#define RACE_ELF            0
 
 /*
  * SetExploreFrameFlag   [$28748]
@@ -226,7 +213,7 @@ void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_
     if (magic_seen && (it->bonus > 0 || it->save_bonus > 0 || it->cursed))
         StrCat(it->name, MsgMagicMark);
 
-    if (it->quantity > 0 && it->type != IT_SPELL_HOLDER) {
+    if (it->quantity > 0 && it->type != ITEM_CONTAINER) {
         StrCat(it->name, ByteToText(it->quantity));
         StrCat(it->name, MsgQuantitySpace);
     }
@@ -242,7 +229,7 @@ void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_
     for (n = 3; n >= 1; n--) {
         if (!((known >> (n - 1)) & 1))
             continue;
-        if (it->type == IT_SPELL_HOLDER && n == 2) {
+        if (it->type == ITEM_CONTAINER && n == 2) {
             strcpy(count, FormatText(FmtItemCount, (uint16_t)it->quantity));
             strcpy(it->name, FormatText(FmtItemWord1, it->name, count));
         } else {
@@ -253,7 +240,7 @@ void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_
             StrCat(it->name, MsgWordSpace1);
         } else if ((1 << (n - 1)) == known ||
                    (n == 1 && known > 4) ||
-                   (n == 1 && it->type == IT_SPELL_HOLDER) ||
+                   (n == 1 && it->type == ITEM_CONTAINER) ||
                    (n == 2 && !IsOdd(known)) ||
                    (n == 3 && (it->type == 0x37 || it->type == 0x1e || it->type == 5 ||
                                it->type == 7 || it->type == 0xc) &&

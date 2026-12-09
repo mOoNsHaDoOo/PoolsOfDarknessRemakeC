@@ -28,9 +28,6 @@ void SetColourMode(int16_t mode)
         Colours32 = 1;
 }
 
-/* the colour count of LoadRGB4 */
-#define COLOUR_COUNT  (Colours32 ? 32L : 16L)
-
 /* opens screen n of the double buffer, keeps its planes and shows the
  * title bar no more; black colours while it is drawn */
 static void open_game_screen(int16_t n)

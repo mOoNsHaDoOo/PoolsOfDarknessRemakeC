@@ -7,12 +7,10 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char MsgGainsAnItem[];     /* $245E2 */
-
-#define MAX_ITEMS          16
-#define ITEM_RECORD_SIZE   0x46
 
 /* the hammer: item type 6 (hammer) whose last name word is "spiritual" */
 #define ITEM_HAMMER        6
@@ -45,8 +43,8 @@ void SpiritualHammerEffect(struct Player *pl, struct Effect *ef, int16_t removin
         DestroyItem(pl, it);
 
     if (!(uint8_t)removing && !found && pl->item_count < MAX_ITEMS) {
-        PoolAlloc(&it, ITEM_RECORD_SIZE, &ItemPool);
-        ClearMem(it, ITEM_RECORD_SIZE);
+        PoolAlloc(&it, ITEM_SIZE, &ItemPool);
+        ClearMem(it, ITEM_SIZE);
         it->type = ITEM_HAMMER;
         it->name_word[1] = NAME_HAMMER;
         it->name_word[2] = NAME_SPIRITUAL;
@@ -54,7 +52,7 @@ void SpiritualHammerEffect(struct Player *pl, struct Effect *ef, int16_t removin
         it->spell_slot[2] = EF_HAMMER_ITEM;
         it->spell_slot[3] = ITEM_EFFECT_PASSIVE;
         GiveItemCopy(pl, it);
-        PoolFree(it, ITEM_RECORD_SIZE, &ItemPool);
+        PoolFree(it, ITEM_SIZE, &ItemPool);
 
         /* find the copy the cleric now carries (same test, other order) */
         it = pl->items;

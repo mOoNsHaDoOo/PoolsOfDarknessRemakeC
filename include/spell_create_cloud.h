@@ -5,10 +5,6 @@
 
 #include "pod_shared.h"
 
-/* the combat map (DATA, pointed to by the first slot of Combatants) */
-#define MAP_WIDTH    50             /* combat map: 50 x 25 cells */
-#define MAP_HEIGHT   25
-
 /* the frame of SpellCreateCloud as in the original (-$18..+3 from its
  * frame pointer): the outputs of CombatMapCell and the cloud pointer lie
  * just after the list of combatants found, then the caller's frame
@@ -20,7 +16,6 @@ struct CloudFrame {
     struct Cloud *cloud;            /* -$04 the new cloud */
     int32_t caller_frame;           /* +$00 the caller's A5 */
 };
-
 
 void SpellCreateCloud(void);
 void SpellStrength(void);

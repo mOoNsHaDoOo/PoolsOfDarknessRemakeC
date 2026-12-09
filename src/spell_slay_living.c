@@ -7,9 +7,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define SAVE_VS_SPELL     4     /* index of Player.saving_throw */
-#define EVENT_ATTACKED    9     /* TriggerEvent: the target is attacked */
-
 
 extern __far char MsgIsSlain2[];         /* $42630 */
 extern __far char MsgSlayUnaffected[];  /* $42639 */

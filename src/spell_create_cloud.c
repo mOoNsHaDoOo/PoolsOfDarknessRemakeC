@@ -6,18 +6,11 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
-
-/* SAS/C built-in (as <dos.h>, which clashes with pod_types.h): the value
- * a register holds at this point */
-extern int32_t __builtin_getreg(int);
-#define getreg __builtin_getreg
-#define REG_D4 4
-#define REG_D5 5
-#define REG_A5 13
+#include "pod_game.h"
 
 /* spells that make a cloud, and the cell code drawn for each */
-#define SP_STINKING_CLOUD    0x22
 #define SP_CLOUDKILL         0x5b
 #define SP_CLOUD_65          0x65
 #define CELL_STINKING_CLOUD  0x1d

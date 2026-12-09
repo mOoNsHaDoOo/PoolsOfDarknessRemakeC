@@ -17,6 +17,7 @@
  */
 #include "pod.h"
 #include "pod_amiga.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
 
 #define SCREEN_HEIGHT      200      /* pixels */
@@ -69,7 +70,6 @@ extern __far char TimerDeviceName[];            /* $54416 */
 
 #define DRAW_PLANES   ScreenPlanes[DrawBufferIndex]
 #define OTHER_PLANES  ScreenPlanes[1 - DrawBufferIndex]
-#define COLOUR_COUNT  (Colours32 ? 32L : 16L)
 
 /*
  * ResumeDisplay   [$52f3e]
@@ -274,10 +274,6 @@ void ColourPlaneMasks(uint16_t *and_mask, uint16_t *xor_mask, int16_t colour, in
         *xor_mask = fore ? 0 : 0xffff;
     }
 }
-
-/* SAS/C built-in: the value of a register at this point */
-extern long __builtin_getreg(int);
-#define REG_D0 0
 
 /*
  * PlotPixel   [$53470]

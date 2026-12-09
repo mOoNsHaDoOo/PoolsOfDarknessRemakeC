@@ -24,7 +24,6 @@ extern __far char MsgOnlyKender[];       /* $3234F, never shown */
 extern __far char MsgThiefLevelTooLow[]; /* $32365, never shown */
 
 /* Item.spell_slot[3] of a magic item: effect, bit 7 while readied only */
-#define EFFECT_PASSIVE   0x80
 #define EFFECT_MASK      0x7f
 
 /* powers of the readied items (Item.spell_slot[3] & EFFECT_MASK) */
@@ -36,16 +35,10 @@ extern __far char MsgThiefLevelTooLow[]; /* $32365, never shown */
 
 #define EF_SPIRITUAL_HAMMER 0x17
 #define MAGE_LEVEL_5        SLOTS(SPELLS_MAGE, 5)
-#define MEMORIZED_SIZE      0x8d
 
 /* item types with a slot of their own */
-#define TYPE_ARROWS     0x1e
-#define TYPE_BOLTS      0x0c
 #define TYPE_BOLTS2     0x4a
-#define SLOT_ARROWS     11
-#define SLOT_BOLTS      12
 #define SLOT_RING_2     10
-#define SLOT_RING       9
 
 /* why an item cannot be readied */
 enum { READY_OK, READY_WRONG_CLASS, READY_SLOT_USED, READY_HANDS_FULL };
@@ -142,13 +135,13 @@ void ToggleReadyItem(struct Item *item)
         if (pl->readied[SLOT_RING_2] != NULL)
             why = READY_SLOT_USED;
     }
-    if (item->type == TYPE_ARROWS && pl->readied[SLOT_ARROWS] != NULL) {
+    if (item->type == TYPE_ARROWS && pl->readied[RD_ARROWS] != NULL) {
         why = READY_SLOT_USED;
-        slot = SLOT_ARROWS;
+        slot = RD_ARROWS;
     }
-    if ((item->type == TYPE_BOLTS || item->type == TYPE_BOLTS2) && pl->readied[SLOT_BOLTS] != NULL) {
+    if ((item->type == TYPE_BOLTS || item->type == TYPE_BOLTS2) && pl->readied[RD_BOLTS] != NULL) {
         why = READY_SLOT_USED;
-        slot = SLOT_BOLTS;
+        slot = RD_BOLTS;
     }
     if ((ItemTypes[item->type].class_mask & pl->weapon_mask) == 0)
         why = READY_WRONG_CLASS;

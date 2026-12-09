@@ -11,6 +11,8 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_keys.h"
+#include "pod_game.h"
 
 /* combat state (DATA hunk) */
 extern uint8_t MonsterTurnScratch;       /* $76966 cleared at the start of the turn (not read) */
@@ -19,13 +21,10 @@ extern __far char MsgMagicOn[];         /* $17468 */
 extern __far char MsgMagicOff[];        /* $17471 */
 
 #define INIT_TURN_OVER     20   /* CombatTurn.initiative: the turn is given up */
-#define NO_DIRECTION       8    /* LastMoveDirection: no step made yet */
 #define MAX_AI_ROUNDS      20   /* rounds of the loop before giving up */
 #define STATUS_ANIMATED_   1    /* Player.status 1 (does not get the controls back) */
 
-#define KEY_RETURN         '\r'
 #define KEY_CTRL_X         0x18
-#define KEY_SPACE          ' '
 
 #define EVENT_AI_TURN      0x0e /* TriggerEvent: an automatic turn starts (breath weapons, ...) */
 
@@ -48,7 +47,7 @@ int8_t MonsterTurn(struct Player *mon)
     uint8_t facing;
     struct Item *ammo;
 
-    LastMoveDirection = NO_DIRECTION;
+    LastMoveDirection = DIR_NONE;
     MonsterMoveCount = 0;
     MonsterTurnScratch = 0;
     tries = 0;

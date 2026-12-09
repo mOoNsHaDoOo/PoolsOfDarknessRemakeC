@@ -8,6 +8,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_keys.h"
+#include "pod_game.h"
 
 extern char *TakeExitMenu;              /* menu "Take Exit" */
 extern __far char TakeTitle[];          /* $3E734 "Take:" */
@@ -16,9 +17,6 @@ extern __far char TakeTitle2[];         /* $3E74B "Take:" */
 extern __far char TakeMoneyMenu[];      /* $3E751 */
 extern __far char TakeTitle3[];         /* $3E75C "Take:" */
 extern __far char TakeItemsMenuText[];  /* $3E762 */
-
-#define GM_VAULT        10
-#define ITEM_CONTAINER  'I'             /* holds other items: quantity + 1 vault places */
 
 enum { TAKE_MONEY, TAKE_ITEMS, TAKE_EXIT };
 

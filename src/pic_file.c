@@ -8,10 +8,7 @@
  */
 #include <stdarg.h>
 #include "pod.h"
-
-/* SAS/C built-in: reads a register (dos.h) */
-extern long __builtin_getreg(int);
-#define REG_D5  5
+#include "pod_regs.h"
 
 extern char  *FormatTextPtr;            /* $74F94 where FormatText writes */
 extern uint16_t  ProgramArgCount;       /* $74F98 */
@@ -25,7 +22,6 @@ extern __far char TextPic2[];           /* $3DA17 "PIC" */
 extern __far char TextPic3[];           /* $3DA1B "PIC" */
 extern __far char TextPic4[];           /* $3DA1F "PIC" */
 
-#define PIC_GROUP      0x32
 #define TICKS_PER_SEC  72               /* GetTicks() units per second */
 
 /*
@@ -321,7 +317,7 @@ void LoadPicFile(char *name, int16_t id, int16_t unused, struct PicInfo *info)
     strcpy(LoadedPicFileName, name);
     LoadedPicId = pic;
     IntToText(PicFileNumber, number);
-    SetPictureGroup(PIC_GROUP);
+    SetPictureGroup(DISK_PICTURES);
     LoadPicture(FormatText(FmtPicFileName, name, number), pic, 0, 0,
                 &info->picture);
     info->frames = PictureFrameCount(info->picture);

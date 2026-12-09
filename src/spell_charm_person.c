@@ -5,8 +5,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
-
-#define RACE_MONSTER  6         /* Player.race */
+#include "pod_game.h"
 
 extern __far char NoMsgBurningHands[];  /* $40724 "" */
 extern __far char MsgCharmUnaffected[]; /* $407E0 */

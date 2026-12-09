@@ -14,8 +14,6 @@
 
 extern __far char FmtSpaces[];           /* $2D122 "%( %)": count spaces */
 
-#define MESSAGE_ROW      0x17
-#define BACKGROUND_LOW   6
 #define TEXT_COLUMNS     0x28   /* text cells of the screen */
 #define TEXT_ROWS        0x19
 

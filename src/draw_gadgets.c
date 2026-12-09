@@ -5,13 +5,10 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 
 
 extern __far char MsgNotInDialog[];     /* $58A70 */
-
-/* SAS/C builtin: the value of a register (dos.h) */
-extern int32_t __builtin_getreg(int);
-#define REG_D2  2
 
 /* The original calls GadgetBroadcast with three words only: as the
  * arguments of GMSG_INIT (which no handler reads) the gadgets get the next

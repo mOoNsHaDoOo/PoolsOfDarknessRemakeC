@@ -6,11 +6,8 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-#define MAX_USES             3
 #define DAMAGE_LIGHTNING     0x24   /* DamageType */
 #define SOUND_LIGHTNING      9
-
-#define TargetsChosen  CombatMenuAnswered         /* $75E29 the target choice was not cancelled */
 
 extern __far char MsgBreathesLightning[]; /* $44AC2 */
 

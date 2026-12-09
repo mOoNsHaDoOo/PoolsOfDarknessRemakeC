@@ -16,9 +16,6 @@ extern struct Player *ChoiceStartPlayer; /* $779C2 current member when the menu 
 extern __far char FmtChoicePrompt[];     /* $2B0A8 "%s%s" */
 extern __far char MsgChoicePromptEnd[];  /* $2B0AD */
 
-#define KEY_RETURN       0x0d
-#define KEY_NEXT2        KEYPAD(5)
-#define KEY_PREV2        KEYPAD(8)
 #define CHOICE_NONE      1              /* the menu entry "none" (with allow_none) */
 
 /*

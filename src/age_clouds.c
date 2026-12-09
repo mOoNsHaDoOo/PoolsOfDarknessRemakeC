@@ -14,10 +14,7 @@
 extern __far char MsgAirClears[];       /* $23EDE */
 
 #define CLOUD_CELL_DIR      CloudPartDir
-#define CELL_BODY           0x1f        /* map cell of a body */
 #define DISPELLED           (-1)        /* Cloud.duration of a cloud to dispel */
-
-#define STATUS_ANIMATED     1
 
 /*
  * HealPlayer   [$23b9e]

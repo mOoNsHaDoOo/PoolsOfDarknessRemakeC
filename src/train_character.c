@@ -13,16 +13,8 @@
 #include "pod_game.h"
 
 /* Player.race (names: DATA $7320A) */
-#define RACE_ELF         0
-#define RACE_HALF_ELF    1
-#define RACE_DWARF       2
-#define RACE_GNOME       3
-#define RACE_HALFLING    4
-#define RACE_HUMAN       5
 
-#define NUM_CLASSES      7     /* Player.level[], CL_* */
 #define MAX_TABLE_LEVEL  12    /* levels 0..11 are in the experience table */
-#define MAX_LEVEL        40    /* no class trains beyond level 40 */
 
 /* effects given back by the former class of a dual-class human */
 #define EF_RANGER_FORMER   0x69
@@ -233,7 +225,7 @@ void TrainCharacter(void)
     }
 
     level = 0;
-    for (cls = 0; cls < NUM_CLASSES; cls++) {
+    for (cls = 0; cls < CLASS_COUNT; cls++) {
         if (CurrentPlayer->level[cls] == 0)
             continue;
         all_mask += ClassMasks[cls];
@@ -250,7 +242,7 @@ void TrainCharacter(void)
         /* the experience may not go beyond the level after the next one,
          * of this class or of the class needing most */
         highest = ExperienceForLevel(CurrentPlayer, level + 2, cls);
-        for (other = 0; other < NUM_CLASSES; other++) {
+        for (other = 0; other < CLASS_COUNT; other++) {
             if (CurrentPlayer->level[other] != 0
                 && ExperienceForLevel(CurrentPlayer, CurrentPlayer->level[other] + 1, other)
                    > highest)
@@ -265,7 +257,7 @@ void TrainCharacter(void)
          * experience; 'level' is still the level of the last class of the
          * loop above, not of each class (sic) */
         best = 0;
-        for (cls = 0; cls < NUM_CLASSES; cls++) {
+        for (cls = 0; cls < CLASS_COUNT; cls++) {
             if ((train_mask & ClassMasks[cls])
                 && ExperienceForLevel(CurrentPlayer, level + 1, cls) > best) {
                 best = ExperienceForLevel(CurrentPlayer, level + 1, cls);
@@ -282,7 +274,7 @@ void TrainCharacter(void)
     if (!IsModifyingNewCharacter()) {
         /* the same with the level of each class */
         best = 0;
-        for (cls = 0; cls < NUM_CLASSES; cls++) {
+        for (cls = 0; cls < CLASS_COUNT; cls++) {
             level = CurrentPlayer->level[cls];
             if ((train_mask & ClassMasks[cls])
                 && ExperienceForLevel(CurrentPlayer, level + 1, cls) > best) {
@@ -316,7 +308,7 @@ void TrainCharacter(void)
         row = 4;
         PrintPlayerName(CurrentPlayer, 4, row, 0);
         PrintAt(StrLength(CurrentPlayer->name) + 4, row, 10, 0, MsgWillBecome);
-        for (cls = 0; cls < NUM_CLASSES; cls++) {
+        for (cls = 0; cls < CLASS_COUNT; cls++) {
             if (CurrentPlayer->level[cls] == 0 || !(ClassMasks[cls] & train_mask))
                 continue;
             row++;
@@ -339,7 +331,7 @@ void TrainCharacter(void)
     class_count = 0;
     old_mage_level = CurrentPlayer->level[CL_MAGE];
     CurrentPlayer->weapon_mask = 0;
-    for (cls = 0; cls < NUM_CLASSES; cls++) {
+    for (cls = 0; cls < CLASS_COUNT; cls++) {
         if (CurrentPlayer->level[cls] == 0)
             continue;
         class_count++;

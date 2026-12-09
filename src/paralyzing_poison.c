@@ -15,10 +15,7 @@ extern __far char MsgParalyzedByPoison[];  /* $23F9A */
 
 /* DamageType bits and the Player.creature_flags2 bits that resist them */
 #define DAMAGE_40               0x40
-#define CREATURE2_NO_POISON     0x10
 #define CREATURE2_NO_40         0x08
-
-#define SAVE_NEGATES            1       /* ApplySpellEffect: a save avoids it */
 
 /*
  * CheckDamageTypeImmunity   [$23efa]

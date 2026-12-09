@@ -17,10 +17,7 @@ extern __far char ArgDebug[];           /* $278AE argument that allows free trai
 extern __far char MsgTrainingOn[];      /* $278B3 */
 extern __far char MsgTrainingOff[];     /* $278BF */
 
-#define KEY_SOUND           0x13        /* ctrl-S */
-#define KEY_MUSIC           0x14        /* ctrl-T */
-#define CYCLE_NEXT          0x87        /* CyclePartyMember: next member */
-#define CYCLE_PREVIOUS      0x85
+#define CYCLE_PREVIOUS      0x87        /* CyclePartyMember: the previous member (KEYPAD(7)) */
 #define FORMER_CLASS_CAN_CHANGE 0x11    /* HumanFormerClass: may change class */
 #define GADGET_REDRAW       0x14
 
@@ -83,9 +80,9 @@ int32_t PartyMenuKeyHandler(int16_t gadget, int16_t key)
     if (key == KEY_UP_LEFT || key == KEY_DOWN_LEFT || key == KEY_UP || key == KEY_DOWN) {
         CouldChangeClass = can_change_class();
         if (key == KEY_UP_LEFT || key == KEY_UP)
-            key = CYCLE_NEXT;
-        else
             key = CYCLE_PREVIOUS;
+        else
+            key = KEY_NEXT2;
         CyclePartyMember(key);
         ShowPartyList(CurrentPlayer);
         /* the menu changes when the new member differs in that */

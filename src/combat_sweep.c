@@ -14,8 +14,7 @@
 extern __far char MsgSweeps[];          /* $1C624 */
 
 /* the i-th (1-based) combatant found by FindSweepTargets */
-#define SWEEP_INDEX(i)   (NearCombatants[(i) - 1])
-#define SWEEP_TARGET(i)  (Combatants.combatant[SWEEP_INDEX(i) - 1])
+#define SWEEP_TARGET(i)  (Combatants.combatant[NEAR_INDEX(i) - 1])
 
 /*
  * CombatSweep   [$1c4d2]
@@ -54,8 +53,8 @@ int8_t CombatSweep(Player *attacker, Player *target)
         weak = attacker->turn->sweep_attacks;
     PlayerMessage(attacker, MsgSweeps, 10, 1);
     if (SWEEP_TARGET(1) != target) {
-        SWEEP_INDEX(target_pos) = SWEEP_INDEX(1);
-        SWEEP_INDEX(1) = (uint8_t)CombatantIndex(target);
+        NEAR_INDEX(target_pos) = NEAR_INDEX(1);
+        NEAR_INDEX(1) = (uint8_t)CombatantIndex(target);
     }
     for (i = 1; i <= count; i++) {
         if (weak == 0 || SWEEP_TARGET(i)->highest_level != 0)

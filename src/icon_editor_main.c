@@ -32,10 +32,8 @@ extern __far char PartHeadText[];       /* $1D98E */
 extern __far char PartShieldText[];     /* $1D995 */
 extern __far char PartWeaponText[];     /* $1D99C */
 
-#define ICON_LARGE       2
 
 
-#define BUTTON_X         0x1f9e /* the column of buttons on the right */
 #define PART_X           0x1faa /* colour radio buttons */
 #define PART_LABEL_X     0x1fb2
 #define SLIDER_IMAGE     0x416

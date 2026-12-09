@@ -9,10 +9,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define MEMORIZED_SIZE   0x8d   /* entries in Player.memorized */
-#define SPELL_SELECTED   0x80
-#define SPELL_ID_MASK    0x7f
-
 extern __far char MsgCannotMemorize[];    /* $10ADA */
 extern __far char MsgCannotMemorize2[];   /* $10AF5, same text */
 

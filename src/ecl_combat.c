@@ -12,22 +12,14 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern __far char MsgPartyKilled[];     /* $2F47C */
 
 /* operands of the current command (index 1..) */
 #define OPERAND_VARIABLE   1
 
-#define CMP_EQUAL       0
-#define CMP_NOT_EQUAL   1
 #define OP_ON_GOTO      0x25            /* ON GOSUB is $26 */
-
-#define PressButtonText  TextPressToContinue
-
-/* encounter and view state */
-
-/* treasure */
-#define NO_ITEM            0xff         /* empty record / TREASURE: a random scroll */
 
 /* DAMAGE: bits of the first operand */
 #define DMG_SAVE_KIND      0x0f         /* kind of saving throw */

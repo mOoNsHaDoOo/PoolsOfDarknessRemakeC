@@ -11,6 +11,7 @@
  */
 #include <stdarg.h>
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_keys.h"
 
 #define MAX_WINDOW_DEPTH  4
@@ -21,21 +22,13 @@
 #define MESSAGE_COLUMNS   40
 #define MOUSE_BUTTONS     7         /* GetMouseClick: any button */
 
-#define KEY_BACKSPACE     8
 #define KEY_LF            10
-#define KEY_RETURN        13
-#define KEY_BACKQUOTE     '`'       /* cancels, as Esc */
 #define DEFAULT_MARK      1         /* byte after the NUL of a preset answer */
 
 /* note codes of the songs (NoteDuration) */
 #define WHOLE_NOTE        0x6900
 #define NOTE_DOTTED       0x08
 #define NOTE_TUPLET       0x30
-
-/* SAS/C built-in: the value a register holds at this point */
-extern long __builtin_getreg(int);
-#define getreg __builtin_getreg
-#define REG_D0 0
 
 #define INK(colours)      ((colours) & 0x0f)
 #define PAPER(colours)    (((colours) >> 4) & 0x0f)

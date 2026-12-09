@@ -8,6 +8,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern __far char LabelStatus[];        /* $30EC0 */
 extern __far char FmtYears[];           /* $30EC8 age */
@@ -28,9 +29,6 @@ extern __far char LabelCha[];           /* $30F17 */
 
 
 /* names (DATA) */
-
-#define RACE_HUMAN      5              /* only humans change class */
-#define CLASS_COUNT     7              /* Player.level[], CL_* */
 
 /* PrintItemName takes the owner as two words it does not read */
 #define OWNER_WORDS(pl)  (int16_t)((uint32_t)(pl) >> 16), (int16_t)(uint32_t)(pl)

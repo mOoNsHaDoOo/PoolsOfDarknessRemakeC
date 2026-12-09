@@ -8,7 +8,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define STATUS_ANIMATED  1      /* Player.status: animated dead */
 #define EF_POISON_16  0x16      /* effect $16, removed with the poison */
 
 extern __far char NoMsgWandMissiles[];  /* $421EC "" */

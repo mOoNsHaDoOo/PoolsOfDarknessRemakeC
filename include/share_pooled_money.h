@@ -7,10 +7,16 @@
 
 #define PLAYER_COINS(pl)  (((struct PlayerCoins *)&(pl)->platinum)->amount)
 
-/* kinds of coin: index of PlayerCoins.coin and of PooledMoney */
+/* the coins of kind n (platinum, gems, jewelry) of the character: the
+ * three words Player.platinum, gems, jewelry seen as one array (the
+ * original indexes them so, with whatever kind ParseCoinType gives) */
+#define COINS(pl, n)      (((struct PlayerCoins *)&(pl)->platinum)->amount[n])
+
+/* kinds of coin: index of PlayerCoins.amount and of PooledMoney */
 #define COIN_PLATINUM  0
 #define COIN_GEMS      1
 #define COIN_JEWELRY   2
+#define COIN_KINDS     3
 
 void PoolPartyMoney(void);
 int8_t CountPartyMembers(void);

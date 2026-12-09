@@ -6,6 +6,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 /* chooses the targets of a spell or special attack: kind, count, set to
  * non zero when a target was found */
@@ -15,11 +16,6 @@ extern __far char MsgReflectsIt2[];     /* $2660D */
 extern __far char MsgParalyzed[];       /* $2661A */
 
 #define PARALYZING_GAZE_AIM     0x0a    /* ChooseSpellTargetsHook: targets as for spell $0A */
-#define DMG_GAZE                0x10
-#define SAVE_VS_PETRIFY         1
-#define EF_GAZE_REFLECTABLE     0x3b    /* the gazer's gaze can be reflected */
-#define EF_REFLECTS_GAZE        0x48    /* the target reflects gazes */
-#define EF_MIND_PROTECTED       0x7e
 
 /* a missile from one creature to another on the combat map */
 static void gaze_missile(struct Player *from, struct Player *to)

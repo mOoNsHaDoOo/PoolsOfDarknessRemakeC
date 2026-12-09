@@ -9,10 +9,11 @@
 
 #include "pod_shared.h"
 
+#define MISSILE_FRAME    0x95   /* first frame of CombatIconPic for missiles */
+
 /* columns of missile frames (LoadMissileFrames) */
 #define MISSILE_RAY          0x13   /* rays, small spell missiles, breath, gazes */
 #define MISSILE_LIGHTNING    0x14   /* lightning; also some gazes */
-
 
 /* the local frame of RecalcStats ($29400, link a5,#-8): the parts of the
  * armour class (dexterity, shield, magic items, best ring, bracers,

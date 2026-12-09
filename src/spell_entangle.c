@@ -6,9 +6,9 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 #define SPELL_ENTANGLE  0x4e
-#define SAVE_VS_SPELL   4       /* index of Player.saving_throw */
 
 
 extern __far char MsgIsEntangled[];     /* $426CA */

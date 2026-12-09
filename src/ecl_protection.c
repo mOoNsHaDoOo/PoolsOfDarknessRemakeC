@@ -10,6 +10,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_keys.h"
+#include "pod_game.h"
 
 extern __far char PictureSuffix[];      /* $308C4 added to the name of a full picture */
 extern __far char NameTitle[];          /* $30912 file of the title pictures */
@@ -20,11 +21,7 @@ extern __far char NameTitle[];          /* $30912 file of the title pictures */
 #define SHOPS           11
 
 
-#define NO_ITEM            0xff
 #define IDENT_NAME_WORDS   0x07         /* Item.ident_flags: unidentified name words */
-
-#define KEY_SOUND          0x13         /* Ctrl-S */
-#define KEY_MUSIC          0x14         /* Ctrl-T */
 
 #define SOUND_EFFECT       0x80         /* $2C: bit 7 an effect, else a sound 2..14 */
 

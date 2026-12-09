@@ -3,6 +3,8 @@
 #ifndef POD_CHOOSE_COIN_TYPE_H
 #define POD_CHOOSE_COIN_TYPE_H
 
+#define COIN_COLUMN      18     /* the amounts end in this column */
+
 void ChooseCoinType(int16_t from_sheet);
 
 #endif

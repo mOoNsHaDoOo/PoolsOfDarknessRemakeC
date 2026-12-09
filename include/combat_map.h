@@ -7,9 +7,9 @@
 
 #include "pod_shared.h"
 
-#define MAP_WIDTH        50
-#define MAP_HEIGHT       25
 #define SHAPE_PARTS       6     /* cells of the largest shape */
+#define CELL_BODY        0x1f   /* terrain code of a dead body */
+#define IMPASSABLE       0xff   /* CombatTile.move_cost: cannot be crossed */
 
 /* clouds on the combat map (third output of ProbeCombatStep) */
 #define CLOUD_BLADE_BARRIER     0x1b
@@ -18,10 +18,6 @@
 #define CLOUD_1E                0x1e
 #define CLOUD_1F                0x1f
 #define CLOUD_1D6               0x20    /* 1d6 damage */
-
-
-
-
 
 /* one cell of a shape: offset from the combatant's position (dx < 0: none) */
 struct ShapeCellOffset {
@@ -33,8 +29,6 @@ struct ShapeCellOffset {
 struct Shape {
     struct ShapeCellOffset part[SHAPE_PARTS];
 };
-
-
 
 void InitHookNop(void);
 void SetDemoAborted(int16_t aborted);

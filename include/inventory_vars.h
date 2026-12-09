@@ -7,11 +7,6 @@
 
 #include "pod_shared.h"
 
-#define COIN_PLATINUM    0
-#define COIN_GEMS        1
-#define COIN_JEWELRY     2
-
-
 /* game state */
 extern uint8_t  GameMode;               /* $75B12 GM_* */
 extern struct Player *SheetPlayer;      /* $77AE4 character of the sheet shown */
@@ -63,6 +58,8 @@ extern uint8_t  IconPartPens[6];        /* $71EA6 colour of each of the six part
 
 /* character files */
 extern uint8_t  CharacterSource;        /* $77934 1 save disk, 2 import */
+#define SOURCE_SAVE_DISK 1
+#define SOURCE_IMPORT    2
 extern char    *ImportPath;             /* $74E2C directory of the characters to import */
 extern struct TextLine *CharNameDest;   /* $74E28 line the next name is read into */
 extern struct Player *LoadTarget;       /* $74E24 record a character is read into */

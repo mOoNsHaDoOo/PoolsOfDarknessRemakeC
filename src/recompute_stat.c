@@ -40,12 +40,6 @@ extern __far char MsgIsKilled4[];        /* $23AAC */
 #define CREATURE2_NO_DYING  0x08        /* Player.creature_flags2: no "dying"/"killed" text */
 #define STATUS_10           10
 
-/* DamageType bits */
-#define DMG_FIRE            0x01
-#define DMG_COLD            0x02
-#define DMG_ELECTRICITY     0x04
-#define DAMAGE_MAGICAL      8
-
 /* events (TriggerEvent) */
 #define EV_DAMAGE           6
 #define EV_KNOCKED_OUT      13
@@ -323,7 +317,7 @@ void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved)
         strcpy(text, MsgTakes1Point);
     else
         FormatTo(text, FmtTakesDamage, DamageAmount, MsgPointsOfDamage2);
-    switch (DamageType & ~DAMAGE_MAGICAL) {
+    switch (DamageType & ~DMG_MAGIC) {
     case DMG_FIRE:
         strcpy(text, FormatText(FmtFromFire, text));
         break;
@@ -334,7 +328,7 @@ void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved)
         strcpy(text, FormatText(FmtFromElectricity, text));
         break;
     default:
-        if ((DamageType & DAMAGE_MAGICAL) == DamageType)
+        if ((DamageType & DMG_MAGIC) == DamageType)
             strcpy(text, FormatText(FmtFromMagic, text));
         break;
     }

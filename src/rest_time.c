@@ -10,16 +10,13 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_game.h"
 
 extern __far char FmtTwoDigitsPadded[]; /* $12BC2 "0%d" */
 extern __far char FmtTwoDigits[];       /* $12BC6 "%d" */
 extern __far char MsgRestTime[];        /* $12CCC */
 extern __far char TextColon[];          /* $12CD7 ":" */
-
-/* SAS/C built-in: the value of a register (see PrintRestTime) */
-extern long __builtin_getreg(int);
-#define REG_A5  13
 
 extern uint16_t TimeUnitSizes[7];          /* $71DD2 size of each unit in the one below */
 

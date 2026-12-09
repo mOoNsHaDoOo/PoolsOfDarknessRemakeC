@@ -8,7 +8,6 @@
  */
 #include "pod.h"
 
-#define MUSIC_STACK_SIZE   0x300
 
 #define GPD_READEVENT      9        /* CMD_NONSTD + 0 */
 #define GPD_SETCTYPE       11
@@ -21,7 +20,6 @@
 
 #define IECODE_LBUTTON     0x68
 #define IECODE_LBUTTON_UP  0xe8
-
 
 extern struct IOStdRequest *GamePortRequest; /* $755D6 */
 extern struct JoyEvent JoyEvent;           /* $755C0 */

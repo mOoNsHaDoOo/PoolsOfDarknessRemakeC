@@ -12,9 +12,6 @@
 extern __far char MsgPartyGainsXp[];    /* $2FDA8 */
 extern __far char FmtMemberGainsXp[];   /* $2FDD4 the same for one member (%s: name) */
 
-#define CMP_EQUAL       0
-#define CMP_NOT_EQUAL   1
-
 /* PROGRAM n */
 #define PROGRAM_LOAD_GAME   0
 #define PROGRAM_FINALE      1

@@ -7,14 +7,13 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 #include "inventory_vars.h"
 
 
 /* messages of this module (code hunk) */
 extern __far char MsgTradeWithWhom[];    /* $3240A */
 extern __far char MsgOverloaded[];       /* $3241B */
-
-#define ITEM_CONTAINER   'I'    /* Item.type: a bundle of scrolls */
 
 /*
  * TradeItem   [$3237a]

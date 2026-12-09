@@ -13,8 +13,6 @@
 extern __far char FmtFrameLibrary[];     /* $2C378 "%s.tlb" */
 extern __far char FmtFrameGroup[];       /* $2C37F "%s%d" */
 
-#define READ_INTO_GROUP     0
-
 /*
  * LoadFrameLibrary   [$2c2f0]
  * Reads picture id of the library "name.tlb" on disk disk_char ('1'...)

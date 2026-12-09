@@ -8,19 +8,12 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
 
 #define SPELL_GAZE         0x7c   /* used by GazeAttack: no animation */
 #define MISSILE_BALL       0x20   /* missile frames of the big ball spells */
-#define MAP_WIDTH          50
-#define MAP_HEIGHT         25
 #define CONE_ROUND         0xff   /* FindConeTargets: a round area at the end */
-
-
-/* SAS/C builtin: value of a register (here: as the caller left it) */
-extern long __builtin_getreg(int);
-
-#define CombatViewChanged  TurnIsVisible     /* $75E25 */
 
 /* the cone's sides: offsets of the two side lines by direction */
 extern int8_t ConeSideAX[8], ConeSideAY[8];   /* $73180, $73188 */
@@ -253,7 +246,7 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
         int8_t pad_x, end_x;            /* the end of the line (x1, y1): at odd */
         int8_t pad_y, end_y;            /* addresses like the original's byte parameters */
     } f;
-    uint8_t last_dir = (uint8_t)__builtin_getreg(7);    /* D7: unset when no one is met */
+    uint8_t last_dir = (uint8_t)__builtin_getreg(REG_D7);    /* D7: unset when no one is met */
     uint8_t n, count, i, t;
     uint8_t travelled;
     uint8_t width;

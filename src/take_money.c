@@ -17,7 +17,6 @@ extern __far char FmtCoinLine3[];        /* $3C0BE "%s %s" */
 extern __far char FmtHowMany[];         /* $3C0C4 "%s%s%s" */
 extern __far char FmtHowMuch[];         /* $3C0CB "%s%s%s" */
 
-#define COIN_TYPES      3
 #define MENU_EXIT       1               /* answer of ListMenu: "Exit" */
 #define COLOUR_PROMPT   10
 
@@ -40,7 +39,7 @@ void TakeMoney(void)
         redraw = 1;
         list = NULL;
         selected = NULL;
-        for (type = 0; type < COIN_TYPES; type++) {
+        for (type = 0; type < COIN_KINDS; type++) {
             if (PooledMoney[type] <= 0)
                 continue;
             if (list == NULL) {
@@ -76,7 +75,7 @@ void TakeMoney(void)
             MenuFree(&first);
             ShopVisitFlag = 0;
             done = 1;
-            for (type = 0; type < COIN_TYPES; type++) {
+            for (type = 0; type < COIN_KINDS; type++) {
                 if (PooledMoney[type] > 0) {
                     ShopVisitFlag = 1;
                     done = 0;

@@ -10,6 +10,7 @@
  * include/sasc_strings.h.
  */
 #include "pod.h"
+#include "pod_amiga.h"
 
 extern struct PodBString *DefaultProgramName;   /* $73FB0 argv[0] when there is no CLI */
 extern int16_t CmdLineSize;                     /* $77FAC bytes allocated for CmdLineBuffer */
@@ -28,9 +29,6 @@ void FreeDiskObject(struct PodDiskObject *icon);
 #pragma libcall IconBase FreeDiskObject 5a 801
 char *FindToolType(char **tool_types, char *type_name);
 #pragma libcall IconBase FindToolType 60 9802
-
-#define BADDR(bptr)         ((void *)((uint32_t)(bptr) << 2))
-#define MODE_OLDFILE        1005
 
 /* the characters that separate two arguments */
 #define IS_BLANK(c)  ((c) == ' ' || (c) == '\t' || (c) == '\f' || (c) == '\r' || (c) == '\n')

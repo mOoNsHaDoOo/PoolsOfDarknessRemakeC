@@ -4,7 +4,6 @@
 #include "pod.h"
 #include "pod_amiga.h"
 
-#define MUSIC_STACK_SIZE   0x300
 
 
 extern __far char MusicTaskName[];          /* $54D60 */

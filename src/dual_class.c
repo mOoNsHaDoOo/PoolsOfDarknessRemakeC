@@ -13,7 +13,6 @@
 #include "pod_game.h"
 #include "pod_keys.h"
 
-#define CLASS_COUNT         7           /* CL_CLERIC .. CL_THIEF */
 #define CLASS_NONE          0x11        /* HumanFormerClass: never changed class */
 #define SPELL_COUNT         127         /* spells 1..126 */
 #define MAX_SPELL_LEVEL     29          /* rows of the spell progression tables */
@@ -23,7 +22,6 @@
 #define SAVE_KINDS          5
 #define THIEF_SKILLS        8
 #define DEX_SKILLS          5           /* skills with a dexterity adjustment */
-#define READIED_SLOTS       13
 #define NO_SPELLS           0xff        /* ClassSpellTable: the class casts no spells */
 
 /* Item.spell_slot[3] of a magic item: passive effect | $80 */

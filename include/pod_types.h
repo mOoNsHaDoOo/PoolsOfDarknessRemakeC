@@ -22,11 +22,6 @@ typedef void           *APTR;
 #define NULL ((void *)0)
 #endif
 
-#ifndef true
-#define true  1
-#define false 0
-#endif
-
 #endif
 
 /* a function returning LONG: used for function pointers */
