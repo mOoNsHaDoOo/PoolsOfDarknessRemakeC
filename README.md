@@ -70,7 +70,8 @@ Ogni modulo è `src/<nome>.c` scritto a mano: nomi veri per parametri e
 variabili, strutture, costanti con nome, commenti; l'interfaccia è in
 `include/<nome>.h`. Ogni variabile globale ha una sola dichiarazione, con
 un solo tipo: in `include/pod_vars.h` se la usano più moduli, nel suo `.c`
-se la usa un modulo solo (`tools/globals.py` lo controlla); le strutture
+se la usa un modulo solo (`tools/globals.py` lo controlla), e lo stesso
+vale per le costanti `#define` (`tools/macros.py`); le strutture
 usate da più moduli (mappa del combattimento, corpi, nubi, liste di
 bersagli, tabelle della creazione dei personaggi, ...) sono in
 `include/pod_shared.h`, i registri custom in `include/pod_custom.h`. I tipi interi sono quelli di `stdint.h`

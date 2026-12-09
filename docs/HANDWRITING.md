@@ -113,3 +113,15 @@ ha un solo tag; quando l'originale legge un record attraverso un altro
 (una lista di `Item` mostrata come lista di `TextLine`), il cast resta e
 la sovrapposizione è descritta una volta sola, vicino alla funzione che la
 usa.
+
+## Costanti
+
+Anche ogni costante `#define` ha una sola definizione e un solo significato
+in tutto il progetto: nel `.c` se la usa un modulo solo, altrimenti
+nell'header del modulo a cui appartiene o in un header comune
+(`pod_game.h` regole del gioco, `pod_keys.h` codici dei tasti,
+`pod_amiga.h` costanti di AmigaOS, `pod_regs.h` registri per `getreg`,
+`pod_shared.h` dimensioni dei record). Due concetti diversi non
+condividono un nome, anche se sono locali a file diversi.
+`python3 tools/macros.py` elenca le costanti definite più di una volta
+(`--conflicts`: quelle con valori diversi): deve non elencarne nessuna.

@@ -46,7 +46,8 @@ def generate():
           '# another header, run smake clean.',
           '',
           'SCOPTS = ' + SCOPTS,
-          'COMMON = include/pod.h include/pod_vars.h include/pod_shared.h include/pod_structs.h',
+          'COMMON = include/pod.h include/pod_vars.h include/pod_shared.h include/pod_structs.h \\',
+          '         include/pod_game.h include/pod_keys.h include/pod_amiga.h include/pod_regs.h',
           '']
     groups = [objs[i:i + GROUP] for i in range(0, len(objs), GROUP)]
     gnames = ['objs%02d' % i for i in range(len(groups))]

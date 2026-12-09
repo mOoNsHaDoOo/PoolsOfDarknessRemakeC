@@ -11,7 +11,8 @@
 # another header, run smake clean.
 
 SCOPTS = DATA=NEAR CODE=NEAR SHORTINTEGERS NOSTACKCHECK NOVERSION NOICONS IDIR=include
-COMMON = include/pod.h include/pod_vars.h include/pod_shared.h include/pod_structs.h
+COMMON = include/pod.h include/pod_vars.h include/pod_shared.h include/pod_structs.h \
+         include/pod_game.h include/pod_keys.h include/pod_amiga.h include/pod_regs.h
 
 all: pod
 
