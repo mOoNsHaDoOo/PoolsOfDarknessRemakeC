@@ -21,7 +21,6 @@
 #define RACE_HUMAN       5
 
 #define NUM_CLASSES      7     /* Player.level[], CL_* */
-#define NO_CLASS         0x11  /* HumanFormerClass / HumanCurrentClass: none */
 #define MAX_TABLE_LEVEL  12    /* levels 0..11 are in the experience table */
 #define MAX_LEVEL        40    /* no class trains beyond level 40 */
 

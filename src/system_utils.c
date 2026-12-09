@@ -14,7 +14,7 @@
 #include "pod_vars.h"
 
 #define TICKS_PER_UNIT   7        /* WaitTicks / WaitInputOrTicks units */
-#define KEY_QUIT         'q'      /* in the error box: quit the game */
+#define KEY_ERROR_QUIT   'q'      /* in the error box: quit the game */
 #define COLOUR_WHITE     0x0f
 #define COLOUR_ERROR     0xf0     /* error text: colour 0 on 15 */
 
@@ -350,7 +350,7 @@ void ShowError(char *format, ...)
     FlushInput();
     while (!InputPending())
         ;
-    if (KeyPressed() && GetKey() == KEY_QUIT) {
+    if (KeyPressed() && GetKey() == KEY_ERROR_QUIT) {
         ShutdownSystem();
         RunExitHandlers(1);
     }

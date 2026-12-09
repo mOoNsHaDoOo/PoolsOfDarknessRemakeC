@@ -135,9 +135,9 @@ void CharacterViewMenu(uint8_t *done)
 }
 
 /* one of the three scroll spells is marked to be scribed */
-#define MARKED(it)  (((it)->spell_slot[1] & SPELL_SELECTED) || \
-                     ((it)->spell_slot[2] & SPELL_SELECTED) || \
-                     ((it)->spell_slot[3] & SPELL_SELECTED))
+#define SCROLL_MARKED(it)  (((it)->spell_slot[1] & SPELL_SELECTED) || \
+                            ((it)->spell_slot[2] & SPELL_SELECTED) || \
+                            ((it)->spell_slot[3] & SPELL_SELECTED))
 
 /* "<name> was going to scribe from ..." on row 21, then yes or no */
 static int8_t ask_lose(char *message, char *question)
@@ -166,7 +166,7 @@ int8_t AskLoseScrollSpells(struct Item *item)
         ShowStatus(MsgMustBeUnreadied);
     } else if (!ItemHoldsSpells(item)) {
         allowed = 1;
-    } else if (MARKED(item)) {
+    } else if (SCROLL_MARKED(item)) {
         if (ask_lose(MsgScribeFromScroll, MsgOkToLoseIt))
             allowed = 1;
     } else if (item->type == ITEM_CONTAINER) {
@@ -177,7 +177,7 @@ int8_t AskLoseScrollSpells(struct Item *item)
                 allowed = 1;
                 break;
             }
-            if (MARKED(item)) {         /* sic: item, not inside */
+            if (SCROLL_MARKED(item)) {         /* sic: item, not inside */
                 if (ask_lose(MsgScribeFromBundle, MsgOkToLoseIt2))
                     allowed = 0;
                 break;

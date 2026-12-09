@@ -31,7 +31,7 @@ extern __far char MsgGadgetNoMemory[];  /* $58756 */
 
 #define SAMPLE_BUFFER_SIZE  0x3000
 #define SAMPLE_VOLUME       0x2d
-#define PAL_CLOCK           3579545L    /* audio clock: period = clock / rate */
+#define SAMPLE_CLOCK        3579545L    /* NTSC colour clock (also on PAL): period = clock / rate */
 #define MEMF_CHIP_PUBLIC    3
 
 #define DEFAULT_PICTURE     14          /* button picture when image is 0 */
@@ -161,7 +161,7 @@ void PlaySample(void *sample)
 
     rate = s->rate;
     length = s->length;
-    period = ((int32_t)rate / 2 + PAL_CLOCK) / (int32_t)rate;    /* rounded */
+    period = ((int32_t)rate / 2 + SAMPLE_CLOCK) / (int32_t)rate;    /* rounded */
     if (SamplePlaying) {
         WaitIO(AudioChannelRequests[0].request);
         WaitIO(AudioChannelRequests[1].request);

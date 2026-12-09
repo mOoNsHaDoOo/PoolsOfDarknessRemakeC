@@ -18,19 +18,16 @@ extern uint8_t MonsterTurnScratch;       /* $76966 cleared at the start of the t
 extern __far char MsgMagicOn[];         /* $17468 */
 extern __far char MsgMagicOff[];        /* $17471 */
 
-/* n-th (1-based) combatant found close by CombatantsNear */
-#define NEAR_COMBATANT(n)  COMBATANT(NearCombatants[(n) - 1])
-
 #define INIT_TURN_OVER     20   /* CombatTurn.initiative: the turn is given up */
 #define NO_DIRECTION       8    /* LastMoveDirection: no step made yet */
-#define MAX_TRIES          20   /* rounds of the loop before giving up */
+#define MAX_AI_ROUNDS      20   /* rounds of the loop before giving up */
 #define STATUS_ANIMATED_   1    /* Player.status 1 (does not get the controls back) */
 
 #define KEY_RETURN         '\r'
 #define KEY_CTRL_X         0x18
 #define KEY_SPACE          ' '
 
-#define EVENT_TURN_START   0x0e /* TriggerEvent: a combatant starts its turn */
+#define EVENT_AI_TURN      0x0e /* TriggerEvent: an automatic turn starts (breath weapons, ...) */
 
 /*
  * MonsterTurn   [$16f84]
@@ -57,7 +54,7 @@ int8_t MonsterTurn(struct Player *mon)
     tries = 0;
     going = 1;
     done = 0;
-    TriggerEvent(EVENT_TURN_START, &mon);
+    TriggerEvent(EVENT_AI_TURN, &mon);
     if (mon->combat_side == 0 && BandageDying(1))
         mon->turn->initiative = 0;      /* a party member bandaged a friend */
     if (mon->turn->initiative == 0)
@@ -76,7 +73,7 @@ int8_t MonsterTurn(struct Player *mon)
         if (done || !going)
             continue;
 
-        if (++tries > MAX_TRIES) {
+        if (++tries > MAX_AI_ROUNDS) {
             done = 1;
             going = !MonsterEndTurn(mon);
         }

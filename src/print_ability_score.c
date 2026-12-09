@@ -15,7 +15,7 @@ extern __far char FmtParentheses[];     /* $31495 "(%s)" */
 extern __far char MarkChanged[];        /* $3149A "*" (in the next module) */
 extern __far char MarkUnchanged[];      /* $3149C " " */
 
-#define FIRST_ROW   9
+#define ABILITY_ROW 9                   /* screen row of the first ability score */
 
 /*
  * PrintAbilityScore   [$312d2]
@@ -30,10 +30,10 @@ void PrintAbilityScore(int16_t ability, int16_t highlight)
     struct Player *pl;
     char text[41];
 
-    ClearTextArea(column, ab + FIRST_ROW, 11, ab + FIRST_ROW);
+    ClearTextArea(column, ab + ABILITY_ROW, 11, ab + ABILITY_ROW);
     if (CurrentPlayer->ability[ab].current < 10)
         column++;                       /* one digit: right-aligned */
-    PrintAt(column, ab + FIRST_ROW, colour, 0, ByteToText(CurrentPlayer->ability[ab].current));
+    PrintAt(column, ab + ABILITY_ROW, colour, 0, ByteToText(CurrentPlayer->ability[ab].current));
 
     pl = CurrentPlayer;
     if (ab == AB_STR && pl->ability[AB_STR].current == 18 && pl->exc_strength > 0) {
@@ -42,14 +42,14 @@ void PrintAbilityScore(int16_t ability, int16_t highlight)
             strcpy(text, FormatText(FmtLeadingZero, text));
         if (CurrentPlayer->exc_strength == 100)
             strcpy(text, ExcStrength100);
-        PrintAt(7, FIRST_ROW, colour, 0, FormatText(FmtParentheses, text));
+        PrintAt(7, ABILITY_ROW, colour, 0, FormatText(FmtParentheses, text));
     }
 
     pl = CurrentPlayer;
     score = &pl->ability[ab];
     if (score->current == score->base &&
         (ab != AB_STR || pl->exc_strength_base == pl->exc_strength))
-        PrintAt(12, ab + FIRST_ROW, colour, 0, MarkUnchanged);
+        PrintAt(12, ab + ABILITY_ROW, colour, 0, MarkUnchanged);
     else
-        PrintAt(12, ab + FIRST_ROW, colour, 0, MarkChanged);
+        PrintAt(12, ab + ABILITY_ROW, colour, 0, MarkChanged);
 }

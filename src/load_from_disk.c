@@ -9,7 +9,7 @@
 
 #define DISK_SAVE        'S'
 #define SAVE_DISK_SLOT   4
-#define KEY_QUIT         'Q'
+#define KEY_DISK_QUIT    'Q'      /* the disk request: quit the game */
 #define KEY_CANCEL       'C'
 #define KEY_WHICH_FILE   '?'
 
@@ -39,7 +39,7 @@ void LoadFromDisk(int16_t disk, char *name, int16_t mode, FileCallback callback)
         else
             FlushInput();
         AskForDisk(0, 0, 0);
-        if (key == KEY_QUIT) {
+        if (key == KEY_DISK_QUIT) {
             ShutdownSystem();
             RunExitHandlers(1);
         } else if (key == KEY_CANCEL) {

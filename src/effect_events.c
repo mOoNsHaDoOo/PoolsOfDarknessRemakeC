@@ -16,7 +16,6 @@
 #define ITEM_SCROLL         0x27
 #define LAST_SPELL_ID       0x7e
 
-#define STATUS_GONE         8           /* disintegrated, dispelled */
 
 #define SEARCH_RADIUS       1           /* squares searched around a member */
 #define PRAYER_RADIUS       6
@@ -469,14 +468,6 @@ void TriggerEvent(int16_t event, Player **target)
     }
 }
 
-/* clouds on the combat map (ProbeCombatStep) */
-#define CLOUD_BLADE_BARRIER     0x1b
-#define CLOUD_CLOUDKILL         0x1c
-#define CLOUD_STINKING          0x1d
-#define CLOUD_1E                0x1e
-#define CLOUD_1F                0x1f
-#define CLOUD_1D6               0x20
-
 /* spells whose effects the clouds give (SpellNames) */
 #define SP_STINKING_CLOUD       0x22
 #define SP_CLOUD_KILL           0x5b
@@ -486,7 +477,6 @@ void TriggerEvent(int16_t event, Player **target)
 #define CREATURE2_NO_NAUSEA     0x18    /* ... nor by a stinking cloud */
 
 #define DAMAGE_MAGICAL          0x08    /* DamageType bits */
-#define DAMAGE_POISON           0x80
 
 
 extern __far char MsgStartsToCough[];   /* $22C62 */
@@ -573,7 +563,7 @@ void CheckCombatantInCloud(Player *pl, int16_t save_allowed, int16_t no_stinking
                 poisoned_to_death(pl, MsgIsPoisoned3, MsgIsKilled3);
             break;
         default:
-            DamageType = DAMAGE_POISON | DAMAGE_MAGICAL;
+            DamageType = DMG_POISON | DAMAGE_MAGICAL;
             DamagePlayer(pl, RollDamageDice(1, 10), 0, 0);
             break;
         }

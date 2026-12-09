@@ -4,6 +4,8 @@
 #ifndef POD_DRAW_COMBAT_ICON_H
 #define POD_DRAW_COMBAT_ICON_H
 
+#define ICON_SLOTS       0x25   /* CombatIconPic: entries per icon frame */
+
 void DrawCombatIcon(int16_t col, int16_t row, int16_t facing, int16_t frame, int16_t slot);
 void FreeCombatTileset(void);
 void DrawCombatIconStub(void);

@@ -6,9 +6,8 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-#define NO_CLASS        17      /* restoration: no drained class found */
-#define STATUS_GONE     8       /* Player.status given by destruction */
 #define CREATURE2_UNDESTROYABLE 0x08 /* Player.creature_flags2 */
 #define EVENT_ATTACKED  9       /* TriggerEvent: the target is attacked */
 #define NUM_CLASSES     7

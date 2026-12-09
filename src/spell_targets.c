@@ -18,8 +18,8 @@
 #define MAX_ITEM_SPELLS  0x33   /* entries of SpellMenuItems */
 #define RANGE_TOUCH      0xff   /* SpellInfo.range_base of the touch spells */
 
-/* the character knows spell n */
-#define KNOWS(pl, n)  ((int8_t)(pl)->known_spells[((n) - 1) >> 3] & BitMasks[((n) - 1) & 7])
+/* the character knows spell n (as KNOWS in camp_fix.c, the byte read signed) */
+#define KNOWS_SIGNED(pl, n)  ((int8_t)(pl)->known_spells[((n) - 1) >> 3] & BitMasks[((n) - 1) & 7])
 
 extern uint8_t ItemSpellCount;             /* $77D77 entries of SpellMenuItems */
 #define SpellItem  ScrollBeingRead             /* $77A3E item whose spells are listed / used */
@@ -177,7 +177,7 @@ int8_t BuildSpellList(int16_t kind)
         break;
     case LIST_KNOWN:
         for (i = 1; i <= LAST_SPELL; i++) {
-            if (KNOWS(pl, i) &&
+            if (KNOWS_SIGNED(pl, i) &&
                 pl->spells_per_level[(int8_t)SpellTable[i].spell_class * 9 +
                                      (SpellTable[i].spell_level - 1)] != 0 &&
                 CanUseSpellClass(pl, i, 0))

@@ -13,13 +13,6 @@ extern __far char RerollText[];         /* $1E799 */
 extern __far char RollModifyText[];     /* $1E7A6 */
 extern __far char RollExitText[];       /* $1E7AD */
 
-/* AddUiGadget takes a list of words and pointers, ended by 0 */
-#define ADD_GADGETS      ((void (*)(int16_t, ...))AddUiGadget)
-#define G_BUTTON         1      /* x, y, label */
-#define G_SET_FLAG(n)    (0x10 + (n))
-#define G_HOTKEY         0x20
-#define G_HOTKEY2        0x21
-#define G_HEIGHT         0x24
 #define BUTTON_X         0x1f9e
 
 /*
@@ -31,7 +24,7 @@ int16_t AskRollScoresChoice(void)
 {
     InvalidateMenuBar();
     BeginGadgets();
-    ADD_GADGETS(G_BUTTON, BUTTON_X, 0x1f94, RollDoneText, G_SET_FLAG(4),
+    AddUiGadget(G_BUTTON, BUTTON_X, 0x1f94, RollDoneText, G_SET_FLAG(4),
                     G_HOTKEY, 'D', G_HEIGHT, 4, G_SET_FLAG(5),
                 G_BUTTON, BUTTON_X, 0x1f44, RerollText, G_SET_FLAG(4),
                     G_HOTKEY, 'R', G_HEIGHT, 12, G_SET_FLAG(5),

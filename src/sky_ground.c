@@ -12,7 +12,6 @@
 #include "pod_game.h"
 #include "pod_keys.h"
 
-#define STATUS_GONE             8
 #define SPELL_RESURRECTION      0x69
 #define EF_POISON_DAMAGE        0x16
 

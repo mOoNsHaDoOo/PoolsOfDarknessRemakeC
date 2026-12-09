@@ -10,6 +10,7 @@
  * Custom chip registers are accessed with the sizes of the original.
  */
 #include "pod.h"
+#include "pod_amiga.h"
 #include "pod_vars.h"
 
 /* minterms (BLTCON0: channels used and logic function) */
@@ -26,7 +27,6 @@
 #define DMAF_BLTNZERO       0x2000  /* DMACONR: the result was zero */
 #define DMAB_BLTDONE_HI     0x40    /* the same, in the high byte */
 
-#define MEMF_PUBLIC_CLEAR   0x10003L
 #define MUSIC_TICK_MICROS   10000   /* the music task wakes 100 times a second */
 
 /* the blitter registers prepared for BlitStart */
@@ -385,7 +385,7 @@ void InitMusicTimer(void)
 {
     CallSavingA4();
     MusicTimerRequest = AllocMem(sizeof(struct TimeRequest),
-                                                       MEMF_PUBLIC_CLEAR);
+                                 MEMF_PUBLIC_CHIP_CLEAR);
     MusicTimerRequest->node_type = NT_MESSAGE;
     MusicTimerRequest->node_pri = 0;
     MusicTimerRequest->reply_port = CreatePort(NULL, 0);

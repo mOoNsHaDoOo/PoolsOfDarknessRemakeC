@@ -9,6 +9,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_keys.h"
 
 extern uint8_t MenuTrainEnabled;  /* $73289 the "Train" entry of the party menu */
 extern int8_t  CouldChangeClass;  /* $7792D the member before the key could change class */
@@ -18,10 +19,6 @@ extern __far char MsgTrainingOff[];     /* $278BF */
 
 #define KEY_SOUND           0x13        /* ctrl-S */
 #define KEY_MUSIC           0x14        /* ctrl-T */
-#define KEY_UP              0x104       /* keys that move to another member */
-#define KEY_LEFT            0x105
-#define KEY_DOWN            0x107
-#define KEY_RIGHT           0x108
 #define CYCLE_NEXT          0x87        /* CyclePartyMember: next member */
 #define CYCLE_PREVIOUS      0x85
 #define FORMER_CLASS_CAN_CHANGE 0x11    /* HumanFormerClass: may change class */
@@ -83,9 +80,9 @@ int32_t PartyMenuKeyHandler(int16_t gadget, int16_t key)
         return 1;
     }
 
-    if (key == KEY_DOWN || key == KEY_LEFT || key == KEY_RIGHT || key == KEY_UP) {
+    if (key == KEY_UP_LEFT || key == KEY_DOWN_LEFT || key == KEY_UP || key == KEY_DOWN) {
         CouldChangeClass = can_change_class();
-        if (key == KEY_DOWN || key == KEY_RIGHT)
+        if (key == KEY_UP_LEFT || key == KEY_UP)
             key = CYCLE_NEXT;
         else
             key = CYCLE_PREVIOUS;

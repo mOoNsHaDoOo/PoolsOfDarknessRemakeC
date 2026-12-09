@@ -21,6 +21,7 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_amiga.h"
 #include "pod_custom.h"
 
 extern struct SndPatch SndInstruments[64];      /* $73FB8 */
@@ -67,7 +68,6 @@ void SndBeginIO(struct PodIOAudio *request);
 #define CIAA_PRA        (*(volatile uint8_t *)0xbfe001)
 #define CIAF_LED        0x02    /* off: audio filter on */
 
-#define CMD_READ        2
 #define CMD_WRITE       3
 #define CMD_FLUSH       8
 #define ADCMD_PERVOL    12

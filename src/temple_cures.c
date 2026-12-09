@@ -11,7 +11,6 @@
 #include "pod_game.h"
 
 #define STATUS_ANIMATED     1
-#define STATUS_GONE         8
 #define SPELL_RAISE_DEAD    0x4b
 #define EF_POISON_DAMAGE    0x16    /* the effect removed with the poison */
 

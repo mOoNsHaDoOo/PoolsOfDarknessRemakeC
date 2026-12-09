@@ -9,7 +9,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-#define ICON_SLOTS     8
+#define PARTY_ICON_SLOTS 8       /* combat icon slots of the party members */
 #define NO_ICON_SLOT   0xff
 #define CONTROL_NPC    0x80
 #define VAULT_NONE     'Z'       /* VaultSlot: no vault (imported party) */
@@ -26,7 +26,7 @@ extern __far char FmtVaultFile[];        /* $37484 name of a vault file */
 void AddToParty(Player *pl)
 {
     Player *p;
-    int8_t used[ICON_SLOTS];
+    int8_t used[PARTY_ICON_SLOTS];
 
     pl->icon_slot = NO_ICON_SLOT;
     if (PartyList == NULL) {
@@ -38,13 +38,13 @@ void AddToParty(Player *pl)
     }
     CurrentPlayer = pl;
 
-    SetMem(used, ICON_SLOTS, 0);
+    SetMem(used, PARTY_ICON_SLOTS, 0);
     for (p = PartyList; p != NULL; p = p->next) {
-        if (p->icon_slot < ICON_SLOTS)
+        if (p->icon_slot < PARTY_ICON_SLOTS)
             used[p->icon_slot] = 1;
     }
     CurrentPlayer->icon_slot = 0;
-    while (CurrentPlayer->icon_slot < ICON_SLOTS && used[CurrentPlayer->icon_slot])
+    while (CurrentPlayer->icon_slot < PARTY_ICON_SLOTS && used[CurrentPlayer->icon_slot])
         CurrentPlayer->icon_slot++;
 
     GameVars->party_count++;

@@ -21,7 +21,6 @@ extern __far char MsgCannotTargetSelf[];  /* $19D16 */
 extern __far char MsgAlreadyTargeted2[];  /* $19D2D, same text */
 
 #define AREA_FOUND(i)        COMBATANT(AreaFound[(i) - 1].combatant)   /* i-th (1-based) in the area */
-#define NEAR_COMBATANT(n)    COMBATANT(NearCombatants[(n) - 1])
 #define BLOWS_HIT(a)         BlowsHit[a]
 #define BLOWS_TRIED(a)       BlowsTried[a]
 

@@ -11,9 +11,6 @@
  */
 #include "pod.h"
 
-#define NO_GROUP         0xff
-
-
 extern __far char FmtInvalidGroup[];            /* $50EBA */
 extern __far char FmtGroupInUse[];              /* $50ECD */
 extern __far char MsgTooManyGroups[];           /* $50EE6 */

@@ -43,19 +43,19 @@ extern char *TextMournersBody;            /* $737FA several witnesses: after the
 #define LAST_COMBAT_ICON  0x98
 
 /* the text box of the death of old age */
-#define BOX_LEFT    0x17
-#define BOX_TOP     14
-#define BOX_RIGHT   0x26
-#define BOX_BOTTOM  0x15
+#define AGE_BOX_LEFT    0x17
+#define AGE_BOX_TOP     14
+#define AGE_BOX_RIGHT   0x26
+#define AGE_BOX_BOTTOM  0x15
 
 static void clear_box(void)
 {
-    ClearTextArea(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM);
+    ClearTextArea(AGE_BOX_LEFT, AGE_BOX_TOP, AGE_BOX_RIGHT, AGE_BOX_BOTTOM);
 }
 
 static void show_box(int16_t color, char *text)
 {
-    PrintTextBox(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM, color, 0, 1, text);
+    PrintTextBox(AGE_BOX_LEFT, AGE_BOX_TOP, AGE_BOX_RIGHT, AGE_BOX_BOTTOM, color, 0, 1, text);
     ShowMessageAndWait(10, 0, TextPressToContinue);
 }
 

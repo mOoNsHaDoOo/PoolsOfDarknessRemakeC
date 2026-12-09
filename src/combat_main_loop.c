@@ -25,7 +25,7 @@ extern char *TextMagicOff;                /* $733FA status: magic off */
 
 
 /* events of TriggerEvent */
-#define EVENT_TURN_START     7
+#define EVENT_CAN_ACT        7    /* TriggerEvent: the turn starts: can he act (held, asleep...) */
 #define EVENT_TURN_BEGUN     0xf
 #define EVENT_NO_SPELL       0x15
 #define EVENT_COMBAT_START   0x18
@@ -174,7 +174,7 @@ void CombatantTurn(struct Player *pl)
     pl->turn->attacks_received = 0;
     pl->turn->off_facing_sum = 0;
     pl->turn->guarding = 0;
-    TriggerEvent(EVENT_TURN_START, &pl);
+    TriggerEvent(EVENT_CAN_ACT, &pl);
     if (pl->turn->initiative <= 0)
         return;
     if (pl->turn->initiative == INITIATIVE_QUICK)

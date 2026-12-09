@@ -29,7 +29,7 @@
 
 /* MenuMode: which menu is waiting (set by the menu functions) */
 #define MODE_CHOOSE_CHAR 7         /* choosing a member (ChosenPlayer) */
-#define MODE_MODIFY      8
+#define MODE_UNUSED_8    8         /* never set (the modify menu sets 10) */
 #define MODE_PARTY       9
 #define MODE_TREASURE    0x0c
 #define MODE_PARTY_ORDER 0x0d
@@ -431,8 +431,9 @@ void InvalidateMenuBar(void)
  * PrepareMenuBar   [$38a84]
  * Builds the bar from hotkey_text (the words with their hot keys) and the
  * prompt: draws it again only when the words or the prompt changed (or
- * someone invalidated it); in the modify menu an unchanged bar is not
- * drawn again even when invalidated.  words[] receives the words; the
+ * someone invalidated it); in menu mode 8 an unchanged bar is not drawn
+ * again even when invalidated (no menu sets that mode: the modify menu,
+ * meant here, sets 10, sic).  words[] receives the words; the
  * byte *all_keys picks the key filter.  Returns the number of words.
  */
 int16_t PrepareMenuBar(char *hotkey_text, char **words, char *prompt, uint8_t *all_keys)
@@ -443,7 +444,7 @@ int16_t PrepareMenuBar(char *hotkey_text, char **words, char *prompt, uint8_t *a
     if (CompareStrings(PrevMenuBarText, MenuBarText) != 0 ||
         CompareStrings(PrevMenuPrompt, prompt) != 0)
         MenuBarDirty = 1;
-    else if (MenuMode == MODE_MODIFY)
+    else if (MenuMode == MODE_UNUSED_8)
         MenuBarDirty = 0;
     strcpy(MenuWordBuffer, MenuBarText);
     strcpy(PrevMenuBarText, MenuBarText);

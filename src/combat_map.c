@@ -51,7 +51,6 @@
 #define ICON_FALLING     0x18
 
 #define SOUND_FALL        6
-#define STATUS_GONE       8   /* Player.status: left the combat for good */
 
 extern uint8_t DemoAbortedFlag;           /* $7502A */
 

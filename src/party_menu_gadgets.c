@@ -10,10 +10,6 @@
 #include "pod_vars.h"
 
 extern int16_t  LastPartyMenuChoice;  /* $74A20 the last button chosen */
-/* AddUiGadget takes a list of gadgets, ended by 0 (its prototype only
- * shows the first argument) */
-typedef void (*AddUiGadgetsFn)(int16_t kind, ...);
-#define ADD_GADGETS ((AddUiGadgetsFn)AddUiGadget)
 
 extern __far char MenuCreateCharacter[];        /* $27B78 */
 extern __far char MenuDeleteCharacter[];        /* $27B89 */
@@ -28,8 +24,6 @@ extern __far char MenuSaveCurrentGame[];        /* $27C0C */
 extern __far char MenuBeginAdventuring[];       /* $27C1E */
 extern __far char MenuExitFromGame[];           /* $27C30 */
 
-#define GADGET_BUTTON       1
-#define GADGET_KEY_HANDLER  7
 #define CHOICE_VIEW         5       /* the party list clicked twice: view */
 #define GADGET_ENABLE       0x18
 #define GADGET_DISABLE      0x10
@@ -37,7 +31,7 @@ extern __far char MenuExitFromGame[];           /* $27C30 */
 
 /* the rest of the arguments of a button: style and colours */
 #define BUTTON(x, y, label, key) \
-    GADGET_BUTTON, x, y, label, 0x20, key, 0x24, 0x12, 0x14, 0x15
+    G_BUTTON, x, y, label, G_HOTKEY, key, G_HEIGHT, 0x12, G_SET_FLAG(4), G_SET_FLAG(5)
 
 /*
  * PartyMenuGadgets   [$278cc]
@@ -51,19 +45,19 @@ int16_t PartyMenuGadgets(void)
 
     InvalidateMenuBar();
     BeginGadgets();
-    ADD_GADGETS(BUTTON(0x1f7b, 0x1f94, MenuCreateCharacter, 'C'),
+    AddUiGadget(BUTTON(0x1f7b, 0x1f94, MenuCreateCharacter, 'C'),
                 BUTTON(0x1f82, 0x1f94, MenuDeleteCharacter, 'D'),
                 BUTTON(0x1f89, 0x1f44, MenuModifyCharacter, 'M'),
                 BUTTON(0x1f90, 0x1f44, MenuTrainCharacter, 'T'), 0);
-    ADD_GADGETS(BUTTON(0x1f97, 0x1f44, MenuHumanChangeClass, 'H'),
+    AddUiGadget(BUTTON(0x1f97, 0x1f44, MenuHumanChangeClass, 'H'),
                 BUTTON(0x1f9e, 0x1f44, MenuViewCharacter, 'V'),
                 BUTTON(0x1f7b, 0x1f44, MenuAddCharacter, 'A'),
                 BUTTON(0x1f82, 0x1f44, MenuRemoveCharacter, 'R'), 0);
-    ADD_GADGETS(BUTTON(0x1f89, 0x1f94, MenuLoadSavedGame, 'L'),
+    AddUiGadget(BUTTON(0x1f89, 0x1f94, MenuLoadSavedGame, 'L'),
                 BUTTON(0x1f90, 0x1f94, MenuSaveCurrentGame, 'S'),
                 BUTTON(0x1f97, 0x1f94, MenuBeginAdventuring, 'B'),
                 BUTTON(0x1f9e, 0x1f94, MenuExitFromGame, 'E'), 0);
-    ADD_GADGETS(GADGET_KEY_HANDLER, PartyMenuKeyHandler, 0x14, 0);
+    AddUiGadget(G_KEY_HANDLER, PartyMenuKeyHandler, G_SET_FLAG(4), 0);
     PartyListX = 0x1f50;
     PartyListY = 0x1f44;
     SetMenuMode(MENU_MODE_PARTY);

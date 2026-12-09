@@ -8,7 +8,7 @@
 #include "pod_vars.h"
 
 #define MAX_USES           3
-#define DAMAGE_POISON      0x20   /* DamageType */
+#define DMG_BREATH_POISON  0x20   /* DamageType: dragon breath only (no poison bit) */
 #define SAVE_VS_BREATH     3
 #define MISSILE_BREATH     0x13
 
@@ -38,7 +38,7 @@ void BreathPoison(struct Player *monster, struct Effect *breath)
         if (chosen) {
             FindConeTargets(x, y, TargetX, TargetY, 0xff, 3);
             if (SpellTargetCount != 0) {
-                DamageType = DAMAGE_POISON;
+                DamageType = DMG_BREATH_POISON;
                 PlayerMessage(monster, MsgBreathesPoison, 10, 1);
                 dir = DirectionToward(monster, FirstSpellTarget);
                 ShowCombatantPanel(monster);

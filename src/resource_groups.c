@@ -13,7 +13,7 @@
  */
 #include "pod.h"
 
-#define NO_GROUP         (-1)
+#define NO_GROUP         (-1)   /* ResourceIndex: not loaded */
 #define SEEK_FROM_START  0
 #define SEEK_FROM_HERE   1
 #define SEEK_FROM_END    2

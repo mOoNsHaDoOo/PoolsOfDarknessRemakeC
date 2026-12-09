@@ -12,18 +12,6 @@
 
 extern __far char MsgTooManyGadgets[];  /* $589A0 */
 
-/* AddUiGadget tags (the others are the GMSG_ set messages, with the same
- * arguments; GMSG_CLASS and GMSG_HANDLER are not accepted) */
-#define TAG_END          0
-#define TAG_BUTTON       1              /* x, y, text */
-#define TAG_RADIO_GROUP  2              /* number of buttons */
-#define TAG_RADIO        3              /* x, y, text */
-#define TAG_CHECK_BOX    4              /* x, y, text */
-#define TAG_AREA         5              /* x, y, width, height */
-#define TAG_LABEL        6              /* x, y, text */
-#define TAG_HOTKEY       7              /* callback */
-#define TAG_CUSTOM       8              /* handler */
-
 /*
  * MainHookNop   [$58776]
  */
@@ -72,11 +60,11 @@ void AddUiGadget(int16_t kind, ...)
     va_start(ap, kind);
     for (;; kind = va_arg(ap, int16_t)) {
         switch (kind) {
-        case TAG_END:
+        case G_END:
             va_end(ap);
             return;
-        case TAG_BUTTON: case TAG_RADIO_GROUP: case TAG_RADIO: case TAG_CHECK_BOX:
-        case TAG_AREA: case TAG_LABEL: case TAG_HOTKEY: case TAG_CUSTOM:
+        case G_BUTTON: case G_RADIO_GROUP: case G_RADIO: case G_CHECK_BOX:
+        case G_AREA: case G_LABEL: case G_KEY_HANDLER: case G_CUSTOM:
             if (GadgetCount >= MaxGadgets) {
                 ShowError(MsgTooManyGadgets, GadgetCount, MaxGadgets);
                 va_end(ap);
@@ -85,19 +73,19 @@ void AddUiGadget(int16_t kind, ...)
             GadgetCount++;
             g++;
             SetMem(g, sizeof(Gadget), 0);
-            if (kind == TAG_CUSTOM) {
+            if (kind == G_CUSTOM) {
                 g->handler = va_arg(ap, GadgetHandler *);
                 break;
             }
             g->handler = GadgetClasses[kind - 1];
-            if (kind == TAG_RADIO_GROUP) {
+            if (kind == G_RADIO_GROUP) {
                 g->width = va_arg(ap, int16_t);
-            } else if (kind == TAG_HOTKEY) {
+            } else if (kind == G_KEY_HANDLER) {
                 g->callback = va_arg(ap, GadgetCallback *);
             } else {
                 g->x = va_arg(ap, int16_t);
                 g->y = va_arg(ap, int16_t);
-                if (kind == TAG_AREA) {
+                if (kind == G_AREA) {
                     g->width = va_arg(ap, int16_t);
                     g->height = va_arg(ap, int16_t);
                 } else {

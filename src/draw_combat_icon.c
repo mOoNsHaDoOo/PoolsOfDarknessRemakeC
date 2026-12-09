@@ -7,7 +7,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-#define ICON_SLOTS     0x25   /* CombatIconPic: entries per icon frame */
 #define ICON_SCRATCH   0x94   /* entry used to mirror an icon */
 #define SCREEN_ORIGIN  8004   /* DrawFrameFrontAt: coordinates in 1/12 cells */
 

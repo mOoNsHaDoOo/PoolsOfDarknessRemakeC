@@ -45,6 +45,8 @@ struct CombatantTable {
 
 extern struct CombatantTable Combatants;    /* $75E2A */
 #define COMBATANT(n)     (Combatants.combatant[(n) - 1])
+/* the n-th (from 1) combatant found by CombatantsNear (NearCombatants) */
+#define NEAR_COMBATANT(n)  COMBATANT(NearCombatants[(n) - 1])
 
 /* CombatOccupancy[y][x] ($7641A): number of the combatant standing on each
  * cell of the combat map (0: nobody) */

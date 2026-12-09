@@ -12,7 +12,7 @@
 #define JOURNAL_QUESTIONS   21
 #define JOURNAL_WORDS        3
 #define NO_WORD           0xff
-#define MAX_TRIES            3
+#define MAX_WORD_TRIES       3          /* ProtectionTries: tries allowed */
 
 extern struct JournalQuestion JournalQuestions[JOURNAL_QUESTIONS]; /* $7236A */
 extern uint8_t ProtectionTries;         /* $77B24 */
@@ -73,7 +73,7 @@ int8_t JournalWordCheck(void)
         PrintAt(4, 8, 7, 0, hint);
         strcpy(ProtectionTyped, InputTextLine(PromptJournalEnter, 9, 0, 20));
         JournalAnswers[JA_ANSWERED] = 1;
-    } while (ProtectionTries != MAX_TRIES &&
+    } while (ProtectionTries != MAX_WORD_TRIES &&
              !StringsEqualNoCase(ProtectionAnswer, ProtectionAnswer)); /* sic */
 
     JournalAnswers[JA_CHECKING] = 1;

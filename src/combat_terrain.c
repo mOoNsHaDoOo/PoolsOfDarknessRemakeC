@@ -34,7 +34,7 @@ extern int8_t CombatWallEast;             /* $75F28 east */
 extern int8_t CombatWallSouth;            /* $75F29 south */
 extern uint8_t CombatTerrainKind;         /* $75F2A terrain kind of the wilderness map */
 
-#define CELL(x, y)      (Combatants.map->cell[y][x])
+#define MAP_AT(x, y)    (Combatants.map->cell[y][x])
 #define TILE_KIND(t)    (CombatTileInfo[t].kind)
 
 /* directions (DirDX/DirDY) */
@@ -92,7 +92,7 @@ void SetCombatMapTile(int16_t x, int16_t y, int16_t tile)
     col = (uint8_t)x + CombatMapOffsetY * 5 + CombatMapOffsetX * 6 + 0x15;
     row = (uint8_t)y + CombatMapOffsetY * 5 + 10;
     if (col >= 0 && col < COMBAT_MAP_W && row >= 0 && row < COMBAT_MAP_H)
-        CELL(col, row) = (uint8_t)tile + 1;
+        MAP_AT(col, row) = (uint8_t)tile + 1;
 }
 
 /*
@@ -381,13 +381,13 @@ void PlaceWildStripCrossing(int16_t x_word, int16_t y_word, uint8_t *width)
 {
     int8_t x = (int8_t)x_word, y = (int8_t)y_word;
 
-    CELL(x, y) = TILE_CROSSING;
+    MAP_AT(x, y) = TILE_CROSSING;
     if (x < COMBAT_MAP_W - 1) {
-        CELL(x + 1, y) = TILE_CROSSING + RollDice(1, 2);
+        MAP_AT(x + 1, y) = TILE_CROSSING + RollDice(1, 2);
         if (x + 1 < COMBAT_MAP_W - 1)
-            CELL(x + 2, y) = TILE_CROSSING + RollDice(1, 2);
+            MAP_AT(x + 2, y) = TILE_CROSSING + RollDice(1, 2);
         if (x + 2 < COMBAT_MAP_W - 1)
-            CELL(x + 3, y) = TILE_CROSSING_END;
+            MAP_AT(x + 3, y) = TILE_CROSSING_END;
     }
     *width = 1;
 }
@@ -415,23 +415,23 @@ void PlaceWildStrip(void)
     for (y = 0; y < COMBAT_MAP_H; y++) {
         if (x > COMBAT_MAP_W - 1)
             continue;
-        CELL(x, y) = TILE_STRIP_EDGE;
+        MAP_AT(x, y) = TILE_STRIP_EDGE;
         if (x < COMBAT_MAP_W - 1) {
             if (RollDice(1, 20) <= (int16_t)strip.width) {
                 PlaceWildStripCrossing(x + 1, y, &strip.width);
             } else {
                 strip.width++;
-                CELL(x + 1, y) = TILE_STRIP_EDGE + RollDice(1, 2);
+                MAP_AT(x + 1, y) = TILE_STRIP_EDGE + RollDice(1, 2);
                 if (x + 1 < COMBAT_MAP_W - 1)
-                    CELL(x + 2, y) = TILE_STRIP_MID;
+                    MAP_AT(x + 2, y) = TILE_STRIP_MID;
                 if (x + 2 < COMBAT_MAP_W - 1)
-                    CELL(x + 3, y) = TILE_STRIP_MID;
+                    MAP_AT(x + 3, y) = TILE_STRIP_MID;
                 if (x + 3 < COMBAT_MAP_W - 1)
-                    CELL(x + 4, y) = TILE_STRIP_MID + RollDice(1, 2);
+                    MAP_AT(x + 4, y) = TILE_STRIP_MID + RollDice(1, 2);
             }
         }
         if (x + 4 < COMBAT_MAP_W - 1)
-            CELL(x + 5, y) = TILE_STRIP_EDGE;
+            MAP_AT(x + 5, y) = TILE_STRIP_EDGE;
         x++;
     }
 }
@@ -461,15 +461,15 @@ void PlaceWildTallObjects(void)
         chance = 1;
     for (x = 0; x < COMBAT_MAP_W; x++) {
         for (y = 1; y < COMBAT_MAP_H; y++) {
-            if (TILE_KIND(CELL(x, y)) != TILE_OPEN || TILE_KIND(CELL(x, y - 1)) != TILE_OPEN)
+            if (TILE_KIND(MAP_AT(x, y)) != TILE_OPEN || TILE_KIND(MAP_AT(x, y - 1)) != TILE_OPEN)
                 continue;
             if (RollDice(1, 100) > chance)
                 continue;
             if (RollDice(1, 100) <= chance) {
-                CELL(x, y) = 0x29 + RollDice(1, 2);
+                MAP_AT(x, y) = 0x29 + RollDice(1, 2);
             } else {
-                CELL(x, y - 1) = 0x1f + RollDice(1, 5);   /* top */
-                CELL(x, y) = 0x24 + RollDice(1, 5);       /* bottom */
+                MAP_AT(x, y - 1) = 0x1f + RollDice(1, 5);   /* top */
+                MAP_AT(x, y) = 0x24 + RollDice(1, 5);       /* bottom */
             }
         }
     }
@@ -500,7 +500,7 @@ void DecorateWildGround(void)
         score -= 50;
     for (x = 0; x < COMBAT_MAP_W; x++) {
         for (y = 0; y < COMBAT_MAP_H; y++) {
-            if (TILE_KIND(CELL(x, y)) != TILE_OPEN)
+            if (TILE_KIND(MAP_AT(x, y)) != TILE_OPEN)
                 continue;
             if (score >= -30 && score <= 9)
                 PlaceWildGroundTile(x, y, 0, 0, 0, 30, 15);
@@ -533,15 +533,15 @@ void PlaceWildGroundTile(int16_t x_word, int16_t y_word, int16_t chance1, int16_
 
     roll = (uint8_t)RollDice(1, 100);
     if (roll <= c1)
-        CELL(x, y) = 0x31 + RollDice(1, 2);
+        MAP_AT(x, y) = 0x31 + RollDice(1, 2);
     else if ((int16_t)roll <= c1 + c2 + 1)
-        CELL(x, y) = 0x2c;
+        MAP_AT(x, y) = 0x2c;
     else if ((int16_t)roll <= c1 + c2 + 1)             /* sic: never true */
-        CELL(x, y) = 0x2c + RollDice(1, 5);
+        MAP_AT(x, y) = 0x2c + RollDice(1, 5);
     else if ((int16_t)roll <= c1 + c2 + c3 + c4)
-        CELL(x, y) = 0x44;
+        MAP_AT(x, y) = 0x44;
     else if ((int16_t)roll <= c1 + c2 + c3 + c4 + c5)
-        CELL(x, y) = 0x3d + RollDice(1, 6);
+        MAP_AT(x, y) = 0x3d + RollDice(1, 6);
 }
 
 /*

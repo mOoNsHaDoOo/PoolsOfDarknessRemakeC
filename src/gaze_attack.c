@@ -9,7 +9,6 @@
 
 #define GAZE_SPELL         10     /* spell whose handler does the gaze */
 #define DAMAGE_GAZE        0x10   /* DamageType */
-#define MISSILE_GAZE       0x13
 
 
 extern __far char MsgGazes4[];            /* $44B92 */
@@ -31,7 +30,7 @@ void GazeAttack(struct Player *monster)
     PlayerMessage(monster, MsgGazes4, 10, 1);
     dir = DirectionToward(monster, FirstSpellTarget);
     CenterOnCombatant(monster, dir, 1, 0);
-    LoadMissileFrames(MISSILE_GAZE);
+    LoadMissileFrames(MISSILE_RAY);
     y = CombatantY(monster);
     x = CombatantX(monster);
     AnimateMissile(x, y, TargetX, TargetY, 4, 50);

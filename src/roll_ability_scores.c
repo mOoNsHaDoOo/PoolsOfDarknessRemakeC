@@ -59,7 +59,7 @@ enum { RACE_ELF, RACE_HALF_ELF, RACE_DWARF, RACE_GNOME, RACE_HALFLING, RACE_HUMA
 #define GM_ENABLE        0x18
 #define GM_SET_VALUE     4
 
-#define NO_CLASS         0xff
+#define NO_CLASS_CHOICE  0xff   /* no CC_ class choice found yet */
 #define SPELLS_PER_LEVEL 27     /* Player.spells_per_level */
 #define START_PLATINUM   200
 
@@ -397,7 +397,7 @@ void DefaultAlignmentAxes(void)
 void UpdateClassGadgets(void)
 {
     int8_t count;
-    uint8_t first = NO_CLASS;
+    uint8_t first = NO_CLASS_CHOICE;
     int8_t found = 0;
     int8_t choice_lost = 0;
     uint8_t cls;
@@ -407,7 +407,7 @@ void UpdateClassGadgets(void)
     for (cls = 0; cls < CC_COUNT; cls++) {
         for (LoopCounter = 0; LoopCounter < (uint8_t)count && !found; LoopCounter++) {
             if (RaceClassLists[(int8_t)NewCharacter->race].cls[LoopCounter] == cls) {
-                if (first == NO_CLASS)
+                if (first == NO_CLASS_CHOICE)
                     first = cls;
                 found = 1;
             }

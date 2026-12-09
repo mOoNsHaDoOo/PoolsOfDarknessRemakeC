@@ -15,8 +15,8 @@
 #define BREATH_ACID        0x60
 #define MAX_USES           3
 
-#define DAMAGE_FIRE        0x21   /* DamageType */
-#define DAMAGE_COLD        0x22
+#define DMG_BREATH_FIRE    0x21   /* DamageType: dragon breath + fire */
+#define DMG_BREATH_COLD    0x22   /* dragon breath + cold */
 #define DAMAGE_ACID        0x20
 #define SAVE_VS_BREATH     3
 #define MISSILE_BREATH     0x13
@@ -70,7 +70,7 @@ void BreathWeapon(struct Player *monster, struct Effect *breath)
     switch (breath->type) {
     case BREATH_FIRE:
     case BREATH_FIRE2:
-        DamageType = DAMAGE_FIRE;
+        DamageType = DMG_BREATH_FIRE;
         cone_a = 3;
         cone_b = 9;
         strcpy(kind, MsgFire);
@@ -78,7 +78,7 @@ void BreathWeapon(struct Player *monster, struct Effect *breath)
             damage = RollDamageDice(24, 10) + 12;
         break;
     case BREATH_COLD:
-        DamageType = DAMAGE_COLD;
+        DamageType = DMG_BREATH_COLD;
         cone_a = 3;
         cone_b = 7;
         strcpy(kind, MsgCold);

@@ -21,7 +21,7 @@ extern void CheckCombatantInCloud(struct Player *pl, int16_t p2, int16_t p3);  /
 #define IMPASSABLE       0xff
 
 #define NO_DIRECTION     8
-#define NO_KEY           0xff
+#define NO_MOVE_KEY      0xff   /* no key yet: show the menu and read one */
 #define KEY_CTRL(c)      ((c) & 0x1f)
 
 #define MENU_MODE_MOVING 4
@@ -73,7 +73,7 @@ void CombatMove(struct Player *pl, int16_t key_word, uint8_t *done)
     *done = 0;
     dir = NO_DIRECTION;
     while (!*done && key != 0 && key != KEY_CTRL('A') && key != KEY_CTRL('M')) {
-        if (key == NO_KEY) {
+        if (key == NO_MOVE_KEY) {
             FormatTo(title, FmtMoveLeft, MsgMoveAttack,
                      (int16_t)(pl->turn->movement_left / 2));
             rel_y = (int8_t)CombatantY(pl) - Combatants.map->view_y;
@@ -118,7 +118,7 @@ void CombatMove(struct Player *pl, int16_t key_word, uint8_t *done)
                     *done = CombatFlee(pl);
                 } else {
                     *done = 0;
-                    key = NO_KEY;
+                    key = NO_MOVE_KEY;
                 }
             } else {
                 /* a diagonal step costs half as much again */
@@ -147,7 +147,7 @@ void CombatMove(struct Player *pl, int16_t key_word, uint8_t *done)
             }
         }
         if (SpecialChoiceFlag)
-            key = NO_KEY;
+            key = NO_MOVE_KEY;
     }
     if (pl->turn->movement_left < 2)
         pl->turn->movement_left = 0;

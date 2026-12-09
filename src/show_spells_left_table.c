@@ -8,7 +8,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-#define CLASSES  3          /* cleric, druid, magic-user */
+#define SPELL_CLASSES 3         /* cleric, druid, magic-user */
 #define LEVELS   9
 
 extern __far char LabelClericSpells[];   /* $1077A */
@@ -24,8 +24,8 @@ extern __far char FmtNumber[];           /* $107A1 "%d" */
  */
 int8_t ShowSpellsLeftTable(void)
 {
-    int8_t uses_class[CLASSES];
-    int8_t left[LEVELS][CLASSES];     /* -1: no slots at that level */
+    int8_t uses_class[SPELL_CLASSES];
+    int8_t left[LEVELS][SPELL_CLASSES];     /* -1: no slots at that level */
     uint16_t selected;             /* a byte output (not used), given a word so that
                                     * nothing shares it: the differential test
                                     * writes a word at &selected, hence the cast */
@@ -36,7 +36,7 @@ int8_t ShowSpellsLeftTable(void)
     int8_t n;
 
     ExtraMageSpells = 0;
-    for (cls = 0; cls < CLASSES; cls++) {
+    for (cls = 0; cls < SPELL_CLASSES; cls++) {
         uses_class[cls] = 0;
         for (lvl = 1; lvl <= LEVELS; lvl++) {
             left[lvl - 1][cls] = SpellsLeftToMemorize(lvl, cls, (uint8_t *)&selected);
@@ -53,7 +53,7 @@ int8_t ShowSpellsLeftTable(void)
 
     ClearTextArea(1, 0x11, 0x26, 0x16);
     row = 1;
-    for (cls = 0; cls < CLASSES; cls++) {
+    for (cls = 0; cls < SPELL_CLASSES; cls++) {
         if (!uses_class[cls])
             continue;
         switch (cls) {

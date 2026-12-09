@@ -6,6 +6,8 @@
 #ifndef POD_TRAIN_CHARACTER_H
 #define POD_TRAIN_CHARACTER_H
 
+#define NO_CLASS         0x11  /* class index: none (HumanFormerClass, HumanCurrentClass, ...) */
+
 int8_t HumanFormerClass(struct Player *pl);
 int8_t HumanCurrentClass(struct Player *pl);
 int8_t DualClassLevel(struct Player *pl);

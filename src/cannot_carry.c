@@ -30,9 +30,7 @@ extern __far char FmtSpellsTitle[];      /* $33CC8 */
 #define EXTRA_WEIGHT     1500   /* carried beyond the strength allowance */
 
 /* keys that cycle the party member (numeric keypad) */
-#define KEY_NEXT         KEYPAD(4)
 #define KEY_NEXT2        KEYPAD(5)
-#define KEY_PREV         KEYPAD(7)
 #define KEY_PREV2        KEYPAD(8)
 
 /* the item would join the group "it" */
@@ -88,15 +86,15 @@ void CyclePartyMember(int16_t key)
     pl = PartyList;
     if (pl == NULL)
         return;
-    if (k != KEY_PREV && k != KEY_NEXT2 && k != KEY_NEXT && k != KEY_PREV2)
+    if (k != KEY_PREV1 && k != KEY_NEXT2 && k != KEY_NEXT1 && k != KEY_PREV2)
         return;
     switch (k) {
-    case KEY_NEXT:
+    case KEY_NEXT1:
     case KEY_NEXT2:
         if (CurrentPlayer->next != NULL)
             pl = CurrentPlayer->next;
         break;
-    case KEY_PREV:
+    case KEY_PREV1:
     case KEY_PREV2:
         if (pl == CurrentPlayer) {
             while (pl->next != NULL)

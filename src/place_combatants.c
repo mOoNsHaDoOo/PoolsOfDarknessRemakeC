@@ -40,7 +40,6 @@ extern uint8_t EnemyDeployDir;            /* $76417 direction the last enemy gro
 extern uint8_t PlacingIndex;              /* $76418 combatant being placed (index of Combatants) */
 
 
-#define STATUS_GONE      8      /* not in the combat (no body) */
 #define STATUS_FLED      9
 #define TILE_BODY        0x1f
 #define TILE_STATUE      0x1e

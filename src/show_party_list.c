@@ -19,7 +19,7 @@ extern __far char MsgListHeaderName[];   /* $28FC6 */
 extern __far char MsgListHeaderAcHp[];   /* $28FCB */
 extern __far char FmtSelectedName2[];    /* $28FD1 "%s" */
 
-#define FIRST_ROW        4
+#define PARTY_LIST_ROW   4      /* screen row of the first member */
 #define RIGHT_COLUMN     0x26
 #define COLOUR_SELECTED  15
 #define AC_COLUMN        0x20
@@ -76,10 +76,10 @@ void PrintPartyRow(struct Player *pl, int16_t highlight)
         PartyRowToRedraw = pl;
     left = (GameMode == GM_PARTY_MENU) ? 1 : 0x11;
     PartyListLeft = left;
-    PartyListTop = FIRST_ROW;
+    PartyListTop = PARTY_LIST_ROW;
     PartyListRight = RIGHT_COLUMN;
-    PartyListRow = FIRST_ROW - 1;
-    row = FIRST_ROW;
+    PartyListRow = PARTY_LIST_ROW - 1;
+    row = PARTY_LIST_ROW;
     for (member = PartyList; member != NULL; member = member->next) {
         PartyListRow++;
         if (member == PartyRowToRedraw || member == pl) {
@@ -110,12 +110,12 @@ void ShowPartyList(struct Player *selected)
         return;
     left = (GameMode == GM_PARTY_MENU) ? 1 : 0x11;
     PartyListLeft = left;
-    PartyListTop = FIRST_ROW;
+    PartyListTop = PARTY_LIST_ROW;
     PartyListRight = RIGHT_COLUMN;
-    PartyListRow = FIRST_ROW - 1;
+    PartyListRow = PARTY_LIST_ROW - 1;
     PrintAt(left, 2, COLOUR_SELECTED, 0, MsgListHeaderName);
     PrintAt(0x21, 2, COLOUR_SELECTED, 0, MsgListHeaderAcHp);
-    row = FIRST_ROW;
+    row = PARTY_LIST_ROW;
     for (member = PartyList; member != NULL; member = member->next) {
         PartyListRow++;
         ClearTextArea(left, row, RIGHT_COLUMN, row);

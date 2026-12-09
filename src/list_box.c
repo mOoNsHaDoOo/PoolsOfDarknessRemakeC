@@ -45,26 +45,13 @@ extern __far char SaveDiskMenuText[];    /* $351E2 */
 #define KEY_SOUND        0x13       /* ^S: sound on/off */
 #define KEY_PAGE_UP      0x101
 #define KEY_PAGE_DOWN    0x103
-#define KEY_DOWN         0x104
-#define KEY_DOWN2        0x105
-#define KEY_UP           0x107
-#define KEY_UP2          0x108
-
-/* AddUiGadget takes the description of the gadgets after the kind */
-typedef void (*GadgetAdder)(int16_t kind, ...);
-#define ADD_GADGETS      ((GadgetAdder)AddUiGadget)
-
-/* gadget kinds */
-#define GADGET_BUTTONS   1
-#define GADGET_LIST      5
-#define GADGET_SLIDER    8
 
 /* scroll bars of a list box (ListBox.scroll_bar) */
 #define BAR_BUTTONS      1
 #define BAR_SLIDER       2
 
 /* screen column/row of a position in quarters (with ORIGIN added) */
-#define CELL(q)          ((int16_t)((q) - ORIGIN) >> 2)
+#define TEXT_POS(q)      ((int16_t)((q) - ORIGIN) >> 2)
 
 /*
  * PickCharacterMenu   [$33fc6]
@@ -363,13 +350,13 @@ int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct 
             shift = first - old_first;
             if (old_selected != selected && old_first + shift <= old_selected &&
                 old_first + lines > old_selected)
-                PrintAt(CELL(left), CELL(top) + (old_selected - old_first), COLOUR_NORMAL, 0,
-                        FmtListText1, old_line->text);
+                PrintAt(TEXT_POS(left), TEXT_POS(top) + (old_selected - old_first),
+                        COLOUR_NORMAL, 0, FmtListText1, old_line->text);
             ScrollArea(top, left, top + lines * 4, left + width * 4,
                        shift * 4 + ORIGIN, ORIGIN, 0);
             if (old_selected != selected && selected >= first &&
                 first + lines - shift > selected)
-                PrintAt(CELL(left), CELL(top) + (selected - first), COLOUR_SELECTED, 0,
+                PrintAt(TEXT_POS(left), TEXT_POS(top) + (selected - first), COLOUR_SELECTED, 0,
                         FmtListText2, new_line->text);
             offset = (lines - shift) * 4;
             entry = old_first + lines;
@@ -378,13 +365,13 @@ int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct 
             shift = old_first - first;
             if (old_selected != selected && old_selected >= old_first &&
                 old_first + lines - shift > old_selected)
-                PrintAt(CELL(left), CELL(top) + (old_selected - old_first), COLOUR_NORMAL, 0,
-                        FmtListText3, old_line->text);
+                PrintAt(TEXT_POS(left), TEXT_POS(top) + (old_selected - old_first),
+                        COLOUR_NORMAL, 0, FmtListText3, old_line->text);
             ScrollArea(top, left, top + lines * 4, left + width * 4,
                        ORIGIN - shift * 4, ORIGIN, 0);
             if (old_selected != selected && first + shift <= selected &&
                 first + lines > selected)
-                PrintAt(CELL(left), CELL(top) + (selected - first), COLOUR_SELECTED, 0,
+                PrintAt(TEXT_POS(left), TEXT_POS(top) + (selected - first), COLOUR_SELECTED, 0,
                         FmtListText4, new_line->text);
             offset = 0;
             entry = first;
@@ -398,19 +385,22 @@ int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct 
     /* the lines to draw, then the rest of the box is cleared */
     line = box->get_entry(entry, &disabled);
     do {
-        ClearTextArea(CELL(left), CELL(top + offset), CELL(left) + width - 1, CELL(top + offset));
+        ClearTextArea(TEXT_POS(left), TEXT_POS(top + offset), TEXT_POS(left) + width - 1,
+                      TEXT_POS(top + offset));
         if (selected != entry)
-            PrintAt(CELL(left), CELL(top + offset), disabled ? COLOUR_SELECTED : COLOUR_NORMAL, 0,
-                    FmtListText5, line->text);
+            PrintAt(TEXT_POS(left), TEXT_POS(top + offset),
+                    disabled ? COLOUR_SELECTED : COLOUR_NORMAL, 0, FmtListText5, line->text);
         else
-            PrintAt(CELL(left), CELL(top + offset), COLOUR_SELECTED, 0, FmtListText6, line->text);
+            PrintAt(TEXT_POS(left), TEXT_POS(top + offset), COLOUR_SELECTED, 0, FmtListText6,
+                    line->text);
         offset += 4;
         entry++;
         if (first + lines <= entry)
             break;
         line = box->get_entry(NEXT_ENTRY, &disabled);
     } while (line != NULL);
-    ClearTextArea(CELL(left), CELL(top + offset), CELL(left) + width - 1, CELL(top) + lines - 1);
+    ClearTextArea(TEXT_POS(left), TEXT_POS(top + offset), TEXT_POS(left) + width - 1,
+                  TEXT_POS(top) + lines - 1);
 
     box->selected = selected;
     if (box->scroll_bar == BAR_SLIDER)
@@ -483,14 +473,14 @@ int32_t ListBoxKeys(int16_t gadget, int16_t key)
     case KEY_SOUND:
         ToggleSound();
         return 0;
+    case KEY_UP_LEFT:
     case KEY_UP:
-    case KEY_UP2:
         first = box->first;
         if (ListBoxMove(-1, box) && first == 0)
             ListBoxMove(ListBoxCount(box) - 1, box);
         break;
     case KEY_DOWN:
-    case KEY_DOWN2:
+    case KEY_DOWN_LEFT:
         if (ListBoxMove(1, box))
             ListBoxMove(-box->selected, box);
         break;
@@ -559,30 +549,30 @@ void ListBoxInit(struct ListBox *box, int16_t keep_selection)
     width = box->width;
     selected = box->selected;
     count = ListBoxCount(box);
-    ADD_GADGETS(GADGET_LIST, top, left, lines * 4, width * 4, 0x22, (int32_t)ListBoxClick, 7,
-                (int32_t)ListBoxKeys, 0);
+    AddUiGadget(G_AREA, top, left, lines * 4, width * 4, G_CALLBACK, (int32_t)ListBoxClick,
+                G_KEY_HANDLER, (int32_t)ListBoxKeys, 0);
     left += width * 4;
     switch (box->scroll_bar) {
     case BAR_BUTTONS:
-        ADD_GADGETS(GADGET_BUTTONS,
-                    top + 1, left, 0L, 0x22, (int32_t)ListBoxPageScroll, 0x25, 0xc, 0x12, 1,
-                    top + lines * 4 - 4, left, 0L, 0x22, (int32_t)ListBoxPageScroll, 0x25, 0xe,
-                    0x12, 0);
+        AddUiGadget(G_BUTTON, top + 1, left, 0L, G_CALLBACK, (int32_t)ListBoxPageScroll,
+                        G_IMAGE, 0xc, G_SET_FLAG(2),
+                    G_BUTTON, top + lines * 4 - 4, left, 0L, G_CALLBACK,
+                        (int32_t)ListBoxPageScroll, G_IMAGE, 0xe, G_SET_FLAG(2), 0);
         break;
     case BAR_SLIDER:
         /* three sizes of slider */
         if (lines < 7)
-            ADD_GADGETS(GADGET_SLIDER, (int32_t)SliderHandler, 0x28, top + 5, left, 0x2a, 0x10,
-                        0x24, count - (lines - 1), 0x23, (int32_t)&box->first, 0x25, 0x416, 0x22,
-                        (int32_t)ListBoxScrollBar, 0);
+            AddUiGadget(G_CUSTOM, (int32_t)SliderHandler, G_POSITION, top + 5, left, G_WIDTH, 0x10,
+                        G_HEIGHT, count - (lines - 1), G_VALUE, (int32_t)&box->first,
+                        G_IMAGE, 0x416, G_CALLBACK, (int32_t)ListBoxScrollBar, 0);
         else if (lines >= 7 && lines <= 12)
-            ADD_GADGETS(GADGET_SLIDER, (int32_t)SliderHandler, 0x28, top + 5, left, 0x2a, 0x1a,
-                        0x24, count - (lines - 1), 0x23, (int32_t)&box->first, 0x25, 0x415, 0x22,
-                        (int32_t)ListBoxScrollBar, 0);
+            AddUiGadget(G_CUSTOM, (int32_t)SliderHandler, G_POSITION, top + 5, left, G_WIDTH, 0x1a,
+                        G_HEIGHT, count - (lines - 1), G_VALUE, (int32_t)&box->first,
+                        G_IMAGE, 0x415, G_CALLBACK, (int32_t)ListBoxScrollBar, 0);
         else if (lines > 12)
-            ADD_GADGETS(GADGET_SLIDER, (int32_t)SliderHandler, 0x28, top + 5, left, 0x2a, 0x37,
-                        0x24, count - (lines - 1), 0x23, (int32_t)&box->first, 0x25, 0x414, 0x22,
-                        (int32_t)ListBoxScrollBar, 0);
+            AddUiGadget(G_CUSTOM, (int32_t)SliderHandler, G_POSITION, top + 5, left, G_WIDTH, 0x37,
+                        G_HEIGHT, count - (lines - 1), G_VALUE, (int32_t)&box->first,
+                        G_IMAGE, 0x414, G_CALLBACK, (int32_t)ListBoxScrollBar, 0);
         break;
     }
     ListBoxScrollTo(first, selected, (int8_t)keep_selection, box);
@@ -621,11 +611,11 @@ int16_t ListBoxSelect(int16_t n, int16_t clicked, struct ListBox *box)
             return 1;
         if (selected >= first && selected - first < lines && selected < count) {
             row = (selected - first) * 4 + top;
-            PrintAt(CELL(left), CELL(row), COLOUR_NORMAL, 0, FmtListText7,
+            PrintAt(TEXT_POS(left), TEXT_POS(row), COLOUR_NORMAL, 0, FmtListText7,
                     box->get_entry(selected, &disabled)->text);
         }
         row = (n - first) * 4 + top;
-        PrintAt(CELL(left), CELL(row), COLOUR_SELECTED, 0, FmtListText8, line->text);
+        PrintAt(TEXT_POS(left), TEXT_POS(row), COLOUR_SELECTED, 0, FmtListText8, line->text);
         box->selected = n;
     }
     if (result == 0 && box->on_change != NULL)

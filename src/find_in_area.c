@@ -35,10 +35,6 @@ extern char *YesNoMenu;                   /* $734DE */
 extern __far char MsgPressReturn[];      /* $38374 */
 extern __far char LabelReturn[];         /* $3838E */
 
-/* AddUiGadget reads a list of tags and values, ended by 0 */
-typedef void (*GadgetListFn)(int16_t tag, ...);
-#define AddGadgetList ((GadgetListFn)AddUiGadget)
-
 /*
  * EmptyFunction   [$374d8]
  * Nothing calls it.
@@ -610,8 +606,8 @@ void ShowPressReturn(void)
     PrintAt(7, 0x18, 10, 6, MsgPressReturn);
     InvalidateMenuBar();
     BeginGadgets();
-    AddGadgetList(1, 0x1f9e, 0x1f78, LabelReturn, 0x24, 6, 0x20, 0x40,
-                  0x14, 0x16, 0x15, 0);
+    AddUiGadget(G_BUTTON, 0x1f9e, 0x1f78, LabelReturn, G_HEIGHT, 6, G_HOTKEY, 0x40,
+                G_SET_FLAG(4), G_SET_FLAG(6), G_SET_FLAG(5), 0);
     DrawGadgets(1);
     UpdateScreen();
 }

@@ -8,6 +8,8 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_amiga.h"
+#include "pod_keys.h"
 
 /* mouse state kept by MouseButtonEvent (see slider.c) */
 
@@ -33,25 +35,9 @@ extern __far char StrCursorOff[];       /* $5A2C5 */
 extern __far char StrConsoleDevice2[];  /* $5A2CA */
 extern __far char StrCursorOff2[];      /* $5A2D9 */
 
-#define CMD_READ                2
 #define CD_ASKKEYMAP            9
 #define CD_SETKEYMAP           10
 #define WINDOW_SIZE          0x88       /* sizeof(struct Window): io_Length of the console */
-#define MEMF_PUBLIC_CHIP_CLEAR  0x10003
-
-/* the key codes GetKey returns besides ASCII */
-#define KEY_UP          0x100
-#define KEY_UP_RIGHT    0x101
-#define KEY_RIGHT       0x102
-#define KEY_DOWN_RIGHT  0x103
-#define KEY_DOWN        0x104
-#define KEY_DOWN_LEFT   0x105
-#define KEY_LEFT        0x106
-#define KEY_UP_LEFT     0x107
-#define KEY_HOME        0x108           /* also cursor up */
-#define KEY_CENTRE      0x109
-#define KEY_DEL         0x10a
-#define KEY_FUNCTION    0x110           /* + n: function key F(n+1) */
 
 #define CSI             0x9b
 #define DEL             0x7f
@@ -340,7 +326,7 @@ int16_t GetKey(void)
                 ;
             break;
         case 'A':
-            return KEY_HOME;
+            return KEY_UP;
         case 'B':
             return KEY_DOWN;
         case 'C':
@@ -350,7 +336,7 @@ int16_t GetKey(void)
         case 'S':                       /* shift down */
             return KEY_DOWN;
         case 'T':                       /* shift up */
-            return KEY_HOME;
+            return KEY_UP;
         default:
             return 0;
         }
@@ -359,15 +345,15 @@ int16_t GetKey(void)
         /* the keypad gives the digits with the high bit set */
         if ((key & 0x80) && IsDigitChar(key & 0x7f)) {
             switch ((key & 0x7f) - '0') {
-            case 0: return KEY_CENTRE;
+            case 0: return KEY_PAD_0;
             case 1: return KEY_DOWN_LEFT;
             case 2: return KEY_DOWN;
             case 3: return KEY_DOWN_RIGHT;
             case 4: return KEY_LEFT;
-            case 5: return KEY_UP;
+            case 5: return KEY_CENTRE;
             case 6: return KEY_RIGHT;
             case 7: return KEY_UP_LEFT;
-            case 8: return KEY_HOME;
+            case 8: return KEY_UP;
             case 9: return KEY_UP_RIGHT;
             }
         }

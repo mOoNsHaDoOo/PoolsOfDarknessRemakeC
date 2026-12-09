@@ -101,9 +101,6 @@ extern __far char MsgCausesSeriousWounds[]; /* $1C4BB */
 
 #define NPC_CONTROL       0x80   /* Player.control: NPC */
 
-/* missile picture of the rays */
-#define MISSILE_RAY       0x13
-
 /* one step of the aiming cursor towards dir, recentering the view */
 #define STEP_CURSOR(dir)                                          \
     do {                                                          \

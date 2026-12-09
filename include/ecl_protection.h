@@ -5,6 +5,8 @@
 #ifndef POD_ECL_PROTECTION_H
 #define POD_ECL_PROTECTION_H
 
+#define NO_KEY         ' '      /* WaitKeyTimeout: the time ran out */
+
 void EclSurprise(void);
 void EclParlay(void);
 void EclEncounterMenu(void);

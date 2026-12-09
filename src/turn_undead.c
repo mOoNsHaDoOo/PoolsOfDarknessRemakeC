@@ -25,7 +25,6 @@ extern __far char MsgNothingHappens[];  /* $18E1D */
 #define EVENT_IS_TARGET      1          /* ... the target is chosen */
 #define EVENT_ROUND_ATTACKS  0x12       /* attacks of the round computed */
 
-#define STATUS_GONE          8
 #define LEAVE_TURNED         3          /* LeaveCombat: runs away */
 #define FRAME_HIT            3          /* SetCombatantFrame */
 #define SEARCH_RANGE         13         /* FindUndead: squares searched */

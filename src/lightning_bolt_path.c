@@ -15,7 +15,6 @@ extern int32_t __builtin_getreg(int);
 #define REG_D5 5
 #define REG_D6 6
 
-#define MISSILE_BOLT 0x14           /* LoadMissileFrames: the bolt */
 #define SAVE_VS_SPELL   4           /* index of Player.saving_throw */
 #define DAMAGE_ELECTRIC 2           /* DamagePlayer: kind */
 
@@ -49,7 +48,7 @@ void LightningBoltPath(int16_t length, int16_t damage, int16_t can_rebound)
     int8_t more;
 
     left = length;
-    LoadMissileFrames(MISSILE_BOLT);
+    LoadMissileFrames(MISSILE_LIGHTNING);
     caster_x = CombatantX(CurrentPlayer);
     caster_y = CombatantY(CurrentPlayer);
     start_x = TargetX;
@@ -138,7 +137,7 @@ void BoltHitCell(int16_t x, int16_t y, int16_t damage)
     if (c.occupant != 0) {
         target = COMBATANT(c.occupant);
         DamagePlayer(target, damage, DAMAGE_ELECTRIC, SavingThrow(target, SAVE_VS_SPELL, 0));
-        LoadMissileFrames(MISSILE_BOLT);
+        LoadMissileFrames(MISSILE_LIGHTNING);
     }
 }
 

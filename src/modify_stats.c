@@ -25,12 +25,12 @@
 #define NAME_MAX      15
 
 /* the answers of the modify menu (and the keypad keys doing the same) */
-#define KEY_NEXT      0           /* next field */
-#define KEY_PREV      1           /* previous field */
-#define KEY_UP        2           /* raise the value */
-#define KEY_DOWN      3           /* lower the value */
-#define KEY_EXIT      4           /* keep the changes */
-#define KEY_UNDO      5           /* restore the saved values */
+#define MODIFY_NEXT   0           /* next field */
+#define MODIFY_PREV   1           /* previous field */
+#define MODIFY_UP     2           /* raise the value */
+#define MODIFY_DOWN   3           /* lower the value */
+#define MODIFY_EXIT   4           /* keep the changes */
+#define MODIFY_UNDO   5           /* restore the saved values */
 #define KEYPAD_UP     0x82
 #define KEYPAD_NEXT1  0x84
 #define KEYPAD_NEXT2  0x85
@@ -60,12 +60,12 @@ enum { ACT_NONE, ACT_NEXT, ACT_PREV, ACT_UP, ACT_DOWN, ACT_EXIT, ACT_UNDO };
 static int16_t modify_action(uint8_t key)
 {
     switch (key) {
-    case KEY_NEXT: case KEYPAD_NEXT1: case KEYPAD_NEXT2: return ACT_NEXT;
-    case KEY_PREV: case KEYPAD_PREV1: case KEYPAD_PREV2: return ACT_PREV;
-    case KEY_UP:   case KEYPAD_UP:                       return ACT_UP;
-    case KEY_DOWN: case KEYPAD_DOWN:                     return ACT_DOWN;
-    case KEY_EXIT:                                       return ACT_EXIT;
-    case KEY_UNDO:                                       return ACT_UNDO;
+    case MODIFY_NEXT: case KEYPAD_NEXT1: case KEYPAD_NEXT2: return ACT_NEXT;
+    case MODIFY_PREV: case KEYPAD_PREV1: case KEYPAD_PREV2: return ACT_PREV;
+    case MODIFY_UP:   case KEYPAD_UP:                       return ACT_UP;
+    case MODIFY_DOWN: case KEYPAD_DOWN:                     return ACT_DOWN;
+    case MODIFY_EXIT:                                       return ACT_EXIT;
+    case MODIFY_UNDO:                                       return ACT_UNDO;
     }
     return ACT_NONE;
 }

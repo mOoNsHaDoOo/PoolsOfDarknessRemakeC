@@ -26,15 +26,9 @@ extern void CheckCombatantInCloud(struct Player *pl, int16_t p2, int16_t p3);  /
 
 #define CLASS_CLERIC     0
 #define CLASS_DRUID      1
-#define CLASS_MAGIC_USER 2
 #define CLASS_PALADIN    3
 #define CLASS_RANGER     4
 #define CLASS_IS_THIEF   5      /* Player.char_class: thieves do not walk up to the enemy */
-
-/* clouds the step leads into (third output of ProbeCombatStep) */
-#define CLOUD_STINKING   0x1b
-#define CLOUD_FIRE       0x1c
-#define CLOUD_POISON     0x1d
 
 #define STEP_TRIES       6      /* tries 1..5 */
 
@@ -75,10 +69,11 @@ int8_t AiTryUseItem(struct Player *pl)
 /*
  * AiTryCast   [$168b6]
  * Where magic works, a monster (or a party member with the MagicOn cheat)
- * that can cast picks a spell; the more levels of spell casting classes,
- * the less often it casts (roll 1d100 above 4 x levels), and only spells
- * whose AI level passes 1d5.  Returns what BeginCasting reports (the turn
- * is over).
+ * that can cast picks a spell; the more levels of spell casting classes
+ * (fighter, paladin, ranger, druid: the fighter in place of the
+ * magic-user, sic), the less often it casts (roll 1d100 above 4 x
+ * levels), and only spells whose AI level passes 1d5.  Returns what
+ * BeginCasting reports (the turn is over).
  */
 int8_t AiTryCast(struct Player *pl)
 {
@@ -94,7 +89,7 @@ int8_t AiTryCast(struct Player *pl)
         return cast;
     result = 0;
     spell = AiChooseSpell(pl);      /* the original also passes a pointer it ignores */
-    sum = (uint8_t)ClassLevel(pl, CLASS_MAGIC_USER);
+    sum = (uint8_t)ClassLevel(pl, CL_FIGHTER);   /* sic: 2 is the magic-user as a spell class */
     sum += (uint8_t)ClassLevel(pl, CLASS_PALADIN);
     sum += (uint8_t)ClassLevel(pl, CLASS_RANGER);
     sum += (uint8_t)ClassLevel(pl, CLASS_DRUID);
@@ -110,9 +105,9 @@ int8_t AiTryCast(struct Player *pl)
  * Whether the try-th step (1..5) from direction base can be taken: the
  * direction turns by the combatant's deviation pattern.  *off_map is set
  * when the step leaves the map.  The step must be free and cost less than
- * the movement left; a combatant not forced to flee avoids stinking and
- * fire clouds (unless protected).  The test of the poison cloud is broken
- * in the original (it never avoids it).
+ * the movement left; a combatant not forced to flee avoids blade barriers
+ * and Cloudkill (unless protected).  The test of the stinking cloud is
+ * broken in the original (it never avoids it).
  */
 int8_t AiStepDirection(struct Player *pl, int16_t try_word, int16_t base_word, uint8_t *off_map)
 {
@@ -138,16 +133,16 @@ int8_t AiStepDirection(struct Player *pl, int16_t try_word, int16_t base_word, u
     if (occupant || cost >= pl->turn->movement_left)
         return ok;
     switch (cloud) {
-    case CLOUD_STINKING:
+    case CLOUD_BLADE_BARRIER:
         if (!pl->turn->forced_flee)
             cost = pl->turn->movement_left + 1;
         break;
-    case CLOUD_FIRE:
+    case CLOUD_CLOUDKILL:
         if (!FindEffect(pl, EF_WITHIN_GLOBE_OF_INVULNERABILITY, &found) &&
             !(pl->creature_flags2 & 0x10) && !pl->turn->forced_flee)
             cost = pl->turn->movement_left + 1;
         break;
-    case CLOUD_POISON:
+    case CLOUD_STINKING:
         if (!FindEffect(pl, EF_NAUSEATED, &found) &&
             !FindEffect(pl, EF_IN_MINOR_GLOBE_OF_INVULNERABILITY, &found) &&
             !pl->turn->forced_flee &&

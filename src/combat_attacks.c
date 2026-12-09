@@ -15,7 +15,6 @@ extern __far char MsgGotAway[];         /* $189F0 */
 extern __far char MsgEscapeBlocked[];   /* $189F9 */
 
 #define NEAR_INDEX(n)     NearCombatants[(n) - 1]
-#define NEAR_COMBATANT(n) COMBATANT(NEAR_INDEX(n))
 
 #define DIR_NONE          8
 #define SOUND_STEP        0x0b

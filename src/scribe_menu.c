@@ -26,7 +26,8 @@ static int16_t knows_spell(uint8_t spell)
 }
 
 /* a spell slot of the scroll holds spell, already marked to be scribed */
-#define MARKED(slot, spell) (((slot) & SPELL_SELECTED) && ((slot) & SPELL_ID_MASK) == (spell))
+#define SLOT_MARKED_WITH(slot, spell) \
+    (((slot) & SPELL_SELECTED) && ((slot) & SPELL_ID_MASK) == (spell))
 
 /* looks for the spell already marked on a carried scroll; shows a message
  * for every match (the original does the same) */
@@ -43,7 +44,7 @@ static int8_t already_scribing(uint8_t spell)
             scroll = it->contents;
             for (n = 1; n <= it->quantity; n++) {
                 for (slot = 1; slot <= 3; slot++) {
-                    if (!found && MARKED(scroll->spell_slot[slot], spell)) {
+                    if (!found && SLOT_MARKED_WITH(scroll->spell_slot[slot], spell)) {
                         ShowStatus(MsgAlreadyScribing);
                         found = 1;
                     }
@@ -52,7 +53,7 @@ static int8_t already_scribing(uint8_t spell)
             }
         } else {
             for (slot = 1; slot <= 3; slot++) {
-                if (MARKED(it->spell_slot[slot], spell)) {
+                if (SLOT_MARKED_WITH(it->spell_slot[slot], spell)) {
                     ShowStatus(MsgAlreadyScribing2);
                     found = 1;
                 }

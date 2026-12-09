@@ -7,11 +7,11 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 #define MEMORIZED_SIZE   0x8d   /* entries in Player.memorized */
 #define SPELL_SELECTED   0x80
 #define SPELL_ID_MASK    0x7f
-#define CLASS_MAGIC_USER 2
 
 extern __far char MsgCannotMemorize[];    /* $10ADA */
 extern __far char MsgCannotMemorize2[];   /* $10AF5, same text */
@@ -119,7 +119,7 @@ void MemorizeMenu(void)
         }
         info = &SpellTable[spell];
         if ((uint8_t)SpellsLeftToMemorize(info->spell_level, (int8_t)info->spell_class, &selected) > 0 ||
-            (info->spell_class == CLASS_MAGIC_USER && (uint8_t)ExtraMageSpells > 0)) {
+            (info->spell_class == SPELLS_MAGE && (uint8_t)ExtraMageSpells > 0)) {
             SpellListFlag = 0;
             for (i = 0; CurrentPlayer->memorized[i] != 0; i++)
                 ;

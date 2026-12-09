@@ -16,8 +16,8 @@ extern __far char FmtSpaces[];           /* $2D122 "%( %)": count spaces */
 
 #define MESSAGE_ROW      0x17
 #define BACKGROUND_LOW   6
-#define SCREEN_COLUMNS   0x28
-#define SCREEN_ROWS      0x19
+#define TEXT_COLUMNS     0x28   /* text cells of the screen */
+#define TEXT_ROWS        0x19
 
 /* prints one character at the cursor and moves the cursor right */
 static void put_char(uint8_t colour, uint8_t background, char ch)
@@ -48,7 +48,7 @@ void PrintTextBox(int16_t left, int16_t top, int16_t right, int16_t bottom, int1
     if (bg == 0)
         bg = (y0 >= MESSAGE_ROW) ? BACKGROUND_LOW : 0;
     /* sic: the bottom row is checked against the number of columns */
-    if (x0 >= SCREEN_COLUMNS || y0 >= SCREEN_ROWS || x1 >= SCREEN_COLUMNS || y1 >= SCREEN_COLUMNS)
+    if (x0 >= TEXT_COLUMNS || y0 >= TEXT_ROWS || x1 >= TEXT_COLUMNS || y1 >= TEXT_COLUMNS)
         return;
     if (TextColumn < x0 || TextColumn > x1 || TextRow < y0 || TextRow > y1) {
         TextColumn = x0;

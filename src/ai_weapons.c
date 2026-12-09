@@ -66,7 +66,6 @@ extern __far char MsgIsKilled[];        /* $1832A */
 #define MEMORIZED_SIZE      0x8d        /* entries of Player.memorized */
 #define SPELL_SELECTED      0x80        /* selected, not memorized yet */
 
-#define STATUS_GONE         8
 #define STATUS_REMOVED      10          /* taken out of the combat */
 #define CF2_NO_DEATH_TEXT   0x08        /* Player.creature_flags2: no "dying"/"killed" line */
 

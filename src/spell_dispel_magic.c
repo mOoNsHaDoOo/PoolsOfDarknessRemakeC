@@ -8,8 +8,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-#define CLOUD_STINKING   0x1d       /* map cell values of the clouds */
-#define CLOUD_KILL       0x1c
 #define PERMANENT_EFFECT 0xff       /* Effect.param: cannot be dispelled */
 #define EFFECT_LEVEL     0x1f       /* Effect.param: level of the caster */
 #define CLOUD_DISPELLED  (-1)       /* Cloud.duration: gone at the next ageing */
@@ -89,7 +87,7 @@ void SpellDispelMagic(void)
         x = TargetX + DirDX[LoopCounter];
         y = TargetY + DirDY[LoopCounter];
         CombatMapCell(x, y, &f.parts, &f.cell);
-        if (f.cell != CLOUD_STINKING && f.cell != CLOUD_KILL)
+        if (f.cell != CLOUD_STINKING && f.cell != CLOUD_CLOUDKILL)
             continue;
         f.parts = (f.cell == CLOUD_STINKING) ? 4 : 9;
         for (cloud = CloudList; cloud != NULL; cloud = cloud->next) {

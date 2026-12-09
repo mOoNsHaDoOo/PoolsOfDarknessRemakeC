@@ -19,7 +19,7 @@ extern __far char MsgHasScribed2[];     /* $13196, same text */
 #define ITEM_CONTAINER   'I'
 
 /* a slot holds a spell marked to be scribed */
-#define MARKED(slot)     ((uint8_t)(slot) > SPELL_SELECTED)
+#define SLOT_MARKED(slot)     ((uint8_t)(slot) > SPELL_SELECTED)
 
 /* copies the spell of slot into the spell book of pl and takes it off the
  * scroll */
@@ -56,7 +56,7 @@ int8_t ScribeNextScroll(struct Player *pl, uint8_t *learned)
             scroll = it->contents;
             for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
                 for (slot = 1; slot <= 3 && next_level == 0; slot++) {
-                    if (!MARKED(scroll->spell_slot[slot]))
+                    if (!SLOT_MARKED(scroll->spell_slot[slot]))
                         continue;
                     if (*learned) {
                         next_level = SpellTable[scroll->spell_slot[slot] & SPELL_ID_MASK].spell_level;
@@ -69,7 +69,7 @@ int8_t ScribeNextScroll(struct Player *pl, uint8_t *learned)
             }
         } else {
             for (slot = 1; slot <= 3 && next_level == 0; slot++) {
-                if (!MARKED(it->spell_slot[slot]))
+                if (!SLOT_MARKED(it->spell_slot[slot]))
                     continue;
                 if (*learned) {
                     next_level = SpellTable[it->spell_slot[slot] & SPELL_ID_MASK].spell_level;

@@ -45,19 +45,7 @@ extern __far char EvilText[];    /* $1FC8B */
 extern __far char CreationDoneText[];         /* $1FC90 */
 extern __far char CreationExitText[];         /* $1FC95 */
 
-/* AddUiGadget takes a list of words and pointers, ended by 0 */
-#define ADD_GADGETS      ((void (*)(int16_t, ...))AddUiGadget)
-#define G_BUTTON         1      /* x, y, label */
-#define G_RADIO_GROUP    2      /* number of buttons */
-#define G_RADIO          3      /* x, y, label */
-#define G_SET_FLAG(n)    (0x10 + (n))
 #define G_HIDDEN         G_SET_FLAG(1)
-#define G_HOTKEY         0x20
-#define G_HOTKEY2        0x21
-#define G_CALLBACK       0x22
-#define G_VALUE          0x23   /* pointer to the value edited */
-#define G_HEIGHT         0x24
-#define G_COLOUR         0x26
 
 #define LEFT_COLUMN      0x1f46
 #define CLASS_COLUMN     0x1f86
@@ -93,7 +81,7 @@ int8_t PickRaceClassScreen(void)
     InvalidateMenuBar();
     BeginGadgets();
 
-    ADD_GADGETS(G_RADIO_GROUP, 6, G_CALLBACK, UpdateClassGadgets, G_VALUE, &RaceChoice,
+    AddUiGadget(G_RADIO_GROUP, 6, G_CALLBACK, UpdateClassGadgets, G_VALUE, &RaceChoice,
                 RADIO(0x1f4c, LEFT_COLUMN, RaceElfText),
                 RADIO(0x1f50, LEFT_COLUMN, RaceHalfElfText),
                 RADIO(0x1f54, LEFT_COLUMN, RaceDwarfText),
@@ -101,32 +89,32 @@ int8_t PickRaceClassScreen(void)
                 RADIO(0x1f5c, LEFT_COLUMN, RaceHalflingText),
                 RADIO(0x1f60, LEFT_COLUMN, RaceHumanText),
                 0);
-    ADD_GADGETS(G_RADIO_GROUP, 2, G_CALLBACK, SexGadgetClick, G_VALUE, &SexChoice,
+    AddUiGadget(G_RADIO_GROUP, 2, G_CALLBACK, SexGadgetClick, G_VALUE, &SexChoice,
                 RADIO(0x1f92, LEFT_COLUMN, SexMaleText),
                 RADIO(0x1f96, LEFT_COLUMN, SexFemaleText),
                 0);
-    ADD_GADGETS(G_RADIO_GROUP, 17, G_CALLBACK, ClassGadgetClick, G_VALUE, &ClassListChoice,
+    AddUiGadget(G_RADIO_GROUP, 17, G_CALLBACK, ClassGadgetClick, G_VALUE, &ClassListChoice,
                 RADIO(0x1f52, CLASS_COLUMN, ClassClericText),
                 RADIO(0x1f56, CLASS_COLUMN, ClassDruidText), G_HIDDEN,
                 RADIO(0x1f56, CLASS_COLUMN, ClassFighterText),
                 RADIO(0x1f5a, CLASS_COLUMN, ClassPaladinText),
                 RADIO(0x1f5e, CLASS_COLUMN, ClassRangerText),
                 0);
-    ADD_GADGETS(RADIO(0x1f62, CLASS_COLUMN, ClassMageText),
+    AddUiGadget(RADIO(0x1f62, CLASS_COLUMN, ClassMageText),
                 RADIO(0x1f66, CLASS_COLUMN, ClassThiefText),
                 RADIO(0x1f6a, CLASS_COLUMN, ClassMonkText), G_HIDDEN,
                 RADIO(0x1f6a, CLASS_COLUMN, ClassClericFighterText),
                 RADIO(0x1f6e, CLASS_COLUMN, ClassClericFighterMageText),
                 RADIO(0x1f72, CLASS_COLUMN, ClassClericRangerText),
                 0);
-    ADD_GADGETS(RADIO(0x1f76, CLASS_COLUMN, ClassClericMageText),
+    AddUiGadget(RADIO(0x1f76, CLASS_COLUMN, ClassClericMageText),
                 RADIO(0x1f76, CLASS_COLUMN, ClassClericThiefText), G_HIDDEN,
                 RADIO(0x1f7a, CLASS_COLUMN, ClassFighterMageText),
                 RADIO(0x1f7e, CLASS_COLUMN, ClassFighterThiefText),
                 RADIO(0x1f82, CLASS_COLUMN, ClassFighterMageThiefText),
                 RADIO(0x1f86, CLASS_COLUMN, ClassMageThiefText),
                 0);
-    ADD_GADGETS(G_RADIO_GROUP, 3, G_CALLBACK, LawChaosGadgetClick, G_VALUE, &AlignmentLawAxis,
+    AddUiGadget(G_RADIO_GROUP, 3, G_CALLBACK, LawChaosGadgetClick, G_VALUE, &AlignmentLawAxis,
                 RADIO(0x1f6e, LEFT_COLUMN, LawfulText),
                 RADIO(0x1f72, LEFT_COLUMN, LawNeutralText),
                 RADIO(0x1f76, LEFT_COLUMN, ChaoticText),
@@ -135,7 +123,7 @@ int8_t PickRaceClassScreen(void)
                 RADIO(0x1f80, LEFT_COLUMN, MoralNeutralText),
                 RADIO(0x1f84, LEFT_COLUMN, EvilText),
                 0);
-    ADD_GADGETS(G_BUTTON, 0x1f9e, 0x1f44, CreationDoneText, G_SET_FLAG(4),
+    AddUiGadget(G_BUTTON, 0x1f9e, 0x1f44, CreationDoneText, G_SET_FLAG(4),
                     G_HOTKEY, 'D', G_HEIGHT, 4, G_CALLBACK, InitNewCharacterClass, G_SET_FLAG(5),
                 G_BUTTON, 0x1f9e, 0x1f58, CreationExitText, G_SET_FLAG(4),
                     G_HOTKEY, 'E', G_HOTKEY2, '#', G_HEIGHT, 4,

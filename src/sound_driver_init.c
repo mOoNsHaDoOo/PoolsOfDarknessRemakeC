@@ -11,13 +11,13 @@
 #include "pod.h"
 #include "sound_driver_init.h"
 
-#define MEMF_PUBLIC_CLEAR  0x10001
+#define MEMF_PUBLIC_CLEAR  0x10001     /* MEMF_PUBLIC | MEMF_CLEAR */
 #define INTB_VERTB         5
 #define NT_MSGPORT         4
 #define PA_IGNORE          2
 #define GFXF_PAL           4
 #define NTSC_CLOCK         3579546L     /* colour clock, Hz */
-#define PAL_CLOCK          3546895L
+#define PAL_CLOCK          3546895L     /* colour clock, Hz */
 
 extern int32_t SndTimerClock;                   /* $747A6 */
 extern struct PodInterrupt SndVblankInterrupt;  /* $7482A */

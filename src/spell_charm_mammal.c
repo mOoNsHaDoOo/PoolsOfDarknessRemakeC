@@ -11,7 +11,6 @@
 #define CREATURE_MAMMAL  0x02   /* Player.creature_flags */
 #define SAVE_VS_SPELL    4      /* index of Player.saving_throw */
 #define CLASS_CLERIC     0      /* Player.char_class */
-#define CLASS_MAGIC_USER 5
 #define MEMORIZED_SIZE   0x8d   /* entries in Player.memorized */
 #define SPELL_SELECTED   0x80   /* selected, not memorized yet */
 
@@ -60,7 +59,7 @@ void SpellFeeblemind(void)
     saved_throw = target->saving_throw[SAVE_VS_SPELL];
     switch ((int8_t)target->char_class) {
     case CLASS_CLERIC:     target->saving_throw[SAVE_VS_SPELL]--;    break;
-    case CLASS_MAGIC_USER: target->saving_throw[SAVE_VS_SPELL] += 4; break;
+    case CL_MAGE:          target->saving_throw[SAVE_VS_SPELL] += 4; break;
     default:               target->saving_throw[SAVE_VS_SPELL] += 2; break;
     }
     ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, NoMsgFeeblemind);

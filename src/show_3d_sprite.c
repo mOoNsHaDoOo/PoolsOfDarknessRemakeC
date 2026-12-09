@@ -11,7 +11,6 @@
 extern __far char EmptyPicName2[];       /* $3DA50 "" */
 extern __far char MsgIllegalSpriteRange[]; /* $3DAB4 */
 
-#define NO_PICTURE     0xff
 #define SPRITE_CELL    3                /* cell of the 3D view where sprites go */
 
 /*

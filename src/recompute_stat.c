@@ -38,13 +38,12 @@ extern __far char MsgIsKilled4[];        /* $23AAC */
 #define EF_CON_REGENERATION 0x3e        /* constitution 20 and above */
 
 #define CREATURE2_NO_DYING  0x08        /* Player.creature_flags2: no "dying"/"killed" text */
-#define STATUS_GONE         8
 #define STATUS_10           10
 
-/* DamageType */
-#define DAMAGE_FIRE         1
-#define DAMAGE_COLD         2
-#define DAMAGE_ELECTRICITY  4
+/* DamageType bits */
+#define DMG_FIRE            0x01
+#define DMG_COLD            0x02
+#define DMG_ELECTRICITY     0x04
 #define DAMAGE_MAGICAL      8
 
 /* events (TriggerEvent) */
@@ -325,13 +324,13 @@ void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved)
     else
         FormatTo(text, FmtTakesDamage, DamageAmount, MsgPointsOfDamage2);
     switch (DamageType & ~DAMAGE_MAGICAL) {
-    case DAMAGE_FIRE:
+    case DMG_FIRE:
         strcpy(text, FormatText(FmtFromFire, text));
         break;
-    case DAMAGE_COLD:
+    case DMG_COLD:
         strcpy(text, FormatText(FmtFromCold, text));
         break;
-    case DAMAGE_ELECTRICITY:
+    case DMG_ELECTRICITY:
         strcpy(text, FormatText(FmtFromElectricity, text));
         break;
     default:

@@ -12,10 +12,8 @@
 
 #define SPELL_GAZE         0x7c   /* used by GazeAttack: no animation */
 #define MISSILE_BALL       0x20   /* missile frames of the big ball spells */
-#define MISSILE_BOLT       0x13
 #define MAP_WIDTH          50
 #define MAP_HEIGHT         25
-#define ICON_SLOTS         0x25   /* CombatIconPic: entries per icon frame */
 #define CONE_ROUND         0xff   /* FindConeTargets: a round area at the end */
 
 
@@ -64,7 +62,7 @@ static void animate_spell(struct Player *caster, uint8_t spell)
     if (big_missile(spell))
         LoadMissileFrames(MISSILE_BALL);
     else
-        LoadMissileFrames(MISSILE_BOLT);
+        LoadMissileFrames(MISSILE_RAY);
     x = CombatantX(caster);
     y = CombatantY(caster);
     for (dir = 0; !InFrontArc(x, y, TargetX, TargetY, dir); dir++)
@@ -392,7 +390,7 @@ void AffectSpellTargets(int16_t save_modifier, char *text)
         target = SpellTargets[i];
         if (i < SpellTargetCount) {
             PlaySound(3);
-            LoadMissileFrames(MISSILE_BOLT);
+            LoadMissileFrames(MISSILE_RAY);
             ty = CombatantY(target);
             tx = CombatantX(target);
             cy = CombatantY(CurrentPlayer);

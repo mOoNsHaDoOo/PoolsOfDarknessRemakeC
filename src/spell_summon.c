@@ -6,8 +6,8 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-#define STATUS_WAITING     9      /* summoned creature not on the map yet */
 #define MAP_WIDTH          50
 #define MAP_HEIGHT         25
 #define MAX_SUMMONED       2

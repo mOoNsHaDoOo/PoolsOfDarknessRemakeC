@@ -17,6 +17,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 #define MEMORIZED_SIZE   0x8d   /* entries in Player.memorized */
 #define SPELL_SELECTED   0x80   /* high bit: selected, not learned yet */
@@ -27,7 +28,6 @@
 
 /* spell classes (SpellInfo.spell_class, index of Player.spells_per_level) */
 #define CLASS_CLERIC      0
-#define CLASS_MAGIC_USER  2
 
 /* messages of the original program (code hunk) */
 extern __far char MsgNoMagicHere[];      /* $10484 */
@@ -203,7 +203,7 @@ int8_t SpellsLeftToMemorize(int16_t level, int16_t spell_class, uint8_t *selecte
         count = allowed;
     left = (int8_t)(allowed - count);
 
-    if (cls == CLASS_MAGIC_USER) {
+    if (cls == SPELLS_MAGE) {
         if (pl->ability[AB_INT].current < 12 && lvl > 6) left = 0;
         if (pl->ability[AB_INT].current < 14 && lvl > 7) left = 0;
         if (pl->ability[AB_INT].current < 16 && lvl > 8) left = 0;

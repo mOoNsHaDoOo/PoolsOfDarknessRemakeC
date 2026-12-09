@@ -33,7 +33,7 @@
 
 #define FIELD_NAME       6         /* ModifyField: the name is being edited */
 #define LIST_RIGHT_EDGE  0x26      /* right column of a full-width list */
-#define CELL             12        /* pixels of a combat map cell */
+#define CELL_PX          12        /* pixels of a combat map cell */
 
 extern uint8_t MenuTimedOut;               /* $72360 */
 extern uint8_t SpaceKeyPressed;            /* $72363 */
@@ -263,15 +263,20 @@ int8_t CombatMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t p
     SetMenuWordCount(PrepareMenuBar(hotkeys, words, prompt,
                                     &((struct WordBytes *)&all_keys)->low));
     if (MenuBarDrawn)
-        AddUiGadget(5, x * CELL + 0x1f44, 0x1f40, 0xc, y * CELL + 4, 0x29, 9, 0x14,
-                    5, 0x1f40, y * CELL + 0x1f44, x * CELL + 2, 0xc, 0x29, 0xb, 0x14,
-                    5, x * CELL + 0x1f44, y * CELL + 0x1f4e, 0xc, (6 - y) * CELL + 6, 0x29, 5, 0x14,
-                    5, x * CELL + 0x1f52, y * CELL + 0x1f42, (6 - x) * CELL + 4, 0xc, 0x29, 7, 0x14, 0);
+        AddUiGadget(5, x * CELL_PX + 0x1f44, 0x1f40, 0xc, y * CELL_PX + 4, 0x29, 9, 0x14,
+                    5, 0x1f40, y * CELL_PX + 0x1f44, x * CELL_PX + 2, 0xc, 0x29, 0xb, 0x14,
+                    5, x * CELL_PX + 0x1f44, y * CELL_PX + 0x1f4e, 0xc, (6 - y) * CELL_PX + 6,
+                        0x29, 5, 0x14,
+                    5, x * CELL_PX + 0x1f52, y * CELL_PX + 0x1f42, (6 - x) * CELL_PX + 4, 0xc,
+                        0x29, 7, 0x14, 0);
     if (MenuBarDrawn)
-        AddUiGadget(5, 0x1f40, 0x1f40, x * CELL + 4, y * CELL + 4, 0x29, 0xa, 0x14,
-                    5, 0x1f40, y * CELL + 0x1f50, x * CELL + 4, (6 - y) * CELL + 4, 0x29, 4, 0x14,
-                    5, x * CELL + 0x1f50, y * CELL + 0x1f50, (6 - x) * CELL + 4, (6 - y) * CELL + 4, 0x29, 6, 0x14,
-                    5, x * CELL + 0x1f50, 0x1f40, (6 - x) * CELL + 4, y * CELL + 4, 0x29, 8, 0x14, 0);
+        AddUiGadget(5, 0x1f40, 0x1f40, x * CELL_PX + 4, y * CELL_PX + 4, 0x29, 0xa, 0x14,
+                    5, 0x1f40, y * CELL_PX + 0x1f50, x * CELL_PX + 4, (6 - y) * CELL_PX + 4,
+                        0x29, 4, 0x14,
+                    5, x * CELL_PX + 0x1f50, y * CELL_PX + 0x1f50, (6 - x) * CELL_PX + 4,
+                        (6 - y) * CELL_PX + 4, 0x29, 6, 0x14,
+                    5, x * CELL_PX + 0x1f50, 0x1f40, (6 - x) * CELL_PX + 4, y * CELL_PX + 4,
+                        0x29, 8, 0x14, 0);
     if (MenuBarDrawn)
         AddUiGadget(7, CombatMenuSpaceKey, 0);
     SetMenuMode(MODE_MAP);

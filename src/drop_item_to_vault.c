@@ -32,14 +32,14 @@ enum { ITEM_READY, ITEM_USE, ITEM_TRADE, ITEM_DEPOSIT, ITEM_DROP, ITEM_HALVE,
        ITEM_JOIN, ITEM_SELL, ITEM_IDENTIFY, ITEM_EXIT };
 
 /* the message box under the list */
-#define BOX_LEFT    1
-#define BOX_TOP     0x15
-#define BOX_RIGHT   0x26
-#define BOX_BOTTOM  0x16
+#define VAULT_BOX_LEFT    1
+#define VAULT_BOX_TOP     0x15
+#define VAULT_BOX_RIGHT   0x26
+#define VAULT_BOX_BOTTOM  0x16
 
 static void show_box(char *text)
 {
-    PrintTextBox(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM, 4, 0, 1, text);
+    PrintTextBox(VAULT_BOX_LEFT, VAULT_BOX_TOP, VAULT_BOX_RIGHT, VAULT_BOX_BOTTOM, 4, 0, 1, text);
 }
 
 /* PrintItemName takes the owner as two words (high, low) */
@@ -126,7 +126,7 @@ static void deposit_item(struct Player *pl, struct Item *item, uint8_t *redraw_l
             *redraw_list = 1;
         }
     }
-    ClearTextArea(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM);
+    ClearTextArea(VAULT_BOX_LEFT, VAULT_BOX_TOP, VAULT_BOX_RIGHT, VAULT_BOX_BOTTOM);
 }
 
 /*
@@ -214,7 +214,8 @@ void DropItemToVault(uint8_t *done)
                             DestroyItem(CurrentPlayer, item);
                             redraw_list = 1;
                         }
-                        ClearTextArea(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM);
+                        ClearTextArea(VAULT_BOX_LEFT, VAULT_BOX_TOP, VAULT_BOX_RIGHT,
+                                      VAULT_BOX_BOTTOM);
                     } else {
                         choice = 0xff;
                     }

@@ -10,7 +10,7 @@
 
 #define MUSIC_STACK_SIZE   0x300
 
-#define CMD_READ           9
+#define GPD_READEVENT      9        /* CMD_NONSTD + 0 */
 #define GPD_SETCTYPE       11
 #define GPD_SETTRIGGER     13
 #define GPCT_ABSJOYSTICK   3
@@ -50,7 +50,7 @@ void StopMusicTask(void)
  */
 void GamePortQueueRead(void)
 {
-    GamePortRequest->command = CMD_READ;
+    GamePortRequest->command = GPD_READEVENT;
     GamePortRequest->data = &JoyEvent;
     GamePortRequest->length = sizeof(struct JoyEvent);
     SendIO(GamePortRequest);

@@ -16,10 +16,11 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_amiga.h"
 #include "pod_vars.h"
 
-#define SCREEN_ROWS        200
-#define SCREEN_COLUMNS     320
+#define SCREEN_HEIGHT      200      /* pixels */
+#define SCREEN_WIDTH       320
 #define ROW_BYTES          40
 #define PLANE_BYTES        8000     /* 40 x 200 */
 #define PLANES_MAX         5
@@ -35,7 +36,6 @@
 
 /* the timer request */
 #define TIMER_UNIT_MICROHZ 0
-#define MEMF_PUBLIC_CLEAR  0x10003L /* MEMF_PUBLIC | MEMF_CHIP | MEMF_CLEAR */
 
 /* run-length images (UnpackRleClipped): control bytes */
 #define RLE_FILL           0x80     /* with RLE_DATA: literal bytes, alone: one byte repeated */
@@ -295,8 +295,8 @@ int16_t PlotPixel(int16_t row, int16_t column, int16_t ch, int16_t colour)
     uint8_t *glyph, *p0, *p1, *p2, *p3;
     int16_t offset, n;
 
-    if (row < 0 || column < 0 || row > SCREEN_ROWS - GLYPH_ROWS
-            || column > SCREEN_COLUMNS - 8)
+    if (row < 0 || column < 0 || row > SCREEN_HEIGHT - GLYPH_ROWS
+            || column > SCREEN_WIDTH - 8)
         return entry_d0;
     if (c < FIRST_GLYPH) {
         if (ColourRemapLoaded)
@@ -597,7 +597,7 @@ void PaletteHookNop(void)
  */
 int16_t ScreenHeight(void)
 {
-    return SCREEN_ROWS;
+    return SCREEN_HEIGHT;
 }
 
 /*
@@ -605,7 +605,7 @@ int16_t ScreenHeight(void)
  */
 int16_t ScreenWidth(void)
 {
-    return SCREEN_COLUMNS;
+    return SCREEN_WIDTH;
 }
 
 /*
@@ -901,7 +901,7 @@ void UnpackRleClipped(int16_t skip_rows, int16_t rows, int16_t skip_columns, int
  */
 void OpenTimer(void)
 {
-    TimerRequest = AllocMem(sizeof(struct TimeRequest), MEMF_PUBLIC_CLEAR);
+    TimerRequest = AllocMem(sizeof(struct TimeRequest), MEMF_PUBLIC_CHIP_CLEAR);
     TimerRequest->node_type = NT_MESSAGE;
     TimerRequest->node_pri = 0;
     TimerRequest->reply_port = CreatePort(NULL, 0);

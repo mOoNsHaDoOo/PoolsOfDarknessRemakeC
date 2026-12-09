@@ -29,7 +29,6 @@ extern __far char MsgCollapsesFromDraining[];   /* $2610F */
 #define SPELL_SELECTED   0x80   /* selected, not memorized yet */
 #define SPELL_ID_MASK    0x7f
 #define CLASS_COUNT      7
-#define STATUS_GONE      8      /* Player.status: drained away */
 
 /*
  * TrimMemorizedSpells   [$25c98]

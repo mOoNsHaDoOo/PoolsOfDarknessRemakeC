@@ -25,7 +25,6 @@
 #define KEY_LF            10
 #define KEY_RETURN        13
 #define KEY_BACKQUOTE     '`'       /* cancels, as Esc */
-#define KEY_DELETE        0x106
 #define DEFAULT_MARK      1         /* byte after the NUL of a preset answer */
 
 /* note codes of the songs (NoteDuration) */
@@ -152,7 +151,7 @@ int8_t InputString(char *prompt, char *buffer, int16_t max_len, int16_t x_offset
             }
             break;
         case KEY_BACKSPACE:
-        case KEY_DELETE:
+        case KEY_LEFT:              /* cursor left erases too */
             if (preset) {
                 /* erase the preset answer */
                 PrintAtColour(WIN_Y, text_x - char_width, WIN_COLOURS, FmtSpaces2,

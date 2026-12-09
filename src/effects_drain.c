@@ -27,8 +27,7 @@ extern __far char MsgTurnedToStone[];   /* $2514C */
 #define PRAYER_SIDE             0x80    /* prayer parameter: side of the caster */
 
 /* petrifying gaze */
-#define GAZE_TARGET_KIND        0x82
-#define MISSILE_GAZE            0x14
+#define STONE_GAZE_AIM          0x82    /* ChooseSpellTargetsHook: targets as for spell $82 */
 #define EF_GAZE_REFLECTABLE     0x3b    /* the gazer's gaze can be reflected */
 #define EF_REFLECTS_GAZE        0x48    /* the target reflects gazes */
 #define EF_STONE_IMMUNE_A       0x7e    /* the target cannot be petrified */
@@ -181,7 +180,7 @@ void PetrifyingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
 
     if ((uint8_t)removing)
         return;
-    ChooseSpellTargetsHook(GAZE_TARGET_KIND, 1, &CombatMenuAnswered);
+    ChooseSpellTargetsHook(STONE_GAZE_AIM, 1, &CombatMenuAnswered);
     if (IsPartySide(pl) != FirstSpellTarget->combat_side)
         CombatMenuAnswered = 0;
     if (!CombatMenuAnswered)
@@ -189,7 +188,7 @@ void PetrifyingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
 
     ActionTarget = FirstSpellTarget;
     PlayerMessage(pl, MsgGazes, 10, 0);
-    LoadMissileFrames(MISSILE_GAZE);
+    LoadMissileFrames(MISSILE_LIGHTNING);
     gaze_missile(pl, ActionTarget);
     if (FindEffect(pl, EF_GAZE_REFLECTABLE, &found) &&
         FindEffect(ActionTarget, EF_REFLECTS_GAZE, &found)) {

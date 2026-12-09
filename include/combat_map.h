@@ -11,6 +11,14 @@
 #define MAP_HEIGHT       25
 #define SHAPE_PARTS       6     /* cells of the largest shape */
 
+/* clouds on the combat map (third output of ProbeCombatStep) */
+#define CLOUD_BLADE_BARRIER     0x1b
+#define CLOUD_CLOUDKILL         0x1c
+#define CLOUD_STINKING          0x1d
+#define CLOUD_1E                0x1e
+#define CLOUD_1F                0x1f
+#define CLOUD_1D6               0x20    /* 1d6 damage */
+
 
 
 

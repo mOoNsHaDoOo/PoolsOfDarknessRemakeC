@@ -2,9 +2,9 @@
  * program.  Hand-written from the original machine code; checked by
  * tools/difftest.py. */
 #include "pod.h"
+#include "pod_amiga.h"
 
 #define MUSIC_STACK_SIZE   0x300
-#define MEMF_PUBLIC_CLEAR  0x10003L
 
 
 extern __far char MusicTaskName[];          /* $54D60 */
@@ -18,8 +18,8 @@ void StartMusicTask(void)
 {
     uint8_t *top;
 
-    MusicTaskStack = AllocMem(MUSIC_STACK_SIZE, MEMF_PUBLIC_CLEAR);
-    MusicTask = AllocMem(sizeof(struct TaskData), MEMF_PUBLIC_CLEAR);
+    MusicTaskStack = AllocMem(MUSIC_STACK_SIZE, MEMF_PUBLIC_CHIP_CLEAR);
+    MusicTask = AllocMem(sizeof(struct TaskData), MEMF_PUBLIC_CHIP_CLEAR);
     MusicTask->sp_lower = MusicTaskStack;
     top = MusicTaskStack + MUSIC_STACK_SIZE;
     MusicTask->sp_upper = top;

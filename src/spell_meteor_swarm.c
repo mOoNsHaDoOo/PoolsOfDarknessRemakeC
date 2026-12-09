@@ -11,7 +11,7 @@
 #include "pod_game.h"
 
 #define METEORS          4
-#define DAMAGE_FIRE      9        /* DamageType */
+#define METEOR_DAMAGE    0x09     /* DamageType: fire + magic */
 #define SAVE_VS_SPELL    4
 #define MISSILE_METEOR   0x20     /* missile frames of the meteor */
 
@@ -94,7 +94,7 @@ void SpellMeteorSwarm(void)
     int8_t seen;
 
     AreaSpell = 1;
-    DamageType = DAMAGE_FIRE;
+    DamageType = METEOR_DAMAGE;
     from.x = CombatantX(caster);
     from.y = CombatantY(caster);
     target.x = TargetX;

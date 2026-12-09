@@ -18,7 +18,7 @@
 #define DISSOLVE_STEP      0x141    /* the pixel order of the dissolve */
 #define MODE_NEWFILE       1006
 #define KEY_BACKSPACE      8
-#define KEY_DELETE         0x7f
+#define ASCII_DEL          0x7f     /* never returned: GetKey gives KEY_DEL (sic) */
 
 /* joystick (open_game_port.c) */
 extern int8_t JoyDeltaX[9];                   /* $73E1C column step of each direction */
@@ -822,7 +822,7 @@ int32_t ConsoleAskYesNo(char *format, ...)
         case KEY_BACKSPACE:
         case 'N':
         case 'n':
-        case KEY_DELETE:
+        case ASCII_DEL:
             ConsolePrintf(MsgNo);
             return 0;
         case ' ':

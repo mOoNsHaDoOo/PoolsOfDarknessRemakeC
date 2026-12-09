@@ -14,8 +14,7 @@ extern __far char MsgGazes3[];          /* $26604 */
 extern __far char MsgReflectsIt2[];     /* $2660D */
 extern __far char MsgParalyzed[];       /* $2661A */
 
-#define GAZE_TARGET_KIND        0x0a
-#define MISSILE_GAZE            0x14
+#define PARALYZING_GAZE_AIM     0x0a    /* ChooseSpellTargetsHook: targets as for spell $0A */
 #define DMG_GAZE                0x10
 #define SAVE_VS_PETRIFY         1
 #define EF_GAZE_REFLECTABLE     0x3b    /* the gazer's gaze can be reflected */
@@ -47,7 +46,7 @@ void ParalyzingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
 
     if ((uint8_t)removing)
         return;
-    ChooseSpellTargetsHook(GAZE_TARGET_KIND, 1, &CombatMenuAnswered);
+    ChooseSpellTargetsHook(PARALYZING_GAZE_AIM, 1, &CombatMenuAnswered);
     if (IsPartySide(pl) != FirstSpellTarget->combat_side)
         CombatMenuAnswered = 0;
     if (!CombatMenuAnswered)
@@ -56,7 +55,7 @@ void ParalyzingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
     DamageType = DMG_GAZE;
     ActionTarget = FirstSpellTarget;
     PlayerMessage(pl, MsgGazes3, 10, 0);
-    LoadMissileFrames(MISSILE_GAZE);
+    LoadMissileFrames(MISSILE_LIGHTNING);
     gaze_missile(pl, ActionTarget);
     if (FindEffect(pl, EF_GAZE_REFLECTABLE, &found) &&
         FindEffect(ActionTarget, EF_REFLECTS_GAZE, &found)) {

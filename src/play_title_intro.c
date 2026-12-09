@@ -12,8 +12,6 @@
 extern __far char NameIntro[];          /* $309B8 file of the intro pictures */
 extern __far char NameTitle2[];         /* $309BE file of the title picture */
 
-#define NO_KEY    ' '                   /* WaitKeyTimeout: the time ran out */
-
 /*
  * PlayTitleIntro   [$30918]
  */

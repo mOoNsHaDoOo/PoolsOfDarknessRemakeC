@@ -30,7 +30,7 @@ extern __far char LabelCha[];           /* $30F17 */
 /* names (DATA) */
 
 #define RACE_HUMAN      5              /* only humans change class */
-#define CLASSES         7              /* Player.level[] */
+#define CLASS_COUNT     7              /* Player.level[], CL_* */
 
 /* PrintItemName takes the owner as two words it does not read */
 #define OWNER_WORDS(pl)  (int16_t)((uint32_t)(pl) >> 16), (int16_t)(uint32_t)(pl)
@@ -79,13 +79,13 @@ void ShowCharacterSheet(void)
     /* class */
     strcpy(text, ClassNames[(int8_t)SheetPlayer->char_class]);
     if (SheetPlayer->race == RACE_HUMAN) {
-        for (cls = 0; cls < CLASSES; cls++) {
+        for (cls = 0; cls < CLASS_COUNT; cls++) {
             if (SheetPlayer->level_former[cls] == 0)
                 continue;
             dual_class = 1;
             if (DualClassLevel(SheetPlayer) > SheetPlayer->level_former[cls]) {
                 strcpy(text, FormatText(FmtTwoClasses, text, ClassNames[cls]));
-                cls = CLASSES - 1;
+                cls = CLASS_COUNT - 1;
             }
         }
     }
@@ -95,24 +95,24 @@ void ShowCharacterSheet(void)
     PrintAt(1, 7, 15, 0, LabelLevel);
     strcpy(text, EmptyLevels);
     if (dual_class) {
-        for (cls = 0; cls < CLASSES; cls++) {
+        for (cls = 0; cls < CLASS_COUNT; cls++) {
             if (SheetPlayer->level[cls] > 0) {
                 strcpy(text, FormatText(FmtAppendNumber, text,
                                                 (uint16_t)SheetPlayer->level[cls]));
-                cls = CLASSES - 1;
+                cls = CLASS_COUNT - 1;
             }
         }
-        for (cls = 0; cls < CLASSES; cls++) {
+        for (cls = 0; cls < CLASS_COUNT; cls++) {
             if (DualClassLevel(SheetPlayer) > SheetPlayer->level_former[cls] &&
                 SheetPlayer->level_former[cls] > 0) {
                 strcpy(text, FormatText(FmtTwoLevels, text,
                                                 ByteToText(SheetPlayer->level_former[cls])));
-                cls = CLASSES - 1;
+                cls = CLASS_COUNT - 1;
             }
         }
     } else {
         separator = 0;
-        for (cls = 0; cls < CLASSES; cls++) {
+        for (cls = 0; cls < CLASS_COUNT; cls++) {
             if (SheetPlayer->level[cls] == 0)
                 continue;
             if (separator)

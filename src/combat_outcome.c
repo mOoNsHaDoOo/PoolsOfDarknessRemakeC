@@ -27,12 +27,10 @@ extern __far char FmtExperience[];      /* $3E446 "%s%ld" */
 /* Player.status values used here (names: DATA $7325E) */
 #define STATUS_ANIMATED   1
 #define STATUS_RUNNING    3             /* fled from the combat */
-#define STATUS_GONE       9
 
 #define SIDE_MONSTERS     1             /* Player.combat_side */
 #define CONTROL_NPC       0x80          /* Player.control: NPC bit */
 #define ITEM_NO_LOOT      0x69          /* Item.type of the items monsters keep */
-#define NO_PICTURE        (-1)
 
 /* character classes (Player.char_class, names DATA $731C2) */
 #define CLASS_CLERIC      0
@@ -54,7 +52,7 @@ extern __far char FmtExperience[];      /* $3E446 "%s%ld" */
  */
 void ShowBigPic(void)
 {
-    if ((int8_t)BigPicId == NO_PICTURE)
+    if ((int8_t)BigPicId == (int8_t)NO_PICTURE)
         LoadBigPic((uint8_t)LastBigPicId);
     DrawPictureFrame();
     DrawPictureFrameAtCell(1, 1, 1, BigPicture);
@@ -149,7 +147,7 @@ void CollectMonsterLoot(int32_t *experience)
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         it = pl->items;
         if (pl->combat_side != SIDE_MONSTERS || pl->status == STATUS_OKAY ||
-            pl->status == STATUS_RUNNING || pl->status == STATUS_GONE)
+            pl->status == STATUS_RUNNING || pl->status == STATUS_WAITING)
             continue;
         MonstersFought = 1;
         if (pl->turn->not_party != 1)

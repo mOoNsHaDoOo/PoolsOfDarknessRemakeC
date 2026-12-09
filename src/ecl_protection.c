@@ -25,7 +25,6 @@ extern __far char NameTitle[];          /* $30912 file of the title pictures */
 
 #define KEY_SOUND          0x13         /* Ctrl-S */
 #define KEY_MUSIC          0x14         /* Ctrl-T */
-#define NO_KEY             ' '          /* WaitKeyTimeout: time out */
 
 #define SOUND_EFFECT       0x80         /* $2C: bit 7 an effect, else a sound 2..14 */
 

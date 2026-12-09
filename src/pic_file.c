@@ -25,7 +25,6 @@ extern __far char TextPic2[];           /* $3DA17 "PIC" */
 extern __far char TextPic3[];           /* $3DA1B "PIC" */
 extern __far char TextPic4[];           /* $3DA1F "PIC" */
 
-#define NO_PICTURE     0xff             /* id: keep what is loaded */
 #define PIC_GROUP      0x32
 #define TICKS_PER_SEC  72               /* GetTicks() units per second */
 

@@ -8,12 +8,12 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char MsgParalyzedByPoison[];  /* $23F9A */
 
 /* DamageType bits and the Player.creature_flags2 bits that resist them */
-#define DAMAGE_POISON           0x80
 #define DAMAGE_40               0x40
 #define CREATURE2_NO_POISON     0x10
 #define CREATURE2_NO_40         0x08
@@ -29,7 +29,7 @@ void CheckDamageTypeImmunity(struct Player *pl)
 {
     int8_t immune = 0;
 
-    if ((DamageType & DAMAGE_POISON) && (pl->creature_flags2 & CREATURE2_NO_POISON))
+    if ((DamageType & DMG_POISON) && (pl->creature_flags2 & CREATURE2_NO_POISON))
         immune = 1;
     if ((DamageType & DAMAGE_40) && (pl->creature_flags2 & CREATURE2_NO_40))
         immune = 1;

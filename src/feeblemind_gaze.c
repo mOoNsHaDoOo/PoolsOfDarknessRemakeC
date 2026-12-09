@@ -15,8 +15,7 @@ extern __far char MsgGazes2[];          /* $2566C */
 extern __far char MsgStaresBlankly[];   /* $25675 */
 
 #define CREATURE_ANIMAL     0x45        /* creature_flags bits of animals */
-#define GAZE_TARGET_KIND    0x44
-#define MISSILE_GAZE        0x14
+#define FEEBLEMIND_GAZE_AIM 0x44        /* ChooseSpellTargetsHook: targets as for spell $44 */
 #define DMG_GAZE            0x10
 #define SAVE_VS_SPELL       4
 #define EF_MIND_PROTECTED   0x7e        /* the target's mind is protected */
@@ -49,14 +48,14 @@ void FeeblemindGaze(struct Player *pl, struct Effect *ef, int16_t removing)
 
     if ((uint8_t)removing)
         return;
-    ChooseSpellTargetsHook(GAZE_TARGET_KIND, 1, &chosen);
+    ChooseSpellTargetsHook(FEEBLEMIND_GAZE_AIM, 1, &chosen);
     ActionTarget = FirstSpellTarget;
     if (!chosen || (uint8_t)CombatantDistance(pl, ActionTarget) >= 2)
         return;
 
     DamageType = DMG_GAZE;
     PlayerMessage(pl, MsgGazes2, 10, 0);
-    LoadMissileFrames(MISSILE_GAZE);
+    LoadMissileFrames(MISSILE_LIGHTNING);
     to_y = CombatantY(ActionTarget);
     to_x = CombatantX(ActionTarget);
     from_y = CombatantY(pl);
