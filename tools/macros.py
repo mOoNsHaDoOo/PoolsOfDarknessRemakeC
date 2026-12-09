@@ -47,13 +47,33 @@ def norm_number(tok):
         return tok
 
 
+ESCAPES = {'n': 10, 'r': 13, 't': 9, '0': 0, '\\': 92, "'": 39, 'b': 8, 'e': 27}
+
+
+def char_value(tok):
+    """'a' -> 97, '\\r' -> 13; other tokens unchanged"""
+    m = re.match(r"^'(\\?)(.)'$", tok)
+    if not m:
+        return tok
+    return str(ESCAPES.get(m.group(2), ord(m.group(2))) if m.group(1) else ord(m.group(2)))
+
+
+def balanced(toks):
+    depth = 0
+    for t in toks:
+        depth += (t == '(') - (t == ')')
+        if depth < 0:
+            return False
+    return depth == 0
+
+
 def normalise(params, value):
     v = strip_comments(value).strip()
     toks = re.findall(r"0[xX][0-9a-fA-F]+[uUlL]*|\d+[uUlL]*|\w+|'(?:\\.|[^'])'|\S", v)
-    toks = [norm_number(t) if re.match(r'\d|0[xX]', t) else t for t in toks]
-    # (n) and n are the same number
-    while len(toks) == 3 and toks[0] == '(' and toks[2] == ')':
-        toks = toks[1:2]
+    toks = [norm_number(t) if re.match(r'\d|0[xX]', t) else char_value(t) for t in toks]
+    # (x) and x are the same value
+    while len(toks) >= 3 and toks[0] == '(' and toks[-1] == ')' and balanced(toks[1:-1]):
+        toks = toks[1:-1]
     return (params or '').replace(' ', '') + ' '.join(toks)
 
 
