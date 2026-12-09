@@ -9,8 +9,8 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 
-#define FILE_NAME_SIZE   79
 #define TEXT_PACKED      0x80   /* bit 7 of the first byte of a text entry */
 
 /* $51FA0: "BTX", the extension of the text libraries (the name is a
@@ -24,10 +24,6 @@ extern __far char MsgDecodeOutOfMemory[];   /* $52108 */
 extern int16_t GlibItemEntry;                      /* entry number */
 extern uint8_t *GlibItemDest;                    /* where to put it */
 extern int16_t GlibItemSize;                   /* $75590 bytes read, or <= 0 */
-
-/* SAS/C built-in: the value of a register at this point */
-extern long __builtin_getreg(int);
-#define REG_D2 2
 
 /*
  * LoadTextLibrary   [$51f66]

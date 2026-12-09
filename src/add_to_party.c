@@ -8,12 +8,10 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 #define ICON_SLOTS     8
 #define NO_ICON_SLOT   0xff
-#define CONTROL_NPC    0x80
-#define VAULT_NONE     'Z'       /* VaultSlot: no vault (imported party) */
-#define FILE_SAVE_GAME 'S'
 
 extern __far char FmtVaultFile[];        /* $37484 name of a vault file */
 
@@ -75,5 +73,5 @@ void LoadVaultFile(void)
     if (VaultSlot == VAULT_NONE)
         return;
     FormatTo(path, FmtVaultFile, (int16_t)(int8_t)VaultSlot);
-    LoadFromDisk(FILE_SAVE_GAME, path, 0, (FileCallback)ReadVault);
+    LoadFromDisk(DISK_SAVE, path, 0, (FileCallback)ReadVault);
 }

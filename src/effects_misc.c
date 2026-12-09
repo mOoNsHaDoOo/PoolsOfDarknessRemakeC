@@ -10,18 +10,12 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char FmtIsSilenced[];      /* $243F6 "is <effect name>" */
 
-/* kinds of damage (DamageType) */
-#define DMG_FIRE         0x01
-#define DMG_COLD         0x02
-#define DMG_ELECTRICITY  0x04
-#define DMG_MAGIC        0x08   /* a spell (barkskin helps against the rest) */
-
 /* creature flags */
-#define CREATURE_EVIL           0x01    /* creature_flags: dispel evil hits it */
 #define CREATURE2_GIANT_CLASS   0x04    /* creature_flags2 */
 
 /* alignments (Player.alignment): lawful/neutral/chaotic good, neutral, evil */
@@ -37,9 +31,6 @@ extern __far char FmtIsSilenced[];      /* $243F6 "is <effect name>" */
 #define CHARM_SIDE_CHANGED  0x20
 #define CHARM_OLD_SIDE      0x40
 #define CHARM_NEW_SIDE      0x80
-
-#define CONTROL_NPC         0x80        /* Player.control: not a player character */
-#define CONTROL_CHARMED     0xb3
 
 #define AC_SHIELD_SPELL     0x39        /* encoded armour class of the shield spell */
 #define SPELL_MAGIC_MISSILE 0x0f

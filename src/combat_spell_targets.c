@@ -11,6 +11,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern struct AreaShapeRow AreaShapeHalfWidth[7];   /* $70D6C */
 
@@ -37,13 +38,9 @@ extern __far char MsgCausesSeriousWounds[]; /* $1C4BB */
 #define TARGET_ROWS       24     /* CombatSpellTargets wants a row below this (not MAP_ROWS) */
 
 /* directions (index of DirDX/DirDY) */
-#define DIR_NORTH         0
 #define DIR_NORTHEAST     1
-#define DIR_EAST          2
 #define DIR_SOUTHEAST     3
-#define DIR_SOUTH         4
 #define DIR_SOUTHWEST     5
-#define DIR_WEST          6
 #define DIR_NORTHWEST     7
 
 /* modes of MoveAimCursorTo */
@@ -55,33 +52,20 @@ extern __far char MsgCausesSeriousWounds[]; /* $1C4BB */
 
 /* spells looked at by name (SpellNames) */
 #define SP_BLESS                  0x01
-#define SP_CURE_LIGHT_WOUNDS      0x03
 #define SP_CHARM_PERSON           0x0a
 #define SP_MAGIC_MISSILE          0x0f
 #define SP_SLEEP                  0x15
-#define SP_HOLD_PERSON            0x17
-#define SP_STINKING_CLOUD         0x22
-#define SP_HEAL                   0x24
-#define SP_CURE_BLINDNESS         0x25
 #define SP_PRAYER                 0x2a
-#define SP_REMOVE_CURSE           0x2b
 #define SP_FIREBALL               0x2f
 #define SP_HOLD_PERSON_2          0x31
 #define SP_LIGHTNING_BOLT         0x33
 #define SP_SLOW                   0x37
-#define SP_CURE_SERIOUS_WOUNDS    0x3a
 #define SP_CAUSE_SERIOUS_WOUNDS   0x42
 #define SP_POISON                 0x44
-#define SP_CURE_CRITICAL_WOUNDS   0x47
 #define SP_FLAME_STRIKE           0x4a
 #define SP_SLAY_LIVING            0x4c
-#define SP_CHARM_MONSTERS         0x51
-#define SP_CONFUSION              0x52
-#define SP_FEAR                   0x54
-#define SP_CLOUD_KILL             0x5b
 #define SP_HOLD_MONSTERS          0x5e
 #define SP_CHARM_PERSON_OR_MAMMAL 0x60
-#define SP_BLADE_BARRIER          0x65
 #define SP_DEATH_SPELL            0x6e
 #define SP_DELAYED_BLAST_FIREBALL 0x73
 #define SP_MASS_CHARM             0x78
@@ -96,10 +80,6 @@ extern __far char MsgCausesSeriousWounds[]; /* $1C4BB */
 
 /* Player.creature_flags */
 #define CF_MAMMAL         0x02
-
-#define RACE_MONSTER      6
-
-#define NPC_CONTROL       0x80   /* Player.control: NPC */
 
 /* missile picture of the rays */
 #define MISSILE_RAY       0x13
@@ -540,17 +520,17 @@ void SetCombatControl(void)
 
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         if (pl->combat_side == 0)
-            pl->auto_control = pl->control & NPC_CONTROL;
+            pl->auto_control = pl->control & CONTROL_NPC;
         else
             pl->auto_control = 1;
     }
     for (pl = PartyList; pl != NULL; pl = pl->next) {
-        if (pl->combat_side != 0 || (pl->control & NPC_CONTROL))
+        if (pl->combat_side != 0 || (pl->control & CONTROL_NPC))
             continue;
         if ((uint8_t)ClassLevel(pl, CL_PALADIN) == 0 || pl->status != 0)
             continue;
         for (npc = PartyList; npc != NULL; npc = npc->next) {
-            if (npc->combat_side == 0 && (npc->control & NPC_CONTROL) &&
+            if (npc->combat_side == 0 && (npc->control & CONTROL_NPC) &&
                 npc->auto_control && npc->status == 0 &&
                 npc->ability[AB_INT].current > 3 &&
                 PaladinLeadershipRoll(pl))

@@ -15,9 +15,7 @@
 extern __far char MsgSaveError[];        /* $35254 */
 extern __far char TryAgainMenuText[];    /* $35260 */
 
-#define DISK_SAVE        'S'    /* disk of the saved games */
 #define ACCESS_WRITE     4      /* TryLoadFile: write the file with the handler */
-#define ENTRY_EXIT       1
 
 /*
  * RetryFileAccess   [$351ea]

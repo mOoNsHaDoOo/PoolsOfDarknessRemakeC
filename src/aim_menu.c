@@ -19,7 +19,6 @@ extern char *AimMenuText;                   /* $7354E entries of the aiming menu
 extern __far char FmtRangeValue[];      /* $1A404 */
 
 
-#define SIDE_OPPONENTS    1             /* Player.combat_side */
 #define STATUS_9          9             /* Player.status 9: not counted */
 #define SMALL_SIZE(pl)    (((pl)->combat_size & 0x7f) <= 1)
 
@@ -112,7 +111,7 @@ void ComputeEnemyStrength(void)
     struct Player *pl;
 
     for (pl = PartyList; pl != NULL; pl = pl->next) {
-        if (pl->combat_side == SIDE_OPPONENTS && pl->status != STATUS_9) {
+        if (pl->combat_side == SIDE_MONSTERS && pl->status != STATUS_9) {
             if (pl->active)
                 hp += pl->hp;
             max_hp += pl->hp_max;

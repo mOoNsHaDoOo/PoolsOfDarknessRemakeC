@@ -7,22 +7,16 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
-
-/* SAS/C built-in: reads a register (dos.h) */
-extern long __builtin_getreg(int);
-#define REG_D5  5
+#include "pod_game.h"
 
 extern char *MsgTreasureLeft;           /* "there is still treasure left." */
 extern char *MsgGoBackForIt;            /* "do you want to go back and claim it?" */
 extern char *TreasureMenuText;          /* menu: View Take Pool Share Detect Exit */
 extern __far char MsgMonstersRejoice[]; /* $3EC10 */
 
-#define GM_AFTER_COMBAT   6
-#define SIDE_MONSTERS     1
 #define MENU_MODE_TREASURE 12
-#define SOUND_STOP        0xff
-#define MEMORIZED_SIZE    0x8d
 #define COMBAT_TURN_SIZE  0x1a          /* struct CombatTurn */
 
 /* the detect spells usable on the treasure (spell numbers) */

@@ -10,6 +10,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_keys.h"
+#include "pod_game.h"
 
 extern __far char EmptyViewTitle[];     /* $316E4 "" */
 extern __far char MsgMustBeUnreadied[]; /* $3187C */
@@ -22,13 +23,6 @@ extern __far char MsgOkToLoseIt2[];     /* $318F2 same text */
 /* entries of the view menu */
 enum { VIEW_ITEMS, VIEW_SPELLS, VIEW_TRADE, VIEW_VAULT_MONEY, VIEW_MONEY, VIEW_LAY_ON_HANDS,
        VIEW_CURE_DISEASE, VIEW_EXIT };
-
-#define MEMORIZED_SIZE   0x8d
-#define SPELL_ID_MASK    0x7f
-#define SPELL_SELECTED   0x80          /* scroll spell to be scribed */
-#define ITEM_CONTAINER   'I'
-#define CONTROL_NPC      0x80
-#define STATUS_ANIMATED  1
 
 /* data without a name before (names given for this module) */
 extern char *ViewMenuText;              /* $7350E entries of the character view menu */

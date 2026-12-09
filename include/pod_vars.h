@@ -200,6 +200,7 @@ extern char *SpellNames[];                       /* $7250A name of each spell */
 extern char SpellLevelHeaders[][41];             /* $72FE6 */
 extern uint16_t MapIconSetIds[];                 /* $731B2 picture block of each icon set */
 extern char *TextPressToContinue;             /* $731BA menu text meaning "Press Return" */
+#define PressButtonText  TextPressToContinue      /* $731BA the same, as the scripts use it */
 extern char *ClassNames[];                       /* $731C2 classes and class combinations */
 extern char *RaceNames[];                        /* $7320A races */
 extern char *AlignmentNames[];                   /* $73226 alignments */
@@ -354,8 +355,10 @@ extern uint8_t TurnOrderIndex;                   /* $75E20 entry of TurnOrder ta
 extern uint8_t CombatRound;                      /* $75E21 combat round (0 before the first one) */
 extern uint8_t CombatEndRound;                   /* $75E22 round the combat ends without attacks */
 extern uint8_t TurnIsVisible;                    /* $75E25 the combatant taking his turn is seen by the party */
+#define CombatViewChanged  TurnIsVisible         /* $75E25 (spells) the combat view must be redrawn */
 extern uint8_t RedrawCombatPanel;                /* $75E26 non zero: ShowCombatantPanel redraws */
 extern uint8_t CombatMenuAnswered;               /* $75E29 (here) result of the turn after turning undead */
+#define TargetsChosen  CombatMenuAnswered        /* $75E29 (breath) the target choice was not cancelled */
 extern uint8_t PartyFacing;                      /* $75F22 0..7 (north, north-east, ...) */
 extern uint8_t WallAhead;                        /* $75F23 */
 extern uint8_t SquareFlagsHere;                  /* $75F24 flags of the party's square */
@@ -373,6 +376,7 @@ extern uint8_t EnemyStrength;                    /* $76962 hit points left to th
 extern uint8_t LastMoveDirection;                /* $76963 */
 extern uint8_t MonsterMoveCount;                 /* $76964 counter used by MonsterMove */
 extern uint8_t NearCombatants[];                 /* $7696C combatants found by CombatantsNear (indexes of Combatants) */
+#define NEAR_INDEX(n)  NearCombatants[(n) - 1]   /* the n-th one found (1..) */
 extern uint8_t RoundAttacks;                     /* $76ACD attacks of the round (the effects may change it) */
 extern uint8_t RoundAttacksExtra;                /* $76ACE cleared with it */
 extern struct Player *SavedAttackTarget;         /* $76AD8 target before the last step of AimCycleTarget */
@@ -397,12 +401,20 @@ extern uint8_t ScreenRedrawn;                    /* $76EA2: a big picture replac
 extern uint16_t EclPC;                           /* $76EA4: address of the next ECL byte */
 extern uint8_t *EclCode;                         /* $76EA6 ECL program, indexed by ECL address ($8000...) */
 extern uint8_t EclOperandType[];                 /* $76EAA operand kinds: 0 byte, 1/3 variable, 2 word, $80 string, $81 string variable */
+#define OPERAND_STRING  0x80                     /* EclOperandType: kinds from here on are strings */
 extern uint8_t EclOperandLo[];                   /* $76EEB: value / low byte of operand n */
 extern uint8_t EclOperandHi[];                   /* $76F2C: high byte of operand n */
 extern char  EclStrings[][ECL_STRING_SIZE];      /* $76F6E: string operands (1-based) */
+#define EclStringBuffer  EclStrings[1]           /* the first string operand */
 extern uint8_t AreaJustEntered;                  /* $772B7 */
 extern uint8_t NextMonsterIconSlot;              /* $772BA */
 extern uint8_t EclCompareFlags[6];               /* $772C0 results of the last COMPARE (CMP_*) */
+#define CMP_EQUAL          0
+#define CMP_NOT_EQUAL      1
+#define CMP_LESS           2
+#define CMP_GREATER        3
+#define CMP_LESS_EQUAL     4
+#define CMP_GREATER_EQUAL  5
 extern uint16_t EclEntryStep;                    /* $772C6: entry points read from the */
 extern uint16_t EclEntryAfterStep;               /* $772C8 first five GOTOs of the program */
 extern uint16_t EclEntryCamp;                    /* $772CA script run when the party camps */

@@ -12,10 +12,8 @@
 
 #define METEORS          4
 #define DAMAGE_FIRE      9        /* DamageType */
-#define SAVE_VS_SPELL    4
 #define MISSILE_METEOR   0x20     /* missile frames of the meteor */
 
-#define CombatViewChanged  TurnIsVisible     /* $75E25 the combat view must be redrawn */
 extern int16_t MeteorDX[], MeteorDY[];      /* $72FD6, $72FDE offset of meteor n from the target */
 
 extern __far char MsgIsSlain3[];          /* $44168 */

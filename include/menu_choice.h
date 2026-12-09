@@ -8,6 +8,9 @@
 
 #include "pod_shared.h"
 
+#define ENTRY_EXIT       1      /* answer of the menus "ok / exit": exit */
+#define NO_CHOICE        0xff   /* no answer chosen */
+
 /* The two bytes of a word (high first): the menu functions pass on the
  * address of the low byte of their "all keys" argument. */
 struct WordBytes {

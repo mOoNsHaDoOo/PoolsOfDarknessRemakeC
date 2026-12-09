@@ -18,11 +18,6 @@ extern __far char MsgDeleteSure[];      /* $285F5 */
 
 enum { DELETE_CHOSEN, DELETE_EXIT };
 
-#define GROUP_SAVE_DISK     0x53
-#define FILE_DELETE         3           /* TryLoadFile: delete the file */
-#define TEXT_LINE_SIZE      0x2e
-#define MARK_IN_PARTY       '*'
-
 /* takes a line out of a list and frees it */
 static void remove_line(struct TextLine **list, struct TextLine *line)
 {
@@ -88,7 +83,7 @@ void DeleteCharacterMenu(void)
         if (!AskYesNo(v.question) || !AskYesNo(MsgDeleteSure))
             continue;
         file = MenuEntryAt(v.selected, v.files);
-        TryLoadFile(GROUP_SAVE_DISK, file->text, FILE_DELETE, NULL);
+        TryLoadFile(DISK_SAVE, file->text, FILE_DELETE, NULL);
         remove_line(&v.names, v.line);
         remove_line(&v.files, file);
     } while (choice != DELETE_EXIT && v.names != NULL);

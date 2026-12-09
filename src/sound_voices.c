@@ -18,9 +18,9 @@
  */
 #include "pod.h"
 #include "pod_custom.h"
+#include "pod_amiga.h"
 #include "sound_voices.h"
 
-#define IOF_QUICK      1
 #define TOP_PITCH      0x9fd77L     /* log period of pitch 0 (see SndVoicePeriod) */
 #define OCTAVE         0x10000L     /* one octave in a log period */
 

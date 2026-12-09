@@ -24,26 +24,19 @@ extern __far char EclFileName[];        /* $20514 base name of the ECL files */
     ((pl)->known_spells[((n) - 1) / 8] |= BitMasks[((n) - 1) % 8])
 
 /* spells given to a new magic-user of high level (numbers of SpellNames) */
-#define SP_CHARM_MONSTERS        81
-#define SP_CONFUSION             82
 #define SP_DIMENSION_DOOR        83
-#define SP_FEAR                  84
 #define SP_FIRE_SHIELD           85
 #define SP_ICE_STORM             87
 #define SP_MINOR_GLOBE           88
-#define SP_CLOUD_KILL            91
 #define SP_CONE_OF_COLD          92
 #define SP_DISINTEGRATE         111
 #define SP_GLOBE                112
-#define SP_STONE_TO_FLESH       113
 #define SP_FLESH_TO_STONE       114
 #define SP_DELAYED_BLAST        115
 #define SP_POWER_WORD_STUN      117
 #define SP_FIRE_TOUCH           118
 #define SP_IRON_SKIN            119
 #define SP_OTTOS_DANCE          121
-
-#define LAST_SPELL_ID           0x7e
 
 /* ECL operand types (docs/ECL.md) */
 #define OP_IMMEDIATE    0
@@ -62,8 +55,6 @@ extern __far char EclFileName[];        /* $20514 base name of the ECL files */
 #define KIT_MAGE        4
 #define KIT_ITEMS       6
 #define STARTING_ITEM(kit, n)  ((uint8_t)StartingKits[(kit) - 1][(n) - 1])
-
-#define NO_ITEM             0xff    /* type of an unused template */
 
 /*
  * GrantStartingSpells   [$1fdf2]

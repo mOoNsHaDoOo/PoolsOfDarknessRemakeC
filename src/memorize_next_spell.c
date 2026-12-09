@@ -8,13 +8,9 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern __far char MsgHasMemorized[];    /* $12F48 */
-
-
-#define MEMORIZED_SIZE   0x8d   /* entries in Player.memorized */
-#define SPELL_SELECTED   0x80   /* selected, not memorized yet */
-#define SPELL_ID_MASK    0x7f
 
 /*
  * MemorizeNextSpell   [$12e80]

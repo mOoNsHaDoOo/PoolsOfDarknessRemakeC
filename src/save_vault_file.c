@@ -7,9 +7,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-#define VAULT_NONE     'Z'       /* VaultSlot: no vault (imported party) */
-#define FILE_SAVE_GAME 'S'
-
 extern __far char FmtVaultFile2[];       /* $374CC name of a vault file */
 
 /*
@@ -22,5 +19,5 @@ void SaveVaultFile(void)
     if (VaultSlot == VAULT_NONE)
         return;
     FormatTo(path, FmtVaultFile2, (int16_t)(int8_t)VaultSlot);
-    LoadFromDisk(FILE_SAVE_GAME, path, 1, (FileCallback)WriteVault);
+    LoadFromDisk(DISK_SAVE, path, 1, (FileCallback)WriteVault);
 }

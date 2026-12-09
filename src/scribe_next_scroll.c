@@ -9,14 +9,10 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern __far char MsgHasScribed[];      /* $1318A */
 extern __far char MsgHasScribed2[];     /* $13196, same text */
-
-
-#define SPELL_SELECTED   0x80   /* marked to be scribed */
-#define SPELL_ID_MASK    0x7f
-#define ITEM_CONTAINER   'I'
 
 /* a slot holds a spell marked to be scribed */
 #define MARKED(slot)     ((uint8_t)(slot) > SPELL_SELECTED)

@@ -8,13 +8,11 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_amiga.h"
 
 #define AUDIO     ((volatile struct AudioRegs *)0xdff0a0)
 #define DMACON    (*(volatile uint16_t *)0xdff096)
-#define DMAF_SETCLR  0x8000
 #define DMAF_AUDIO   0x000f             /* the four channels */
-
-#define MEMF_PUBLIC_CHIP_CLEAR  0x10003
 
 extern uint8_t SoundOn;                   /* $7570E */
 extern uint8_t *ToneWaveMid;              /* $75718 54 bytes */

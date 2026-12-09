@@ -11,6 +11,7 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
 #include "pod_game.h"
 
@@ -21,11 +22,6 @@ extern char WordTextBuffer[];            /* $74A30 text of WordToText */
 extern char LongTextBuffer[];            /* $74A3C text of LongToText */
 
 
-/* SAS/C built-in: the value of a register (dos.h) */
-extern long __builtin_getreg(int reg);
-#define REG_D2  2
-#define REG_D3  3
-
 extern __far char FmtUnsignedLong[];     /* $29718 "%lu" */
 extern __far char FmtStatus[];           /* $29BCA "%s" */
 extern __far char FmtPlayerName[];       /* $29D78 "%s" */
@@ -34,36 +30,23 @@ extern __far char MsgFullyHealed[];      /* $2A830 */
 extern __far char MsgPartiallyHealed[];  /* $2A840 */
 
 /* Player.readied slots */
-#define RD_WEAPON        0
 #define RD_BRACERS       7
 #define RD_RING1         9
 #define RD_RING2         10
-#define RD_ARROWS        11
-#define RD_BOLTS         12
-#define READIED_SLOTS    13
 
-#define SLOT_RING        9
-#define IT_SPELL_HOLDER  0x49        /* 'I': a bundle of items (contents list) */
 #define IT_ARROWS        0x1e
 #define IT_BOLTS         0x0c
 #define IT_BOLTS2        0x4a
 #define IT_SPECIAL_BRACERS 0x3a      /* keep their protection with magic armour */
-#define ITEM_SIZE        0x46
 
 /* parts of the armour class (see ApplyItemProtection) */
 enum { ACP_DEXTERITY, ACP_SHIELD, ACP_MAGIC, ACP_RING, ACP_BRACERS, ACP_ARMOR, AC_PARTS };
 
-#define MEMORIZED_SIZE   0x8d
 #define SPELL_CAST       0x80        /* Player.memorized: spell used, to memorize again */
 
-#define COLOUR_NORMAL    10
-#define MISSILE_FRAME    0x95        /* first frame of CombatIconPic for missiles */
 #define VIEW_CELLS       0x12        /* last third-of-cell column/row of the view */
 
-#define STATUS_ANIMATED  1           /* Player.status: animated dead */
-
 #define COMBAT_PANEL_LEFT  0x17
-#define PANEL_RIGHT        0x26
 
 /*
  * IsHelpless   [$292ca]
@@ -454,7 +437,7 @@ void DestroyItem(struct Player *owner, struct Item *it)
 {
     struct Item *prev;
 
-    if (it->type == IT_SPELL_HOLDER) {
+    if (it->type == ITEM_CONTAINER) {
         while (it->contents != NULL) {
             prev = it->contents;
             it->contents = prev->contents;

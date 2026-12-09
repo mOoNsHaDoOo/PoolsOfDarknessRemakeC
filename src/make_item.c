@@ -14,17 +14,8 @@
 extern __far char MsgIsBandaged[];       /* $2B2DE */
 
 /* ItemType.weapon_flags */
-#define WF_USES_ARROWS   0x01
 #define WF_MISSILE       0x08           /* shoots ammunition */
-#define WF_STRENGTH      0x04
-#define WF_THROWN        0x10           /* the weapon itself flies */
-#define WF_USES_BOLTS    0x80
 #define WF_NO_AMMO       0x0a           /* missile weapon that needs no ammunition */
-
-#define RD_WEAPON        0
-#define RD_ARROWS        11
-#define RD_BOLTS         12
-#define ITEM_SIZE        0x46
 
 /*
  * HasRangedWeapon   [$2b0b0]

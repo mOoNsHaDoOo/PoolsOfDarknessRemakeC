@@ -8,8 +8,6 @@
 #include "pod_vars.h"
 
 #define STATUS_WAITING     9      /* summoned creature not on the map yet */
-#define MAP_WIDTH          50
-#define MAP_HEIGHT         25
 #define MAX_SUMMONED       2
 #define FLOOR_DUNGEON      0x17   /* free floor cell of the combat map */
 #define FLOOR_OUTDOORS     0x45

@@ -14,10 +14,6 @@
 extern __far char FmtIsPoisoned[];      /* $25334 "is <effect name>" */
 extern __far char MsgIsKilled5[];        /* $2533A */
 
-#define DMG_FIRE            0x01
-#define DMG_MAGIC           0x08
-
-#define RACE_MONSTER        6
 #define EF_REGENERATION_TICK 0x3e       /* regeneration comes back as this effect */
 #define REGENERATION_PERIOD 60
 #define SAVE_VS_POISON      0

@@ -7,16 +7,14 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
+#include "pod_amiga.h"
 
 extern int16_t  DisplayMode;  /* $70E7E current display mode (DM_*) */
 extern char *TitleText;  /* $7347E title of the game */
 extern char *CreditsText;  /* $73482 credits line */
 extern char  SaveDiskPath[];    /* $749D0 path of the save disk */
-
-/* the builtin of SAS/C that reads a register (dos.h: getreg) */
-extern long __builtin_getreg(int);
-#define REG_D5  5
 
 /* ChooseMenu is called here with more arguments than its prototype
  * declares (the original pushes eight) */
@@ -40,8 +38,6 @@ extern __far char MenuYesNo[];          /* $273D1 */
 #define DM_PICTURE      2
 #define DM_BIG_PICTURE  3
 
-#define GROUP_SAVE_DISK 0x53
-#define ACCESS_READ     (-2)
 #define ID_VALIDATED    82      /* InfoData.id_DiskState: disk writable */
 
 /* the game disks are named A, B, C; messages call them 1, 2, 3 */
@@ -156,7 +152,7 @@ void CheckSaveDisk(void)
     int8_t protected;
     int8_t key;
 
-    LoadFromDisk(GROUP_SAVE_DISK, FileWriteMe, 0, (FileCallback)StoreSaveDiskPath);
+    LoadFromDisk(DISK_SAVE, FileWriteMe, 0, (FileCallback)StoreSaveDiskPath);
     protected = 1;
     lock = Lock(SaveDiskPath, ACCESS_READ);
     if (lock != 0) {

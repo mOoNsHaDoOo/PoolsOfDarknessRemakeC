@@ -21,7 +21,6 @@ extern __far char FmtSelectedName2[];    /* $28FD1 "%s" */
 
 #define FIRST_ROW        4
 #define RIGHT_COLUMN     0x26
-#define COLOUR_SELECTED  15
 #define AC_COLUMN        0x20
 #define HP_COLUMN        0x24
 

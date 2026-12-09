@@ -7,10 +7,8 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-#define PLAYER_SIZE      0x194
-#define EFFECT_SIZE      0x0a
-#define CONTROL_NPC      0x80
 #define IMPORT_PARTY_POS 0x1415   /* offset of the member count in the file */
 #define VAULT_IMPORT     'Z'      /* VaultSlot while importing */
 

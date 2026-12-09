@@ -8,10 +8,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
-
-#define SPELL_SELECTED   0x80
-#define SPELL_ID_MASK    0x7f
-#define ITEM_CONTAINER   'I'
+#include "pod_game.h"
 
 extern __far char MsgNoCopyableScrolls[];  /* $10E14 */
 extern __far char MsgSpellAlreadyKnown[];  /* $10E2C */

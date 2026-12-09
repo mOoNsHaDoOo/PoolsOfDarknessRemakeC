@@ -14,10 +14,6 @@
 
 extern __far char MsgPotionHealed[];    /* $4212A */
 
-#define HEAL_DICE     2
-#define HEAL_SIDES    4
-#define HEAL_BONUS    2
-
 /*
  * PotionOfHealing   [$420f8]
  * Heals 2d4+2 hit points.

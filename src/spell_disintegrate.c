@@ -9,7 +9,6 @@
 #include "pod_game.h"
 
 #define DAMAGE_DISINTEGRATE  0x48     /* DamageType */
-#define SAVE_VS_SPELL        4        /* index of Player.saving_throw */
 
 
 extern __far char MsgDisintegrates[];    /* $43534 */

@@ -19,8 +19,6 @@
 #define FIELD_DEX     3
 #define FIELD_CON     4
 #define FIELD_CHA     5
-#define FIELD_NAME    6
-#define FIELD_HP      7
 
 #define NAME_MAX      15
 
@@ -38,9 +36,6 @@
 #define KEYPAD_PREV1  0x87
 #define KEYPAD_PREV2  0x88
 #define KEYPAD_DELETE 0x8a
-#define KEY_BACKSPACE 8
-#define KEY_RETURN    0x0d
-#define KEY_BACKQUOTE 0x60
 #define KEY_TYPED     (-1)        /* a character to insert in the name */
 
 extern uint8_t ModifyClicked;             /* $74F90 a field of the sheet was clicked */
@@ -51,7 +46,6 @@ extern __far char MsgNameInParty[];      /* $3B020 */
 extern __far char MsgNameInParty2[];     /* $3B037 same text */
 
 #define LIMITS(pl)     (&RaceAbilityLimits[(int8_t)(pl)->race])
-#define CLASS_MIN(pl, ab)  (ClassMinAbilities[(int8_t)(pl)->char_class].ability[ab])
 #define CUR(ab)        (CurrentPlayer->ability[ab].current)
 
 enum { ACT_NONE, ACT_NEXT, ACT_PREV, ACT_UP, ACT_DOWN, ACT_EXIT, ACT_UNDO };

@@ -9,6 +9,9 @@
 
 #include "pod_shared.h"
 
+/* TriggerEvent */
+#define EVENT_ATTACKED       9      /* the target is attacked */
+#define EVENT_ROUND_ATTACKS  0x12   /* attacks of the round computed */
 
 /* locals of CheckCombatantInCloud, laid out as in the original frame */
 struct CloudCheckFrame {

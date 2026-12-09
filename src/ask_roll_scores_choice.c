@@ -15,12 +15,6 @@ extern __far char RollExitText[];       /* $1E7AD */
 
 /* AddUiGadget takes a list of words and pointers, ended by 0 */
 #define ADD_GADGETS      ((void (*)(int16_t, ...))AddUiGadget)
-#define G_BUTTON         1      /* x, y, label */
-#define G_SET_FLAG(n)    (0x10 + (n))
-#define G_HOTKEY         0x20
-#define G_HOTKEY2        0x21
-#define G_HEIGHT         0x24
-#define BUTTON_X         0x1f9e
 
 /*
  * AskRollScoresChoice   [$1e6c4]

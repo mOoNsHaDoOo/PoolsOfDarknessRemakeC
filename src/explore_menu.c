@@ -8,21 +8,16 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
 #include "pod_keys.h"
 #include "pod_game.h"
 
-/* SAS/C built-in: reads a register (dos.h) */
-extern long __builtin_getreg(int);
-#define REG_D2  2
-
 extern char *MsgNotHere;                /* "... not here" */
 extern char *ExploreMenuText;           /* menu: Move Area Cast View Encamp Search Look */
-#define AREA_LAST       15              /* last row/column of an area */
 #define OVERLAND_LAST_X 37
 #define OVERLAND_LAST_Y 14
 #define SKIP_STEP       0xff            /* GameVars.skip_next_step */
-#define SOUND_STEP      11
 
 /* GameVars.flags */
 #define FLAG_SEARCHING  0x01

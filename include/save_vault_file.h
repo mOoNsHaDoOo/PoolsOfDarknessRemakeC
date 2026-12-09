@@ -3,6 +3,8 @@
 #ifndef POD_SAVE_VAULT_FILE_H
 #define POD_SAVE_VAULT_FILE_H
 
+#define VAULT_NONE       'Z'    /* VaultSlot: no vault (imported party) */
+
 void SaveVaultFile(void);
 
 #endif

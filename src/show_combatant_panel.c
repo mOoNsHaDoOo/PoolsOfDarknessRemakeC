@@ -21,11 +21,9 @@ extern __far char MsgPanelHelpless[];    /* $292B5 */
 extern __far char MsgPanelCasting[];     /* $292C0 */
 
 #define AC_ZERO          60     /* Player.armor_class holds 60 - AC */
-#define COLOUR_NORMAL    10
 #define COLOUR_HURT      4
 #define COLOUR_HIGHLIGHT 15
 #define PANEL_LEFT       0x17
-#define PANEL_RIGHT      0x26
 
 /*
  * PrintArmorClass   [$28fd4]

@@ -11,8 +11,6 @@
 extern __far char MsgWhoDisarmLong[];   /* $2F5A8 question of the scripts, too long */
 extern __far char MsgWhoDisarm[];       /* $2F5CD shorter question shown instead */
 
-#define EclStringBuffer    EclStrings[1]
-
 
 /* data without a name before (names given for this module) */
 

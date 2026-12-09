@@ -10,7 +10,6 @@
 extern __far char FmtBigPicFile[];      /* $3DB30 "bigpic%d" */
 
 #define DISPLAY_BIG_PICTURE  3          /* SwitchDisplayMode */
-#define PIC_GROUP            0x32
 
 /*
  * LoadBigPic   [$3dad4]
@@ -24,7 +23,7 @@ void LoadBigPic(int16_t id)
     SwitchDisplayMode(DISPLAY_BIG_PICTURE);
     if ((int8_t)BigPicId == pic)
         return;
-    SetPictureGroup(PIC_GROUP);
+    SetPictureGroup(DISK_PICTURES);
     LoadPicture(FormatText(FmtBigPicFile, (uint16_t)PicFileNumber), (uint8_t)pic,
                 0, 0, &BigPicture);
     BigPicId = pic;

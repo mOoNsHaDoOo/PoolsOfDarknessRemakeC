@@ -8,6 +8,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 /* labels of the gadgets */
@@ -47,22 +48,11 @@ extern __far char CreationExitText[];         /* $1FC95 */
 
 /* AddUiGadget takes a list of words and pointers, ended by 0 */
 #define ADD_GADGETS      ((void (*)(int16_t, ...))AddUiGadget)
-#define G_BUTTON         1      /* x, y, label */
-#define G_RADIO_GROUP    2      /* number of buttons */
-#define G_RADIO          3      /* x, y, label */
-#define G_SET_FLAG(n)    (0x10 + (n))
 #define G_HIDDEN         G_SET_FLAG(1)
-#define G_HOTKEY         0x20
-#define G_HOTKEY2        0x21
-#define G_CALLBACK       0x22
-#define G_VALUE          0x23   /* pointer to the value edited */
-#define G_HEIGHT         0x24
-#define G_COLOUR         0x26
 
 #define LEFT_COLUMN      0x1f46
 #define CLASS_COLUMN     0x1f86
 
-#define RACE_HUMAN       5
 #define CC_FIGHTER       2
 
 /* one radio button with the text colour of the editor */

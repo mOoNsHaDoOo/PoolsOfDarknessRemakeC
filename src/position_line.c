@@ -8,6 +8,7 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
 
 extern struct DirectionName DirectionNames[8];  /* $71BFA "N", "NE", ... */
@@ -23,10 +24,6 @@ extern __far char FmtCamping[];          /* $2AED6 "%s%s" */
 extern __far char MsgCamping[];          /* $2AEDB */
 extern __far char FmtSearching[];        /* $2AEE4 "%s%s" */
 extern __far char MsgSearching[];        /* $2AEE9 */
-
-/* SAS/C built-in: the value of a register (dos.h) */
-extern long __builtin_getreg(int reg);
-#define REG_D2  2
 
 /* SpellInfo.spell_class */
 #define SC_CLERIC        0

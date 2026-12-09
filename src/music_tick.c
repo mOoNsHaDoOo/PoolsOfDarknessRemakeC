@@ -13,7 +13,6 @@
 #define EV_REST          0x80   /* note: silence */
 #define EV_KEY_OFF       0x81   /* command: note off, set the voice parameter */
 #define EV_INSTRUMENT    0x84   /* command: instrument */
-#define EV_END           0xff   /* end of the voice */
 #define LEN_COMMAND      0x80   /* length byte: the event is a command */
 #define LEN_TIED         0x40   /* length byte: tied to the next note */
 

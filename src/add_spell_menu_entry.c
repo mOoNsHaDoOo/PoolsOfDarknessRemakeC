@@ -7,9 +7,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
-
-#define SPELL_SELECTED   0x80
-#define SPELL_ID_MASK    0x7f
+#include "pod_game.h"
 
 /* $72FE6 header line of each spell level, 41 characters each (a table of
  * strings: a struct of 41 bytes would be padded to 42 by SAS/C) */

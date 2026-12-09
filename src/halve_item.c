@@ -11,13 +11,12 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 #include "inventory_vars.h"
 
 
 /* messages of this module (code hunk) */
 extern __far char MsgCannotHalve[];      /* $32604 */
-
-#define ITEM_CONTAINER   'I'    /* Item.type: a bundle of scrolls */
 
 /* the count of a bundle is kept in three fields */
 static void set_bundle_count(struct Item *bundle, uint8_t count)

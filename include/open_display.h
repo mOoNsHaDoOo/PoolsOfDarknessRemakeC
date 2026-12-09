@@ -6,6 +6,7 @@
 #define POD_OPEN_DISPLAY_H
 
 #define SCREEN_PLANES_MAX   5
+#define COLOUR_COUNT        (Colours32 ? 32L : 16L)    /* colours of the palette (LoadRGB4) */
 
 /* struct ViewPort ($28 bytes) */
 struct ViewPortData {

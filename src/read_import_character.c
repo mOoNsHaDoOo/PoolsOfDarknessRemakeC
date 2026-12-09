@@ -13,17 +13,15 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 #include "inventory_vars.h"
 
 
 /* messages of this module (code hunk) */
 extern __far char MsgScrollsDropped2[];  /* $35FC6 */
 
-#define DISK_SAVE        'S'
-#define ITEM_CONTAINER   'I'
 #define ITEM_SCROLL_MAGE 0x27   /* scroll of magic-user spells */
 #define ITEM_SCROLL_CLERIC 0x28
-#define PARTY_SCROLLS_MAX 120
 #define IMPORT_RECORD    0x154  /* character record of the earlier games */
 
 /* name words of an imported scroll: "scroll of 1/2/3 spells" */

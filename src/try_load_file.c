@@ -8,10 +8,7 @@
  */
 #include "pod.h"
 
-#define DISK_SAVE        'S'
 #define DISK_FIXED_DRIVE 0x80   /* disk letter: do not try other drives */
-#define SAVE_DISK_SLOT   4
-#define MAX_DRIVE        2
 
 
 extern __far char SpinDiskFile[];       /* $4FA60 */

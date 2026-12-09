@@ -7,11 +7,8 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-#define ITEM_SCROLL       0x27   /* Item.type of the scrolls */
-#define ITEM_SCROLL2      0x28
-#define ITEM_CONTAINER    'I'    /* holds other spell items through contents */
-#define SPELL_ID_MASK     0x7f
 #define SCROLL_EMPTY      100    /* a scroll whose first name word falls below this is used up */
 
 

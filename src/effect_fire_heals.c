@@ -7,14 +7,11 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char MsgIsHealed2[];       /* $2590E */
 extern __far char FmtIsSlowed[];        /* $25919 "is <effect name>" */
-
-#define DMG_FIRE         0x01
-#define DMG_ELECTRICITY  0x04
-#define DMG_MAGIC        0x08
 
 /*
  * EffectMagicalStone   [$2584c]

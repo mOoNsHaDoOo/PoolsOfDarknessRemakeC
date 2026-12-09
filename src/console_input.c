@@ -8,6 +8,7 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_amiga.h"
 
 /* mouse state kept by MouseButtonEvent (see slider.c) */
 
@@ -37,7 +38,6 @@ extern __far char StrCursorOff2[];      /* $5A2D9 */
 #define CD_ASKKEYMAP            9
 #define CD_SETKEYMAP           10
 #define WINDOW_SIZE          0x88       /* sizeof(struct Window): io_Length of the console */
-#define MEMF_PUBLIC_CHIP_CLEAR  0x10003
 
 /* the key codes GetKey returns besides ASCII */
 #define KEY_UP          0x100

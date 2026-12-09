@@ -19,9 +19,6 @@ extern __far char MsgUsesAnItem[];       /* $32D60 */
 extern __far char MsgItemLabel[];        /* $32D6D */
 extern __far char MsgOops[];             /* $32D73 */
 
-#define ITEM_CONTAINER   'I'    /* Item.type: a bundle of scrolls */
-#define EFFECT_PASSIVE   0x80   /* Item.spell_slot[3]: works while readied */
-
 /* lists of ChooseSpell */
 #define LIST_SCROLL      2
 #define LIST_BUNDLE      7

@@ -8,13 +8,9 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
 #include "pod_game.h"
-
-
-/* the builtin of SAS/C that reads a register (dos.h: getreg) */
-extern long __builtin_getreg(int);
-#define REG_D2  2
 
 /* ExperienceForLevel (another module) is called through this type, so
  * that the call does not depend on how its prototype is written */
@@ -25,10 +21,6 @@ extern __far char MsgGetsDrained[];             /* $260EE */
 extern __far char MsgDiesFromDraining[];        /* $260FB */
 extern __far char MsgCollapsesFromDraining[];   /* $2610F */
 
-#define MEMORIZED_SIZE   0x8d   /* entries in Player.memorized */
-#define SPELL_SELECTED   0x80   /* selected, not memorized yet */
-#define SPELL_ID_MASK    0x7f
-#define CLASS_COUNT      7
 #define STATUS_GONE      8      /* Player.status: drained away */
 
 /*

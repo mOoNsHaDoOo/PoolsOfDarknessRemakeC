@@ -9,22 +9,15 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern char *DefaultCheatCode;                  /* $73796 the cheat code at start */
 extern int8_t SineTable[180];              /* $70E80 sine * 100, 2 degrees a step */
 extern struct RaceMaxLevels RaceLevelLimits[];  /* $71BA0 by race */
 
-/* SAS/C built-in: the value of a register (dos.h) */
-extern long __builtin_getreg(int reg);
-#define REG_D2  2
-
-#define MISSILE_FRAME     0x95
 #define FIRST_MONSTER_ICON 8
-#define MAX_LEVEL         40
-
-/* Player.race */
-enum { RACE_ELF, RACE_HALF_ELF, RACE_DWARF, RACE_GNOME, RACE_HALFLING };
 
 /*
  * RemoveCurrentMember   [$2b408]

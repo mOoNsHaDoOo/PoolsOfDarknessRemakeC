@@ -9,18 +9,13 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern __far char MsgGetsZapped[];      /* $26426 */
 
-#define DMG_FIRE            0x01
-#define DMG_MAGIC           0x08
 #define DMG_MAGIC_FIRE      (DMG_FIRE | DMG_MAGIC)
-#define DAMAGE_HALF_ON_SAVE 2           /* DamagePlayer: half damage if saved */
-#define SAVE_VS_SPELL       4
 #define CREATURE_GIANT      0x08        /* creature_flags */
 
-#define CONTROL_NPC         0x80        /* Player.control: not a player character */
-#define CONTROL_CHARMED     0xb3
 #define CONTROL_CHARMED_NPC 0xb2
 
 /* the target of the creature's attack takes n d6 of magical fire (half

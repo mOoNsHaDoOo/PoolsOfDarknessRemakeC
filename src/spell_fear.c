@@ -6,10 +6,9 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 #define SPELL_FEAR      0x54
-#define SAVE_VS_SPELL   4       /* index of Player.saving_throw */
-#define CONTROL_NPC     0x80    /* Player.control: computer controlled */
 #define CONTROL_FLEEING 0xb3    /* Player.control given to a frightened character */
 
 extern __far char MsgFleesInTerror[];   /* $429CA */

@@ -11,6 +11,7 @@
 #include "pod_vars.h"
 #include "inventory_vars.h"
 #include "pod_keys.h"
+#include "pod_game.h"
 
 /* the program's table of text pointers (DATA $73252-$735AA): the entries
  * without a name of their own are reached from EmptyTextPtr ($7347A) */
@@ -23,8 +24,6 @@ extern __far char MsgBundleWontFit[];    /* $31F7B */
 extern __far char MsgVaultFull[];        /* $31F9F */
 extern __far char FmtThreeStrings3[];     /* $31FAE "%s%s%s" */
 
-#define ITEM_CONTAINER   'I'    /* Item.type: a bundle of scrolls */
-#define MAX_ITEMS        16     /* items a character can carry */
 #define VAULT_MAX        200    /* items the vault holds */
 
 /* entries of the item menu */
@@ -34,7 +33,6 @@ enum { ITEM_READY, ITEM_USE, ITEM_TRADE, ITEM_DEPOSIT, ITEM_DROP, ITEM_HALVE,
 /* the message box under the list */
 #define BOX_LEFT    1
 #define BOX_TOP     0x15
-#define BOX_RIGHT   0x26
 #define BOX_BOTTOM  0x16
 
 static void show_box(char *text)

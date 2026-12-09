@@ -13,10 +13,6 @@
 
 extern __far char MsgPotionExtraHealed[];   /* $42F74 */
 
-#define HEAL_DICE     2
-#define HEAL_SIDES    4
-#define HEAL_BONUS    2
-
 /*
  * PotionOfExtraHealing   [$42f42]
  * Heals 2d4+2 hit points: the same as the potion of healing (sic).

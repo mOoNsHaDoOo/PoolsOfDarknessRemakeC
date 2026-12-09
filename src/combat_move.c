@@ -9,6 +9,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_keys.h"
+#include "pod_game.h"
 
 extern __far char FmtMoveLeft[];        /* $14684 "%s%2d" */
 extern __far char MsgMoveAttack[];      /* $1468A */
@@ -18,13 +19,7 @@ extern char *TextNoMovementLeft;          /* $73402 status: not enough movement 
 extern char *MoveMenuText;                /* $7354A entries of the move menu */
 extern void CheckCombatantInCloud(struct Player *pl, int16_t p2, int16_t p3);  /* assembler */
 
-#define IMPASSABLE       0xff
-
-#define NO_DIRECTION     8
 #define NO_KEY           0xff
-#define KEY_CTRL(c)      ((c) & 0x1f)
-
-#define MENU_MODE_MOVING 4
 
 /* the combatant goes back to the square and facing he started from, with
  * all his movement points */
@@ -71,7 +66,7 @@ void CombatMove(struct Player *pl, int16_t key_word, uint8_t *done)
     start_x = CombatantX(pl);
     probe.start_y = CombatantY(pl);
     *done = 0;
-    dir = NO_DIRECTION;
+    dir = DIR_NONE;
     while (!*done && key != 0 && key != KEY_CTRL('A') && key != KEY_CTRL('M')) {
         if (key == NO_KEY) {
             FormatTo(title, FmtMoveLeft, MsgMoveAttack,
@@ -82,12 +77,12 @@ void CombatMove(struct Player *pl, int16_t key_word, uint8_t *done)
             MenuInitEntries(1);
             key = CombatMenuChoice(title, MoveMenuText, 1, 0, rel_y, rel_x);
         }
-        dir = NO_DIRECTION;
+        dir = DIR_NONE;
         if (SpecialChoiceFlag) {
             switch (key) {
             case KEY_ESC:
                 undo_move(pl, start_movement, start_facing, start_x, probe.start_y, done);
-                dir = NO_DIRECTION;
+                dir = DIR_NONE;
                 key = 0;
                 SpecialChoiceFlag = 0;
                 break;
@@ -99,15 +94,15 @@ void CombatMove(struct Player *pl, int16_t key_word, uint8_t *done)
             case KEYPAD(6): dir = 6; break;
             case KEYPAD(7): dir = 7; break;
             case KEYPAD(8): dir = 0; break;
-            default:        dir = NO_DIRECTION; break;
+            default:        dir = DIR_NONE; break;
             }
         } else if (key == 0) {
             /* Exit: the move is cancelled */
             undo_move(pl, start_movement, start_facing, start_x, probe.start_y, done);
-            dir = NO_DIRECTION;
+            dir = DIR_NONE;
         }
 
-        if (dir < NO_DIRECTION) {
+        if (dir < DIR_NONE) {
             CenterOnCombatant(pl, dir, 0, 0);
             ProbeCombatStep(pl, dir, &probe.occupant, &probe.tile, &probe.unused);
             if (probe.occupant > 0) {

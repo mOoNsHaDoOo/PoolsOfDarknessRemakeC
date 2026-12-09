@@ -8,9 +8,7 @@
  */
 #include "pod.h"
 
-#define SIG_GLIB         0x474c4942L    /* 'GLIB' */
 #define GLIB_HEADER_SIZE 16
-#define FILE_NAME_SIZE   79
 
 /* group that the file being loaded goes into, for ReadGlibCallback */
 extern int16_t PendingGlibGroup;

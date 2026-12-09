@@ -8,11 +8,8 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
-
-/* SAS/C built-in: reads a register (dos.h) */
-extern long __builtin_getreg(int);
-#define REG_D0  0
 
 
 extern __far char FmtDecimal[];         /* $3D0CC "%d" */

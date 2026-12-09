@@ -37,7 +37,6 @@ extern __far char MsgGadgetNoMemory[];  /* $58756 */
 #define DEFAULT_PICTURE     14          /* button picture when image is 0 */
 #define DEFAULT_COLOUR      0xf0
 #define DISABLED_COLOUR     0x1e
-#define VIRTUAL_REL         8000        /* coordinates from here on: relative (VirtualOffsetToPixel) */
 #define LABEL_OFFSET        6           /* the label: below the gadget (relative 6 = 12 pixels) */
 
 /* the two word arguments of a message as the long the default handler reads */

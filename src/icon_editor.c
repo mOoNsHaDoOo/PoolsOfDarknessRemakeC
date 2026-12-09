@@ -13,6 +13,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern struct PaletteColumn IconPaletteColours[4];  /* $70E28 the colour grid */
 
@@ -27,14 +28,8 @@ extern __far char EditorHeightLabel[];  /* $1D588 */
 extern __far char EditorColoursLabel[]; /* $1D590 */
 extern __far char EditorSlotsLabel[];   /* $1D59F */
 
-#define PLAYER_SIZE      0x194  /* bytes of a Player record */
-#define ICON_PARTS       6      /* icon_colour[] */
 #define HEAD_LAST        13
 #define BODY_LAST        31
-#define ICON_SMALL       1
-#define ICON_LARGE       2
-#define RACE_HUMAN       5
-#define NPC_CONTROL      0x80
 
 /* the colour grid: 4 x 4 squares of 7 units from this corner */
 #define PALETTE_X        0x1f4c
@@ -239,7 +234,7 @@ void DrawIconEditor(void)
     SetCurrentPicture(NULL);
     DrawResourcePicture(PALETTE_X, PALETTE_Y, 1, 0x17);
     PrintAt(1, 1, TEXT_COLOUR, 0, EditorNameFmt, CurrentPlayer->name);
-    if (CurrentPlayer->control & NPC_CONTROL)
+    if (CurrentPlayer->control & CONTROL_NPC)
         PrintAt((int16_t)strlen(CurrentPlayer->name) + 3, 1, TEXT_COLOUR, 0, EditorNpcText);
 
     /* line 2: sex, race, age one after the other */

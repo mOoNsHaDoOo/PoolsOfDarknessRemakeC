@@ -21,24 +21,9 @@ extern __far char BodyDoneText[];       /* $1CEEE */
 extern __far char BodyExitText[];       /* $1CEF3 */
 
 #define BODY_COUNT       32
-#define GRID_LINE        7      /* cells in a line of the grid */
-#define GRID_CELL        12     /* size of a cell */
-
-/* pictures drawn by DrawCombatIcon */
-#define ICON_FRAME_CLEAR 0x1e   /* cell frame, not selected */
-#define ICON_FRAME_SEL   0x1f   /* cell frame of the choice */
-#define ICON_EDITED      0x0f   /* the icon being edited (LoadCharacterIcon) */
 
 /* AddUiGadget takes a list of words and pointers, ended by 0 */
 #define ADD_GADGETS      ((void (*)(int16_t, ...))AddUiGadget)
-#define G_BUTTON         1      /* x, y, label */
-#define G_AREA           5      /* x, y, width, height */
-#define G_SET_FLAG(n)    (0x10 + (n))
-#define G_HOTKEY         0x20
-#define G_HOTKEY2        0x21
-#define G_CALLBACK       0x22
-#define G_HEIGHT         0x24
-#define G_CENTRE         0x1f44 /* virtual coordinate of the centre (see VirtualDistance) */
 
 /*
  * IconBodyDoneClick   [$1cba8]

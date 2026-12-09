@@ -15,11 +15,9 @@
 #include <dos.h>
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern __far char NameCPic[];           /* $2E41A file of the monster combat icons */
-
-/* operands of the current command (index 1..) */
-#define OPERAND_STRING     0x80         /* types >= $80 are strings */
 
 extern uint8_t LoadGameRequested;       /* $74E12 */
 
@@ -28,7 +26,6 @@ extern uint8_t LoadGameRequested;       /* $74E12 */
 
 #define MAX_COMBATANTS_FIRST    0x30    /* LOAD MONSTER is ignored from here on */
 #define MAX_MONSTER_COPIES      0x3f    /* no copies beyond this */
-#define SIDE_MONSTERS           1
 
 /* arithmetic opcodes */
 #define OP_ADD          4

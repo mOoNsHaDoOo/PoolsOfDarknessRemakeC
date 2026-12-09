@@ -6,28 +6,19 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 /* effect types of the breath weapons */
 #define BREATH_FIRE        0x53
 #define BREATH_FIRE2       0x54
 #define BREATH_COLD        0x55
 #define BREATH_ACID        0x60
-#define MAX_USES           3
 
 #define DAMAGE_FIRE        0x21   /* DamageType */
 #define DAMAGE_COLD        0x22
 #define DAMAGE_ACID        0x20
-#define SAVE_VS_BREATH     3
-#define MISSILE_BREATH     0x13
-
-#define TargetsChosen  CombatMenuAnswered         /* $75E29 the target choice was not cancelled */
-/* chooses the targets of an attack (AI or player) */
-
-/* SAS/C builtin: value of a register (here: as the caller left it) */
-extern long __builtin_getreg(int);
-#define REG_D3  3
-#define REG_D4  4
 
 extern __far char MsgFire[];             /* $445CE */
 extern __far char MsgCold[];             /* $445D3 */

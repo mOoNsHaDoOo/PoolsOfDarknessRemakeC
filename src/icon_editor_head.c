@@ -9,6 +9,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern int16_t  HeadGridLastCell;          /* $749A2 cell of the grid clicked last */
@@ -19,11 +20,8 @@ extern __far char HeadDoneText[];       /* $1CB9E */
 extern __far char HeadExitText[];       /* $1CBA3 */
 
 #define AREA_INDEX(i)    (AreaFound[(i) - 1].combatant)
-#define SWEEP_INDEX(i)   (NearCombatants[(i) - 1])
 
-#define RACE_HALFLING    4
 #define SEX_FEMALE       1
-#define ICON_LARGE       2
 
 /* default heads and bodies (Player.icon_head, icon_body) */
 #define HEAD_MAN         0
@@ -38,24 +36,9 @@ extern __far char HeadExitText[];       /* $1CBA3 */
 #define BODY_MAGE        0x1d
 
 #define HEAD_COUNT       14
-#define GRID_LINE        7      /* cells in a line of the head grid */
-#define GRID_CELL        12     /* size of a cell */
-
-/* pictures drawn by DrawCombatIcon */
-#define ICON_FRAME_CLEAR 0x1e   /* cell frame, not selected */
-#define ICON_FRAME_SEL   0x1f   /* cell frame of the choice */
-#define ICON_EDITED      0x0f   /* the icon being edited (LoadCharacterIcon) */
 
 /* AddUiGadget takes a list of words and pointers, ended by 0 */
 #define ADD_GADGETS      ((void (*)(int16_t, ...))AddUiGadget)
-#define G_BUTTON         1      /* x, y, label */
-#define G_AREA           5      /* x, y, width, height */
-#define G_SET_FLAG(n)    (0x10 + (n))
-#define G_HOTKEY         0x20
-#define G_HOTKEY2        0x21
-#define G_CALLBACK       0x22
-#define G_HEIGHT         0x24
-#define G_CENTRE         0x1f44 /* virtual coordinate of the centre (see VirtualDistance) */
 
 /*
  * FindSweepTargets   [$1c62c]
@@ -86,7 +69,7 @@ int8_t FindSweepTargets(Player *attacker, int16_t reach)
     }
     found = count;
     for (i = 1; i <= count; i++)
-        SWEEP_INDEX(i) = AREA_INDEX(i);
+        NEAR_INDEX(i) = AREA_INDEX(i);
     return (int8_t)found;
 }
 

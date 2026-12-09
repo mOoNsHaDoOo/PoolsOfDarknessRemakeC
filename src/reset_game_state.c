@@ -10,8 +10,6 @@
 
 extern __far char NameItemDat[];        /* $2DDB6 */
 
-#define DISK_GROUP          0x31
-
 
 
 /* other state without a name yet (also set by InitGame) */
@@ -104,5 +102,5 @@ void LoadItemData(void)
     char file_name[21];
 
     strcpy(file_name, NameItemDat);
-    LoadFromDisk(DISK_GROUP, file_name, 0, (FileCallback)ReadItemDataBlock);
+    LoadFromDisk(DISK_POD, file_name, 0, (FileCallback)ReadItemDataBlock);
 }

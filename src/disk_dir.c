@@ -9,9 +9,6 @@
  */
 #include "pod.h"
 
-#define DISK_SAVE        'S'
-#define SAVE_DISK_SLOT   4
-#define MAX_DRIVE        2
 #define DIR_ATTR         0x10           /* DirEntryIsDir: a directory */
 #define TILE_SIGNATURE   0x54494c45     /* 'TILE' */
 #define TILE_GROUP_ROWS  8

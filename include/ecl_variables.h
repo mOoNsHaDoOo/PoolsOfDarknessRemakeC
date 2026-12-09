@@ -25,4 +25,27 @@ void EclWriteStringVar(int16_t var, char *text);
 void EclReadStringOperand(int16_t length, int16_t string_no);
 void EclReadStringVar(int16_t string_no, int16_t var);
 
+/* character variables (EclReadCharVar), old Gold Box record offsets */
+#define CV_NAME             0x401
+#define CV_ABILITY          0x411       /* ..$41C: base, current of each */
+#define CV_EXC_STR          0x41d
+#define CV_EXC_STR_BASE     0x41e
+#define CV_MEMORIZED        0x41f       /* ..$4AB */
+#define CV_RACE             0x4ae
+#define CV_CLASS            0x4af
+#define CV_AGE              0x4b1       /* and $4B2 */
+#define CV_HP_MAX           0x4b3
+#define CV_MOVEMENT         0x538
+#define CV_THIEF_SKILL      0x53c       /* ..$543 */
+#define CV_MONEY            0x54c       /* ..$551: platinum, gems, jewelry */
+#define CV_LEVEL            0x552       /* ..$558 */
+#define CV_LEVEL_FORMER     0x559       /* ..$55F */
+#define CV_SEX              0x567
+#define CV_ALIGNMENT        0x568
+#define CV_AC_BASE          0x571
+#define CV_MAGIC_RES        0x5ec
+#define CV_STATUS           0x5ee
+#define CV_COMBAT_SIDE      0x5f0
+#define CV_HP               0x5fd
+
 #endif

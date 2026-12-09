@@ -32,13 +32,9 @@
 #define CELL_CLOUD_B     0x1c
 #define CELL_CLOUD_C     0x1d
 #define CELL_STONE_BODY  0x1e   /* petrified body */
-#define CELL_BODY        0x1f   /* dead body */
 #define CELL_SPECIAL_20  0x20   /* reported by ProbeCombatStep like the clouds */
 #define TERRAIN_LAST     0x46
 #define MOVE_BLOCKED     0xff   /* CombatTerrain.move_cost: impassable */
-
-/* direction index 8: no step (DirDX/DirDY are 0) */
-#define DIR_NONE          8
 
 /* screen coordinates of the view (cell units of 12 pixels from $1F44) */
 #define VIEW_ORIGIN      0x1f44

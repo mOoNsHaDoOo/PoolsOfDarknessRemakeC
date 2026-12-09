@@ -10,15 +10,13 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-#define PLAYER_SIZE      0x194  /* bytes of a Player record (also on disk) */
 #define ITEM_DISK_SIZE   0x14   /* an item on disk: from Item.type to the end */
 #define EFFECT_DISK_SIZE 0x0a   /* an effect on disk: the whole record */
-#define ITEM_CONTAINER   'I'
 
 /* CharacterSource: where AddCharacterMenu takes the character from */
 #define SOURCE_PC_FILE   1
-#define SOURCE_IMPORT    2
 
 /* TryLoadFile: file kind of a saved character */
 #define FILE_CHARACTER   's'

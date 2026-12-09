@@ -11,6 +11,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_keys.h"
+#include "pod_game.h"
 
 extern char *SelectTitlePtr;              /* $734E2 title of the list menus */
 
@@ -19,18 +20,6 @@ extern __far char MsgDies[];            /* $21969 */
 extern __far char FmtIsHit[];           /* $21971 */
 extern __far char MsgIsHitFor[];        /* $2197C */
 extern __far char MsgPointsOfDamage[];  /* $21989 */
-
-/* EclCompareFlags */
-enum { CMP_EQUAL, CMP_NOT_EQUAL, CMP_LESS, CMP_GREATER, CMP_LESS_EQUAL, CMP_GREATER_EQUAL };
-
-/* facings (PartyFacing), and the size of an area */
-#define FACING_NORTH    0
-#define FACING_EAST     2
-#define FACING_SOUTH    4
-#define FACING_WEST     6
-#define AREA_LAST       15
-
-#define NO_CHOICE       0xff
 
 /*
  * EclHorizontalChoice   [$2121e]
@@ -162,16 +151,16 @@ void EclPushReturn(int16_t n)
 void StepPosition(void)
 {
     switch (PartyFacing) {
-    case FACING_NORTH:
+    case DIR_NORTH:
         if (PartyY > 0) PartyY--; else PartyY = AREA_LAST;
         break;
-    case FACING_EAST:
+    case DIR_EAST:
         if (PartyX < AREA_LAST) PartyX++; else PartyX = 0;
         break;
-    case FACING_SOUTH:
+    case DIR_SOUTH:
         if (PartyY < AREA_LAST) PartyY++; else PartyY = 0;
         break;
-    case FACING_WEST:
+    case DIR_WEST:
         if (PartyX > 0) PartyX--; else PartyX = AREA_LAST;
         break;
     }

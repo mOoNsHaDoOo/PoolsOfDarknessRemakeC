@@ -18,7 +18,6 @@
 #include "pod_keys.h"
 
 #define MAX_HOTKEYS      20        /* pairs in MenuEntries */
-#define KEY_BACKQUOTE    0x60
 #define NO_ENTRY         0xff
 
 /* MenuMode */
@@ -26,12 +25,8 @@
 #define MODE_PLAIN       2
 #define MODE_MAP         4         /* overland or combat map: direction areas */
 #define MODE_AIM         5         /* aiming on the combat map */
-#define MODE_CHOOSE_CHAR 7
 #define MODE_MODIFY      10
-#define MODE_TREASURE    0x0c
-#define MODE_PARTY_ORDER 0x0d
 
-#define FIELD_NAME       6         /* ModifyField: the name is being edited */
 #define LIST_RIGHT_EDGE  0x26      /* right column of a full-width list */
 #define CELL             12        /* pixels of a combat map cell */
 

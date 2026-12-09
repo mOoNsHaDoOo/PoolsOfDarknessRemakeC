@@ -8,8 +8,6 @@
  */
 #include "pod.h"
 
-#define MUSIC_STACK_SIZE   0x300
-
 #define CMD_READ           9
 #define GPD_SETCTYPE       11
 #define GPD_SETTRIGGER     13

@@ -12,12 +12,12 @@
  * count (65536 rounds), written as do-while on an unsigned word.
  */
 #include "pod.h"
+#include "pod_amiga.h"
+#include "pod_keys.h"
 #include <stdarg.h>
 
 #define SCREEN_PIXELS      64000U   /* 320 x 200 */
 #define DISSOLVE_STEP      0x141    /* the pixel order of the dissolve */
-#define MODE_NEWFILE       1006
-#define KEY_BACKSPACE      8
 #define KEY_DELETE         0x7f
 
 /* joystick (open_game_port.c) */

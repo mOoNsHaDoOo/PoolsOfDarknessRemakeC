@@ -9,11 +9,7 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define SPELL_SELECTED   0x80
-#define SPELL_ID_MASK    0x7f
-#define MEMORIZED_SIZE   0x8d
 #define LAST_SPELL       0x7e
-#define ITEM_CONTAINER   'I'
 #define SLOT_WAND        0x0c   /* ItemType.slot of wands and staves */
 #define MAX_ITEM_SPELLS  0x33   /* entries of SpellMenuItems */
 #define RANGE_TOUCH      0xff   /* SpellInfo.range_base of the touch spells */

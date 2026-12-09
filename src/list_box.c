@@ -34,15 +34,12 @@ extern __far char SaveDiskMenuText[];    /* $351E2 */
 
 #define DOUBLE_CLICK_TICKS 0x30
 #define CL_COUNT         7
-#define COLOUR_NORMAL    10
-#define COLOUR_SELECTED  15
 #define ORIGIN           8000       /* see above */
 
 /* the next entry of a list (after the one asked last) */
 #define NEXT_ENTRY       (-1)
 
 /* keys of the list box */
-#define KEY_SOUND        0x13       /* ^S: sound on/off */
 #define KEY_PAGE_UP      0x101
 #define KEY_PAGE_DOWN    0x103
 #define KEY_DOWN         0x104

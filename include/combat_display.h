@@ -9,7 +9,8 @@
 
 #include "pod_shared.h"
 
-
+#define MISSILE_FRAME    0x95   /* first frame of CombatIconPic for missiles */
+#define MISSILE_BREATH   0x13   /* LoadMissileFrames: the breath of a dragon */
 
 /* the local frame of RecalcStats ($29400, link a5,#-8): the parts of the
  * armour class (dexterity, shield, magic items, best ring, bracers,

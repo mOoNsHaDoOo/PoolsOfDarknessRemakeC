@@ -9,6 +9,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_amiga.h"
 
 /* objects of the DATA hunk */
 extern int32_t DirLock;                    /* $73E52 lock of the directory being scanned */
@@ -19,10 +20,6 @@ extern uint8_t DirFibBuffer[];          /* $755F8 room for the FileInfoBlock */
 extern __far char StrSysAssign[];       /* $56EA0 name of the SYS: assign */
 extern __far char StrColon[];           /* $56EA4 */
 extern __far char MsgExamineFailed[];   /* $56EA6 debug message */
-
-/* AmigaDOS: BCPL pointers and the device list */
-#define BADDR(bptr)       ((void *)((uint32_t)(bptr) << 2))
-#define ACCESS_READ       -2
 
 #define DLT_DEVICE        0
 #define DLT_DIRECTORY     1             /* an assign */

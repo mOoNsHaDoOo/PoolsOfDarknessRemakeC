@@ -7,8 +7,6 @@
  */
 #include "pod.h"
 
-#define DISK_SAVE        'S'
-#define SAVE_DISK_SLOT   4
 #define KEY_QUIT         'Q'
 #define KEY_CANCEL       'C'
 #define KEY_WHICH_FILE   '?'

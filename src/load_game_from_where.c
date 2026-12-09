@@ -7,23 +7,12 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-/* SAS/C builtin reading a register, as <dos.h> declares it (the header
- * itself brings in the AmigaOS includes) */
-extern long __builtin_getreg(int);
-#define getreg __builtin_getreg
-#define REG_A3  11
-
-#define FIRST_SLOT     'A'
 #define LAST_SLOT      'J'
-#define SLOT_COUNT     10
 #define NAME_SLOT_POS  6          /* "SavGamX": the slot letter */
-
-/* CharacterSource */
-#define SOURCE_SAVED_GAME  1
-#define SOURCE_IMPORT      2
 
 enum { FROM_POOLS, FROM_SECRET, FROM_EXIT };
 
@@ -67,7 +56,7 @@ static void load_game_from_where(char *extension)
     choice = ChooseMenu(LoadFromWhereTitle, SourceMenuText, 0, 0);
     switch (choice) {
     case FROM_POOLS:
-        CharacterSource = SOURCE_SAVED_GAME;
+        CharacterSource = SOURCE_SAVE_DISK;
         extension = ExtParty;
         break;
     case FROM_SECRET:
@@ -142,7 +131,7 @@ static void load_game_from_where(char *extension)
     PrintAt(0, 0x18, 10, 0, MsgLoading2);
     GameJustLoaded = 1;
     switch (CharacterSource) {
-    case SOURCE_SAVED_GAME: LoadSavedGame(path); break;
+    case SOURCE_SAVE_DISK: LoadSavedGame(path); break;
     case SOURCE_IMPORT:     LoadImportParty(path); break;
     }
     FlushKeys();

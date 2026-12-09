@@ -5,6 +5,8 @@
 #ifndef POD_FORMAT_STRINGS_H
 #define POD_FORMAT_STRINGS_H
 
+#define SEEK_FROM_START  0      /* FileSeek: the position counts from the start */
+
 /* output of FormatCore: one character a call */
 typedef void (*FormatPutChar)(int16_t c);
 /* a format letter added by the caller of FormatCore: gets the next word

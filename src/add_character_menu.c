@@ -7,15 +7,14 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
 #include "pod_keys.h"
+#include "pod_game.h"
 
 extern char *AskSourceText;  /* $73366 "add from where?" */
 extern char *AddTitleText;  /* $7336A "add a character:" */
 extern char *AddMenuText;  /* $73522 its entries */
-/* the builtin of SAS/C that reads a register (dos.h: getreg) */
-extern long __builtin_getreg(int);
-#define REG_D2  2
 
 extern __far char FmtInParty[];         /* $283BA "* %s" */
 extern __far char FmtAdded[];           /* $283BF "* %s" */
@@ -24,12 +23,8 @@ extern __far char MsgTooManyRangers[];  /* $283C4 */
 enum { SOURCE_POOLS, SOURCE_SECRET, SOURCE_EXIT };
 enum { ADD_CHOSEN, ADD_EXIT };
 
-#define CONTROL_NPC         0x80
-#define MAX_PLAYER_CHARACTERS 6
-#define MAX_PARTY           8
 #define MAX_RANGERS         3
 #define PLAYER_RECORD_SIZE  0x194
-#define MARK_IN_PARTY       '*'
 
 /*
  * IsNameInParty   [$280e0]

@@ -4,6 +4,16 @@
 #ifndef POD_SCREEN_TEXT_H
 #define POD_SCREEN_TEXT_H
 
+/* text rows */
+#define MESSAGE_ROW      0x17
+#define STATUS_ROW       0x18
+#define BACKGROUND_LOW   6      /* background of the rows from MESSAGE_ROW */
+
+/* text colours */
+#define COLOUR_NORMAL    10
+#define COLOUR_WHITE     0x0f
+#define COLOUR_SELECTED  15
+
 /* an entry of a picture glib: its 32-colour palette after 8 bytes */
 struct GlibPaletteEntry {
     uint8_t header[8];

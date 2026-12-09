@@ -5,9 +5,9 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 #define SPELL_CONFUSION  0x52
-#define SAVE_VS_SPELL    4      /* index of Player.saving_throw */
 
 
 extern __far char MsgIsConfused2[];      /* $4282C */

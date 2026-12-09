@@ -20,9 +20,6 @@
 extern __far char FmtNested[];          /* $2D49A "%r": a format and its arguments */
 extern __far char MsgLoading[];         /* $2D774 */
 
-/* DATA hunk */
-#define PressButtonText      TextPressToContinue
-
 extern char InputLineBuffer[];          /* $74DEA the line typed by the player */
 
 /* the text window used by PrintWrapped */
@@ -41,7 +38,6 @@ extern uint8_t TextWindowRow;           /* $77AD2 row of the next line */
 #define DEFAULT_TEXT_COLOUR  10
 #define INPUT_MAX_LENGTH     35
 #define INPUT_BOX_WIDTH      38                  /* text cells */
-#define STATUS_ROW           24
 
 /* the colour pair used by SetMessageColour: background in the high nibble */
 #define COLOURS(text, background)   ((uint8_t)(text) + (uint8_t)(background) * 16)

@@ -5,15 +5,9 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
-
-/* SAS/C built-in (as <dos.h>, which clashes with pod_types.h): the value
- * a register holds at this point */
-extern int32_t __builtin_getreg(int);
-#define getreg __builtin_getreg
-#define REG_D2 2
-
-#define SPELL_HOLD_PERSON  0x17
+#include "pod_game.h"
 
 
 extern __far char MsgIsHeld[];          /* $40C8E */
@@ -31,7 +25,7 @@ void SpellHold(void)
 
     switch (SpellTargetCount) {
     case 1:
-        modifier = (CastingSpell == SPELL_HOLD_PERSON) ? -2 : -3;
+        modifier = (CastingSpell == SP_HOLD_PERSON) ? -2 : -3;
         break;
     case 2:
         modifier = -1;

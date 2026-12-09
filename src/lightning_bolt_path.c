@@ -6,17 +6,11 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
-
-/* SAS/C built-in (as <dos.h>, which clashes with pod_types.h): the value
- * a register holds at this point */
-extern int32_t __builtin_getreg(int);
-#define getreg __builtin_getreg
-#define REG_D5 5
-#define REG_D6 6
+#include "pod_game.h"
 
 #define MISSILE_BOLT 0x14           /* LoadMissileFrames: the bolt */
-#define SAVE_VS_SPELL   4           /* index of Player.saving_throw */
 #define DAMAGE_ELECTRIC 2           /* DamagePlayer: kind */
 
 

@@ -7,6 +7,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 /* chooses the targets of a spell or special attack: kind, count, set to
  * non zero when a target was found */
@@ -17,9 +18,6 @@ extern __far char MsgStaresBlankly[];   /* $25675 */
 #define CREATURE_ANIMAL     0x45        /* creature_flags bits of animals */
 #define GAZE_TARGET_KIND    0x44
 #define MISSILE_GAZE        0x14
-#define DMG_GAZE            0x10
-#define SAVE_VS_SPELL       4
-#define EF_MIND_PROTECTED   0x7e        /* the target's mind is protected */
 
 /*
  * EffectInvisibleToAnimals   [$25514]

@@ -10,6 +10,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_keys.h"
+#include "pod_game.h"
 
 extern char *TargetMenuText;                   /* $73552 entries Target, Center, Exit */
 
@@ -21,10 +22,7 @@ extern __far char FmtRangeTab[];        /* $1AA1C */
 #define TERRAIN_BODY      0x1e            /* a body lies here */
 #define TERRAIN_BODY_GONE 0x1f            /* a body that cannot be attacked */
 
-#define DIR_NONE          8
 #define MENU_MODE_TARGET  5               /* SetMenuMode */
-#define KEY_RETURN        '\r'
-#define KEY_SPACE         ' '
 
 /*
  * AimSelectTarget   [$1a40a]

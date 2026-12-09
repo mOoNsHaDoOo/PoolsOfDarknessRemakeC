@@ -26,14 +26,11 @@ extern __far char TitleToScribe[];       /* $33CBD */
 extern __far char TitleNone[];           /* $33CC7 "" */
 extern __far char FmtSpellsTitle[];      /* $33CC8 */
 
-#define MAX_ITEMS        16
 #define EXTRA_WEIGHT     1500   /* carried beyond the strength allowance */
 
 /* keys that cycle the party member (numeric keypad) */
 #define KEY_NEXT         KEYPAD(4)
-#define KEY_NEXT2        KEYPAD(5)
 #define KEY_PREV         KEYPAD(7)
-#define KEY_PREV2        KEYPAD(8)
 
 /* the item would join the group "it" */
 static int8_t same_group(struct Item *it, struct Item *item)

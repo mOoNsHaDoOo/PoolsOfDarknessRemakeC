@@ -29,14 +29,7 @@ extern __far char FmtChoiceNext[];      /* $2ECF9 choices so far, '~', the next 
 extern __far char FmtChoiceLast[];      /* $2ED00 the same for the last one */
 extern __far char EmptyChoiceTitle[];   /* $2ED06 "" */
 
-/* operands of the current command (index 1..) */
-#define EclStringBuffer    EclStrings[1]
-#define OPERAND_STRING     0x80
-
-
 /* flags set by COMPARE, tested by IF =, IF <>, IF <, IF >, IF <=, IF >= */
-#define CMP_EQUAL       0
-#define CMP_NOT_EQUAL   1
 #define OP_IF_EQUAL     0x16            /* first of the six IF opcodes */
 #define OP_PRINT_CLEAR  0x11            /* PRINT continues the text, PRINT CLEAR ($12) starts again */
 #define OP_AND          0x2f
@@ -50,7 +43,6 @@ extern __far char EmptyChoiceTitle[];   /* $2ED06 "" */
 /* the text box of the scripts: columns 1-38, rows 17-22 */
 #define BOX_LEFT    1
 #define BOX_TOP     17
-#define BOX_RIGHT   38
 #define BOX_BOTTOM  22
 
 /* data without a name before (names given for this module) */

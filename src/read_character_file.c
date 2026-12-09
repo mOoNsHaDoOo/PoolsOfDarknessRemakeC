@@ -12,6 +12,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 #include "inventory_vars.h"
 
 
@@ -19,10 +20,7 @@
 extern __far char ExtCharacter[];        /* $357DA "pc" */
 extern __far char MsgScrollsDropped[];   /* $35B74 */
 
-#define DISK_SAVE        'S'
 #define ACCESS_DELETE    3      /* TryLoadFile: delete the file */
-#define ITEM_CONTAINER   'I'
-#define PARTY_SCROLLS_MAX 120   /* scrolls in bundles the party may carry */
 /* part of an Item kept in a file: the 20 bytes from Item.type to the end */
 #define ITEM_FILE_PART   0x14
 

@@ -9,16 +9,14 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char MsgGotAway[];         /* $189F0 */
 extern __far char MsgEscapeBlocked[];   /* $189F9 */
 
-#define NEAR_INDEX(n)     NearCombatants[(n) - 1]
 #define NEAR_COMBATANT(n) COMBATANT(NEAR_INDEX(n))
 
-#define DIR_NONE          8
-#define SOUND_STEP        0x0b
 #define LEAVE_ESCAPED     3     /* LeaveCombat: got away */
 #define MAX_NEAR          12    /* combatants that can stand around one */
 

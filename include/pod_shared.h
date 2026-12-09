@@ -15,6 +15,12 @@ struct Player;
 struct TextLine;
 #endif
 
+/* sizes of the records, as the original code counts them */
+#define EFFECT_SIZE      0x0a           /* struct Effect */
+#define TEXT_LINE_SIZE   0x2e           /* struct TextLine */
+#define ITEM_SIZE        0x46           /* struct Item */
+#define PLAYER_SIZE      0x194          /* struct Player (also on disk) */
+
 /* ------------------------------------------------------------------ */
 /* combat map                                                          */
 /* ------------------------------------------------------------------ */
@@ -319,6 +325,8 @@ struct ClassMinimums {
 };
 
 extern struct ClassMinimums ClassMinAbilities[];    /* $711D8 by class (CL_*) */
+/* the minimum of the character's class for an ability */
+#define CLASS_MIN(pl, ab)  (ClassMinAbilities[(int8_t)(pl)->char_class].ability[ab])
 
 /* XpTable[class] ($7132C): experience needed for each level */
 struct ClassExperience {

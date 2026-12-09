@@ -7,6 +7,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 /* the module holds the name of the finale pictures eleven times
  * ($2FA58, $2FA5E, ... $2FA94, all equal); the first one is used */
@@ -16,7 +17,6 @@ extern __far char NameFinal[];          /* $2FA58 */
 
 
 #define MEMORIZED_LAST   0x8c           /* last index of Player.memorized */
-#define CONTROL_NPC      0x80           /* Player.control: not a player character */
 #define NOT_FOUND        0xff
 
 /* native routines of the CALL command */

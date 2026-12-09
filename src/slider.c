@@ -8,6 +8,7 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_amiga.h"
 
 
 /* mouse state kept by MouseButtonEvent (positions as words) */
@@ -18,7 +19,6 @@ extern __far char StrInputDevice[];     /* $59B48 */
 
 #define IND_ADDHANDLER          9
 #define INPUT_HANDLER_PRI       49      /* $31 (Intuition's handler has 50) */
-#define MEMF_PUBLIC_CHIP_CLEAR  0x10003
 #define POINTER_SIZE            0x4c
 
 #define IECLASS_RAWMOUSE  2
@@ -31,7 +31,6 @@ extern __far char StrInputDevice[];     /* $59B48 */
 #define RIGHT_UP      0xe9
 #define MOUSE_MOVE    0xff
 
-#define VIRTUAL_REL   8000              /* see GadgetHandler1 */
 #define KNOB_PICTURE  0x13
 #define REPEAT_TICKS  7
 

@@ -6,12 +6,11 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 #define NO_CLASS        17      /* restoration: no drained class found */
 #define STATUS_GONE     8       /* Player.status given by destruction */
 #define CREATURE2_UNDESTROYABLE 0x08 /* Player.creature_flags2 */
-#define EVENT_ATTACKED  9       /* TriggerEvent: the target is attacked */
-#define NUM_CLASSES     7
 
 extern void (*AttackHandler)(Player *attacker, Player *target, int16_t flag); /* $77894 */
 
@@ -51,11 +50,11 @@ void SpellRestoration(void)
     int8_t hp_gain, con_bonus;
 
     target = FirstSpellTarget;
-    for (cls = 0; cls < NUM_CLASSES; cls++) {
+    for (cls = 0; cls < CLASS_COUNT; cls++) {
         if (target->level_max[cls] != 0)
             classes++;
     }
-    for (cls = 0; cls < NUM_CLASSES; cls++) {
+    for (cls = 0; cls < CLASS_COUNT; cls++) {
         if (target->level[cls] >= target->level_max[cls])
             continue;
         lost = target->level_max[cls] - target->level[cls];

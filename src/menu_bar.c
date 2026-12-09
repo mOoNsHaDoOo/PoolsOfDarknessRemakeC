@@ -12,7 +12,6 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-#define TEXT_LINE_SIZE   0x2e
 #define MAX_LIST_ROWS    9         /* rows of the party list */
 #define BAR_LEFT         0x1f44    /* virtual x of the menu bar */
 #define BAR_ROW          0x1f9e    /* virtual y of the menu words */
@@ -20,19 +19,13 @@
 #define BAR_ROW_LOW      0x1f9f    /* the words after it */
 
 /* keys the menu bar accepts besides the hot keys */
-#define KEY_SOUND        0x13      /* toggles the sound effects */
-#define KEY_MUSIC        0x14      /* toggles the music */
-#define KEY_BACKQUOTE    0x60      /* same as Esc */
 #define KEY_FIRST_CURSOR 0x101     /* cursor / keypad keys $101..$108 */
 #define KEY_LAST_CURSOR  0x108
 #define KEY_NEXT_MEMBER  0x85      /* CyclePartyMember: the next member */
 
 /* MenuMode: which menu is waiting (set by the menu functions) */
-#define MODE_CHOOSE_CHAR 7         /* choosing a member (ChosenPlayer) */
 #define MODE_MODIFY      8
 #define MODE_PARTY       9
-#define MODE_TREASURE    0x0c
-#define MODE_PARTY_ORDER 0x0d
 
 /* gadget messages */
 #define GM_SELECT        0x14

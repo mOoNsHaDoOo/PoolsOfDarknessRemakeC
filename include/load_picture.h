@@ -5,6 +5,14 @@
 
 #include "pod_shared.h"
 
+/* PictureLoadMode */
+#define READ_INTO_GROUP     0           /* the entry is read into the group */
+#define READ_NEW_GLIB       1           /* a new glib with the entry as item 0 */
+#define READ_WITH_MASK      2           /* ... and entry id + $80 as item 1 */
+
+#define GLIB_TYPE           0x54494c45  /* 'TILE' */
+#define FIRST_GROUP         2           /* resource group of PictureSlots[0] */
+
 /* a picture: one of the 16 PictureSlots ($74D88); a picture handle is a
  * pointer to its slot (NULL: none) */
 #ifndef POD_PICTURE_SLOT

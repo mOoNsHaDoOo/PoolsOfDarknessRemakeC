@@ -19,11 +19,7 @@ extern __far char MsgPlaceSecretDisk[];  /* $354E6 */
 extern __far char OkExitMenuText[];      /* $35505 */
 extern __far char PathDf0Save[];         /* $3550D */
 
-#define SOURCE_SAVE_DISK 1
-#define SOURCE_IMPORT    2
-#define DISK_SAVE        'S'
 #define NAME_SIZE        16
-#define ENTRY_EXIT       1
 
 /*
  * ReadCharFileName   [$35270]

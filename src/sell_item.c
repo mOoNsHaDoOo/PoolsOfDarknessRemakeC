@@ -9,6 +9,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 #include "inventory_vars.h"
 
 
@@ -25,10 +26,6 @@ extern __far char MsgSold[];             /* $3308A */
 extern __far char MsgGiveToMySons[];     /* $33090 */
 extern __far char MsgIllTakeThem[];      /* $330B2 */
 extern __far char MsgMoneyToPool[];      /* $330CD */
-
-#define ITEM_CONTAINER   'I'    /* Item.type: a bundle of scrolls */
-#define TYPE_ARROWS      0x1e   /* sold by the score */
-#define TYPE_BOLTS       0x0c
 
 static void show_box(char *text)
 {

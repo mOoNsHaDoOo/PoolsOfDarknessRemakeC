@@ -31,17 +31,10 @@ extern __far char MsgRegainsSight[];     /* $12363 */
 #define KNOWS(pl, n)  ((pl)->known_spells[((n) - 1) / 8] & BitMasks[((n) - 1) % 8])
 
 /* spells counted by CountHealingSpells (numbers of SpellNames) */
-#define SP_CURE_LIGHT_WOUNDS     3
-#define SP_HEAL                 36
-#define SP_CURE_BLINDNESS       37
-#define SP_REMOVE_CURSE         43
-#define SP_CURE_SERIOUS_WOUNDS  58
 #define SP_NEUTRALIZE_POISON    67
-#define SP_CURE_CRITICAL_WOUNDS 71
 #define SP_RAISE_DEAD           75
 #define SP_REMOVE_CURSE_MAGE    89
 #define SP_RESURRECTION        105
-#define SP_STONE_TO_FLESH      113
 
 #define CON(pl)  ((pl)->ability[AB_CON].current)
 

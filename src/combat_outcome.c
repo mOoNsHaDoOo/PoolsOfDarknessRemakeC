@@ -25,22 +25,10 @@ extern __far char FmtResultLong[];      /* $3E443 "%l" */
 extern __far char FmtExperience[];      /* $3E446 "%s%ld" */
 
 /* Player.status values used here (names: DATA $7325E) */
-#define STATUS_ANIMATED   1
-#define STATUS_RUNNING    3             /* fled from the combat */
 #define STATUS_GONE       9
 
-#define SIDE_MONSTERS     1             /* Player.combat_side */
-#define CONTROL_NPC       0x80          /* Player.control: NPC bit */
 #define ITEM_NO_LOOT      0x69          /* Item.type of the items monsters keep */
 #define NO_PICTURE        (-1)
-
-/* character classes (Player.char_class, names DATA $731C2) */
-#define CLASS_CLERIC      0
-#define CLASS_FIGHTER     2
-#define CLASS_PALADIN     3
-#define CLASS_RANGER      4
-#define CLASS_MAGE        5
-#define CLASS_THIEF       6
 
 #define ABILITY(pl, ab)   ((pl)->ability[ab].current)
 

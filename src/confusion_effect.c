@@ -6,16 +6,13 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char MsgRunsAway[];        /* $24B08 */
 extern __far char MsgIsConfused[];      /* $24B12 */
 extern __far char MsgGoesBerserk[];     /* $24B1E */
 extern __far char MsgIsEnraged[];       /* $24B2B */
-
-#define CONTROL_NPC         0x80        /* Player.control: not a player character */
-#define CONTROL_CHARMED     0xb3
-#define SAVE_VS_SPELL       4
 
 /* the two effects a disease is made of */
 #define EF_DISEASE_PART1    0x2b

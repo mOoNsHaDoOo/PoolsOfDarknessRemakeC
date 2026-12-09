@@ -10,8 +10,6 @@
  */
 #include "pod.h"
 
-#define DISK_SAVE        'S'
-
 
 extern __far char TextDriveDF0[];       /* $4F83C */
 extern __far char TextSaveVolume[];     /* $4F841 */

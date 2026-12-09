@@ -8,8 +8,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define STATUS_ANIMATED  1      /* Player.status: animated dead */
-
 extern __far char MsgSlowPoisonAffected[]; /* $40D74 */
 
 /*

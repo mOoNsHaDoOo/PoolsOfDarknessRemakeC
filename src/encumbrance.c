@@ -15,10 +15,6 @@
 
 extern __far char MsgOverloadedToPool[]; /* $3B616 */
 
-/* fields of the modify screen (ModifyCharacter) */
-#define FIELD_NAME   6
-#define FIELD_HP     7
-
 #define BASE_CARRY   1500               /* encumbrance anyone can carry */
 
 /*

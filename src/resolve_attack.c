@@ -29,14 +29,12 @@ extern __far char MsgAlreadyTargeted2[];  /* $19D2D, same text */
 #define SOUND_MISS           10
 #define EVENT_DEFENDS        0x0b       /* TriggerEvent: the defender is attacked */
 #define EVENT_HIT_BASE       1          /* + attack number: a blow did damage */
-#define ITEM_RECORD_SIZE     0x46       /* sizeof(struct Item) */
 #define ITEM_TYPE_DART_A     0x1c       /* item types shown flying even when not ammunition */
 #define ITEM_TYPE_DART_B     0x1d
 #define SPELL_USED_UP        0x17       /* Item.spell_slot[2] of a thrown item that is used up */
 #define LARGE_SIZE(pl)       ((pl)->combat_size > 0x80 || ((pl)->combat_size & 7) > 1)
 
 /* spells and targeting (SpellInfo.targeting: low nibble kind) */
-#define SPELL_HOLD_PERSON    0x17
 #define SPELL_HOLD_PERSON_MU 0x31
 #define SPELL_FAERIE_FIRE    0x4f
 #define SPELL_DIMENSION_DOOR 0x53
@@ -250,8 +248,8 @@ void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from
             if (ammo->quantity == 0) {
                 if (IsThrowingWeaponReadied(attacker) && ammo->spell_slot[2] != SPELL_USED_UP) {
                     /* the thrown weapon lies on the battlefield */
-                    PoolAlloc(&copy, ITEM_RECORD_SIZE, &ItemPool);
-                    CopyBytes(ammo, copy, ITEM_RECORD_SIZE);
+                    PoolAlloc(&copy, ITEM_SIZE, &ItemPool);
+                    CopyBytes(ammo, copy, ITEM_SIZE);
                     it = TreasureItems;
                     if (it == NULL) {
                         TreasureItems = copy;
@@ -516,7 +514,7 @@ void ChooseCombatSpellTargets(int16_t spell, int16_t ai, uint8_t *ok)
                 if (SpellTargets[i] == sel.target)
                     duplicate = 1;
             }
-            if ((id == SPELL_HOLD_PERSON || id == SPELL_HOLD_PERSON_MU) &&
+            if ((id == SP_HOLD_PERSON || id == SPELL_HOLD_PERSON_MU) &&
                 sel.target == CurrentPlayer)
                 duplicate = 1;
             if (!duplicate) {

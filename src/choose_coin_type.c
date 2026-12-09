@@ -24,15 +24,6 @@ extern __far char FmtDepositMany[];      /* $3396E */
 extern __far char FmtDepositMuch[];      /* $3398C */
 extern __far char FmtDrop[];             /* $339AA */
 
-#define COIN_KINDS       3
-#define COIN_COLUMN      18     /* the amounts end in this column */
-#define ENTRY_EXIT       1      /* answer of the coin menu: exit */
-
-/* the coins of kind n (platinum, gems, jewelry) of the character: the
- * three words Player.platinum, gems, jewelry seen as one array (the
- * original indexes them so, with whatever kind ParseCoinType gives) */
-#define COINS(pl, n)     (((struct PlayerCoins *)&(pl)->platinum)->amount[n])
-
 /*
  * ChooseCoinType   [$3362c]
  * from_sheet: non zero on the character sheet (the money is shown again

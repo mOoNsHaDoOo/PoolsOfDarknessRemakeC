@@ -6,11 +6,9 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-#define MAX_USES           3
 #define DAMAGE_POISON      0x20   /* DamageType */
-#define SAVE_VS_BREATH     3
-#define MISSILE_BREATH     0x13
 
 
 extern __far char MsgBreathesPoison[];   /* $449B8 */

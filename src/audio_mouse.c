@@ -8,16 +8,13 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_amiga.h"
 
 extern uint8_t AudioChannelMap;                  /* $73E6E channel combinations to allocate */
 
 extern __far char StrAudioDevice[];      /* $5708E */
 
-#define MEMF_PUBLIC_CHIP_CLEAR  0x10003
-
-#define CMD_WRITE           3
 #define ADCMD_ALLOCATE   0x20
-#define ADIOF_PERVOL     0x10
 #define ADIOF_NOWAIT     0x40
 
 /*

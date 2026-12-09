@@ -8,18 +8,11 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char SpriteFileName[];     /* $2070A base name of the sprite files */
 extern __far char PicFileName[];        /* $20710 base name of the picture files */
-
-/* facings (PartyFacing), in eighths of a turn */
-#define FACING_NORTH    0
-#define FACING_EAST     2
-#define FACING_SOUTH    4
-#define FACING_WEST     6
-
-#define PLAYER_SIZE     0x194
 
 /*
  * LoadMonster   [$2051a]
@@ -59,10 +52,10 @@ int8_t FreeStepsInDirection(int16_t x, int16_t y, int16_t facing)
             }
             free_steps = ++step;
             switch (dir) {
-            case FACING_NORTH: py--; break;
-            case FACING_EAST:  px++; break;
-            case FACING_SOUTH: py++; break;
-            case FACING_WEST:  px--; break;
+            case DIR_NORTH: py--; break;
+            case DIR_EAST:  px++; break;
+            case DIR_SOUTH: py++; break;
+            case DIR_WEST:  px--; break;
             }
         }
     }

@@ -8,17 +8,12 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-
-/* the builtin of SAS/C that reads a register (dos.h: getreg) */
-extern long __builtin_getreg(int);
-#define REG_D2  2
 
 extern __far char MsgIsTerrified[];     /* $25C8A */
-
-#define DMG_FIRE         0x01
-#define DMG_COLD         0x02
 
 /* displacement: bit 4 of the parameter, the first attack of the round
  * has missed already */

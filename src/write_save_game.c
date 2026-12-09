@@ -9,14 +9,9 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_keys.h"
+#include "pod_game.h"
 
-#define GAMEVARS_SAVED   0x400
-#define POSITION_SIZE    6
-#define MAX_PARTY        8
 #define SAVE_FILE_SIZE   0x2a4c    /* save files are padded to this size */
-#define SLOT_COUNT       10
-#define FIRST_SLOT       'A'
-#define SOURCE_SAVED_GAME 1        /* CharacterSource */
 
 extern char *SaveWhichGameTitle;          /* $734AA */
 
@@ -89,7 +84,7 @@ void ChooseSaveSlot(void)
     PrintAt(0, 0x18, 10, 0, MsgSaving);
     FormatTo(path, FmtSaveSlotName, SaveNameBase2, (int16_t)slot);
     SetFileExtension(path, ExtParty2, 1);
-    CharacterSource = SOURCE_SAVED_GAME;
+    CharacterSource = SOURCE_SAVE_DISK;
     if (!RetryFileAccess(path, (FileCallback)WriteSaveGame)) {
         ClearStatusLine();
         return;

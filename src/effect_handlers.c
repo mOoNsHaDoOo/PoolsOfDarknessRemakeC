@@ -12,6 +12,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 /* data files */
@@ -31,11 +32,6 @@ extern __far char MsgLoadingAsData[];   /* $2701A */
 extern void CharmedEffectTail(void);     /* $24270 an "rts" alone (assembler) */
 extern void HighlightedEffectTail(void); /* $256B2 an "rts" alone (assembler) */
 
-#define DMG_FIRE            0x01
-#define DMG_MAGIC           0x08
-#define DMG_GAZE            0x10
-#define DAMAGE_HALF_ON_SAVE 2
-#define SAVE_VS_SPELL       4
 #define FIRE_ABSORBED_PER_LEVEL 12
 
 #define RESOURCE_DATA       0x13        /* resource slot of a data file */

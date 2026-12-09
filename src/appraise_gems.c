@@ -7,12 +7,10 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
 #include "pod_keys.h"
-
-/* SAS/C built-in: reads a register (dos.h) */
-extern long __builtin_getreg(int);
-#define REG_D2  2
+#include "pod_game.h"
 
 extern char *TextGemsLabel;             /* "gems: " */
 extern char *TextJewelryLabel;          /* "jewelry: " */
@@ -36,7 +34,6 @@ enum { SELL, KEEP };
 #define ITEM_GEM           0x2f         /* Item.type of a gem or a jewel kept */
 #define NAME_WORD_GEM      0x7a
 #define NAME_WORD_JEWELRY  0x7b
-#define MAX_ITEMS          16
 
 /*
  * TreasureAvailable   [$3c0d2]

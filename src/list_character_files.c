@@ -17,9 +17,6 @@ extern __far char PatternWho[];          /* $3558D */
 extern __far char MsgNoneToDelete[];     /* $35591 */
 extern __far char MsgNoneToLoad[];       /* $355AA */
 
-#define SOURCE_SAVE_DISK 1
-#define SOURCE_IMPORT    2
-
 /*
  * ListCharacterFiles   [$35516]
  */

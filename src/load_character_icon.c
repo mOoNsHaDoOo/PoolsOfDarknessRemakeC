@@ -15,7 +15,6 @@ extern __far char FmtBodySprites[];      /* $35780 */
 extern __far char FmtHeadSprites[];      /* $35788 */
 
 #define ICON_PENS        32
-#define ICON_PARTS       6
 /* the four frames of an icon in the picture, from its slot */
 #define FRAME_STEP       0x25
 #define HEAD_FRAME       0x4a

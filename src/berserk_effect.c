@@ -7,14 +7,13 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern __far char MsgGoesBerserk2[];    /* $2583E */
 
 #define DMG_DRAGON_BREATH   0x20
 #define CREATURE2_SLAYABLE  0x01        /* creature_flags2: the slayer weapon's foe */
 
-#define CONTROL_NPC         0x80        /* Player.control: not a player character */
-#define CONTROL_CHARMED     0xb3
 #define CONTROL_BERSERK_NPC 0xb2
 
 /*

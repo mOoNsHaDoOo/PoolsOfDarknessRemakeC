@@ -5,10 +5,7 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
-
-/* SAS/C built-in: reads a register (dos.h) */
-extern long __builtin_getreg(int);
-#define REG_D3  3
+#include "pod_regs.h"
 
 extern __far char TextGems[];           /* $3BE76 */
 extern __far char TextPlatinum[];       /* $3BE7C */

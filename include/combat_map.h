@@ -7,13 +7,9 @@
 
 #include "pod_shared.h"
 
-#define MAP_WIDTH        50
-#define MAP_HEIGHT       25
 #define SHAPE_PARTS       6     /* cells of the largest shape */
-
-
-
-
+#define CELL_BODY        0x1f   /* terrain code of a dead body */
+#define IMPASSABLE       0xff   /* CombatTile.move_cost: cannot be crossed */
 
 /* one cell of a shape: offset from the combatant's position (dx < 0: none) */
 struct ShapeCellOffset {
@@ -25,8 +21,6 @@ struct ShapeCellOffset {
 struct Shape {
     struct ShapeCellOffset part[SHAPE_PARTS];
 };
-
-
 
 void InitHookNop(void);
 void SetDemoAborted(int16_t aborted);

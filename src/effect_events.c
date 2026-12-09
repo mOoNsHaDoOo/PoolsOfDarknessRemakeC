@@ -13,27 +13,12 @@
 
 #define HANDLER_WHILE_DISABLED  127   /* EffectHandlers[127] ($778FC), used instead while disabled */
 
-#define ITEM_SCROLL         0x27
-#define LAST_SPELL_ID       0x7e
-
 #define STATUS_GONE         8           /* disintegrated, dispelled */
 
 #define SEARCH_RADIUS       1           /* squares searched around a member */
 #define PRAYER_RADIUS       6
 
 #define NO_FILTER           0xff        /* FindInArea: any combatant */
-
-/* character variables written by the scripts (as in EclReadCharVar) */
-#define CV_MEMORIZED        0x41f       /* ..$4AB */
-#define CV_AGE              0x4b1
-#define CV_MOVEMENT         0x538
-#define CV_MONEY            0x54c       /* ..$551: platinum, gems, jewelry */
-#define CV_ALIGNMENT        0x568
-#define CV_AC_BASE          0x571
-#define CV_MAGIC_RES        0x5ec
-#define CV_STATUS           0x5ee
-#define CV_COMBAT_SIDE      0x5f0
-#define CV_HP               0x5fd
 
 /*
  * MakeRandomScroll   [$21c48]
@@ -477,15 +462,8 @@ void TriggerEvent(int16_t event, Player **target)
 #define CLOUD_1F                0x1f
 #define CLOUD_1D6               0x20
 
-/* spells whose effects the clouds give (SpellNames) */
-#define SP_STINKING_CLOUD       0x22
-#define SP_CLOUD_KILL           0x5b
-#define SP_BLADE_BARRIER        0x65
+#define CREATURE2_NO_NAUSEA     0x18    /* not hurt by a stinking cloud either (CREATURE2_NO_POISON) */
 
-#define CREATURE2_NO_POISON     0x10    /* Player.creature_flags2: not hurt by Cloudkill */
-#define CREATURE2_NO_NAUSEA     0x18    /* ... nor by a stinking cloud */
-
-#define DAMAGE_MAGICAL          0x08    /* DamageType bits */
 #define DAMAGE_POISON           0x80
 
 
@@ -545,7 +523,7 @@ void CheckCombatantInCloud(Player *pl, int16_t save_allowed, int16_t no_stinking
     switch (f.cloud) {
     case CLOUD_BLADE_BARRIER:
         CastingSpell = SP_BLADE_BARRIER;
-        DamageType = DAMAGE_MAGICAL;
+        DamageType = DMG_MAGIC;
         DamageAmount = 0xff;
         TriggerEvent(9, &pl);
         if (DamageAmount && pl->active &&
@@ -573,7 +551,7 @@ void CheckCombatantInCloud(Player *pl, int16_t save_allowed, int16_t no_stinking
                 poisoned_to_death(pl, MsgIsPoisoned3, MsgIsKilled3);
             break;
         default:
-            DamageType = DAMAGE_POISON | DAMAGE_MAGICAL;
+            DamageType = DAMAGE_POISON | DMG_MAGIC;
             DamagePlayer(pl, RollDamageDice(1, 10), 0, 0);
             break;
         }

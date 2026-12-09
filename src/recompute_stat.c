@@ -45,7 +45,6 @@ extern __far char MsgIsKilled4[];        /* $23AAC */
 #define DAMAGE_FIRE         1
 #define DAMAGE_COLD         2
 #define DAMAGE_ELECTRICITY  4
-#define DAMAGE_MAGICAL      8
 
 /* events (TriggerEvent) */
 #define EV_DAMAGE           6
@@ -324,7 +323,7 @@ void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved)
         strcpy(text, MsgTakes1Point);
     else
         FormatTo(text, FmtTakesDamage, DamageAmount, MsgPointsOfDamage2);
-    switch (DamageType & ~DAMAGE_MAGICAL) {
+    switch (DamageType & ~DMG_MAGIC) {
     case DAMAGE_FIRE:
         strcpy(text, FormatText(FmtFromFire, text));
         break;
@@ -335,7 +334,7 @@ void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved)
         strcpy(text, FormatText(FmtFromElectricity, text));
         break;
     default:
-        if ((DamageType & DAMAGE_MAGICAL) == DamageType)
+        if ((DamageType & DMG_MAGIC) == DamageType)
             strcpy(text, FormatText(FmtFromMagic, text));
         break;
     }

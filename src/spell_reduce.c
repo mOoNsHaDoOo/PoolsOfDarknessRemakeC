@@ -5,8 +5,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
-
-#define SAVE_VS_SPELL  4        /* index of Player.saving_throw */
+#include "pod_game.h"
 
 
 extern __far char MsgHasBeenReduced[];  /* $409D4 */

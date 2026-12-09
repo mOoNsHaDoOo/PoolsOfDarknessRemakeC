@@ -14,9 +14,9 @@
  * stay in assembler (asm/m5a2da.asm), see include/sasc_startup.h.
  */
 #include "pod.h"
+#include "pod_amiga.h"
 
 
-#define CMD_WRITE           3
 #define KEYMAP_SIZE         0x100       /* the copy of the keymap made by OpenConsole */
 
 #define VIRTUAL_LIMIT       6000        /* above: a virtual coordinate */

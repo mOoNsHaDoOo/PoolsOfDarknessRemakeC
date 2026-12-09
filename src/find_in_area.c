@@ -12,14 +12,8 @@
  * is the format string "%c" used by ButtonClassProc: it stays as data.
  */
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
-
-/* SAS/C builtin reading a register, as <dos.h> declares it (the header
- * itself brings in the AmigaOS includes) */
-extern long __builtin_getreg(int);
-#define getreg __builtin_getreg
-#define REG_D6  6
-#define REG_D7  7
 
 #define SHAPE_CELLS      6       /* cells of a combatant's shape (ShapeCell) */
 #define NO_CELL          (-1)

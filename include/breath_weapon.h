@@ -3,6 +3,8 @@
 #ifndef POD_BREATH_WEAPON_H
 #define POD_BREATH_WEAPON_H
 
+#define MAX_USES         3      /* breaths of a dragon in a combat */
+
 void BreathWeapon(struct Player *monster, struct Effect *breath);
 
 #endif

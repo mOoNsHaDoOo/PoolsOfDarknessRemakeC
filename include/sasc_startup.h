@@ -5,6 +5,8 @@
 #ifndef POD_SASC_STARTUP_H
 #define POD_SASC_STARTUP_H
 
+#define VIRTUAL_REL      8000   /* virtual coordinates from here on: relative (VirtualOffsetToPixel) */
+
 /* CursorOff2Tail [$5A2DA] (in assembler): not code.  These four bytes are
  * the end of the string StrCursorOff2 ("\x9b" "0 p"), which starts in the
  * last byte of module m59B56; the disassembly took them for a function

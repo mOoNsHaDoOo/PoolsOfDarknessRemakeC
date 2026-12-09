@@ -3,7 +3,6 @@
  * tools/difftest.py. */
 #include "pod.h"
 
-#define MUSIC_STACK_SIZE   0x300
 #define MEMF_PUBLIC_CLEAR  0x10003L
 
 

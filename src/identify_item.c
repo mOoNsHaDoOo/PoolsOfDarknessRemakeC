@@ -8,6 +8,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 #include "inventory_vars.h"
 
 
@@ -19,7 +20,6 @@ extern __far char MsgNotEnoughMoney[];   /* $33304 */
 extern __far char FmtNothingNew[];       /* $33315 */
 extern __far char FmtLooksLike[];        /* $3333D */
 
-#define ITEM_CONTAINER   'I'    /* Item.type: a bundle of scrolls */
 #define IDENTIFY_PRICE   20
 #define UNIDENTIFIED     7      /* Item.ident_flags: name words still hidden */
 

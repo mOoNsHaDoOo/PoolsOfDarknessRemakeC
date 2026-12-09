@@ -6,6 +6,7 @@
 #define POD_DRAW_3D_VIEW_H
 
 #define AREA_SIZE           16
+#define AREA_LAST           15      /* last row/column of an area */
 #define WALL_SYMBOLS        0x9c    /* symbols of one wall type */
 #define WALLS_PER_SET       5       /* wall types of a wall set ($30C bytes) */
 

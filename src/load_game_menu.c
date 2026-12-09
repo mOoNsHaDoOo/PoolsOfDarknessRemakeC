@@ -8,6 +8,8 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
+#include "pod_keys.h"
 
 extern int16_t  PartyMenuUnusedA;  /* $74A24 set here, read nowhere */
 extern int16_t  PartyMenuUnusedB;  /* $74A22 set here, read nowhere */
@@ -17,9 +19,6 @@ extern __far char EmptyCharacterFile[]; /* $280C0 "" */
 extern __far char MsgLoadNotSaved[];    /* $280C1 */
 
 
-#define MAX_PLAYER_CHARACTERS 6
-#define CONTROL_NPC         0x80
-#define CYCLE_PREVIOUS      0x85
 #define DISPLAY_PARTY_MENU  6
 #define DUAL_CLASS_NONE     0x11        /* DualClassMenu: no change */
 #define DUAL_CLASS_PALADIN  3
@@ -73,7 +72,7 @@ static void change_class(void)
         }
     }
     GameSaved = 0;
-    CyclePartyMember(CYCLE_PREVIOUS);
+    CyclePartyMember(KEY_NEXT2);
 }
 
 /*
@@ -157,14 +156,14 @@ void LoadGameMenu(int16_t in_game)
             if (PartyMenuEnabled[PM_MODIFY]) {
                 ModifyCharacter();
                 GameSaved = 0;
-                CyclePartyMember(CYCLE_PREVIOUS);
+                CyclePartyMember(KEY_NEXT2);
             }
             break;
         case PM_TRAIN:
             if (PartyMenuEnabled[PM_TRAIN]) {
                 TrainCharacter();
                 GameSaved = 0;
-                CyclePartyMember(CYCLE_PREVIOUS);
+                CyclePartyMember(KEY_NEXT2);
             }
             break;
         case PM_CHANGE_CLASS:

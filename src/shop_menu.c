@@ -11,7 +11,6 @@
 
 /* entries of the shop menu */
 enum { SHOP_BUY, SHOP_VIEW, SHOP_TAKE, SHOP_POOL, SHOP_SHARE, SHOP_APPRAISE, SHOP_EXIT };
-#define NO_CHOICE  0xff
 
 extern char *ShopMenuText;              /* $7355A entries of the shop menu */
 extern char *ShopkeeperSaysText;        /* $73412 text: the shopkeeper speaks as you leave */

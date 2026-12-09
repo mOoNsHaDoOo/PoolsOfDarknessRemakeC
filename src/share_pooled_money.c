@@ -10,16 +10,13 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern __far char MsgOverloaded22[];     /* $3BDE4 */
-
-#define COIN_TYPES      3
 
 /* Player.control of the members whose money is pooled: the player
  * characters and the charmed NPCs */
 #define CONTROL_PLAYER   0x00
-#define CONTROL_CHARMED  0xb3
-#define CONTROL_NPC      0x80   /* and above: NPCs */
 
 #define SHARES_MONEY(pl) ((pl)->control == CONTROL_PLAYER || (pl)->control == CONTROL_CHARMED)
 
@@ -36,7 +33,7 @@ void PoolPartyMoney(void)
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         if (!SHARES_MONEY(pl))
             continue;
-        for (type = 0; type < COIN_TYPES; type++) {
+        for (type = 0; type < COIN_KINDS; type++) {
             PooledMoney[type] += PLAYER_COINS(pl)[type];
             SubtractEncumbrance(pl, PLAYER_COINS(pl)[type]);
         }
@@ -69,8 +66,8 @@ int8_t CountPartyMembers(void)
  */
 void SharePooledMoney(void)
 {
-    uint16_t left[COIN_TYPES];     /* coins not given yet */
-    uint16_t share[COIN_TYPES];    /* coins per member */
+    uint16_t left[COIN_KINDS];     /* coins not given yet */
+    uint16_t share[COIN_KINDS];    /* coins per member */
     uint32_t room;                 /* coins a member can still carry */
     struct Player *pl = PartyList;
     uint8_t members;
@@ -79,7 +76,7 @@ void SharePooledMoney(void)
     members = CountPartyMembers();
     SetMem(share, 4, 0);       /* 4 of the 6 bytes (no effect) */
     SetMem(left, 4, 0);
-    for (type = 0; type < COIN_TYPES; type++) {
+    for (type = 0; type < COIN_KINDS; type++) {
         if (PooledMoney[type] > 0) {
             share[type] = (uint16_t)(PooledMoney[type] / members);
             left[type] = (uint16_t)(PooledMoney[type] % members);
@@ -93,7 +90,7 @@ void SharePooledMoney(void)
     for (; pl != NULL; pl = pl->next) {
         if (pl->control >= CONTROL_NPC)
             continue;
-        for (type = COIN_TYPES - 1; type >= 0; type--) {
+        for (type = COIN_KINDS - 1; type >= 0; type--) {
             if (!WouldBeOverloaded(pl, share[type], &room)) {
                 PLAYER_COINS(pl)[type] += share[type];
                 AddEncumbrance(pl, share[type]);
@@ -112,7 +109,7 @@ void SharePooledMoney(void)
     }
 
     /* the coins left, to whoever can still carry some */
-    for (type = COIN_TYPES - 1; type >= 0; type--) {
+    for (type = COIN_KINDS - 1; type >= 0; type--) {
         if (left[type] == 0)
             continue;
         for (pl = PartyList; pl != NULL; pl = pl->next) {
@@ -132,7 +129,7 @@ void SharePooledMoney(void)
     }
 
     ShopVisitFlag = 0;
-    for (type = 0; type < COIN_TYPES; type++) {
+    for (type = 0; type < COIN_KINDS; type++) {
         PooledMoney[type] = left[type];
         if (PooledMoney[type] != 0)
             ShopVisitFlag = 1;

@@ -7,10 +7,8 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-#define MEMORIZED_SIZE   0x8d   /* entries in Player.memorized */
-#define SPELL_SELECTED   0x80
-#define SPELL_ID_MASK    0x7f
 #define CLASS_MAGIC_USER 2
 
 extern __far char MsgCannotMemorize[];    /* $10ADA */
