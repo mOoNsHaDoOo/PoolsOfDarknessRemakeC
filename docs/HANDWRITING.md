@@ -122,6 +122,10 @@ nell'header del modulo a cui appartiene o in un header comune
 (`pod_game.h` regole del gioco, `pod_keys.h` codici dei tasti,
 `pod_amiga.h` costanti di AmigaOS, `pod_regs.h` registri per `getreg`,
 `pod_shared.h` dimensioni dei record). Due concetti diversi non
-condividono un nome, anche se sono locali a file diversi.
+condividono un nome, anche se sono locali a file diversi; e un concetto
+ha un nome solo (gli id degli incantesimi sono tutti `SP_*`, i tipi di
+oggetto `IT_*`, i flag di danno `DMG_*`, i colori del testo `COLOUR_*`, la
+voce di uscita dei menu `ENTRY_EXIT`, ...): due costanti con lo stesso
+valore restano distinte solo se indicano cose diverse.
 `python3 tools/macros.py` elenca le costanti definite più di una volta
 (`--conflicts`: quelle con valori diversi): deve non elencarne nessuna.
