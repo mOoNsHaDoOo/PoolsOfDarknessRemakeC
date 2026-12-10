@@ -23,8 +23,6 @@ extern void CheckCombatantInCloud(struct Player *pl, int16_t p2, int16_t p3);  /
 enum { CMB_MOVE, CMB_AIM, CMB_USE, CMB_CAST, CMB_TURN, CMB_GUARD, CMB_QUICK, CMB_DELAY,
        CMB_BANDAGE, CMB_VIEW, CMB_SPEED, CMB_END };
 
-/* menu modes of SetMenuMode */
-#define MENU_MODE_STILL    0xb
 
 /* a dying member bleeds to death after this many rounds */
 #define ROUNDS_TO_DIE      9
@@ -75,7 +73,7 @@ void BuildCombatMenu(struct Player *pl, uint8_t *choice)
         rel_y = (int8_t)CombatantY(pl) - Combatants.map->view_y;
         rel_x = (int8_t)CombatantX(pl) - Combatants.map->view_x;
         if (pl->turn->movement_left > 0)
-            SetMenuMode(MENU_MODE_MOVING);
+            SetMenuMode(MENU_MODE_MAP);
         else
             SetMenuMode(MENU_MODE_STILL);
         *choice = CombatMenuChoice(EmptyTitle3, CombatMenuText, 1, 0, rel_y, rel_x);

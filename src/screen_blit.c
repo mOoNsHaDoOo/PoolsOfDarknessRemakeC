@@ -24,7 +24,6 @@
 #define SCREEN_WIDTH       320
 #define ROW_BYTES          40
 #define PLANE_BYTES        8000     /* 40 x 200 */
-#define PLANES_MAX         5
 #define GLYPH_ROWS         8
 #define FIRST_GLYPH        0x20     /* the font starts with the space */
 
@@ -251,7 +250,7 @@ void LoadPaletteFile(int16_t disk, char *name)
     strcpy(file_name, name);
     ColourRemapLoaded = 0;
     SetFileExtension(file_name, FontExtension, 1);
-    LoadFromDisk((int8_t)disk, file_name, 0, (FileCallback)ReadPaletteFile);
+    LoadFromDisk((int8_t)disk, file_name, FILE_READ, (FileCallback)ReadPaletteFile);
 }
 
 /*

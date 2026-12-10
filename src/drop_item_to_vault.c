@@ -24,8 +24,6 @@ extern __far char MsgBundleWontFit[];    /* $31F7B */
 extern __far char MsgVaultFull[];        /* $31F9F */
 extern __far char FmtThreeStrings3[];     /* $31FAE "%s%s%s" */
 
-#define VAULT_MAX        200    /* items the vault holds */
-
 /* entries of the item menu */
 enum { ITEM_READY, ITEM_USE, ITEM_TRADE, ITEM_DEPOSIT, ITEM_DROP, ITEM_HALVE,
        ITEM_JOIN, ITEM_SELL, ITEM_IDENTIFY, ITEM_EXIT };
@@ -84,7 +82,7 @@ static void deposit_item(struct Player *pl, struct Item *item, uint8_t *redraw_l
     else
         pieces = 1;
 
-    if ((int16_t)(VaultItemCount() + pieces) > VAULT_MAX && GameMode == GM_VAULT) {
+    if ((int16_t)(VaultItemCount() + pieces) > VAULT_ITEMS && GameMode == GM_VAULT) {
         if (GameMode == GM_VAULT) {
             if (item->type == IT_BUNDLE)
                 show_box(MsgBundleWontFit);

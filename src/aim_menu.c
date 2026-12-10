@@ -21,11 +21,6 @@ extern __far char FmtRangeValue[];      /* $1A404 */
 
 #define SMALL_SIZE(pl)    (((pl)->combat_size & 0x7f) <= 1)
 
-#define FRAME_TARGETED    3             /* SetCombatantFrame */
-#define SOUND_SWISH       7
-#define SOUND_THROW       10
-#define SOUND_BOLT        13
-
 /*
  * IsBackstab   [$19f24]
  * A thief (bare handed or with a backstab weapon) strikes, from next to it
@@ -70,7 +65,7 @@ void ShowMissileAttack(struct Player *attacker, struct Player *defender, struct 
         LoadMissileFrames(0x12);
         frames = 4;
         delay = 50;
-        PlaySound(SOUND_THROW);
+        PlaySound(SOUND_MISS);
         break;
     case 0x04: case 0x05: case 0x07: case 0x0c: case 0x1e: case 0x42: case 0x4a:
         /* one picture turned toward the target */
@@ -89,7 +84,7 @@ void ShowMissileAttack(struct Player *attacker, struct Player *defender, struct 
         CopyMissileFrame(0x15, 1, 1, 0);
         frames = 2;
         delay = 20;
-        PlaySound(SOUND_THROW);
+        PlaySound(SOUND_MISS);
         break;
     }
     dy = CombatantY(defender);
@@ -215,7 +210,7 @@ int8_t AimMenu(struct Player *aimer, struct Player *target, int16_t range, int16
         }
     }
     if (target != NULL) {
-        SetCombatantFrame(target, FRAME_TARGETED, 1);
+        SetCombatantFrame(target, VIEW_MARGIN, 1);
         RedrawCombatPanel = 1;
         ShowCombatantPanel(target);
     }

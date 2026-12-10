@@ -21,7 +21,15 @@
 #define MODE_OLDFILE     1005
 #define MODE_NEWFILE     1006
 #define ACCESS_READ      (-2)
+#define OFFSET_BEGINNING (-1)
 #define OFFSET_CURRENT   0
+#define OFFSET_END       1
 #define BADDR(bptr)      ((void *)((uint32_t)(bptr) << 2))
+
+/* devices/inputevent.h: InputEvent.ie_Code of the mouse buttons */
+#define IECODE_LBUTTON   0x68
+#define IECODE_RBUTTON   0x69
+#define IECODE_UP_PREFIX 0x80           /* + button: released */
+#define IECODE_NOBUTTON  0xff           /* the mouse moved */
 
 #endif

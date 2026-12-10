@@ -73,7 +73,7 @@ void CombatMove(struct Player *pl, int16_t key_word, uint8_t *done)
                      (int16_t)(pl->turn->movement_left / 2));
             rel_y = (int8_t)CombatantY(pl) - Combatants.map->view_y;
             rel_x = (int8_t)CombatantX(pl) - Combatants.map->view_x;
-            SetMenuMode(MENU_MODE_MOVING);
+            SetMenuMode(MENU_MODE_MAP);
             MenuInitEntries(1);
             key = CombatMenuChoice(title, MoveMenuText, 1, 0, rel_y, rel_x);
         }

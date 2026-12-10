@@ -16,13 +16,6 @@ extern char *TargetMenuText;                   /* $73552 entries Target, Center,
 
 extern __far char FmtRangeTab[];        /* $1AA1C */
 
-#define MAP_MAX_X         49
-#define MAP_MAX_Y         24
-#define TERRAIN_WALL      0xff
-#define TERRAIN_BODY      0x1e            /* a body lies here */
-#define TERRAIN_BODY_GONE 0x1f            /* a body that cannot be attacked */
-
-#define MENU_MODE_TARGET  5               /* SetMenuMode */
 
 /*
  * AimSelectTarget   [$1a40a]
@@ -100,8 +93,8 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
             y += DirDY[dir];
             if (x < 0) x = 0;
             if (y < 0) y = 0;
-            if (x > MAP_MAX_X) x = MAP_MAX_X;
-            if (y > MAP_MAX_Y) y = MAP_MAX_Y;
+            if (x > MAP_WIDTH - 1) x = MAP_WIDTH - 1;
+            if (y > MAP_HEIGHT - 1) y = MAP_HEIGHT - 1;
         } else {
             x = (int8_t)TargetCursorX;
             y = (int8_t)TargetCursorY;
@@ -132,7 +125,7 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
         if (*can_target) {
             if (occupant != 0) {
                 who = COMBATANT(occupant);
-            } else if (terrain == TERRAIN_BODY_GONE || terrain == TERRAIN_BODY) {
+            } else if (terrain == CELL_BODY || terrain == CELL_STONE_BODY) {
                 for (body = 1; body <= BodyCount; body++) {
                     if (Bodies[body].x == x && Bodies[body].y == y)
                         who = Bodies[body].pl;
@@ -146,13 +139,13 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
             ClearTextArea(0x17, 1, 0x26, 0x15);
         }
 
-        if (distance > (uint8_t)range || CombatTileInfo[terrain].move_cost == TERRAIN_WALL)
+        if (distance > (uint8_t)range || CombatTileInfo[terrain].move_cost == IMPASSABLE)
             *can_target = 0;
         if (who != NULL) {
             if (!CanAttack(aimer, who, 1) || !(int8_t)combatant_ok)
                 *can_target = 0;
             if ((int8_t)attacking == 1) {
-                if (aimer == who || (occupant == 0 && terrain == TERRAIN_BODY_GONE)) {
+                if (aimer == who || (occupant == 0 && terrain == CELL_BODY)) {
                     *can_target = 0;
                 } else if (HasRangedWeapon(aimer)) {
                     if (!GetAmmunition(aimer, &ammo))
@@ -174,7 +167,7 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
             MenuAddEntry(MANUAL_CENTER, &count);
             MenuAddEntry(MANUAL_EXIT, &count);
         }
-        SetMenuMode(MENU_MODE_TARGET);
+        SetMenuMode(MENU_MODE_AIM);
         MouseMovedCursor = 0;
         MouseChoseTarget = 0;
         if (AimPendingKey == 0) {

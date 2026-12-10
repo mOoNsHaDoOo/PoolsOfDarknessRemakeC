@@ -7,12 +7,6 @@
 
 #include "pod_shared.h"
 
-/* the combat map: Combatants.map ($75E2A) points to it */
-#define COMBAT_MAP_W     50
-#define COMBAT_MAP_H     25
-
-#define MAX_COMBATANTS   60     /* entries of Combatants after the map */
-
 /* flags of each kind of wilderness terrain (TerrainFlagTable, $70D21) */
 struct TerrainFlagTable {
     uint8_t flags[32];

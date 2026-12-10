@@ -7,6 +7,7 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_amiga.h"
 
 
 #define GPD_READEVENT      9        /* CMD_NONSTD + 0 */
@@ -17,9 +18,6 @@
 #define GPTF_UPDOWN_KEYS   3        /* GPTF_UPKEYS | GPTF_DOWNKEYS */
 #define JOYSTICK_UNIT      1
 #define TRIGGER_TIMEOUT    600
-
-#define IECODE_LBUTTON     0x68
-#define IECODE_LBUTTON_UP  0xe8
 
 extern struct IOStdRequest *GamePortRequest; /* $755D6 */
 extern struct JoyEvent JoyEvent;           /* $755C0 */
@@ -65,7 +63,7 @@ void GamePortPoll(void)
         if (JoyEvent.code == IECODE_LBUTTON) {
             JoyButtonPressed = 1;
             JoyButtonDown = 1;
-        } else if (JoyEvent.code == IECODE_LBUTTON_UP) {
+        } else if (JoyEvent.code == (IECODE_LBUTTON | IECODE_UP_PREFIX)) {
             JoyButtonDown = 0;
         }
         JoystickDir = JoyDirections[JoyEvent.y + 1][JoyEvent.x + 1];

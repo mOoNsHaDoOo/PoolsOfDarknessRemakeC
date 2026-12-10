@@ -4,11 +4,6 @@
 #ifndef POD_MENU_BAR_H
 #define POD_MENU_BAR_H
 
-/* MenuMode: which menu is waiting (set by the menu functions) */
-#define MODE_CHOOSE_CHAR 7      /* choosing a member (ChosenPlayer) */
-#define MODE_TREASURE    0x0c
-#define MODE_PARTY_ORDER 0x0d
-
 void WaitPressReturn(void);
 void PressReturnMenu(int16_t key);
 void MenuAlloc(int16_t count, TextLine **list);

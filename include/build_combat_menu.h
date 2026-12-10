@@ -4,8 +4,6 @@
 #ifndef POD_BUILD_COMBAT_MENU_H
 #define POD_BUILD_COMBAT_MENU_H
 
-#define MENU_MODE_MOVING 4      /* SetMenuMode: moving a combatant */
-
 void BuildCombatMenu(struct Player *pl, uint8_t *choice);
 void EndCombatRound(uint8_t *over);
 

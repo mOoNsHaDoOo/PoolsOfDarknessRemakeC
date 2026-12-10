@@ -23,8 +23,6 @@ enum { TEMPLE_HEAL, TEMPLE_VIEW, TEMPLE_RESTORE_PARTY, TEMPLE_EXIT };
 
 /* sky and ground */
 #define SQUARE_INDOORS          0x80    /* SquareFlagsHere: the backdrop shows instead */
-#define AREA_STYLE_OUTDOOR      0
-#define AREA_STYLE_OUTDOOR2     4
 #define EVENING_HOUR            14
 #define SKY_DAY                 1
 #define SKY_EVENING             2
@@ -248,7 +246,7 @@ void DrawSkyGround(void)
     }
     if (PrevSkyGroundFrame != SkyGroundFrame) {
         FreePicture(&SkyGroundPicture);
-        SetPictureGroup(DISK_PICTURES);
+        SetPictureGroup(DISK_2);
         LoadPicture(StrSkyGround, SkyGroundFrame, 0, 7, &SkyGroundPicture);
         BackdropHookNop();      /* the original passes $90, $20, SkyGroundPalette */
         BackdropShown = 1;

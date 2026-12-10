@@ -10,7 +10,6 @@
 #include "pod.h"
 
 #define DIR_ATTR         0x10           /* DirEntryIsDir: a directory */
-#define TILE_SIGNATURE   0x54494c45     /* 'TILE' */
 #define TILE_GROUP_ROWS  8
 
 /* disk settings */
@@ -133,7 +132,7 @@ char *ScanDirNextFiltered(uint8_t *is_dir)
  */
 void InitTileLibrary(void)
 {
-    RegisterLibSignature(TILE_SIGNATURE, InvertTileMaskCb);
+    RegisterLibSignature(TILE_MAGIC, InvertTileMaskCb);
     SetTileGroup(TILE_GROUP_ROWS);
 }
 

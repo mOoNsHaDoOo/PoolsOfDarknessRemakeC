@@ -15,7 +15,6 @@
 #include "pod_game.h"
 #include "inventory_vars.h"
 
-
 /* messages of this module (code hunk) */
 extern __far char ExtCharacter[];        /* $357DA "pc" */
 extern __far char MsgScrollsDropped[];   /* $35B74 */
@@ -38,7 +37,7 @@ void DeleteCharacterFile(struct Player *pl)
     strcpy(file_name, pl->name);
     MakeFileName(file_name);
     SetFileExtension(file_name, ExtCharacter, 1);
-    TryLoadFile(DISK_SAVE, file_name, ACCESS_DELETE, NULL);
+    TryLoadFile(DISK_SAVE, file_name, FILE_DELETE, NULL);
 }
 
 /*

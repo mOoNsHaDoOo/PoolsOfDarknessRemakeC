@@ -19,11 +19,8 @@ extern __far char DiskNamePod3[];       /* $27719 */
 extern __far char DiskNamePod4[];       /* $2771D */
 
 enum { TITLE_PLAY, TITLE_DEMO, TITLE_QUIT };
-
-#define GROUP_GAME_DISK     0x33
 #define MESSAGE_WINDOW_SIZE 0x1fa0
 #define DEMO_GAME_SPEED     5
-#define MUSIC_STOP          0xff
 
 /* the view of the game: the overland picture or the 3D view with the party */
 static void draw_game_screen(void)
@@ -44,7 +41,7 @@ static void play(void)
     AdventureLoop();
     while (IsLoadGameRequested()) {
         SetLoadGameRequested(0);
-        PlaySound(MUSIC_STOP);
+        PlaySound(SOUND_STOP);
         LoadGameMenu(1);
         draw_game_screen();
         SetSkyGround(SkyColour, SkyLowColour, HorizonColour, GroundColour);
@@ -68,7 +65,7 @@ void GameMain(int16_t argc, char **argv)
     SetColourMode(1);
     InitSystem(argc, argv, 0x96, 400);
     SetProgramArgs(argc, argv);
-    SetDiskPromptHook(InsertDiskMessage, 1, DiskNamePod1, GROUP_GAME_DISK);
+    SetDiskPromptHook(InsertDiskMessage, 1, DiskNamePod1, DISK_3);
     InitGame();
     GameStarted = 0;
     PushMessageWindow(MESSAGE_WINDOW_SIZE, 0);
@@ -77,7 +74,7 @@ void GameMain(int16_t argc, char **argv)
     LoadFrame(0);
     PopMessageWindow();
     SetCurrentPicture(NULL);
-    SetDiskPromptHook(ShowDiskRequest, 1, DiskNamePod2, GROUP_GAME_DISK);
+    SetDiskPromptHook(ShowDiskRequest, 1, DiskNamePod2, DISK_3);
     ClearLoadedMonsters();
 
     MenuTimeout = 7000;
@@ -102,7 +99,7 @@ void GameMain(int16_t argc, char **argv)
             GameStarted = 1;
 
         if (!DemoMode && !SkipLoadMenu) {
-            PlaySound(MUSIC_STOP);
+            PlaySound(SOUND_STOP);
             LoadGameMenu(1);
             if (CompareStrings(GetProgramArg(3), CheatCode) != 0 && !DemoMode) {
                 if (!JournalWordCheck())
@@ -120,11 +117,11 @@ void GameMain(int16_t argc, char **argv)
         if (DemoMode) {
             if (!IsDemoAborted()) {
                 PushMessageWindow(MESSAGE_WINDOW_SIZE, 0);
-                SetDiskPromptHook(InsertDiskMessage, 1, DiskNamePod3, GROUP_GAME_DISK);
+                SetDiskPromptHook(InsertDiskMessage, 1, DiskNamePod3, DISK_3);
                 PlayTitleIntro();
                 LoadFrame(0);
                 PopMessageWindow();
-                SetDiskPromptHook(ShowDiskRequest, 1, DiskNamePod4, GROUP_GAME_DISK);
+                SetDiskPromptHook(ShowDiskRequest, 1, DiskNamePod4, DISK_3);
             } else {
                 LoadFrame(0);
             }

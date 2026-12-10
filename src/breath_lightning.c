@@ -8,7 +8,6 @@
 #include "pod_game.h"
 
 #define DMG_BREATH_LIGHTNING (DMG_BREATH | DMG_ELECTRICITY)  /* DamageType */
-#define SOUND_LIGHTNING      9
 
 extern __far char MsgBreathesLightning[]; /* $44AC2 */
 

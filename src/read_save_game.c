@@ -11,8 +11,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define AREA_STYLE_FRAME0 4      /* this area style uses frame 0 */
-
 
 extern __far char CombatPicPrefix2[];    /* $36B72 prefix of the combat picture files */
 
@@ -63,7 +61,7 @@ void LoadSavedGame(char *file_name)
 {
     PrevAreaStyle = GameVars->area_style;
     VaultSlot = SaveSlotLetter;
-    LoadFromDisk(DISK_SAVE, file_name, 0, (FileCallback)ReadSaveGame);
+    LoadFromDisk(DISK_SAVE, file_name, FILE_READ, (FileCallback)ReadSaveGame);
 
     for (; CurrentPlayer != NULL; CurrentPlayer = CurrentPlayer->next) {
         if (CurrentPlayer->control < CONTROL_NPC)
@@ -81,7 +79,7 @@ void LoadSavedGame(char *file_name)
     }
 
     if (PrevAreaStyle != GameVars->area_style) {
-        if (GameVars->area_style == AREA_STYLE_FRAME0)
+        if (GameVars->area_style == AREA_STYLE_OUTDOOR2)
             LoadFrame(0);
         else
             LoadFrame(GameVars->area_style);

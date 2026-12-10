@@ -29,13 +29,9 @@
 #define MODIFY_DOWN   3           /* lower the value */
 #define MODIFY_EXIT   4           /* keep the changes */
 #define MODIFY_UNDO   5           /* restore the saved values */
-#define KEYPAD_UP     0x82
-#define KEYPAD_NEXT1  0x84
-#define KEYPAD_NEXT2  0x85
-#define KEYPAD_DOWN   0x86
-#define KEYPAD_PREV1  0x87
-#define KEYPAD_PREV2  0x88
-#define KEYPAD_DELETE 0x8a
+#define KEYPAD_RIGHT  KEYPAD(2)   /* KEY_RIGHT: raise the value; in the name, cursor right */
+#define KEYPAD_LEFT   KEYPAD(6)   /* KEY_LEFT: lower the value; in the name, cursor left */
+#define KEYPAD_DELETE KEYPAD(10)  /* KEY_DEL */
 #define KEY_TYPED     (-1)        /* a character to insert in the name */
 
 extern uint8_t ModifyClicked;             /* $74F90 a field of the sheet was clicked */
@@ -54,10 +50,10 @@ enum { ACT_NONE, ACT_NEXT, ACT_PREV, ACT_UP, ACT_DOWN, ACT_EXIT, ACT_UNDO };
 static int16_t modify_action(uint8_t key)
 {
     switch (key) {
-    case MODIFY_NEXT: case KEYPAD_NEXT1: case KEYPAD_NEXT2: return ACT_NEXT;
-    case MODIFY_PREV: case KEYPAD_PREV1: case KEYPAD_PREV2: return ACT_PREV;
-    case MODIFY_UP:   case KEYPAD_UP:                       return ACT_UP;
-    case MODIFY_DOWN: case KEYPAD_DOWN:                     return ACT_DOWN;
+    case MODIFY_NEXT: case KEY_NEXT1: case KEY_NEXT2: return ACT_NEXT;
+    case MODIFY_PREV: case KEY_PREV1: case KEY_PREV2: return ACT_PREV;
+    case MODIFY_UP:   case KEYPAD_RIGHT:              return ACT_UP;
+    case MODIFY_DOWN: case KEYPAD_LEFT:               return ACT_DOWN;
     case MODIFY_EXIT:                                       return ACT_EXIT;
     case MODIFY_UNDO:                                       return ACT_UNDO;
     }
@@ -457,27 +453,27 @@ void EditCharacterName(void)
         }
         break;
     case KEY_RETURN:
-    case KEYPAD_NEXT1:
-    case KEYPAD_NEXT2:
+    case KEY_NEXT1:
+    case KEY_NEXT2:
         if (name_is_unique(MsgNameInParty)) {
             DrawModifyField(0, ModifyField);
             SelectModifyField(FIELD_HP);
         }
         break;
-    case KEYPAD_PREV1:
-    case KEYPAD_PREV2:
+    case KEY_PREV1:
+    case KEY_PREV2:
         if (name_is_unique(MsgNameInParty2)) {
             DrawModifyField(0, ModifyField);
             SelectModifyField(FIELD_CHA);
         }
         break;
-    case KEYPAD_UP:                 /* cursor right, wrapping */
+    case KEYPAD_RIGHT:              /* cursor right, wrapping */
         if (StrLength(name) > NameCursor)
             NameCursor++;
         else
             NameCursor = 0;
         break;
-    case KEYPAD_DOWN:               /* cursor left, wrapping */
+    case KEYPAD_LEFT:               /* cursor left, wrapping */
         if (NameCursor == 0)
             NameCursor = (uint8_t)StrLength(name);
         else

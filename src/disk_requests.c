@@ -33,11 +33,6 @@ extern __far char MsgWriteProtect8[];   /* $273A4 */
 extern __far char MsgContinueAnyway[];  /* $273B7 */
 extern __far char MenuYesNo[];          /* $273D1 */
 
-/* display modes and what they keep in memory */
-#define DM_MAP          0       /* area: picture, map icons, backdrop */
-#define DM_PICTURE      2
-#define DM_BIG_PICTURE  3
-
 #define ID_VALIDATED    82      /* InfoData.id_DiskState: disk writable */
 
 /* the game disks are named A, B, C; messages call them 1, 2, 3 */
@@ -152,7 +147,7 @@ void CheckSaveDisk(void)
     int8_t protected;
     int8_t key;
 
-    LoadFromDisk(DISK_SAVE, FileWriteMe, 0, (FileCallback)StoreSaveDiskPath);
+    LoadFromDisk(DISK_SAVE, FileWriteMe, FILE_READ, (FileCallback)StoreSaveDiskPath);
     protected = 1;
     lock = Lock(SaveDiskPath, ACCESS_READ);
     if (lock != 0) {

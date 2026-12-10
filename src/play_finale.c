@@ -23,10 +23,6 @@ extern __far char NameFinal[];          /* $2FA58 */
 #define CALL_STEP        2
 #define CALL_ANIMATE     3
 
-/* the finale is timed with the tick counter (72 ticks a second) */
-#define ONE_SECOND       0x48
-#define TWO_SECONDS      0x90
-
 /*
  * EclAddNpc   [$2f5e6]
  * ADD NPC id, share: the character joins the party as an NPC; share is
@@ -169,47 +165,47 @@ void PlayFinale(void)
     FillScreenColour(0);
 
     show_final(1, 1);
-    end = GetTicks() + TWO_SECONDS;
+    end = GetTicks() + 2 * TICKS_PER_SEC;
     wait_until(end);
 
-    end = GetTicks() + ONE_SECOND;
+    end = GetTicks() + TICKS_PER_SEC;
     show_final(2, 0);
     wait_until(end);
 
-    end = GetTicks() + ONE_SECOND;
+    end = GetTicks() + TICKS_PER_SEC;
     show_final(3, 0);
     wait_until(end);
 
-    end = GetTicks() + ONE_SECOND;
+    end = GetTicks() + TICKS_PER_SEC;
     show_final(4, 0);
     wait_until(end);
 
     show_final(5, 0);
-    end = GetTicks() + TWO_SECONDS;
+    end = GetTicks() + 2 * TICKS_PER_SEC;
     wait_until(end);
 
     show_final(6, 1);
-    end = GetTicks() + TWO_SECONDS;
+    end = GetTicks() + 2 * TICKS_PER_SEC;
     wait_until(end);
 
-    end = GetTicks() + ONE_SECOND;
+    end = GetTicks() + TICKS_PER_SEC;
     show_final(7, 0);
     wait_until(end);
 
     show_final(8, 0);
-    end = GetTicks() + TWO_SECONDS;
+    end = GetTicks() + 2 * TICKS_PER_SEC;
     wait_until(end);
 
     show_final(9, 1);
-    end = GetTicks() + TWO_SECONDS;
+    end = GetTicks() + 2 * TICKS_PER_SEC;
     wait_until(end);
 
-    end = GetTicks() + ONE_SECOND;
+    end = GetTicks() + TICKS_PER_SEC;
     show_final(10, 0);
     wait_until(end);
 
     show_final(11, 0);
-    end = GetTicks() + TWO_SECONDS;
+    end = GetTicks() + 2 * TICKS_PER_SEC;
     wait_until(end);
 
     ShowPointer();

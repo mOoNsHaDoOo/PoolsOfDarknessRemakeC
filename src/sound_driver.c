@@ -655,19 +655,19 @@ void __saveds SndTick(void)
                 SndGetInstrument(&SndChannels[event->data & 0x0f], &args);
             } else if (command == EV_SPECIAL) {
                 value = event->u.param[1];
-                if (event->u.param[0] == SP_SYNC) {
+                if (event->u.param[0] == SPEC_SYNC) {
                     if (MusicSyncTask != NULL) {
                         MusicSyncValue = value;
                         Signal(MusicSyncTask, MusicSyncSignal);
                     }
-                } else if (event->u.param[0] == SP_REPEAT) {
+                } else if (event->u.param[0] == SPEC_REPEAT) {
                     depth = SndRepeatDepth;
                     if (depth != 4) {
                         SndRepeatDepth++;
                         SndRepeatCounts[depth] = value;
                         SndRepeatEvents[depth] = event + 1;
                     }
-                } else if (event->u.param[0] == SP_REPEAT_END) {
+                } else if (event->u.param[0] == SPEC_REPEAT_END) {
                     depth = SndRepeatDepth;
                     if (depth != 0) {
                         depth--;
@@ -733,7 +733,7 @@ void __saveds __asm SndAdvanceSong(register __d0 uint16_t marks)
                 start = event;
                 break;
             }
-            if (event->command == EV_SPECIAL && event->u.param[0] == SP_MARK) {
+            if (event->command == EV_SPECIAL && event->u.param[0] == SPEC_MARK) {
                 event++;
                 start = event;
                 break;

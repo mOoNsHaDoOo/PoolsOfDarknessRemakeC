@@ -4,6 +4,10 @@
 #ifndef POD_SPELL_TARGETS_H
 #define POD_SPELL_TARGETS_H
 
+/* kinds of list for BuildSpellList and ChooseSpell */
+enum { LIST_MEMORIZED, LIST_KNOWN, LIST_ITEM, LIST_SCROLLS, LIST_LEARNABLE,
+       LIST_SELECTED, LIST_SCROLLS_SELECTED, LIST_CONTAINER };
+
 void AddItemSpells(int16_t selected_only, int16_t skip_wands);
 void GatherItemSpells(int16_t selected_only);
 void CollectItemSpells(int16_t selected_only, int16_t skip_wands);

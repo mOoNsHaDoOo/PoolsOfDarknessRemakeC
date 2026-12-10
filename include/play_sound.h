@@ -4,8 +4,14 @@
 #ifndef POD_PLAY_SOUND_H
 #define POD_PLAY_SOUND_H
 
-/* PlaySound commands */
+/* PlaySound commands: samples of SOUNDS.GLB */
+#define SOUND_FALL       6      /* a combatant falls */
+#define SOUND_SWISH      7      /* darts */
+#define SOUND_HIT        8
+#define SOUND_LIGHTNING  9
+#define SOUND_MISS       10     /* also a thrown missile */
 #define SOUND_STEP       0x0b
+#define SOUND_BOLT       13     /* arrows, bolts */
 #define SOUND_STOP       0xff   /* stop the music */
 
 #define SOUNDS_SIZE      0xec00 /* size of the block for SOUNDS.GLB */

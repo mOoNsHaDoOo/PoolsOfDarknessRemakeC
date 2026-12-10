@@ -17,8 +17,7 @@ extern __far char MsgNewSizeError[];    /* $3D3BE */
 extern __far char MsgOutOfMemory[];     /* $3D3DD */
 
 #define ICON_SIZE        4              /* the party icon on the overland map */
-#define OVERLAND_ORIGIN  8000           /* position code of the map's top left */
-#define ICON_POS(cell)   (((cell) + 1) * ICON_SIZE + OVERLAND_ORIGIN)
+#define ICON_POS(cell)   (((cell) + 1) * ICON_SIZE + VIRTUAL_ORIGIN)
 #define PIC_PARTY_ICON   0x1d
 
 /*

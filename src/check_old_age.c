@@ -20,7 +20,6 @@ extern __far char FmtThreeStrings2[];   /* $137F2 "%s%s%s" */
 
 #define CLOUD_SIZE  0x22
 
-
 extern uint16_t RaceMaxAge[];              /* $70CA4 oldest age of each race */
 
 /* texts (DATA) */
@@ -34,22 +33,20 @@ extern char *TextNoWitness;               /* $737EE nobody alive saw it */
 extern char *TextWitnessWeeps;            /* $737F2 after the name of the one witness */
 extern char *TextMournersSearch;          /* $737F6 several witnesses: before the name */
 extern char *TextMournersBody;            /* $737FA several witnesses: after the name */
-#define FIRST_COMBAT_ICON 0x94  /* icons $94-$98 loaded for the combat */
-#define LAST_COMBAT_ICON  0x98
+#define LAST_MISSILE_FRAME 0x98 /* entries ICON_SCRATCH..$98 of CombatIconPic: mirror, missiles */
 
 /* the text box of the death of old age */
-#define AGE_BOX_LEFT    0x17
 #define AGE_BOX_TOP     14
 #define AGE_BOX_BOTTOM  0x15
 
 static void clear_box(void)
 {
-    ClearTextArea(AGE_BOX_LEFT, AGE_BOX_TOP, BOX_RIGHT, AGE_BOX_BOTTOM);
+    ClearTextArea(PANEL_LEFT, AGE_BOX_TOP, BOX_RIGHT, AGE_BOX_BOTTOM);
 }
 
 static void show_box(int16_t color, char *text)
 {
-    PrintTextBox(AGE_BOX_LEFT, AGE_BOX_TOP, BOX_RIGHT, AGE_BOX_BOTTOM, color, 0, 1, text);
+    PrintTextBox(PANEL_LEFT, AGE_BOX_TOP, BOX_RIGHT, AGE_BOX_BOTTOM, color, 0, 1, text);
     ShowMessageAndWait(10, 0, TextPressToContinue);
 }
 
@@ -89,7 +86,7 @@ void EndCombatCleanup(void)
         DropEffects(pl);
     }
     FreeCombatTileset();
-    for (icon = FIRST_COMBAT_ICON; icon <= LAST_COMBAT_ICON; icon++)
+    for (icon = ICON_SCRATCH; icon <= LAST_MISSILE_FRAME; icon++)
         FreeCombatIcon(icon);
     FreePicture(&CombatTilesetPic);
     ChooseSpellTargetsHook = ChooseSpellTargets;

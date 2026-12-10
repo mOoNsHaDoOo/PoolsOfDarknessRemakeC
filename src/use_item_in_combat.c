@@ -13,15 +13,10 @@
 #include "inventory_vars.h"
 #include "pod_game.h"
 
-
 /* messages of this module (code hunk) */
 extern __far char MsgUsesAnItem[];       /* $32D60 */
 extern __far char MsgItemLabel[];        /* $32D6D */
 extern __far char MsgOops[];             /* $32D73 */
-
-/* lists of ChooseSpell */
-#define LIST_SCROLL      2
-#define LIST_BUNDLE      7
 
 #define CL_THIEF_SCROLLS 9      /* a thief above this level reads scrolls */
 
@@ -64,9 +59,9 @@ void UseItemInCombat(struct Item *item, uint8_t *done)
     if (ItemHoldsSpells(item)) {
         ScrollBeingRead = item;
         if (ScrollBeingRead->type == IT_BUNDLE)
-            spell = ChooseSpell(LIST_BUNDLE, 1, &cursor, &has_spells);
+            spell = ChooseSpell(LIST_CONTAINER, 1, &cursor, &has_spells);
         else
-            spell = ChooseSpell(LIST_SCROLL, 1, &cursor, &has_spells);
+            spell = ChooseSpell(LIST_ITEM, 1, &cursor, &has_spells);
     } else if (item->spell_slot[2] != 0 && item->spell_slot[3] < EFFECT_PASSIVE) {
         SpellFromItem = 1;
         spell = item->spell_slot[2] & 0x7f;

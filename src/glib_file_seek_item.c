@@ -10,8 +10,6 @@
  */
 #include "pod.h"
 
-#define SEEK_FROM_CURRENT  1
-
 
 extern __far char MsgSeekBadLib[];      /* $51F36 */
 extern __far char MsgSeekInvalidItem[]; /* $51F50 */

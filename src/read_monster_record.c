@@ -9,8 +9,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-#define LOAD_GROUP_MONSTERS 0x32
-
 extern __far char MonsterFileName[];     /* $3684E name of the monster file */
 
 /*
@@ -30,7 +28,7 @@ void ReadMonsterRecord(int16_t monster, int16_t new_items, Player *pl)
     Item *it;
     int8_t i;
 
-    SetLoadGroup(LOAD_GROUP_MONSTERS);
+    SetLoadGroup(DISK_2);
     LoadDataFile(MonsterFileName, 0, 0, (uint8_t)monster, &packed_len, buf.raw);
     /* the first two bytes: length of the unpacked data (big-endian) */
     unpacked_len = (uint16_t)(buf.file.length_high << 8) | buf.file.length_low;

@@ -15,9 +15,6 @@
 
 #define PLANES(format)   (((format) & 0xf0) == 0 ? 4 : ((format) & 0xf0) == 0xe0 ? 5 : 1)
 #define KIND(format)     ((format) & 0x0f)
-
-#define DRAW_PLAIN       0      /* DrawImageBits modes */
-#define DRAW_MASKED      1
 #define LINE_BYTES       200    /* DrawRLEImage: one unpacked row */
 #define CHUNKY_STRIDE    40     /* ChunkyToPlanar4: bytes per plane row */
 
@@ -132,7 +129,7 @@ void InvertImageMask(int16_t id, int32_t offset)
 /*
  * DrawImageBits   [$4ff78]
  * Draws 'planes' planes of an image (plane_size bytes apart) at pixel
- * (y, x): DRAW_PLAIN copies them, DRAW_MASKED draws them through the mask
+ * (y, x): IMG_PLANES copies them, IMG_MASKED draws them through the mask
  * plane in front of them.  The blitter is used when everything is word
  * aligned.  'skip' bytes are left out at the end of each row.
  */
@@ -143,7 +140,7 @@ void DrawImageBits(uint8_t *data, int16_t y, int16_t x, int16_t plane_size, int1
     int16_t p;
 
     switch ((uint8_t)mode) {
-    case DRAW_PLAIN:
+    case IMG_PLANES:
         SetDrawPos(y, x);
         if (!(width & 1) && !(skip & 1) && !((x >> PixelByteShift()) & 1)) {
             for (p = 0; p < planes; p++) {
@@ -159,7 +156,7 @@ void DrawImageBits(uint8_t *data, int16_t y, int16_t x, int16_t plane_size, int1
             }
         }
         break;
-    case DRAW_MASKED:
+    case IMG_MASKED:
         SetDrawPos(y, x);
         if (!(width & 1) && !(skip & 1) && !((x >> PixelByteShift()) & 1)) {
             mask = data;

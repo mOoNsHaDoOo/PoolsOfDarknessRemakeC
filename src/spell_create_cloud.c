@@ -15,12 +15,10 @@
 #define CELL_CLOUDKILL       0x1c
 #define CELL_CLOUD_65        0x1b
 
-
 extern __far char MsgIsCured2[];         /* $41436 */
 extern __far char MsgNoLongerBlind[];   /* $4143F */
 extern __far char MsgRegainsIntellect[]; /* $41452 */
 extern __far char MsgIsHealedSpell[];   /* $41464 */
-
 
 /*
  * SpellCreateCloud   [$40f32]
@@ -59,15 +57,15 @@ void SpellCreateCloud(void)
     switch (CastingSpell) {
     case SP_STINKING_CLOUD:
         parts = 4;
-        f.cloud->kind = CELL_STINKING_CLOUD;
+        f.cloud->kind = CLOUD_STINKING;
         break;
     case SP_CLOUD_KILL:
         parts = 9;
-        f.cloud->kind = CELL_CLOUDKILL;
+        f.cloud->kind = CLOUD_CLOUDKILL;
         break;
     case SP_BLADE_BARRIER:
         parts = 4;
-        f.cloud->kind = CELL_CLOUD_65;
+        f.cloud->kind = CLOUD_BLADE_BARRIER;
         f.cloud->duration = (int8_t)(f.cloud->caster_level * 3);
         break;
     }

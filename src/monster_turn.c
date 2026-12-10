@@ -23,7 +23,6 @@ extern __far char MsgMagicOff[];        /* $17471 */
 #define INIT_TURN_OVER     20   /* CombatTurn.initiative: the turn is given up */
 #define MAX_AI_ROUNDS      20   /* rounds of the loop before giving up */
 
-#define KEY_CTRL_X         0x18
 
 #define EVENT_AI_TURN      0x0e /* TriggerEvent: an automatic turn starts (breath weapons, ...) */
 
@@ -186,7 +185,7 @@ int8_t CheckCombatHotkeys(struct Player *mon)
             else
                 ShowStatus(MsgMagicOff);
             break;
-        case KEY_CTRL_X:
+        case KEY_CTRL('X'):
             GodsIntervene();
             break;
         case KEY_SPACE:

@@ -257,7 +257,7 @@ void EclStartArea(void)
     AreaJustEntered = 1;
     SetMem(EncounterPicShown, 2, 0);
     NextMonsterIconSlot = 8;
-    EclPC = ECL_PROGRAM;
+    EclPC = ECL_BASE;
     CombatMenuAnswered = 0;
     EclReturnStack = NULL;
     SetMem(EclCompareFlags, 4, 0);
@@ -285,5 +285,5 @@ void LoadEclProgram(int16_t area)
     ReadingRecord = 0;
     SetLoadGroup(0x33);
     LoadDataFile(EclFileName, 0, 0, (uint8_t)area, &size,
-                 EclCode + ECL_PROGRAM);
+                 EclCode + ECL_BASE);
 }

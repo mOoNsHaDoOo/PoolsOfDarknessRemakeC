@@ -5,7 +5,10 @@
 #ifndef POD_FORMAT_STRINGS_H
 #define POD_FORMAT_STRINGS_H
 
-#define SEEK_FROM_START  0      /* FileSeek: the position counts from the start */
+/* FileSeek: where the position counts from */
+#define SEEK_FROM_START   0
+#define SEEK_FROM_CURRENT 1
+#define SEEK_FROM_END     2
 
 /* output of FormatCore: one character a call */
 typedef void (*FormatPutChar)(int16_t c);

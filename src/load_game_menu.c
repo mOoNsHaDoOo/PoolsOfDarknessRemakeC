@@ -18,7 +18,6 @@ extern char *AskQuitNotSaved;  /* $73326 "not saved, quit?" */
 extern __far char EmptyCharacterFile[]; /* $280C0 "" */
 extern __far char MsgLoadNotSaved[];    /* $280C1 */
 
-
 #define DISPLAY_PARTY_MENU  6
 #define PIC_NONE            9
 
@@ -91,7 +90,7 @@ void LoadGameMenu(int16_t in_game)
     RebuildPartyMenu = 1;
     choice = 1;
     PartyMenuUnusedB = 0;
-    SwitchDisplayMode(DISPLAY_PARTY_MENU);
+    SwitchDisplayMode(DM_PARTY_MENU);
 
     for (;;) {
         SetDrawMode(1);

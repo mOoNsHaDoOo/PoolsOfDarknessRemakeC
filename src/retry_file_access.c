@@ -15,8 +15,6 @@
 extern __far char MsgSaveError[];        /* $35254 */
 extern __far char TryAgainMenuText[];    /* $35260 */
 
-#define ACCESS_WRITE     4      /* TryLoadFile: write the file with the handler */
-
 /*
  * RetryFileAccess   [$351ea]
  * The result of TryLoadFile, or 1 when the player gives up.
@@ -27,7 +25,7 @@ int8_t RetryFileAccess(char *file_name, FileCallback handler)
 
     MenuInitEntries(1);
     for (;;) {
-        ok = TryLoadFile(DISK_SAVE, file_name, ACCESS_WRITE, handler);
+        ok = TryLoadFile(DISK_SAVE, file_name, FILE_CREATE, handler);
         if (ok)
             return ok;
         if (ChooseMenu(MsgSaveError, TryAgainMenuText, 0,

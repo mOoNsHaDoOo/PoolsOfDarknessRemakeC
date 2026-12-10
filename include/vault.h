@@ -6,6 +6,8 @@
 #ifndef POD_VAULT_H
 #define POD_VAULT_H
 
+#define VAULT_ITEMS      200    /* items the vault holds (records of the vault file, padded) */
+
 void FreeVaultItems(void);
 void SetVaultItemCount(int16_t count);
 int16_t VaultItemCount(void);

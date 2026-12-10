@@ -50,7 +50,7 @@ int8_t EditCombatIcon(void)
     frame_link = 0;
     LoadCharacterIcon(1);
     SavedIconSlot = CurrentPlayer->icon_slot;
-    CurrentPlayer->icon_slot = ICON_SLOT_EDITED;
+    CurrentPlayer->icon_slot = ICON_EDITED;
     IconUndoBuffer = &undo_copy;
     MoveMem(CurrentPlayer, IconUndoBuffer, PLAYER_SIZE);
     IconSpareCopy = &spare_copy;

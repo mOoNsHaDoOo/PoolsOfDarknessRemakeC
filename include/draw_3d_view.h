@@ -10,6 +10,10 @@
 #define WALL_SYMBOLS        0x9c    /* symbols of one wall type */
 #define WALLS_PER_SET       5       /* wall types of a wall set ($30C bytes) */
 
+/* GameVars->area_style */
+#define AREA_STYLE_OUTDOOR  0
+#define AREA_STYLE_OUTDOOR2 4       /* also drawn with the sky; uses frame 0 */
+
 /* the map of an area (GeoPlanes, loaded from a GEO file): four planes of
  * 16 x 16 squares, [y][x] */
 struct AreaMap {

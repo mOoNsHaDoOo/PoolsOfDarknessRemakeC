@@ -5,6 +5,8 @@
 #define POD_GLIB_COUNT_H
 
 #define GLIB_MAGIC  0x474c4942L     /* 'GLIB' */
+#define TILE_MAGIC  0x54494c45      /* 'TILE': type of the picture glibs, signature
+                                       of the tile libraries */
 
 /* first 16 bytes of a GLIB archive; the entry offsets follow (a int32_t
  * each, from the start of the archive; one more than count, the last one

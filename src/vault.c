@@ -13,12 +13,10 @@
 #include "pod_keys.h"
 #include "pod_game.h"
 
-#define VAULT_ITEMS      200    /* item records in the vault file (padded) */
 #define MONEY_SIZE       12     /* bytes of the money left in the vault */
 #define VAULT_FILE_SLOT  'T'    /* VaultSlot: the vault file */
 
-/* frame pictures (DrawResourcePicture(8000, 8000, 1, n)) */
-#define FRAME_RES        8000
+/* frame pictures: entries of resource RES_FRAME, drawn at the screen corner */
 #define FRAME_TOP        1
 #define FRAME_LEFT       2
 #define FRAME_RIGHT      3
@@ -31,8 +29,6 @@
 #define DIVIDER_ROW_20   10
 #define FRAME_SHEET      11
 #define FRAME_EXPLORE    12
-
-#define FRAME_GROUP      0x33   /* picture/resource group of the frames */
 #define RES_FRAME        1      /* resource ids of the loaded frame */
 #define RES_FRAME_ALT    0x13
 
@@ -247,7 +243,7 @@ void VaultMenu(void)
             MenuAddEntry(VAULT_DROP, &entries);
         MenuAddEntry(VAULT_EXIT, &entries);
         MenuSelection = highlight;
-        SetMenuMode(2);
+        SetMenuMode(MENU_MODE_PLAIN);
         choice = WaitContinue(VaultTitle, VaultMenuText, 1, 0);
         highlight = MenuSelection;
         if (SpecialChoiceFlag && choice == KEY_ESC) {
@@ -298,13 +294,13 @@ void VaultMenu(void)
 void DrawFrameDivider(int16_t row)
 {
     if (row == 2)
-        DrawResourcePicture(FRAME_RES, FRAME_RES, 1, DIVIDER_ROW_2);
+        DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, DIVIDER_ROW_2);
     else if (row == 8)
-        DrawResourcePicture(FRAME_RES, FRAME_RES, 1, DIVIDER_ROW_8);
+        DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, DIVIDER_ROW_8);
     else if (row == 16)
-        DrawResourcePicture(FRAME_RES, FRAME_RES, 1, DIVIDER_ROW_16);
+        DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, DIVIDER_ROW_16);
     else if (row == 20)
-        DrawResourcePicture(FRAME_RES, FRAME_RES, 1, DIVIDER_ROW_20);
+        DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, DIVIDER_ROW_20);
 }
 
 /*
@@ -315,10 +311,10 @@ void DrawPlainFrame(void)
 {
     DrawOnFrontScreen(0);
     ClearTextArea(1, 1, 38, 22);
-    DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_TOP);
-    DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_LEFT);
-    DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_RIGHT);
-    DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_BOTTOM);
+    DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_TOP);
+    DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_LEFT);
+    DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_RIGHT);
+    DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_BOTTOM);
     InvalidateMenuBar();
 }
 
@@ -332,7 +328,7 @@ void DrawCharacterFrame(void)
     DrawFrameDivider(8);
     DrawFrameDivider(16);
     DrawFrameDivider(20);
-    DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_SHEET);
+    DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_SHEET);
     SetCurrentPicture(NULL);
 }
 
@@ -344,7 +340,7 @@ void DrawExploreFrame(void)
 {
     DrawPlainFrame();
     DrawFrameDivider(16);
-    DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_EXPLORE);
+    DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_EXPLORE);
     SetExploreFrameFlag(1);
 }
 
@@ -375,11 +371,11 @@ void DrawCombatFrame(void)
 {
     DrawOnFrontScreen(0);
     ClearTextArea(23, 1, 38, 21);
-    DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_TOP);
-    DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_LEFT);
-    DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_RIGHT);
-    DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_COMBAT_A);
-    DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_COMBAT_B);
+    DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_TOP);
+    DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_LEFT);
+    DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_RIGHT);
+    DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_COMBAT_A);
+    DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_COMBAT_B);
     InvalidateMenuBar();
 }
 
@@ -399,13 +395,13 @@ void DrawTextOnlyFrame(void)
  */
 void ShowGenFrame(void)
 {
-    SetPictureGroup(FRAME_GROUP);
+    SetPictureGroup(DISK_3);
     LoadPicture(GenFrameName, 1, 0, 0, &GenFramePicture);
     DrawOnFrontScreen(0);
     ClearTextArea(1, 1, 38, 13);
-    DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_TOP);
-    DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_LEFT);
-    DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_RIGHT);
+    DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_TOP);
+    DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_LEFT);
+    DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_RIGHT);
     DrawPictureAtCell(0, 0, GenFramePicture);
     SetCurrentPicture(NULL);
     InvalidateMenuBar();
@@ -421,9 +417,9 @@ void LoadFrame(int16_t frame)
 {
     if (frame == (int16_t)LoadedFrame)
         return;
-    LoadFrameLibrary(FRAME_GROUP, FrameFileName, frame + 1, RES_FRAME_ALT);
+    LoadFrameLibrary(DISK_3, FrameFileName, frame + 1, RES_FRAME_ALT);
     FreeResource(RES_FRAME);
-    LoadFrameLibrary(FRAME_GROUP, FrameFileName2, frame + 1, RES_FRAME);
+    LoadFrameLibrary(DISK_3, FrameFileName2, frame + 1, RES_FRAME);
     FreeResource(RES_FRAME_ALT);
     LoadedFrame = frame;
 }

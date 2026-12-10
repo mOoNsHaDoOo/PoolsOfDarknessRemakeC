@@ -70,7 +70,7 @@ static void animate_spell(struct Player *caster, uint8_t spell)
     CenterOnCombatant(caster, dir, 1, 0);
     switch (spell) {
     case 0x2f: PlaySound(12); break;
-    case 0x33: PlaySound(9); break;
+    case 0x33: PlaySound(SOUND_LIGHTNING); break;
     default:   PlaySound(3); break;
     }
     AnimateMissile(x, y, TargetX, TargetY, speed, 30);

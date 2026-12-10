@@ -168,8 +168,8 @@ void HeadGridClick(int16_t gadget, int16_t x, int16_t y)
 
     DrawOnFrontScreen(1);
     VirtualDistance(G_CENTRE, G_CENTRE, x, y, &grid_row, &grid_col);
-    HeadGridRow = grid_row / GRID_CELL;
-    HeadGridCol = grid_col / GRID_CELL;
+    HeadGridRow = grid_row / CELL_SIZE;
+    HeadGridCol = grid_col / CELL_SIZE;
     cell = HeadGridRow * GRID_LINE + HeadGridCol;
     if (cell != HeadGridLastCell) {
         /* the old cell loses its frame, the new one gets it */

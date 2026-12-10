@@ -59,6 +59,8 @@ struct TimeRequest {
 #define TR_GETSYSTIME       10
 #endif
 
+#define TICKS_PER_SEC       72      /* GetTicks() units per second */
+
 int32_t GetTicks(void);
 void CloseTimer(void);
 int32_t GetMusicTicks(void);

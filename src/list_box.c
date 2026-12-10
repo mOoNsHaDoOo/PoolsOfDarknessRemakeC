@@ -39,16 +39,12 @@ extern __far char SaveDiskMenuText[];    /* $351E2 */
 /* the next entry of a list (after the one asked last) */
 #define NEXT_ENTRY       (-1)
 
-/* keys of the list box */
-#define KEY_PAGE_UP      0x101
-#define KEY_PAGE_DOWN    0x103
-
 /* scroll bars of a list box (ListBox.scroll_bar) */
 #define BAR_BUTTONS      1
 #define BAR_SLIDER       2
 
-/* screen column/row of a position in quarters (with ORIGIN added) */
-#define TEXT_POS(q)      ((int16_t)((q) - ORIGIN) >> 2)
+/* screen column/row of a position in quarters (with VIRTUAL_ORIGIN added) */
+#define TEXT_POS(q)      ((int16_t)((q) - VIRTUAL_ORIGIN) >> 2)
 
 /*
  * PickCharacterMenu   [$33fc6]
@@ -338,8 +334,8 @@ int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct 
     if (!(int8_t)redraw && old_first == first && old_selected == selected)
         return 0;
 
-    top = box->top + ORIGIN;
-    left = box->left + ORIGIN;
+    top = box->top + VIRTUAL_ORIGIN;
+    left = box->left + VIRTUAL_ORIGIN;
     width = box->width;
     if (first != old_first && Abs(first - old_first) < lines && !(int8_t)redraw) {
         if (first > old_first) {
@@ -350,10 +346,10 @@ int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct 
                 PrintAt(TEXT_POS(left), TEXT_POS(top) + (old_selected - old_first),
                         COLOUR_NORMAL, 0, FmtListText1, old_line->text);
             ScrollArea(top, left, top + lines * 4, left + width * 4,
-                       shift * 4 + ORIGIN, ORIGIN, 0);
+                       shift * 4 + VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, 0);
             if (old_selected != selected && selected >= first &&
                 first + lines - shift > selected)
-                PrintAt(TEXT_POS(left), TEXT_POS(top) + (selected - first), COLOUR_SELECTED, 0,
+                PrintAt(TEXT_POS(left), TEXT_POS(top) + (selected - first), COLOUR_WHITE, 0,
                         FmtListText2, new_line->text);
             offset = (lines - shift) * 4;
             entry = old_first + lines;
@@ -365,10 +361,10 @@ int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct 
                 PrintAt(TEXT_POS(left), TEXT_POS(top) + (old_selected - old_first),
                         COLOUR_NORMAL, 0, FmtListText3, old_line->text);
             ScrollArea(top, left, top + lines * 4, left + width * 4,
-                       ORIGIN - shift * 4, ORIGIN, 0);
+                       VIRTUAL_ORIGIN - shift * 4, VIRTUAL_ORIGIN, 0);
             if (old_selected != selected && first + shift <= selected &&
                 first + lines > selected)
-                PrintAt(TEXT_POS(left), TEXT_POS(top) + (selected - first), COLOUR_SELECTED, 0,
+                PrintAt(TEXT_POS(left), TEXT_POS(top) + (selected - first), COLOUR_WHITE, 0,
                         FmtListText4, new_line->text);
             offset = 0;
             entry = first;
@@ -386,9 +382,9 @@ int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct 
                       TEXT_POS(top + offset));
         if (selected != entry)
             PrintAt(TEXT_POS(left), TEXT_POS(top + offset),
-                    disabled ? COLOUR_SELECTED : COLOUR_NORMAL, 0, FmtListText5, line->text);
+                    disabled ? COLOUR_WHITE : COLOUR_NORMAL, 0, FmtListText5, line->text);
         else
-            PrintAt(TEXT_POS(left), TEXT_POS(top + offset), COLOUR_SELECTED, 0, FmtListText6,
+            PrintAt(TEXT_POS(left), TEXT_POS(top + offset), COLOUR_WHITE, 0, FmtListText6,
                     line->text);
         offset += 4;
         entry++;
@@ -436,14 +432,14 @@ void ListBoxClick(int16_t gadget, int16_t x, int16_t y)
     struct ListBox *box = CurrentListBox;
     int16_t row, column;
 
-    VirtualDistance(box->top + ORIGIN, box->left + ORIGIN, x, y, &row, &column);
+    VirtualDistance(box->top + VIRTUAL_ORIGIN, box->left + VIRTUAL_ORIGIN, x, y, &row, &column);
     if (ListBoxSelect((row >> 2) + box->first, 1, box) == 1 && box->activate != NULL) {
         if ((int8_t)box->activate())        /* the original tests the low byte */
             GadgetMessage(gadget, 0x14);
         return;
     }
     while (!GetMouseRelease(&x, &y)) {
-        VirtualDistance(box->top + ORIGIN, box->left + ORIGIN, x, y, &row, &column);
+        VirtualDistance(box->top + VIRTUAL_ORIGIN, box->left + VIRTUAL_ORIGIN, x, y, &row, &column);
         ListBoxSelect((row >> 2) + box->first, 0, box);
     }
 }
@@ -481,14 +477,14 @@ int32_t ListBoxKeys(int16_t gadget, int16_t key)
         if (ListBoxMove(1, box))
             ListBoxMove(-box->selected, box);
         break;
-    case KEY_PAGE_UP:
+    case KEY_UP_RIGHT:                  /* keypad 9 (PgUp): a page up */
         if (box->selected == box->first)
             step = box->lines - 1;
         else
             step = box->selected - box->first;
         ListBoxMove(-step, box);
         break;
-    case KEY_PAGE_DOWN:
+    case KEY_DOWN_RIGHT:                /* keypad 3 (PgDn): a page down */
         if (box->first + box->lines - 1 == box->selected)
             step = box->lines - 1;
         else
@@ -539,8 +535,8 @@ void ListBoxInit(struct ListBox *box, int16_t keep_selection)
     int16_t top, left, lines, first, width, selected, count;
 
     CurrentListBox = box;
-    top = box->top + ORIGIN;
-    left = box->left + ORIGIN;
+    top = box->top + VIRTUAL_ORIGIN;
+    left = box->left + VIRTUAL_ORIGIN;
     lines = box->lines;
     first = box->first;
     width = box->width;
@@ -587,8 +583,8 @@ int16_t ListBoxSelect(int16_t n, int16_t clicked, struct ListBox *box)
     int16_t selected = box->selected;
     int16_t first = box->first;
     int16_t lines = box->lines;
-    int16_t top = box->top + ORIGIN;
-    int16_t left = box->left + ORIGIN;
+    int16_t top = box->top + VIRTUAL_ORIGIN;
+    int16_t left = box->left + VIRTUAL_ORIGIN;
     int16_t count, row, result;
     TextLine *line;
     uint8_t disabled;
@@ -612,7 +608,7 @@ int16_t ListBoxSelect(int16_t n, int16_t clicked, struct ListBox *box)
                     box->get_entry(selected, &disabled)->text);
         }
         row = (n - first) * 4 + top;
-        PrintAt(TEXT_POS(left), TEXT_POS(row), COLOUR_SELECTED, 0, FmtListText8, line->text);
+        PrintAt(TEXT_POS(left), TEXT_POS(row), COLOUR_WHITE, 0, FmtListText8, line->text);
         box->selected = n;
     }
     if (result == 0 && box->on_change != NULL)

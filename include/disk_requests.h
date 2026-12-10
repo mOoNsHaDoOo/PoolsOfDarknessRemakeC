@@ -4,6 +4,12 @@
 #ifndef POD_DISK_REQUESTS_H
 #define POD_DISK_REQUESTS_H
 
+/* SwitchDisplayMode modes */
+#define DM_MAP           0      /* area: picture, map icons, backdrop */
+#define DM_PICTURE       2
+#define DM_BIG_PICTURE   3
+#define DM_PARTY_MENU    6
+
 /* the InfoData block of dos.library Info() */
 struct DiskInfoData {
     int32_t num_soft_errors;

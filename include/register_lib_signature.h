@@ -5,8 +5,6 @@
 #define POD_REGISTER_LIB_SIGNATURE_H
 #include "pod_shared.h"
 
-#define SIG_GLIB         0x474c4942L    /* 'GLIB' */
-
 void InitLibrarySignatures(void);
 void ShutdownHookNop3(void);
 void RegisterLibSignature(int32_t signature, GlibConverter converter);

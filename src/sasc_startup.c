@@ -20,7 +20,6 @@
 #define KEYMAP_SIZE         0x100       /* the copy of the keymap made by OpenConsole */
 
 #define VIRTUAL_LIMIT       6000        /* above: a virtual coordinate */
-#define VIRTUAL_ORIGIN      8000
 
 /*
  * CloseConsole   [$5a2de]

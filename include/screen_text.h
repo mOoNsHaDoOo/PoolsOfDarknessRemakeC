@@ -4,15 +4,19 @@
 #ifndef POD_SCREEN_TEXT_H
 #define POD_SCREEN_TEXT_H
 
+/* text cells of the screen */
+#define TEXT_COLUMNS     40
+#define TEXT_ROWS        25
+
 /* text rows */
 #define MESSAGE_ROW      0x17
 #define STATUS_ROW       0x18
 #define BACKGROUND_LOW   6      /* background of the rows from MESSAGE_ROW */
 
-/* text colours */
-#define COLOUR_NORMAL    10
-#define COLOUR_WHITE     0x0f
-#define COLOUR_SELECTED  15
+/* text colours (pens; with a background: pen + 16 * background) */
+#define COLOUR_NORMAL    10     /* the usual text */
+#define COLOUR_WHITE     0x0f   /* highlighted text, headers, selected lines */
+#define COLOUR_BLACK_ON_WHITE 0xf0  /* pen 0 on 15: the error line, gadgets with colour 0 */
 
 /* an entry of a picture glib: its 32-colour palette after 8 bytes */
 struct GlibPaletteEntry {
