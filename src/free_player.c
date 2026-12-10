@@ -8,11 +8,11 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char MsgDisposingNil[];     /* $2B3F2 */
 
-#define IT_BUNDLE    0x49               /* 'I': items inside, chained by contents */
 
 /*
  * FreePlayer   [$2b2ea]

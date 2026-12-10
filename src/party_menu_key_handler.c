@@ -18,13 +18,12 @@ extern __far char MsgTrainingOn[];      /* $278B3 */
 extern __far char MsgTrainingOff[];     /* $278BF */
 
 #define CYCLE_PREVIOUS      0x87        /* CyclePartyMember: the previous member (KEYPAD(7)) */
-#define FORMER_CLASS_CAN_CHANGE 0x11    /* HumanFormerClass: may change class */
 #define GADGET_REDRAW       0x14
 
 /* the current member is a human who may change class */
 static int8_t can_change_class(void)
 {
-    return (int8_t)(IsHuman(CurrentPlayer) && HumanFormerClass(CurrentPlayer) == FORMER_CLASS_CAN_CHANGE);
+    return (int8_t)(IsHuman(CurrentPlayer) && HumanFormerClass(CurrentPlayer) == NO_CLASS);
 }
 
 /*

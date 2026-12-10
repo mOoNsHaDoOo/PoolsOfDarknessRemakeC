@@ -6,10 +6,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
-
-#define GAZE_SPELL         10     /* spell whose handler does the gaze */
-#define DAMAGE_GAZE        0x10   /* DamageType */
-
+#include "pod_game.h"
 
 extern __far char MsgGazes4[];            /* $44B92 */
 
@@ -22,11 +19,11 @@ void GazeAttack(struct Player *monster)
     uint8_t dir;
     int8_t x, y;
 
-    (*ChooseSpellTargetsHook)(10, 1, &chosen);
+    (*ChooseSpellTargetsHook)(SP_CHARM_PERSON, 1, &chosen);
     if (!chosen)
         return;
     AreaSpell = 1;
-    DamageType = DAMAGE_GAZE;
+    DamageType = DMG_GAZE;
     PlayerMessage(monster, MsgGazes4, 10, 1);
     dir = DirectionToward(monster, FirstSpellTarget);
     CenterOnCombatant(monster, dir, 1, 0);
@@ -34,7 +31,7 @@ void GazeAttack(struct Player *monster)
     y = CombatantY(monster);
     x = CombatantX(monster);
     AnimateMissile(x, y, TargetX, TargetY, 4, 50);
-    CastingSpell = GAZE_SPELL;
-    (*SpellHandlers[GAZE_SPELL])();
+    CastingSpell = SP_CHARM_PERSON;            /* the gaze charms */
+    (*SpellHandlers[SP_CHARM_PERSON])();
     AreaSpell = 0;
 }

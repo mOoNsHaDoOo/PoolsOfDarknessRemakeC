@@ -40,7 +40,6 @@ extern uint8_t EnemyDeployDir;            /* $76417 direction the last enemy gro
 extern uint8_t PlacingIndex;              /* $76418 combatant being placed (index of Combatants) */
 
 
-#define STATUS_FLED      9
 #define TILE_BODY        0x1f
 #define TILE_STATUE      0x1e
 #define EVENT_COMBAT_TURN 8
@@ -365,7 +364,7 @@ void PlaceCombatants(void)
                 if (!pl->turn->not_party && pl->status != STATUS_GONE)
                     lay_body(pl);
             }
-            if (pl->status == STATUS_FLED) {
+            if (pl->status == STATUS_WAITING) {
                 pl->active = 0;
                 CombatantPos[PlacingIndex].shape = 0;
             }

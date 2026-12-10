@@ -27,7 +27,7 @@ extern __far char MsgCannotJoin[];       /* $32A2A */
 #define BUNDLE_WORD_0    0x27
 #define BUNDLE_WORD_2    0x4d
 
-#define IS_SCROLL(it)    ((it)->type == ITEM_SCROLL || (it)->type == ITEM_SCROLL2)
+#define IS_SCROLL(it)    ((it)->type == IT_SCROLL_MAGE || (it)->type == IT_SCROLL_CLERIC)
 
 /*
  * CountPartyContainerItems   [$32616]
@@ -41,7 +41,7 @@ int16_t CountPartyContainerItems(void)
 
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         for (it = pl->items; it != NULL; it = it->next) {
-            if (it->type == ITEM_CONTAINER)
+            if (it->type == IT_BUNDLE)
                 count += it->quantity;
         }
     }
@@ -61,7 +61,7 @@ static void join_scrolls(struct Item *bundle)
     }
     joinable = 0;
     for (it = CurrentPlayer->items; it != NULL; it = it->next) {
-        if ((it->type == ITEM_CONTAINER && it->quantity < BUNDLE_MAX) || IS_SCROLL(it))
+        if ((it->type == IT_BUNDLE && it->quantity < BUNDLE_MAX) || IS_SCROLL(it))
             joinable++;
     }
     loose = 0;
@@ -78,7 +78,7 @@ static void join_scrolls(struct Item *bundle)
         return;
     }
 
-    if (bundle->type != ITEM_CONTAINER) {
+    if (bundle->type != IT_BUNDLE) {
         /* the scroll becomes a bundle holding a copy of itself */
         PoolAlloc(&bundle->contents, sizeof(struct Item), &ItemPool);
         last = bundle->contents;
@@ -92,7 +92,7 @@ static void join_scrolls(struct Item *bundle)
         bundle->spell_slot[2] = 0;
         bundle->spell_slot[3] = 0;
         bundle->quantity = 1;
-        bundle->type = ITEM_CONTAINER;
+        bundle->type = IT_BUNDLE;
         bundle->ident_flags = 0;
     } else {
         last = bundle;
@@ -105,12 +105,12 @@ static void join_scrolls(struct Item *bundle)
         next = it->next;
         if (it == bundle)
             continue;
-        if (!(it->type == ITEM_CONTAINER && it->quantity < BUNDLE_MAX &&
+        if (!(it->type == IT_BUNDLE && it->quantity < BUNDLE_MAX &&
               (int16_t)(it->quantity + bundle->quantity) <= BUNDLE_MAX) && !IS_SCROLL(it))
             continue;
         PoolAlloc(&last->contents, sizeof(struct Item), &ItemPool);
         last = last->contents;
-        if (it->type == ITEM_CONTAINER) {
+        if (it->type == IT_BUNDLE) {
             /* another bundle: its chain is appended (its first scroll is
              * copied, the others are taken over) */
             MoveMem(it->contents, last, sizeof(struct Item));
@@ -150,7 +150,7 @@ void JoinItems(struct Item *item)
     struct Item *it, *next;
     uint8_t total;
 
-    if (IS_SCROLL(item) || item->type == ITEM_CONTAINER) {
+    if (IS_SCROLL(item) || item->type == IT_BUNDLE) {
         join_scrolls(item);
         return;
     }

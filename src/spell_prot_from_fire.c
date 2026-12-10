@@ -5,8 +5,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
-
-#define SPELL_PROT_FROM_FIRE  0x6d
+#include "pod_game.h"
 
 extern __far char MsgIsProtected2[];      /* $43332 */
 extern __far char MsgIsProtected22[];     /* $4333F, same text */
@@ -27,12 +26,12 @@ void SpellProtectionFromFire(void)
     if (target == NULL)
         return;
     if ((uint8_t)ClassLevel(target, CL_RANGER) != 0) {
-        param = (uint8_t)SpellCasterLevel(SPELL_PROT_FROM_FIRE, 0);
+        param = (uint8_t)SpellCasterLevel(SP_PROT_FROM_FIRE, 0);
         ApplySpellEffect(target, EF_RESIST_FIRE_DRUID, 0, param, 0, 0, 0,
                          MsgIsProtected2);
     } else {
         param = (uint8_t)ClassLevel(target, CL_RANGER);
-        duration = SpellDuration(SPELL_PROT_FROM_FIRE);
+        duration = SpellDuration(SP_PROT_FROM_FIRE);
         ApplySpellEffect(target, EF_FIRE_RESISTANT_SPELL, duration, param, 0, 0, 0,
                          MsgIsProtected22);
     }

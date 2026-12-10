@@ -12,8 +12,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define ITEM_DISK_SIZE   0x14   /* an item on disk: from Item.type to the end */
-#define EFFECT_DISK_SIZE 0x0a   /* an effect on disk: the whole record */
 
 /* CharacterSource: where AddCharacterMenu takes the character from */
 #define SOURCE_PC_FILE   1
@@ -172,7 +170,7 @@ int8_t WriteCharacterFile(int16_t file)
 
     for (it = LoadTarget->items; it != NULL && !failed; it = it->next) {
         failed = FileWrite(file, &it->type, ITEM_DISK_SIZE) != ITEM_DISK_SIZE;
-        if (!failed && it->type == ITEM_CONTAINER) {
+        if (!failed && it->type == IT_BUNDLE) {
             inside = it;
             for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
                 if (!failed) {
@@ -184,7 +182,7 @@ int8_t WriteCharacterFile(int16_t file)
     }
 
     for (ef = LoadTarget->effects; ef != NULL && !failed; ef = ef->next)
-        failed = FileWrite(file, ef, EFFECT_DISK_SIZE) != EFFECT_DISK_SIZE;
+        failed = FileWrite(file, ef, EFFECT_SIZE) != EFFECT_SIZE;
 
     return (int8_t)!failed;
 }

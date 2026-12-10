@@ -32,7 +32,7 @@ void TradeItem(struct Item *item)
         return;
     }
     GiveItemCopy(to, item);
-    if (item->type == ITEM_CONTAINER)
+    if (item->type == IT_BUNDLE)
         item->contents = NULL;          /* the scrolls now belong to the copy */
     DestroyItem(CurrentPlayer, item);
     RecalcStats(to);

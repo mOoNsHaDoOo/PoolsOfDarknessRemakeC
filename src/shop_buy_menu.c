@@ -93,7 +93,7 @@ void AddItemToPlayer(Item *item, uint8_t *refused)
     Item *copy = (Item *)getreg(REG_D2);
     Item *last;
 
-    if (item->type == ITEM_CONTAINER &&
+    if (item->type == IT_BUNDLE &&
         (int16_t)(CountPartyContainerItems() + item->quantity) > MAX_BUNDLED) {
         ShowStatus(MsgTooManyBundles2);
         *refused = 1;

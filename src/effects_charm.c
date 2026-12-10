@@ -16,8 +16,6 @@ extern __far char MsgGetsZapped[];      /* $26426 */
 #define DMG_MAGIC_FIRE      (DMG_FIRE | DMG_MAGIC)
 #define CREATURE_GIANT      0x08        /* creature_flags */
 
-#define CONTROL_CHARMED_NPC 0xb2
-
 /* the target of the creature's attack takes n d6 of magical fire (half
  * if it saves against spells); in combat only */
 static void fire_damage(struct Player *pl, int16_t dice)
@@ -34,7 +32,7 @@ static void fire_damage(struct Player *pl, int16_t dice)
     DamageType = DMG_MAGIC_FIRE;
     saved = SavingThrow(target, SAVE_VS_SPELL, 0);
     damage = RollDamageDice(dice, 6);
-    DamagePlayer(target, damage, DAMAGE_HALF_ON_SAVE, saved);
+    DamagePlayer(target, damage, SAVE_HALVES, saved);
 }
 
 /*

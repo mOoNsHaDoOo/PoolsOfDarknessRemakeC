@@ -37,7 +37,7 @@ void IdentifyItem(struct Item *item, uint8_t *redraw)
     int8_t paid = 0;
     int32_t platinum;
 
-    if (item->type == ITEM_CONTAINER) {
+    if (item->type == IT_BUNDLE) {
         show_box(MsgOutOfTheBundle);
         return;
     }

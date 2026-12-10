@@ -4,7 +4,6 @@
 #ifndef POD_APPLY_SPELL_EFFECT_H
 #define POD_APPLY_SPELL_EFFECT_H
 
-#define SAVE_NEGATES     1      /* save_kind: a successful save avoids the effect */
 
 void ApplySpellEffect(Player *pl, int16_t type, int16_t duration, int16_t param, int16_t call_on_remove,
                       int16_t save_kind, int16_t saved, char *message);

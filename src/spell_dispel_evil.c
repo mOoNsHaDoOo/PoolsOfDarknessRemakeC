@@ -6,8 +6,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
-
-#define SPELL_DISPEL_EVIL  0x49
+#include "pod_game.h"
 
 
 extern __far char NoMsgCauseCritical[]; /* $42476 "" */
@@ -39,7 +38,7 @@ void SpellCauseCriticalWounds(void)
  */
 void SpellDispelEvil(void)
 {
-    ApplySpellEffect(CurrentPlayer, EF_DISPELLING_EVIL, SpellDuration(SPELL_DISPEL_EVIL),
+    ApplySpellEffect(CurrentPlayer, EF_DISPELLING_EVIL, SpellDuration(SP_DISPEL_EVIL),
                      0, 0, 0, 0, NoMsgDispelEvil);
     ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgDispelEvilAffected);
 }

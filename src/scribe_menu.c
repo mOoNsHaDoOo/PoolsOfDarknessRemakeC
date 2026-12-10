@@ -37,7 +37,7 @@ static int8_t already_scribing(uint8_t spell)
     for (it = CurrentPlayer->items; it != NULL && !found; it = it->next) {
         if (!ItemHoldsSpells(it))
             continue;
-        if (it->type == ITEM_CONTAINER) {
+        if (it->type == IT_BUNDLE) {
             scroll = it->contents;
             for (n = 1; n <= it->quantity; n++) {
                 for (slot = 1; slot <= 3; slot++) {
@@ -69,7 +69,7 @@ static void mark_for_scribing(uint8_t spell)
     uint8_t n, slot;
 
     for (it = CurrentPlayer->items; it != NULL && !found; it = it->next) {
-        if (it->type == ITEM_CONTAINER) {
+        if (it->type == IT_BUNDLE) {
             scroll = it->contents;
             for (n = 1; n <= it->quantity; n++) {
                 slot = 1;

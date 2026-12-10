@@ -8,8 +8,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define EF_POISON_16  0x16      /* effect $16, removed with the poison */
-
 extern __far char NoMsgWandMissiles[];  /* $421EC "" */
 extern __far char NoMsgCauseSerious[];  /* $4221E "" */
 extern __far char MsgIsUnpoisoned[];    /* $422CC */
@@ -55,7 +53,7 @@ void SpellNeutralizePoison(void)
         target->hp = 1;
     EffectAddSuppressed = 1;
     RemoveEffect(target, EF_POISONED, NULL);
-    RemoveEffect(target, EF_POISON_16, NULL);
+    RemoveEffect(target, EF_POISON_DAMAGE, NULL);
     RemoveEffect(target, EF_SLOW_POISON, NULL);
     EffectAddSuppressed = 0;
     PlayerMessage(target, MsgIsUnpoisoned, 10, 1);

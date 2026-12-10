@@ -30,12 +30,6 @@ extern __far char LabelPickAlignment[]; /* $1F6A4 */
 extern __far char LabelPickGender[];    /* $1F6B3 */
 extern __far char LabelPickClass[];     /* $1F6BF */
 
-/* Player.char_class */
-enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIEF,
-       CC_MONK, CC_CLERIC_FIGHTER, CC_CLERIC_FIGHTER_MAGE, CC_CLERIC_RANGER,
-       CC_CLERIC_MAGE, CC_CLERIC_THIEF, CC_FIGHTER_MAGE, CC_FIGHTER_THIEF,
-       CC_FIGHTER_MAGE_THIEF, CC_MAGE_THIEF, CC_COUNT };
-
 /* buttons under the scores (AskRollScoresChoice) */
 #define ROLL_DONE        0
 #define ROLL_REROLL      1

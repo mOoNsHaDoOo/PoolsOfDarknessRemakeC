@@ -20,6 +20,8 @@ struct TextLine;
 #define TEXT_LINE_SIZE   0x2e           /* struct TextLine */
 #define ITEM_SIZE        0x46           /* struct Item */
 #define PLAYER_SIZE      0x194          /* struct Player (also on disk) */
+#define ITEM_DISK_SIZE   0x14           /* an item in files (character, vault): from
+                                         * Item.type to the end */
 
 /* ------------------------------------------------------------------ */
 /* combat map                                                          */

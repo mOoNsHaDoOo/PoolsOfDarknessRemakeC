@@ -9,11 +9,11 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char MsgGuarding[];         /* $2AAC8 */
 
-#define SIDE_PARTY    0
 
 /*
  * IsPartySide   [$2a854]

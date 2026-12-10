@@ -30,24 +30,12 @@ extern __far char MsgIsKilled4[];        /* $23AAC */
 #define STR_18      18
 #define EXC_MAX     100
 
-/* Item.spell_slot[3] of a magic item: bit 7 passive effect, the rest its kind */
-#define ITEM_PASSIVE        0x80
-#define ITEM_STR_18_100     3           /* gauntlets: 18/100 */
-#define ITEM_STR_GIANT      5           /* girdle: 18 + spell_slot[2] */
-
-#define EF_CON_REGENERATION 0x3e        /* constitution 20 and above */
-
-#define CREATURE2_NO_DYING  0x08        /* Player.creature_flags2: no "dying"/"killed" text */
-#define STATUS_10           10
 
 /* events (TriggerEvent) */
 #define EV_DAMAGE           6
 #define EV_KNOCKED_OUT      13
 #define EV_FIRE_SHIELD      20
 
-/* DamagePlayer: what a successful saving throw does */
-#define SAVE_NO_DAMAGE      1
-#define SAVE_HALF_DAMAGE    2
 
 /*
  * StrengthEffectValue   [$231c2]
@@ -179,17 +167,17 @@ void RecomputeStat(Player *pl, int16_t stat)
     f.best_exc = pl->exc_strength_base;
 
     for (; item != NULL; item = item->next) {
-        if (item->spell_slot[3] <= ITEM_PASSIVE || !item->readied)
+        if (item->spell_slot[3] <= EFFECT_PASSIVE || !item->readied)
             continue;
         kind = item->spell_slot[3] & 0x7f;
         if (st != AB_STR)
             continue;
         switch (kind) {
-        case ITEM_STR_18_100:
+        case POWER_STR_18_100:
             f.cand = STR_18;
             f.cand_exc = EXC_MAX;
             break;
-        case ITEM_STR_GIANT:
+        case POWER_STR_GIANT:
             f.cand = item->spell_slot[2] + STR_18;
             if (f.cand == STR_18)
                 f.cand_exc = EXC_MAX;
@@ -269,9 +257,9 @@ void RecomputeStat(Player *pl, int16_t stat)
         }
         pl->ability[AB_CON].current = f.value;
         if (pl->ability[AB_CON].current >= 20)
-            AddEffect(pl, EF_CON_REGENERATION, 60, 0xff, 1);
+            AddEffect(pl, EF_REGENERATION, 60, 0xff, 1);
         else
-            RemoveEffect(pl, EF_CON_REGENERATION, NULL);
+            RemoveEffect(pl, EF_REGENERATION, NULL);
         break;
 
     case AB_CHA:
@@ -300,10 +288,10 @@ void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved)
     TriggerEvent(EV_DAMAGE, &pl);
     if ((int8_t)saved) {
         switch ((int8_t)on_save) {
-        case SAVE_NO_DAMAGE:
+        case SAVE_NEGATES:
             DamageAmount = 0;
             break;
-        case SAVE_HALF_DAMAGE:
+        case SAVE_HALVES:
             DamageAmount = (int16_t)DamageAmount / 2;
             break;
         }
@@ -347,7 +335,7 @@ void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved)
     }
     if (!pl->active) {
         strcpy(text, MsgGoesDown2);
-        if (!(pl->creature_flags2 & CREATURE2_NO_DYING)) {
+        if (!(pl->creature_flags2 & CREATURE2_NO_DEATH)) {
             if (pl->status == STATUS_DYING)
                 strcpy(text, FormatText(FmtAndIsDying, text));
             if (pl->status == STATUS_DEAD || pl->status == STATUS_GONE ||
@@ -360,7 +348,7 @@ void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved)
         } else {
             DropEffects(pl);
             TriggerEvent(EV_KNOCKED_OUT, &pl);
-            if (!pl->active && pl->status != STATUS_10)
+            if (!pl->active && pl->status != STATUS_REMOVED)
                 CombatantFalls(pl);
             else
                 WaitGameSpeed();

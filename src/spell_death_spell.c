@@ -8,8 +8,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define DAMAGE_DEATH       0x40     /* DamageType of a magical death */
-#define CF2_DEATH_IMMUNE   0x08     /* Player.creature_flags2: cannot be slain */
 #define COST_UNKILLABLE    0xa2     /* more than the pool can ever hold */
 
 #define DeathPool  SpellWorkA             /* $77B7A hit dice the spell can still slay */
@@ -41,14 +39,14 @@ void SpellDeathSpell(void)
     uint8_t i;
 
     AreaSpell = 1;
-    DamageType = DAMAGE_DEATH;
+    DamageType = DMG_DEATH;
     DeathPool = (uint8_t)(RollDice(4, 20) * 2);
     for (i = 1; i <= SpellTargetCount; i++) {
         target = SpellTargets[i];
         set_death_cost(target);
         DamageAmount = 100;
         TriggerEvent(9, &target);      /* may cancel the damage */
-        if (!(target->creature_flags2 & CF2_DEATH_IMMUNE) && DeathPool >= DeathCost &&
+        if (!(target->creature_flags2 & CREATURE2_NO_DEATH) && DeathPool >= DeathCost &&
             DamageAmount != 0) {
             DeathPool -= DeathCost;
             KnockOut(target, STATUS_DEAD, MsgDropsDead);

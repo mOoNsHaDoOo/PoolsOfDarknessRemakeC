@@ -21,13 +21,11 @@ extern __far char ExtCharacter[];        /* $357DA "pc" */
 extern __far char MsgScrollsDropped[];   /* $35B74 */
 
 #define ACCESS_DELETE    3      /* TryLoadFile: delete the file */
-/* part of an Item kept in a file: the 20 bytes from Item.type to the end */
-#define ITEM_FILE_PART   0x14
 
 /* reads the file part of an item; true on an error */
 static int8_t read_item(int16_t file, struct Item *it)
 {
-    return (int8_t)(FileRead(file, &it->type, ITEM_FILE_PART) != ITEM_FILE_PART);
+    return (int8_t)(FileRead(file, &it->type, ITEM_DISK_SIZE) != ITEM_DISK_SIZE);
 }
 
 /*
@@ -59,7 +57,7 @@ int8_t ReadCharacterFile(int16_t file)
     struct Effect *ef, *ef_gone;
     uint8_t scrolls_read;         /* scrolls read into bundles here */
     int8_t dropped;
-    uint8_t skip[ITEM_FILE_PART];
+    uint8_t skip[ITEM_DISK_SIZE];
 
     error = FileRead(file, LoadTarget, sizeof(struct Player)) != sizeof(struct Player);
     if (error)
@@ -92,7 +90,7 @@ int8_t ReadCharacterFile(int16_t file)
             more = 0;
         it->next = NULL;
         it->contents = NULL;
-        if (it->type != ITEM_CONTAINER)
+        if (it->type != IT_BUNDLE)
             continue;
         scroll = it;
         if ((int16_t)(CountPartyContainerItems() + it->quantity + scrolls_read) > PARTY_SCROLLS_MAX) {
@@ -100,7 +98,7 @@ int8_t ReadCharacterFile(int16_t file)
             dropped = 1;
             for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
                 if (!error)
-                    error = FileRead(file, skip, ITEM_FILE_PART) != ITEM_FILE_PART;
+                    error = FileRead(file, skip, ITEM_DISK_SIZE) != ITEM_DISK_SIZE;
             }
             if (prev != NULL) {
                 PoolFree(prev->next, sizeof(struct Item), &ItemPool);
@@ -132,7 +130,7 @@ int8_t ReadCharacterFile(int16_t file)
          * original counts with the quantity of the last vault item, sic) */
         it = LoadTarget->items;
         while (it != NULL) {
-            if (it->type == ITEM_CONTAINER) {
+            if (it->type == IT_BUNDLE) {
                 scroll = it->contents;
                 for (LoopCounter = 1; LoopCounter <= (int16_t)FreeingItem->quantity; LoopCounter++) {
                     if (scroll != NULL) {

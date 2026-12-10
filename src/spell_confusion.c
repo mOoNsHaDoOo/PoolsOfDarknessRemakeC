@@ -7,8 +7,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define SPELL_CONFUSION  0x52
-
 
 extern __far char MsgIsConfused2[];      /* $4282C */
 
@@ -30,7 +28,7 @@ void SpellConfusion(void)
             continue;
         target = SpellTargets[i];
         saved = SavingThrow(target, SAVE_VS_SPELL, 0);
-        ApplySpellEffect(target, EF_CONFUSED, SpellDuration(SPELL_CONFUSION), 0, 0, 1, saved,
+        ApplySpellEffect(target, EF_CONFUSED, SpellDuration(SP_CONFUSION), 0, 0, 1, saved,
                          MsgIsConfused2);
     }
     AreaSpell = 0;

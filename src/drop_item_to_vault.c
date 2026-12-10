@@ -79,14 +79,14 @@ static void deposit_item(struct Player *pl, struct Item *item, uint8_t *redraw_l
     int16_t pieces;
 
     /* a bundle of scrolls takes one place per scroll, plus its own */
-    if (item->type == ITEM_CONTAINER)
+    if (item->type == IT_BUNDLE)
         pieces = item->quantity + 1;
     else
         pieces = 1;
 
     if ((int16_t)(VaultItemCount() + pieces) > VAULT_MAX && GameMode == GM_VAULT) {
         if (GameMode == GM_VAULT) {
-            if (item->type == ITEM_CONTAINER)
+            if (item->type == IT_BUNDLE)
                 show_box(MsgBundleWontFit);
             else
                 show_box(MsgVaultFull);
@@ -112,7 +112,7 @@ static void deposit_item(struct Player *pl, struct Item *item, uint8_t *redraw_l
         }
         *FreeingItem = *item;
         FreeingItem->next = NULL;
-        if (item->type == ITEM_CONTAINER)
+        if (item->type == IT_BUNDLE)
             item->contents = NULL;          /* the scrolls go with the copy */
         DestroyItem(pl, item);
         *redraw_list = 1;

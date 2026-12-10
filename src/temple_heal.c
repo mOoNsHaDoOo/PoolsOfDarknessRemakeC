@@ -93,8 +93,8 @@ void TempleRestoration(void)
         go_on = TempleRefuse(TempleNoDrainText);
     if (go_on == 1) {
         FirstSpellTarget = CurrentPlayer;
-        CastingSpell = SPELL_RESTORATION;
-        SpellHandlers[SPELL_RESTORATION]();
+        CastingSpell = SP_RESTORATION;
+        SpellHandlers[SP_RESTORATION]();
     }
 }
 

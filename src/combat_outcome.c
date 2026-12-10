@@ -26,7 +26,7 @@ extern __far char FmtExperience[];      /* $3E446 "%s%ld" */
 
 /* Player.status values used here (names: DATA $7325E) */
 
-#define ITEM_NO_LOOT      0x69          /* Item.type of the items monsters keep */
+#define IT_NO_LOOT        0x69          /* Item.type of the items monsters keep */
 
 #define ABILITY(pl, ab)   ((pl)->ability[ab].current)
 
@@ -143,7 +143,7 @@ void CollectMonsterLoot(int32_t *experience)
         for (type = 0; type < 3; type++)
             PooledMoney[type] += PLAYER_COINS(pl)[type];
         total += pl->monster_xp;
-        if (GameVars->no_monster_loot == 1 || it == NULL || it->type == ITEM_NO_LOOT)
+        if (GameVars->no_monster_loot == 1 || it == NULL || it->type == IT_NO_LOOT)
             continue;
         /* the monster's items go in front of the treasure */
         old_treasure = TreasureItems;
@@ -191,27 +191,27 @@ void AwardExperience(int32_t experience)
             continue;
         xp = experience;
         switch ((int8_t)pl->char_class) {
-        case CLASS_CLERIC:
+        case CC_CLERIC:
             if (ABILITY(pl, AB_WIS) > 14)               /* sic: 15, not 16 */
                 xp = experience + experience / 10;
             break;
-        case CLASS_FIGHTER:
+        case CC_FIGHTER:
             if (ABILITY(pl, AB_STR) > 15)
                 xp = experience + experience / 10;
             break;
-        case CLASS_PALADIN:
+        case CC_PALADIN:
             if (ABILITY(pl, AB_STR) > 15 && ABILITY(pl, AB_WIS) > 15)
                 xp = experience + experience / 10;
             break;
-        case CLASS_RANGER:
+        case CC_RANGER:
             if (ABILITY(pl, AB_STR) > 15 && ABILITY(pl, AB_INT) > 15 && ABILITY(pl, AB_WIS) > 15)
                 xp = experience + experience / 10;
             break;
-        case CLASS_MAGE:
+        case CC_MAGE:
             if (ABILITY(pl, AB_INT) > 15)
                 xp = experience + experience / 10;
             break;
-        case CLASS_THIEF:
+        case CC_THIEF:
             if (ABILITY(pl, AB_DEX) > 15)
                 xp = experience + experience / 10;
             break;

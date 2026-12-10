@@ -15,8 +15,6 @@ extern __far char MsgGazes3[];          /* $26604 */
 extern __far char MsgReflectsIt2[];     /* $2660D */
 extern __far char MsgParalyzed[];       /* $2661A */
 
-#define PARALYZING_GAZE_AIM     0x0a    /* ChooseSpellTargetsHook: targets as for spell $0A */
-
 /* a missile from one creature to another on the combat map */
 static void gaze_missile(struct Player *from, struct Player *to)
 {
@@ -42,7 +40,7 @@ void ParalyzingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
 
     if ((uint8_t)removing)
         return;
-    ChooseSpellTargetsHook(PARALYZING_GAZE_AIM, 1, &CombatMenuAnswered);
+    ChooseSpellTargetsHook(SP_CHARM_PERSON, 1, &CombatMenuAnswered);  /* one target, as charm person */
     if (IsPartySide(pl) != FirstSpellTarget->combat_side)
         CombatMenuAnswered = 0;
     if (!CombatMenuAnswered)
@@ -60,6 +58,6 @@ void ParalyzingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
         ActionTarget = pl;
     }
     resisted = SavingThrow(ActionTarget, SAVE_VS_PETRIFY, 3) ||
-               FindEffect(ActionTarget, EF_MIND_PROTECTED, &found);
+               FindEffect(ActionTarget, EF_GAZE_IMMUNE, &found);
     ApplySpellEffect(ActionTarget, EF_HELD, 10, 12, 0, 1, resisted, MsgParalyzed);
 }

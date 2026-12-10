@@ -13,8 +13,6 @@
 #include "pod_game.h"
 #include "pod_keys.h"
 
-#define CLASS_NONE          0x11        /* HumanFormerClass: never changed class */
-#define SPELL_COUNT         127         /* spells 1..126 */
 #define MAX_SPELL_LEVEL     29          /* rows of the spell progression tables */
 #define MAX_THAC0_LEVEL     21
 #define MAX_SAVE_LEVEL      21
@@ -25,8 +23,6 @@
 #define NO_SPELLS           0xff        /* ClassSpellTable: the class casts no spells */
 
 /* Item.spell_slot[3] of a magic item: passive effect | $80 */
-#define PASSIVE_EFFECT      0x80
-#define EFFECT_CON_SAVES    6           /* adds the constitution bonus to saves */
 #define ITEM_DOUBLE_MAGE5   0x41        /* doubles the 5th level magic-user spells */
 
 
@@ -113,7 +109,7 @@ void ComputeSpellSlots(Player *pl)
         switch (cls) {
         case CL_CLERIC:
             ComputeClericSpells(pl);
-            for (spell = 1; spell < SPELL_COUNT; spell++) {
+            for (spell = 1; spell < LAST_SPELL_ID + 1; spell++) {
                 if (SpellTable[spell].spell_class == SPELLS_CLERIC &&
                     pl->spells_per_level[SLOTS(SPELLS_CLERIC, SpellTable[spell].spell_level)] != 0)
                     learn_spell(pl, spell);
@@ -125,7 +121,7 @@ void ComputeSpellSlots(Player *pl)
             for (i = 1; i <= 4; i++)
                 pl->spells_per_level[SLOTS(SPELLS_CLERIC, i)] +=
                     progression(ClassSpellTable[CL_PALADIN], level, i);
-            for (spell = 1; spell < SPELL_COUNT; spell++) {
+            for (spell = 1; spell < LAST_SPELL_ID + 1; spell++) {
                 if (SpellTable[spell].spell_class == SPELLS_CLERIC &&
                     pl->spells_per_level[SLOTS(SPELLS_CLERIC, SpellTable[spell].spell_level)] != 0)
                     learn_spell(pl, spell);
@@ -140,7 +136,7 @@ void ComputeSpellSlots(Player *pl)
                     pl->spells_per_level[SLOTS(SPELLS_MAGE, i - 4)] +=
                         progression(ClassSpellTable[CL_RANGER], level, i);
             }
-            for (spell = 1; spell < SPELL_COUNT; spell++) {
+            for (spell = 1; spell < LAST_SPELL_ID + 1; spell++) {
                 sl = SpellTable[spell].spell_level;
                 if (((SpellTable[spell].spell_class == SPELLS_DRUID &&
                       pl->spells_per_level[SLOTS(SPELLS_DRUID, sl)] != 0) ||
@@ -309,8 +305,8 @@ void ComputeSavingThrows(Player *pl)
     uint8_t *save;
 
     for (it = pl->items; it != NULL && !con_item; it = it->next) {
-        if (it->spell_slot[3] > PASSIVE_EFFECT && it->readied)
-            con_item = (it->spell_slot[3] & 0x7f) == EFFECT_CON_SAVES;
+        if (it->spell_slot[3] > EFFECT_PASSIVE && it->readied)
+            con_item = (it->spell_slot[3] & 0x7f) == POWER_CON_SAVES;
     }
     for (kind = 0; kind < SAVE_KINDS; kind++) {
         save = &pl->saving_throw[kind];
@@ -440,11 +436,11 @@ int8_t DualClassMenu(Player *pl)
 
     if (CurrentPlayer->status != STATUS_OKAY) {
         ShowMessageLine(MsgOnlyConsciousHumans, 4, 0);
-        return CLASS_NONE;
+        return NO_CLASS;
     }
-    if (!IsHuman(CurrentPlayer) || HumanFormerClass(CurrentPlayer) != CLASS_NONE) {
+    if (!IsHuman(CurrentPlayer) || HumanFormerClass(CurrentPlayer) != NO_CLASS) {
         ShowMessageLine(FmtDualClassName, 4, 0, pl->name, MsgDualClassNotQualified);
-        return CLASS_NONE;
+        return NO_CLASS;
     }
 
     /* the menu: a title line, then the classes he qualifies for */
@@ -469,7 +465,7 @@ int8_t DualClassMenu(Player *pl)
     if (DualClassEntries == 1) {
         ShowMessageLine(FmtDualClassName2, 4, 6, pl->name, MsgDualClassNotQualified2);
         MenuFree(&DualClassMenuList);
-        return CLASS_NONE;
+        return NO_CLASS;
     }
 
     DualClassLine = DualClassMenuList;
@@ -483,7 +479,7 @@ int8_t DualClassMenu(Player *pl)
                                    &DualClassRedraw, &DualClassEntries,
                                    &DualClassLine);
         if ((SpecialChoiceFlag && DualClassChoice == KEY_ESC) || DualClassChoice == 1)
-            return CLASS_NONE;
+            return NO_CLASS;
         if (DualClassChoice == 0)
             break;
     }

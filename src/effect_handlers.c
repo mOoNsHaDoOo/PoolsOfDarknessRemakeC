@@ -104,7 +104,7 @@ void EffectFireTouch(struct Player *pl, struct Effect *ef, int16_t removing)
     DamageType = DMG_FIRE | DMG_MAGIC;
     saved = SavingThrow(target, SAVE_VS_SPELL, 0);
     damage = RollDamageDice(2, 6);
-    DamagePlayer(target, damage, DAMAGE_HALF_ON_SAVE, saved);
+    DamagePlayer(target, damage, SAVE_HALVES, saved);
 }
 
 /*

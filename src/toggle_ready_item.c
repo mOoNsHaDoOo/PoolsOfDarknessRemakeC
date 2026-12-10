@@ -26,19 +26,7 @@ extern __far char MsgThiefLevelTooLow[]; /* $32365, never shown */
 /* Item.spell_slot[3] of a magic item: effect, bit 7 while readied only */
 #define EFFECT_MASK      0x7f
 
-/* powers of the readied items (Item.spell_slot[3] & EFFECT_MASK) */
-#define POWER_EFFECT        0   /* an effect handler (spell_slot[2]) */
-#define POWER_WIZARDRY      1   /* doubles the 5th level magic-user spells */
-#define POWER_STAT_3        3   /* the stats are computed again */
-#define POWER_STAT_5        5
-#define POWER_HAMMER        9   /* put away: the spiritual hammer goes */
-
-#define EF_SPIRITUAL_HAMMER 0x17
 #define MAGE_LEVEL_5        SLOTS(SPELLS_MAGE, 5)
-
-/* item types with a slot of their own */
-#define TYPE_BOLTS2     0x4a
-#define SLOT_RING_2     10
 
 /* why an item cannot be readied */
 enum { READY_OK, READY_WRONG_CLASS, READY_SLOT_USED, READY_HANDS_FULL };
@@ -86,15 +74,15 @@ void ApplyItemSpecial(struct Item *item, int16_t readying)
             }
         }
         break;
-    case POWER_STAT_3:
+    case POWER_STR_18_100:
         RecomputeStat(pl, 0);
         break;
-    case POWER_STAT_5:
+    case POWER_STR_GIANT:
         RecomputeStat(pl, 0);
         break;
     case POWER_HAMMER:
         if (!(int8_t)readying)
-            RemoveEffect(pl, EF_SPIRITUAL_HAMMER, NULL);
+            RemoveEffect(pl, EF_CARRIES_SPIRITUAL_HAMMER, NULL);
         break;
     }
 }
@@ -127,19 +115,19 @@ void ToggleReadyItem(struct Item *item)
     if ((int16_t)(pl->hands_used + ItemTypes[item->type].hands) > 2)
         why = READY_HANDS_FULL;
     slot = ItemTypes[item->type].slot;
-    if ((uint8_t)slot < SLOT_RING) {
+    if ((uint8_t)slot < RD_RING1) {
         if (pl->readied[slot] != NULL)
             why = READY_SLOT_USED;
-    } else if (slot == SLOT_RING) {
+    } else if (slot == RD_RING1) {
         /* the second ring finger */
-        if (pl->readied[SLOT_RING_2] != NULL)
+        if (pl->readied[RD_RING2] != NULL)
             why = READY_SLOT_USED;
     }
-    if (item->type == TYPE_ARROWS && pl->readied[RD_ARROWS] != NULL) {
+    if (item->type == IT_ARROWS && pl->readied[RD_ARROWS] != NULL) {
         why = READY_SLOT_USED;
         slot = RD_ARROWS;
     }
-    if ((item->type == TYPE_BOLTS || item->type == TYPE_BOLTS2) && pl->readied[RD_BOLTS] != NULL) {
+    if ((item->type == IT_BOLTS || item->type == IT_BOLTS2) && pl->readied[RD_BOLTS] != NULL) {
         why = READY_SLOT_USED;
         slot = RD_BOLTS;
     }

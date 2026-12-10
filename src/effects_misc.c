@@ -33,10 +33,7 @@ extern __far char FmtIsSilenced[];      /* $243F6 "is <effect name>" */
 #define CHARM_NEW_SIDE      0x80
 
 #define AC_SHIELD_SPELL     0x39        /* encoded armour class of the shield spell */
-#define SPELL_MAGIC_MISSILE 0x0f
 
-/* effect types used here */
-#define EF_SLOW_POISON_DAMAGE  0x1a
 
 /*
  * DispellingEvilEffect   [$240e0]
@@ -168,12 +165,13 @@ void EmptyEffectHandler(void)
 /*
  * SlowPoisonEffect   [$2428c]
  * When slow poison runs out (the handler is called on removal) it comes
- * back as another effect for 10 more turns, and the poison takes one hit
- * point (not the last one).
+ * back as another effect for 10 more turns (type $1A, the one of the
+ * dwarves' +1 to hit, reused by the original), and the poison takes one
+ * hit point (not the last one).
  */
 void SlowPoisonEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 {
-    if (AddEffectUnlessSuppressed(pl, EF_SLOW_POISON_DAMAGE, ef->param, 10) && pl->hp > 1) {
+    if (AddEffectUnlessSuppressed(pl, EF_DWARF_TO_HIT, ef->param, 10) && pl->hp > 1) {
         DamageType = 0;
         DamagePlayer(pl, 1, 0, 0);
         if (GameMode != GM_COMBAT)
@@ -199,7 +197,7 @@ void ShieldEffect(struct Player *pl, struct Effect *ef, int16_t removing)
         if (pl->armor_class < AC_SHIELD_SPELL)
             pl->armor_class = AC_SHIELD_SPELL;
         SaveRollValue++;
-        if (CastingSpell == SPELL_MAGIC_MISSILE)
+        if (CastingSpell == SP_MAGIC_MISSILE)
             DamageAmount = 0;
     }
 }

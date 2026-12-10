@@ -13,12 +13,10 @@
 extern __far char MsgGainsAnItem[];     /* $245E2 */
 
 /* the hammer: item type 6 (hammer) whose last name word is "spiritual" */
-#define ITEM_HAMMER        6
+#define IT_HAMMER          6
 #define NAME_HAMMER        6
 #define NAME_SPIRITUAL     0x79
 #define HAMMER_BONUS       1
-#define EF_HAMMER_ITEM     0x17     /* item effect: spiritual hammer */
-#define ITEM_EFFECT_PASSIVE 0x80
 
 
 /*
@@ -34,7 +32,7 @@ void SpiritualHammerEffect(struct Player *pl, struct Effect *ef, int16_t removin
     int8_t found = 0;
 
     for (it = pl->items; it != NULL && !found; ) {
-        if (it->type == ITEM_HAMMER && it->name_word[2] == NAME_SPIRITUAL)
+        if (it->type == IT_HAMMER && it->name_word[2] == NAME_SPIRITUAL)
             found = 1;
         else
             it = it->next;
@@ -45,12 +43,12 @@ void SpiritualHammerEffect(struct Player *pl, struct Effect *ef, int16_t removin
     if (!(uint8_t)removing && !found && pl->item_count < MAX_ITEMS) {
         PoolAlloc(&it, ITEM_SIZE, &ItemPool);
         ClearMem(it, ITEM_SIZE);
-        it->type = ITEM_HAMMER;
+        it->type = IT_HAMMER;
         it->name_word[1] = NAME_HAMMER;
         it->name_word[2] = NAME_SPIRITUAL;
         it->bonus = HAMMER_BONUS;
-        it->spell_slot[2] = EF_HAMMER_ITEM;
-        it->spell_slot[3] = ITEM_EFFECT_PASSIVE;
+        it->spell_slot[2] = EF_CARRIES_SPIRITUAL_HAMMER;
+        it->spell_slot[3] = EFFECT_PASSIVE;
         GiveItemCopy(pl, it);
         PoolFree(it, ITEM_SIZE, &ItemPool);
 
@@ -58,7 +56,7 @@ void SpiritualHammerEffect(struct Player *pl, struct Effect *ef, int16_t removin
         it = pl->items;
         found = 0;
         while (it != NULL && !found) {
-            if (it->name_word[2] == NAME_SPIRITUAL && it->type == ITEM_HAMMER)
+            if (it->name_word[2] == NAME_SPIRITUAL && it->type == IT_HAMMER)
                 found = 1;
             else
                 it = it->next;

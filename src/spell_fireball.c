@@ -6,9 +6,8 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-#define SPELL_FIREBALL_ITEM  0x85   /* fireball of an item: (1d3 * 2 + 1)d6 */
-#define SPELL_FIREBALL_73    0x73   /* the fireball that adds its dice to the damage */
 #define EVENT_SPELL_EFFECT   0x12   /* TriggerEvent: a spell effect was added */
 
 
@@ -27,7 +26,7 @@ void SpellFireball(void)
     uint8_t i;
 
     AreaSpell = 1;
-    if (CastingSpell == SPELL_FIREBALL_ITEM)
+    if (CastingSpell == SP_NECKLACE_OF_MISSILES)
         dice = (uint8_t)(RollDice(1, 3) * 2 + 1);
     else
         dice = (uint8_t)SpellCasterLevel(CastingSpell, 0);
@@ -38,7 +37,7 @@ void SpellFireball(void)
         SpellTargetCount = AreaCount;
     }
     CenterView(TargetX, TargetY, 0, 8);
-    extra = (CastingSpell == SPELL_FIREBALL_73) ? dice : 0;
+    extra = (CastingSpell == SP_DELAYED_BLAST_FIREBALL) ? dice : 0;
     ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(dice, 6) + extra, 9,
                         NoMsgFireball);
 }

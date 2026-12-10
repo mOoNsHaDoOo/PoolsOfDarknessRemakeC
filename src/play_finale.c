@@ -16,7 +16,6 @@ extern __far char NameFinal[];          /* $2FA58 */
 /* operands of the current command (index 1..) */
 
 
-#define MEMORIZED_LAST   0x8c           /* last index of Player.memorized */
 #define NOT_FOUND        0xff
 
 /* native routines of the CALL command */
@@ -71,7 +70,7 @@ void EclSpell(void)
             do {
                 if (pl->memorized[slot] == spell)
                     found = 1;
-                else if (slot < MEMORIZED_LAST)
+                else if (slot < MEMORIZED_SIZE - 1)
                     slot++;
                 else
                     last_slot = 1;

@@ -20,8 +20,6 @@
 /* messages of this module (code hunk) */
 extern __far char MsgScrollsDropped2[];  /* $35FC6 */
 
-#define ITEM_SCROLL_MAGE 0x27   /* scroll of magic-user spells */
-#define ITEM_SCROLL_CLERIC 0x28
 #define IMPORT_RECORD    0x154  /* character record of the earlier games */
 
 /* name words of an imported scroll: "scroll of 1/2/3 spells" */
@@ -33,9 +31,8 @@ extern __far char MsgScrollsDropped2[];  /* $35FC6 */
 #define WORD_CLERIC      0x26
 
 /* items of the earlier games that this one handles differently */
-#define TYPE_SPECIAL_48  0x48
-#define EFFECT_83        0x83   /* put away: the stats are computed again */
-#define TYPE_2D          0x2d
+#define IT_SPECIAL_48    0x48
+#define IT_2D            0x2d
 #define BONUS_TOO_HIGH   6
 #define BONUS_ALLOWED    2
 
@@ -48,16 +45,16 @@ static int8_t read_item(int16_t file, struct Item *it)
 static void convert_scroll(struct Item *scroll)
 {
     if ((int8_t)SpellTable[scroll->spell_slot[1] & 0x7f].spell_class >= 2)
-        scroll->type = ITEM_SCROLL_MAGE;
+        scroll->type = IT_SCROLL_MAGE;
     else
-        scroll->type = ITEM_SCROLL_CLERIC;
+        scroll->type = IT_SCROLL_CLERIC;
     scroll->name_word[0] = WORD_ONE_SPELL;
     if (scroll->spell_slot[2])
         scroll->name_word[0] = WORD_TWO_SPELLS;
     if (scroll->spell_slot[3])
         scroll->name_word[0] = WORD_THREE_SPELLS;
     scroll->name_word[1] = WORD_SCROLL;
-    scroll->name_word[2] = scroll->type == ITEM_SCROLL_MAGE ? WORD_MAGE : WORD_CLERIC;
+    scroll->name_word[2] = scroll->type == IT_SCROLL_MAGE ? WORD_MAGE : WORD_CLERIC;
 }
 
 /*
@@ -129,7 +126,7 @@ int8_t ReadImportCharacter(int16_t file)
         }
         if (it->next == NULL)
             last = 1;
-        if (it->type == ITEM_CONTAINER) {
+        if (it->type == IT_BUNDLE) {
             scroll = it;
             error = 0;                  /* (sic: a failed read is forgotten) */
             if ((int16_t)(CountPartyContainerItems() + it->quantity + scrolls_read) >
@@ -194,11 +191,11 @@ int8_t ReadImportCharacter(int16_t file)
         ShowMessageLine(MsgScrollsDropped2, 4, 0);
     if (!error) {
         for (it = LoadTarget->items; it != NULL; it = it->next) {
-            if (it->type == TYPE_SPECIAL_48 && it->spell_slot[3] == EFFECT_83) {
+            if (it->type == IT_SPECIAL_48 && it->spell_slot[3] == (EFFECT_PASSIVE | POWER_STR_18_100)) {
                 fix_stats = 1;
                 it->readied = 0;
             }
-            if (it->type == TYPE_2D && it->bonus == BONUS_TOO_HIGH)
+            if (it->type == IT_2D && it->bonus == BONUS_TOO_HIGH)
                 it->bonus = BONUS_ALLOWED;
         }
         if (fix_stats)

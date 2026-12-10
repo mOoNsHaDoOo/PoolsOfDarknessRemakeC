@@ -694,7 +694,7 @@ struct TextLine {
 #define AB_CON           4   /* constitution */
 #define AB_CHA           5   /* charisma */
 #define CL_CLERIC        0   /* Player.level[]: cleric */
-#define CL_KNIGHT        1   /* (unused in PoD) */
+#define CL_KNIGHT        1   /* knight (ClassNames): a warrior class no PoD character can take */
 #define CL_FIGHTER       2   /* fighter */
 #define CL_PALADIN       3   /* paladin */
 #define CL_RANGER        4   /* ranger */

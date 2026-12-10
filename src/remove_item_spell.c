@@ -24,8 +24,8 @@ int8_t ItemHoldsSpells(struct Item *it)
 {
     if (it == NULL)
         return 0;
-    return (int8_t)(it->type == ITEM_SCROLL || it->type == ITEM_SCROLL2 ||
-                  it->type == ITEM_CONTAINER);
+    return (int8_t)(it->type == IT_SCROLL_MAGE || it->type == IT_SCROLL_CLERIC ||
+                  it->type == IT_BUNDLE);
 }
 
 /*
@@ -43,7 +43,7 @@ void RemoveItemSpell(struct Player *owner, struct Item *item, int16_t spell)
     uint8_t slot, found_slot = 0;
     int8_t found;
 
-    if (item->type != ITEM_CONTAINER) {
+    if (item->type != IT_BUNDLE) {
         for (slot = 1; slot <= 3; slot++) {
             if ((item->spell_slot[slot] & SPELL_ID_MASK) == (uint8_t)spell)
                 found_slot = slot;          /* the last one holding it */

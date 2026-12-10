@@ -6,6 +6,9 @@
 #ifndef POD_ITEM_STATS_H
 #define POD_ITEM_STATS_H
 
+/* parts of the armour class summed by RecalcStats (ApplyItemProtection) */
+enum { ACP_DEXTERITY, ACP_SHIELD, ACP_MAGIC, ACP_RING, ACP_BRACERS, ACP_ARMOR, AC_PARTS };
+
 void SetExploreFrameFlag(int16_t flag);
 void ApplyWeaponStats(struct Player *pl);
 void ApplyArmorMovement(struct Player *pl, struct Item *it);

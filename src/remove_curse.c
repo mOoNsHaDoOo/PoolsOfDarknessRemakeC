@@ -6,10 +6,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
-
-#define EF_CURSE_2B        0x2b     /* effect $2B, removed first */
-#define EF_ITEM_PASSIVE    0x7f     /* handler call: the passive effect of an item */
-#define SLOT_PASSIVE_BIT   0x80     /* Item.spell_slot[3]: the effect works while readied */
+#include "pod_game.h"
 
 
 extern __far char MsgUncursed[];        /* $41926 */
@@ -27,7 +24,7 @@ void RemoveCurse(void)
     int8_t found;
     int8_t ability;
 
-    if (CureEffect(FirstSpellTarget, EF_CURSE_2B)) {
+    if (CureEffect(FirstSpellTarget, EF_STRENGTH_DRAIN)) {     /* a strength drain goes first */
         ShowCombatHit(FirstSpellTarget, 1, MsgUncursed);
         return;
     }
@@ -37,10 +34,10 @@ void RemoveCurse(void)
             continue;
         found = 1;
         it->readied = 0;
-        if (it->spell_slot[3] & SLOT_PASSIVE_BIT) {
+        if (it->spell_slot[3] & EFFECT_PASSIVE) {
             EffectHandlersDisabled = 1;
             /* the passive handler gets the item in place of an effect */
-            CallEffectHandler(EF_ITEM_PASSIVE, FirstSpellTarget, (struct Effect *)it, 1);
+            CallEffectHandler(EF_ITEM_POWER, FirstSpellTarget, (struct Effect *)it, 1);
             for (ability = AB_STR; ability <= AB_CHA; ability++)
                 RecomputeStat(FirstSpellTarget, ability);
         }

@@ -8,7 +8,7 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define DAMAGE_DISINTEGRATE  0x48     /* DamageType */
+#define DMG_DISINTEGRATE  (DMG_DEATH | DMG_MAGIC)  /* DamageType */
 
 
 extern __far char MsgDisintegrates[];    /* $43534 */
@@ -23,7 +23,7 @@ void SpellDisintegrate(void)
 {
     struct Player *target;
 
-    DamageType = DAMAGE_DISINTEGRATE;
+    DamageType = DMG_DISINTEGRATE;
     target = FirstSpellTarget;
     DamageAmount = 0xff;
     TriggerEvent(9, &target);

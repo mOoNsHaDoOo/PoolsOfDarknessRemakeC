@@ -8,8 +8,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define CF2_CHARMABLE    0x02     /* Player.creature_flags2: can be charmed */
-
 
 extern __far char MsgCharmUnaffected2[];  /* $43B1E */
 extern __far char MsgIsCharmed2[];        /* $43B2C */
@@ -41,7 +39,7 @@ void SpellMassCharm(void)
         target = SpellTargets[i];
         if (target == NULL)
             continue;
-        if (!(target->creature_flags2 & CF2_CHARMABLE) || target->combat_size > 1 ||
+        if (!(target->creature_flags2 & CREATURE2_PERSON) || target->combat_size > 1 ||
             target->combat_side == CurrentPlayer->combat_side) {
             PlayerMessage(target, MsgCharmUnaffected2, 10, 1);
             continue;

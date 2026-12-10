@@ -63,7 +63,7 @@ void UseItemInCombat(struct Item *item, uint8_t *done)
     SpellFromItem = 0;
     if (ItemHoldsSpells(item)) {
         ScrollBeingRead = item;
-        if (ScrollBeingRead->type == ITEM_CONTAINER)
+        if (ScrollBeingRead->type == IT_BUNDLE)
             spell = ChooseSpell(LIST_BUNDLE, 1, &cursor, &has_spells);
         else
             spell = ChooseSpell(LIST_SCROLL, 1, &cursor, &has_spells);

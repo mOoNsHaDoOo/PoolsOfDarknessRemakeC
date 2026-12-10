@@ -30,12 +30,6 @@ extern __far char MsgRegainsSight[];     /* $12363 */
  * known_spells[(n-1) / 8] */
 #define KNOWS(pl, n)  ((pl)->known_spells[((n) - 1) / 8] & BitMasks[((n) - 1) % 8])
 
-/* spells counted by CountHealingSpells (numbers of SpellNames) */
-#define SP_NEUTRALIZE_POISON    67
-#define SP_RAISE_DEAD           75
-#define SP_REMOVE_CURSE_MAGE    89
-#define SP_RESURRECTION        105
-
 #define CON(pl)  ((pl)->ability[AB_CON].current)
 
 enum { ALT_ORDER, ALT_DROP, ALT_SPEED, ALT_ICON, ALT_LEVEL, ALT_EXIT };
@@ -400,8 +394,8 @@ void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_d
         healed = 0;
         while (CountDrainedLevels(pl) != 0 && *restoration != 0) {
             FirstSpellTarget = pl;
-            CastingSpell = SPELL_RESTORATION;
-            SpellHandlers[SPELL_RESTORATION]();
+            CastingSpell = SP_RESTORATION;
+            SpellHandlers[SP_RESTORATION]();
             restoration--;                      /* sic: the pointer */
         }
         if (*heal != 0 && FindEffect(pl, EF_MENTALLY_ENFEEBLED, &found)) {

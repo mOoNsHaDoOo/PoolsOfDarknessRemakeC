@@ -34,7 +34,6 @@ extern char *TextNoWitness;               /* $737EE nobody alive saw it */
 extern char *TextWitnessWeeps;            /* $737F2 after the name of the one witness */
 extern char *TextMournersSearch;          /* $737F6 several witnesses: before the name */
 extern char *TextMournersBody;            /* $737FA several witnesses: after the name */
-#define STATUS_OLD_AGE   8      /* KnockOut: dead of old age */
 #define FIRST_COMBAT_ICON 0x94  /* icons $94-$98 loaded for the combat */
 #define LAST_COMBAT_ICON  0x98
 
@@ -135,7 +134,7 @@ void CheckOldAge(void)
             strcpy(pronoun, TextShe);
         show_box(0xf, FormatText(FmtTwoStrings2, pronoun, TextLastBreath));
         clear_box();
-        KnockOut(pl, STATUS_OLD_AGE, TextDiesFromAge);
+        KnockOut(pl, STATUS_GONE, TextDiesFromAge);
 
         witnesses = 0;
         for (other = PartyList; other != NULL; other = other->next) {

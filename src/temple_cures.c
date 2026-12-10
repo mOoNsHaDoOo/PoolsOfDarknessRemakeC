@@ -10,8 +10,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define SPELL_RAISE_DEAD    0x4b
-
 extern char *TempleCannotRaiseText;     /* $7345A not a race that can be raised */
 extern char *TempleGoneText;            /* $7345E the character is gone for good */
 extern char *TempleNotDeadText;         /* $73462 the character is not dead */
@@ -85,8 +83,8 @@ void TempleRaiseDead(void)
     }
     if (go_on == 1 && dead && !bad_race && !gone) {
         FirstSpellTarget = pl;
-        CastingSpell = SPELL_RAISE_DEAD;
-        SpellHandlers[SPELL_RAISE_DEAD]();
+        CastingSpell = SP_RAISE_DEAD;
+        SpellHandlers[SP_RAISE_DEAD]();
     }
 }
 

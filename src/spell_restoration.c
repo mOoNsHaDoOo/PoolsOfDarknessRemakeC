@@ -8,8 +8,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define CREATURE2_UNDESTROYABLE 0x08 /* Player.creature_flags2 */
-
 extern void (*AttackHandler)(Player *attacker, Player *target, int16_t flag); /* $77894 */
 
 /* ExperienceForLevel takes a character, a level and a class */
@@ -106,7 +104,7 @@ void SpellDestruction(void)
     DamageType = 0x48;
     DamageAmount = 0xff;
     TriggerEvent(EVENT_ATTACKED, &target);
-    if (!(target->creature_flags2 & CREATURE2_UNDESTROYABLE) && DamageAmount != 0)
+    if (!(target->creature_flags2 & CREATURE2_NO_DEATH) && DamageAmount != 0)
         KnockOut(target, STATUS_GONE, MsgIsDestroyed2);
     else
         PlayerMessage(target, MsgDestroyUnaffected, 10, 1);

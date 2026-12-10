@@ -16,6 +16,7 @@
 #include "pod_vars.h"
 #include "inventory_vars.h"
 #include "pod_keys.h"
+#include "pod_game.h"
 
 /* the program's table of text pointers (DATA $73252-$735AA): the entries
  * without a name of their own are reached from EmptyTextPtr ($7347A) */
@@ -33,7 +34,6 @@ extern __far char MsgInsertSaveDisk[];   /* $351CC */
 extern __far char SaveDiskMenuText[];    /* $351E2 */
 
 #define DOUBLE_CLICK_TICKS 0x30
-#define CL_COUNT         7
 #define ORIGIN           8000       /* see above */
 
 /* the next entry of a list (after the one asked last) */
@@ -121,7 +121,7 @@ int8_t MaxPossibleHitPoints(struct Player *pl)
     int16_t dice_hp = 0;           /* hit points of the hit dice */
     uint8_t result;
 
-    for (cls = 0; cls < CL_COUNT; cls++) {
+    for (cls = 0; cls < CLASS_COUNT; cls++) {
         if (!((pl->level[cls] != 0 && pl->level[cls] > pl->dual_class_level) ||
               pl->level_former[cls] != 0))
             continue;
@@ -200,7 +200,7 @@ void AdjustLevelHitPoints(struct Player *pl, int16_t class_mask, int16_t classes
     uint8_t dice, roll, roll2;
     uint8_t wounds, total, most;
 
-    for (cls = 0; cls < CL_COUNT; cls++) {
+    for (cls = 0; cls < CLASS_COUNT; cls++) {
         if (pl->level[cls] == 0 || (ClassMasks[cls] & (uint8_t)class_mask) <= 0)
             continue;
         if (pl->level[cls] < MaxHitDiceLevels[cls]) {

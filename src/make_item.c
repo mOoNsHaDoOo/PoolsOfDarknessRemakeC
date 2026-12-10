@@ -13,9 +13,6 @@
 
 extern __far char MsgIsBandaged[];       /* $2B2DE */
 
-/* ItemType.weapon_flags */
-#define WF_MISSILE       0x08           /* shoots ammunition */
-#define WF_NO_AMMO       0x0a           /* missile weapon that needs no ammunition */
 
 /*
  * HasRangedWeapon   [$2b0b0]
@@ -60,7 +57,7 @@ int8_t GetAmmunition(struct Player *pl, struct Item **ammo)
         flags = ItemTypes[weapon->type].weapon_flags;
         if (flags & WF_THROWN)
             *ammo = weapon;
-        if (flags & WF_MISSILE) {
+        if (flags & WF_LAUNCHER) {
             if (flags & WF_USES_ARROWS)
                 *ammo = pl->readied[RD_ARROWS];
             if (flags & WF_USES_BOLTS)

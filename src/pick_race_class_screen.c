@@ -51,7 +51,6 @@ extern __far char CreationExitText[];         /* $1FC95 */
 #define LEFT_COLUMN      0x1f46
 #define CLASS_COLUMN     0x1f86
 
-#define CC_FIGHTER       2
 
 /* one radio button with the text colour of the editor */
 #define RADIO(x, y, label)  G_RADIO, (x), (y), (label), G_COLOUR, EditorTextColour

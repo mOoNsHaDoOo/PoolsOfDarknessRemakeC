@@ -163,7 +163,7 @@ int8_t AskLoseScrollSpells(struct Item *item)
     } else if (SCROLL_MARKED(item)) {
         if (ask_lose(MsgScribeFromScroll, MsgOkToLoseIt))
             allowed = 1;
-    } else if (item->type == ITEM_CONTAINER) {
+    } else if (item->type == IT_BUNDLE) {
         inside = item;
         allowed = 0;
         for (;;) {

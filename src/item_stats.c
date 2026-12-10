@@ -27,23 +27,9 @@ extern __far char MsgWordSpace1[];       /* $28CB4 after a word (singular) */
 extern __far char MsgPluralSpace[];      /* $28CB6 "s" and a space */
 extern __far char MsgWordSpace2[];       /* $28CB9 after a word (no plural) */
 
-/* ItemType.weapon_flags */
-#define WF_DEX_TO_HIT       0x02    /* missile: dexterity bonus to hit */
-
-/* ItemType.slot values used here */
-#define SLOT_ARMOR          2
-#define SLOT_BRACERS        7
-
 /* ItemType.armor_class: bit 7 the item protects, bits 0-6 its armour value */
 #define AC_PROTECTS         0x80
 #define AC_VALUE_MASK       0x7f
-
-/* indexes of the armour class parts summed by RecalcStats */
-#define ACP_SHIELD          1
-#define ACP_MAGIC           2
-#define ACP_RING            3
-#define ACP_BRACERS         4
-#define ACP_ARMOR           5
 
 /*
  * SetExploreFrameFlag   [$28748]
@@ -102,7 +88,7 @@ void ApplyWeaponStats(struct Player *pl)
  */
 void ApplyArmorMovement(struct Player *pl, struct Item *it)
 {
-    if (ItemTypes[it->type].slot != SLOT_ARMOR)
+    if (ItemTypes[it->type].slot != RD_ARMOR)
         return;
     if (it->weight >= 400)
         pl->movement = 6;
@@ -131,13 +117,13 @@ void ApplyItemProtection(struct Player *pl, struct Item *it, int8_t *ac, int8_t 
         return;
     value &= AC_VALUE_MASK;
     slot = ItemTypes[it->type].slot;
-    if (slot == SLOT_SHIELD) {
+    if (slot == RD_SHIELD) {
         ac[ACP_SHIELD] = (int8_t)(value + it->bonus);
     } else if (value == 0) {
-        if (slot == SLOT_RING) {
+        if (slot == RD_RING1) {
             if (it->bonus > ac[ACP_RING])
                 ac[ACP_RING] = it->bonus;
-        } else if (slot == SLOT_BRACERS) {
+        } else if (slot == RD_BRACERS) {
             ac[ACP_BRACERS] = it->bonus;
         } else {
             ac[ACP_MAGIC] += it->bonus;
@@ -145,7 +131,7 @@ void ApplyItemProtection(struct Player *pl, struct Item *it, int8_t *ac, int8_t 
         pl->save_bonus += it->save_bonus;
     } else if ((int16_t)(value + it->bonus) > ac[ACP_ARMOR]) {
         ac[ACP_ARMOR] = (int8_t)(value + it->bonus);
-        if (it->bonus > 0 && slot == SLOT_ARMOR)
+        if (it->bonus > 0 && slot == RD_ARMOR)
             *magic_armor = 1;
     }
 }
@@ -213,7 +199,7 @@ void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_
     if (magic_seen && (it->bonus > 0 || it->save_bonus > 0 || it->cursed))
         StrCat(it->name, MsgMagicMark);
 
-    if (it->quantity > 0 && it->type != ITEM_CONTAINER) {
+    if (it->quantity > 0 && it->type != IT_BUNDLE) {
         StrCat(it->name, ByteToText(it->quantity));
         StrCat(it->name, MsgQuantitySpace);
     }
@@ -229,7 +215,7 @@ void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_
     for (n = 3; n >= 1; n--) {
         if (!((known >> (n - 1)) & 1))
             continue;
-        if (it->type == ITEM_CONTAINER && n == 2) {
+        if (it->type == IT_BUNDLE && n == 2) {
             strcpy(count, FormatText(FmtItemCount, (uint16_t)it->quantity));
             strcpy(it->name, FormatText(FmtItemWord1, it->name, count));
         } else {
@@ -240,7 +226,7 @@ void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_
             StrCat(it->name, MsgWordSpace1);
         } else if ((1 << (n - 1)) == known ||
                    (n == 1 && known > 4) ||
-                   (n == 1 && it->type == ITEM_CONTAINER) ||
+                   (n == 1 && it->type == IT_BUNDLE) ||
                    (n == 2 && !IsOdd(known)) ||
                    (n == 3 && (it->type == 0x37 || it->type == 0x1e || it->type == 5 ||
                                it->type == 7 || it->type == 0xc) &&

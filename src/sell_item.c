@@ -44,8 +44,8 @@ void SellItem(struct Item *item)
 
     if (item->value > 0)
         price = item->value >> 1;
-    if (item->quantity > 1 && item->type != ITEM_CONTAINER) {
-        if (item->type == TYPE_ARROWS || item->type == TYPE_BOLTS)
+    if (item->quantity > 1 && item->type != IT_BUNDLE) {
+        if (item->type == IT_ARROWS || item->type == IT_BOLTS)
             price = (uint16_t)(item->quantity * price) / 20;
         else
             price = item->quantity * price;
@@ -56,7 +56,7 @@ void SellItem(struct Item *item)
     if (price > 0) {
         show_box(FormatText(FmtIllGiveYou, price, item));
         strcpy(question, MsgWillYouSell);
-        if (item->quantity < 2 || item->type == ITEM_CONTAINER)
+        if (item->quantity < 2 || item->type == IT_BUNDLE)
             strcpy(question, FormatText(FmtSellIt, question));
         else
             strcpy(question, FormatText(FmtSellThem, question));

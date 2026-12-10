@@ -12,15 +12,6 @@
 #include "pod_game.h"
 #include "inventory_vars.h"
 
-/* handlers of the monsters' special attacks, by effect type ($77700) */
-#define EF_BREATH_FIRE       0x53
-#define EF_BREATH_FIRE2      0x54
-#define EF_BREATH_COLD       0x55
-#define EF_BREATH_POISON     0x5a
-#define EF_BREATH_LIGHTNING  0x5b
-#define EF_BREATH_ACID       0x60
-#define EF_GAZE              0x7c
-
 extern void SpellSleep(void);            /* $40AFE, assembler */
 
 /* menus of spells (built by AddSpellMenuEntry) */

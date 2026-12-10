@@ -29,20 +29,9 @@ extern __far char MsgPossessive[];       /* $29D7B the possessive after a name *
 extern __far char MsgFullyHealed[];      /* $2A830 */
 extern __far char MsgPartiallyHealed[];  /* $2A840 */
 
-/* Player.readied slots */
-#define RD_BRACERS       7
-#define RD_RING1         9
-#define RD_RING2         10
 
-#define IT_ARROWS        0x1e
-#define IT_BOLTS         0x0c
-#define IT_BOLTS2        0x4a
 #define IT_SPECIAL_BRACERS 0x3a      /* keep their protection with magic armour */
 
-/* parts of the armour class (see ApplyItemProtection) */
-enum { ACP_DEXTERITY, ACP_SHIELD, ACP_MAGIC, ACP_RING, ACP_BRACERS, ACP_ARMOR, AC_PARTS };
-
-#define SPELL_CAST       0x80        /* Player.memorized: spell used, to memorize again */
 
 #define VIEW_CELLS       0x12        /* last third-of-cell column/row of the view */
 
@@ -137,7 +126,7 @@ void RecalcStats(struct Player *pl)
         ReadiedWeight += weight;
         slot = ItemTypes[it->type].slot;
         if (slot < 10) {
-            if (slot == SLOT_RING) {
+            if (slot == RD_RING1) {
                 if (pl->readied[RD_RING1] == NULL)
                     pl->readied[RD_RING1] = it;
                 else if (pl->readied[RD_RING2] == NULL)
@@ -421,7 +410,7 @@ void MarkSpellCast(struct Player *pl, int16_t spell)
 
     for (i = 0; i < MEMORIZED_SIZE; i++) {
         if (pl->memorized[i] == (uint8_t)spell) {
-            pl->memorized[i] = (uint8_t)spell | SPELL_CAST;
+            pl->memorized[i] = (uint8_t)spell | SPELL_SELECTED;
             return;
         }
     }
@@ -437,7 +426,7 @@ void DestroyItem(struct Player *owner, struct Item *it)
 {
     struct Item *prev;
 
-    if (it->type == ITEM_CONTAINER) {
+    if (it->type == IT_BUNDLE) {
         while (it->contents != NULL) {
             prev = it->contents;
             it->contents = prev->contents;

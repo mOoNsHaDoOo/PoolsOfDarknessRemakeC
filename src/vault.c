@@ -13,7 +13,6 @@
 #include "pod_keys.h"
 #include "pod_game.h"
 
-#define ITEM_RECORD      0x14   /* bytes of an item saved in the vault: from Item.type */
 #define VAULT_ITEMS      200    /* item records in the vault file (padded) */
 #define MONEY_SIZE       12     /* bytes of the money left in the vault */
 #define VAULT_FILE_SLOT  'T'    /* VaultSlot: the vault file */
@@ -69,7 +68,7 @@ void FreeVaultItems(void)
 
     ClearMem(PooledMoney, MONEY_SIZE);
     for (FreeingItem = TreasureItems; FreeingItem != NULL; ) {
-        if (FreeingItem->type == ITEM_CONTAINER) {
+        if (FreeingItem->type == IT_BUNDLE) {
             inner = FreeingItem->contents;
             for (LoopCounter = 1; LoopCounter <= (int16_t)FreeingItem->quantity; LoopCounter++) {
                 if (inner != NULL) {
@@ -105,7 +104,7 @@ int16_t VaultItemCount(void)
 /*
  * WriteVault   [$4da5e]
  * Writes the vault to an open file: the money, a header, the items
- * (ITEM_RECORD bytes each, the contents of a container after it), blank
+ * (ITEM_DISK_SIZE bytes each, the contents of a container after it), blank
  * records up to VAULT_ITEMS.  Empties the vault in memory and returns 1,
  * or 0 when a write fails.
  */
@@ -125,22 +124,22 @@ int32_t WriteVault(int16_t file)
     if (FileWrite(file, &header, sizeof(header)) != sizeof(header))
         return 0;
     for (item = TreasureItems; item != NULL; item = item->next) {
-        if (FileWrite(file, &item->type, ITEM_RECORD) != ITEM_RECORD)
+        if (FileWrite(file, &item->type, ITEM_DISK_SIZE) != ITEM_DISK_SIZE)
             return 0;
         written++;
-        if (item->type == ITEM_CONTAINER) {
+        if (item->type == IT_BUNDLE) {
             inner = item;
             for (LoopCounter = 1; LoopCounter <= (int16_t)item->quantity; LoopCounter++) {
                 inner = inner->contents;
-                if (FileWrite(file, &inner->type, ITEM_RECORD) != ITEM_RECORD)
+                if (FileWrite(file, &inner->type, ITEM_DISK_SIZE) != ITEM_DISK_SIZE)
                     return 0;
                 written++;
             }
         }
     }
     if (written < VAULT_ITEMS
-        && FileWrite(file, ItemDataBlock, (VAULT_ITEMS - written) * ITEM_RECORD)
-           != (int16_t)((VAULT_ITEMS - written) * ITEM_RECORD))
+        && FileWrite(file, ItemDataBlock, (VAULT_ITEMS - written) * ITEM_DISK_SIZE)
+           != (int16_t)((VAULT_ITEMS - written) * ITEM_DISK_SIZE))
         return 0;
     FreeVaultItems();
     return 1;
@@ -170,7 +169,7 @@ int32_t ReadVault(int16_t file)
     last = NULL;
     for (; header.count != 0 && !failed; header.count--) {
         SetMem(&record, sizeof(record), 0);
-        if (FileRead(file, &record.type, ITEM_RECORD) != ITEM_RECORD)
+        if (FileRead(file, &record.type, ITEM_DISK_SIZE) != ITEM_DISK_SIZE)
             failed = 1;
         if (failed)
             continue;
@@ -185,13 +184,13 @@ int32_t ReadVault(int16_t file)
         MoveMem(&record, last, sizeof(struct Item));
         VaultHasItems = 1;
         count++;
-        if (last->type != ITEM_CONTAINER)
+        if (last->type != IT_BUNDLE)
             continue;
         /* the items inside follow the container */
         inner = last;
         for (LoopCounter = 1; LoopCounter <= (int16_t)last->quantity && !failed; LoopCounter++) {
             SetMem(&record, sizeof(record), 0);
-            if (FileRead(file, &record.type, ITEM_RECORD) != ITEM_RECORD)
+            if (FileRead(file, &record.type, ITEM_DISK_SIZE) != ITEM_DISK_SIZE)
                 failed = 1;
             if (failed) {
                 last->quantity = LoopCounter - 1;

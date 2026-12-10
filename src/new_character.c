@@ -18,20 +18,12 @@ extern __far char MsgCharacterName[];   /* $1E6B4 */
 
 #define ICON_SLOT_EDITED 0x0f   /* icon slot used by the editor */
 
-/* Player.char_class */
-enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIEF,
-       CC_MONK, CC_CLERIC_FIGHTER, CC_CLERIC_FIGHTER_MAGE, CC_CLERIC_RANGER,
-       CC_CLERIC_MAGE, CC_CLERIC_THIEF, CC_FIGHTER_MAGE, CC_FIGHTER_THIEF,
-       CC_FIGHTER_MAGE_THIEF, CC_MAGE_THIEF };
-
 /* permanent effects given at creation (no names in EffectNames) */
-#define EF_RANGER_TRAIT      0x69
 #define EF_ELF_TRAIT         0x5f
 #define EF_HALF_ELF_TRAIT    0x12
 #define EF_DWARF_TRAIT       0x2f
-#define EF_DWARF_TRAIT_2     0x1a
 #define EF_GNOME_TRAIT       0x30
-#define EF_GNOME_TRAIT_2     0x07
+#define EF_GNOME_TO_HIT      0x07   /* +1 to hit creatures with creature_flags2 bit 2 */
 #define EF_SHORT_RACE_SAVES  0x61   /* dwarves, gnomes, halflings */
 
 #define START_XP_DOUBLE      750000L  /* multi-class characters start with experience */
@@ -106,7 +98,7 @@ void SetStartingLevels(Player *pl)
         break;
     case CC_RANGER:
         pl->level[CL_RANGER] = 1;
-        PERMANENT(pl, EF_RANGER_TRAIT);
+        PERMANENT(pl, EF_RANGER_VS_GIANTS);
         break;
     case CC_CLERIC_FIGHTER:
         pl->level[CL_CLERIC] = 1;
@@ -122,7 +114,7 @@ void SetStartingLevels(Player *pl)
     case CC_CLERIC_RANGER:
         pl->level[CL_CLERIC] = 1;
         pl->level[CL_RANGER] = 1;
-        PERMANENT(pl, EF_RANGER_TRAIT);
+        PERMANENT(pl, EF_RANGER_VS_GIANTS);
         pl->experience = START_XP_DOUBLE;
         break;
     case CC_CLERIC_MAGE:
@@ -288,13 +280,13 @@ void ApplyRaceTraits(Player *pl)
     case RACE_DWARF:
         pl->icon_size = ICON_SMALL;
         PERMANENT(pl, EF_DWARF_TRAIT);
-        PERMANENT(pl, EF_DWARF_TRAIT_2);
+        PERMANENT(pl, EF_DWARF_TO_HIT);
         PERMANENT(pl, EF_SHORT_RACE_SAVES);
         break;
     case RACE_GNOME:
         pl->icon_size = ICON_SMALL;
         PERMANENT(pl, EF_GNOME_TRAIT);
-        PERMANENT(pl, EF_GNOME_TRAIT_2);
+        PERMANENT(pl, EF_GNOME_TO_HIT);
         PERMANENT(pl, EF_SHORT_RACE_SAVES);
         break;
     case RACE_HALFLING:

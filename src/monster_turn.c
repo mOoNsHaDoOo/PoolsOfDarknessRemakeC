@@ -22,7 +22,6 @@ extern __far char MsgMagicOff[];        /* $17471 */
 
 #define INIT_TURN_OVER     20   /* CombatTurn.initiative: the turn is given up */
 #define MAX_AI_ROUNDS      20   /* rounds of the loop before giving up */
-#define STATUS_ANIMATED_   1    /* Player.status 1 (does not get the controls back) */
 
 #define KEY_CTRL_X         0x18
 
@@ -192,7 +191,7 @@ int8_t CheckCombatHotkeys(struct Player *mon)
             break;
         case KEY_SPACE:
             for (pl = PartyList; pl != NULL; pl = pl->next) {
-                if (pl->control < 0x80 && pl->status != STATUS_ANIMATED_)
+                if (pl->control < 0x80 && pl->status != STATUS_ANIMATED)
                     pl->auto_control = 0;
             }
             if (!mon->auto_control) {

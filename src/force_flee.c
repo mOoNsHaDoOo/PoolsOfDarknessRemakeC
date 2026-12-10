@@ -9,13 +9,13 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char MsgForcedToFlee[];    /* $175D0 */
 extern __far char MsgSurrenders[];      /* $175E2 */
 
 #define EVENT_MORALE      0x11  /* TriggerEvent: a morale check is made */
-#define CONTROL_AI        0x80  /* Player.control: moved by the computer */
 #define LEAVE_SURRENDER   4     /* LeaveCombat: the combatant surrenders */
 #define MIN_INT_SURRENDER 6     /* intelligence needed to surrender */
 
@@ -35,7 +35,7 @@ int8_t ForceFlee(struct Player *mon)
         PlayerMessage(mon, MsgForcedToFlee, 10, 1);
         return result;
     }
-    if (!(mon->control & CONTROL_AI))
+    if (!(mon->control & CONTROL_NPC))
         return result;
 
     /* its own morale against the hit points it has lost (in %) */

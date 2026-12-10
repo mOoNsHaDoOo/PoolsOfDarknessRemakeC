@@ -9,7 +9,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define LAST_SPELL       0x7e
 #define SLOT_WAND        0x0c   /* ItemType.slot of wands and staves */
 #define MAX_ITEM_SPELLS  0x33   /* entries of SpellMenuItems */
 #define RANGE_TOUCH      0xff   /* SpellInfo.range_base of the touch spells */
@@ -93,7 +92,7 @@ void CollectItemSpells(int16_t selected_only, int16_t skip_wands)
     for (SpellItem = CurrentPlayer->items; SpellItem != NULL; SpellItem = SpellItem->next) {
         if (!ItemHoldsSpells(SpellItem))
             continue;
-        if (SpellItem->type == ITEM_CONTAINER) {
+        if (SpellItem->type == IT_BUNDLE) {
             container = SpellItem;
             for (SpellItem = SpellItem->contents; SpellItem != NULL;
                  SpellItem = SpellItem->contents)
@@ -172,7 +171,7 @@ int8_t BuildSpellList(int16_t kind)
         }
         break;
     case LIST_KNOWN:
-        for (i = 1; i <= LAST_SPELL; i++) {
+        for (i = 1; i <= LAST_SPELL_ID; i++) {
             if (KNOWS_SIGNED(pl, i) &&
                 pl->spells_per_level[(int8_t)SpellTable[i].spell_class * 9 +
                                      (SpellTable[i].spell_level - 1)] != 0 &&
@@ -181,7 +180,7 @@ int8_t BuildSpellList(int16_t kind)
         }
         break;
     case LIST_LEARNABLE:
-        for (n = 1; n <= LAST_SPELL; n++) {
+        for (n = 1; n <= LAST_SPELL_ID; n++) {
             entry = SpellTable[n].spell_level;
             if (pl->spells_per_level[SLOTS(SPELLS_MAGE, entry)] != 0 &&
                 SpellTable[n].spell_class == SPELLS_MAGE &&

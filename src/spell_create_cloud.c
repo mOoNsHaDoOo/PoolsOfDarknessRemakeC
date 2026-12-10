@@ -11,15 +11,9 @@
 #include "pod_game.h"
 
 /* spells that make a cloud, and the cell code drawn for each */
-#define SP_CLOUDKILL         0x5b
-#define SP_CLOUD_65          0x65
 #define CELL_STINKING_CLOUD  0x1d
 #define CELL_CLOUDKILL       0x1c
 #define CELL_CLOUD_65        0x1b
-
-
-#define EF_DISEASE_2B  0x2b         /* the effects cured with disease */
-#define EF_DISEASE_2C  0x2c
 
 
 extern __far char MsgIsCured2[];         /* $41436 */
@@ -67,11 +61,11 @@ void SpellCreateCloud(void)
         parts = 4;
         f.cloud->kind = CELL_STINKING_CLOUD;
         break;
-    case SP_CLOUDKILL:
+    case SP_CLOUD_KILL:
         parts = 9;
         f.cloud->kind = CELL_CLOUDKILL;
         break;
-    case SP_CLOUD_65:
+    case SP_BLADE_BARRIER:
         parts = 4;
         f.cloud->kind = CELL_CLOUD_65;
         f.cloud->duration = (int8_t)(f.cloud->caster_level * 3);
@@ -159,8 +153,8 @@ int8_t CureDiseaseEffects(void)
 {
     EffectAddSuppressed = 1;
     CureEffect(FirstSpellTarget, EF_DISEASED);
-    if (CureEffect(FirstSpellTarget, EF_DISEASE_2B)) {
-        RemoveEffect(FirstSpellTarget, EF_DISEASE_2C, NULL);
+    if (CureEffect(FirstSpellTarget, EF_STRENGTH_DRAIN)) {
+        RemoveEffect(FirstSpellTarget, EF_HP_DRAIN, NULL);
         RemoveEffect(FirstSpellTarget, EF_HELPLESS, NULL);
         RecomputeStat(FirstSpellTarget, AB_STR);
     }

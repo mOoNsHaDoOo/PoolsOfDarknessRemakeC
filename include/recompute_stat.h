@@ -5,7 +5,6 @@
 #ifndef POD_RECOMPUTE_STAT_H
 #define POD_RECOMPUTE_STAT_H
 
-#define DAMAGE_HALF_ON_SAVE 2   /* DamagePlayer: half damage if saved */
 
 /* locals of RecomputeStat, laid out as in the original frame: their
  * addresses go to KeepBestStrength and AddConHitPointBonus */

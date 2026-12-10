@@ -8,9 +8,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define SPELL_FEAR      0x54
-#define CONTROL_FLEEING 0xb3    /* Player.control given to a frightened character */
-
 extern __far char MsgFleesInTerror[];   /* $429CA */
 extern __far char MsgFearUnaffected[];  /* $429DA */
 
@@ -40,13 +37,13 @@ void SpellFear(void)
             PlayerMessage(target, MsgFearUnaffected, 10, 1);
             continue;
         }
-        ApplySpellEffect(target, EF_FRIGHTENED, SpellDuration(SPELL_FEAR), 0, 1, 1, 0,
+        ApplySpellEffect(target, EF_FRIGHTENED, SpellDuration(SP_FEAR), 0, 1, 1, 0,
                          MsgFleesInTerror);
         if (FindEffect(target, EF_FRIGHTENED, &found)) {
             target->turn->forced_flee = 1;
             target->auto_control = 1;
             if (!(target->control & CONTROL_NPC))
-                target->control = CONTROL_FLEEING;
+                target->control = CONTROL_CHARMED;
             target->turn->target = NULL;
         }
     }

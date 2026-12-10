@@ -10,6 +10,7 @@
 #include "pod.h"
 #include "pod_regs.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern struct DirectionName DirectionNames[8];  /* $71BFA "N", "NE", ... */
 
@@ -24,12 +25,6 @@ extern __far char FmtCamping[];          /* $2AED6 "%s%s" */
 extern __far char MsgCamping[];          /* $2AEDB */
 extern __far char FmtSearching[];        /* $2AEE4 "%s%s" */
 extern __far char MsgSearching[];        /* $2AEE9 */
-
-/* SpellInfo.spell_class */
-#define SC_CLERIC        0
-#define SC_DRUID         1
-#define SC_MAGE          2
-#define SC_ITEM          4              /* spells of items: always level 12 */
 
 #define ITEM_CASTER_LEVEL  6            /* level of a spell cast from an item */
 #define MAX_CASTER_LEVEL   31
@@ -60,29 +55,29 @@ int16_t SpellCasterLevel(int16_t spell, int16_t cap)
         level = 6;
     } else {
         switch (SpellTable[(uint8_t)spell].spell_class) {
-        case SC_CLERIC:
+        case SPELLS_CLERIC:
             level = (int8_t)ClassLevel(CurrentPlayer, CL_CLERIC);
             other = (int8_t)ClassLevel(CurrentPlayer, CL_PALADIN);
             if (level < other)
                 level = other;
             break;
-        case SC_DRUID:
+        case SPELLS_DRUID:
             level = (int8_t)((uint8_t)ClassLevel(CurrentPlayer, CL_RANGER) - 7);
             if (level < 0)
                 level = 0;
             break;
-        case SC_MAGE:
+        case SPELLS_MAGE:
             level = (int8_t)ClassLevel(CurrentPlayer, CL_MAGE);
             other = (int8_t)((uint8_t)ClassLevel(CurrentPlayer, CL_RANGER) - 8);
             if (level < other)
                 level = other;
             break;
-        case SC_ITEM:
+        case SPELLS_ITEM:
             level = 12;
             break;
         }
     }
-    if (SpellFromItem && SpellTable[(uint8_t)spell].spell_class != SC_ITEM)
+    if (SpellFromItem && SpellTable[(uint8_t)spell].spell_class != SPELLS_ITEM)
         level = ITEM_CASTER_LEVEL;
     if ((int8_t)cap && level > MAX_CASTER_LEVEL)
         level = MAX_CASTER_LEVEL;

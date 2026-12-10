@@ -10,8 +10,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define DAMAGE_ELECTRIC 2           /* DamagePlayer: kind */
-
 
 
 
@@ -130,7 +128,7 @@ void BoltHitCell(int16_t x, int16_t y, int16_t damage)
     CombatMapCell((int8_t)x, (int8_t)y, &c.occupant, &c.cell);
     if (c.occupant != 0) {
         target = COMBATANT(c.occupant);
-        DamagePlayer(target, damage, DAMAGE_ELECTRIC, SavingThrow(target, SAVE_VS_SPELL, 0));
+        DamagePlayer(target, damage, SAVE_HALVES, SavingThrow(target, SAVE_VS_SPELL, 0));
         LoadMissileFrames(MISSILE_LIGHTNING);
     }
 }

@@ -69,7 +69,7 @@ void PickUpItems(void)
             continue;
         prev = TreasureItems;
         if (GameMode == GM_VAULT) {
-            if (selected->type == ITEM_CONTAINER)
+            if (selected->type == IT_BUNDLE)
                 SetVaultItemCount(VaultItemCount() - (selected->quantity + 1));
             else
                 SetVaultItemCount(VaultItemCount() - 1);

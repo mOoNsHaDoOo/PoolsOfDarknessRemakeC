@@ -39,16 +39,6 @@ extern __far char MsgIsKilled[];        /* $1832A */
 
 #define ITEM_TYPE(it)       (&ItemTypes[(it)->type])
 
-/* ItemType.slot */
-#define SLOT_WEAPON         0
-
-/* ItemType.weapon_flags */
-#define WF_NEEDS_ARROWS     0x01        /* with WF_LAUNCHER: shoots arrows (readied[11]) */
-#define WF_LAUNCHER         0x08        /* bow or sling: needs ammunition */
-#define WF_MELEE_TOO        0x04        /* with WF_THROWN: also strikes in melee */
-#define WF_NEEDS_BOLTS      0x80        /* with WF_LAUNCHER: shoots bolts (readied[12]) */
-#define WF_NO_AMMO_NEEDED   0x0a        /* flags of a launcher that needs no ammunition */
-
 /* effects (EffectNames entries without a name) */
 #define EFX_NEEDS_PLUS2     0x7d        /* hit only by weapons +2 */
 #define EFX_NEEDS_PLUS3     0x3c        /* hit only by weapons +3 */
@@ -57,9 +47,6 @@ extern __far char MsgIsKilled[];        /* $1832A */
 #define EFX_NEEDS_PLUS1_C   0x67
 #define EFX_RESISTS_BLUNT   0x42        /* half damage from damage kinds 0 and 1 */
 #define EFX_RESISTS_OTHER   0x43        /* half damage from damage kinds with bit 7 */
-
-#define STATUS_REMOVED      10          /* taken out of the combat */
-#define CF2_NO_DEATH_TEXT   0x08        /* Player.creature_flags2: no "dying"/"killed" line */
 
 #define EVENT_ATTACKER      4           /* TriggerEvent: damage rolled by the attacker */
 #define EVENT_DEFENDER      5           /* ... and taken by the defender */
@@ -157,7 +144,7 @@ void AiReadyBestWeapon(struct Player *pl, struct Player *target)
 
     for (it = pl->items; it != NULL; it = it->next) {
         type = it->type;
-        if (ItemTypes[type].slot == SLOT_WEAPON &&
+        if (ItemTypes[type].slot == RD_WEAPON &&
             (ItemTypes[type].class_mask & pl->weapon_mask)) {
             score = AiRateWeapon(pl, it);
             if ((ItemTypes[type].weapon_flags & WF_LAUNCHER) ||
@@ -172,7 +159,7 @@ void AiReadyBestWeapon(struct Player *pl, struct Player *target)
                 melee_score = score;
             }
         }
-        if (ItemTypes[type].slot == SLOT_SHIELD &&
+        if (ItemTypes[type].slot == RD_SHIELD &&
             (ItemTypes[type].class_mask & pl->weapon_mask)) {
             score = (it->bonus < 0) ? 0 : it->bonus + 1;
             if (score > shield_score) {
@@ -184,8 +171,8 @@ void AiReadyBestWeapon(struct Player *pl, struct Player *target)
 
     /* a thrown weapon that also strikes in melee is fine next to enemies */
     if (best_missile != NULL && ITEM_TYPE(best_missile)->range > 1 &&
-        (ITEM_TYPE(best_missile)->weapon_flags & (WF_THROWN | WF_MELEE_TOO)) ==
-            (WF_THROWN | WF_MELEE_TOO))
+        (ITEM_TYPE(best_missile)->weapon_flags & (WF_THROWN | WF_STRENGTH)) ==
+            (WF_THROWN | WF_STRENGTH))
         thrown_melee = 1;
     else
         thrown_melee = 0;
@@ -198,13 +185,13 @@ void AiReadyBestWeapon(struct Player *pl, struct Player *target)
         if (flags & WF_THROWN)
             ammo = best_missile;
         if (flags & WF_LAUNCHER) {
-            if (flags & WF_NEEDS_ARROWS)
+            if (flags & WF_USES_ARROWS)
                 ammo = pl->readied[RD_ARROWS];
-            if (flags & WF_NEEDS_BOLTS)
+            if (flags & WF_USES_BOLTS)
                 ammo = pl->readied[RD_BOLTS];
         }
     }
-    if (ammo != NULL || flags == WF_NO_AMMO_NEEDED)
+    if (ammo != NULL || flags == WF_NO_AMMO)
         has_ammo = 1;
 
     if (best_missile != NULL && melee_score / 2 < missile_score && has_ammo &&
@@ -478,7 +465,7 @@ void DealDamage(struct Player *attacker, struct Player *defender, int16_t kind, 
 
     if (!defender->active) {
         PlayerMessage(defender, MsgGoesDown, row, 0);
-        if (!(defender->creature_flags2 & CF2_NO_DEATH_TEXT)) {
+        if (!(defender->creature_flags2 & CREATURE2_NO_DEATH)) {
             row += 2;
             if (defender->status == STATUS_DYING)
                 PrintAt(0x17, row, 10, 0, MsgAndIsDying);

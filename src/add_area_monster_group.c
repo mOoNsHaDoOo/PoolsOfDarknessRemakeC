@@ -9,6 +9,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern uint16_t AreaStyleMonsters[];      /* $70E48: monster of each area style */
 extern uint16_t AreaStyleMonsterPics[];   /* $70E52: its combat icons */
@@ -19,7 +20,6 @@ extern __far char CombatPicFileName[];  /* $21C42 base name of the combat icon f
 #define AREA_MONSTER(style)     ((uint8_t)AreaStyleMonsters[style])
 #define AREA_MONSTER_PIC(style) ((uint8_t)AreaStyleMonsterPics[style])
 
-#define STATUS_MONSTER_GROUP    9       /* Player.status of these monsters */
 #define CONTROL_MONSTER         0x32    /* bits set in Player.control */
 #define GROUP_SIZE              10
 #define MAX_MONSTERS            63
@@ -67,7 +67,7 @@ void AddAreaMonsterGroup(void)
 
     LoadMonster(AREA_MONSTER(GameVars->area_style), &monster,
                 &items, &effects);
-    monster->status = STATUS_MONSTER_GROUP;
+    monster->status = STATUS_WAITING;
     monster->control |= CONTROL_MONSTER;
     first_item = items;
     first_effect = effects;

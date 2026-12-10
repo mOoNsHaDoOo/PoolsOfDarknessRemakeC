@@ -19,11 +19,6 @@ extern __far char MsgIsTerrified[];     /* $25C8A */
  * has missed already */
 #define DISPLACEMENT_USED   0x10
 
-/* saving throw kinds (SavingThrowType) */
-#define SAVE_PARALYSIS      0
-#define SAVE_PETRIFY        1
-#define SAVE_ROD            2
-#define SAVE_SPELL          4
 
 #define EF_TERRIFIED        0x78
 
@@ -114,8 +109,8 @@ void EffectConSaveBonus(struct Player *pl, struct Effect *ef, int16_t removing)
 
     if ((uint8_t)removing)
         return;
-    if (SavingThrowType == SAVE_SPELL || SavingThrowType == SAVE_ROD ||
-        SavingThrowType == SAVE_PARALYSIS)
+    if (SavingThrowType == SAVE_VS_SPELL || SavingThrowType == SAVE_VS_ROD ||
+        SavingThrowType == SAVE_VS_POISON)
         SaveRollValue += con_save_bonus(pl->ability[AB_CON].current, d2);
 }
 
@@ -141,7 +136,7 @@ void EffectConSaveBonusMagic(struct Player *pl, struct Effect *ef, int16_t remov
 
     if ((uint8_t)removing)
         return;
-    if (SavingThrowType == SAVE_SPELL || SavingThrowType == SAVE_ROD)
+    if (SavingThrowType == SAVE_VS_SPELL || SavingThrowType == SAVE_VS_ROD)
         SaveRollValue += con_save_bonus(pl->ability[AB_CON].current, d2);
 }
 
@@ -182,7 +177,7 @@ void EffectTerrifyAura(struct Player *pl, struct Effect *ef, int16_t removing)
     for (member = PartyList; member != NULL; member = member->next) {
         if (member->combat_side == pl->combat_side || member->status != 0)
             continue;
-        if (!SavingThrow(member, SAVE_PETRIFY, -4) &&
+        if (!SavingThrow(member, SAVE_VS_PETRIFY, -4) &&
             !FindEffect(member, EF_TERRIFIED, &found))
             ApplySpellEffect(member, EF_TERRIFIED, 0, 0, 1, 1, 0, MsgIsTerrified);
     }

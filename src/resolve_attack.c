@@ -28,15 +28,11 @@ extern __far char MsgAlreadyTargeted2[];  /* $19D2D, same text */
 #define SOUND_MISS           10
 #define EVENT_DEFENDS        0x0b       /* TriggerEvent: the defender is attacked */
 #define EVENT_HIT_BASE       1          /* + attack number: a blow did damage */
-#define ITEM_TYPE_DART_A     0x1c       /* item types shown flying even when not ammunition */
-#define ITEM_TYPE_DART_B     0x1d
-#define SPELL_USED_UP        0x17       /* Item.spell_slot[2] of a thrown item that is used up */
+#define IT_DART_A            0x1c       /* item types shown flying even when not ammunition */
+#define IT_DART_B            0x1d
 #define LARGE_SIZE(pl)       ((pl)->combat_size > 0x80 || ((pl)->combat_size & 7) > 1)
 
 /* spells and targeting (SpellInfo.targeting: low nibble kind) */
-#define SPELL_HOLD_PERSON_MU 0x31
-#define SPELL_FAERIE_FIRE    0x4f
-#define SPELL_DIMENSION_DOOR 0x53
 #define TARGET_SELF          0
 #define TARGET_BY_HIT_DICE   5          /* 2d4 hit dice of creatures */
 #define TARGET_AREA          8          /* 8..14: an area of size kind & 7 */
@@ -232,8 +228,8 @@ void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from
     WaitMillis(100);
     if (ammo != NULL)
         ShowMissileAttack(attacker, defender, ammo);
-    if (attacker->readied[0]->type == ITEM_TYPE_DART_A ||       /* sic: no NULL check */
-        attacker->readied[0]->type == ITEM_TYPE_DART_B)
+    if (attacker->readied[0]->type == IT_DART_A ||       /* sic: no NULL check */
+        attacker->readied[0]->type == IT_DART_B)
         ShowMissileAttack(attacker, defender, attacker->readied[0]);
 
     *done = 1;
@@ -245,8 +241,8 @@ void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from
             if (ammo->quantity != 0)
                 ammo->quantity -= BLOWS_TRIED(1);
             if (ammo->quantity == 0) {
-                if (IsThrowingWeaponReadied(attacker) && ammo->spell_slot[2] != SPELL_USED_UP) {
-                    /* the thrown weapon lies on the battlefield */
+                /* the thrown weapon lies on the battlefield, not the spiritual hammer */
+                if (IsThrowingWeaponReadied(attacker) && ammo->spell_slot[2] != EF_CARRIES_SPIRITUAL_HAMMER) {
                     PoolAlloc(&copy, ITEM_SIZE, &ItemPool);
                     CopyBytes(ammo, copy, ITEM_SIZE);
                     it = TreasureItems;
@@ -355,7 +351,7 @@ int8_t SelectSpellTarget(int16_t spell, int16_t ai, int16_t area, struct TargetS
     uint8_t worth;
 
     if (!(int8_t)ai) {
-        on_combatant = (uint8_t)spell != SPELL_DIMENSION_DOOR;
+        on_combatant = (uint8_t)spell != SP_DIMENSION_DOOR;
         AimCursor(CurrentPlayer, (uint8_t)SpellRange((uint8_t)spell), 0, (int8_t)area,
                   (int8_t)on_combatant, &ok, sel);
         CurrentPlayer->turn->target = sel->target;
@@ -429,8 +425,8 @@ void ChooseCombatSpellTargets(int16_t spell, int16_t ai, uint8_t *ok)
     case TARGET_BY_HIT_DICE:
         total = 0;
         n = 0;
-        if (id == SPELL_FAERIE_FIRE)
-            left = (uint8_t)SpellCasterLevel(SPELL_FAERIE_FIRE, 0);
+        if (id == SP_FAERIE_FIRE)
+            left = (uint8_t)SpellCasterLevel(SP_FAERIE_FIRE, 0);
         else
             left = (uint8_t)RollDice(2, 4);
         do {
@@ -447,7 +443,7 @@ void ChooseCombatSpellTargets(int16_t spell, int16_t ai, uint8_t *ok)
                     TargetX = CombatantX(sel.target);
                     TargetY = CombatantY(sel.target);
                     SpellTargetCount++;
-                    if (id != SPELL_FAERIE_FIRE) {
+                    if (id != SP_FAERIE_FIRE) {
                         switch (SpellTargets[n]->highest_level) {
                         case 0: case 1: total += 1; break;
                         case 2:         total += 2; break;
@@ -513,7 +509,7 @@ void ChooseCombatSpellTargets(int16_t spell, int16_t ai, uint8_t *ok)
                 if (SpellTargets[i] == sel.target)
                     duplicate = 1;
             }
-            if ((id == SP_HOLD_PERSON || id == SPELL_HOLD_PERSON_MU) &&
+            if ((id == SP_HOLD_PERSON || id == SP_HOLD_PERSON_MAGE) &&
                 sel.target == CurrentPlayer)
                 duplicate = 1;
             if (!duplicate) {

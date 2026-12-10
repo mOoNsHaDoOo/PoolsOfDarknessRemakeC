@@ -8,10 +8,10 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern __far char MsgIsWeakened[];      /* $24D9C */
 
-#define EF_STRENGTH_DRAIN_TICK  0x2b    /* the drain comes back as this effect */
 #define DRAIN_PERIOD            60      /* duration of each step */
 #define DRAIN_MIN_STRENGTH      3
 
@@ -63,7 +63,7 @@ void SlowEffect(struct Player *pl, struct Effect *ef, int16_t removing)
  */
 void StrengthDrainEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 {
-    if (!AddEffectUnlessSuppressed(pl, EF_STRENGTH_DRAIN_TICK, ef->param, DRAIN_PERIOD))
+    if (!AddEffectUnlessSuppressed(pl, EF_STRENGTH_DRAIN, ef->param, DRAIN_PERIOD))
         return;
     if (pl->ability[AB_STR].current > DRAIN_MIN_STRENGTH) {
         PlayerMessage(pl, MsgIsWeakened, 10, 1);

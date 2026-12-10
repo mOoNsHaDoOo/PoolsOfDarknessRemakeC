@@ -23,29 +23,6 @@ extern __far char EclFileName[];        /* $20514 base name of the ECL files */
 #define LEARN(pl, n) \
     ((pl)->known_spells[((n) - 1) / 8] |= BitMasks[((n) - 1) % 8])
 
-/* spells given to a new magic-user of high level (numbers of SpellNames) */
-#define SP_DIMENSION_DOOR        83
-#define SP_FIRE_SHIELD           85
-#define SP_ICE_STORM             87
-#define SP_MINOR_GLOBE           88
-#define SP_CONE_OF_COLD          92
-#define SP_DISINTEGRATE         111
-#define SP_GLOBE                112
-#define SP_FLESH_TO_STONE       114
-#define SP_DELAYED_BLAST        115
-#define SP_POWER_WORD_STUN      117
-#define SP_FIRE_TOUCH           118
-#define SP_IRON_SKIN            119
-#define SP_OTTOS_DANCE          121
-
-/* ECL operand types (docs/ECL.md) */
-#define OP_IMMEDIATE    0
-#define OP_VARIABLE     1
-#define OP_WORD         2
-#define OP_VARIABLE3    3
-#define OP_STRING       0x80
-#define OP_STRING_VAR   0x81
-
 #define ECL_PROGRAM     0x8000      /* the program is loaded at EclCode + $8000 */
 
 /* starting kits (row of the table at $71BCA): 6 item numbers each */
@@ -95,11 +72,11 @@ void GrantStartingSpells(Player *pl)
         LEARN(pl, SP_DISINTEGRATE);
     }
     if (pl->spells_per_level[SLOTS(SPELLS_MAGE, 7)] != 0) {
-        LEARN(pl, SP_DELAYED_BLAST);
+        LEARN(pl, SP_DELAYED_BLAST_FIREBALL);
         LEARN(pl, SP_POWER_WORD_STUN);
     }
     if (pl->spells_per_level[SLOTS(SPELLS_MAGE, 8)] != 0)
-        LEARN(pl, SP_OTTOS_DANCE);
+        LEARN(pl, SP_IRRESISTIBLE_DANCE);
     if (pl->spells_per_level[SLOTS(SPELLS_MAGE, 9)] != 0) {
         for (spell = 1; spell <= LAST_SPELL_ID; spell++) {
             if (SpellTable[spell].spell_class == SPELLS_MAGE)
@@ -211,13 +188,13 @@ void EclReadOperands(int16_t count)
         EclOperandLo[n] = EclCode[(uint16_t)(EclPC + 2)];
         EclPC += 2;
         switch (EclOperandType[n]) {
-        case OP_VARIABLE:
-        case OP_WORD:
-        case OP_VARIABLE3:
+        case OPERAND_VARIABLE:
+        case OPERAND_WORD:
+        case OPERAND_VARIABLE3:
             EclPC++;
             EclOperandHi[n] = EclCode[EclPC];
             break;
-        case OP_STRING:
+        case OPERAND_STRING:
             string_no++;
             length = EclOperandLo[n];
             if (length > 0)
@@ -225,7 +202,7 @@ void EclReadOperands(int16_t count)
             else
                 EclStrings[string_no][0] = '\0';
             break;
-        case OP_STRING_VAR:
+        case OPERAND_STRING_VAR:
             string_no++;
             EclPC++;
             EclOperandHi[n] = EclCode[EclPC];
@@ -248,14 +225,14 @@ int16_t EclEvalOperand(int16_t n)
     uint8_t hi = EclOperandHi[(int8_t)n];
 
     switch (EclOperandType[(int8_t)n]) {
-    case OP_IMMEDIATE:
+    case OPERAND_IMMEDIATE:
         return lo;
-    case OP_VARIABLE:
-    case OP_VARIABLE3:
-    case OP_STRING:
+    case OPERAND_VARIABLE:
+    case OPERAND_VARIABLE3:
+    case OPERAND_STRING:
         return EclReadVar((hi << 8) + lo, EclOperandType[(int8_t)n]);
-    case OP_WORD:
-    case OP_STRING_VAR:
+    case OPERAND_WORD:
+    case OPERAND_STRING_VAR:
         return MakeWord(lo, hi);
     }
     return 0;

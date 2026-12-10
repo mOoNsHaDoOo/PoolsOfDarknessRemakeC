@@ -19,17 +19,12 @@ extern __far char MsgMonstersRejoice[]; /* $3EC10 */
 #define MENU_MODE_TREASURE 12
 #define COMBAT_TURN_SIZE  0x1a          /* struct CombatTurn */
 
-/* the detect spells usable on the treasure (spell numbers) */
-#define SP_DETECT_MAGIC_CLERIC  5
-#define SP_DETECT_MAGIC_MAGE    11
-#define SP_DETECT_MAGIC_DRUID   77
-#define SP_DETECT_SPELL_103     103
-
 enum { TREASURE_VIEW, TREASURE_TAKE, TREASURE_POOL, TREASURE_SHARE, TREASURE_DETECT,
        TREASURE_EXIT };
 
+/* the original counts energy drain ($67) among the detect spells */
 #define IS_DETECT_SPELL(s) ((s) == SP_DETECT_MAGIC_CLERIC || (s) == SP_DETECT_MAGIC_MAGE || \
-                            (s) == SP_DETECT_MAGIC_DRUID || (s) == SP_DETECT_SPELL_103)
+                            (s) == SP_DETECT_MAGIC_DRUID || (s) == SP_ENERGY_DRAIN)
 
 /*
  * TreasureMenu   [$3e76e]

@@ -24,7 +24,6 @@ enum { SOURCE_POOLS, SOURCE_SECRET, SOURCE_EXIT };
 enum { ADD_CHOSEN, ADD_EXIT };
 
 #define MAX_RANGERS         3
-#define PLAYER_RECORD_SIZE  0x194
 
 /*
  * IsNameInParty   [$280e0]
@@ -108,7 +107,7 @@ void AddCharacterMenu(void)
         if (choice != ADD_CHOSEN || v.line->text[0] == MARK_IN_PARTY)
             continue;
 
-        PoolAlloc(&v.pl, PLAYER_RECORD_SIZE, &PlayerPool);
+        PoolAlloc(&v.pl, PLAYER_SIZE, &PlayerPool);
         file = MenuEntryAt(v.selected, v.files)->text;
         /* (the original pushes two more words, 0 and 1, that LoadCharacter
          * ignores) */
@@ -140,7 +139,7 @@ void AddCharacterMenu(void)
         }
         if (v.pl->level[CL_RANGER] > 0 && rangers >= MAX_RANGERS)
             ShowStatus(MsgTooManyRangers);
-        PoolFree(v.pl, PLAYER_RECORD_SIZE, &PlayerPool);
+        PoolFree(v.pl, PLAYER_SIZE, &PlayerPool);
     } while (choice != ADD_EXIT && players < MAX_PLAYER_CHARACTERS &&
              GameVars->party_count < MAX_PARTY);
     FreeMenuPair(v.names, v.files);

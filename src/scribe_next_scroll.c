@@ -48,7 +48,7 @@ int8_t ScribeNextScroll(struct Player *pl, uint8_t *learned)
     for (it = pl->items; it != NULL && next_level == 0; it = it->next) {
         if (!ItemHoldsSpells(it))
             continue;
-        if (it->type == ITEM_CONTAINER) {
+        if (it->type == IT_BUNDLE) {
             scroll = it->contents;
             for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
                 for (slot = 1; slot <= 3 && next_level == 0; slot++) {

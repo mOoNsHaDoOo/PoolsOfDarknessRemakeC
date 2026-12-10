@@ -10,8 +10,8 @@
 #include "pod.h"
 #include "pod_regs.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-#define SPELL_GAZE         0x7c   /* used by GazeAttack: no animation */
 #define MISSILE_BALL       0x20   /* missile frames of the big ball spells */
 #define CONE_ROUND         0xff   /* FindConeTargets: a round area at the end */
 
@@ -135,7 +135,8 @@ void CastSpell(int16_t spell, int16_t no_confirm, int16_t show_message, uint8_t 
         (*ChooseSpellTargetsHook)(id, (int8_t)no_confirm, ok);
         if (*ok) {
             again = 0;
-            if (GameMode == GM_COMBAT && id != SPELL_GAZE)
+            /* meteor swarm draws its own meteors */
+            if (GameMode == GM_COMBAT && id != SP_METEOR_SWARM)
                 animate_spell(caster, id);
             RemoveInvisibility(caster);
             if (!SpellFromItem && id != 0)

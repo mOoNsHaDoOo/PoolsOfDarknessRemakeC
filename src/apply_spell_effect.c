@@ -7,6 +7,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char MsgIsUnaffected[];    /* $23B90 */

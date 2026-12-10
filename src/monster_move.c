@@ -10,6 +10,7 @@
 #include "pod.h"
 #include "pod_regs.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern __far char FmtMoveLeftPadded[];  /* $16F4A */
 extern __far char FmtMoveLeft2[];       /* $16F67 */
@@ -20,9 +21,6 @@ extern void CheckCombatantInCloud(struct Player *pl, int16_t p2, int16_t p3);  /
 
 #define AllyBoldness     MoraleValue
 #define BlockedSteps     MonsterMoveCount
-
-#define CLASS_DRUID      1
-#define CLASS_IS_THIEF   5      /* Player.char_class: thieves do not walk up to the enemy */
 
 #define STEP_TRIES       6      /* tries 1..5 */
 
@@ -86,7 +84,7 @@ int8_t AiTryCast(struct Player *pl)
     sum = (uint8_t)ClassLevel(pl, CL_FIGHTER);   /* sic: 2 is the magic-user as a spell class */
     sum += (uint8_t)ClassLevel(pl, CL_PALADIN);
     sum += (uint8_t)ClassLevel(pl, CL_RANGER);
-    sum += (uint8_t)ClassLevel(pl, CLASS_DRUID);
+    sum += (uint8_t)ClassLevel(pl, CL_KNIGHT);
     levels = (uint8_t)sum << 2;
     if (spell && RollDice(1, 100) > levels && RollDice(1, 5) <= SpellTable[spell].ai_level)
         BeginCasting(spell, 1, &result);
@@ -153,12 +151,12 @@ int8_t AiStepDirection(struct Player *pl, int16_t try_word, int16_t base_word, u
  * MonsterMove   [$16b92]
  * Walks the combatant one step: towards his target, or (fleeing) away
  * from the party's side.  It ends the turn instead without movement or
- * initiative, for thieves that are not fleeing, and for the party's
- * allies afraid of a strong enemy.  A combatant blocked twice in a turn
- * forgets his target, three times stops.  Without movement left it may
- * still cast a spell.  When the deviation pattern is out of range the
- * original uses as step direction what its caller left in register D5:
- * the same value is read here.
+ * initiative, for magic-users that are not fleeing (they keep their
+ * distance), and for the party's allies afraid of a strong enemy.  A
+ * combatant blocked twice in a turn forgets his target, three times
+ * stops.  Without movement left it may still cast a spell.  When the
+ * deviation pattern is out of range the original uses as step direction
+ * what its caller left in register D5: the same value is read here.
  */
 void MonsterMove(struct Player *pl)
 {
@@ -181,7 +179,7 @@ void MonsterMove(struct Player *pl)
     if (pl->turn->movement_left / 2 <= 0 || pl->turn->initiative <= 0 ||
         ((pl->control & 0x80) &&
          RollDice(1, 100) + AllyBoldness < EnemyStrength && pl->combat_side != 1) ||
-        (!pl->turn->fleeing && pl->char_class == CLASS_IS_THIEF)) {
+        (!pl->turn->fleeing && pl->char_class == CC_MAGE)) {
         if (pl->turn->movement_left / 2 == 0 && !pl->turn->fleeing)
             done = AiTryCast(pl);
         if (!done)

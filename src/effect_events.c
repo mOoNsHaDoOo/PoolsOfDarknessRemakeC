@@ -11,8 +11,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define HANDLER_WHILE_DISABLED  127   /* EffectHandlers[127] ($778FC), used instead while disabled */
-
 
 #define SEARCH_RADIUS       1           /* squares searched around a member */
 #define PRAYER_RADIUS       6
@@ -30,7 +28,7 @@ void MakeRandomScroll(struct ItemRecord *scroll)
     uint8_t found;
 
     ClearMem(scroll, sizeof(struct ItemRecord));
-    scroll->type = ITEM_SCROLL;
+    scroll->type = IT_SCROLL_MAGE;
     scroll->name_word[2] = 0x28;
     scroll->name_word[1] = 0x27;
     scroll->name_word[0] = 0x66;
@@ -247,7 +245,7 @@ void EffectEventCheck(Player **who, int16_t type)
 void CallEffectHandler(int16_t type, Player *pl, struct Effect *effect, int16_t removing)
 {
     if (EffectHandlersDisabled)
-        EffectHandlers[HANDLER_WHILE_DISABLED](pl, effect, (int8_t)removing);
+        EffectHandlers[EF_ITEM_POWER](pl, effect, (int8_t)removing);
     else
         EffectHandlers[(uint8_t)type](pl, effect, (int8_t)removing);
 }
@@ -453,7 +451,7 @@ void TriggerEvent(int16_t event, Player **target)
     }
 }
 
-#define CREATURE2_NO_NAUSEA     0x18    /* not hurt by a stinking cloud either (CREATURE2_NO_POISON) */
+#define CREATURE2_NO_NAUSEA     (CREATURE2_NO_POISON | CREATURE2_NO_DEATH)  /* not hurt by a stinking cloud */
 
 
 extern __far char MsgStartsToCough[];   /* $22C62 */

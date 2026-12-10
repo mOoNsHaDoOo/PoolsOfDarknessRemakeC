@@ -5,8 +5,9 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-#define DAMAGE_LIGHTNING     0x24   /* DamageType */
+#define DMG_BREATH_LIGHTNING (DMG_BREATH | DMG_ELECTRICITY)  /* DamageType */
 #define SOUND_LIGHTNING      9
 
 extern __far char MsgBreathesLightning[]; /* $44AC2 */
@@ -25,7 +26,7 @@ void BreathLightning(struct Player *monster, struct Effect *breath)
         breath->param = MAX_USES;
     if (breath->param == 0)
         return;
-    DamageType = DAMAGE_LIGHTNING;
+    DamageType = DMG_BREATH_LIGHTNING;
     x = CombatantX(monster);
     y = CombatantY(monster);
     (*ChooseSpellTargetsHook)(0x33, 1, &TargetsChosen);

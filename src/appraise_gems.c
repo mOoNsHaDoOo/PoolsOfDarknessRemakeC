@@ -31,7 +31,7 @@ extern __far char TextPlatinumDot2[];   /* $3C810 " platinum." */
 enum { APPRAISE_GEM, APPRAISE_JEWELRY, APPRAISE_EXIT };
 enum { SELL, KEEP };
 
-#define ITEM_GEM           0x2f         /* Item.type of a gem or a jewel kept */
+#define IT_GEM             0x2f         /* Item.type of a gem or a jewel kept */
 #define NAME_WORD_GEM      0x7a
 #define NAME_WORD_JEWELRY  0x7b
 
@@ -111,7 +111,7 @@ static struct Item *new_gem_item(uint8_t name_word, int16_t value)
     it->name_word[2] = name_word;
     it->name_word[1] = 0;
     it->name_word[0] = 0;
-    it->type = ITEM_GEM;
+    it->type = IT_GEM;
     it->value = value * 2;
     it->weight = 1;
     it->ident_flags = 0;

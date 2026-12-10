@@ -8,8 +8,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define SPELL_ENTANGLE  0x4e
-
 
 extern __far char MsgIsEntangled[];     /* $426CA */
 
@@ -29,7 +27,7 @@ void SpellEntangle(void)
                 continue;
             target = SpellTargets[i];
             saved = SavingThrow(target, SAVE_VS_SPELL, 0);
-            ApplySpellEffect(target, EF_BEFUDDLED, SpellDuration(SPELL_ENTANGLE), 0, 0, 1, saved,
+            ApplySpellEffect(target, EF_BEFUDDLED, SpellDuration(SP_ENTANGLE), 0, 0, 1, saved,
                              MsgIsEntangled);
         }
     }

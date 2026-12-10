@@ -6,8 +6,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
-
-#define SPELL_POWER_WORD_STUN  0x75
+#include "pod_game.h"
 
 
 extern __far char MsgIsStunned[];        /* $43976 "is <effect name>" format */
@@ -34,7 +33,7 @@ static uint8_t stun_rounds(uint8_t hp)
 void SpellPowerWordStun(void)
 {
     struct Player *target;
-    struct SpellInfo *spell = &SpellTable[SPELL_POWER_WORD_STUN];
+    struct SpellInfo *spell = &SpellTable[SP_POWER_WORD_STUN];
     uint8_t rounds;
     uint8_t level;
     char *text;
@@ -43,6 +42,6 @@ void SpellPowerWordStun(void)
     target = FirstSpellTarget;
     rounds = stun_rounds(target->hp);
     text = FormatText(MsgIsStunned, EffectNames[EF_STUNNED]);
-    level = (uint8_t)SpellCasterLevel(SPELL_POWER_WORD_STUN, 1);
+    level = (uint8_t)SpellCasterLevel(SP_POWER_WORD_STUN, 1);
     ApplySpellEffect(target, spell->effect, rounds, level, 0, (int8_t)spell->save_kind, 0, text);
 }

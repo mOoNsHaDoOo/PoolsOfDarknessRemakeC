@@ -4516,7 +4516,7 @@
   [
    "CL_KNIGHT",
    1,
-   "(unused in PoD)"
+   "knight (ClassNames): a warrior class no PoD character can take"
   ],
   [
    "CL_FIGHTER",

@@ -12,7 +12,6 @@
 
 extern __far char MsgIsSlain[];         /* $259C6 */
 
-#define ITEM_TYPE_SLAYER    0x4a        /* the item type that slays the creature */
 
 /*
  * EffectHalveDamageBelowPlus3   [$25920]
@@ -46,6 +45,6 @@ void EffectSlainByItemType4A(struct Player *pl, struct Effect *ef, int16_t remov
 {
     struct Item *weapon = CurrentWeaponItem(CurrentPlayer);
 
-    if (weapon != NULL && weapon->type == ITEM_TYPE_SLAYER)
+    if (weapon != NULL && weapon->type == IT_BOLTS2)
         KnockOut(pl, STATUS_DEAD, MsgIsSlain);
 }

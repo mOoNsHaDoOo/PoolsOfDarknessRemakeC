@@ -11,10 +11,7 @@
 
 extern __far char MsgGoesBerserk2[];    /* $2583E */
 
-#define DMG_DRAGON_BREATH   0x20
 #define CREATURE2_SLAYABLE  0x01        /* creature_flags2: the slayer weapon's foe */
-
-#define CONTROL_BERSERK_NPC 0xb2
 
 /*
  * EffectMagicallyHighlighted   [$25684]
@@ -35,7 +32,7 @@ void EffectImmuneDragonBreath(struct Player *pl, struct Effect *ef, int16_t remo
 {
     if ((uint8_t)removing)
         return;
-    if (DamageType & DMG_DRAGON_BREATH)
+    if (DamageType & DMG_BREATH)
         CancelIncomingEffect(0);
 }
 
@@ -104,7 +101,7 @@ void BerserkEffect(struct Player *pl, struct Effect *ef, int16_t removing)
     if (!(pl->control & CONTROL_NPC) || pl->control == CONTROL_CHARMED)
         pl->control = CONTROL_CHARMED;
     else
-        pl->control = CONTROL_BERSERK_NPC;
+        pl->control = CONTROL_CHARMED_NPC;
     if (GameMode != GM_COMBAT)
         return;
 

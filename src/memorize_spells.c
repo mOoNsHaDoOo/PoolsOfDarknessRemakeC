@@ -85,7 +85,7 @@ int16_t PlayerMemorizeMinutes(struct Player *pl)
         if (!ItemHoldsSpells(it))
             continue;
         /* a container ('I') is scanned through its chain of contents */
-        holder = (it->type == ITEM_CONTAINER) ? it->contents : it;
+        holder = (it->type == IT_BUNDLE) ? it->contents : it;
         do {
             for (i = 1; i <= 3; i++) {
                 if (holder->spell_slot[i] & SPELL_SELECTED) {
@@ -96,7 +96,7 @@ int16_t PlayerMemorizeMinutes(struct Player *pl)
                 }
             }
             holder = holder->contents;
-        } while (it->type == ITEM_CONTAINER && holder != NULL);
+        } while (it->type == IT_BUNDLE && holder != NULL);
     }
 
     flag = 0;
@@ -146,7 +146,7 @@ void CancelPendingScribe(struct Player *pl)
     for (it = pl->items; it != NULL; it = it->next) {
         if (!ItemHoldsSpells(it))
             continue;
-        if (it->type == ITEM_CONTAINER) {
+        if (it->type == IT_BUNDLE) {
             inside = it->contents;
             for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
                 unmark_scroll(inside);

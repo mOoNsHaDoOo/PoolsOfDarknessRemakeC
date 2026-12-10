@@ -85,7 +85,7 @@ void HalveItem(struct Item *item)
 
     if (half == 0) {
         ShowStatus(MsgCannotHalve);
-    } else if (item->type == ITEM_CONTAINER) {
+    } else if (item->type == IT_BUNDLE) {
         halve_bundle(item, half);
     } else {
         rest = item->quantity - half;

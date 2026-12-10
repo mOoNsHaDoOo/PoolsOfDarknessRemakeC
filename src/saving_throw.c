@@ -20,7 +20,6 @@ extern __far char MsgIsCured[];         /* $231B8 */
 #define ROLL_NATURAL_20     100         /* HitRollValue after a natural 20 */
 #define CRITICAL_ABOVE      16
 
-#define EF_DOOMED           0x76        /* every saving throw fails */
 
 /* events (TriggerEvent) */
 #define EV_TO_HIT           10
@@ -107,7 +106,7 @@ int8_t SavingThrow(Player *pl, int16_t type, int16_t bonus)
 
     SaveSucceeded = 1;
     SaveRollValue = (uint8_t)RollDice(1, 20);
-    if (FindEffect(pl, EF_DOOMED, &found))
+    if (FindEffect(pl, EF_DANCING, &found))
         SaveRollValue = 1;
     switch ((uint8_t)SaveRollValue) {
     case 1:

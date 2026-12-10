@@ -12,7 +12,6 @@
 #include "pod_game.h"
 #include "pod_keys.h"
 
-#define SPELL_RESURRECTION      0x69
 
 /* entries of the temple menu */
 enum { TEMPLE_HEAL, TEMPLE_VIEW, TEMPLE_RESTORE_PARTY, TEMPLE_EXIT };
@@ -81,8 +80,8 @@ void FullyRestoreParty(void)
         }
         if (pl->status == STATUS_DEAD && pl->race != 0) {
             FirstSpellTarget = pl;
-            CastingSpell = SPELL_RESURRECTION;
-            SpellHandlers[SPELL_RESURRECTION]();
+            CastingSpell = SP_RESURRECTION;
+            SpellHandlers[SP_RESURRECTION]();
         }
         if (pl->status == STATUS_PETRIFIED) {
             pl->status = STATUS_OKAY;
@@ -92,8 +91,8 @@ void FullyRestoreParty(void)
             drained = has_drained_levels(pl);
             if (drained) {
                 FirstSpellTarget = pl;
-                CastingSpell = SPELL_RESTORATION;
-                SpellHandlers[SPELL_RESTORATION]();
+                CastingSpell = SP_RESTORATION;
+                SpellHandlers[SP_RESTORATION]();
             }
         } while (drained);
         for (ability = AB_STR; ability <= AB_CHA; ability++)

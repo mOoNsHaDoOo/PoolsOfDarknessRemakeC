@@ -7,8 +7,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
-
-#define SPELL_BLESS  1
+#include "pod_game.h"
 
 
 extern __far char FmtBlessIsEffect[];   /* $405D4 "is %s" */
@@ -36,7 +35,7 @@ void ApplySpellToSide(int16_t side, char *message)
     for (i = 1; i <= SpellTargetCount; i++) {
         target = SpellTargets[i];
         if (target->combat_side != (uint8_t)side ||
-            (CastingSpell == SPELL_BLESS && GameMode == GM_COMBAT &&
+            (CastingSpell == SP_BLESS && GameMode == GM_COMBAT &&
              CombatantsNear(SpellTargets[i], 1, 0) != 0))
             SpellTargets[i] = NULL;
     }

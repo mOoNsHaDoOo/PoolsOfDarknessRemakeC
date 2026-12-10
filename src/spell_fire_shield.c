@@ -6,8 +6,8 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
-#define SPELL_FIRE_SHIELD    0x55
 #define EF_FIRE_SHIELD_70    0x70   /* effect $70, added with both shields */
 
 extern char *FireShieldTitle;           /* $7348A title of the choice */
@@ -38,16 +38,16 @@ void SpellFireShield(void)
         switch (kind) {
         case SHIELD_HOT:
             ApplySpellEffect(CurrentPlayer, EF_FIRE_SHIELD_HOT_FLAMES,
-                             SpellDuration(SPELL_FIRE_SHIELD), 0, 0, 0, 0, MsgHotShield);
+                             SpellDuration(SP_FIRE_SHIELD), 0, 0, 0, 0, MsgHotShield);
             ApplySpellEffect(CurrentPlayer, EF_FIRE_SHIELD_70,
-                             SpellDuration(SPELL_FIRE_SHIELD), 0, 0, 0, 0, NoMsgHotShield);
+                             SpellDuration(SP_FIRE_SHIELD), 0, 0, 0, 0, NoMsgHotShield);
             done = 1;
             break;
         case SHIELD_COLD:
             ApplySpellEffect(CurrentPlayer, EF_FIRE_SHIELD_COLD_FLAMES,
-                             SpellDuration(SPELL_FIRE_SHIELD), 0, 0, 0, 0, MsgColdShield);
+                             SpellDuration(SP_FIRE_SHIELD), 0, 0, 0, 0, MsgColdShield);
             ApplySpellEffect(CurrentPlayer, EF_FIRE_SHIELD_70,
-                             SpellDuration(SPELL_FIRE_SHIELD), 0, 0, 0, 0, NoMsgColdShield);
+                             SpellDuration(SP_FIRE_SHIELD), 0, 0, 0, 0, NoMsgColdShield);
             done = 1;
             break;
         default:

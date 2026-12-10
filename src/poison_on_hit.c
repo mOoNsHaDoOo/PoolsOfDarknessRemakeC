@@ -14,9 +14,7 @@
 extern __far char FmtIsPoisoned[];      /* $25334 "is <effect name>" */
 extern __far char MsgIsKilled5[];        /* $2533A */
 
-#define EF_REGENERATION_TICK 0x3e       /* regeneration comes back as this effect */
 #define REGENERATION_PERIOD 60
-#define SAVE_VS_POISON      0
 
 /*
  * EmptyEffectHandler4   [$25160]
@@ -86,7 +84,7 @@ void EffectFireResistRing(struct Player *pl, struct Effect *ef, int16_t removing
  */
 void EffectRegeneration(struct Player *pl, struct Effect *ef, int16_t removing)
 {
-    if (AddEffectUnlessSuppressed(pl, EF_REGENERATION_TICK, ef->param, REGENERATION_PERIOD) &&
+    if (AddEffectUnlessSuppressed(pl, EF_REGENERATION, ef->param, REGENERATION_PERIOD) &&
         HealPlayer(pl, 1, 1))
         ReportHealing(pl);
 }

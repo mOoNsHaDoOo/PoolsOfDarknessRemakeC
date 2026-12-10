@@ -20,11 +20,6 @@ extern __far char MsgLoadNotSaved[];    /* $280C1 */
 
 
 #define DISPLAY_PARTY_MENU  6
-#define DUAL_CLASS_NONE     0x11        /* DualClassMenu: no change */
-#define DUAL_CLASS_PALADIN  3
-#define DUAL_CLASS_RANGER   4
-#define EF_PALADIN_POWERS   8           /* effects that come with a class */
-#define EF_RANGER_POWERS    0x69
 #define PIC_NONE            9
 
 /* the view of the game when the adventure goes on */
@@ -57,17 +52,17 @@ static void change_class(void)
     struct Effect *found;
 
     new_class = DualClassMenu(CurrentPlayer);
-    if (new_class != DUAL_CLASS_NONE) {
-        if (FindEffect(CurrentPlayer, EF_PALADIN_POWERS, &found))
-            RemoveEffect(CurrentPlayer, EF_PALADIN_POWERS, NULL);
-        if (FindEffect(CurrentPlayer, EF_RANGER_POWERS, &found))
-            RemoveEffect(CurrentPlayer, EF_RANGER_POWERS, NULL);
+    if (new_class != NO_CLASS) {
+        if (FindEffect(CurrentPlayer, EF_PROTECTED_FROM_EVIL, &found))
+            RemoveEffect(CurrentPlayer, EF_PROTECTED_FROM_EVIL, NULL);
+        if (FindEffect(CurrentPlayer, EF_RANGER_VS_GIANTS, &found))
+            RemoveEffect(CurrentPlayer, EF_RANGER_VS_GIANTS, NULL);
         switch (new_class) {
-        case DUAL_CLASS_PALADIN:
-            AddEffect(CurrentPlayer, EF_PALADIN_POWERS, 0, 0xff, 0);
+        case CL_PALADIN:
+            AddEffect(CurrentPlayer, EF_PROTECTED_FROM_EVIL, 0, 0xff, 0);
             break;
-        case DUAL_CLASS_RANGER:
-            AddEffect(CurrentPlayer, EF_RANGER_POWERS, 0, 0xff, 0);
+        case CL_RANGER:
+            AddEffect(CurrentPlayer, EF_RANGER_VS_GIANTS, 0, 0xff, 0);
             break;
         }
     }

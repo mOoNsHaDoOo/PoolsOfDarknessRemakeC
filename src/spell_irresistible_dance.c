@@ -6,17 +6,15 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
-
-#define SPELL_IRRESISTIBLE_DANCE  0x79
-#define EF_DANCING                0x76    /* effect type $76: dancing wildly */
+#include "pod_game.h"
 
 extern __far char MsgBeginsToDance[];    /* $43BEA */
 
 /* adds one of the two effects of the dance for the spell's duration */
 static void add_dance_effect(struct Player *target, uint16_t type, char *text)
 {
-    uint8_t level = (uint8_t)SpellCasterLevel(SPELL_IRRESISTIBLE_DANCE, 1);
-    int16_t duration = SpellDuration(SPELL_IRRESISTIBLE_DANCE);
+    uint8_t level = (uint8_t)SpellCasterLevel(SP_IRRESISTIBLE_DANCE, 1);
+    int16_t duration = SpellDuration(SP_IRRESISTIBLE_DANCE);
 
     ApplySpellEffect(target, type, duration, level, 0, 0, 0, text);
 }

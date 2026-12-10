@@ -7,8 +7,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define DAMAGE_PETRIFY   0x40     /* DamageType */
-
 
 extern __far char MsgTurnedToStone3[];    /* $43754 */
 
@@ -20,7 +18,7 @@ void SpellFleshToStone(void)
 {
     struct Player *target;
 
-    DamageType = DAMAGE_PETRIFY;
+    DamageType = DMG_DEATH;
     target = FirstSpellTarget;
     DamageAmount = 0xff;
     TriggerEvent(9, &target);

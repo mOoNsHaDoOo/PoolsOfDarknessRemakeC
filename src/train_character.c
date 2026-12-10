@@ -16,9 +16,6 @@
 
 #define MAX_TABLE_LEVEL  12    /* levels 0..11 are in the experience table */
 
-/* effects given back by the former class of a dual-class human */
-#define EF_RANGER_FORMER   0x69
-#define EF_PALADIN_FORMER  0x08
 
 #define FOREVER          0xff  /* AddEffect duration */
 
@@ -353,11 +350,11 @@ void TrainCharacter(void)
         }
         if (FormerClassActive(CurrentPlayer)) {
             if (CurrentPlayer->level_former[CL_RANGER] != 0
-                && !FindEffect(CurrentPlayer, EF_RANGER_FORMER, &found))
-                AddEffect(CurrentPlayer, EF_RANGER_FORMER, 0, FOREVER, 0);
+                && !FindEffect(CurrentPlayer, EF_RANGER_VS_GIANTS, &found))
+                AddEffect(CurrentPlayer, EF_RANGER_VS_GIANTS, 0, FOREVER, 0);
             if (CurrentPlayer->level_former[CL_PALADIN] != 0
-                && !FindEffect(CurrentPlayer, EF_PALADIN_FORMER, &found))
-                AddEffect(CurrentPlayer, EF_PALADIN_FORMER, 0, FOREVER, 0);
+                && !FindEffect(CurrentPlayer, EF_PROTECTED_FROM_EVIL, &found))
+                AddEffect(CurrentPlayer, EF_PROTECTED_FROM_EVIL, 0, FOREVER, 0);
         }
     }
     if (CurrentPlayer->highest_level > CurrentPlayer->dual_class_level)

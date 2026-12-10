@@ -401,7 +401,13 @@ extern uint8_t ScreenRedrawn;                    /* $76EA2: a big picture replac
 extern uint16_t EclPC;                           /* $76EA4: address of the next ECL byte */
 extern uint8_t *EclCode;                         /* $76EA6 ECL program, indexed by ECL address ($8000...) */
 extern uint8_t EclOperandType[];                 /* $76EAA operand kinds: 0 byte, 1/3 variable, 2 word, $80 string, $81 string variable */
-#define OPERAND_STRING  0x80                     /* EclOperandType: kinds from here on are strings */
+/* EclOperandType */
+#define OPERAND_IMMEDIATE   0                    /* an immediate byte (docs/ECL.md) */
+#define OPERAND_VARIABLE    1                    /* a variable (address) */
+#define OPERAND_WORD        2                    /* an immediate word */
+#define OPERAND_VARIABLE3   3                    /* a variable, too */
+#define OPERAND_STRING      0x80                 /* a string; kinds from here on are strings */
+#define OPERAND_STRING_VAR  0x81                 /* a string variable */
 extern uint8_t EclOperandLo[];                   /* $76EEB: value / low byte of operand n */
 extern uint8_t EclOperandHi[];                   /* $76F2C: high byte of operand n */
 extern char  EclStrings[][ECL_STRING_SIZE];      /* $76F6E: string operands (1-based) */

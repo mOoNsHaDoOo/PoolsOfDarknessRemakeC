@@ -7,8 +7,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define SPELL_FUMBLE    0x56
-
 
 extern __far char MsgIsClumsy[];        /* $42BDA */
 extern __far char MsgFumbleSlowed[];    /* $42BE4 */
@@ -24,12 +22,12 @@ void SpellFumble(void)
 
     DamageType = 0x40;
     if (!SavingThrow(target, SAVE_VS_SPELL, 0)) {
-        ApplySpellEffect(target, EF_BEFUDDLED, SpellDuration(SPELL_FUMBLE), 0, 0, 0, 0,
+        ApplySpellEffect(target, EF_BEFUDDLED, SpellDuration(SP_FUMBLE), 0, 0, 0, 0,
                          MsgIsClumsy);
         if (FindEffect(target, EF_BEFUDDLED, &found))
             CallEffectHandler(EF_BEFUDDLED, target, NULL, 0);
     } else {
-        ApplySpellEffect(target, EF_SLOWED, SpellDuration(SPELL_FUMBLE), 0, 0, 0, 0,
+        ApplySpellEffect(target, EF_SLOWED, SpellDuration(SP_FUMBLE), 0, 0, 0, 0,
                          MsgFumbleSlowed);
         if (FindEffect(target, EF_SLOWED, &found))
             CallEffectHandler(EF_SLOWED, target, NULL, 0);

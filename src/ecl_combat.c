@@ -16,20 +16,17 @@
 
 extern __far char MsgPartyKilled[];     /* $2F47C */
 
-/* operands of the current command (index 1..) */
-#define OPERAND_VARIABLE   1
-
 #define OP_ON_GOTO      0x25            /* ON GOSUB is $26 */
 
 /* DAMAGE: bits of the first operand */
-#define DMG_SAVE_KIND      0x0f         /* kind of saving throw */
-#define DMG_FULL_ON_SAVE   0x10         /* see EclDamage */
-#define DMG_NO_SAVE        0x20
-#define DMG_ALL_MEMBERS    0x40
-#define DMG_SAVING_THROW   0x80         /* clear: the low bits count attacks */
+#define ECL_DMG_SAVE_KIND      0x0f         /* kind of saving throw */
+#define ECL_DMG_FULL_ON_SAVE   0x10         /* see EclDamage */
+#define ECL_DMG_NO_SAVE        0x20
+#define ECL_DMG_ALL_MEMBERS    0x40
+#define ECL_DMG_SAVING_THROW   0x80         /* clear: the low bits count attacks */
 /* DAMAGE: bits of the fifth operand */
-#define DMG_SAVE_TYPE      0x07
-#define DMG_CURRENT_PLAYER 0x80
+#define ECL_DMG_SAVE_TYPE      0x07
+#define ECL_DMG_CURRENT_PLAYER 0x80
 
 /* data without a name before (names given for this module) */
 extern uint8_t PartyCheckFlag;          /* $77AE1 set to $FF by PARTY CHECK */
@@ -258,25 +255,25 @@ void EclDelay(void)
 
 /*
  * Saving throw against the damage of EclDamage: a failed throw (0) gives
- * half the damage, else the full damage only with DMG_FULL_ON_SAVE.
+ * half the damage, else the full damage only with ECL_DMG_FULL_ON_SAVE.
  */
 static void damage_with_save(struct Player *pl, uint16_t damage, uint8_t flags, uint8_t save_type)
 {
-    if (!SavingThrow(pl, (int8_t)save_type, flags & DMG_SAVE_KIND))
+    if (!SavingThrow(pl, (int8_t)save_type, flags & ECL_DMG_SAVE_KIND))
         ShowDamage(damage >> 1, pl);
-    else if (flags & DMG_FULL_ON_SAVE)
+    else if (flags & ECL_DMG_FULL_ON_SAVE)
         ShowDamage(damage, pl);
 }
 
 /*
  * EclDamage   [$2f1d0]
  * DAMAGE flags, dice, sides, bonus, save: damage (dice d sides + bonus)
- * to the party.  Without DMG_SAVING_THROW the low bits of flags count
+ * to the party.  Without ECL_DMG_SAVING_THROW the low bits of flags count
  * attacks against random members, each an attack roll (EclAttackHits with
  * the fifth operand) and a new damage roll.  With it: every member
- * (DMG_ALL_MEMBERS; no saving throw with DMG_NO_SAVE), the current
- * character (save & DMG_CURRENT_PLAYER: full damage when the throw fails,
- * half with DMG_FULL_ON_SAVE otherwise, the reverse of the other cases),
+ * (ECL_DMG_ALL_MEMBERS; no saving throw with ECL_DMG_NO_SAVE), the current
+ * character (save & ECL_DMG_CURRENT_PLAYER: full damage when the throw fails,
+ * half with ECL_DMG_FULL_ON_SAVE otherwise, the reverse of the other cases),
  * or one random member.  Then the party may be dead.
  */
 void EclDamage(void)
@@ -297,23 +294,23 @@ void EclDamage(void)
     bonus = (uint8_t)EclEvalOperand(4);
     save = (uint8_t)EclEvalOperand(5);
     damage = RollDice(dice, sides) + bonus;
-    full_on_save = flags & DMG_FULL_ON_SAVE;
-    if (flags & DMG_ALL_MEMBERS)
+    full_on_save = flags & ECL_DMG_FULL_ON_SAVE;
+    if (flags & ECL_DMG_ALL_MEMBERS)
         all = 1;
     else
         victim = (uint8_t)RollDice(1, GameVars->party_count);
 
-    if (flags & DMG_SAVING_THROW) {
-        save_kind = flags & DMG_SAVE_KIND;
-        save_type = save & DMG_SAVE_TYPE;
+    if (flags & ECL_DMG_SAVING_THROW) {
+        save_kind = flags & ECL_DMG_SAVE_KIND;
+        save_type = save & ECL_DMG_SAVE_TYPE;
         if (all) {
             for (; pl != NULL; pl = pl->next) {
-                if (flags & DMG_NO_SAVE)
+                if (flags & ECL_DMG_NO_SAVE)
                     ShowDamage(damage, pl);
                 else
                     damage_with_save(pl, damage, flags, save_type);
             }
-        } else if (save & DMG_CURRENT_PLAYER) {
+        } else if (save & ECL_DMG_CURRENT_PLAYER) {
             if (save_type == 0 || !SavingThrow(CurrentPlayer, (int8_t)(save_type - 1), save_kind))
                 ShowDamage(damage, CurrentPlayer);
             else if (full_on_save)

@@ -16,7 +16,6 @@ extern __far char MsgGazes2[];          /* $2566C */
 extern __far char MsgStaresBlankly[];   /* $25675 */
 
 #define CREATURE_ANIMAL     0x45        /* creature_flags bits of animals */
-#define FEEBLEMIND_GAZE_AIM 0x44        /* ChooseSpellTargetsHook: targets as for spell $44 */
 
 /*
  * EffectInvisibleToAnimals   [$25514]
@@ -46,7 +45,7 @@ void FeeblemindGaze(struct Player *pl, struct Effect *ef, int16_t removing)
 
     if ((uint8_t)removing)
         return;
-    ChooseSpellTargetsHook(FEEBLEMIND_GAZE_AIM, 1, &chosen);
+    ChooseSpellTargetsHook(SP_POISON, 1, &chosen);    /* targets as for poison */
     ActionTarget = FirstSpellTarget;
     if (!chosen || (uint8_t)CombatantDistance(pl, ActionTarget) >= 2)
         return;
@@ -60,7 +59,7 @@ void FeeblemindGaze(struct Player *pl, struct Effect *ef, int16_t removing)
     from_x = CombatantX(pl);
     AnimateMissile(from_x, from_y, to_x, to_y, 4, 0x2d);
     if (!SavingThrow(ActionTarget, SAVE_VS_SPELL, 0) &&
-        !FindEffect(ActionTarget, EF_MIND_PROTECTED, &found))
+        !FindEffect(ActionTarget, EF_GAZE_IMMUNE, &found))
         ApplySpellEffect(ActionTarget, EF_CONFUSED, RollDice(1, 10) + 2, (int8_t)pl->combat_side,
                          1, 1, 0, MsgStaresBlankly);
 }

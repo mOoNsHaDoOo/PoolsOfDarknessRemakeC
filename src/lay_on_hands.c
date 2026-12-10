@@ -26,7 +26,7 @@ extern __far char FmtUnaffected[];       /* $33E69 */
 /* a paladin, or a former paladin whose old class works again */
 static int8_t is_paladin(struct Player *pl)
 {
-    return (int8_t)(pl->char_class == CLASS_PALADIN ||
+    return (int8_t)(pl->char_class == CC_PALADIN ||
                     (pl->level_former[CL_PALADIN] != 0 && FormerClassActive(pl)));
 }
 

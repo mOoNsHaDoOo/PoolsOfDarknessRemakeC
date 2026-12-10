@@ -14,9 +14,6 @@ extern __far char MsgIsConfused[];      /* $24B12 */
 extern __far char MsgGoesBerserk[];     /* $24B1E */
 extern __far char MsgIsEnraged[];       /* $24B2B */
 
-/* the two effects a disease is made of */
-#define EF_DISEASE_PART1    0x2b
-#define EF_DISEASE_PART2    0x2c
 
 /*
  * BlindnessEffect   [$24876]
@@ -39,8 +36,8 @@ void BlindnessEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 void DiseaseEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 {
     if (!(uint8_t)removing) {
-        CallEffectHandler(EF_DISEASE_PART1, pl, ef, 0);
-        CallEffectHandler(EF_DISEASE_PART2, pl, ef, 0);
+        CallEffectHandler(EF_STRENGTH_DRAIN, pl, ef, 0);
+        CallEffectHandler(EF_HP_DRAIN, pl, ef, 0);
     }
 }
 

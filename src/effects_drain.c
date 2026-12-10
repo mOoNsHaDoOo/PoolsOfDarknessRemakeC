@@ -20,12 +20,9 @@ extern __far char MsgTurnedToStone[];   /* $2514C */
 #define CREATURE_BIT2    0x04   /* creature_flags */
 #define CREATURE_BIT5    0x20
 
-#define EF_HP_DRAIN_TICK        0x2c    /* the drain comes back as this effect */
 #define PRAYER_SIDE             0x80    /* prayer parameter: side of the caster */
 
 /* petrifying gaze */
-#define STONE_GAZE_AIM          0x82    /* ChooseSpellTargetsHook: targets as for spell $82 */
-#define EF_STONE_IMMUNE_A       0x7e    /* the target cannot be petrified */
 #define EF_STONE_IMMUNE_B       0x4f
 
 /* a missile from one creature to another on the combat map */
@@ -48,7 +45,7 @@ static void gaze_missile(struct Player *from, struct Player *to)
  */
 void HitPointDrainEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 {
-    if (!AddEffectUnlessSuppressed(pl, EF_HP_DRAIN_TICK, ef->param, 10))
+    if (!AddEffectUnlessSuppressed(pl, EF_HP_DRAIN, ef->param, 10))
         return;
     if (pl->hp < 2) {
         AddEffect(pl, EF_HELPLESS, 0, 0xff, 0);
@@ -174,7 +171,8 @@ void PetrifyingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
 
     if ((uint8_t)removing)
         return;
-    ChooseSpellTargetsHook(STONE_GAZE_AIM, 1, &CombatMenuAnswered);
+    /* targets as for the wand of paralyzation */
+    ChooseSpellTargetsHook(SP_WAND_OF_PARALYZATION, 1, &CombatMenuAnswered);
     if (IsPartySide(pl) != FirstSpellTarget->combat_side)
         CombatMenuAnswered = 0;
     if (!CombatMenuAnswered)
@@ -191,7 +189,7 @@ void PetrifyingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
         ActionTarget = pl;
     }
     if (!SavingThrow(ActionTarget, SAVE_VS_PETRIFY, 0) &&
-        !FindEffect(ActionTarget, EF_STONE_IMMUNE_A, &found) &&
+        !FindEffect(ActionTarget, EF_GAZE_IMMUNE, &found) &&
         !FindEffect(ActionTarget, EF_STONE_IMMUNE_B, &found))
         KnockOut(ActionTarget, STATUS_PETRIFIED, MsgTurnedToStone);
 }

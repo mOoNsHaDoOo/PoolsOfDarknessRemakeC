@@ -50,37 +50,6 @@ extern __far char MsgCausesSeriousWounds[]; /* $1C4BB */
 #define AIM_TO_ROW        4
 #define AIM_TO_SQUARE     5
 
-/* spells looked at by name (SpellNames) */
-#define SP_BLESS                  0x01
-#define SP_CHARM_PERSON           0x0a
-#define SP_MAGIC_MISSILE          0x0f
-#define SP_SLEEP                  0x15
-#define SP_PRAYER                 0x2a
-#define SP_FIREBALL               0x2f
-#define SP_HOLD_PERSON_2          0x31
-#define SP_LIGHTNING_BOLT         0x33
-#define SP_SLOW                   0x37
-#define SP_CAUSE_SERIOUS_WOUNDS   0x42
-#define SP_POISON                 0x44
-#define SP_FLAME_STRIKE           0x4a
-#define SP_SLAY_LIVING            0x4c
-#define SP_HOLD_MONSTERS          0x5e
-#define SP_CHARM_PERSON_OR_MAMMAL 0x60
-#define SP_DEATH_SPELL            0x6e
-#define SP_DELAYED_BLAST_FIREBALL 0x73
-#define SP_MASS_CHARM             0x78
-#define SP_WAND_OF_PARALYZATION   0x82
-#define SP_NECKLACE_OF_MISSILES   0x85
-#define SP_WAND_OF_MAGIC_MISSILES 0x86
-
-/* Player.creature_flags2 bits tested here */
-#define CF2_PERSON        0x02   /* can be charmed or held as a person */
-#define CF2_UNDEAD        0x08   /* death magic does not work */
-#define CF2_NO_POISON     0x10
-
-/* Player.creature_flags */
-#define CF_MAMMAL         0x02
-
 /* one step of the aiming cursor towards dir, recentering the view */
 #define STEP_CURSOR(dir)                                          \
     do {                                                          \
@@ -222,11 +191,11 @@ int8_t AiSpellWorth(Player *pl, int16_t spell_w, int16_t side)
             worth = 1;
         break;
     case SP_CHARM_PERSON_OR_MAMMAL:
-        if ((int8_t)pl->race < RACE_MONSTER || (pl->creature_flags & CF_MAMMAL))
+        if ((int8_t)pl->race < RACE_MONSTER || (pl->creature_flags & CREATURE_MAMMAL))
             worth = 1;
         break;
     case SP_CHARM_PERSON:
-        if ((pl->creature_flags2 & CF2_PERSON) && pl->combat_size == 1)
+        if ((pl->creature_flags2 & CREATURE2_PERSON) && pl->combat_size == 1)
             worth = 1;
         break;
     case SP_MAGIC_MISSILE:
@@ -239,8 +208,8 @@ int8_t AiSpellWorth(Player *pl, int16_t spell_w, int16_t side)
             worth = 1;
         break;
     case SP_HOLD_PERSON:
-    case SP_HOLD_PERSON_2:
-        if ((int8_t)pl->race < RACE_MONSTER && (pl->creature_flags2 & CF2_PERSON) &&
+    case SP_HOLD_PERSON_MAGE:
+        if ((int8_t)pl->race < RACE_MONSTER && (pl->creature_flags2 & CREATURE2_PERSON) &&
             !HAS(pl, EF_HELD))
             worth = 1;
         break;
@@ -265,7 +234,7 @@ int8_t AiSpellWorth(Player *pl, int16_t spell_w, int16_t side)
         break;
     case SP_SLAY_LIVING:
     case SP_DEATH_SPELL:
-        if (!(pl->creature_flags2 & CF2_UNDEAD))
+        if (!(pl->creature_flags2 & CREATURE2_NO_DEATH))
             worth = 1;
         break;
     case SP_CONFUSION:
@@ -273,13 +242,13 @@ int8_t AiSpellWorth(Player *pl, int16_t spell_w, int16_t side)
         worth = 1;
         break;
     case SP_POISON:
-        if (!(pl->creature_flags2 & CF2_NO_POISON))
+        if (!(pl->creature_flags2 & CREATURE2_NO_POISON))
             worth = 1;
         break;
     case SP_CHARM_MONSTERS:
     case SP_HOLD_MONSTERS:
     case SP_MASS_CHARM:
-        if (pl->creature_flags2 & CF2_PERSON)
+        if (pl->creature_flags2 & CREATURE2_PERSON)
             worth = 1;
         break;
     case SP_FEAR:

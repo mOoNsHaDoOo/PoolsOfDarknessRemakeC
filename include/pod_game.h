@@ -10,28 +10,29 @@
 #define PARTY_SCROLLS_MAX    120    /* scrolls in bundles the party may carry */
 #define MAX_LEVEL            40     /* no class goes beyond level 40 */
 
-/* Player.status (names: DATA $7325E) */
+/* Player.status (names: DATA $7325E; 9 and 10 have none) */
 #define STATUS_OKAY          0
-#define STATUS_ANIMATED      1      /* animated dead */
+#define STATUS_ANIMATED      1      /* animated dead (does not get the controls back) */
 #define STATUS_RUNNING       3      /* fled from the combat, keeps his hit points */
 #define STATUS_UNCONSCIOUS   4
 #define STATUS_DYING         5
 #define STATUS_DEAD          6
 #define STATUS_PETRIFIED     7
-#define STATUS_GONE          8      /* disintegrated, dispelled, drained away: no body */
-#define STATUS_WAITING       9      /* added to the combat, not on the map yet */
+#define STATUS_GONE          8      /* disintegrated, dispelled, drained away, dead
+                                     * of old age: no body */
+#define STATUS_WAITING       9      /* added to the combat (summoned, a group of
+                                     * monsters), not on the map yet: not counted */
+#define STATUS_REMOVED       10     /* taken out of the combat: does not fall */
 
 /* classes (CL_* of pod_structs.h): entries of Player.level[] */
 #define CLASS_COUNT          7
 
 /* Player.char_class: the single classes have the numbers of CL_*, the
- * combinations follow */
-#define CLASS_CLERIC         0
-#define CLASS_FIGHTER        2
-#define CLASS_PALADIN        3
-#define CLASS_RANGER         4
-#define CLASS_MAGE           5
-#define CLASS_THIEF          6
+ * combinations follow (ClassNames, DATA $472BC) */
+enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIEF,
+       CC_MONK, CC_CLERIC_FIGHTER, CC_CLERIC_FIGHTER_MAGE, CC_CLERIC_RANGER,
+       CC_CLERIC_MAGE, CC_CLERIC_THIEF, CC_FIGHTER_MAGE, CC_FIGHTER_THIEF,
+       CC_FIGHTER_MAGE_THIEF, CC_MAGE_THIEF, CC_COUNT };
 
 /* Player.race (names: DATA $7320A) */
 #define RACE_ELF             0
@@ -43,20 +44,39 @@
 #define RACE_MONSTER         6      /* from here on: not a race of persons */
 
 /* Player.control */
-#define CONTROL_NPC          0x80   /* and above: not a player character */
-#define CONTROL_CHARMED      0xb3   /* a charmed combatant */
+#define CONTROL_NPC          0x80   /* and above: moved by the computer, not a
+                                     * player character */
+#define CONTROL_CHARMED_NPC  0xb2   /* an NPC charmed or gone berserk */
+#define CONTROL_CHARMED      0xb3   /* a player character the computer moves for
+                                     * a while: charmed, confused, berserk or
+                                     * frightened */
 
 /* Player.combat_side */
+#define SIDE_PARTY           0
 #define SIDE_MONSTERS        1
 
-/* Player.creature_flags, creature_flags2 */
+/* Player.creature_flags */
 #define CREATURE_EVIL        0x01   /* dispel evil hits it */
-#define CREATURE2_NO_POISON  0x10   /* not hurt by poison (Cloudkill) */
+#define CREATURE_MAMMAL      0x02   /* charm person or mammal works on it */
+
+/* Player.creature_flags2 */
+#define CREATURE2_PERSON     0x02   /* can be charmed or held as a person */
+#define CREATURE2_NO_DEATH   0x08   /* death magic (DMG_DEATH) does nothing to it:
+                                     * not slain, not destroyed, no "dying" or
+                                     * "killed" line */
+#define CREATURE2_NO_POISON  0x10   /* not hurt by poison (DMG_POISON, Cloudkill) */
 
 /* index of Player.saving_throw */
+#define SAVE_VS_POISON       0      /* paralysis, poison, death magic */
 #define SAVE_VS_PETRIFY      1
+#define SAVE_VS_ROD          2      /* rods, staves, wands */
 #define SAVE_VS_BREATH       3
 #define SAVE_VS_SPELL        4
+
+/* SpellInfo.save_kind (ApplySpellEffect save_kind, DamagePlayer on_save):
+ * what a successful saving throw does */
+#define SAVE_NEGATES         1      /* no effect, no damage */
+#define SAVE_HALVES          2      /* half damage */
 
 /* DamageType bits */
 #define DMG_FIRE             0x01
@@ -64,72 +84,161 @@
 #define DMG_ELECTRICITY      0x04
 #define DMG_MAGIC            0x08   /* a spell (barkskin helps against the rest) */
 #define DMG_GAZE             0x10
+#define DMG_BREATH           0x20   /* dragon breath (acid and poison breath: this bit alone) */
+#define DMG_DEATH            0x40   /* death magic: death spell, petrification,
+                                     * disintegration, destruction */
 #define DMG_POISON           0x80
 
-/* effect types besides the EF_* of pod_structs.h */
+/* effect types besides the EF_* of pod_structs.h (no names in
+ * EffectNames; handlers: InitEffectHandlers) */
 #define EF_POISON_DAMAGE     0x16   /* the effect removed with the poison */
+#define EF_DWARF_TO_HIT      0x1a   /* +1 to hit creatures with creature_flags bit 7 */
+#define EF_STRENGTH_DRAIN    0x2b   /* StrengthDrainEffect: half of the disease */
+#define EF_HP_DRAIN          0x2c   /* HitPointDrainEffect: the other half */
 #define EF_GAZE_REFLECTABLE  0x3b   /* the gazer's gaze can be reflected */
+#define EF_REGENERATION      0x3e   /* EffectRegeneration (constitution 20 and above) */
 #define EF_REFLECTS_GAZE     0x48   /* the target reflects gazes */
-#define EF_MIND_PROTECTED    0x7e   /* the target's mind is protected */
+#define EF_RANGER_VS_GIANTS  0x69   /* EffectRangerGiantDamage, comes with the ranger class */
+#define EF_DANCING           0x76   /* armour class -4, every saving throw fails */
+#define EF_GAZE_IMMUNE       0x7e   /* gazes always fail against it (the saving
+                                     * throw roll is set to 20) */
+#define EF_ITEM_POWER        0x7f   /* EffectToggleItemEffect: the power of a readied
+                                     * item; called in place of every handler while
+                                     * EffectHandlersDisabled is set */
+
+/* effect types of the monsters' special attacks (EffectHandlers, $77700) */
+#define EF_BREATH_FIRE       0x53
+#define EF_BREATH_FIRE2      0x54
+#define EF_BREATH_COLD       0x55
+#define EF_BREATH_POISON     0x5a
+#define EF_BREATH_LIGHTNING  0x5b
+#define EF_BREATH_ACID       0x60
+#define EF_GAZE              0x7c
 
 /* Player.memorized[]: a spell id, the high bit set while the spell is
- * selected but not memorized yet */
+ * not memorized: selected to be memorized, or cast and to be memorized
+ * again */
 #define MEMORIZED_SIZE       0x8d   /* entries of Player.memorized */
 #define SPELL_ID_MASK        0x7f
 #define SPELL_SELECTED       0x80
 
-/* spell ids used by name (SpellNames, DATA $7250A) */
-#define SP_CURE_LIGHT_WOUNDS    0x03
-#define SP_HOLD_PERSON          0x17
-#define SP_STINKING_CLOUD       0x22
-#define SP_HEAL                 0x24
-#define SP_CURE_BLINDNESS       0x25
-#define SP_REMOVE_CURSE         0x2b
-#define SP_CURE_SERIOUS_WOUNDS  0x3a
-#define SP_CURE_CRITICAL_WOUNDS 0x47
-#define SP_CHARM_MONSTERS       0x51
-#define SP_CONFUSION            0x52
-#define SP_FEAR                 0x54
-#define SP_CLOUD_KILL           0x5b
-#define SP_BLADE_BARRIER        0x65
-#define SPELL_RESTORATION       0x66
-#define SP_STONE_TO_FLESH       0x71
-#define LAST_SPELL_ID           0x7e
+/* spell ids used by name (SpellNames, DATA $7250A; handlers:
+ * InitSpellHandlers) */
+#define SP_BLESS                  0x01
+#define SP_CURE_LIGHT_WOUNDS      0x03
+#define SP_DETECT_MAGIC_CLERIC    0x05
+#define SP_CHARM_PERSON           0x0a
+#define SP_DETECT_MAGIC_MAGE      0x0b
+#define SP_MAGIC_MISSILE          0x0f
+#define SP_SLEEP                  0x15
+#define SP_HOLD_PERSON            0x17
+#define SP_STINKING_CLOUD         0x22
+#define SP_HEAL                   0x24
+#define SP_CURE_BLINDNESS         0x25
+#define SP_PRAYER                 0x2a
+#define SP_REMOVE_CURSE           0x2b
+#define SP_FIREBALL               0x2f
+#define SP_HOLD_PERSON_MAGE       0x31
+#define SP_LIGHTNING_BOLT         0x33
+#define SP_SLOW                   0x37
+#define SP_CURE_SERIOUS_WOUNDS    0x3a
+#define SP_CAUSE_SERIOUS_WOUNDS   0x42
+#define SP_NEUTRALIZE_POISON      0x43
+#define SP_POISON                 0x44
+#define SP_CURE_CRITICAL_WOUNDS   0x47
+#define SP_DISPEL_EVIL            0x49
+#define SP_FLAME_STRIKE           0x4a
+#define SP_RAISE_DEAD             0x4b
+#define SP_SLAY_LIVING            0x4c
+#define SP_DETECT_MAGIC_DRUID     0x4d
+#define SP_ENTANGLE               0x4e
+#define SP_FAERIE_FIRE            0x4f
+#define SP_CHARM_MONSTERS         0x51
+#define SP_CONFUSION              0x52
+#define SP_DIMENSION_DOOR         0x53
+#define SP_FEAR                   0x54
+#define SP_FIRE_SHIELD            0x55
+#define SP_FUMBLE                 0x56
+#define SP_ICE_STORM              0x57
+#define SP_MINOR_GLOBE            0x58
+#define SP_REMOVE_CURSE_MAGE      0x59
+#define SP_CLOUD_KILL             0x5b
+#define SP_CONE_OF_COLD           0x5c
+#define SP_HOLD_MONSTERS          0x5e
+#define SP_CHARM_PERSON_OR_MAMMAL 0x60
+#define SP_BLADE_BARRIER          0x65
+#define SP_RESTORATION            0x66
+#define SP_ENERGY_DRAIN           0x67
+#define SP_RESURRECTION           0x69
+#define SP_PROT_FROM_FIRE         0x6d
+#define SP_DEATH_SPELL            0x6e
+#define SP_DISINTEGRATE           0x6f
+#define SP_GLOBE                  0x70
+#define SP_STONE_TO_FLESH         0x71
+#define SP_FLESH_TO_STONE         0x72
+#define SP_DELAYED_BLAST_FIREBALL 0x73
+#define SP_POWER_WORD_STUN        0x75
+#define SP_FIRE_TOUCH             0x76
+#define SP_IRON_SKIN              0x77
+#define SP_MASS_CHARM             0x78
+#define SP_IRRESISTIBLE_DANCE     0x79
+#define SP_METEOR_SWARM           0x7c
+#define LAST_SPELL_ID             0x7e   /* the last spell of the classes; the
+                                          * powers of items follow */
+#define SP_WAND_OF_PARALYZATION   0x82
+#define SP_NECKLACE_OF_MISSILES   0x85
+#define SP_WAND_OF_MAGIC_MISSILES 0x86
 
 /* spell classes (SpellInfo.spell_class, rows of Player.spells_per_level) */
 #define SPELLS_CLERIC        0
 #define SPELLS_DRUID         1
 #define SPELLS_MAGE          2
+#define SPELLS_ITEM          4      /* spells of items: always level 12 */
 
 /* index of Player.spells_per_level: class * 9 + level - 1 */
 #define SLOTS(cls, lvl)      ((cls) * 9 + (lvl) - 1)
 
 /* Item.type */
-#define TYPE_BOLTS           0x0c
-#define TYPE_ARROWS          0x1e   /* sold by the score */
-#define ITEM_SCROLL          0x27   /* scroll of magic-user spells */
-#define ITEM_SCROLL2         0x28   /* scroll of cleric spells */
-#define ITEM_CONTAINER       'I'    /* a bundle holding other items (contents) */
+#define IT_BOLTS             0x0c
+#define IT_ARROWS            0x1e   /* sold by the score */
+#define IT_SCROLL_MAGE       0x27   /* scroll of magic-user spells */
+#define IT_SCROLL_CLERIC     0x28   /* scroll of cleric spells */
+#define IT_BUNDLE            'I'    /* a bundle holding other items (contents) */
+#define IT_BOLTS2            0x4a   /* also the item type that slays the creatures
+                                     * with effect $52 */
 #define NO_ITEM              0xff   /* an unused item record */
 
-/* Item.spell_slot[3] */
-#define EFFECT_PASSIVE       0x80   /* the effect works while the item is readied */
+/* Item.spell_slot[3] of a magic item: the power of the item, bit 7 when
+ * it works only while the item is readied */
+#define EFFECT_PASSIVE       0x80
+#define POWER_EFFECT         0      /* an effect handler (spell_slot[2]) */
+#define POWER_WIZARDRY       1      /* doubles the 5th level magic-user spells */
+#define POWER_STR_18_100     3      /* strength 18/100 (gauntlets) */
+#define POWER_STR_GIANT      5      /* strength 18 + spell_slot[2] (girdle) */
+#define POWER_CON_SAVES      6      /* adds the constitution bonus to saves */
+#define POWER_HAMMER         9      /* put away: the spiritual hammer goes */
 
 /* ItemType.weapon_flags */
 #define WF_USES_ARROWS       0x01   /* ammunition: readied[RD_ARROWS] */
-#define WF_STRENGTH          0x04   /* strength bonuses apply */
+#define WF_DEX_TO_HIT        0x02   /* missile: dexterity bonus to hit */
+#define WF_STRENGTH          0x04   /* strength bonuses apply; with WF_THROWN the
+                                     * weapon also strikes in melee */
+#define WF_LAUNCHER          0x08   /* bow or sling: shoots ammunition */
 #define WF_THROWN            0x10   /* thrown: the weapon itself flies */
 #define WF_USES_BOLTS        0x80   /* ammunition: readied[RD_BOLTS] */
+#define WF_NO_AMMO           (WF_LAUNCHER | WF_DEX_TO_HIT)  /* the flags of a
+                                     * launcher that needs no ammunition */
 
-/* places of Player.readied[] */
+/* places of Player.readied[]; ItemType.slot is the place of the item */
 #define RD_WEAPON            0
+#define RD_SHIELD            1
+#define RD_ARMOR             2
+#define RD_BRACERS           7
+#define RD_RING1             9      /* ItemType.slot of the rings */
+#define RD_RING2             10
 #define RD_ARROWS            11
 #define RD_BOLTS             12
 #define READIED_SLOTS        13
-
-/* ItemType.slot: where the item is readied */
-#define SLOT_SHIELD          1
-#define SLOT_RING            9
 
 /* directions (PartyFacing, combat steps): 0..7 clockwise from north */
 #define DIR_NORTH            0

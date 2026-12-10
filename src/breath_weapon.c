@@ -10,15 +10,8 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-/* effect types of the breath weapons */
-#define BREATH_FIRE        0x53
-#define BREATH_FIRE2       0x54
-#define BREATH_COLD        0x55
-#define BREATH_ACID        0x60
-
-#define DMG_BREATH_FIRE    0x21   /* DamageType: dragon breath + fire */
-#define DMG_BREATH_COLD    0x22   /* dragon breath + cold */
-#define DAMAGE_ACID        0x20
+#define DMG_BREATH_FIRE    (DMG_BREATH | DMG_FIRE)   /* DamageType */
+#define DMG_BREATH_COLD    (DMG_BREATH | DMG_COLD)
 
 extern __far char MsgFire[];             /* $445CE */
 extern __far char MsgCold[];             /* $445D3 */
@@ -59,23 +52,23 @@ void BreathWeapon(struct Player *monster, struct Effect *breath)
 
     damage = monster->hp_max;
     switch (breath->type) {
-    case BREATH_FIRE:
-    case BREATH_FIRE2:
+    case EF_BREATH_FIRE:
+    case EF_BREATH_FIRE2:
         DamageType = DMG_BREATH_FIRE;
         cone_a = 3;
         cone_b = 9;
         strcpy(kind, MsgFire);
-        if (breath->type == BREATH_FIRE)
+        if (breath->type == EF_BREATH_FIRE)
             damage = RollDamageDice(24, 10) + 12;
         break;
-    case BREATH_COLD:
+    case EF_BREATH_COLD:
         DamageType = DMG_BREATH_COLD;
         cone_a = 3;
         cone_b = 7;
         strcpy(kind, MsgCold);
         break;
-    case BREATH_ACID:
-        DamageType = DAMAGE_ACID;
+    case EF_BREATH_ACID:
+        DamageType = DMG_BREATH;
         cone_a = 1;
         cone_b = 6;
         strcpy(kind, MsgAcid);

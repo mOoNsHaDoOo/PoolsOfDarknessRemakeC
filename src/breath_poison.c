@@ -8,8 +8,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define DMG_BREATH_POISON  0x20   /* DamageType: dragon breath only (no poison bit) */
-
 
 extern __far char MsgBreathesPoison[];   /* $449B8 */
 
@@ -36,7 +34,7 @@ void BreathPoison(struct Player *monster, struct Effect *breath)
         if (chosen) {
             FindConeTargets(x, y, TargetX, TargetY, 0xff, 3);
             if (SpellTargetCount != 0) {
-                DamageType = DMG_BREATH_POISON;
+                DamageType = DMG_BREATH;
                 PlayerMessage(monster, MsgBreathesPoison, 10, 1);
                 dir = DirectionToward(monster, FirstSpellTarget);
                 ShowCombatantPanel(monster);
