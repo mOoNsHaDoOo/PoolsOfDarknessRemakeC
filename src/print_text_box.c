@@ -14,9 +14,6 @@
 
 extern __far char FmtSpaces[];           /* $2D122 "%( %)": count spaces */
 
-#define TEXT_COLUMNS     0x28   /* text cells of the screen */
-#define TEXT_ROWS        0x19
-
 /* prints one character at the cursor and moves the cursor right */
 static void put_char(uint8_t colour, uint8_t background, char ch)
 {

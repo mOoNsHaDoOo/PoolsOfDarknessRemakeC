@@ -104,12 +104,12 @@ void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine 
         CharNameDest = name_line;
         switch (CharacterSource) {
         case SOURCE_SAVE_DISK:
-            LoadFromDisk(DISK_SAVE, file_name, 0, (FileCallback)ReadCharFileName);
+            LoadFromDisk(DISK_SAVE, file_name, FILE_READ, (FileCallback)ReadCharFileName);
             break;
         case SOURCE_IMPORT:
             strcpy(path, ImportPath);
             AppendPathPart(path, file_name);
-            LoadFromDisk(0, path, 0, (FileCallback)ReadCharFileNameAt0);
+            LoadFromDisk(0, path, FILE_READ, (FileCallback)ReadCharFileNameAt0);
             break;
         }
         file_name = ScanDirNextFiltered(&kind);

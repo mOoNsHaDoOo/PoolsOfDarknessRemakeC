@@ -46,8 +46,6 @@ enum { ACP_DEXTERITY, ACP_SHIELD, ACP_MAGIC, ACP_RING, ACP_BRACERS, ACP_ARMOR, A
 
 #define VIEW_CELLS       0x12        /* last third-of-cell column/row of the view */
 
-#define COMBAT_PANEL_LEFT  0x17
-
 /*
  * IsHelpless   [$292ca]
  * Under one of the four effects that leave a combatant helpless.
@@ -502,14 +500,14 @@ void PlayerMessage(struct Player *pl, char *text, int16_t row, int16_t wait)
     uint8_t top;
 
     if (GameMode == GM_COMBAT) {
-        ClearTextArea(COMBAT_PANEL_LEFT, (uint8_t)row, PANEL_RIGHT, 0x15);
-        PrintPlayerName(pl, COMBAT_PANEL_LEFT, (uint8_t)row, 0);
-        PrintTextBox(COMBAT_PANEL_LEFT, (uint8_t)row + 1, PANEL_RIGHT, 0x15, COLOUR_NORMAL, 0, 1, text);
+        ClearTextArea(PANEL_LEFT, (uint8_t)row, BOX_RIGHT, 0x15);
+        PrintPlayerName(pl, PANEL_LEFT, (uint8_t)row, 0);
+        PrintTextBox(PANEL_LEFT, (uint8_t)row + 1, BOX_RIGHT, 0x15, COLOUR_NORMAL, 0, 1, text);
     } else {
         top = RestInProgress ? 0x12 : 0x11;
-        ClearTextArea(1, top, PANEL_RIGHT, 0x16);
+        ClearTextArea(1, top, BOX_RIGHT, 0x16);
         PrintPlayerName(pl, 1, top + 1, 0);
-        PrintTextBox(1, top + 2, PANEL_RIGHT, 0x16, COLOUR_NORMAL, 0, 1, text);
+        PrintTextBox(1, top + 2, BOX_RIGHT, 0x16, COLOUR_NORMAL, 0, 1, text);
     }
     if ((int8_t)wait) {
         WaitGameSpeed();
@@ -523,9 +521,9 @@ void PlayerMessage(struct Player *pl, char *text, int16_t row, int16_t wait)
 void ClearMessageArea(void)
 {
     if (GameMode == GM_COMBAT)
-        ClearTextArea(COMBAT_PANEL_LEFT, 10, PANEL_RIGHT, 0x15);
+        ClearTextArea(PANEL_LEFT, 10, BOX_RIGHT, 0x15);
     else
-        ClearTextArea(1, 0x12, PANEL_RIGHT, 0x16);
+        ClearTextArea(1, 0x12, BOX_RIGHT, 0x16);
 }
 
 /*

@@ -13,10 +13,6 @@
 
 extern __far char MsgBadGadgetIndex[];  /* $58D4E */
 
-#define BUTTON_LEFT     1
-#define BUTTON_RIGHT    2
-#define BUTTON_ANY      7
-
 /* the mouse pointer: the gadget's own (if found and it has one) or the
  * normal pointer, another one outside the gadgets; < 0: the system arrow */
 static void ShowGadgetPointer(Gadget *g, int16_t found)
@@ -59,7 +55,7 @@ int16_t WaitGadgetEvent(void)
 
     SelectDrawBuffer(1);
     DrawGadgets(0);
-    clicked = InputMouseClick(BUTTON_ANY, px, py);
+    clicked = InputMouseClick(MOUSE_ANY, px, py);
     message = GMSG_HIT;
     for (i = 0, g = GadgetTable; i < GadgetCount; i++, g++) {
         if ((int16_t)g->handler(g, message, x, y))

@@ -52,11 +52,6 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 #define GAD_MORAL_AXIS   0x20   /* radio group good / neutral / evil */
 #define GAD_MORAL(m)     (0x20 + (m))
 
-/* GadgetMessage messages */
-#define GM_DISABLE       0x10
-#define GM_ENABLE        0x18
-#define GM_SET_VALUE     4
-
 #define NO_CLASS_CHOICE  0xff   /* no CC_ class choice found yet */
 #define SPELLS_PER_LEVEL 27     /* Player.spells_per_level */
 #define START_PLATINUM   200
@@ -356,9 +351,9 @@ void UpdateAlignmentGadgets(void)
                 ok = 1;
         }
         if (ok)
-            GadgetMessage(GAD_MORAL(moral), GM_ENABLE);
+            GadgetMessage(GAD_MORAL(moral), GMSG_ENABLE);
         else
-            GadgetMessage(GAD_MORAL(moral), GM_DISABLE);
+            GadgetMessage(GAD_MORAL(moral), GMSG_DISABLE);
     }
 }
 
@@ -413,14 +408,14 @@ void UpdateClassGadgets(void)
         if (!found) {
             if (cls == ClassListChoice - 1)
                 choice_lost = 1;
-            GadgetMessage(GAD_CLASS(cls), GM_DISABLE);
+            GadgetMessage(GAD_CLASS(cls), GMSG_DISABLE);
         } else {
-            GadgetMessage(GAD_CLASS(cls), GM_ENABLE);
+            GadgetMessage(GAD_CLASS(cls), GMSG_ENABLE);
         }
         found = 0;
     }
     if (choice_lost)
-        GadgetMessage(GAD_CLASS_LIST, GM_SET_VALUE, first + 1);
+        GadgetMessage(GAD_CLASS_LIST, GMSG_ACTIVATE, first + 1);
     ClassAlignmentRowBase = 0;
 }
 
@@ -431,7 +426,7 @@ void LawChaosGadgetClick(void)
 {
     UpdateAlignmentGadgets();
     FixAlignmentForClass();
-    GadgetMessage(GAD_MORAL_AXIS, GM_SET_VALUE, AlignmentMoralAxis);
+    GadgetMessage(GAD_MORAL_AXIS, GMSG_ACTIVATE, AlignmentMoralAxis);
     SetAlignmentFromAxes();
 }
 
@@ -463,9 +458,9 @@ void ClassGadgetClick(void)
     switch ((uint16_t)(ClassListChoice - 1)) {
     case CC_KNIGHT:
     case CC_PALADIN:
-        GadgetMessage(GAD_LAWFUL, GM_ENABLE);
-        GadgetMessage(GAD_LAW_NEUTRAL, GM_DISABLE);
-        GadgetMessage(GAD_CHAOTIC, GM_DISABLE);
+        GadgetMessage(GAD_LAWFUL, GMSG_ENABLE);
+        GadgetMessage(GAD_LAW_NEUTRAL, GMSG_DISABLE);
+        GadgetMessage(GAD_CHAOTIC, GMSG_DISABLE);
         break;
     case CC_MONK:
         break;
@@ -473,9 +468,9 @@ void ClassGadgetClick(void)
     case CC_CLERIC_FIGHTER: case CC_CLERIC_FIGHTER_MAGE: case CC_CLERIC_RANGER:
     case CC_CLERIC_MAGE: case CC_CLERIC_THIEF: case CC_FIGHTER_MAGE:
     case CC_FIGHTER_THIEF: case CC_FIGHTER_MAGE_THIEF: case CC_MAGE_THIEF:
-        GadgetMessage(GAD_LAWFUL, GM_ENABLE);
-        GadgetMessage(GAD_LAW_NEUTRAL, GM_ENABLE);
-        GadgetMessage(GAD_CHAOTIC, GM_ENABLE);
+        GadgetMessage(GAD_LAWFUL, GMSG_ENABLE);
+        GadgetMessage(GAD_LAW_NEUTRAL, GMSG_ENABLE);
+        GadgetMessage(GAD_CHAOTIC, GMSG_ENABLE);
         break;
     }
 
@@ -511,8 +506,8 @@ void ClassGadgetClick(void)
             DefaultAlignmentAxes();
     }
     UpdateAlignmentGadgets();
-    GadgetMessage(GAD_LAW_AXIS, GM_SET_VALUE, AlignmentLawAxis);
-    GadgetMessage(GAD_MORAL_AXIS, GM_SET_VALUE, AlignmentMoralAxis);
+    GadgetMessage(GAD_LAW_AXIS, GMSG_ACTIVATE, AlignmentLawAxis);
+    GadgetMessage(GAD_MORAL_AXIS, GMSG_ACTIVATE, AlignmentMoralAxis);
 }
 
 /*

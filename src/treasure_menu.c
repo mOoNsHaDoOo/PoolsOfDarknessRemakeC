@@ -15,8 +15,6 @@ extern char *MsgTreasureLeft;           /* "there is still treasure left." */
 extern char *MsgGoBackForIt;            /* "do you want to go back and claim it?" */
 extern char *TreasureMenuText;          /* menu: View Take Pool Share Detect Exit */
 extern __far char MsgMonstersRejoice[]; /* $3EC10 */
-
-#define MENU_MODE_TREASURE 12
 #define COMBAT_TURN_SIZE  0x1a          /* struct CombatTurn */
 
 /* the detect spells usable on the treasure (spell numbers) */

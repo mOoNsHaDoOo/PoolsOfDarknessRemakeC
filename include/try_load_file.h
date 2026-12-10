@@ -10,9 +10,11 @@
 #define FILE_DELETE    3    /* open an existing file, then delete it */
 #define FILE_CREATE    4    /* create a new file */
 
-/* disks (letters) of TryLoadFile / LoadFromDisk */
-#define DISK_POD       0x31 /* the game disk with the files ('1') */
-#define DISK_PICTURES  0x32 /* disk '2': the pictures (SetPictureGroup) */
+/* disks (letters) of TryLoadFile / LoadFromDisk (also the "groups" of
+ * SetPictureGroup / SetLoadGroup) */
+#define DISK_1         '1'  /* the game disk with the files */
+#define DISK_2         '2'  /* pictures, monsters, wall sets */
+#define DISK_3         '3'  /* area maps, screen frames; asked for as the save disk */
 #define DISK_SAVE      'S'  /* disk of the saved games */
 
 /* DriveOfDisk: one slot per disk */

@@ -13,8 +13,6 @@
 extern __far char FmtLongNumber[];      /* $3B7F4 "%l" */
 extern __far char FmtAppendChar3[];      /* $3B7F7 "%s%c" */
 
-#define COLOUR_INPUT    15
-
 /*
  * InputAmount   [$3b63e]
  * Prints the prompt in the given colour on the status line and reads a
@@ -59,7 +57,7 @@ int16_t InputAmount(int32_t max, char *prompt, int16_t colour)
             } else {
                 cursor++;
             }
-            PrintAt(prompt_len, STATUS_ROW, COLOUR_INPUT, 0, text.typed);
+            PrintAt(prompt_len, STATUS_ROW, COLOUR_WHITE, 0, text.typed);
             break;
         }
     } while (key != KEY_RETURN && key != KEY_ESC && key != KEY_BACKQUOTE);

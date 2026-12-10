@@ -14,8 +14,6 @@
 extern __far char MsgCampOnlySpell[];   /* $19F04 */
 extern __far char MsgBeginsCasting[];   /* $19F14 */
 
-#define FRAME_CASTING   3               /* SetCombatantFrame */
-
 /*
  * BeginCasting   [$19d44]
  * spell 0: the player chooses it.  ai: the computer casts (no display of
@@ -41,7 +39,7 @@ void BeginCasting(int16_t spell, int16_t ai, uint8_t *done)
         CenterViewOnCursor();
         TurnIsVisible = 1;
         RedrawCombatPanel = 1;
-        SetCombatantFrame(caster, FRAME_CASTING, 1);
+        SetCombatantFrame(caster, VIEW_MARGIN, 1);
         ShowCombatantPanel(caster);
     }
     if (id == 0)

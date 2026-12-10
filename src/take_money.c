@@ -17,9 +17,6 @@ extern __far char FmtCoinLine3[];        /* $3C0BE "%s %s" */
 extern __far char FmtHowMany[];         /* $3C0C4 "%s%s%s" */
 extern __far char FmtHowMuch[];         /* $3C0CB "%s%s%s" */
 
-#define MENU_EXIT       1               /* answer of ListMenu: "Exit" */
-#define COLOUR_PROMPT   10
-
 /*
  * TakeMoney   [$3be9a]
  */
@@ -60,7 +57,7 @@ void TakeMoney(void)
         answer = ListMenu(TextSelectCoin, ChoiceMenuText, 2, 2, 0x12, 8,
                           list, 1, 0,
                           &redraw, &top, &selected);
-        if (selected == NULL || answer == MENU_EXIT ||
+        if (selected == NULL || answer == ENTRY_EXIT ||
             (SpecialChoiceFlag && answer == KEY_ESC)) {
             done = 1;                   /* sic: the list is not freed */
         } else {
@@ -70,7 +67,7 @@ void TakeMoney(void)
                 strcpy(text, FormatText(FmtHowMany, TextHowMany, text, TextWillYouTake));
             else
                 strcpy(text, FormatText(FmtHowMuch, TextHowMuch, text, TextWillYouTake));
-            amount = InputAmount(PooledMoney[type], text, COLOUR_PROMPT);
+            amount = InputAmount(PooledMoney[type], text, COLOUR_NORMAL);
             TakePooledMoney(CurrentPlayer, amount, type);
             MenuFree(&first);
             ShopVisitFlag = 0;

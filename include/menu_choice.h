@@ -8,8 +8,23 @@
 
 #include "pod_shared.h"
 
-#define ENTRY_EXIT       1      /* answer of the menus "ok / exit": exit */
+/* answers of the menus "select / exit", "ok / exit" */
+#define ENTRY_SELECT     0      /* the first entry: select, ok */
+#define ENTRY_EXIT       1      /* exit */
 #define NO_CHOICE        0xff   /* no answer chosen */
+
+/* MenuMode: which menu is waiting (SetMenuMode, set by the menu functions) */
+#define MENU_MODE_EXPLORE     1
+#define MENU_MODE_PLAIN       2
+#define MENU_MODE_MAP         4     /* overland or combat map (a combatant moving): direction areas */
+#define MENU_MODE_AIM         5     /* aiming / targeting on the combat map */
+#define MENU_MODE_CHOOSE_CHAR 7     /* choosing a member (ChosenPlayer) */
+#define MENU_MODE_UNUSED_8    8     /* never set (the modify menu sets 10) */
+#define MENU_MODE_PARTY       9     /* the party menu */
+#define MENU_MODE_MODIFY      10
+#define MENU_MODE_STILL       11    /* combat menu of a combatant that cannot move any more */
+#define MENU_MODE_TREASURE    12
+#define MENU_MODE_PARTY_ORDER 13
 
 /* The two bytes of a word (high first): the menu functions pass on the
  * address of the low byte of their "all keys" argument. */

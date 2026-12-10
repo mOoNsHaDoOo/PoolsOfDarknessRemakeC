@@ -12,18 +12,12 @@
 #include "pod_keys.h"
 
 #define HEAL_MENU_ENTRIES   11
-#define COLOUR_WOUNDED      10
 #define TEXT_ROW            0x13
 
 /* entries of the healing menu (the spell numbers come from HealMenuSpells) */
 enum { HEAL_CURE_BLINDNESS, HEAL_CURE_DISEASE, HEAL_CURE_LIGHT, HEAL_CURE_SERIOUS,
        HEAL_CURE_CRITICAL, HEAL_HEAL, HEAL_NEUTRALIZE_POISON, HEAL_RAISE_DEAD,
        HEAL_REMOVE_CURSE, HEAL_STONE_TO_FLESH, HEAL_RESTORATION, HEAL_EXIT };
-
-/* answers of ListMenu besides a key */
-#define LIST_SELECTED       0
-#define LIST_EXIT           1
-
 
 extern char *TempleNotCursedText;       /* $7346A */
 extern char *TempleNotStoneText;        /* $7346E */
@@ -137,7 +131,7 @@ void TempleHealMenu(void)
         PrintAt(1, TEXT_ROW, COLOUR_WHITE, 0, FmtTempleName, CurrentPlayer->name);
         strcpy(text, WordToText(CurrentPlayer->hp));
         width = (uint8_t)StrLength(text);
-        colour = (CurrentPlayer->hp == CurrentPlayer->hp_max) ? COLOUR_WHITE : COLOUR_WOUNDED;
+        colour = (CurrentPlayer->hp == CurrentPlayer->hp_max) ? COLOUR_WHITE : COLOUR_NORMAL;
         PrintAt(0x12, TEXT_ROW, colour, 0, text);
         FormatTo(text, FmtTempleMaxHp, WordToText(CurrentPlayer->hp_max));
         PrintAt(width + 0x12, TEXT_ROW, COLOUR_WHITE, 0, text);
@@ -152,11 +146,11 @@ void TempleHealMenu(void)
                 done = 1;
             continue;
         }
-        if (choice == LIST_EXIT) {
+        if (choice == ENTRY_EXIT) {
             done = 1;
             continue;
         }
-        if (choice != LIST_SELECTED)
+        if (choice != ENTRY_SELECT)
             continue;
         switch (m.cursor) {
         case HEAL_CURE_BLINDNESS:    TempleCureBlindness(); break;

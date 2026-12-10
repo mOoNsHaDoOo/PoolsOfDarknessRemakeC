@@ -41,8 +41,6 @@ extern uint8_t PlacingIndex;              /* $76418 combatant being placed (inde
 
 
 #define STATUS_FLED      9
-#define TILE_BODY        0x1f
-#define TILE_STATUE      0x1e
 #define EVENT_COMBAT_TURN 8
 
 /*
@@ -288,7 +286,7 @@ static void lay_body(struct Player *pl)
     BodyCount++;
     Bodies[BodyCount].cell = CombatCellWithOverlays(DeployCol, DeployRow);
     Combatants.map->cell[DeployRow][DeployCol] =
-        (pl->status == STATUS_PETRIFIED) ? TILE_STATUE : TILE_BODY;
+        (pl->status == STATUS_PETRIFIED) ? CELL_STONE_BODY : CELL_BODY;
     Bodies[BodyCount].pl = pl;
     Bodies[BodyCount].x = DeployCol;
     Bodies[BodyCount].y = DeployRow;
@@ -310,7 +308,7 @@ void PlaceCombatants(void)
     DeployFacing = 0xff;
     EnemyDeployDir = 0;
     CountCombatSides();
-    for (PlacingIndex = 1; PlacingIndex <= MAX_COMBATANTS; PlacingIndex++)
+    for (PlacingIndex = 1; PlacingIndex <= COMBATANT_SLOTS; PlacingIndex++)
         CombatantPos[PlacingIndex].shape = 0;
     SetMem(&CombatOccupancy[0][0], sizeof(CombatOccupancy), 0);
     DeployGroupX[0] = 0;

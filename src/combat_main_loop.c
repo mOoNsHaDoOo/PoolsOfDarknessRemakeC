@@ -33,9 +33,8 @@ extern char *TextMagicOff;                /* $733FA status: magic off */
 /* initiative of a delayed turn, and of a combatant who quick-ended it */
 #define INITIATIVE_QUICK     0x14
 
-/* SetCombatantFrame */
-#define FRAME_ACTIVE         2
-#define FRAME_DONE           3
+/* SetCombatantFrame: the active combatant within 2 cells of the view centre */
+#define ACTIVE_MARGIN        2
 
 /* entries of the combat menu (BuildCombatMenu) */
 enum { CMB_MOVE, CMB_AIM, CMB_USE, CMB_CAST, CMB_TURN, CMB_GUARD, CMB_QUICK, CMB_DELAY,
@@ -176,7 +175,7 @@ void CombatantTurn(struct Player *pl)
         TurnIsVisible = 1;
     else
         TurnIsVisible = 0;
-    SetCombatantFrame(pl, FRAME_ACTIVE, 1);
+    SetCombatantFrame(pl, ACTIVE_MARGIN, 1);
     RecalcStats(pl);
     RedrawCombatPanel = 1;
     ShowCombatantPanel(pl);
@@ -331,7 +330,7 @@ void PlayerCombatTurn(struct Player *pl)
                 break;
             case KEY_CTRL('X'):
                 if (GodsIntervene()) {
-                    SetCombatantFrame(pl, FRAME_DONE, 0);
+                    SetCombatantFrame(pl, VIEW_MARGIN, 0);
                     menu.done = 1;
                 } else {
                     ShowStatus(MsgDoesNotWork);
@@ -351,7 +350,7 @@ void PlayerCombatTurn(struct Player *pl)
             }
         }
         if (!menu.done) {
-            SetCombatantFrame(pl, FRAME_ACTIVE, 1);
+            SetCombatantFrame(pl, ACTIVE_MARGIN, 1);
             RedrawCombatPanel = 1;
             ShowCombatantPanel(pl);
         }

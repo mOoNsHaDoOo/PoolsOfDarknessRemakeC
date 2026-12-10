@@ -20,7 +20,6 @@ extern uint16_t DefaultPointer[32];             /* $73F64 the arrow pointer (16 
 
 /* input.device */
 #define IND_REMHANDLER         10
-#define POINTER_SPRITE_SIZE  0x4c       /* bytes of a pointer sprite (chip memory) */
 
 /* console.device */
 extern uint8_t ConsoleChar1;                 /* $75744 character read by the first */
@@ -40,7 +39,6 @@ extern __far char StrCursorOff2[];      /* $5A2D9 */
 #define WINDOW_SIZE          0x88       /* sizeof(struct Window): io_Length of the console */
 
 #define CSI             0x9b
-#define DEL             0x7f
 
 #define SET_POINTER(window, image, h, w) \
     SetPointer(window, image, h, w, PointerXOffset, PointerYOffset)
@@ -122,7 +120,7 @@ void ClearMouseClicks(void)
 int16_t GetMouseClick(int16_t buttons, int16_t *x, int16_t *y)
 {
     InputPollNop();
-    if ((buttons & 1) && !LeftClickTaken) {
+    if ((buttons & MOUSE_LEFT) && !LeftClickTaken) {
         if (LeftButtonUp) {
             LeftReleaseX = LeftUpX;
             LeftReleaseY = LeftUpY;
@@ -136,7 +134,7 @@ int16_t GetMouseClick(int16_t buttons, int16_t *x, int16_t *y)
         LastClickRight = 0;
         return 1;
     }
-    if ((buttons & 2) && !RightClickTaken) {
+    if ((buttons & MOUSE_RIGHT) && !RightClickTaken) {
         if (RightButtonUp) {
             RightReleaseX = RightUpX;
             RightReleaseY = RightUpY;
@@ -304,7 +302,7 @@ int16_t GetKey(void)
     key = (int8_t)LastKeyChar & 0xff;
     KeyAvailable = 0;
     switch (key) {
-    case DEL:
+    case ASCII_DEL:
         return KEY_DEL;
     case CSI:
         key = GetKey();

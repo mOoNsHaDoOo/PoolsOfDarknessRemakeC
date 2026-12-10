@@ -33,9 +33,6 @@ extern uint8_t TextWindowRow;           /* $77AD2 row of the next line */
 
 #define VIRT(cell)       ((cell) * 4 + 8000)     /* near edge of a text cell */
 #define VIRT_END(cell)   ((cell) * 4 + 8004)     /* far edge */
-
-#define DEFAULT_BACKGROUND   6
-#define DEFAULT_TEXT_COLOUR  10
 #define INPUT_MAX_LENGTH     35
 #define INPUT_BOX_WIDTH      38                  /* text cells */
 
@@ -91,9 +88,9 @@ char *InputTextLine(char *prompt, int16_t text_colour, int16_t background, int16
     uint8_t length;
 
     if (back == 0)
-        back = DEFAULT_BACKGROUND;
+        back = BACKGROUND_LOW;
     if (colour == back)
-        colour = DEFAULT_TEXT_COLOUR;
+        colour = COLOUR_NORMAL;
     length = (uint8_t)MinWord(INPUT_MAX_LENGTH, (uint8_t)max_length);
     InputLineBuffer[1] = 0;
     InputLineBuffer[0] = 0;
@@ -123,9 +120,9 @@ int16_t InputNumberField(char *prompt, int16_t text_colour, int16_t background)
     int16_t number;
 
     if (back == 0)
-        back = DEFAULT_BACKGROUND;
+        back = BACKGROUND_LOW;
     if (colour == back)
-        colour = DEFAULT_TEXT_COLOUR;
+        colour = COLOUR_NORMAL;
 
     open_input_box(back);
     SetMessageColour(COLOURS(colour, back));
@@ -170,7 +167,7 @@ void ShowMessageAndWait(int16_t colour, int16_t background, char *text)
         return;
     }
     if (back == 0)
-        back = DEFAULT_BACKGROUND;
+        back = BACKGROUND_LOW;
     SetMessageColour(COLOURS(colour, back));
     UpdateScreen();
     PrintMessageNoWait(text);

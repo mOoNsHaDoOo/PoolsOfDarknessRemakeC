@@ -8,8 +8,6 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-#define SHOP_LIST_EXIT   1      /* the "Exit" entry of the menu under the list */
-
 extern char *NotEnoughMoneyText;        /* $7340E message: not enough money */
 extern __far char FmtBuysMany[];        /* $3F7B6 */
 extern __far char FmtBuysOne[];         /* $3F7C2 */
@@ -40,7 +38,7 @@ void ShopBuyItem(void)
     do {
         ShowFunds();
         ShopBuyMenu(&choice, &chosen, &selected, &cursor);
-        if (choice == SHOP_LIST_EXIT || (choice == KEY_ESC && SpecialChoiceFlag)) {
+        if (choice == ENTRY_EXIT || (choice == KEY_ESC && SpecialChoiceFlag)) {
             done = 1;
             continue;
         }

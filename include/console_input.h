@@ -26,7 +26,12 @@ struct PointerSprite {
     uint16_t lines[16][2];              /* the two planes of each line */
     uint16_t end[4];
 };
+#define POINTER_SPRITE_SIZE 0x4c        /* bytes of a pointer sprite (chip memory) */
 
+/* GetMouseClick / InputMouseClick: the buttons looked at */
+#define MOUSE_LEFT       1
+#define MOUSE_RIGHT      2
+#define MOUSE_ANY        7
 
 void StartInput(void);
 

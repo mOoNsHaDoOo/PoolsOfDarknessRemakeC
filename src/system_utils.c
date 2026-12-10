@@ -15,7 +15,6 @@
 
 #define TICKS_PER_UNIT   7        /* WaitTicks / WaitInputOrTicks units */
 #define KEY_ERROR_QUIT   'q'      /* in the error box: quit the game */
-#define COLOUR_ERROR     0xf0     /* error text: colour 0 on 15 */
 
 /* the error box: a line at the top of the screen (virtual coordinates) */
 #define ERROR_X0         0x1fa0
@@ -342,7 +341,7 @@ void ShowError(char *format, ...)
     hidden = DrawingHidden();
     SelectDrawBuffer(1);
     FillRect(ERROR_X0, ERROR_Y0, ERROR_X1, ERROR_Y1, COLOUR_WHITE);
-    SetTextColour(COLOUR_ERROR);
+    SetTextColour(COLOUR_BLACK_ON_WHITE);
     SetTextPos(ERROR_X0, ERROR_Y0);
     PrintFormatted(FmtError, format, args);
     ErrorBuzz();

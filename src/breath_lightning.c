@@ -7,7 +7,6 @@
 #include "pod_vars.h"
 
 #define DAMAGE_LIGHTNING     0x24   /* DamageType */
-#define SOUND_LIGHTNING      9
 
 extern __far char MsgBreathesLightning[]; /* $44AC2 */
 

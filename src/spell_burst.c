@@ -17,8 +17,6 @@ extern char *DefaultCheatCode;                  /* $73796 the cheat code at star
 extern int8_t SineTable[180];              /* $70E80 sine * 100, 2 degrees a step */
 extern struct RaceMaxLevels RaceLevelLimits[];  /* $71BA0 by race */
 
-#define FIRST_MONSTER_ICON 8
-
 /*
  * RemoveCurrentMember   [$2b408]
  * Takes the current member out of the party list and frees him; the
@@ -224,7 +222,7 @@ void ClearLoadedMonsters(void)
     UndeadMonsterCount = 0;
     LoadedMonsterCount = 0;
     MonstersLoaded = 0;
-    NextMonsterIconSlot = FIRST_MONSTER_ICON;
+    NextMonsterIconSlot = PARTY_ICON_SLOTS;
     FreeVaultItems();
 }
 

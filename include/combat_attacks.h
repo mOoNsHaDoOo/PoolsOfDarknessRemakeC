@@ -7,10 +7,6 @@
 
 #include "pod_shared.h"
 
-/* the combat map (record pointed to by Combatants.map) */
-#define MAP_ROWS     25
-#define MAP_COLUMNS  50
-
 void GuardAttacks(struct Player *mover);
 void CombatStep(struct Player *mover, int16_t dir);
 void CombatAttacks(struct Player *mover, int16_t dir);

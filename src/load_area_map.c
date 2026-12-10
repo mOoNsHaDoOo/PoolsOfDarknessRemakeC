@@ -6,8 +6,6 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
-
-#define LOAD_GROUP_MAPS     0x33
 #define AREA_MAP_SIZE       sizeof(struct AreaMap)    /* $400 */
 
 
@@ -22,7 +20,7 @@ void LoadAreaMap(int16_t map)
 {
     uint16_t size;
 
-    SetLoadGroup(LOAD_GROUP_MAPS);
+    SetLoadGroup(DISK_3);
     LoadDataFile(StrGeo, 0, 0, (uint8_t)map, &size, GeoPlanes);
     if (size != AREA_MAP_SIZE) {
         ShowError(MsgGeoLoadError);

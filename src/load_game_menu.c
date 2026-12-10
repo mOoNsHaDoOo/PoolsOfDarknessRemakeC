@@ -17,9 +17,6 @@ extern char *AskQuitNotSaved;  /* $73326 "not saved, quit?" */
 /* the buttons enabled in the party menu (PartyMenuGadgets) */
 extern __far char EmptyCharacterFile[]; /* $280C0 "" */
 extern __far char MsgLoadNotSaved[];    /* $280C1 */
-
-
-#define DISPLAY_PARTY_MENU  6
 #define DUAL_CLASS_NONE     0x11        /* DualClassMenu: no change */
 #define DUAL_CLASS_PALADIN  3
 #define DUAL_CLASS_RANGER   4
@@ -96,7 +93,7 @@ void LoadGameMenu(int16_t in_game)
     RebuildPartyMenu = 1;
     choice = 1;
     PartyMenuUnusedB = 0;
-    SwitchDisplayMode(DISPLAY_PARTY_MENU);
+    SwitchDisplayMode(DM_PARTY_MENU);
 
     for (;;) {
         SetDrawMode(1);

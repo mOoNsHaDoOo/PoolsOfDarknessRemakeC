@@ -68,9 +68,9 @@ int32_t ReadPictureBlock(int16_t file)
         return 1;
     }
     DropLastGroup();
-    CreateEmptyGlib(PictureLoadName, PictureLoadGroup, GLIB_TYPE);
+    CreateEmptyGlib(PictureLoadName, PictureLoadGroup, TILE_MAGIC);
     GlibInsertItem(PictureLoadGroup, 0, 0);
-    if (!GlibReadItem(file, offset, PictureLoadGroup, 0, GLIB_TYPE))
+    if (!GlibReadItem(file, offset, PictureLoadGroup, 0, TILE_MAGIC))
         return drop_new_glib();
     if (PictureLoadMode == READ_WITH_MASK) {
         GlibInsertItem(PictureLoadGroup, 1, 0);
@@ -82,7 +82,7 @@ int32_t ReadPictureBlock(int16_t file)
         offset = GlibFileSeekItem(file, entry);
         if (offset < 0)
             return drop_new_glib();
-        if (!GlibReadItem(file, offset, PictureLoadGroup, 1, GLIB_TYPE))
+        if (!GlibReadItem(file, offset, PictureLoadGroup, 1, TILE_MAGIC))
             return drop_new_glib();
     }
     return 1;
@@ -146,5 +146,5 @@ void LoadPicture(char *name, int16_t id, int16_t kind, int16_t mask, struct Pict
     PictureLoadMode = ((uint8_t)kind == 3) ? READ_NEW_GLIB : READ_INTO_GROUP;
     if (PictureLoadMode && (uint8_t)mask == 0xf)
         PictureLoadMode = READ_WITH_MASK;
-    LoadFromDisk(PictureGroup, library, 0, (FileCallback)ReadPictureBlock);
+    LoadFromDisk(PictureGroup, library, FILE_READ, (FileCallback)ReadPictureBlock);
 }

@@ -16,8 +16,6 @@ extern struct RaceAges RaceAgeTable[];          /* $7119C */
 
 extern __far char MsgCharacterName[];   /* $1E6B4 */
 
-#define ICON_SLOT_EDITED 0x0f   /* icon slot used by the editor */
-
 /* Player.char_class */
 enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIEF,
        CC_MONK, CC_CLERIC_FIGHTER, CC_CLERIC_FIGHTER_MAGE, CC_CLERIC_RANGER,
@@ -58,7 +56,7 @@ int8_t EditCombatIcon(void)
     frame_link = 0;
     LoadCharacterIcon(1);
     SavedIconSlot = CurrentPlayer->icon_slot;
-    CurrentPlayer->icon_slot = ICON_SLOT_EDITED;
+    CurrentPlayer->icon_slot = ICON_EDITED;
     IconUndoBuffer = &undo_copy;
     MoveMem(CurrentPlayer, IconUndoBuffer, PLAYER_SIZE);
     IconSpareCopy = &spare_copy;

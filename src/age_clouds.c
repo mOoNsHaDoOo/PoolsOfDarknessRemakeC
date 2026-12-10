@@ -14,7 +14,6 @@
 extern __far char MsgAirClears[];       /* $23EDE */
 
 #define CLOUD_CELL_DIR      CloudPartDir
-#define DISPELLED           (-1)        /* Cloud.duration of a cloud to dispel */
 
 /*
  * HealPlayer   [$23b9e]
@@ -68,7 +67,7 @@ int8_t ReviveCombatant(Player *pl, int16_t hp, char *message)
     if (GameMode == GM_COMBAT) {
         follow = TurnIsVisible;
         TurnIsVisible = 1;
-        SetCombatantFrame(pl, 3, 0);
+        SetCombatantFrame(pl, VIEW_MARGIN, 0);
         TurnIsVisible = follow;
     }
     ShowCombatHit(pl, 1, message);
@@ -119,7 +118,7 @@ void AgeClouds(int16_t dispel)
     while (c != NULL) {
         next = c->next;
         if ((int8_t)dispel)
-            expired = c->duration == DISPELLED;
+            expired = c->duration == CLOUD_DISPELLED;
         else
             expired = c->duration <= 1;
         if (!expired) {

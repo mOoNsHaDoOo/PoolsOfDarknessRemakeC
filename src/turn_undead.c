@@ -25,7 +25,6 @@ extern __far char MsgNothingHappens[];  /* $18E1D */
 #define EVENT_IS_TARGET      1          /* ... the target is chosen */
 
 #define LEAVE_TURNED         3          /* LeaveCombat: runs away */
-#define FRAME_HIT            3          /* SetCombatantFrame */
 #define SEARCH_RANGE         13         /* FindUndead: squares searched */
 #define MAX_DESTROYED        6          /* the destroyed ones add to the count up to this */
 
@@ -162,7 +161,7 @@ void TurnUndead(struct Player *cleric)
             continue;
         }
         any = 1;
-        SetCombatantFrame(undead, FRAME_HIT, 0);
+        SetCombatantFrame(undead, VIEW_MARGIN, 0);
         RedrawCombatPanel = 1;
         ShowCombatantPanel(undead);
         if (chance > 0) {

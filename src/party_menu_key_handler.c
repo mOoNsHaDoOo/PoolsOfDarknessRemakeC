@@ -17,9 +17,7 @@ extern __far char ArgDebug[];           /* $278AE argument that allows free trai
 extern __far char MsgTrainingOn[];      /* $278B3 */
 extern __far char MsgTrainingOff[];     /* $278BF */
 
-#define CYCLE_PREVIOUS      0x87        /* CyclePartyMember: the previous member (KEYPAD(7)) */
 #define FORMER_CLASS_CAN_CHANGE 0x11    /* HumanFormerClass: may change class */
-#define GADGET_REDRAW       0x14
 
 /* the current member is a human who may change class */
 static int8_t can_change_class(void)
@@ -73,14 +71,16 @@ int32_t PartyMenuKeyHandler(int16_t gadget, int16_t key)
             ShowError(MsgTrainingOff);
         if (!GameVars->training_allowed)
             MenuTrainEnabled = 0;
-        GadgetMessage(gadget, GADGET_REDRAW);
+        /* sets GADF_EXIT, which the key handler has already: returning 1
+         * ends the menu, which is then built again */
+        GadgetMessage(gadget, GMSG_SET_FLAG + 4);
         return 1;
     }
 
     if (key == KEY_UP_LEFT || key == KEY_DOWN_LEFT || key == KEY_UP || key == KEY_DOWN) {
         CouldChangeClass = can_change_class();
         if (key == KEY_UP_LEFT || key == KEY_UP)
-            key = CYCLE_PREVIOUS;
+            key = KEY_PREV1;
         else
             key = KEY_NEXT2;
         CyclePartyMember(key);

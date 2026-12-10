@@ -25,13 +25,12 @@ extern uint8_t EclPrevOpcode;           /* $77A1F */
 
 /* game state */
 
-#define KEY_ABORT_DEMO   0x60           /* '`' */
-
 #define EXPLORE_CAMP     4              /* answer of ExploreMenu */
 #define FLAG_SEARCH      1              /* GameVars->flags: search mode */
 
-#define AREA_DEMO        4              /* program of the demo */
-#define AREA_START       16             /* program of a new game */
+/* EclArea */
+#define ECL_AREA_DEMO    4              /* program of the demo */
+#define ECL_AREA_START   16             /* program of a new game */
 
 /* data without a name before (names given for this module) */
 
@@ -138,7 +137,7 @@ void RunEcl(int16_t start_pc)
                 ToggleSound();
             if (key == KEY_MUSIC)
                 ToggleMusic();
-            if (DemoMode && (key == KEY_ESC || key == KEY_ABORT_DEMO))
+            if (DemoMode && (key == KEY_ESC || key == KEY_BACKQUOTE))
                 SetDemoAborted(1);
         }
     }
@@ -222,9 +221,9 @@ void AdventureLoop(void)
         SetLoadGameRequested(0);
         if (GameVars->current_area == 0) {
             if (DemoMode) {
-                EclArea = AREA_DEMO;
+                EclArea = ECL_AREA_DEMO;
             } else {
-                EclArea = AREA_START;
+                EclArea = ECL_AREA_START;
                 ShowPartyList(CurrentPlayer);
             }
         } else {

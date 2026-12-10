@@ -28,25 +28,15 @@
 /* terrain codes of the map cells (index of CombatTerrain) */
 #define TERRAIN_DEFAULT  0x15   /* drawn for codes out of the table */
 #define TERRAIN_PROBE    0x17   /* first value of ProbeCombatStep's terrain */
-#define CELL_CLOUD_A     0x1b   /* cloud of a spell over the terrain */
-#define CELL_CLOUD_B     0x1c
-#define CELL_CLOUD_C     0x1d
-#define CELL_STONE_BODY  0x1e   /* petrified body */
-#define CELL_SPECIAL_20  0x20   /* reported by ProbeCombatStep like the clouds */
 #define TERRAIN_LAST     0x46
-#define MOVE_BLOCKED     0xff   /* CombatTerrain.move_cost: impassable */
 
-/* screen coordinates of the view (cell units of 12 pixels from $1F44) */
-#define VIEW_ORIGIN      0x1f44
+/* far edge of the view: VIEW_ORIGIN + 7 cells */
 #define VIEW_END         0x1f98
-#define CELL_PIXELS      12
 
 /* frame of the combat icons drawn over the aim cursor */
 #define ICON_AIM_MARK    0x1e
 /* frame of the combat icons for a falling combatant */
 #define ICON_FALLING     0x18
-
-#define SOUND_FALL        6
 
 extern uint8_t DemoAbortedFlag;           /* $7502A */
 
@@ -199,7 +189,7 @@ void FreeItem(Item **item_ptr)
  */
 void ResetCombatants(void)
 {
-    ClearMem(&CombatantPos[1], MAX_COMBATANTS * sizeof(struct CombatPos));
+    ClearMem(&CombatantPos[1], COMBATANT_SLOTS * sizeof(struct CombatPos));
     CombatantCount = 0;
 }
 
@@ -640,8 +630,8 @@ void ProbeCombatStep(Player *pl, int16_t dir, uint8_t *occupant, uint8_t *terrai
             l.who = 0;
         if (l.who != 0)
             *occupant = l.who;
-        if (l.terrain == CELL_CLOUD_A || l.terrain == CELL_CLOUD_B ||
-            l.terrain == CELL_CLOUD_C || l.terrain == CELL_SPECIAL_20)
+        if (l.terrain == CLOUD_BLADE_BARRIER || l.terrain == CLOUD_CLOUDKILL ||
+            l.terrain == CLOUD_STINKING || l.terrain == CLOUD_1D6)
             *special = l.terrain;
         if (l.terrain == 0 || *terrain == 0) {
             *terrain = 0;
@@ -699,7 +689,7 @@ void CombatantFalls(Player *pl)
         under = CombatCellWithOverlays(x, y);
         BodyCount++;
         Bodies[BodyCount].cell = under;
-        if (MAP_CELL(x, y) != CELL_CLOUD_C && MAP_CELL(x, y) != CELL_CLOUD_B) {
+        if (MAP_CELL(x, y) != CLOUD_STINKING && MAP_CELL(x, y) != CLOUD_CLOUDKILL) {
             if (pl->status == STATUS_PETRIFIED)
                 MAP_CELL(x, y) = CELL_STONE_BODY;
             else
@@ -748,7 +738,7 @@ int8_t PlaceCombatant(Player *pl, int16_t x, int16_t y, int16_t revive)
     CombatantPos[index].x = (uint8_t)x;
     CombatantPos[index].y = (uint8_t)y;
     ProbeCombatStep(pl, DIR_NONE, &l.who, &l.terrain, &l.special);
-    if (l.who != 0 || l.terrain == 0 || CombatTileInfo[l.terrain].move_cost == MOVE_BLOCKED) {
+    if (l.who != 0 || l.terrain == 0 || CombatTileInfo[l.terrain].move_cost == IMPASSABLE) {
         CombatantPos[index].shape = 0;
         return placed;
     }
@@ -815,7 +805,7 @@ int8_t CombatCellWithOverlays(int16_t x, int16_t y)
     struct Cloud *cloud;
 
     code = MAP_CELL(map_x, map_y);
-    if (code == CELL_CLOUD_C || code == CELL_CLOUD_B || code == CELL_CLOUD_A) {
+    if (code == CLOUD_STINKING || code == CLOUD_CLOUDKILL || code == CLOUD_BLADE_BARRIER) {
         for (cloud = CloudList; cloud != NULL; cloud = cloud->next) {
             for (i = 1; i <= 9; i++) {
                 if (cloud->present[i] &&
@@ -909,13 +899,13 @@ void DrawCombatCell(int16_t view_x, int16_t view_y, int16_t map_x, int16_t map_y
     uint8_t code, frame;
     uint8_t i;
 
-    sx = (int8_t)view_x * CELL_PIXELS + VIEW_ORIGIN;
-    sy = (int8_t)view_y * CELL_PIXELS + VIEW_ORIGIN;
+    sx = (int8_t)view_x * CELL_SIZE + VIEW_ORIGIN;
+    sy = (int8_t)view_y * CELL_SIZE + VIEW_ORIGIN;
     code = MAP_CELL(map_x, map_y);
     if (code > TERRAIN_LAST || code == 0)
         code = TERRAIN_DEFAULT;
     frame = CombatTileInfo[code].kind;
-    if (code == CELL_CLOUD_C || code == CELL_CLOUD_B || code == CELL_CLOUD_A ||
+    if (code == CLOUD_STINKING || code == CLOUD_CLOUDKILL || code == CLOUD_BLADE_BARRIER ||
         code == CELL_BODY || code == CELL_STONE_BODY) {
         code = CombatCellWithOverlays((int8_t)map_x, (int8_t)map_y);
         if (code == CELL_STONE_BODY || code == CELL_BODY) {

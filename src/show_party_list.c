@@ -20,7 +20,6 @@ extern __far char MsgListHeaderAcHp[];   /* $28FCB */
 extern __far char FmtSelectedName2[];    /* $28FD1 "%s" */
 
 #define PARTY_LIST_ROW   4      /* screen row of the first member */
-#define RIGHT_COLUMN     0x26
 #define AC_COLUMN        0x20
 #define HP_COLUMN        0x24
 
@@ -76,14 +75,14 @@ void PrintPartyRow(struct Player *pl, int16_t highlight)
     left = (GameMode == GM_PARTY_MENU) ? 1 : 0x11;
     PartyListLeft = left;
     PartyListTop = PARTY_LIST_ROW;
-    PartyListRight = RIGHT_COLUMN;
+    PartyListRight = BOX_RIGHT;
     PartyListRow = PARTY_LIST_ROW - 1;
     row = PARTY_LIST_ROW;
     for (member = PartyList; member != NULL; member = member->next) {
         PartyListRow++;
         if (member == PartyRowToRedraw || member == pl) {
             if ((int8_t)highlight && member == pl)
-                PrintAt(left, row, COLOUR_SELECTED, 0, FmtSelectedName, member->name);
+                PrintAt(left, row, COLOUR_WHITE, 0, FmtSelectedName, member->name);
             else
                 PrintPlayerName(member, left, row, 0);
             PrintArmorClass(member, AC_COLUMN + ac_indent(member->armor_class), row);
@@ -91,7 +90,7 @@ void PrintPartyRow(struct Player *pl, int16_t highlight)
         }
         row++;
     }
-    ClearTextArea(left, row, RIGHT_COLUMN, row);
+    ClearTextArea(left, row, BOX_RIGHT, row);
     PartyRowToRedraw = NULL;
 }
 
@@ -110,16 +109,16 @@ void ShowPartyList(struct Player *selected)
     left = (GameMode == GM_PARTY_MENU) ? 1 : 0x11;
     PartyListLeft = left;
     PartyListTop = PARTY_LIST_ROW;
-    PartyListRight = RIGHT_COLUMN;
+    PartyListRight = BOX_RIGHT;
     PartyListRow = PARTY_LIST_ROW - 1;
-    PrintAt(left, 2, COLOUR_SELECTED, 0, MsgListHeaderName);
-    PrintAt(0x21, 2, COLOUR_SELECTED, 0, MsgListHeaderAcHp);
+    PrintAt(left, 2, COLOUR_WHITE, 0, MsgListHeaderName);
+    PrintAt(0x21, 2, COLOUR_WHITE, 0, MsgListHeaderAcHp);
     row = PARTY_LIST_ROW;
     for (member = PartyList; member != NULL; member = member->next) {
         PartyListRow++;
-        ClearTextArea(left, row, RIGHT_COLUMN, row);
+        ClearTextArea(left, row, BOX_RIGHT, row);
         if (member == selected)
-            PrintAt(left, row, COLOUR_SELECTED, 0, FmtSelectedName2, member->name);
+            PrintAt(left, row, COLOUR_WHITE, 0, FmtSelectedName2, member->name);
         else
             PrintPlayerName(member, left, row, 0);
         PrintArmorClass(member, AC_COLUMN + ac_indent(member->armor_class), row);
@@ -127,5 +126,5 @@ void ShowPartyList(struct Player *selected)
         row++;
     }
     if (row < 12)
-        ClearTextArea(left, row, RIGHT_COLUMN, row);
+        ClearTextArea(left, row, BOX_RIGHT, row);
 }

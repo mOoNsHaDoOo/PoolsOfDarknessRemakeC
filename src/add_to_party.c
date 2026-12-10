@@ -9,8 +9,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_game.h"
-
-#define PARTY_ICON_SLOTS 8       /* combat icon slots of the party members */
 #define NO_ICON_SLOT   0xff
 
 extern __far char FmtVaultFile[];        /* $37484 name of a vault file */
@@ -73,5 +71,5 @@ void LoadVaultFile(void)
     if (VaultSlot == VAULT_NONE)
         return;
     FormatTo(path, FmtVaultFile, (int16_t)(int8_t)VaultSlot);
-    LoadFromDisk(DISK_SAVE, path, 0, (FileCallback)ReadVault);
+    LoadFromDisk(DISK_SAVE, path, FILE_READ, (FileCallback)ReadVault);
 }

@@ -19,7 +19,7 @@ extern __far char MsgTooManySignatures[];           /* $519A6 */
 void InitLibrarySignatures(void)
 {
     LibSignatureCount = 0;
-    RegisterLibSignature(SIG_GLIB, GlibConvert);
+    RegisterLibSignature(GLIB_MAGIC, GlibConvert);
 }
 
 /*

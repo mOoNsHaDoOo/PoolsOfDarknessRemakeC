@@ -22,6 +22,8 @@ struct Sample {
 #define GMSG_TICK          7    /* button held down: auto repeat */
 #define GMSG_SET_FLAG   0x10    /* + bit: set a flag (redraw if it changes) */
 #define GMSG_CLEAR_FLAG 0x18    /* + bit: clear a flag */
+#define GMSG_DISABLE    (GMSG_SET_FLAG + 0)     /* set GADF_DISABLED */
+#define GMSG_ENABLE     (GMSG_CLEAR_FLAG + 0)   /* clear GADF_DISABLED */
 #define GMSG_HOTKEY1    0x20    /* (key) */
 #define GMSG_HOTKEY2    0x21
 #define GMSG_CALLBACK   0x22    /* (function) */

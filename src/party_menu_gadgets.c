@@ -25,9 +25,6 @@ extern __far char MenuBeginAdventuring[];       /* $27C1E */
 extern __far char MenuExitFromGame[];           /* $27C30 */
 
 #define CHOICE_VIEW         5       /* the party list clicked twice: view */
-#define GADGET_ENABLE       0x18
-#define GADGET_DISABLE      0x10
-#define MENU_MODE_PARTY     9
 
 /* the rest of the arguments of a button: style and colours */
 #define BUTTON(x, y, label, key) \
@@ -64,9 +61,9 @@ int16_t PartyMenuGadgets(void)
     AddPartyListGadget(PartyListX, PartyListY);
     for (i = 0; i < PM_BUTTONS; i++) {
         if (PartyMenuEnabled[i])
-            GadgetMessage(i, GADGET_ENABLE);
+            GadgetMessage(i, GMSG_ENABLE);
         else
-            GadgetMessage(i, GADGET_DISABLE);
+            GadgetMessage(i, GMSG_DISABLE);
     }
     DrawGadgets(1);
     SetDrawMode(0);

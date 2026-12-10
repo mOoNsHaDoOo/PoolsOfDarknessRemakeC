@@ -189,7 +189,7 @@ void LeaveCombat(Player *pl, int16_t status, char *message)
     if (!pl->active)
         return;
     index = (uint8_t)CombatantIndex(pl);
-    SetCombatantFrame(pl, 3, 0);
+    SetCombatantFrame(pl, VIEW_MARGIN, 0);
     PlayerMessage(pl, message, 10, 1);
     pl->active = 0;
     pl->status = (uint8_t)status;

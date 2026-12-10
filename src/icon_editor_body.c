@@ -52,8 +52,8 @@ void BodyGridClick(int16_t gadget, int16_t x, int16_t y)
 
     DrawOnFrontScreen(1);
     VirtualDistance(G_CENTRE, G_CENTRE, x, y, &grid_row, &grid_col);
-    BodyGridRow = grid_row / GRID_CELL;
-    BodyGridCol = grid_col / GRID_CELL;
+    BodyGridRow = grid_row / CELL_SIZE;
+    BodyGridCol = grid_col / CELL_SIZE;
     cell = BodyGridRow * GRID_LINE + BodyGridCol;
     if (cell != BodyGridLastCell) {
         DrawCombatIcon(BodyGridLastCell % GRID_LINE, BodyGridLastCell / GRID_LINE, 0, 0, ICON_FRAME_CLEAR);

@@ -13,9 +13,6 @@
 #include "pod_amiga.h"
 #include "pod_keys.h"
 #include <stdarg.h>
-
-#define OFFSET_BEGINNING    -1
-#define OFFSET_END          1
 #define MEMF_PUBLIC         1L
 #define MEMF_LARGEST_PUBLIC 0x20001L
 #define ALLOC_RESERVE       0x38    /* memory left free by AllocBlock */

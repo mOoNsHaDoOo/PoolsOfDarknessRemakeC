@@ -14,8 +14,6 @@
 #include "pod.h"
 #include "pod_regs.h"
 #include "pod_vars.h"
-
-#define SHAPE_CELLS      6       /* cells of a combatant's shape (ShapeCell) */
 #define NO_CELL          (-1)
 #define FACING_ANY       0xff    /* InFrontArc: any direction */
 #define FACING_ALL       8       /* InFrontArc: the whole circle */
@@ -268,10 +266,10 @@ static void find_in_area(struct AreaArgs *arg, uint8_t best_from, uint8_t best_t
 {
     int16_t x = arg->x, y = arg->y, range = arg->range, facing = arg->facing, shape = arg->shape;
     uint16_t distance;                 /* in/out of LineOfSight */
-    int8_t target_y[SHAPE_CELLS];
-    int8_t target_x[SHAPE_CELLS];
-    int8_t origin_y[SHAPE_CELLS];
-    int8_t origin_x[SHAPE_CELLS];
+    int8_t target_y[SHAPE_PARTS];
+    int8_t target_x[SHAPE_PARTS];
+    int8_t origin_y[SHAPE_PARTS];
+    int8_t origin_x[SHAPE_PARTS];
     /* the bytes the calls write, in the order of the original frame (the
      * callees may write a word at an even address) */
     struct {
@@ -284,7 +282,7 @@ static void find_in_area(struct AreaArgs *arg, uint8_t best_from, uint8_t best_t
     uint8_t from, to, n, dir;
     uint16_t best;
 
-    for (n = 0; n < SHAPE_CELLS; n++) {
+    for (n = 0; n < SHAPE_PARTS; n++) {
         if (ShapeCell((uint8_t)shape, n, &v.cell_x, &v.cell_y)) {
             origin_x[n] = (int8_t)x + v.cell_x;
             origin_y[n] = (int8_t)y + v.cell_y;
@@ -299,7 +297,7 @@ static void find_in_area(struct AreaArgs *arg, uint8_t best_from, uint8_t best_t
             continue;
         v.found = 0;
         best = 0xff;
-        for (to = 0; to < SHAPE_CELLS; to++) {
+        for (to = 0; to < SHAPE_PARTS; to++) {
             if (ShapeCell(CombatantPos[n].shape, to, &v.cell_x, &v.cell_y)) {
                 target_x[to] = CombatantPos[n].x + v.cell_x;
                 target_y[to] = CombatantPos[n].y + v.cell_y;
@@ -307,10 +305,10 @@ static void find_in_area(struct AreaArgs *arg, uint8_t best_from, uint8_t best_t
                 target_x[to] = NO_CELL;
             }
         }
-        for (to = 0; to < SHAPE_CELLS; to++) {
+        for (to = 0; to < SHAPE_PARTS; to++) {
             if (target_x[to] < 0)
                 continue;
-            for (from = 0; from < SHAPE_CELLS; from++) {
+            for (from = 0; from < SHAPE_PARTS; from++) {
                 if (origin_x[from] < 0)
                     continue;
                 if (!InFrontArc(origin_x[from], origin_y[from], target_x[to], target_y[to],

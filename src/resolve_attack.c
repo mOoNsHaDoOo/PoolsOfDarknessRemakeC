@@ -23,9 +23,6 @@ extern __far char MsgAlreadyTargeted2[];  /* $19D2D, same text */
 #define AREA_FOUND(i)        COMBATANT(AreaFound[(i) - 1].combatant)   /* i-th (1-based) in the area */
 #define BLOWS_HIT(a)         BlowsHit[a]
 #define BLOWS_TRIED(a)       BlowsTried[a]
-
-#define SOUND_HIT            8
-#define SOUND_MISS           10
 #define EVENT_DEFENDS        0x0b       /* TriggerEvent: the defender is attacked */
 #define EVENT_HIT_BASE       1          /* + attack number: a blow did damage */
 #define ITEM_TYPE_DART_A     0x1c       /* item types shown flying even when not ammunition */

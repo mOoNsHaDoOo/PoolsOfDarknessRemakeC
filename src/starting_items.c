@@ -46,8 +46,6 @@ extern __far char EclFileName[];        /* $20514 base name of the ECL files */
 #define OP_STRING       0x80
 #define OP_STRING_VAR   0x81
 
-#define ECL_PROGRAM     0x8000      /* the program is loaded at EclCode + $8000 */
-
 /* starting kits (row of the table at $71BCA): 6 item numbers each */
 #define KIT_WARRIOR     1
 #define KIT_THIEF       2
@@ -280,7 +278,7 @@ void EclStartArea(void)
     AreaJustEntered = 1;
     SetMem(EncounterPicShown, 2, 0);
     NextMonsterIconSlot = 8;
-    EclPC = ECL_PROGRAM;
+    EclPC = ECL_BASE;
     CombatMenuAnswered = 0;
     EclReturnStack = NULL;
     SetMem(EclCompareFlags, 4, 0);
@@ -308,5 +306,5 @@ void LoadEclProgram(int16_t area)
     ReadingRecord = 0;
     SetLoadGroup(0x33);
     LoadDataFile(EclFileName, 0, 0, (uint8_t)area, &size,
-                 EclCode + ECL_PROGRAM);
+                 EclCode + ECL_BASE);
 }

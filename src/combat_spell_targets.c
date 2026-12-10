@@ -24,7 +24,6 @@ extern __far char MsgDeathRay[];         /* $1C49F */
 extern __far char MsgIsKilled6[];         /* $1C4B1 */
 extern __far char MsgCausesSeriousWounds[]; /* $1C4BB */
 
-#define COMBAT_MAP        (Combatants.map)
 #define AREA_TARGET(i)    COMBATANT(AreaFound[(i) - 1].combatant)
 #define AREA_SHAPE(dy, r) (AreaShapeHalfWidth[(dy) + 3].half_width[(r) - 1])
 
@@ -33,9 +32,7 @@ extern __far char MsgCausesSeriousWounds[]; /* $1C4BB */
 #define GRID_SIDE         37
 #define GRID(dx, dy)      (AreaTargetGrid[(dx) + GRID_HALF].worth[(dy) + GRID_HALF])
 
-#define MAP_LAST_COLUMN   49
-#define MAP_LAST_ROW      24
-#define TARGET_ROWS       24     /* CombatSpellTargets wants a row below this (not MAP_ROWS) */
+#define TARGET_ROWS       24     /* CombatSpellTargets wants a row below this (not MAP_HEIGHT) */
 
 /* directions (index of DirDX/DirDY) */
 #define DIR_NORTHEAST     1
@@ -109,8 +106,8 @@ void StepAimCursor(int16_t dir)
  */
 void MoveAimCursorTo(int16_t mode, int16_t row, int16_t column)
 {
-    int16_t cur_row = TargetCursorY - COMBAT_MAP->view_y;
-    int16_t cur_col = TargetCursorX - COMBAT_MAP->view_x;
+    int16_t cur_row = TargetCursorY - Combatants.map->view_y;
+    int16_t cur_col = TargetCursorX - Combatants.map->view_x;
     int16_t n;
     int16_t dir;
 
@@ -176,10 +173,10 @@ void MoveAimCursorTo(int16_t mode, int16_t row, int16_t column)
         TargetCursorX = 0;
     if (TargetCursorY < 0)
         TargetCursorY = 0;
-    if (TargetCursorX > MAP_LAST_COLUMN)
-        TargetCursorX = MAP_LAST_COLUMN;
-    if (TargetCursorY > MAP_LAST_ROW)
-        TargetCursorY = MAP_LAST_ROW;
+    if (TargetCursorX > MAP_WIDTH - 1)
+        TargetCursorX = MAP_WIDTH - 1;
+    if (TargetCursorY > MAP_HEIGHT - 1)
+        TargetCursorY = MAP_HEIGHT - 1;
     MouseMovedCursor = 1;
 }
 
@@ -455,7 +452,7 @@ int8_t CombatSpellTargets(int16_t spell_w, struct TargetSel *aim)
             px = (int8_t)from_x;
             py = (int8_t)from_y;
             range = (uint8_t)SpellRange(spell);
-            if (cx + dx < 0 || cx + dx > MAP_LAST_COLUMN ||
+            if (cx + dx < 0 || cx + dx > MAP_WIDTH - 1 ||
                 cy + dy < 0 || cy + dy >= TARGET_ROWS)
                 continue;
             if (LineOfSight(cx + dx, cy + dy, &px, &py, &range)) {

@@ -22,8 +22,6 @@ extern __far char TextPic2[];           /* $3DA17 "PIC" */
 extern __far char TextPic3[];           /* $3DA1B "PIC" */
 extern __far char TextPic4[];           /* $3DA1F "PIC" */
 
-#define TICKS_PER_SEC  72               /* GetTicks() units per second */
-
 /*
  * IsOdd   [$3d4be]
  */
@@ -306,7 +304,7 @@ void LoadPicFile(char *name, int16_t id, int16_t unused, struct PicInfo *info)
     uint8_t pic = (uint8_t)id;
     char number[2];
 
-    SwitchDisplayMode(StringsEqualNoCase(name, TextPic) ? 2 : 0);
+    SwitchDisplayMode(StringsEqualNoCase(name, TextPic) ? DM_PICTURE : DM_MAP);
     if ((StringsEqualNoCase(name, LoadedPicFileName) && pic == LoadedPicId) ||
         pic == NO_PICTURE)
         return;
@@ -317,7 +315,7 @@ void LoadPicFile(char *name, int16_t id, int16_t unused, struct PicInfo *info)
     strcpy(LoadedPicFileName, name);
     LoadedPicId = pic;
     IntToText(PicFileNumber, number);
-    SetPictureGroup(DISK_PICTURES);
+    SetPictureGroup(DISK_2);
     LoadPicture(FormatText(FmtPicFileName, name, number), pic, 0, 0,
                 &info->picture);
     info->frames = PictureFrameCount(info->picture);

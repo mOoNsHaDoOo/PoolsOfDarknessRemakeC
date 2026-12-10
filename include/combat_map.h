@@ -8,15 +8,19 @@
 #include "pod_shared.h"
 
 #define SHAPE_PARTS       6     /* cells of the largest shape */
+#define CELL_STONE_BODY  0x1e   /* terrain code of a petrified body */
 #define CELL_BODY        0x1f   /* terrain code of a dead body */
 #define IMPASSABLE       0xff   /* CombatTile.move_cost: cannot be crossed */
 
-/* clouds on the combat map (third output of ProbeCombatStep) */
+/* SetCombatantFrame, CenterView: the combatant is brought within this many
+ * cells of the view centre */
+#define VIEW_MARGIN      3
+
+/* clouds on the combat map: terrain codes (third output of ProbeCombatStep),
+ * Cloud.kind */
 #define CLOUD_BLADE_BARRIER     0x1b
 #define CLOUD_CLOUDKILL         0x1c
 #define CLOUD_STINKING          0x1d
-#define CLOUD_1E                0x1e
-#define CLOUD_1F                0x1f
 #define CLOUD_1D6               0x20    /* 1d6 damage */
 
 /* one cell of a shape: offset from the combatant's position (dx < 0: none) */

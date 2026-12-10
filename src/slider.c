@@ -19,17 +19,9 @@ extern __far char StrInputDevice[];     /* $59B48 */
 
 #define IND_ADDHANDLER          9
 #define INPUT_HANDLER_PRI       49      /* $31 (Intuition's handler has 50) */
-#define POINTER_SIZE            0x4c
 
 #define IECLASS_RAWMOUSE  2
 #define IEQUALIFIER_SHIFT 3             /* left or right shift */
-
-/* mouse codes */
-#define LEFT_DOWN     0x68
-#define RIGHT_DOWN    0x69
-#define LEFT_UP       0xe8
-#define RIGHT_UP      0xe9
-#define MOUSE_MOVE    0xff
 
 #define KNOB_PICTURE  0x13
 #define REPEAT_TICKS  7
@@ -92,11 +84,11 @@ int16_t SliderKnobPos(Gadget *slider, int16_t value)
 
     VirtualToPixel(slider->x, slider->y, &start, &other);
     if (VERTICAL(slider)) {
-        VirtualOffsetToPixel(start, other, 0, slider->width + VIRTUAL_REL, &unused,
+        VirtualOffsetToPixel(start, other, 0, slider->width + VIRTUAL_ORIGIN, &unused,
                   &end);
         start = other;
     } else {
-        VirtualOffsetToPixel(start, other, slider->width + VIRTUAL_REL, 0, &end,
+        VirtualOffsetToPixel(start, other, slider->width + VIRTUAL_ORIGIN, 0, &end,
                   &unused);
     }
     if (slider->height > 1)
@@ -128,12 +120,12 @@ void SliderDrawKnob(Gadget *slider, int16_t old_pos, int16_t new_pos)
                 y &= ~1;
             VirtualToPixel(0, slider->y + slider->width, &unused, &bottom);
             if (y >= bottom)
-                VirtualOffsetToPixel(x, y, 0, VIRTUAL_REL - 1, &x, &y);
+                VirtualOffsetToPixel(x, y, 0, VIRTUAL_ORIGIN - 1, &x, &y);
             DrawVerticalSlider(x, y, 0, 0x2c, 2);
         } else {
             x = old_pos;
-            VirtualOffsetToPixel(old_pos, VIRTUAL_REL, VIRTUAL_REL + 4, 0, &x, &y);
-            SetClipRect(old_pos, VIRTUAL_REL, x, VIRTUAL_REL + 0xa0);
+            VirtualOffsetToPixel(old_pos, VIRTUAL_ORIGIN, VIRTUAL_ORIGIN + 4, 0, &x, &y);
+            SetClipRect(old_pos, VIRTUAL_ORIGIN, x, VIRTUAL_ORIGIN + 0xa0);
             DrawResourcePicture(slider->x, slider->y, (int16_t)slider->image >> 10,
                                 slider->image & 0x3ff);
             ResetClipRect();
@@ -221,13 +213,13 @@ int8_t SliderArrowRepeat(Gadget *slider, int16_t x, int16_t y, int16_t picture, 
                     if (step < 0)
                         bottom = value;
                     else
-                        VirtualOffsetToPixel(0, value, 0, VIRTUAL_REL + 4, &value,
+                        VirtualOffsetToPixel(0, value, 0, VIRTUAL_ORIGIN + 4, &value,
                                   &top);
                 } else {
                     if (step < 0)
                         right = value;
                     else
-                        VirtualOffsetToPixel(value, 0, VIRTUAL_REL + 4, 0, &left,
+                        VirtualOffsetToPixel(value, 0, VIRTUAL_ORIGIN + 4, 0, &left,
                                   &value);
                 }
             }
@@ -353,7 +345,7 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
                 return BYTE_RESULT(result);
             }
             knob = SliderKnobPos(slider, *slider->value);
-            VirtualOffsetToPixel(0, knob, 0, VIRTUAL_REL + 4, &unused, &end);
+            VirtualOffsetToPixel(0, knob, 0, VIRTUAL_ORIGIN + 4, &unused, &end);
             arg1 = arg2;
             start = slider->y;
         } else {
@@ -368,7 +360,7 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
                 return BYTE_RESULT(result);
             }
             knob = SliderKnobPos(slider, *slider->value);
-            VirtualOffsetToPixel(knob, 0, VIRTUAL_REL + 4, 0, &end, &unused);
+            VirtualOffsetToPixel(knob, 0, VIRTUAL_ORIGIN + 4, 0, &end, &unused);
             start = slider->x;
         }
         /* arg1: the mouse along the slider; before the knob, on it, after */
@@ -427,19 +419,19 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
 void MouseButtonEvent(int16_t code, int16_t x, int16_t y)
 {
     switch (code) {
-    case LEFT_DOWN:
+    case IECODE_LBUTTON:
         LeftDownY = MouseY;
         LeftDownX = MouseX;
         LeftClickTaken = 0;
         LeftButtonUp = 0;
         break;
-    case RIGHT_DOWN:
+    case IECODE_RBUTTON:
         RightDownY = MouseY;
         RightDownX = MouseX;
         RightClickTaken = 0;
         RightButtonUp = 0;
         break;
-    case LEFT_UP:
+    case IECODE_LBUTTON | IECODE_UP_PREFIX:
         LeftUpY = MouseY;
         LeftUpX = MouseX;
         LeftButtonUp = 1;
@@ -449,7 +441,7 @@ void MouseButtonEvent(int16_t code, int16_t x, int16_t y)
             LeftReleaseTaken = 0;
         }
         break;
-    case RIGHT_UP:
+    case IECODE_RBUTTON | IECODE_UP_PREFIX:
         RightUpY = MouseY;
         RightUpX = MouseX;
         RightButtonUp = 1;
@@ -459,7 +451,7 @@ void MouseButtonEvent(int16_t code, int16_t x, int16_t y)
             RightReleaseTaken = 0;
         }
         break;
-    case MOUSE_MOVE:
+    case IECODE_NOBUTTON:
         MouseY = y;
         MouseX = x;
         break;
@@ -514,8 +506,8 @@ void OpenInput(void)
     InputRequest->command = IND_ADDHANDLER;
     InputRequest->data = &InputInterrupt;
     DoIO(InputRequest);
-    PointerImage = AllocMem(POINTER_SIZE, MEMF_PUBLIC_CHIP_CLEAR);
-    BlankPointerData = AllocMem(POINTER_SIZE, MEMF_PUBLIC_CHIP_CLEAR);
+    PointerImage = AllocMem(POINTER_SPRITE_SIZE, MEMF_PUBLIC_CHIP_CLEAR);
+    BlankPointerData = AllocMem(POINTER_SPRITE_SIZE, MEMF_PUBLIC_CHIP_CLEAR);
     SetPointerImage(NULL);
     PointerShowCount = 1;
     HidePointer();

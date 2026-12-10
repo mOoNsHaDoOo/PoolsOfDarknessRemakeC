@@ -176,7 +176,7 @@ void Draw3DView(int16_t x, int16_t y, int16_t facing)
     uint8_t i, wall, pending;
     int8_t depth;
 
-    SwitchDisplayMode(0);
+    SwitchDisplayMode(DM_MAP);
     SetCurrentPicture(NULL);
     if (AreaViewMode) {
         if (MapIconSetLoaded == 0)
@@ -375,7 +375,7 @@ void Draw3DView(int16_t x, int16_t y, int16_t facing)
  */
 void LoadBackdrop(int16_t wall_set)
 {
-    SetPictureGroup(DISK_PICTURES);
+    SetPictureGroup(DISK_2);
     LoadPicture(StrBackdrop, (uint8_t)wall_set, 0, SkyColour, &BackdropPicture);
     BackdropHookNop();          /* the original passes $90, $20 and the picture data */
     BackdropChanged = 1;

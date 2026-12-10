@@ -95,11 +95,13 @@ struct Cloud {
     uint8_t  cell[10];                  /* +$08 [1..9] terrain code under each part */
     uint8_t  present[10];               /* +$12 [1..9] the part is on the map */
     int8_t   x, y;                      /* +$1C centre */
-    int8_t   duration;                  /* +$1E rounds left; -1: to be dispelled */
+    int8_t   duration;                  /* +$1E rounds left; CLOUD_DISPELLED */
     uint8_t  caster_level;              /* +$1F */
     uint8_t  kind;                      /* +$20 cell code drawn for the cloud */
     uint8_t  pad_21;
 };
+
+#define CLOUD_DISPELLED  (-1)          /* Cloud.duration: gone at the next ageing */
 
 extern struct Cloud *CloudList;             /* $75B8E the clouds on the combat map */
 

@@ -7,9 +7,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-#define ICON_SCRATCH   0x94   /* entry used to mirror an icon */
-#define SCREEN_ORIGIN  8004   /* DrawFrameFrontAt: coordinates in 1/12 cells */
-
 
 extern __far char FmtIconFileOutdoor[];  /* $47140 */
 extern __far char FmtIconFileDungeon[];  /* $47148 */
@@ -33,13 +30,13 @@ static void draw_part(int16_t x, int16_t y, uint8_t facing, int16_t entry)
  */
 void DrawCombatIcon(int16_t col, int16_t row, int16_t facing, int16_t frame, int16_t slot)
 {
-    int16_t x = col * 12 + SCREEN_ORIGIN;
+    int16_t x = col * CELL_SIZE + VIEW_ORIGIN;
     int16_t y;
     int16_t entry = (uint8_t)frame * ICON_SLOTS + (uint8_t)slot;
 
     if (row < -900)
         row += 1000;
-    y = row * 12 + SCREEN_ORIGIN;
+    y = row * CELL_SIZE + VIEW_ORIGIN;
     draw_part(x, y, (uint8_t)facing, entry);
     if (IconIsLarge[(uint8_t)slot])
         draw_part(x, y, (uint8_t)facing, entry + 2 * ICON_SLOTS);

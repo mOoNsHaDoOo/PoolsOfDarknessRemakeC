@@ -18,15 +18,6 @@
 #define BAR_ROW_HIGH     0x1f99    /* the words up to the one marked '@' */
 #define BAR_ROW_LOW      0x1f9f    /* the words after it */
 
-/* keys the menu bar accepts besides the hot keys */
-#define KEY_FIRST_CURSOR 0x101     /* cursor / keypad keys $101..$108 */
-#define KEY_LAST_CURSOR  0x108
-#define KEY_NEXT_MEMBER  0x85      /* CyclePartyMember: the next member */
-
-/* MenuMode: which menu is waiting (set by the menu functions) */
-#define MODE_UNUSED_8    8         /* never set (the modify menu sets 10) */
-#define MODE_PARTY       9
-
 /* gadget messages */
 #define GM_SELECT        0x14
 #define GM_SET_HEIGHT    0x2a
@@ -68,7 +59,7 @@ void WaitPressReturn(void)
 void PressReturnMenu(int16_t key)
 {
     ShowPressReturn();
-    SetMenuMode(2);
+    SetMenuMode(MENU_MODE_PLAIN);
     WaitMenuChoice((int8_t)key, NULL);
 }
 
@@ -135,7 +126,8 @@ int32_t MenuBarKeyFilter(int16_t gadget, int16_t key)
         else
             key = GetKey();
     }
-    if ((key >= KEY_FIRST_CURSOR && key <= KEY_LAST_CURSOR) || key == KEY_ESC ||
+    /* the cursor / keypad keys, Esc, Ctrl + letter */
+    if ((key >= KEY_UP_RIGHT && key <= KEY_UP) || key == KEY_ESC ||
         key == KEY_BACKQUOTE || (key >= 1 && key <= 26)) {
         if (key == KEY_SOUND)
             ToggleSound();
@@ -329,19 +321,19 @@ void PartyListClickCurrent(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
             index++;
         }
     }
-    if (index == row && (MenuMode == MODE_PARTY_ORDER || MenuMode == MODE_PARTY)) {
+    if (index == row && (MenuMode == MENU_MODE_PARTY_ORDER || MenuMode == MENU_MODE_PARTY)) {
         GadgetMessage(gadget, GM_SELECT);
         PartyListReclick = 1;
     }
     while (index != row) {
         if (!IsPartyOrderMoving())
-            CyclePartyMember(KEY_NEXT_MEMBER);
+            CyclePartyMember(KEY_NEXT2);
         else
             MoveMemberDown();
         index = (index + 1) % PartyListCount;
     }
     if (!PartyListReclick) {
-        if (MenuMode == MODE_TREASURE)
+        if (MenuMode == MENU_MODE_TREASURE)
             SetTreasurePartyPick(1);
         ShowPartyList(CurrentPlayer);
     }
@@ -371,7 +363,7 @@ void PartyListClickChosen(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
             index++;
         }
     }
-    if (index == row && (MenuMode == MODE_PARTY_ORDER || MenuMode == MODE_CHOOSE_CHAR)) {
+    if (index == row && (MenuMode == MENU_MODE_PARTY_ORDER || MenuMode == MENU_MODE_CHOOSE_CHAR)) {
         GadgetMessage(gadget, GM_SELECT);
         PartyListReclick = 1;
     }
@@ -399,10 +391,10 @@ void AddPartyListGadget(int16_t x, int16_t y)
     if (!MenuBarDrawn) {
         if (PrevPartyListCount != PartyListCount)
             GadgetMessage(MenuWordCountVar, GM_SET_HEIGHT, PartyListCount * 4);
-    } else if (MenuMode == MODE_CHOOSE_CHAR) {
+    } else if (MenuMode == MENU_MODE_CHOOSE_CHAR) {
         AddUiGadget(5, x, y, PartyListCount * 4, 0x1fe0 - (0xa0 - y), 0x22,
                     PartyListClickChosen, 0);
-    } else if (MenuMode == MODE_PARTY || MenuMode == MODE_TREASURE) {
+    } else if (MenuMode == MENU_MODE_PARTY || MenuMode == MENU_MODE_TREASURE) {
         AddUiGadget(5, x, y, PartyListCount * 4, 0x1fe0 - (0xa0 - y), 0x22,
                     PartyListClickCurrent, 0x14, 0);
     } else {
@@ -437,7 +429,7 @@ int16_t PrepareMenuBar(char *hotkey_text, char **words, char *prompt, uint8_t *a
     if (CompareStrings(PrevMenuBarText, MenuBarText) != 0 ||
         CompareStrings(PrevMenuPrompt, prompt) != 0)
         MenuBarDirty = 1;
-    else if (MenuMode == MODE_UNUSED_8)
+    else if (MenuMode == MENU_MODE_UNUSED_8)
         MenuBarDirty = 0;
     strcpy(MenuWordBuffer, MenuBarText);
     strcpy(PrevMenuBarText, MenuBarText);

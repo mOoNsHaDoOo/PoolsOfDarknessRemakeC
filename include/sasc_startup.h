@@ -5,7 +5,10 @@
 #ifndef POD_SASC_STARTUP_H
 #define POD_SASC_STARTUP_H
 
-#define VIRTUAL_REL      8000   /* virtual coordinates from here on: relative (VirtualOffsetToPixel) */
+/* virtual coordinates: VIRTUAL_ORIGIN + n is n units of two pixels from the
+ * screen corner (VirtualToPixel), or from a position (VirtualOffsetToPixel);
+ * smaller values are pixels */
+#define VIRTUAL_ORIGIN   8000
 
 /* CursorOff2Tail [$5A2DA] (in assembler): not code.  These four bytes are
  * the end of the string StrCursorOff2 ("\x9b" "0 p"), which starts in the

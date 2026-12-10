@@ -36,8 +36,6 @@ extern __far char EditorSlotsLabel[];   /* $1D59F */
 #define PALETTE_Y        0x1fb0
 #define PALETTE_SQUARE   7
 
-#define TEXT_COLOUR      10
-
 /* redraw the icon after a change */
 static void show_icon(void)
 {
@@ -233,22 +231,22 @@ void DrawIconEditor(void)
     DrawPlainFrame();
     SetCurrentPicture(NULL);
     DrawResourcePicture(PALETTE_X, PALETTE_Y, 1, 0x17);
-    PrintAt(1, 1, TEXT_COLOUR, 0, EditorNameFmt, CurrentPlayer->name);
+    PrintAt(1, 1, COLOUR_NORMAL, 0, EditorNameFmt, CurrentPlayer->name);
     if (CurrentPlayer->control & CONTROL_NPC)
-        PrintAt((int16_t)strlen(CurrentPlayer->name) + 3, 1, TEXT_COLOUR, 0, EditorNpcText);
+        PrintAt((int16_t)strlen(CurrentPlayer->name) + 3, 1, COLOUR_NORMAL, 0, EditorNpcText);
 
     /* line 2: sex, race, age one after the other */
     col = 1;
     strcpy(text, SexNames[(int8_t)CurrentPlayer->sex]);
-    PrintAt(col, 2, TEXT_COLOUR, 0, text);
+    PrintAt(col, 2, COLOUR_NORMAL, 0, text);
     col = (uint8_t)((int16_t)strlen(text) + col + 1);
     strcpy(text, RaceNames[(int8_t)CurrentPlayer->race]);
-    PrintAt(col, 2, TEXT_COLOUR, 0, text);
+    PrintAt(col, 2, COLOUR_NORMAL, 0, text);
     col = (uint8_t)((int16_t)strlen(text) + col + 1);
-    PrintAt(col, 2, TEXT_COLOUR, 0, FormatText(EditorAgeFmt, CurrentPlayer->age));
+    PrintAt(col, 2, COLOUR_NORMAL, 0, FormatText(EditorAgeFmt, CurrentPlayer->age));
 
     strcpy(text, AlignmentNames[(int8_t)CurrentPlayer->alignment]);
-    PrintAt(1, 3, TEXT_COLOUR, 0, text);
+    PrintAt(1, 3, COLOUR_NORMAL, 0, text);
 
     strcpy(text, ClassNames[(int8_t)CurrentPlayer->char_class]);
     if (CurrentPlayer->race == RACE_HUMAN) {
@@ -261,7 +259,7 @@ void DrawIconEditor(void)
             }
         }
     }
-    PrintAt(1, 4, TEXT_COLOUR, 0, text);
+    PrintAt(1, 4, COLOUR_NORMAL, 0, text);
 
     PrintAtColour(0x1f69, 0x1f50, EditorTextColour, EditorPoseLabels);
     PrintAtColour(0x1f74, 0x1f48, EditorTextColour, EditorWeaponLabel);

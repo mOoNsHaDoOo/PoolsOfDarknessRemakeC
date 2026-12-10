@@ -15,11 +15,9 @@
 #define ITEM_DISK_SIZE   0x14   /* an item on disk: from Item.type to the end */
 #define EFFECT_DISK_SIZE 0x0a   /* an effect on disk: the whole record */
 
-/* CharacterSource: where AddCharacterMenu takes the character from */
-#define SOURCE_PC_FILE   1
-
-/* TryLoadFile: file kind of a saved character */
-#define FILE_CHARACTER   's'
+/* TryLoadFile: the save disk (lower case), only in the drive it was last
+ * found in */
+#define DISK_SAVE_FIXED  's'
 
 
 extern __far char ExtPc[];               /* $3657A file extension of a character */
@@ -141,7 +139,7 @@ void LoadCharacter(char *file_name, Player *pl)
 {
     SetMem(pl, PLAYER_SIZE, 0);
     switch (CharacterSource) {
-    case SOURCE_PC_FILE: LoadPcCharacter(file_name, pl); break;
+    case SOURCE_SAVE_DISK: LoadPcCharacter(file_name, pl); break;
     case SOURCE_IMPORT:  LoadImportCharacter(file_name, pl); break;
     }
     FlushKeys();
@@ -215,7 +213,7 @@ void SaveCharacter(Player *pl, char *file_name)
     if (!RequestSaveDisk())
         return;
 
-    while (!confirmed && TryLoadFile(FILE_CHARACTER, path, 0, NULL)) {
+    while (!confirmed && TryLoadFile(DISK_SAVE_FIXED, path, FILE_READ, NULL)) {
         /* the file exists already */
         DrawPlainFrame();
         strcpy(question, FormatText(FmtUpdateFile, pl->name));

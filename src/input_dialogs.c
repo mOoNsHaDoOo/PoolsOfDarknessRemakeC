@@ -15,12 +15,9 @@
 #include "pod_keys.h"
 
 #define MAX_WINDOW_DEPTH  4
-#define VIRTUAL_X0        8000      /* virtual coordinates: column 0 */
 #define MESSAGE_RIGHT     0x1fe0    /* right edge of the message line */
 #define MESSAGE_CENTRE    0x1f90    /* centre of the message line */
 #define MESSAGE_HEIGHT    0x1f44
-#define MESSAGE_COLUMNS   40
-#define MOUSE_BUTTONS     7         /* GetMouseClick: any button */
 
 #define KEY_LF            10
 #define DEFAULT_MARK      1         /* byte after the NUL of a preset answer */
@@ -92,10 +89,10 @@ int8_t InputString(char *prompt, char *buffer, int16_t max_len, int16_t x_offset
     VirtualOffsetToPixel(WIN_Y, MESSAGE_RIGHT - WIN_X, MESSAGE_HEIGHT, 0,
               &bottom, &right);
     if (prompt != NULL) {
-        FillRect(WIN_Y, WIN_X + VIRTUAL_X0, bottom, right, (int8_t)paper);
-        PrintAtColour(WIN_Y, WIN_X + VIRTUAL_X0, WIN_COLOURS, FmtString2, prompt);
+        FillRect(WIN_Y, WIN_X + VIRTUAL_ORIGIN, bottom, right, (int8_t)paper);
+        PrintAtColour(WIN_Y, WIN_X + VIRTUAL_ORIGIN, WIN_COLOURS, FmtString2, prompt);
     }
-    text_x = WIN_X + char_width + VIRTUAL_X0;
+    text_x = WIN_X + char_width + VIRTUAL_ORIGIN;
     if (prompt != NULL)
         text_x += (int16_t)strlen(prompt) * char_width;
     else
@@ -117,7 +114,7 @@ int8_t InputString(char *prompt, char *buffer, int16_t max_len, int16_t x_offset
                      length * char_width + text_x + char_width, (int8_t)cursor_colour);
         }
         /* a click only beeps (the original reuses 'right' for it) */
-        if (GetMouseClick(MOUSE_BUTTONS, &mouse_x, &right) != 0)
+        if (GetMouseClick(MOUSE_ANY, &mouse_x, &right) != 0)
             Beep();
         if (!KeyPressed())
             continue;
@@ -305,9 +302,9 @@ void PrintMessageV(char *format, uint8_t *args)
 
     VirtualOffsetToPixel(WIN_Y, MESSAGE_RIGHT - WIN_X, MESSAGE_HEIGHT, 0,
               &bottom, &right);
-    FillRect(WIN_Y, WIN_X + VIRTUAL_X0, bottom, right, PAPER(WIN_COLOURS));
+    FillRect(WIN_Y, WIN_X + VIRTUAL_ORIGIN, bottom, right, PAPER(WIN_COLOURS));
     FormatTo(text, FmtMessage, format, args);
-    text[MESSAGE_COLUMNS - (WIN_X >> 1)] = 0;
+    text[TEXT_COLUMNS - (WIN_X >> 1)] = 0;
     PrintAtColour(WIN_Y, MESSAGE_CENTRE - (int16_t)strlen(text) * 2, WIN_COLOURS,
                   text);
 }
@@ -392,9 +389,9 @@ int16_t MessageAskYesNo(char *format, ...)
             }
             Beep();
         }
-        clicked = (int8_t)GetMouseClick(MOUSE_BUTTONS, &row, &column);
+        clicked = (int8_t)GetMouseClick(MOUSE_ANY, &row, &column);
         /* the pointer position in characters of the message window */
-        VirtualDistance(WIN_Y, WIN_X + VIRTUAL_X0, row, column, &row, &column);
+        VirtualDistance(WIN_Y, WIN_X + VIRTUAL_ORIGIN, row, column, &row, &column);
         inside = (row >= 0 && row < 4 && column >= 0 && column < 0xa0 - WIN_X);
         if (clicked) {
             answer = inside;

@@ -10,7 +10,6 @@
 #include "pod_game.h"
 
 #define IMPORT_PARTY_POS 0x1415   /* offset of the member count in the file */
-#define VAULT_IMPORT     'Z'      /* VaultSlot while importing */
 
 
 extern __far char CombatPicPrefix3[];    /* $36D5C prefix of the combat picture files */
@@ -75,10 +74,10 @@ void LoadImportParty(char *file_name)
     char path[79];
 
     PrevAreaStyle = GameVars->area_style;
-    VaultSlot = VAULT_IMPORT;
+    VaultSlot = VAULT_NONE;
     strcpy(path, ImportPath);
     AppendPathPart(path, file_name);
-    LoadFromDisk(0, path, 0, (FileCallback)ReadImportParty);
+    LoadFromDisk(0, path, FILE_READ, (FileCallback)ReadImportParty);
 
     for (; CurrentPlayer != NULL; CurrentPlayer = CurrentPlayer->next) {
         if (CurrentPlayer->control < CONTROL_NPC)

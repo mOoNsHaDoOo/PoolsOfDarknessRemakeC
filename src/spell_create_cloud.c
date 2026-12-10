@@ -13,9 +13,6 @@
 /* spells that make a cloud, and the cell code drawn for each */
 #define SP_CLOUDKILL         0x5b
 #define SP_CLOUD_65          0x65
-#define CELL_STINKING_CLOUD  0x1d
-#define CELL_CLOUDKILL       0x1c
-#define CELL_CLOUD_65        0x1b
 
 
 #define EF_DISEASE_2B  0x2b         /* the effects cured with disease */
@@ -65,15 +62,15 @@ void SpellCreateCloud(void)
     switch (CastingSpell) {
     case SP_STINKING_CLOUD:
         parts = 4;
-        f.cloud->kind = CELL_STINKING_CLOUD;
+        f.cloud->kind = CLOUD_STINKING;
         break;
     case SP_CLOUDKILL:
         parts = 9;
-        f.cloud->kind = CELL_CLOUDKILL;
+        f.cloud->kind = CLOUD_CLOUDKILL;
         break;
     case SP_CLOUD_65:
         parts = 4;
-        f.cloud->kind = CELL_CLOUD_65;
+        f.cloud->kind = CLOUD_BLADE_BARRIER;
         f.cloud->duration = (int8_t)(f.cloud->caster_level * 3);
         break;
     }

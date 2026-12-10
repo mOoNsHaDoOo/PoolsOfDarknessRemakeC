@@ -10,7 +10,6 @@
 #include "pod_vars.h"
 
 #define WALL_SET_SIZE       (WALLS_PER_SET * WALL_SYMBOLS)   /* $30C */
-#define LOAD_GROUP_WALLS    0x32
 
 
 
@@ -36,7 +35,7 @@ void LoadWallSet(int16_t wall_set, int16_t slot)
     uint16_t counted;
     int16_t sets;
 
-    SetLoadGroup(LOAD_GROUP_WALLS);
+    SetLoadGroup(DISK_2);
     LoadDataFile(StrWallDefs, 0, 0, (uint8_t)wall_set, &size,
                  &WallDefs[(uint8_t)slot * WALLS_PER_SET]);
     /* the original counts the sets in the file and forgets the count */

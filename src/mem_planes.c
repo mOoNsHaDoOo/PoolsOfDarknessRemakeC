@@ -18,7 +18,6 @@
 
 #define SCREEN_PIXELS      64000U   /* 320 x 200 */
 #define DISSOLVE_STEP      0x141    /* the pixel order of the dissolve */
-#define ASCII_DEL          0x7f     /* never returned: GetKey gives KEY_DEL (sic) */
 
 /* joystick (open_game_port.c) */
 extern int8_t JoyDeltaX[9];                   /* $73E1C column step of each direction */

@@ -21,7 +21,6 @@ extern __far char FmtMinusBonus[];      /* $312C5 "%s-%s" */
 extern __far char LabelDamage[];        /* $312CB */
 
 #define MoneyNames  CoinNames
-#define MONEY_KINDS 3                  /* Player.platinum, gems, jewelry */
 
 #define THAC0_BASE  60                 /* Player.thac0 holds 60 - THAC0 */
 
@@ -48,7 +47,7 @@ void ShowMoney(void)
 
     ClearTextArea(20, 9, 38, 15);
     row = 9;
-    for (kind = 0; kind < MONEY_KINDS; kind++) {
+    for (kind = 0; kind < COIN_KINDS; kind++) {
         if (money_amount(CurrentPlayer, kind) == 0)
             continue;
         strcpy(text, MoneyNames[kind]);

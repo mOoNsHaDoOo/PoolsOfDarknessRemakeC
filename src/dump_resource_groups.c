@@ -13,7 +13,6 @@
 #define DUMP_INDEX_X     0x1fcc
 #define DUMP_TOTALS_Y    0x1f9c
 #define ROW(n)           (0x1f40 + (n) * 4)
-#define WHITE            0x0f
 
 
 extern __far char FmtDumpGroup[];               /* $5112A */
@@ -60,7 +59,7 @@ void DumpResourceGroups(int32_t need)
         if (ResourceIndex[i] & 0x80)
             continue;
         size = ResourceSize(i);
-        PrintAtColour(ROW(row), DUMP_X, WHITE, FmtDumpGroup, i, (int16_t)ResourceIndex[i],
+        PrintAtColour(ROW(row), DUMP_X, COLOUR_WHITE, FmtDumpGroup, i, (int16_t)ResourceIndex[i],
                       size, ResourceGroupNames[ResourceIndex[i]]);
         row++;
         listed[ResourceIndex[i]] = 1;
@@ -69,15 +68,15 @@ void DumpResourceGroups(int32_t need)
     for (i = 0; i < ResourceGroupCount; i++) {
         if (listed[i])
             continue;
-        PrintAtColour(ROW(row), DUMP_X, WHITE, FmtDumpFreeGroup, i,
+        PrintAtColour(ROW(row), DUMP_X, COLOUR_WHITE, FmtDumpFreeGroup, i,
                       ResourceTable[i + 1] - ResourceTable[i], ResourceGroupNames[i]);
         row++;
     }
     for (i = 0; i < RESOURCE_IDS; i++)
-        PrintAtColour(ROW(i), DUMP_INDEX_X, WHITE, FmtDumpIndex,
+        PrintAtColour(ROW(i), DUMP_INDEX_X, COLOUR_WHITE, FmtDumpIndex,
                       ResourceIndex[i] & 0xff, ResourceGroupOrder[i] & 0xff);
     size = ResourceSize(RES_AREA_SIZE) - ResourceMinFree;
-    PrintAtColour(DUMP_TOTALS_Y, DUMP_X, WHITE, FmtDumpTotals, PeakResourceGroups,
+    PrintAtColour(DUMP_TOTALS_Y, DUMP_X, COLOUR_WHITE, FmtDumpTotals, PeakResourceGroups,
                   RESOURCE_IDS, size, GroupPurgeCount, MemoryPurgeCount);
     ShowError(FmtDumpNeed, ResourceGroupCount, need, total,
               ResourceMemEnd - ResourceTable[0]);

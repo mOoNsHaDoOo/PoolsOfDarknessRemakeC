@@ -11,6 +11,7 @@
 #define KEY_ESC        0x1b
 #define KEY_SPACE      0x20
 #define KEY_BACKQUOTE  0x60           /* works as Esc */
+#define ASCII_DEL      0x7f           /* from the console; GetKey gives KEY_DEL */
 #define KEY_CTRL(c)    ((c) & 0x1f)   /* the code of Ctrl + letter */
 
 #define KEYPAD(n)      (0x80 + (n))

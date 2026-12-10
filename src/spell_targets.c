@@ -25,10 +25,6 @@ extern uint8_t ItemSpellCount;             /* $77D77 entries of SpellMenuItems *
 
 extern __far char MsgCastOnWhom[];       /* $4612E */
 
-/* kinds of list for BuildSpellList */
-enum { LIST_MEMORIZED, LIST_KNOWN, LIST_ITEM, LIST_SCROLLS, LIST_LEARNABLE,
-       LIST_SELECTED, LIST_SCROLLS_SELECTED, LIST_CONTAINER };
-
 /*
  * AddItemSpells   [$45728]
  * Adds the spells of SpellItem to the menu (only those selected for

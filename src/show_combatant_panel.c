@@ -22,8 +22,6 @@ extern __far char MsgPanelCasting[];     /* $292C0 */
 
 #define AC_ZERO          60     /* Player.armor_class holds 60 - AC */
 #define COLOUR_HURT      4
-#define COLOUR_HIGHLIGHT 15
-#define PANEL_LEFT       0x17
 
 /*
  * PrintArmorClass   [$28fd4]
@@ -53,7 +51,7 @@ void PrintHitPoints(struct Player *pl, int16_t column, int16_t row, int16_t high
 
     colour = (pl->hp < pl->hp_max) ? COLOUR_HURT : COLOUR_NORMAL;
     if ((int8_t)highlight)
-        colour = COLOUR_HIGHLIGHT;
+        colour = COLOUR_WHITE;
     strcpy(text, ByteToText(pl->hp));
     PrintAt((uint8_t)column, (uint8_t)row, colour, 0, text);
     if ((int8_t)show_max) {
@@ -77,7 +75,7 @@ void ShowCombatantPanel(struct Player *pl)
     if (!RedrawCombatPanel)
         return;
     RedrawCombatPanel = 0;
-    ClearTextArea(PANEL_LEFT, 1, PANEL_RIGHT, 0x15);
+    ClearTextArea(PANEL_LEFT, 1, BOX_RIGHT, 0x15);
     row = 1;
     PlayerMessage(pl, MsgPanelBlank, row, 0);
     row++;
@@ -91,14 +89,14 @@ void ShowCombatantPanel(struct Player *pl)
     if (weapon != NULL) {
         row += 2;
         PrintItemName((int16_t)((uint32_t)pl >> 16), (int16_t)(uint32_t)pl, weapon, 0, 0, 0, 0);
-        PrintTextBox(PANEL_LEFT, row + 1, PANEL_RIGHT, row + 3, COLOUR_NORMAL, 0, 1,
+        PrintTextBox(PANEL_LEFT, row + 1, BOX_RIGHT, row + 3, COLOUR_NORMAL, 0, 1,
                      pl->readied[0]->name);
     }
     row = TextRow + 1;
     if (!pl->active)
-        PrintAt(PANEL_LEFT, row + 1, COLOUR_HIGHLIGHT, 0, StatusNames[(int8_t)pl->status]);
+        PrintAt(PANEL_LEFT, row + 1, COLOUR_WHITE, 0, StatusNames[(int8_t)pl->status]);
     else if (IsHelpless(pl))
-        PrintAt(PANEL_LEFT, row + 1, COLOUR_HIGHLIGHT, 0, MsgPanelHelpless);
+        PrintAt(PANEL_LEFT, row + 1, COLOUR_WHITE, 0, MsgPanelHelpless);
     else if (pl->turn->spell > 0)
-        PrintAt(PANEL_LEFT, row + 1, COLOUR_HIGHLIGHT, 0, MsgPanelCasting);
+        PrintAt(PANEL_LEFT, row + 1, COLOUR_WHITE, 0, MsgPanelCasting);
 }

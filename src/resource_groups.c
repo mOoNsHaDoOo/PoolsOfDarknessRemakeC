@@ -14,8 +14,6 @@
 #include "pod.h"
 
 #define NO_GROUP         (-1)   /* ResourceIndex: not loaded */
-#define SEEK_FROM_HERE   1
-#define SEEK_FROM_END    2
 
 
 extern __far char FmtInvalidOffset[];           /* $5169E */
@@ -115,7 +113,7 @@ int8_t ReadFileIntoGroup(int16_t file, int32_t size)
     int32_t here, end, old_size;
 
     if (size < 0) {
-        if ((here = FileSeek(file, 0, SEEK_FROM_HERE)) < 0
+        if ((here = FileSeek(file, 0, SEEK_FROM_CURRENT)) < 0
             || (end = FileSeek(file, 0, SEEK_FROM_END)) < 0
             || FileSeek(file, here, SEEK_FROM_START) < 0)
             return 0;

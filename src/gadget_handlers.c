@@ -35,7 +35,6 @@ extern __far char MsgGadgetNoMemory[];  /* $58756 */
 #define MEMF_CHIP_PUBLIC    3
 
 #define DEFAULT_PICTURE     14          /* button picture when image is 0 */
-#define DEFAULT_COLOUR      0xf0
 #define DISABLED_COLOUR     0x1e
 #define LABEL_OFFSET        6           /* the label: below the gadget (relative 6 = 12 pixels) */
 
@@ -234,16 +233,16 @@ void DrawGadgetFrame(Gadget *gadget, int16_t picture)
         else
             colour = (gadget->colour & 0xf0) | 0xe;
     } else {
-        colour = gadget->colour ? gadget->colour : DEFAULT_COLOUR;
+        colour = gadget->colour ? gadget->colour : COLOUR_BLACK_ON_WHITE;
     }
-    VirtualOffsetToPixel(gadget->x, gadget->y, 0, VIRTUAL_REL + LABEL_OFFSET, &x, &y);
+    VirtualOffsetToPixel(gadget->x, gadget->y, 0, VIRTUAL_ORIGIN + LABEL_OFFSET, &x, &y);
     /* the original pushes the arguments of PrintAtColour over those of
      * VirtualOffsetToPixel, still on the stack: a '%' in the label would print them.
      * VirtualOffsetToPixel has turned its first two into the pixel position of the
      * gadget (x, y - 2 * LABEL_OFFSET); they are passed again so that the
      * stack is the same. */
     PrintAtColour(x, y, colour, gadget->text,
-                  x, y - 2 * LABEL_OFFSET, 0, VIRTUAL_REL + LABEL_OFFSET, &x, &y);
+                  x, y - 2 * LABEL_OFFSET, 0, VIRTUAL_ORIGIN + LABEL_OFFSET, &x, &y);
 }
 
 /*
@@ -414,11 +413,11 @@ int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
             ImageScreenRect(gadget->x, gadget->y, IMAGE_LIB(gadget),
                             IMAGE_PIC(gadget, DEFAULT_PICTURE), &left,
                             &top, &right, &bottom);
-            VirtualDistance(VIRTUAL_REL, VIRTUAL_REL, left, top, &left, &top);
-            VirtualDistance(left + VIRTUAL_REL, top + VIRTUAL_REL, right, bottom,
+            VirtualDistance(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, left, top, &left, &top);
+            VirtualDistance(left + VIRTUAL_ORIGIN, top + VIRTUAL_ORIGIN, right, bottom,
                       &right, &bottom);
             length = strlen(gadget->text);
-            VirtualOffsetToPixel(0, top + VIRTUAL_REL, 0, (bottom >> 1) + VIRTUAL_REL - length * 2,
+            VirtualOffsetToPixel(0, top + VIRTUAL_ORIGIN, 0, (bottom >> 1) + VIRTUAL_ORIGIN - length * 2,
                       &left, &top);
         }
         VirtualToPixel(gadget->x, top, &left, &top);
@@ -432,7 +431,7 @@ int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
             else
                 bottom = (gadget->colour & 0xf0) | 0xe;
         } else {
-            bottom = gadget->colour ? gadget->colour : DEFAULT_COLOUR;
+            bottom = gadget->colour ? gadget->colour : COLOUR_BLACK_ON_WHITE;
         }
         /* pressed: the label moves right (2 pixels on a tall screen) */
         if (state && ScreenHeight() >= 300)
@@ -452,8 +451,8 @@ int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
                             &top, &right, &bottom);
         } else if ((int16_t)gadget->image == -1) {
             VirtualToPixel(gadget->x, gadget->y, &left, &top);
-            VirtualOffsetToPixel(left, top, VIRTUAL_REL + 4,
-                      strlen(gadget->text) * 4 + VIRTUAL_REL,
+            VirtualOffsetToPixel(left, top, VIRTUAL_ORIGIN + 4,
+                      strlen(gadget->text) * 4 + VIRTUAL_ORIGIN,
                       &right, &bottom);
         } else {
             VirtualToPixel(gadget->x - 1, gadget->y - 2, &left, &top);
@@ -556,8 +555,8 @@ int32_t GadgetHandler3(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
         if (arg1 < left || arg2 < top)
             return 0;
         length = gadget->text ? strlen(gadget->text) : 0;
-        VirtualOffsetToPixel(left, top, VIRTUAL_REL + 4, ((length + gadget->width) << 2) + VIRTUAL_REL + 8,
-                  &left, &top);
+        VirtualOffsetToPixel(left, top, VIRTUAL_ORIGIN + 4,
+                  ((length + gadget->width) << 2) + VIRTUAL_ORIGIN + 8, &left, &top);
         return arg1 < left && arg2 < top;
     case GMSG_ACTIVATE:
         number = 0;
@@ -680,7 +679,7 @@ int32_t GadgetHandler6(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
         gadget->flags |= GADF_DRAWN;
         if (gadget->flags & GADF_HIDDEN)
             return 0;
-        PrintAtColour(gadget->x, gadget->y, gadget->colour ? gadget->colour : DEFAULT_COLOUR,
+        PrintAtColour(gadget->x, gadget->y, gadget->colour ? gadget->colour : COLOUR_BLACK_ON_WHITE,
                       gadget->text, gadget->width);
         return 0;
     }

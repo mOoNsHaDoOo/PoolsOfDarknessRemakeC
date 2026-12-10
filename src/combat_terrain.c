@@ -77,7 +77,7 @@ void SetCombatMapTile(int16_t x, int16_t y, int16_t tile)
 
     col = (uint8_t)x + CombatMapOffsetY * 5 + CombatMapOffsetX * 6 + 0x15;
     row = (uint8_t)y + CombatMapOffsetY * 5 + 10;
-    if (col >= 0 && col < COMBAT_MAP_W && row >= 0 && row < COMBAT_MAP_H)
+    if (col >= 0 && col < MAP_WIDTH && row >= 0 && row < MAP_HEIGHT)
         MAP_AT(col, row) = (uint8_t)tile + 1;
 }
 
@@ -368,11 +368,11 @@ void PlaceWildStripCrossing(int16_t x_word, int16_t y_word, uint8_t *width)
     int8_t x = (int8_t)x_word, y = (int8_t)y_word;
 
     MAP_AT(x, y) = TILE_CROSSING;
-    if (x < COMBAT_MAP_W - 1) {
+    if (x < MAP_WIDTH - 1) {
         MAP_AT(x + 1, y) = TILE_CROSSING + RollDice(1, 2);
-        if (x + 1 < COMBAT_MAP_W - 1)
+        if (x + 1 < MAP_WIDTH - 1)
             MAP_AT(x + 2, y) = TILE_CROSSING + RollDice(1, 2);
-        if (x + 2 < COMBAT_MAP_W - 1)
+        if (x + 2 < MAP_WIDTH - 1)
             MAP_AT(x + 3, y) = TILE_CROSSING_END;
     }
     *width = 1;
@@ -398,25 +398,25 @@ void PlaceWildStrip(void)
     while ((x + 2) % 7 > 0)
         x--;
     strip.width = 1;
-    for (y = 0; y < COMBAT_MAP_H; y++) {
-        if (x > COMBAT_MAP_W - 1)
+    for (y = 0; y < MAP_HEIGHT; y++) {
+        if (x > MAP_WIDTH - 1)
             continue;
         MAP_AT(x, y) = TILE_STRIP_EDGE;
-        if (x < COMBAT_MAP_W - 1) {
+        if (x < MAP_WIDTH - 1) {
             if (RollDice(1, 20) <= (int16_t)strip.width) {
                 PlaceWildStripCrossing(x + 1, y, &strip.width);
             } else {
                 strip.width++;
                 MAP_AT(x + 1, y) = TILE_STRIP_EDGE + RollDice(1, 2);
-                if (x + 1 < COMBAT_MAP_W - 1)
+                if (x + 1 < MAP_WIDTH - 1)
                     MAP_AT(x + 2, y) = TILE_STRIP_MID;
-                if (x + 2 < COMBAT_MAP_W - 1)
+                if (x + 2 < MAP_WIDTH - 1)
                     MAP_AT(x + 3, y) = TILE_STRIP_MID;
-                if (x + 3 < COMBAT_MAP_W - 1)
+                if (x + 3 < MAP_WIDTH - 1)
                     MAP_AT(x + 4, y) = TILE_STRIP_MID + RollDice(1, 2);
             }
         }
-        if (x + 4 < COMBAT_MAP_W - 1)
+        if (x + 4 < MAP_WIDTH - 1)
             MAP_AT(x + 5, y) = TILE_STRIP_EDGE;
         x++;
     }
@@ -445,8 +445,8 @@ void PlaceWildTallObjects(void)
         chance += 5;
     if (chance < 0)
         chance = 1;
-    for (x = 0; x < COMBAT_MAP_W; x++) {
-        for (y = 1; y < COMBAT_MAP_H; y++) {
+    for (x = 0; x < MAP_WIDTH; x++) {
+        for (y = 1; y < MAP_HEIGHT; y++) {
             if (TILE_KIND(MAP_AT(x, y)) != TILE_OPEN || TILE_KIND(MAP_AT(x, y - 1)) != TILE_OPEN)
                 continue;
             if (RollDice(1, 100) > chance)
@@ -484,8 +484,8 @@ void DecorateWildGround(void)
         score -= 20;
     if (WildernessTerrainFlags() & TF_BARREN)
         score -= 50;
-    for (x = 0; x < COMBAT_MAP_W; x++) {
-        for (y = 0; y < COMBAT_MAP_H; y++) {
+    for (x = 0; x < MAP_WIDTH; x++) {
+        for (y = 0; y < MAP_HEIGHT; y++) {
             if (TILE_KIND(MAP_AT(x, y)) != TILE_OPEN)
                 continue;
             if (score >= -30 && score <= 9)
