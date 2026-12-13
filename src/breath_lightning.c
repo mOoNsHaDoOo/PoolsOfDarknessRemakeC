@@ -28,7 +28,7 @@ void BreathLightning(struct Player *monster, struct Effect *breath)
     DamageType = DMG_BREATH_LIGHTNING;
     x = CombatantX(monster);
     y = CombatantY(monster);
-    (*ChooseSpellTargetsHook)(0x33, 1, &TargetsChosen);
+    (*ChooseSpellTargetsHook)(SP_LIGHTNING_BOLT, 1, &TargetsChosen);
     if (!TargetsChosen)
         return;
     PlayerMessage(monster, MsgBreathesLightning, 10, 1);

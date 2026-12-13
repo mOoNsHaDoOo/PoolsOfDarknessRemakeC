@@ -33,7 +33,7 @@ void FreeBlockMemory(void)
  */
 int8_t SetupResourceGroup(char *name, int16_t id)
 {
-    char base[79];
+    char base[FILE_NAME_SIZE];
     int16_t g;
 
     FilePartOf(name, base);

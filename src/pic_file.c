@@ -316,7 +316,7 @@ void LoadPicFile(char *name, int16_t id, int16_t unused, struct PicInfo *info)
         return;
 
     ClearStatusLine();
-    PrintAt(0, 0x18, 10, 0, MsgLoadingPicture);
+    PrintAt(0, STATUS_ROW, COLOUR_NORMAL, 0, MsgLoadingPicture);
     UnloadPicFile();
     strcpy(LoadedPicFileName, name);
     LoadedPicId = pic;

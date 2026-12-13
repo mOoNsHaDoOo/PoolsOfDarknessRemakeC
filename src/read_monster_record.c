@@ -99,7 +99,7 @@ void ReadMonsterRecord(int16_t monster, int16_t new_items, Player *pl)
     ReadingRecord = 0;
     FlushKeys();
     pl->weapon_mask = 0;
-    for (i = 0; i <= 6; i++) {
+    for (i = 0; i <= CL_THIEF; i++) {
         if (pl->level[i] != 0)
             pl->weapon_mask += ClassWeaponMasks[i];
     }

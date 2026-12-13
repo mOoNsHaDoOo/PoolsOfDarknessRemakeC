@@ -40,7 +40,7 @@ void AimSelectTarget(struct Player *aimer, struct Player *target, int16_t mode, 
     sel->x = CombatantX(target);
     sel->y = CombatantY(target);
     Combatants.map->cursor_mark = 0;
-    CenterView(Combatants.map->view_x + 3, Combatants.map->view_y + 3, 3, DIR_NONE);
+    CenterView(Combatants.map->view_x + 3, Combatants.map->view_y + 3, VIEW_MARGIN, DIR_NONE);
     if ((uint8_t)mode == AIM_FOR_ATTACK) {
         RecordAttack(aimer, target);
         if (HasRangedWeapon(aimer) && GetAmmunition(aimer, &ammo) &&
@@ -78,7 +78,7 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
     y = CombatantY(start);
     TargetCursorX = x;
     TargetCursorY = y;
-    key = 0xff;
+    key = NO_CHOICE;
     dir = DIR_NONE;
     *chosen = 0;
     Combatants.map->cursor_mark = 1;
@@ -88,7 +88,7 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
     while ((key != MANUAL_TARGET && key != MANUAL_EXIT) || MouseMovedCursor) {
         /* move the cursor */
         if (!MouseMovedCursor) {
-            CenterView(x, y, 3, dir);
+            CenterView(x, y, VIEW_MARGIN, dir);
             x += DirDX[dir];
             y += DirDY[dir];
             if (x < 0) x = 0;
@@ -114,7 +114,7 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
         if (LineOfSight(from_x, from_y, &sight_x, &sight_y, &distance)) {
             *can_target = 1;
             if ((int8_t)attacking)
-                PrintAt(0, 0x17, 10, 0, FormatText(FmtRangeTab, AimRangeLabel, distance >> 1));
+                PrintAt(0, MESSAGE_ROW, COLOUR_NORMAL, 0, FormatText(FmtRangeTab, AimRangeLabel, distance >> 1));
         } else if ((int8_t)attacking) {
             ClearMenuLine();
         }
@@ -136,7 +136,7 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
             RedrawCombatPanel = 1;
             ShowCombatantPanel(who);
         } else {
-            ClearTextArea(0x17, 1, 0x26, 0x15);
+            ClearTextArea(PANEL_LEFT, 1, BOX_RIGHT, 0x15);
         }
 
         if (distance > (uint8_t)range || CombatTileInfo[terrain].move_cost == IMPASSABLE)

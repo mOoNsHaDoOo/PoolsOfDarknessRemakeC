@@ -34,7 +34,7 @@ void UpdateAfterMove(void)
 {
     SquareFlagsHere = SquareFlags(PartyX, PartyY);
     if (YesNoKeys || EncounterSpriteLoaded || AreaJustEntered || PartyMovedFlag || ViewStaleFlag) {
-        SetMem(EncounterPicShown, 2, 0);
+        SetMem(EncounterPicShown, sizeof(EncounterPicShown), 0);
         ScreenRedrawn = 1;
         RedrawView();
         ShowPositionLine();

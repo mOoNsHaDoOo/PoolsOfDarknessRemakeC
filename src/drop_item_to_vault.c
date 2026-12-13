@@ -28,11 +28,6 @@ extern __far char FmtThreeStrings3[];     /* $31FAE "%s%s%s" */
 enum { ITEM_READY, ITEM_USE, ITEM_TRADE, ITEM_DEPOSIT, ITEM_DROP, ITEM_HALVE,
        ITEM_JOIN, ITEM_SELL, ITEM_IDENTIFY, ITEM_EXIT };
 
-/* the message box under the list */
-#define VAULT_BOX_LEFT    1
-#define VAULT_BOX_TOP     0x15
-#define VAULT_BOX_BOTTOM  0x16
-
 static void show_box(char *text)
 {
     PrintTextBox(VAULT_BOX_LEFT, VAULT_BOX_TOP, BOX_RIGHT, VAULT_BOX_BOTTOM, 4, 0, 1, text);
@@ -46,14 +41,14 @@ static void show_box(char *text)
 static void build_item_menu(struct Player *pl)
 {
     uint8_t count;
-    SetMem(MenuEntries, 0x28, 0xff);
+    SetMem(MenuEntries, sizeof(MenuEntries), 0xff);
     count = 0;
     MenuAddEntry(ITEM_READY, &count);
     if (pl->active && GameVars->no_magic == 0 &&
         (GameMode == GM_CAMP || GameMode == GM_OVERLAND || GameMode == GM_EXPLORE ||
          (GameMode == GM_COMBAT && pl->turn->can_use_items)))
         MenuAddEntry(ITEM_USE, &count);
-    if ((pl->control < 0x80 || !pl->active || pl->status == 1) && GameMode != GM_COMBAT)
+    if ((pl->control < CONTROL_NPC || !pl->active || pl->status == STATUS_ANIMATED) && GameMode != GM_COMBAT)
         MenuAddEntry(ITEM_TRADE, &count);
     if (GameMode == GM_VAULT)
         MenuAddEntry(ITEM_DEPOSIT, &count);
@@ -63,7 +58,7 @@ static void build_item_menu(struct Player *pl)
         MenuAddEntry(ITEM_HALVE, &count);
     MenuAddEntry(ITEM_JOIN, &count);
     /* selling and identifying: in a shop that is not a temple */
-    if ((pl->control < 0x80 || !pl->active || pl->status == 1) &&
+    if ((pl->control < CONTROL_NPC || !pl->active || pl->status == STATUS_ANIMATED) &&
         GameMode == GM_SHOP && GameVars->building_is_temple != 1)
         MenuAddEntry(ITEM_SELL, &count);
     if (GameMode == GM_SHOP && GameVars->building_is_temple != 1)
@@ -138,7 +133,7 @@ void DropItemToVault(uint8_t *done)
     int16_t top = 0;                       /* first line shown, kept by ListMenu */
     uint8_t redraw_list = 1;              /* ListMenu redraws the list */
     int8_t redraw_frame = 1;              /* title and frame drawn again */
-    uint8_t choice = 0xff;
+    uint8_t choice = NO_CHOICE;
     uint8_t highlight = 1;
     uint8_t count_before;
     struct Item *selected;
@@ -152,15 +147,15 @@ void DropItemToVault(uint8_t *done)
             if (redraw_frame || ItemScreenDirty) {
                 DrawTextOnlyFrame();
                 PrintPlayerName(pl, 1, 1, 1);
-                PrintAt(StrLength(pl->name) + 4, 1, 10, 0, TextItems);
-                PrintAt(1, 3, 15, 0, TextReadyItem);
+                PrintAt(StrLength(pl->name) + 4, 1, COLOUR_NORMAL, 0, TextItems);
+                PrintAt(1, 3, COLOUR_WHITE, 0, TextReadyItem);
                 redraw_list = 1;
                 redraw_frame = 0;
                 ItemScreenDirty = 0;
             }
             MenuSelection = highlight;
             selected = item;
-            choice = ListMenu(EmptyTextPtr, ItemMenuText, 1, 5, 0x26, 0x16,
+            choice = ListMenu(EmptyTextPtr, ItemMenuText, 1, 5, BOX_RIGHT, 0x16,
                               (TextLine *)pl->items, 1, 8, &redraw_list, &top,
                               (TextLine **)&selected);  /* Items as TextLines: menu_choice.h */
             item = selected;
@@ -176,9 +171,9 @@ void DropItemToVault(uint8_t *done)
                 case ITEM_USE:
                     if (!item->readied) {
                         ShowStatus(TextMustBeReadied);
-                        choice = 0xff;
+                        choice = NO_CHOICE;
                     } else if (ItemHoldsSpells(item) ||
-                               (item->spell_slot[2] != 0 && item->spell_slot[3] < 0x80)) {
+                               (item->spell_slot[2] != 0 && item->spell_slot[3] < EFFECT_PASSIVE)) {
                         /* a scroll, or a magic item with a spell to cast */
                         UseItemInCombat(item, done);
                         if (GameMode != GM_COMBAT)
@@ -191,14 +186,14 @@ void DropItemToVault(uint8_t *done)
                     if (AskLoseScrollSpells(item))
                         TradeItem(item);
                     else
-                        choice = 0xff;
+                        choice = NO_CHOICE;
                     redraw_frame = 1;
                     break;
                 case ITEM_DEPOSIT:
                     if (AskLoseScrollSpells(item))
                         deposit_item(pl, item, &redraw_list);
                     else
-                        choice = 0xff;
+                        choice = NO_CHOICE;
                     break;
                 case ITEM_DROP:
                     if (AskLoseScrollSpells(item)) {
@@ -213,7 +208,7 @@ void DropItemToVault(uint8_t *done)
                         ClearTextArea(VAULT_BOX_LEFT, VAULT_BOX_TOP, BOX_RIGHT,
                                       VAULT_BOX_BOTTOM);
                     } else {
-                        choice = 0xff;
+                        choice = NO_CHOICE;
                     }
                     break;
                 case ITEM_HALVE:
@@ -226,7 +221,7 @@ void DropItemToVault(uint8_t *done)
                     if (AskLoseScrollSpells(item))
                         SellItem(item);
                     else
-                        choice = 0xff;
+                        choice = NO_CHOICE;
                     break;
                 case ITEM_IDENTIFY:
                     IdentifyItem(item, &redraw_list);

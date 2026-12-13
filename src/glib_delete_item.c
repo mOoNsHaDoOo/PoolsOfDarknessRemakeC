@@ -25,17 +25,17 @@ void GlibDeleteItem(int16_t group, int16_t index)
     size = GlibEntrySize(glib, index);
     MoveMem(glib, &header, sizeof(header));
     count = header.count--;
-    header.file_size -= size + 4;
+    header.file_size -= size + sizeof(offset);
     MoveMem(&header, glib, sizeof(header));
     slot = ((struct GlibFile *)glib)->offsets;
     for (i = 0; i <= count; i++, slot++) {
-        MoveMem(slot, &offset, 4);
-        offset -= 4;                        /* one slot less in the table */
+        MoveMem(slot, &offset, sizeof(offset));
+        offset -= sizeof(offset);                        /* one slot less in the table */
         if (i == index)
             delete_at = offset;
         else if (i > index)
             offset -= size;
-        MoveMem(&offset, slot, 4);
+        MoveMem(&offset, slot, sizeof(offset));
     }
     ResourceShift(group, (int32_t)sizeof(struct GlibHeader) + (int32_t)index * sizeof(int32_t), -4L);
     ResourceShift(group, delete_at, -size);

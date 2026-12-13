@@ -51,7 +51,7 @@ int8_t FindSweepTargets(Player *attacker, int16_t reach)
     size = CombatantSize(attacker);
     y = CombatantY(attacker);
     x = CombatantX(attacker);
-    FindInArea(x, y, (uint8_t)reach, 0xff, size);
+    FindInArea(x, y, (uint8_t)reach, FACING_ANY, size);
     count = AreaCount;
     kept = 0;
     if (count != 0) {
@@ -184,7 +184,7 @@ void HeadGridClick(int16_t gadget, int16_t x, int16_t y)
         LoadCharacterIcon(1);
         DrawCombatIcon(HeadGridCol, HeadGridRow, 0, 0, ICON_EDITED);
     } else if (Abs(x - IconGridClickX) < 5 && Abs(y - IconGridClickY) < 5 && IsDoubleClick()) {
-        GadgetMessage(gadget, 0x14);
+        GadgetMessage(gadget, GMSG_SET_FLAG + 4);
     }
     IconGridClickX = x;
     IconGridClickY = y;
@@ -202,7 +202,7 @@ void DrawHeadChoices(void)
     int16_t i;
 
     DrawOnFrontScreen(0);
-    ClearTextArea(1, 1, 0x26, 0x16);
+    ClearTextArea(1, 1, BOX_RIGHT, 0x16);
     DrawCombatFrame();
     UpdateScreen();
     DrawOnFrontScreen(1);
@@ -241,10 +241,10 @@ void ChooseIconHead(void)
     BeginGadgets();
     AddUiGadget(G_AREA, G_CENTRE, G_CENTRE, 0x18, 0x54,
                     G_CALLBACK, HeadGridClick,
-                G_BUTTON, 0x1f9e, G_CENTRE, HeadDoneText,
+                G_BUTTON, BUTTON_X, G_CENTRE, HeadDoneText,
                     G_SET_FLAG(4), G_HOTKEY, 'D', G_HEIGHT, 4,
                     G_CALLBACK, IconHeadDoneClick, G_SET_FLAG(5),
-                G_BUTTON, 0x1f9e, 0x1f58, HeadExitText,
+                G_BUTTON, BUTTON_X, 0x1f58, HeadExitText,
                     G_SET_FLAG(4), G_HOTKEY, 'E', G_HOTKEY2, '#', G_HEIGHT, 4,
                     G_CALLBACK, CancelIconHeadPick, G_SET_FLAG(5),
                 0);

@@ -33,7 +33,7 @@ void SpellConeOfCold(void)
     y = CombatantY(caster);
     x = CombatantX(caster);
     FindConeTargets(x, y, TargetX, TargetY, 2, length);
-    ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(level, 4) + level, 10,
+    ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(level, 4) + level, DMG_COLD | DMG_MAGIC,
                         NoMsgConeOfCold);
 }
 

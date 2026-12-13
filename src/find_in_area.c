@@ -14,9 +14,8 @@
 #include "pod.h"
 #include "pod_regs.h"
 #include "pod_vars.h"
+#include "pod_keys.h"
 #define NO_CELL          (-1)
-#define FACING_ANY       0xff    /* InFrontArc: any direction */
-#define FACING_ALL       8       /* InFrontArc: the whole circle */
 
 extern uint8_t StepDirection[3][3];       /* $71C12 direction of a step: [sy + 1][sx + 1] */
 extern GadgetHandler *PrevButtonClassProc; /* $74F30 handler replaced by ButtonClassProc */
@@ -401,14 +400,14 @@ int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mou
     int16_t style, colour;
     int16_t cell;
 
-    if (!(g->flags & 0x20))
+    if (!(g->flags & GADF_UNDERLINE))
         return (*PrevButtonClassProc)(g, message, mouse_x, mouse_y);
 
-    if (message == 1) {
-        g->flags |= 0x80;
-        if (g->flags & 0x02)
+    if (message == GMSG_DRAW) {
+        g->flags |= GADF_DRAWN;
+        if (g->flags & GADF_HIDDEN)
             return 0;
-        style = (g->flags & 0x09) ? 3 : 0;
+        style = (g->flags & (GADF_DISABLED | GADF_PRESSED)) ? 3 : 0;
         DrawResourcePicture(g->x, g->y, 1, style + 0x0d);         /* left end */
         for (cell = 0; cell < g->height; cell++)
             DrawResourcePicture(g->x, g->y + cell * 4, 1, style + 0x0e);
@@ -417,7 +416,7 @@ int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mou
             style = 1;                                           /* pressed */
         top = g->y;
         VirtualToPixel(g->x, top, &left, &top);
-        if (g->flags & 0x01)
+        if (g->flags & GADF_DISABLED)
             colour = 0x6e;
         else if (g->flags & 0x40)
             colour = style ? 0x6a : 0x6f;
@@ -432,8 +431,8 @@ int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mou
         return 0;
     }
 
-    if (message == 2) {
-        if (g->flags & 0x03)
+    if (message == GMSG_HIT) {
+        if (g->flags & (GADF_DISABLED | GADF_HIDDEN))
             return 0;
         VirtualToPixel(g->x - 1, g->y - 2, &left, &top);
         VirtualToPixel(g->x + 5, g->y + g->height * 4 + 2, &right, &bottom);
@@ -453,7 +452,7 @@ void InstallButtonClass(void)
 {
     /* a handler is called with the arguments of each message (two or four
      * words): ButtonClassProc declares all four */
-    PrevButtonClassProc = SetGadgetClass(1, (GadgetHandler *)ButtonClassProc);
+    PrevButtonClassProc = SetGadgetClass(G_BUTTON, (GadgetHandler *)ButtonClassProc);
 }
 
 /*
@@ -595,7 +594,7 @@ int8_t AskYesNo(char *question)
         if (SpecialChoiceFlag) {
             if (choice == '\r')
                 choice = 0;
-            else if (choice == 0x1b || choice == '`')
+            else if (choice == KEY_ESC || choice == '`')
                 choice = 1;
             else
                 choice = 2;
@@ -613,10 +612,10 @@ void ShowPressReturn(void)
     FlushKeys();
     DrawOnFrontScreen(1);
     ClearStatusLine();
-    PrintAt(7, 0x18, 10, 6, MsgPressReturn);
+    PrintAt(7, STATUS_ROW, COLOUR_NORMAL, BACKGROUND_LOW, MsgPressReturn);
     InvalidateMenuBar();
     BeginGadgets();
-    AddUiGadget(G_BUTTON, 0x1f9e, 0x1f78, LabelReturn, G_HEIGHT, 6, G_HOTKEY, 0x40,
+    AddUiGadget(G_BUTTON, BUTTON_X, 0x1f78, LabelReturn, G_HEIGHT, 6, G_HOTKEY, 0x40,
                 G_SET_FLAG(4), G_SET_FLAG(6), G_SET_FLAG(5), 0);
     DrawGadgets(1);
     UpdateScreen();

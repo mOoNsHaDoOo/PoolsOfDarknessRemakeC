@@ -45,15 +45,15 @@ void ShowMoney(void)
     int8_t kind;
     uint8_t row;
 
-    ClearTextArea(20, 9, 38, 15);
+    ClearTextArea(20, 9, BOX_RIGHT, 15);
     row = 9;
     for (kind = 0; kind < COIN_KINDS; kind++) {
         if (money_amount(CurrentPlayer, kind) == 0)
             continue;
         strcpy(text, MoneyNames[kind]);
-        PrintAt(20, row, 10, 0, text);
+        PrintAt(20, row, COLOUR_NORMAL, 0, text);
         strcpy(text, WordToText(money_amount(CurrentPlayer, kind)));
-        PrintAt(38 - StrLength(text), row, 10, 0, text);
+        PrintAt(BOX_RIGHT - StrLength(text), row, COLOUR_NORMAL, 0, text);
         row++;
     }
 }
@@ -71,11 +71,11 @@ void ShowCombatStats(void)
     uint8_t ac_column;
 
     RecalcStats(pl);
-    PrintAt(20, 3, 15, 0, LabelHitPoints);
+    PrintAt(20, 3, COLOUR_WHITE, 0, LabelHitPoints);
     ClearTextArea(31, 3, 37, 3);
     PrintHitPoints(pl, 31, 3, 0, 1);
 
-    PrintAt(1, 17, 15, 0, LabelArmorClass);
+    PrintAt(1, 17, COLOUR_WHITE, 0, LabelArmorClass);
     if (pl->armor_class >= 1 && pl->armor_class <= 50)
         ac_column = 16;
     else if (pl->armor_class >= 51 && pl->armor_class <= 60)
@@ -87,21 +87,21 @@ void ShowCombatStats(void)
     ClearTextArea(15, 17, 17, 17);
     PrintArmorClass(pl, ac_column, 17);
 
-    PrintAt(20, 17, 15, 0, LabelEncumbrance);
+    PrintAt(20, 17, COLOUR_WHITE, 0, LabelEncumbrance);
     strcpy(text, WordToText(pl->encumbrance));
     PadLeft(text, 5);
-    PrintAt(33, 17, 10, 0, text);
+    PrintAt(33, 17, COLOUR_NORMAL, 0, text);
 
-    PrintAt(1, 18, 15, 0, LabelThac0);
+    PrintAt(1, 18, COLOUR_WHITE, 0, LabelThac0);
     IntToText(THAC0_BASE - pl->thac0, text);
     PadLeft(text, 2);
-    PrintAt(16, 18, 10, 0, text);
+    PrintAt(16, 18, COLOUR_NORMAL, 0, text);
 
-    PrintAt(20, 18, 15, 0, LabelMovement);
+    PrintAt(20, 18, COLOUR_WHITE, 0, LabelMovement);
     ComputeMovement(pl);
     strcpy(text, ByteToText(pl->movement));
     PadLeft(text, 3);
-    PrintAt(35, 18, 10, 0, text);
+    PrintAt(35, 18, COLOUR_NORMAL, 0, text);
 
     /* damage of the first attack: dice d sides +/- bonus */
     sides = ByteToText(pl->damage_sides[0]);
@@ -111,10 +111,10 @@ void ShowCombatStats(void)
     if (pl->damage_bonus[0] < 0)
         strcpy(text, FormatText(FmtMinusBonus, text,
                                         ByteToText(Abs(pl->damage_bonus[0]))));
-    PrintAt(1, 19, 15, 0, LabelDamage);
+    PrintAt(1, 19, COLOUR_WHITE, 0, LabelDamage);
     PadLeft(text, 7);
     /* the words after the text (format arguments, never used by a damage
      * text) are what the original leaves on its stack: the arguments of
      * PadLeft and of the PrintAt of the label */
-    PrintAt(11, 19, 10, 0, text, text, 7, 1, 19, 15, 0, LabelDamage);
+    PrintAt(11, 19, COLOUR_NORMAL, 0, text, text, 7, 1, 19, COLOUR_WHITE, 0, LabelDamage);
 }

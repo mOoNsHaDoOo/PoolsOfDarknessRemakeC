@@ -6,8 +6,6 @@
  */
 #include "pod.h"
 
-#define MUSIC_FULL_VOLUME  0x40
-
 
 /*
  * UnloadMusicModule   [$3fcf4]

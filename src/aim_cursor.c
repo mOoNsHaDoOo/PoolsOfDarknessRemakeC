@@ -66,7 +66,7 @@ struct Player *AimCycleTarget(int16_t step, struct Player *aimer)
     if (dir != 0 && c->combat_side != SIDE_MONSTERS) {
         found = 0;
         for (LoopCounter = 0; LoopCounter < (int16_t)AimTargetCount && !found; LoopCounter++) {
-            if (c->combat_side != 0) {
+            if (c->combat_side != SIDE_PARTY) {
                 found = 1;
             } else {
                 step_index(dir);
@@ -107,7 +107,7 @@ void BuildAimTargetList(struct Player *aimer)
     size = CombatantSize(aimer);
     y = CombatantY(aimer);
     x = CombatantX(aimer);
-    FindInArea(x, y, 0xff, 0xff, size);
+    FindInArea(x, y, 0xff, FACING_ANY, size);
     AimTargetCount = 0;
     for (i = 1; i <= AreaCount; i++) {
         c = COMBATANT(AreaFound[i - 1].combatant);
@@ -163,8 +163,8 @@ void AimCursor(struct Player *aimer, int16_t range, int16_t mode, int16_t square
     *done = 0;
     AimRange = (uint8_t)range;
     if (AimRange == 0xff) {
-        if (aimer->readied[0] != NULL)
-            AimRange = ItemTypes[aimer->readied[0]->type].range;
+        if (aimer->readied[RD_WEAPON] != NULL)
+            AimRange = ItemTypes[aimer->readied[RD_WEAPON]->type].range;
         else
             AimRange = 1;
     }

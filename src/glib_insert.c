@@ -61,12 +61,12 @@ void LzwInitTable(struct LzwTable *table)
 {
     int16_t i;
 
-    SetMem(table->state, 0x100, -1);
-    SetMem(&table->state[LZW_FIRST_CODE], 0x300, 0);
-    SetMem(table->unused, 2, 0);
-    for (i = 0; i < 0x100; i++)
+    SetMem(table->state, LZW_FIRST_CODE, -1);
+    SetMem(&table->state[LZW_FIRST_CODE], LZW_CODES - LZW_FIRST_CODE, 0);
+    SetMem(table->unused, sizeof(table->unused), 0);
+    for (i = 0; i < LZW_FIRST_CODE; i++)
         table->suffix[i] = (uint8_t)i;
-    SetMem(table->prefix, 0x200, -1);        /* codes 0-255 */
+    SetMem(table->prefix, LZW_FIRST_CODE * sizeof(table->prefix[0]), -1);        /* codes 0-255 */
     table->next_code = LZW_FIRST_CODE;
 }
 
@@ -102,14 +102,14 @@ void CreateEmptyGlib(char *name, int16_t group, int32_t type)
 
     if (!SetupResourceGroup(name, group)) {
         header.magic = GLIB_MAGIC;
-        end_offset = sizeof(header) + 4;
-        header.file_size = sizeof(header) + 4;
+        end_offset = sizeof(header) + sizeof(end_offset);
+        header.file_size = sizeof(header) + sizeof(end_offset);
         header.count = 0;
-        header.packing = 0;
+        header.packing = GLIB_PACK_NONE;
         header.index_type = 0;
         header.type = type;
         AppendToLastGroup(&header, sizeof(header));
-        AppendToLastGroup(&end_offset, 4);
+        AppendToLastGroup(&end_offset, sizeof(end_offset));
     }
 }
 
@@ -134,21 +134,21 @@ void GlibInsertItem(int16_t group, int16_t index, int32_t size)
         ShowError(MsgInsertInvalidSize, size);
     MoveMem(glib, &header, sizeof(header));
     count = ++header.count;
-    header.file_size += size + 4;
+    header.file_size += size + sizeof(offset);
     MoveMem(&header, glib, sizeof(header));
     ResourceShift(group, (int32_t)sizeof(struct GlibHeader) + (int32_t)(index + 1) * sizeof(int32_t), 4);
     slot = ((struct GlibFile *)ResourceAddr(group))->offsets;
     for (i = 0; i <= count; i++, slot++) {
         /* the new slot (index + 1) keeps the previous offset */
         if (i != index + 1) {
-            MoveMem(slot, &offset, 4);
-            offset += 4;
+            MoveMem(slot, &offset, sizeof(offset));
+            offset += sizeof(offset);
         }
         if (i == index)
             insert_at = offset;
         else if (i > index)
             offset += size;
-        MoveMem(&offset, slot, 4);
+        MoveMem(&offset, slot, sizeof(offset));
     }
     ResourceShift(group, insert_at, size);
 }

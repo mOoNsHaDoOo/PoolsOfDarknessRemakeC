@@ -59,5 +59,5 @@ void ParalyzingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
     }
     resisted = SavingThrow(ActionTarget, SAVE_VS_PETRIFY, 3) ||
                FindEffect(ActionTarget, EF_GAZE_IMMUNE, &found);
-    ApplySpellEffect(ActionTarget, EF_HELD, 10, 12, 0, 1, resisted, MsgParalyzed);
+    ApplySpellEffect(ActionTarget, EF_HELD, 10, 12, 0, SAVE_NEGATES, resisted, MsgParalyzed);
 }

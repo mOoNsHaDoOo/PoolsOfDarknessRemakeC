@@ -9,6 +9,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 /* strings of this module (code hunk) */
 extern __far char FmtSpaceString[];     /* $2D7C4 a space before a string */
@@ -67,7 +68,7 @@ void AllocGameMemory(void)
     AllocDBBuffer(0x410);
     InitGadgets(40);
     GameVars = (struct GameVars *)((uint8_t *)AllocBlockShort(0x400) - 1);
-    EclCode = (uint8_t *)AllocBlockShort(0x1e00) - ECL_BASE;
+    EclCode = (uint8_t *)AllocBlockShort(ECL_MEMORY_SIZE) - ECL_BASE;
     ItemTypes = AllocBlockShort(ITEM_TYPES_SIZE + 0x10);
     AreaTargetGrid = AllocBlockShort(0xab2);
     Combatants.map = AllocBlockShort(0x4ec);
@@ -109,14 +110,14 @@ void InitGame(void)
 
     Unused779FA = 0;
     ClearMem(MapIconSets, 4);
-    SetMem(&CombatTilesetPic, 4, 0);  /* the pointer itself */
+    SetMem(&CombatTilesetPic, sizeof(CombatTilesetPic), 0);  /* the pointer itself */
     SetMem(&GameVars->monster_hit_bonus, 0x400, 0);  /* all the ECL variables, from 1 */
     GameVars->difficulty = 3;
     GameVars->dungeon_area = 1;
     GameVars->current_area = 0;
-    VaultSlot = 0x5a;
+    VaultSlot = VAULT_NONE;
     GameVars->print_colour = 11;
-    SetMem(&EclCode[ECL_BASE], 0x1e00, 0);
+    SetMem(&EclCode[ECL_BASE], ECL_MEMORY_SIZE, 0);
     ClearMem(&BackdropPicture, 8);    /* and SkyGroundPicture */
     PrevSkyGroundFrame = 0;
     SkyGroundFrame = 0;
@@ -124,16 +125,16 @@ void InitGame(void)
     ClearMem(Unused77A76, 0x24);
     ClearMem(Unused77A9A, 0x20);
     for (i = 1; i <= 2; i++) {
-        LoadedPictures[i].id = 0xff;
+        LoadedPictures[i].id = NO_PICTURE;
         LoadedPictures[i].picture = NULL;
     }
     SetMem(&EventPicture, sizeof(EventPicture), 0);
     BigPicture = NULL;
     TreasureItems = NULL;
-    SetMem(&PartyX, 6, 0);
+    SetMem(&PartyX, POSITION_SIZE, 0);
     PartyX = 7;
     PartyY = 13;
-    PartyFacing = 0;
+    PartyFacing = DIR_NORTH;
     ClearMem(&CurrentWallSet, 4);   /* and CurrentWallSet2 */
     GameLoaded = 1;
     CombatJustEnded = 1;
@@ -143,7 +144,7 @@ void InitGame(void)
     CurrentPlayer = NULL;
     LastTradePartner = NULL;
     PartyRowToRedraw = NULL;
-    EclPC = 0x8000;
+    EclPC = ECL_BASE;
     GameVars->game_speed = 4;
     DemoMode = 0;
     AreaViewMode = 0;
@@ -160,7 +161,7 @@ void InitGame(void)
     ReadingRecord = 0;
     LoadedPicFileName[0] = '\0';
     CampPicFileName[0] = '\0';
-    LoadedPicId = 0xff;
+    LoadedPicId = NO_PICTURE;
     SavedPicIndex = 0xff;
     GameSaved = 0;
     Unused77A26 = 0xe8;
@@ -168,7 +169,7 @@ void InitGame(void)
     Unused77A04 = 0;
     PlayerChoiceMode = 0;
     TurnIsVisible = 1;
-    BigPicId = 0xff;
+    BigPicId = NO_PICTURE;
     MenuSelection = 1;
     GameMode = GM_EXPLORE;
     PrevGameMode = GM_PARTY_MENU;

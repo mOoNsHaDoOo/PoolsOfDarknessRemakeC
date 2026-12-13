@@ -26,8 +26,8 @@ extern __far char NameTitle[];          /* $30912 file of the title pictures */
 #define SOUND_EFFECT       0x80         /* $2C: bit 7 an effect, else a sound 2..14 */
 
 /* data without a name before (names given for this module) */
-extern uint16_t ShopFirstItem[11];      /* $721CC ECL shops: first item */
-extern uint16_t ShopLastItem[11];       /* $721E2 ECL shops: last item */
+extern uint16_t ShopFirstItem[SHOPS];      /* $721CC ECL shops: first item */
+extern uint16_t ShopLastItem[SHOPS];       /* $721E2 ECL shops: last item */
 extern uint16_t ShopItems[];            /* $721F8 ECL shops: item list (low byte: ITEM.DAT record) */
 
 /*
@@ -36,7 +36,7 @@ extern uint16_t ShopItems[];            /* $721F8 ECL shops: item list (low byte
  */
 void EclSurprise(void)
 {
-    ClearTextArea(1, 17, 38, 22);
+    ClearTextArea(1, 17, BOX_RIGHT, 22);
     UpdateAfterMove();
     EclExit();
 }

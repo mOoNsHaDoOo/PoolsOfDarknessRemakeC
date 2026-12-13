@@ -25,8 +25,6 @@ extern __far char MsgAlreadyTargeted2[];  /* $19D2D, same text */
 #define BLOWS_TRIED(a)       BlowsTried[a]
 #define EVENT_DEFENDS        0x0b       /* TriggerEvent: the defender is attacked */
 #define EVENT_HIT_BASE       1          /* + attack number: a blow did damage */
-#define IT_DART_A            0x1c       /* item types shown flying even when not ammunition */
-#define IT_DART_B            0x1d
 #define LARGE_SIZE(pl)       ((pl)->combat_size > 0x80 || ((pl)->combat_size & 7) > 1)
 
 /* spells and targeting (SpellInfo.targeting: low nibble kind) */
@@ -103,8 +101,8 @@ void ResolveAttack(struct Player *attacker, struct Player *defender, int16_t fro
         *done = 1;
     } else {
         /* the weapon's damage against large creatures */
-        if (attacker->readied[0] != NULL && LARGE_SIZE(defender)) {
-            weapon = ItemTypes[attacker->readied[0]->type];
+        if (attacker->readied[RD_WEAPON] != NULL && LARGE_SIZE(defender)) {
+            weapon = ItemTypes[attacker->readied[RD_WEAPON]->type];
             attacker->damage_dice[0] = weapon.large_dice_count;
             attacker->damage_sides[0] = weapon.large_dice_sides;
             attacker->damage_bonus[0] = attacker->damage_bonus[0] - weapon.damage_bonus +
@@ -225,9 +223,9 @@ void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from
     WaitMillis(100);
     if (ammo != NULL)
         ShowMissileAttack(attacker, defender, ammo);
-    if (attacker->readied[0]->type == IT_DART_A ||       /* sic: no NULL check */
-        attacker->readied[0]->type == IT_DART_B)
-        ShowMissileAttack(attacker, defender, attacker->readied[0]);
+    if (attacker->readied[RD_WEAPON]->type == IT_DART_A ||       /* sic: no NULL check */
+        attacker->readied[RD_WEAPON]->type == IT_DART_B)
+        ShowMissileAttack(attacker, defender, attacker->readied[RD_WEAPON]);
 
     *done = 1;
     if (attacker->attacks[0] != 0 || attacker->attacks[1] != 0) {
@@ -283,7 +281,7 @@ void RangePenalty(struct Player *attacker, struct Player *defender, uint8_t *arm
 
     distance = CombatantDistance(attacker, defender);
     if (HasRangedWeapon(attacker))
-        step = ((int16_t)ItemTypes[attacker->readied[0]->type].range - 1) / 3;
+        step = ((int16_t)ItemTypes[attacker->readied[RD_WEAPON]->type].range - 1) / 3;
     else
         step = distance;
     if (distance - step > 0) {
@@ -349,7 +347,7 @@ int8_t SelectSpellTarget(int16_t spell, int16_t ai, int16_t area, struct TargetS
 
     if (!(int8_t)ai) {
         on_combatant = (uint8_t)spell != SP_DIMENSION_DOOR;
-        AimCursor(CurrentPlayer, (uint8_t)SpellRange((uint8_t)spell), 0, (int8_t)area,
+        AimCursor(CurrentPlayer, (uint8_t)SpellRange((uint8_t)spell), AIM_FOR_SPELL, (int8_t)area,
                   (int8_t)on_combatant, &ok, sel);
         CurrentPlayer->turn->target = sel->target;
     } else if (!(int8_t)area) {
@@ -471,7 +469,7 @@ void ChooseCombatSpellTargets(int16_t spell, int16_t ai, uint8_t *ok)
     case TARGET_AREA: case TARGET_AREA + 1: case TARGET_AREA + 2: case TARGET_AREA + 3:
     case TARGET_AREA + 4: case TARGET_AREA + 5: case TARGET_AREA + 6:
         if (SelectSpellTarget(id, by_ai, 1, &sel)) {
-            FindInArea((int8_t)TargetX, (int8_t)TargetY, SpellTable[id].targeting & 7, 0xff, 1);
+            FindInArea((int8_t)TargetX, (int8_t)TargetY, SpellTable[id].targeting & 7, FACING_ANY, 1);
             take_area_targets();
         } else {
             *ok = 0;
@@ -484,7 +482,7 @@ void ChooseCombatSpellTargets(int16_t spell, int16_t ai, uint8_t *ok)
                 FirstSpellTarget = CurrentPlayer->turn->target;
                 SpellTargetCount = 1;
             } else {
-                FindInArea((int8_t)TargetX, (int8_t)TargetY, SpellTable[id].targeting >> 4, 0xff, 1);
+                FindInArea((int8_t)TargetX, (int8_t)TargetY, SpellTable[id].targeting >> 4, FACING_ANY, 1);
                 take_area_targets();
             }
         } else {

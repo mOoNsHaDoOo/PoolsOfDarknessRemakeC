@@ -47,7 +47,7 @@ static uint16_t money_amount(struct Player *pl, int8_t kind)
  */
 void CharacterViewMenu(uint8_t *done)
 {
-    uint8_t choice = 0xff;
+    uint8_t choice = NO_CHOICE;
     uint8_t highlight;
     uint8_t count;                    /* entries added (MenuAddEntry) */
     int8_t has_spells;                /* also the "list not empty" flag of ChooseSpell */
@@ -59,7 +59,7 @@ void CharacterViewMenu(uint8_t *done)
     *done = 0;
     LastTradePartner = CurrentPlayer;
     ShowCharacterSheet();
-    SetMem(MenuEntries, 40, 0xff);
+    SetMem(MenuEntries, sizeof(MenuEntries), 0xff);
     highlight = 1;
     while (choice != VIEW_EXIT && !*done) {
         count = 0;
@@ -69,7 +69,7 @@ void CharacterViewMenu(uint8_t *done)
             if ((SheetPlayer->memorized[i] & SPELL_ID_MASK) > 0)
                 has_spells = 1;
         }
-        for (kind = 0; kind <= 2; kind++) {
+        for (kind = 0; kind <= COIN_JEWELRY; kind++) {
             if (money_amount(SheetPlayer, kind) > 0)
                 has_money = 1;
         }
@@ -139,7 +139,7 @@ static int8_t ask_lose(char *message, char *question)
     PrintPlayerName(CurrentPlayer, 1, 21, 0);
     TextColumn = (uint8_t)(StrLength(CurrentPlayer->name) + 2);
     TextRow = 21;
-    PrintTextBox(1, 21, 38, 22, 4, 0, 0, message);
+    PrintTextBox(1, 21, BOX_RIGHT, 22, 4, 0, 0, message);
     return AskYesNo(question);
 }
 
@@ -181,6 +181,6 @@ int8_t AskLoseScrollSpells(struct Item *item)
     } else {
         allowed = 1;
     }
-    ClearTextArea(1, 21, 38, 22);
+    ClearTextArea(1, 21, BOX_RIGHT, 22);
     return allowed;
 }

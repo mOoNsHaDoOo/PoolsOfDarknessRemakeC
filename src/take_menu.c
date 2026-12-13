@@ -36,7 +36,7 @@ void TakeItemsMenu(uint8_t *answer, struct Item **selected, struct Item **cursor
     it = TreasureItems;
     MenuInitEntries(1);
     /* the items shown as text lines (see ListMenu, menu_choice.h) */
-    *answer = ListMenu(ShopListTitle, TakeExitMenu, 1, 1, 0x26, 0x16, (TextLine *)it,
+    *answer = ListMenu(ShopListTitle, TakeExitMenu, 1, 1, BOX_RIGHT, 0x16, (TextLine *)it,
                        1, 0, &redraw, top, (TextLine **)cursor);
     *selected = *cursor;
 }

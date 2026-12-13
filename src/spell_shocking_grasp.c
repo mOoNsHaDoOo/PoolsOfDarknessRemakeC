@@ -24,7 +24,7 @@ void SpellShockingGrasp(void)
 
     damage = RollDamageDice(1, 8);
     damage += (uint8_t)SpellCasterLevel(CastingSpell, 0);
-    ApplySpellToTargets(CastingSpell, 0, 0, damage, 12, NoMsgShockingGrasp);
+    ApplySpellToTargets(CastingSpell, 0, 0, damage, DMG_ELECTRICITY | DMG_MAGIC, NoMsgShockingGrasp);
 }
 
 /*

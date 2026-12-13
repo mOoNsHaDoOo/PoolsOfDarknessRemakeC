@@ -70,7 +70,7 @@ void ShopBuyMenu(uint8_t *choice, Item **chosen, Item **selected, int16_t *curso
     MenuSelection = 0;
     MenuInitEntries(1);
     /* the items shown as text lines (see ListMenu, menu_choice.h) */
-    *choice = ListMenu(ShopListTitle, ShopListMenuText, 1, 1, 38, 18,
+    *choice = ListMenu(ShopListTitle, ShopListMenuText, 1, 1, BOX_RIGHT, 18,
                        (TextLine *)list, 1, 0, &ShopListRedraw,
                        cursor, (TextLine **)selected);
     *chosen = *selected;

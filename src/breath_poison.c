@@ -30,7 +30,7 @@ void BreathPoison(struct Player *monster, struct Effect *breath)
     if (breath->param != 0) {
         x = CombatantX(monster);
         y = CombatantY(monster);
-        (*ChooseSpellTargetsHook)(0x82, 1, &chosen);
+        (*ChooseSpellTargetsHook)(SP_WAND_OF_PARALYZATION, 1, &chosen);
         if (chosen) {
             FindConeTargets(x, y, TargetX, TargetY, 0xff, 3);
             if (SpellTargetCount != 0) {
@@ -50,7 +50,7 @@ void BreathPoison(struct Player *monster, struct Effect *breath)
                     if (target == NULL)
                         continue;
                     saved = SavingThrow(target, SAVE_VS_BREATH, 0);
-                    DamagePlayer(target, monster->hp_max, 2, saved);
+                    DamagePlayer(target, monster->hp_max, SAVE_HALVES, saved);
                 }
                 breath->param--;
                 ResetCombatTurn(monster);

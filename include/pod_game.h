@@ -247,4 +247,8 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 #define DIR_WEST             6
 #define DIR_NONE             8      /* no step: the square itself */
 
+/* item types shown flying even when not ammunition (ShowMissileAttack) */
+#define IT_DART_A            0x1c
+#define IT_DART_B            0x1d
+
 #endif

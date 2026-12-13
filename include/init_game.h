@@ -15,6 +15,7 @@ struct LoadedPicture {
 /* EclCode points $8000 before the ECL program: it is indexed by the ECL
  * address of a byte (docs/ECL.md) */
 #define ECL_BASE        0x8000
+#define ECL_MEMORY_SIZE 0x1e00      /* bytes of the ECL memory, from ECL_BASE */
 
 void PadLeft(char *text, int16_t width);
 int16_t ReadItemTypes(int16_t file);

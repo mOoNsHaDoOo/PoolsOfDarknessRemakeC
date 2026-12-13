@@ -5,6 +5,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char NoMsgHarm[];          /* $41FB2 "" */
@@ -18,7 +19,7 @@ void SpellHarm(void)
 {
     Player *target = FirstSpellTarget;
 
-    DamageType = 8;
+    DamageType = DMG_MAGIC;
     ApplySpellEffect(target, EF_DISEASED, 0, 0, 0, 0, 0, NoMsgHarm);
     PlayerMessage(target, FormatText(FmtHarmIsEffect, EffectNames[EF_DISEASED]),
                   10, 1);

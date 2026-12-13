@@ -39,9 +39,9 @@ int8_t GlibReadItem(int16_t file, int32_t size, int16_t group, int16_t index, in
         if (new_size != size) {
             slot = &((struct GlibFile *)ResourceAddr(group))->offsets[index + 1];
             for (i = index + 1; GlibCount(ResourceAddr(group)) >= i; i++) {
-                MoveMem(slot, &offset, 4);
+                MoveMem(slot, &offset, sizeof(offset));
                 offset += new_size - size;
-                MoveMem(&offset, slot, 4);
+                MoveMem(&offset, slot, sizeof(offset));
                 slot++;
             }
         }

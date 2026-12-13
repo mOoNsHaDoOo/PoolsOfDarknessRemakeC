@@ -7,6 +7,10 @@
 
 #include "pod_shared.h"
 
+/* InFrontArc, FindInArea: facing */
+#define FACING_ANY       0xff    /* InFrontArc: any direction */
+#define FACING_ALL       8       /* InFrontArc: the whole circle */
+
 /* The stack arguments of InFrontArc and FindInArea, as their workers
  * read them. */
 struct ArcArgs {

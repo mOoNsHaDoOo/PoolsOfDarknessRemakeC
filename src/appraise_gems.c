@@ -45,7 +45,7 @@ void TreasureAvailable(uint8_t *money, uint8_t *items)
 
     *money = 0;
     *items = 0;
-    for (type = 0; type < 3; type++) {
+    for (type = 0; type < COIN_KINDS; type++) {
         if (PooledMoney[type] != 0)
             *money = 1;
     }
@@ -153,9 +153,9 @@ void AppraiseGems(uint8_t *acted)
         strcpy(jewelry_text, FormatText(FmtJewelryLine, TextJewelryLabel, jewelry_text));
         DrawPlainFrame();
         PrintPlayerName(CurrentPlayer, 1, 1, 0);
-        PrintAt(1, 7, 15, 0, TextFineCollection);
-        PrintAt(1, 9, 15, 0, gems_text);
-        PrintAt(1, 10, 15, 0, jewelry_text);
+        PrintAt(1, 7, COLOUR_WHITE, 0, TextFineCollection);
+        PrintAt(1, 9, COLOUR_WHITE, 0, gems_text);
+        PrintAt(1, 10, COLOUR_WHITE, 0, jewelry_text);
 
         SetMem(MenuEntries, sizeof(MenuEntries), 0xff);
         count = 0;
@@ -177,7 +177,7 @@ void AppraiseGems(uint8_t *acted)
             IntToText(value, gems_text);
             strcpy(gems_text, FormatText(FmtGemValue, TextGemValued, gems_text,
                                                  TextPlatinumDot));
-            PrintAt(1, 12, 15, 0, gems_text);
+            PrintAt(1, 12, COLOUR_WHITE, 0, gems_text);
             if (ask_sell_or_keep(&cannot_keep) != KEEP || cannot_keep) {
                 AddPlatinum(value);
             } else {
@@ -200,7 +200,7 @@ void AppraiseGems(uint8_t *acted)
             IntToText(value, jewelry_text);
             strcpy(gems_text, FormatText(FmtJewelValue, TextJewelValued, jewelry_text,
                                                  TextPlatinumDot2));
-            PrintAt(1, 12, 15, 0, gems_text);
+            PrintAt(1, 12, COLOUR_WHITE, 0, gems_text);
             if (ask_sell_or_keep(&cannot_keep) != KEEP || cannot_keep) {
                 AddPlatinum(value);
             } else {

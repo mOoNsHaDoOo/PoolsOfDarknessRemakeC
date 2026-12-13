@@ -10,6 +10,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char FmtAppendChar[];      /* $21156 "%s%c" */
@@ -72,7 +73,7 @@ int8_t EclVarRegion(int16_t var)
         return REGION_GAME;
     if (v >= 0x401 && v <= 0x800)
         return REGION_CHAR;
-    if ((int32_t)v >= 0x8000 && (int32_t)v <= 0x9dff)
+    if ((int32_t)v >= ECL_BASE && (int32_t)v <= ECL_BASE + ECL_MEMORY_SIZE - 1)
         return REGION_MEMORY;
     return REGION_NONE;
 }
@@ -109,7 +110,7 @@ int16_t EclReadCharVar(int16_t var, int16_t size)
     struct Player *pl;
     uint16_t v = var;
 
-    if (v >= CV_MEMORIZED && v <= CV_MEMORIZED + 0x8c)
+    if (v >= CV_MEMORIZED && v <= CV_MEMORIZED + MEMORIZED_SIZE - 1)
         return CurrentPlayer->memorized[v - CV_MEMORIZED];
 
     pl = CurrentPlayer;
@@ -194,10 +195,10 @@ void EclWriteVar(int16_t var, int16_t value, int16_t size)
             do {
                 done = 1;
                 switch (val) {
-                case 0: PartyFacing = 0; break;
-                case 1: PartyFacing = 2; break;
-                case 2: PartyFacing = 4; break;
-                case 3: PartyFacing = 6; break;
+                case 0: PartyFacing = DIR_NORTH; break;
+                case 1: PartyFacing = DIR_EAST; break;
+                case 2: PartyFacing = DIR_SOUTH; break;
+                case 3: PartyFacing = DIR_WEST; break;
                 default:
                     done = 0;
                     val -= 4;
@@ -234,7 +235,7 @@ void EclWriteVar(int16_t var, int16_t value, int16_t size)
             break;
         case VAR_AREA_STYLE:
             if (GameVars->area_style != val && val < 5) {
-                if (val == 4)
+                if (val == AREA_STYLE_OUTDOOR2)
                     LoadFrame(0);
                 else
                     LoadFrame(val);

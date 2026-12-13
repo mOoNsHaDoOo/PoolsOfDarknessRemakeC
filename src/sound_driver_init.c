@@ -56,8 +56,8 @@ int32_t SndInit(void)
     SndVblankRate = rate;
     SndTickTime = 256000UL / rate;
     SndCurrentScore = SndScores;
-    MusicMasterVolume = 64;
-    MusicTargetVolume = 64;
+    MusicMasterVolume = MUSIC_FULL_VOLUME;
+    MusicTargetVolume = MUSIC_FULL_VOLUME;
     SndTempoRampTime = 0;
     SndNextSampleHandle = 0;
     SndFlags = 0;

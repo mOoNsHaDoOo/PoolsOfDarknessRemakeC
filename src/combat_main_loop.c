@@ -103,7 +103,7 @@ void CombatMainLoop(void)
     SetCombatControl();
     StartCombat();
     over = 0;
-    if (SideCounts[0] == 0 || EnemySideCount == 0)
+    if (SideCounts[SIDE_PARTY] == 0 || EnemySideCount == 0)
         over = 1;
     for (pl = PartyList; pl != NULL; pl = pl->next)
         TriggerEvent(EVENT_COMBAT_START, &pl);
@@ -124,16 +124,16 @@ void CombatMainLoop(void)
             else
                 pl = TurnOrder[TurnOrderIndex];
             CountCombatSides();
-            if ((SideCounts[0] == 0 || EnemySideCount == 0 || CombatRound >= CombatEndRound) &&
+            if ((SideCounts[SIDE_PARTY] == 0 || EnemySideCount == 0 || CombatRound >= CombatEndRound) &&
                 !end_seen) {
                 over = 1;
                 end_seen = 1;
             }
             if (KeyPressed() && DemoMode) {
                 key = (uint8_t)GetKey();
-                if (key == KEY_CTRL('S'))
+                if (key == KEY_SOUND)
                     ToggleSound();
-                if (key == KEY_CTRL('T'))
+                if (key == KEY_MUSIC)
                     ToggleMusic();
                 if (key == KEY_ESC || key == KEY_BACKQUOTE)
                     aborted = 1;
@@ -171,7 +171,7 @@ void CombatantTurn(struct Player *pl)
     if (pl->turn->initiative == INITIATIVE_QUICK)
         pl->turn->initiative = INITIATIVE_QUICK - 1;
     CurrentPlayer = pl;
-    if (pl->combat_side == 0 || CombatantVisible(pl, 0))
+    if (pl->combat_side == SIDE_PARTY || CombatantVisible(pl, 0))
         TurnIsVisible = 1;
     else
         TurnIsVisible = 0;
@@ -262,7 +262,7 @@ void PlayerCombatTurn(struct Player *pl)
                 CombatMove(pl, menu.choice, &menu.done);
                 break;
             case CMB_AIM:
-                AimCursor(pl, 0xff, 1, 0, 1, &menu.done, &aim_result);
+                AimCursor(pl, 0xff, AIM_FOR_ATTACK, 0, 1, &menu.done, &aim_result);
                 break;
             case CMB_USE:
                 MenuSelection = 2;
@@ -339,7 +339,7 @@ void PlayerCombatTurn(struct Player *pl)
             case KEY_SPACE:
                 /* the player takes back the members under automatic control */
                 for (member = PartyList; member != NULL; member = member->next) {
-                    if (member->control < 0x80)
+                    if (member->control < CONTROL_NPC)
                         member->auto_control = 0;
                 }
                 break;

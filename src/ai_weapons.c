@@ -18,7 +18,7 @@ extern uint8_t TargetMinWeaponPlus;       /* $769AA magic bonus a missile weapon
 extern uint8_t TargetMinMeleePlus;                 /* $769AB magic bonus a melee weapon needs to hurt the target */
 extern struct Effect *FoundEffectBuf;          /* $769AC effect found (FindEffect, not used) */
 extern int16_t AiSpellListIndex;           /* $769B0 position in AiSpellCandidates */
-extern uint16_t AiSpellCandidates[141];    /* $769B2 combat spells, best first, 0 ends */
+extern uint16_t AiSpellCandidates[MEMORIZED_SIZE];    /* $769B2 combat spells, best first, 0 ends */
 extern uint8_t AiSpellCandidate;          /* $76ACC spell being considered */
 
 extern __far char MsgBackstabs[];       /* $18280 */
@@ -130,10 +130,10 @@ void AiReadyBestWeapon(struct Player *pl, struct Player *target)
     }
 
     /* free the hands for the rating */
-    if (pl->readied[0] != NULL)
-        pl->hands_used -= ITEM_TYPE(pl->readied[0])->hands;
-    if (pl->readied[1] != NULL)
-        pl->hands_used -= ITEM_TYPE(pl->readied[1])->hands;
+    if (pl->readied[RD_WEAPON] != NULL)
+        pl->hands_used -= ITEM_TYPE(pl->readied[RD_WEAPON])->hands;
+    if (pl->readied[RD_SHIELD] != NULL)
+        pl->hands_used -= ITEM_TYPE(pl->readied[RD_SHIELD])->hands;
 
     /* bare hands rate as the base damage */
     missile_score = 1;
@@ -203,14 +203,14 @@ void AiReadyBestWeapon(struct Player *pl, struct Player *target)
     /* the weapon hand */
     changed = 0;
     swap = 1;
-    if (pl->readied[0] != NULL && (pl->readied[0] == weapon || pl->readied[0]->cursed))
+    if (pl->readied[RD_WEAPON] != NULL && (pl->readied[RD_WEAPON] == weapon || pl->readied[RD_WEAPON]->cursed))
         swap = 0;
     if (swap) {
-        if (pl->readied[0] != NULL)
-            ToggleReadyItem(pl->readied[0]);
+        if (pl->readied[RD_WEAPON] != NULL)
+            ToggleReadyItem(pl->readied[RD_WEAPON]);
         RecalcStats(pl);
-        if (pl->readied[1] != NULL && !pl->readied[1]->cursed)
-            pl->hands_used -= ITEM_TYPE(pl->readied[1])->hands;
+        if (pl->readied[RD_SHIELD] != NULL && !pl->readied[RD_SHIELD]->cursed)
+            pl->hands_used -= ITEM_TYPE(pl->readied[RD_SHIELD])->hands;
         if (weapon != NULL)
             ToggleReadyItem(weapon);
         changed = 1;
@@ -220,18 +220,18 @@ void AiReadyBestWeapon(struct Player *pl, struct Player *target)
 
     /* the other hand */
     swap = 1;
-    if (pl->readied[1] != NULL && (pl->readied[1] == best_shield || pl->readied[1]->cursed))
+    if (pl->readied[RD_SHIELD] != NULL && (pl->readied[RD_SHIELD] == best_shield || pl->readied[RD_SHIELD]->cursed))
         swap = 0;
     if (pl->hands_used > 2) {
         /* too many hands: drop the shield, or the weapon when it cannot */
-        if (pl->readied[1] == NULL || pl->readied[1]->cursed)
+        if (pl->readied[RD_SHIELD] == NULL || pl->readied[RD_SHIELD]->cursed)
             ToggleReadyItem(weapon);
         else
-            ToggleReadyItem(pl->readied[1]);
+            ToggleReadyItem(pl->readied[RD_SHIELD]);
         changed = 1;
     } else if (pl->hands_used < 2 && swap) {
-        if (pl->readied[1] != NULL)
-            ToggleReadyItem(pl->readied[1]);
+        if (pl->readied[RD_SHIELD] != NULL)
+            ToggleReadyItem(pl->readied[RD_SHIELD]);
         RecalcStats(pl);
         if (best_shield != NULL)
             ToggleReadyItem(best_shield);
@@ -422,7 +422,7 @@ void DealDamage(struct Player *attacker, struct Player *defender, int16_t kind, 
     }
     PlayerMessage(attacker, text, 10, 0);
     row = 12;
-    PrintPlayerName(defender, 0x17, row, 0);
+    PrintPlayerName(defender, PANEL_LEFT, row, 0);
     row++;
 
     if ((uint8_t)kind == ATTACK_FROM_BEHIND)
@@ -446,7 +446,7 @@ void DealDamage(struct Player *attacker, struct Player *defender, int16_t kind, 
         strcpy(text, FormatText(FmtAndMisses, text));
     }
     if (defender->status != STATUS_GONE)
-        PrintTextBox(0x17, row, 0x26, row + 3, 10, 0, 1, text);
+        PrintTextBox(PANEL_LEFT, row, BOX_RIGHT, row + 3, COLOUR_NORMAL, 0, 1, text);
 
     row = TextRow + 1;
     if (damage != 0) {
@@ -468,7 +468,7 @@ void DealDamage(struct Player *attacker, struct Player *defender, int16_t kind, 
         if (!(defender->creature_flags2 & CREATURE2_NO_DEATH)) {
             row += 2;
             if (defender->status == STATUS_DYING)
-                PrintAt(0x17, row, 10, 0, MsgAndIsDying);
+                PrintAt(PANEL_LEFT, row, COLOUR_NORMAL, 0, MsgAndIsDying);
             else if (defender->status == STATUS_DEAD || defender->status == STATUS_GONE ||
                      defender->status == STATUS_PETRIFIED)
                 PlayerMessage(defender, MsgIsKilled, row, 0);

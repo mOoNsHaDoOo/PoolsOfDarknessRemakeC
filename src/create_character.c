@@ -32,7 +32,7 @@ void CreateCharacter(void)
 
     NewCharacter = &frame.character;
     SetMem(NewCharacter, sizeof(struct Player), 0);
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < ICON_PARTS; i++)
         NewCharacter->icon_colour[i] = DEFAULT_ICON_COLOURS[i] * 0x11 + 0x80;
     NewCharacter->armor_class_base = 50;        /* AC 10 */
     NewCharacter->thac0_base = 40;              /* THAC0 20 */
@@ -40,15 +40,15 @@ void CreateCharacter(void)
     NewCharacter->active = 1;
     NewCharacter->combat_size = 1;
     NewCharacter->icon_slot = 13;
-    EditorTextColour = 10;
+    EditorTextColour = COLOUR_NORMAL;
     saved_player = CurrentPlayer;
 
     if (PickRaceClassScreen() && RollStartingAge(NewCharacter) &&
         AskCharacterName(NewCharacter)) {
         DefaultCombatIcon();
         if (EditCombatIcon()) {
-            NewCharacter->creature_flags = 2;
-            NewCharacter->creature_flags2 = 2;
+            NewCharacter->creature_flags = CREATURE_MAMMAL;
+            NewCharacter->creature_flags2 = CREATURE2_PERSON;
             strcpy(frame.question, FormatText(FmtSaveQuestion, NewCharacter->name));
             /* the original also pushes a word 1, which AskYesNo does not read */
             if (AskYesNo(frame.question)) {

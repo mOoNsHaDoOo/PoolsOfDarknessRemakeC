@@ -7,6 +7,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 #define PERMANENT_EFFECT 0xff       /* Effect.param: cannot be dispelled */
 #define EFFECT_LEVEL     0x1f       /* Effect.param: level of the caster */
@@ -97,7 +98,7 @@ void SpellDispelMagic(void)
                     cloud->duration = CLOUD_DISPELLED;
             }
         }
-        CenterView(TargetX, TargetY, 3, 8);
+        CenterView(TargetX, TargetY, VIEW_MARGIN, DIR_NONE);
     }
     AgeClouds(1);
 }

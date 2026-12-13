@@ -64,7 +64,7 @@ void UseItemInCombat(struct Item *item, uint8_t *done)
             spell = ChooseSpell(LIST_ITEM, 1, &cursor, &has_spells);
     } else if (item->spell_slot[2] != 0 && item->spell_slot[3] < EFFECT_PASSIVE) {
         SpellFromItem = 1;
-        spell = item->spell_slot[2] & 0x7f;
+        spell = item->spell_slot[2] & SPELL_ID_MASK;
     }
     if (spell == 0) {
         *done = 0;
@@ -76,9 +76,9 @@ void UseItemInCombat(struct Item *item, uint8_t *done)
     if (SpellFromItem) {
         PlayerMessage(CurrentPlayer, MsgUsesAnItem, 10, 0);
         if (GameMode == GM_COMBAT) {
-            PrintAt(0, 0x17, 10, 0, MsgItemLabel);
+            PrintAt(0, MESSAGE_ROW, COLOUR_NORMAL, 0, MsgItemLabel);
             PrintItemName((int16_t)((uint32_t)CurrentPlayer >> 16), (int16_t)(uint32_t)CurrentPlayer,
-                          item, 5, 0x17, 0, 1);
+                          item, 5, MESSAGE_ROW, 0, 1);
         } else {
             PrintItemName((int16_t)((uint32_t)CurrentPlayer >> 16), (int16_t)(uint32_t)CurrentPlayer,
                           item, 1, 0x16, 0, 1);

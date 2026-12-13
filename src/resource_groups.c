@@ -78,7 +78,7 @@ int16_t FreeResource(int16_t id)
  */
 void ResetResources(char *name)
 {
-    char base[79];
+    char base[FILE_NAME_SIZE];
     int16_t g;
 
     if (name == NULL) {

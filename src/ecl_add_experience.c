@@ -87,7 +87,7 @@ void EclFindSpecial(void)
     uint8_t effect;
     struct Effect *found;
 
-    SetMem(EclCompareFlags, 6, 0);
+    SetMem(EclCompareFlags, sizeof(EclCompareFlags), 0);
     EclReadOperands(1);
     effect = (uint8_t)EclEvalOperand(1);
     if (FindEffect(CurrentPlayer, effect, &found))
@@ -137,7 +137,7 @@ static void add_experience(struct Player *pl, int32_t amount)
     int8_t cls;
     uint8_t classes = 0;
 
-    for (cls = 0; cls <= 6; cls++) {
+    for (cls = 0; cls <= CL_THIEF; cls++) {
         if (pl->level[cls] > 0)
             classes++;
     }
@@ -163,7 +163,7 @@ void EclAddExperience(void)
     TextRow = 17;
     TextColumn = 1;
     if (all) {
-        PrintTextBox(1, 17, 38, 22, 10, 0, 1, MsgPartyGainsXp);
+        PrintTextBox(1, 17, BOX_RIGHT, 22, COLOUR_NORMAL, 0, 1, MsgPartyGainsXp);
         WaitShort();
         for (pl = PartyList; pl != NULL; pl = pl->next) {
             if (pl->active)
@@ -173,7 +173,7 @@ void EclAddExperience(void)
     } else {
         pl = CurrentPlayer;
         if (pl->active) {
-            PrintTextBox(1, 17, 38, 22, 10, 0, 1,
+            PrintTextBox(1, 17, BOX_RIGHT, 22, COLOUR_NORMAL, 0, 1,
                          FormatText(FmtMemberGainsXp, pl->name));
             WaitShort();
             add_experience(pl, amount);

@@ -74,7 +74,7 @@ void LoadSprite(int16_t sprite, int16_t picture, int16_t distance, uint8_t *show
     uint8_t spr = (uint8_t)sprite, pic = (uint8_t)picture, dist = (uint8_t)distance;
     uint8_t frame = dist + 1;
 
-    if (!shown[1] && spr != 0xff) {
+    if (!shown[1] && spr != NO_PICTURE) {
         if (!shown[0]) {
             if (AreaViewMode) {
                 AreaViewMode = 0;
@@ -94,7 +94,7 @@ void LoadSprite(int16_t sprite, int16_t picture, int16_t distance, uint8_t *show
         if (GameMode == GM_EXPLORE)
             Show3DSprite(frame);
     }
-    if (!shown[1] && pic != 0xff && (dist == 0 || spr == 0xff) && GameMode == GM_EXPLORE) {
+    if (!shown[1] && pic != NO_PICTURE && (dist == 0 || spr == NO_PICTURE) && GameMode == GM_EXPLORE) {
         YesNoKeys = 1;
         LoadPicFile(PicFileName, pic, 0, &EventPicture);
         shown[1] = 1;

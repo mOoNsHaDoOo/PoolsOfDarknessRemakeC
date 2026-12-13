@@ -58,7 +58,7 @@ int16_t WaitMenuEvent(int16_t pic_id)
     int8_t input;
 
     clock_a = clock_b = anim_start = 0;   /* unset in the original (see above) */
-    GetMouseClick(7, &click_x, &click_y);
+    GetMouseClick(MOUSE_ANY, &click_x, &click_y);
     MenuTimedOut = 0;
     if (PicAnimStopped)
         pic = 0;
@@ -156,7 +156,7 @@ int8_t WaitMenuChoice(int16_t pic_id, char **words)
         if (event == 0) {
             /* a key */
             if (MenuBarKey > 0xff) {
-                choice = (MenuBarKey & 0x7f) + 0x80;
+                choice = KEYPAD(MenuBarKey & 0x7f);
             } else {
                 choice = (uint8_t)MenuBarKey;
                 if (MenuBarKey < 0x20)
@@ -203,16 +203,16 @@ int8_t ModifyMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t p
     SetMenuWordCount(PrepareMenuBar(hotkeys, words, prompt,
                                     &((struct WordBytes *)&all_keys)->low));
     if (MenuBarDrawn) {
-        AddUiGadget(5, 0x1f64, 0x1f40, 4, 0x50, 0x14,
-                    5, 0x1f68, 0x1f40, 4, 0x50, 0x14,
-                    5, 0x1f6c, 0x1f40, 4, 0x50, 0x14,
-                    5, 0x1f70, 0x1f40, 4, 0x50, 0x14,
-                    5, 0x1f74, 0x1f40, 4, 0x50, 0x14,
-                    5, 0x1f78, 0x1f40, 4, 0x50, 0x14,
-                    5, 0x1f44, 0x1f40, 4, 0x50, 0x14, 0);
+        AddUiGadget(G_AREA, 0x1f64, 0x1f40, 4, 0x50, G_SET_FLAG(4),
+                    G_AREA, 0x1f68, 0x1f40, 4, 0x50, G_SET_FLAG(4),
+                    G_AREA, 0x1f6c, 0x1f40, 4, 0x50, G_SET_FLAG(4),
+                    G_AREA, 0x1f70, 0x1f40, 4, 0x50, G_SET_FLAG(4),
+                    G_AREA, 0x1f74, 0x1f40, 4, 0x50, G_SET_FLAG(4),
+                    G_AREA, 0x1f78, 0x1f40, 4, 0x50, G_SET_FLAG(4),
+                    G_AREA, 0x1f44, 0x1f40, 4, 0x50, G_SET_FLAG(4), G_END);
         if (IsModifyingNewCharacter())
-            AddUiGadget(0x11, 0);
-        AddUiGadget(5, 0x1f4c, 0x1f90, 4, 0x50, 0x14, 0);
+            AddUiGadget(G_SET_FLAG(1), G_END);
+        AddUiGadget(G_AREA, 0x1f4c, 0x1f90, 4, 0x50, G_SET_FLAG(4), G_END);
     }
     SetMenuMode(MENU_MODE_MODIFY);
     return WaitMenuChoice((int8_t)pic_id, words);
@@ -227,7 +227,7 @@ int32_t CombatMenuSpaceKey(int16_t gadget, int16_t key)
     if ((int8_t)key != ' ')
         return 0;
     SpaceKeyPressed = 1;
-    GadgetMessage(gadget, 0x14);
+    GadgetMessage(gadget, GMSG_SET_FLAG + 4);
     return 1;
 }
 
@@ -250,22 +250,25 @@ int8_t CombatMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t p
     SetMenuWordCount(PrepareMenuBar(hotkeys, words, prompt,
                                     &((struct WordBytes *)&all_keys)->low));
     if (MenuBarDrawn)
-        AddUiGadget(5, x * CELL_SIZE + 0x1f44, 0x1f40, 0xc, y * CELL_SIZE + 4, 0x29, 9, 0x14,
-                    5, 0x1f40, y * CELL_SIZE + 0x1f44, x * CELL_SIZE + 2, 0xc, 0x29, 0xb, 0x14,
-                    5, x * CELL_SIZE + 0x1f44, y * CELL_SIZE + 0x1f4e, 0xc, (6 - y) * CELL_SIZE + 6,
-                        0x29, 5, 0x14,
-                    5, x * CELL_SIZE + 0x1f52, y * CELL_SIZE + 0x1f42, (6 - x) * CELL_SIZE + 4, 0xc,
-                        0x29, 7, 0x14, 0);
+        AddUiGadget(G_AREA, x * CELL_SIZE + 0x1f44, 0x1f40, 0xc, y * CELL_SIZE + 4,
+                        GMSG_POINTER, 9, G_SET_FLAG(4),
+                    G_AREA, 0x1f40, y * CELL_SIZE + 0x1f44, x * CELL_SIZE + 2, 0xc,
+                        GMSG_POINTER, 0xb, G_SET_FLAG(4),
+                    G_AREA, x * CELL_SIZE + 0x1f44, y * CELL_SIZE + 0x1f4e, 0xc, (6 - y) * CELL_SIZE + 6,
+                        GMSG_POINTER, 5, G_SET_FLAG(4),
+                    G_AREA, x * CELL_SIZE + 0x1f52, y * CELL_SIZE + 0x1f42, (6 - x) * CELL_SIZE + 4, 0xc,
+                        GMSG_POINTER, 7, G_SET_FLAG(4), G_END);
     if (MenuBarDrawn)
-        AddUiGadget(5, 0x1f40, 0x1f40, x * CELL_SIZE + 4, y * CELL_SIZE + 4, 0x29, 0xa, 0x14,
-                    5, 0x1f40, y * CELL_SIZE + 0x1f50, x * CELL_SIZE + 4, (6 - y) * CELL_SIZE + 4,
-                        0x29, 4, 0x14,
-                    5, x * CELL_SIZE + 0x1f50, y * CELL_SIZE + 0x1f50, (6 - x) * CELL_SIZE + 4,
-                        (6 - y) * CELL_SIZE + 4, 0x29, 6, 0x14,
-                    5, x * CELL_SIZE + 0x1f50, 0x1f40, (6 - x) * CELL_SIZE + 4, y * CELL_SIZE + 4,
-                        0x29, 8, 0x14, 0);
+        AddUiGadget(G_AREA, 0x1f40, 0x1f40, x * CELL_SIZE + 4, y * CELL_SIZE + 4,
+                        GMSG_POINTER, 0xa, G_SET_FLAG(4),
+                    G_AREA, 0x1f40, y * CELL_SIZE + 0x1f50, x * CELL_SIZE + 4, (6 - y) * CELL_SIZE + 4,
+                        GMSG_POINTER, 4, G_SET_FLAG(4),
+                    G_AREA, x * CELL_SIZE + 0x1f50, y * CELL_SIZE + 0x1f50, (6 - x) * CELL_SIZE + 4,
+                        (6 - y) * CELL_SIZE + 4, GMSG_POINTER, 6, G_SET_FLAG(4),
+                    G_AREA, x * CELL_SIZE + 0x1f50, 0x1f40, (6 - x) * CELL_SIZE + 4, y * CELL_SIZE + 4,
+                        GMSG_POINTER, 8, G_SET_FLAG(4), G_END);
     if (MenuBarDrawn)
-        AddUiGadget(7, CombatMenuSpaceKey, 0);
+        AddUiGadget(G_KEY_HANDLER, CombatMenuSpaceKey, G_END);
     SetMenuMode(MENU_MODE_MAP);
     choice = WaitMenuChoice((int8_t)pic_id, words);
     if (SpaceKeyPressed) {
@@ -287,14 +290,19 @@ int8_t TargetMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t p
     SetMenuWordCount(PrepareMenuBar(hotkeys, words, prompt,
                                     &((struct WordBytes *)&all_keys)->low));
     if (MenuBarDrawn)
-        AddUiGadget(5, 0x1f44, 0x1f40, 0x54, 4, 0x29, 9, 0x14, 0x22, TargetMapClickHandler,
-                    5, 0x1f40, 0x1f44, 4, 0x54, 0x29, 0xb, 0x14, 0x22, TargetMapClickHandler,
-                    5, 0x1f44, 0x1f98, 0x54, 8, 0x29, 5, 0x14, 0x22, TargetMapClickHandler,
-                    5, 0x1f98, 0x1f44, 0xc, 0x54, 0x29, 7, 0x14, 0x22, TargetMapClickHandler,
-                    0);
+        AddUiGadget(G_AREA, 0x1f44, 0x1f40, 0x54, 4,
+                        GMSG_POINTER, 9, G_SET_FLAG(4), G_CALLBACK, TargetMapClickHandler,
+                    G_AREA, 0x1f40, 0x1f44, 4, 0x54,
+                        GMSG_POINTER, 0xb, G_SET_FLAG(4), G_CALLBACK, TargetMapClickHandler,
+                    G_AREA, 0x1f44, 0x1f98, 0x54, 8,
+                        GMSG_POINTER, 5, G_SET_FLAG(4), G_CALLBACK, TargetMapClickHandler,
+                    G_AREA, 0x1f98, 0x1f44, 0xc, 0x54,
+                        GMSG_POINTER, 7, G_SET_FLAG(4), G_CALLBACK, TargetMapClickHandler,
+                    G_END);
     if (MenuBarDrawn)
-        AddUiGadget(5, 0x1f44, 0x1f44, 0x54, 0x54, 0x29, 0x1c, 0x14, 0x22,
-                    TargetMapClickHandler, 0);
+        AddUiGadget(G_AREA, 0x1f44, 0x1f44, 0x54, 0x54,
+                        GMSG_POINTER, 0x1c, G_SET_FLAG(4), G_CALLBACK,
+                    TargetMapClickHandler, G_END);
     return WaitMenuChoice((int8_t)pic_id, words);
 }
 
@@ -368,10 +376,10 @@ int8_t ExploreMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t 
                                     &((struct WordBytes *)&all_keys)->low));
     AddPartyListGadget(PartyListX, PartyListY);
     if (MenuBarDrawn)
-        AddUiGadget(5, 0x1f40, 0x1f40, 0x32, 0x14, 0x29, 0x1a, 0x14,
-                    5, 0x1f40, 0x1f54, 0x32, 0x1c, 0x29, 0xb, 0x14,
-                    5, 0x1f40, 0x1f70, 0x32, 0x14, 0x29, 0x19, 0x14,
-                    5, 0x1f72, 0x1f40, 0x1e, 0x44, 0x29, 0x1b, 0x14, 0);
+        AddUiGadget(G_AREA, 0x1f40, 0x1f40, 0x32, 0x14, GMSG_POINTER, 0x1a, G_SET_FLAG(4),
+                    G_AREA, 0x1f40, 0x1f54, 0x32, 0x1c, GMSG_POINTER, 0xb, G_SET_FLAG(4),
+                    G_AREA, 0x1f40, 0x1f70, 0x32, 0x14, GMSG_POINTER, 0x19, G_SET_FLAG(4),
+                    G_AREA, 0x1f72, 0x1f40, 0x1e, 0x44, GMSG_POINTER, 0x1b, G_SET_FLAG(4), G_END);
     return WaitMenuChoice((int8_t)pic_id, words);
 }
 
@@ -392,17 +400,26 @@ int8_t OverlandMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t
     SetMenuWordCount(PrepareMenuBar(hotkeys, words, prompt,
                                     &((struct WordBytes *)&all_keys)->low));
     if (MenuBarDrawn)
-        AddUiGadget(5, x + 0x1f42, 0x1f3f, 6, y + 3, 0x29, 9, 0x14,
-                    5, 0x1f3f, y + 0x1f42, x + 3, 6, 0x29, 0xb, 0x14,
-                    5, x + 0x1f42, y + 0x1f48, 6, 0xff - y, 0x29, 5, 0x14,
-                    5, x + 0x1f48, y + 0x1f42, 0xff - x, 6, 0x29, 7, 0x14, 0);
+        AddUiGadget(G_AREA, x + 0x1f42, 0x1f3f, 6, y + 3,
+                        GMSG_POINTER, 9, G_SET_FLAG(4),
+                    G_AREA, 0x1f3f, y + 0x1f42, x + 3, 6,
+                        GMSG_POINTER, 0xb, G_SET_FLAG(4),
+                    G_AREA, x + 0x1f42, y + 0x1f48, 6, 0xff - y,
+                        GMSG_POINTER, 5, G_SET_FLAG(4),
+                    G_AREA, x + 0x1f48, y + 0x1f42, 0xff - x, 6,
+                        GMSG_POINTER, 7, G_SET_FLAG(4), G_END);
     if (MenuBarDrawn)
-        AddUiGadget(5, 0x1f3f, 0x1f3f, x + 3, y + 3, 0x29, 0xa, 0x14,
-                    5, 0x1f3f, y + 0x1f48, x + 3, 0xff - y, 0x29, 4, 0x14,
-                    5, x + 0x1f48, y + 0x1f48, 0xff - x, 0xff - y, 0x29, 6, 0x14,
-                    5, x + 0x1f48, 0x1f3f, 0xff - x, y + 3, 0x29, 8, 0x14, 0);
+        AddUiGadget(G_AREA, 0x1f3f, 0x1f3f, x + 3, y + 3,
+                        GMSG_POINTER, 0xa, G_SET_FLAG(4),
+                    G_AREA, 0x1f3f, y + 0x1f48, x + 3, 0xff - y,
+                        GMSG_POINTER, 4, G_SET_FLAG(4),
+                    G_AREA, x + 0x1f48, y + 0x1f48, 0xff - x, 0xff - y,
+                        GMSG_POINTER, 6, G_SET_FLAG(4),
+                    G_AREA, x + 0x1f48, 0x1f3f, 0xff - x, y + 3,
+                        GMSG_POINTER, 8, G_SET_FLAG(4), G_END);
     if (MenuBarDrawn)
-        AddUiGadget(5, x + 0x1f42, y + 0x1f42, 6, 6, 0x29, 3, 0);
+        AddUiGadget(G_AREA, x + 0x1f42, y + 0x1f42, 6, 6,
+                        GMSG_POINTER, 3, G_END);
     return WaitMenuChoice((int8_t)pic_id, words);
 }
 
@@ -461,7 +478,7 @@ TextLine *ListMenuGetEntry(int16_t index, uint8_t *header)
  */
 int32_t ListMenuRefresh(void)
 {
-    GadgetMessage(1, 4);
+    GadgetMessage(1, GMSG_ACTIVATE);
     return 1;
 }
 
@@ -529,7 +546,7 @@ int8_t ListMenu(char *prompt, char *hotkeys, int16_t left, int16_t top, int16_t 
     UpdateScreen();
     ListBoxInit(&box, (int8_t)*redraw);
     *redraw = 0;
-    GadgetMessage(1, 0x21, 0x40);
+    GadgetMessage(1, GMSG_HOTKEY2, 0x40);
     event = WaitMenuEvent(0);
     if (MenuTimedOut)
         return (int8_t)MenuTimeoutKey;
@@ -571,7 +588,7 @@ void SelectModifyField(int16_t field)
     if (new_field == FIELD_NAME && ModifyField != FIELD_NAME) {
         HidePointer();
         ClearStatusLine();
-        PrintAt(0, 0x18, 10, 6, MsgEditName);
+        PrintAt(0, STATUS_ROW, COLOUR_NORMAL, BACKGROUND_LOW, MsgEditName);
         DrawModifyField(0, FIELD_NAME);
     } else if (ModifyField == FIELD_NAME && new_field != FIELD_NAME) {
         FlushKeys();

@@ -62,11 +62,11 @@ void InitCombatants(void)
         if (n > GameVars->party_count)
             pl->turn->not_party = 1;
         pl->turn->facing = CombatFacingOfDir[PartyFacing / 2];
-        if (pl->combat_side == 1)
+        if (pl->combat_side == SIDE_MONSTERS)
             pl->turn->facing = (pl->turn->facing + 4) % 8;
         ctrl = pl->control & 0x7f;
-        if (pl->combat_side == 0 && pl->turn->not_party == 1 && (ctrl == 0 || ctrl > 0x66))
-            pl->control = GameVars->party_count + 0x80;
+        if (pl->combat_side == SIDE_PARTY && pl->turn->not_party == 1 && (ctrl == 0 || ctrl > 0x66))
+            pl->control = GameVars->party_count + CONTROL_NPC;
         pl->turn->initialised = 1;
     }
 }
@@ -106,8 +106,8 @@ int8_t TryPlaceCombatant(int16_t index_word, int16_t x_word, int16_t y_word, int
     /* the groups are staggered like the dungeon blocks (SetCombatMapTile) */
     CombatantPos[index].x = (int8_t)group_x * 6 + gy * 5 + x + 0x16;
     CombatantPos[index].y = gy * 5 + y + 10;
-    ProbeCombatStep(COMBATANT(index), 8, &occupant, &tile, &unused);
-    if (occupant == 0 && tile > 0 && CombatTileInfo[tile].move_cost < 0xff) {
+    ProbeCombatStep(COMBATANT(index), DIR_NONE, &occupant, &tile, &unused);
+    if (occupant == 0 && tile > 0 && CombatTileInfo[tile].move_cost < IMPASSABLE) {
         DeployMasks[PlacingSide][mask][y][x] = 0;
         return 1;
     }
@@ -312,7 +312,7 @@ void PlaceCombatants(void)
     SetMem(&CombatOccupancy[0][0], sizeof(CombatOccupancy), 0);
     DeployGroupX[0] = 0;
     DeployGroupY[0] = 0;
-    DeployFirstRing[0] = (SideCounts[0] + 1) / 2;
+    DeployFirstRing[0] = (SideCounts[SIDE_PARTY] + 1) / 2;
     directions = 0;
     if ((EnemyDirections & 0xf) == 0) {
         directions++;
@@ -340,7 +340,7 @@ void PlaceCombatants(void)
         CombatantPos[PlacingIndex].index = PlacingIndex;
         CombatantPos[PlacingIndex].shape = pl->combat_size & 7;
         if (EnemyDirections) {
-            if (pl->combat_side == 0) {
+            if (pl->combat_side == SIDE_PARTY) {
                 PartyFacing = SavedPartyFacing;
             } else {
                 do {
@@ -351,7 +351,7 @@ void PlaceCombatants(void)
             SetupDeployGroups();
         }
         facing = PartyFacing;
-        if (pl->combat_side == 1)
+        if (pl->combat_side == SIDE_MONSTERS)
             facing = (facing + 4) % 8;
         pl->turn->facing = CombatFacingOfDir[facing / 2];
 
@@ -401,11 +401,11 @@ void StartCombat(void)
     ViewRedrawFlag = 0;
     CombatJustEnded = 0;
     SwitchDisplayMode(4);
-    BigPicId = 0xff;
+    BigPicId = NO_PICTURE;
     GameMode = GM_EXPLORE;
     ClearStatusLine();
     GameMode = GM_COMBAT;
-    PrintAt(0, 0x18, 10, 0, MsgBattleBegins);
+    PrintAt(0, STATUS_ROW, COLOUR_NORMAL, 0, MsgBattleBegins);
     MagicOn = 0;
     CombatRound = 0;
     CombatEndRound = 15;

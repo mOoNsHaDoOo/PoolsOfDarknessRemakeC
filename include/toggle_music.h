@@ -4,6 +4,9 @@
 #ifndef POD_TOGGLE_MUSIC_H
 #define POD_TOGGLE_MUSIC_H
 
+/* MusicMasterVolume, MusicTargetVolume: full volume */
+#define MUSIC_FULL_VOLUME  0x40
+
 void UnloadMusicModule(void);
 void ToggleSound(void);
 void ToggleMusic(void);

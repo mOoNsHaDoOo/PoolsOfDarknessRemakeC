@@ -55,7 +55,7 @@ int8_t ScanDiskDirFirst(int16_t disk, char *path, char *extension, int16_t want_
     int8_t d = (int8_t)disk;
     int8_t dirs = (int8_t)want_dirs;
     int16_t slot, tries;
-    char dir[79];
+    char dir[FILE_NAME_SIZE];
 
     ScanDirPattern = extension;
     ScanWantDirs = dirs;
@@ -103,7 +103,7 @@ char *ScanDirNextFiltered(uint8_t *is_dir)
 {
     char *name;
     int16_t dir;
-    char ext[79];
+    char ext[FILE_NAME_SIZE];
 
     for (;;) {
         name = ScanDirNext();
@@ -153,7 +153,7 @@ void ShutdownHookNop2(void)
  */
 void LoadTileLibrary(int16_t disk, char *name, int16_t group)
 {
-    char path[79];
+    char path[FILE_NAME_SIZE];
 
     strcpy(path, name);
     SetFileExtension(path, TileLibraryExt, 1);

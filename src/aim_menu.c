@@ -32,7 +32,7 @@ int8_t IsBackstab(struct Player *attacker, struct Player *defender)
     uint8_t type;
     struct Item *weapon;
 
-    weapon = attacker->readied[0];
+    weapon = attacker->readied[RD_WEAPON];
     if (weapon != NULL)
         type = weapon->type;
     if ((uint8_t)ClassLevel(attacker, CL_THIEF) != 0 &&
@@ -67,12 +67,12 @@ void ShowMissileAttack(struct Player *attacker, struct Player *defender, struct 
         delay = 50;
         PlaySound(SOUND_MISS);
         break;
-    case 0x04: case 0x05: case 0x07: case 0x0c: case 0x1e: case 0x42: case 0x4a:
+    case 0x04: case 0x05: case 0x07: case IT_BOLTS: case IT_ARROWS: case 0x42: case IT_BOLTS2:
         /* one picture turned toward the target */
         LoadMissileFrameForDir(dir, 15);
         PlaySound(SOUND_BOLT);
         break;
-    case 0x1c: case 0x1d: case 0x43:
+    case IT_DART_A: case IT_DART_B: case 0x43:
         CopyMissileFrame(0x16, 0, 0, 0);
         CopyMissileFrame(0x16, 1, 1, 0);
         frames = 2;
@@ -187,7 +187,7 @@ int8_t AimMenu(struct Player *aimer, struct Player *target, int16_t range, int16
     Combatants.map->sight_through = saved_flag;
     distance >>= 1;
     if ((int8_t)attacking)
-        PrintAt(0, 0x17, 10, 0, FormatText(FmtRangeValue, AimRangeLabel, distance));
+        PrintAt(0, MESSAGE_ROW, COLOUR_NORMAL, 0, FormatText(FmtRangeValue, AimRangeLabel, distance));
 
     SetMem(MenuEntries, sizeof(MenuEntries), 0xff);
     count = 0;

@@ -35,7 +35,7 @@ extern __far char MsgPunctuation[];      /* $2CDDA */
 #define ENTRY_PALETTE(glib, n) \
     (((struct GlibPaletteEntry *)GlibEntryAddr((glib), (n)))->colours)
 
-#define VIRTUAL(cell)    ((cell) * 4 + 8000)    /* text cell to virtual coordinate */
+#define VIRTUAL(cell)    ((cell) * 4 + VIRTUAL_ORIGIN)    /* text cell to virtual coordinate */
 #define VIRTUAL_MAP(n)   ((n) * 4 + 0x1f44)     /* third of a map cell (one cell in) */
 
 #define PALETTE_SIZE     0x60
@@ -307,8 +307,8 @@ void ClearPictureSlots(void)
  */
 void FillHalfCellRect(int16_t row, int16_t column, int16_t height, int16_t width, int16_t colour)
 {
-    FillRect(((column + 8) >> 1) + 8000, VIRTUAL_MAP(row),
-             ((uint16_t)(width + column + 8) >> 1) + 8000, VIRTUAL_MAP(height + row),
+    FillRect(((column + 8) >> 1) + VIRTUAL_ORIGIN, VIRTUAL_MAP(row),
+             ((uint16_t)(width + column + 8) >> 1) + VIRTUAL_ORIGIN, VIRTUAL_MAP(height + row),
              (uint8_t)colour);
 }
 
@@ -320,7 +320,7 @@ static void screen_area(int16_t *y, int16_t *x, int16_t height, int16_t *width, 
     VirtualToPixel(*y, *x, y, x);
     if (PixelByteShift() == 3)
         *x &= 0xfff0;
-    VirtualToPixel(height + 8000, *width + 8000, rows, width);
+    VirtualToPixel(height + VIRTUAL_ORIGIN, *width + VIRTUAL_ORIGIN, rows, width);
     *width = (*width >> 3) << (3 - PixelByteShift());
     if (*width & 1)
         (*width)++;
@@ -450,7 +450,7 @@ void PrintAt(int16_t column, int16_t row, int16_t colour, int16_t background, ch
         }
     }
     if (line == STATUS_ROW) {
-        VirtualToPixel(0x1f9e, 8000, &text_y, &top);
+        VirtualToPixel(0x1f9e, VIRTUAL_ORIGIN, &text_y, &top);
         text_y++;
         col++;
         VirtualToPixel(text_y, 0, &top, &length);

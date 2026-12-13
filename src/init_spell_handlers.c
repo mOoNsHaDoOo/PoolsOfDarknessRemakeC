@@ -204,7 +204,7 @@ void InitSpellHandlers(void)
  */
 int8_t CanUseSpellClass(struct Player *pl, int16_t spell, int16_t from_scroll)
 {
-    uint8_t id = (uint8_t)spell & 0x7f;
+    uint8_t id = (uint8_t)spell & SPELL_ID_MASK;
     int8_t ok = 0;
 
     switch ((int8_t)SpellTable[id].spell_class) {
@@ -219,14 +219,14 @@ int8_t CanUseSpellClass(struct Player *pl, int16_t spell, int16_t from_scroll)
         if (pl->ability[AB_INT].current <= 8)
             break;
         if ((uint8_t)ClassLevel(pl, CL_MAGE) != 0 &&
-            !(pl->race == 5 && pl->readied[2] != NULL && GameMode == GM_COMBAT))
+            !(pl->race == RACE_HUMAN && pl->readied[RD_ARMOR] != NULL && GameMode == GM_COMBAT))
             ok = 1;
         if ((uint8_t)ClassLevel(pl, CL_RANGER) > 8)
             ok = 1;
         if ((int8_t)from_scroll && (uint8_t)ClassLevel(pl, CL_THIEF) > 10)
             ok = 1;
         break;
-    case 4:
+    case SPELLS_ITEM:
         ok = 0;
         break;
     }
@@ -294,10 +294,10 @@ int8_t SpellListMenu(int16_t mode, int16_t *selection)
 
     chosen_line = NULL;
     do {
-        key = ListMenu(title, prompt, 1, 5, 0x26, rows,
+        key = ListMenu(title, prompt, 1, 5, BOX_RIGHT, rows,
                        SpellMenuList, has_exit, exit_entry,
                        &list_flag, selection, &chosen_line);
-    } while (key != 0 && key != 1 && key != KEY_ESC);
+    } while (key != ENTRY_SELECT && key != ENTRY_EXIT && key != KEY_ESC);
 
     /* the chosen line's number among the spell lines (headers skipped) */
     index = 0;
@@ -305,7 +305,7 @@ int8_t SpellListMenu(int16_t mode, int16_t *selection)
         if (!line->header)
             index++;
     }
-    spell = (key == 0) ? SpellMenuIds[index] : 0;
+    spell = (key == ENTRY_SELECT) ? SpellMenuIds[index] : 0;
     if ((uint8_t)mode == LIST_SCRIBE)
         SelectedSpellItem = SpellMenuItems[index];
     MenuFree(&SpellMenuList);

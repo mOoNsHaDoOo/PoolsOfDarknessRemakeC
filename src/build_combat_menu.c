@@ -85,7 +85,7 @@ void BuildCombatMenu(struct Player *pl, uint8_t *choice)
                 key == KEYPAD(3) || key == KEYPAD(1) || key == KEYPAD(7) || key == KEYPAD(5))
                 CombatMenuAnswered = 1;
             else
-                *choice = 0xff;
+                *choice = NO_CHOICE;
         }
         if (*choice <= 0xc)
             CombatMenuAnswered = 1;
@@ -121,10 +121,10 @@ void EndCombatRound(uint8_t *over)
     if (BandageDying(0))
         ShowStatus(MsgTeammateDying);
     CountCombatSides();
-    CenterView(Combatants.map->view_x + 3, Combatants.map->view_y + 3, 0xff, 8);
-    if (SideCounts[0] == 0 || EnemySideCount == 0 || CombatRound >= CombatEndRound)
+    CenterView(Combatants.map->view_x + 3, Combatants.map->view_y + 3, 0xff, DIR_NONE);
+    if (SideCounts[SIDE_PARTY] == 0 || EnemySideCount == 0 || CombatRound >= CombatEndRound)
         *over = 1;
-    if (SideCounts[0] > 0 && EnemySideCount == 0 && !DemoMode) {
+    if (SideCounts[SIDE_PARTY] > 0 && EnemySideCount == 0 && !DemoMode) {
         if (AskYesNo(TextGoOnFighting))
             *over = 0;
     }

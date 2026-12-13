@@ -64,8 +64,8 @@ extern __far char CreationExitText[];         /* $1FC95 */
 int8_t PickRaceClassScreen(void)
 {
     EditorCancelled = 0;
-    EditorTextColour = 10;
-    CreationLabelColour = 15;
+    EditorTextColour = COLOUR_NORMAL;
+    CreationLabelColour = COLOUR_WHITE;
     DrawCreationLabels();
     UpdateScreen();
     RaceChoice = RACE_HUMAN + 1;
@@ -92,7 +92,7 @@ int8_t PickRaceClassScreen(void)
                 RADIO(0x1f92, LEFT_COLUMN, SexMaleText),
                 RADIO(0x1f96, LEFT_COLUMN, SexFemaleText),
                 0);
-    AddUiGadget(G_RADIO_GROUP, 17, G_CALLBACK, ClassGadgetClick, G_VALUE, &ClassListChoice,
+    AddUiGadget(G_RADIO_GROUP, CC_COUNT, G_CALLBACK, ClassGadgetClick, G_VALUE, &ClassListChoice,
                 RADIO(0x1f52, CLASS_COLUMN, ClassClericText),
                 RADIO(0x1f56, CLASS_COLUMN, ClassDruidText), G_HIDDEN,
                 RADIO(0x1f56, CLASS_COLUMN, ClassFighterText),
@@ -122,9 +122,9 @@ int8_t PickRaceClassScreen(void)
                 RADIO(0x1f80, LEFT_COLUMN, MoralNeutralText),
                 RADIO(0x1f84, LEFT_COLUMN, EvilText),
                 0);
-    AddUiGadget(G_BUTTON, 0x1f9e, 0x1f44, CreationDoneText, G_SET_FLAG(4),
+    AddUiGadget(G_BUTTON, BUTTON_X, 0x1f44, CreationDoneText, G_SET_FLAG(4),
                     G_HOTKEY, 'D', G_HEIGHT, 4, G_CALLBACK, InitNewCharacterClass, G_SET_FLAG(5),
-                G_BUTTON, 0x1f9e, 0x1f58, CreationExitText, G_SET_FLAG(4),
+                G_BUTTON, BUTTON_X, 0x1f58, CreationExitText, G_SET_FLAG(4),
                     G_HOTKEY, 'E', G_HOTKEY2, '#', G_HEIGHT, 4,
                     G_CALLBACK, IconEditorCancel, G_SET_FLAG(5),
                 0);

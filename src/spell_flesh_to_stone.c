@@ -21,7 +21,7 @@ void SpellFleshToStone(void)
     DamageType = DMG_DEATH;
     target = FirstSpellTarget;
     DamageAmount = 0xff;
-    TriggerEvent(9, &target);
+    TriggerEvent(EVENT_ATTACKED, &target);
     if (DamageAmount != 0 && !SavingThrow(target, SAVE_VS_SPELL, 0))
         KnockOut(target, STATUS_PETRIFIED, MsgTurnedToStone3);
 }

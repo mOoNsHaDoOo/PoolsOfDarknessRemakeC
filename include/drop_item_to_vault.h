@@ -4,6 +4,11 @@
 #ifndef POD_DROP_ITEM_TO_VAULT_H
 #define POD_DROP_ITEM_TO_VAULT_H
 
+/* the message box under the item list (also SellItem) */
+#define VAULT_BOX_LEFT    1
+#define VAULT_BOX_TOP     0x15
+#define VAULT_BOX_BOTTOM  0x16
+
 void DropItemToVault(uint8_t *done);
 
 #endif

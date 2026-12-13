@@ -74,7 +74,7 @@ int32_t ReadPictureBlock(int16_t file)
         return drop_new_glib();
     if (PictureLoadMode == READ_WITH_MASK) {
         GlibInsertItem(PictureLoadGroup, 1, 0);
-        if (FileSeek(file, 0, 0) < 0)
+        if (FileSeek(file, 0, SEEK_FROM_START) < 0)
             return drop_new_glib();
         entry = GlibFileHasEntry(file, PictureLoadId + 0x80);
         if (entry <= 0)

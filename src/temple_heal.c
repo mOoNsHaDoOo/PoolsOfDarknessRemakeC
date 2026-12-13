@@ -81,7 +81,7 @@ void TempleRestoration(void)
     int8_t go_on = 1;
     int8_t cls;
 
-    for (cls = 0; cls < 7; cls++) {
+    for (cls = 0; cls < CLASS_COUNT; cls++) {
         if (CurrentPlayer->level[cls] < CurrentPlayer->level_max[cls])
             drained = 1;
     }
@@ -132,7 +132,7 @@ void TempleHealMenu(void)
     m.cursor = 0;
     do {
         /* name and hit points of the character, the title */
-        ClearTextArea(1, TEXT_ROW, 0x26, TEXT_ROW);
+        ClearTextArea(1, TEXT_ROW, BOX_RIGHT, TEXT_ROW);
         PrintAt(1, TEXT_ROW, COLOUR_WHITE, 0, FmtTempleName, CurrentPlayer->name);
         strcpy(text, WordToText(CurrentPlayer->hp));
         width = (uint8_t)StrLength(text);
@@ -143,7 +143,7 @@ void TempleHealMenu(void)
         PrintAt(1, 1, COLOUR_WHITE, 0, FmtTempleTitle, CurrentPlayer->name,
                 TempleHealTitleText);
         MenuInitEntries(1);
-        choice = ListMenu(EmptyTextPtr, HealMenuText, 2, 3, 0x26, 0xf,
+        choice = ListMenu(EmptyTextPtr, HealMenuText, 2, 3, BOX_RIGHT, 0xf,
                           m.first, 1, 0, &m.redraw, &m.cursor,
                           &m.top);
         if (SpecialChoiceFlag) {

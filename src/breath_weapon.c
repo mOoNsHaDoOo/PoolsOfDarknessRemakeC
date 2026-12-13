@@ -77,7 +77,7 @@ void BreathWeapon(struct Player *monster, struct Effect *breath)
 
     x = CombatantX(monster);
     y = CombatantY(monster);
-    (*ChooseSpellTargetsHook)(0x17, 1, &TargetsChosen);
+    (*ChooseSpellTargetsHook)(SP_HOLD_PERSON, 1, &TargetsChosen);
     if (TargetsChosen) {
         FindConeTargets(x, y, TargetX, TargetY, cone_a, cone_b);
         for (i = 1; i <= SpellTargetCount; i++) {
@@ -101,7 +101,7 @@ void BreathWeapon(struct Player *monster, struct Effect *breath)
                 if (target == NULL)
                     continue;
                 saved = SavingThrow(target, SAVE_VS_BREATH, 0);
-                DamagePlayer(target, damage, 2, saved);
+                DamagePlayer(target, damage, SAVE_HALVES, saved);
             }
             breath->param--;
             ResetCombatTurn(monster);

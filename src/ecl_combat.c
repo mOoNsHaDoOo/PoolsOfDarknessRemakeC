@@ -108,7 +108,7 @@ void EclCombat(void)
     }
     GameMode = GameVars->dungeon_area ? GM_EXPLORE : GM_OVERLAND;
     GameVars->flags &= 1;               /* only the search mode is kept */
-    SetMem(EncounterPicShown, 2, 0);
+    SetMem(EncounterPicShown, sizeof(EncounterPicShown), 0);
     YesNoKeys = 0;
     if (redraw) {
         RedrawScreen();
@@ -161,9 +161,9 @@ void EclTreasure(void)
     uint8_t count, i, id;
 
     EclReadOperands(4);
-    PooledMoney[0] += (uint16_t)EclEvalOperand(1);
-    PooledMoney[1] += (uint16_t)EclEvalOperand(2);
-    PooledMoney[2] += (uint16_t)EclEvalOperand(3);
+    PooledMoney[COIN_PLATINUM] += (uint16_t)EclEvalOperand(1);
+    PooledMoney[COIN_GEMS] += (uint16_t)EclEvalOperand(2);
+    PooledMoney[COIN_JEWELRY] += (uint16_t)EclEvalOperand(3);
     count = (uint8_t)EclEvalOperand(4);
     EclPC--;                        /* read again with the items */
     EclReadOperands(count);
@@ -230,7 +230,7 @@ void EclFindItem(void)
 
     EclReadOperands(1);
     type = (uint8_t)EclEvalOperand(1);
-    SetMem(EclCompareFlags, 6, 0);
+    SetMem(EclCompareFlags, sizeof(EclCompareFlags), 0);
     EclCompareFlags[CMP_NOT_EQUAL] = 1;
     for (pl = PartyList; pl != NULL && !found; pl = pl->next) {
         for (it = pl->items; it != NULL && !found; it = it->next) {
@@ -341,9 +341,9 @@ void EclDamage(void)
         DrawPlainFrame();
         TextColumn = 2;
         TextRow = 2;
-        PrintTextBox(1, 1, 38, 22, 10, 0, 1, MsgPartyKilled);
+        PrintTextBox(1, 1, BOX_RIGHT, 22, COLOUR_NORMAL, 0, 1, MsgPartyKilled);
         WaitMillis(3000);
     }
     CurrentPlayer = saved_player;
-    ShowMessageAndWait(15, 0, PressButtonText);
+    ShowMessageAndWait(COLOUR_WHITE, 0, PressButtonText);
 }
