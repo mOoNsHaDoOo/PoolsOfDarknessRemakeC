@@ -33,7 +33,7 @@ static void undo_move(struct Player *pl, uint8_t movement, uint8_t facing, uint8
     *done = !PlaceCombatant(pl, x, y, 0);
     cy = CombatantY(pl);
     cx = CombatantX(pl);
-    CenterView(cx, cy, 0, 8);
+    CenterView(cx, cy, 0, DIR_NONE);
     pl->turn->facing = facing;
 }
 

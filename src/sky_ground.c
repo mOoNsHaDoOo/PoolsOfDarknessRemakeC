@@ -40,7 +40,7 @@ static int8_t has_drained_levels(Player *pl)
     int8_t drained = 0;
     int8_t cls;
 
-    for (cls = 0; cls < 7; cls++) {
+    for (cls = 0; cls < CLASS_COUNT; cls++) {
         if (pl->level[cls] < pl->level_max[cls])
             drained = 1;
     }
@@ -76,7 +76,7 @@ void FullyRestoreParty(void)
             pl->active = 1;
             pl->status = STATUS_OKAY;
         }
-        if (pl->status == STATUS_DEAD && pl->race != 0) {
+        if (pl->status == STATUS_DEAD && pl->race != RACE_ELF) {
             FirstSpellTarget = pl;
             CastingSpell = SP_RESURRECTION;
             SpellHandlers[SP_RESURRECTION]();
@@ -127,9 +127,9 @@ void TempleMenu(void)
         if (SpecialChoiceFlag) {
             if (choice == KEY_ESC) {
                 choice = TEMPLE_EXIT;
-            } else if (choice == KEYPAD(4) || choice == KEYPAD(8)) {
+            } else if (choice == KEY_NEXT1 || choice == KEY_PREV2) {
                 CyclePartyMember(choice);
-                choice = 0xff;
+                choice = NO_CHOICE;
             }
         }
         switch (choice) {
@@ -173,13 +173,13 @@ void DrawOverheadMap(int16_t x, int16_t y, int16_t facing)
         for (col = 0; col < OVERHEAD_SIZE; col++) {
             map_x = col + left;
             icon = MAP_ICON_WALLS;
-            if (WallType(map_x, map_y, 0))
+            if (WallType(map_x, map_y, DIR_NORTH))
                 icon += 1;
-            if (WallType(map_x, map_y, 2))
+            if (WallType(map_x, map_y, DIR_EAST))
                 icon += 2;
-            if (WallType(map_x, map_y, 4))
+            if (WallType(map_x, map_y, DIR_SOUTH))
                 icon += 4;
-            if (WallType(map_x, map_y, 6))
+            if (WallType(map_x, map_y, DIR_WEST))
                 icon += 8;
             DrawMapIcon(col + 2, row + 2, icon, 1, 0);
         }

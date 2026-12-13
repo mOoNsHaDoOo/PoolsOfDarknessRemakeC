@@ -247,7 +247,7 @@ int32_t ReadFontFile(int16_t file)
  */
 void LoadFontFile(int16_t disk, char *name)
 {
-    char file_name[79];
+    char file_name[FILE_NAME_SIZE];
 
     strcpy(file_name, name);
     ColourRemapLoaded = 0;

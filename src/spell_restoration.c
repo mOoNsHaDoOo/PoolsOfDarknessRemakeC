@@ -41,7 +41,7 @@ void SpellRestoration(void)
     Player *target;
     uint8_t drained = 0;      /* levels drained, all classes */
     int8_t best = NO_CLASS;
-    int32_t best_experience = 0x7fffffffL;
+    int32_t best_experience = INT32_MAX;
     uint8_t classes = 0;      /* classes the character has */
     uint8_t lost;
     int8_t cls;
@@ -103,7 +103,7 @@ void SpellDestruction(void)
 {
     Player *target = FirstSpellTarget;
 
-    DamageType = 0x48;
+    DamageType = DMG_DEATH | DMG_MAGIC;
     DamageAmount = 0xff;
     TriggerEvent(EVENT_ATTACKED, &target);
     if (!(target->creature_flags2 & CREATURE2_NO_DEATH) && DamageAmount != 0)

@@ -34,12 +34,6 @@ extern __far char MsgCausesSeriousWounds[]; /* $1C4BB */
 
 #define TARGET_ROWS       24     /* CombatSpellTargets wants a row below this (not MAP_HEIGHT) */
 
-/* directions (index of DirDX/DirDY) */
-#define DIR_NORTHEAST     1
-#define DIR_SOUTHEAST     3
-#define DIR_SOUTHWEST     5
-#define DIR_NORTHWEST     7
-
 /* modes of MoveAimCursorTo */
 #define AIM_TO_LEFT       1
 #define AIM_TO_TOP        2
@@ -48,11 +42,11 @@ extern __far char MsgCausesSeriousWounds[]; /* $1C4BB */
 #define AIM_TO_SQUARE     5
 
 /* one step of the aiming cursor towards dir, recentering the view */
-#define STEP_CURSOR(dir)                                          \
-    do {                                                          \
-        CenterView(TargetCursorX, TargetCursorY, 3, (dir));       \
-        TargetCursorX += DirDX[dir];                              \
-        TargetCursorY += DirDY[dir];                              \
+#define STEP_CURSOR(dir)                                               \
+    do {                                                               \
+        CenterView(TargetCursorX, TargetCursorY, VIEW_MARGIN, (dir));  \
+        TargetCursorX += DirDX[dir];                                   \
+        TargetCursorY += DirDY[dir];                                   \
     } while (0)
 
 /*
@@ -61,7 +55,7 @@ extern __far char MsgCausesSeriousWounds[]; /* $1C4BB */
  */
 void StepAimCursor(int16_t dir)
 {
-    CenterView(TargetCursorX, TargetCursorY, 3, dir);
+    CenterView(TargetCursorX, TargetCursorY, VIEW_MARGIN, dir);
     TargetCursorX += DirDX[dir];
     TargetCursorY += DirDY[dir];
 }
@@ -482,19 +476,19 @@ void SetCombatControl(void)
     Player *pl, *npc;
 
     for (pl = PartyList; pl != NULL; pl = pl->next) {
-        if (pl->combat_side == 0)
+        if (pl->combat_side == SIDE_PARTY)
             pl->auto_control = pl->control & CONTROL_NPC;
         else
             pl->auto_control = 1;
     }
     for (pl = PartyList; pl != NULL; pl = pl->next) {
-        if (pl->combat_side != 0 || (pl->control & CONTROL_NPC))
+        if (pl->combat_side != SIDE_PARTY || (pl->control & CONTROL_NPC))
             continue;
-        if ((uint8_t)ClassLevel(pl, CL_PALADIN) == 0 || pl->status != 0)
+        if ((uint8_t)ClassLevel(pl, CL_PALADIN) == 0 || pl->status != STATUS_OKAY)
             continue;
         for (npc = PartyList; npc != NULL; npc = npc->next) {
-            if (npc->combat_side == 0 && (npc->control & CONTROL_NPC) &&
-                npc->auto_control && npc->status == 0 &&
+            if (npc->combat_side == SIDE_PARTY && (npc->control & CONTROL_NPC) &&
+                npc->auto_control && npc->status == STATUS_OKAY &&
                 npc->ability[AB_INT].current > 3 &&
                 PaladinLeadershipRoll(pl))
                 npc->auto_control = 0;
@@ -565,7 +559,7 @@ void MonsterRayAttack(Player *monster)
     monster->turn->target = NULL;
     AiPickRayTarget(1, &distance, monster, &no_target);
     do {
-        DamageType = 8;
+        DamageType = DMG_MAGIC;
         target = monster->turn->target;
         distance = (uint8_t)CombatantDistance(monster, target);
         rays_left--;
@@ -575,23 +569,23 @@ void MonsterRayAttack(Player *monster)
             used |= RAY_DISINTEGRATE;
             PlayerMessage(monster, MsgDisintegrateRay, 10, 1);
             AnimateRay(MISSILE_RAY, target, monster);
-            if (!SavingThrow(target, 3, 0))
-                KnockOut(target, 8, MsgIsDisintegrated);
+            if (!SavingThrow(target, SAVE_VS_BREATH, 0))
+                KnockOut(target, STATUS_GONE, MsgIsDisintegrated);
             AiPickRayTarget(0, &distance, monster, &no_target);
         } else if (distance <= 3 && !(used & RAY_FLESH_TO_STONE)) {
             used |= RAY_FLESH_TO_STONE;
             PlayerMessage(monster, MsgFleshToStoneRay, 10, 1);
             AnimateRay(MISSILE_RAY, target, monster);
-            if (!SavingThrow(target, 1, 0))
-                KnockOut(target, 7, MsgIsStoned);
+            if (!SavingThrow(target, SAVE_VS_PETRIFY, 0))
+                KnockOut(target, STATUS_PETRIFIED, MsgIsStoned);
             AiPickRayTarget(0, &distance, monster, &no_target);
         } else if (distance <= 4 && !(used & RAY_DEATH)) {
-            DamageType = 0x48;
+            DamageType = DMG_DEATH | DMG_MAGIC;
             used |= RAY_DEATH;
             PlayerMessage(monster, MsgDeathRay, 10, 1);
             AnimateRay(MISSILE_RAY, target, monster);
-            if (!SavingThrow(target, 0, 0))
-                KnockOut(target, 6, MsgIsKilled6);
+            if (!SavingThrow(target, SAVE_VS_POISON, 0))
+                KnockOut(target, STATUS_DEAD, MsgIsKilled6);
             AiPickRayTarget(0, &distance, monster, &no_target);
         } else if (distance <= 5 && !(used & RAY_CAUSE_WOUNDS)) {
             used |= RAY_CAUSE_WOUNDS;

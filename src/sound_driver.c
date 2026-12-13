@@ -73,7 +73,6 @@ void SndBeginIO(struct PodIOAudio *request);
 #define ADCMD_PERVOL    12
 #define MEMF_CLEAR      0x10000
 
-#define EFFECT_CHANNEL  16      /* number of SndSfxChannel (after SndChannels[15]) */
 #define SVF_REUSED      0x01    /* the voice was taken from a note still sounding */
 
 /* a channel points at its instrument record (pod_shared.h types the

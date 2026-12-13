@@ -114,7 +114,7 @@ void CharmEffect(struct Player *pl, struct Effect *ef, int16_t removing)
         return;
     if ((uint8_t)removing) {
         if (pl->control == CONTROL_CHARMED)
-            pl->control = 0;
+            pl->control = CONTROL_PLAYER;
         pl->combat_side = ef->param;
         return;
     }
@@ -164,7 +164,7 @@ void EffectFrightenedEnd(struct Player *pl, struct Effect *ef, int16_t removing)
         return;
     if ((uint8_t)removing) {
         if (pl->control == CONTROL_CHARMED) {
-            pl->control = 0;
+            pl->control = CONTROL_PLAYER;
             pl->auto_control = 0;
         }
         pl->turn->forced_flee = 0;

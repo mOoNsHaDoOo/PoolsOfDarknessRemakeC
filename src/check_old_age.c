@@ -38,6 +38,8 @@ extern char *TextMournersBody;            /* $737FA several witnesses: after the
 #define AGE_BOX_TOP     14
 #define AGE_BOX_BOTTOM  0x15
 
+#define SEX_MALE        0       /* Player.sex */
+
 static void clear_box(void)
 {
     ClearTextArea(PANEL_LEFT, AGE_BOX_TOP, BOX_RIGHT, AGE_BOX_BOTTOM);
@@ -121,20 +123,20 @@ void CheckOldAge(void)
             continue;
 
         clear_box();
-        show_box(0xf, FormatText(FmtThreeStrings, TextStrainOfBattle, pl->name,
+        show_box(COLOUR_WHITE, FormatText(FmtThreeStrings, TextStrainOfBattle, pl->name,
                                           TextFullStop));
         clear_box();
-        if (pl->sex == 0)
+        if (pl->sex == SEX_MALE)
             strcpy(pronoun, TextHe);
         else
             strcpy(pronoun, TextShe);
-        show_box(0xf, FormatText(FmtTwoStrings2, pronoun, TextLastBreath));
+        show_box(COLOUR_WHITE, FormatText(FmtTwoStrings2, pronoun, TextLastBreath));
         clear_box();
         KnockOut(pl, STATUS_GONE, TextDiesFromAge);
 
         witnesses = 0;
         for (other = PartyList; other != NULL; other = other->next) {
-            if (other->active == 1 && other->status == STATUS_OKAY && other->combat_side != 1) {
+            if (other->active == 1 && other->status == STATUS_OKAY && other->combat_side != SIDE_MONSTERS) {
                 witnesses++;
                 witness = other;
             }

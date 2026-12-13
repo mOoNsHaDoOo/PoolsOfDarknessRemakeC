@@ -54,8 +54,8 @@ void OpenDisplay(void)
     GfxBase = OpenLibrary(GraphicsLibName, 0);
     IntuitionBase = OpenLibrary(IntuitionLibName, 0);
     if (Colours32) {
-        ScreenSetups[0].new_screen.depth = 5;
-        ScreenSetups[1].new_screen.depth = 5;
+        ScreenSetups[0].new_screen.depth = SCREEN_PLANES_MAX;
+        ScreenSetups[1].new_screen.depth = SCREEN_PLANES_MAX;
     }
     open_game_screen(0);
     ScreenWindow0 = OpenWindow(&ScreenSetups[0].new_window);

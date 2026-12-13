@@ -145,6 +145,6 @@ int8_t ChooseSpell(int16_t list, int16_t mode, int16_t *cursor, int8_t *listed)
     PrintPlayerName(CurrentPlayer, 1, 1, 1);
     text = FormatText(FmtSpellsTitle, title);
     column = StrLength(CurrentPlayer->name) + 4;
-    PrintAt(column, 1, 10, 0, text);
+    PrintAt(column, 1, COLOUR_NORMAL, 0, text);
     return SpellListMenu(how, cursor);
 }

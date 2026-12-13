@@ -24,9 +24,9 @@ struct Item *CurrentWeaponItem(struct Player *pl)
 {
     struct Item *weapon = NULL;
 
-    if (pl->readied[0] != NULL) {
+    if (pl->readied[RD_WEAPON] != NULL) {
         if (!GetAmmunition(pl, &weapon) || weapon == NULL)
-            weapon = pl->readied[0];
+            weapon = pl->readied[RD_WEAPON];
     }
     return weapon;
 }

@@ -141,7 +141,7 @@ void CollectMonsterLoot(int32_t *experience)
         MonstersFought = 1;
         if (pl->turn->not_party != 1)
             continue;
-        for (type = 0; type < 3; type++)
+        for (type = 0; type < COIN_KINDS; type++)
             PooledMoney[type] += PLAYER_COINS(pl)[type];
         total += pl->monster_xp;
         if (GameVars->no_monster_loot == 1 || it == NULL || it->type == IT_NO_LOOT)
@@ -162,9 +162,9 @@ void CollectMonsterLoot(int32_t *experience)
         pl->items = NULL;
     }
 
-    total += PooledMoney[0] * 2;
-    total += PooledMoney[1] * 250;
-    total += PooledMoney[2] * 2200;
+    total += PooledMoney[COIN_PLATINUM] * 2;
+    total += PooledMoney[COIN_GEMS] * 250;
+    total += PooledMoney[COIN_JEWELRY] * 2200;
     for (it = TreasureItems; it != NULL && it != LastThrownItem; it = it->next) {
         if (it->bonus > 0)
             total += (int16_t)(it->bonus * 400);
@@ -216,10 +216,11 @@ void AwardExperience(int32_t experience)
             if (ABILITY(pl, AB_DEX) > 15)
                 xp = experience + experience / 10;
             break;
-        case 8: case 10: case 11: case 12: case 13: case 14: case 16:
+        case CC_CLERIC_FIGHTER: case CC_CLERIC_RANGER: case CC_CLERIC_MAGE: case CC_CLERIC_THIEF:
+        case CC_FIGHTER_MAGE: case CC_FIGHTER_THIEF: case CC_MAGE_THIEF:
             xp = experience / 2;            /* two classes */
             break;
-        case 9: case 15:
+        case CC_CLERIC_FIGHTER_MAGE: case CC_FIGHTER_MAGE_THIEF:
             xp = experience / 3;            /* three classes */
             break;
         }
@@ -279,7 +280,7 @@ void CheckCombatOutcome(void)
     for (; pl != NULL && IN_PARTY(pl); pl = pl->next) {
         if ((pl->status == STATUS_RUNNING || pl->status == STATUS_ANIMATED ||
              pl->status == STATUS_OKAY) &&
-            pl->combat_side == 0 && !(pl->control & CONTROL_NPC))
+            pl->combat_side == SIDE_PARTY && !(pl->control & CONTROL_NPC))
             PartyGone = 0;
         if (pl->status == STATUS_ANIMATED || pl->status == STATUS_OKAY) {
             PartySurvived = 1;
@@ -366,7 +367,7 @@ void ShowCombatResults(int32_t experience)
     DrawPlainFrame();
     if (MonstersFought) {
         if (PartyFled) {
-            PrintAt(1, 3, 10, 0, MsgPartyFled);
+            PrintAt(1, 3, COLOUR_NORMAL, 0, MsgPartyFled);
             experience = 0;
             for (it = TreasureItems; it != NULL; it = next) {
                 next = it->next;
@@ -374,26 +375,26 @@ void ShowCombatResults(int32_t experience)
             }
             ClearMem(PooledMoney, sizeof(PooledMoney));
         } else if (!PartySurvived && GameVars->combat_nonlethal) {
-            PrintAt(1, 3, 10, 0, MsgLostTheFight);
+            PrintAt(1, 3, COLOUR_NORMAL, 0, MsgLostTheFight);
             experience = 0;
         } else {
-            PrintAt(1, 3, 10, 0, MsgPartyHasWon);
+            PrintAt(1, 3, COLOUR_NORMAL, 0, MsgPartyHasWon);
         }
     }
     FormatTo(number, FmtResultLong, experience);
     strcpy(line, FormatText(FmtExperience, MsgEachReceives, experience));
     if (!GameVars->no_combat_xp) {
-        PrintAt(1, 5, 10, 0, line);
-        PrintAt(1, 7, 10, 0, MsgExperiencePts);
+        PrintAt(1, 5, COLOUR_NORMAL, 0, line);
+        PrintAt(1, 7, COLOUR_NORMAL, 0, MsgExperiencePts);
     }
     TreasureHasMoney = 0;
     TreasureHasItems = 0;
     TreasureAvailable(&TreasureHasMoney, &TreasureHasItems);
     if (MonstersFought) {
         if (TreasureHasMoney || TreasureHasItems)
-            PrintAt(1, 10, 10, 0, MsgFoundTreasure);
+            PrintAt(1, 10, COLOUR_NORMAL, 0, MsgFoundTreasure);
         else
-            PrintAt(1, 10, 10, 0, MsgNoTreasure);
+            PrintAt(1, 10, COLOUR_NORMAL, 0, MsgNoTreasure);
     }
     ChooseMenu(EmptyTextPtr, TextPressToContinue, 1, 0);
 }

@@ -108,7 +108,7 @@ void RestNaturalHealing(int16_t show_time)
     }
     if ((int8_t)show_time)
         PrintRestTime(0);
-    PrintAt(1, 0x13, 10, 0, MsgWholePartyHealed);
+    PrintAt(1, 0x13, COLOUR_NORMAL, 0, MsgWholePartyHealed);
     if (healed)
         ShowPartyList(CurrentPlayer);
     WaitGameSpeed();

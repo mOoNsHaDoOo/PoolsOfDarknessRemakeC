@@ -23,7 +23,7 @@ extern __far char EclFileName[];        /* $20514 base name of the ECL files */
 #define LEARN(pl, n) \
     ((pl)->known_spells[((n) - 1) / 8] |= BitMasks[((n) - 1) % 8])
 
-#define ECL_PROGRAM     0x8000      /* the program is loaded at EclCode + $8000 */
+#define ECL_AREA_VAR_COUNT 50       /* ECL_AREA_VARS..$C8 */
 
 /* starting kits (row of the table at $71BCA): 6 item numbers each */
 #define KIT_WARRIOR     1
@@ -255,8 +255,8 @@ void EclStartArea(void)
 {
     YesNoKeys = 0;
     AreaJustEntered = 1;
-    SetMem(EncounterPicShown, 2, 0);
-    NextMonsterIconSlot = 8;
+    SetMem(EncounterPicShown, sizeof(EncounterPicShown), 0);
+    NextMonsterIconSlot = PARTY_ICON_SLOTS;
     EclPC = ECL_BASE;
     CombatMenuAnswered = 0;
     EclReturnStack = NULL;
@@ -269,7 +269,7 @@ void EclStartArea(void)
     EclEntryAfterCamp = read_entry_point();
     EclEntryStart = read_entry_point();
     if (!GameJustLoaded && !GameJustLoaded) {   /* sic: tested twice */
-        for (LoopCounter = 0; LoopCounter < 50; LoopCounter++)
+        for (LoopCounter = 0; LoopCounter < ECL_AREA_VAR_COUNT; LoopCounter++)
             ECL_VARS->var[ECL_AREA_VARS + LoopCounter] = 0;
     }
 }

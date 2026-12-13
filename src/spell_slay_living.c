@@ -21,7 +21,7 @@ void SpellSlayLiving(void)
 {
     Player *target = FirstSpellTarget;
 
-    DamageType = 0x40;
+    DamageType = DMG_DEATH;
     DamageAmount = 0x43;
     TriggerEvent(EVENT_ATTACKED, &target);
     if (DamageAmount == 0) {
@@ -31,7 +31,7 @@ void SpellSlayLiving(void)
     if (!SavingThrow(target, SAVE_VS_SPELL, 0) && target->creature_flags2 == 0) {
         KnockOut(target, STATUS_DEAD, MsgIsSlain2);
     } else {
-        DamageType = 8;
+        DamageType = DMG_MAGIC;
         DamagePlayer(target, RollDamageDice(2, 8) + 1, 0, 0);
     }
 }

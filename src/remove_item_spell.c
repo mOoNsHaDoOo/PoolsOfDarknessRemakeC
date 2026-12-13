@@ -103,13 +103,13 @@ void CastSpellMessage(struct Player *caster, char *text, int16_t spell)
         PlayerMessage(caster, MsgCastsASpell, 10, 1);
         ClearMenuLine();
         line = FormatText(MsgSpellName, SpellNames[(uint8_t)spell]);
-        PrintAt(0, 0x17, 10, 0, line);
+        PrintAt(0, 0x17, COLOUR_NORMAL, 0, line);
     } else {
         ClearTextArea(1, 0x12, 0x26, 0x16);
         PrintPlayerName(caster, 1, 0x13, 0);
         column = StrLength(caster->name) + 2;
-        PrintAt(column, 0x13, 10, 0, text);
-        PrintAt(1, 0x14, 10, 0, SpellNames[(uint8_t)spell]);
+        PrintAt(column, 0x13, COLOUR_NORMAL, 0, text);
+        PrintAt(1, 0x14, COLOUR_NORMAL, 0, SpellNames[(uint8_t)spell]);
         WaitGameSpeed();
         ClearMessageArea();
     }

@@ -7,6 +7,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern __far char FmtIndentedString[];   /* $111F2 " %s" */
 extern __far char MsgNoSpellEffects[];   /* $111F6 */
@@ -44,12 +45,12 @@ static int8_t is_listed_effect(uint8_t type)
     case EF_PROTECTED_FROM_NORMAL_MISSILES: case EF_SLOWED: case EF_PROTECTED_FROM_EVIL_10FT:
     case EF_PROTECTED_FROM_GOOD_10FT: case EF_AFFECTED_BY_PRAYER: case EF_FIRE_SHIELD_HOT_FLAMES:
     case EF_FIRE_SHIELD_COLD_FLAMES: case EF_POISONED: case EF_INVISIBLE_RING:
-    case EF_WITHIN_GLOBE_OF_INVULNERABILITY: case EF_FIRE_RESISTANT_RING: case 0x3e:
+    case EF_WITHIN_GLOBE_OF_INVULNERABILITY: case EF_FIRE_RESISTANT_RING: case EF_REGENERATION:
     case EF_IN_MINOR_GLOBE_OF_INVULNERABILITY: case EF_MENTALLY_ENFEEBLED:
     case EF_INVISIBLE_TO_ANIMALS: case EF_MAGICALLY_HIGHLIGHTED: case EF_WEARING_MAGICAL_BOOTS:
     case 0x4b: case EF_CARRYING_MAGICAL_STONE: case EF_WEARING_MAGICAL_CLOAK: case EF_IMMUNE_TO_FEAR:
     case EF_IMMUNE_TO_FIRE: case EF_IMMUNE_TO_COLD: case EF_VORPAL_WEAPON: case EF_RESIST_FIRE_DRUID:
-    case EF_FIRE_TOUCH: case EF_IRON_SKIN: case EF_SHIELDED_BY_MIND_BLANK: case 0x7e:
+    case EF_FIRE_TOUCH: case EF_IRON_SKIN: case EF_SHIELDED_BY_MIND_BLANK: case EF_GAZE_IMMUNE:
         return 1;
     }
     return 0;

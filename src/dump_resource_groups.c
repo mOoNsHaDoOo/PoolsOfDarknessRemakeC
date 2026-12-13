@@ -56,7 +56,7 @@ void DumpResourceGroups(int32_t need)
     for (i = 0; i < RESOURCE_IDS; i++)
         listed[i] = 0;
     for (i = 0; i < RESOURCE_IDS; i++) {
-        if (ResourceIndex[i] & 0x80)
+        if (ResourceIndex[i] & NOT_LOADED)
             continue;
         size = ResourceSize(i);
         PrintAtColour(ROW(row), DUMP_X, COLOUR_WHITE, FmtDumpGroup, i, (int16_t)ResourceIndex[i],

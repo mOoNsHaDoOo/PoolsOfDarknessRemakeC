@@ -7,6 +7,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 #include "pod_keys.h"
 
 extern __far char EmptyTitle[];          /* $11326 "" */
@@ -38,7 +39,7 @@ void CampMagicMenu(uint8_t *done)
     uint8_t count;
 
     while (!*done && choice != MAGIC_MENU_EXIT && !(SpecialChoiceFlag && choice == KEY_ESC)) {
-        SetMem(MenuEntries, 0x28, 0xff);
+        SetMem(MenuEntries, sizeof(MenuEntries), 0xff);
         count = 0;
         for (entry = 0; entry <= MAGIC_MENU_EXIT; entry++) {
             if (entry == MAGIC_MENU_REST && GameVars->rest_encounter_chance >= 100 &&
@@ -143,7 +144,7 @@ void PartyOrderMenu(void)
 
     SetPartyOrderMoving(0);
     while (choice != 2 && !(SpecialChoiceFlag && choice == KEY_ESC)) {
-        SetMem(MenuEntries, 0x28, 0xff);
+        SetMem(MenuEntries, sizeof(MenuEntries), 0xff);
         MenuEntries[0] = IsPartyOrderMoving() ? 1 : 0;
         MenuEntries[2] = 2;
         MenuSelection = highlight;
@@ -201,31 +202,31 @@ void GameSpeedMenu(void)
     uint8_t count;
 
     do {
-        PrintAt(1, 0x12, 10, 0,
+        PrintAt(1, 0x12, COLOUR_NORMAL, 0,
                 FormatText(FmtTwoStrings, GameSpeedLabel, ByteToText(GameVars->game_speed)));
-        SetMem(MenuEntries, 0x28, 0xff);
+        SetMem(MenuEntries, sizeof(MenuEntries), 0xff);
         count = 0;
         if (GameVars->game_speed > 0)
-            MenuAddEntry(0, &count);
-        if (GameVars->game_speed < 9)
-            MenuAddEntry(1, &count);
-        MenuAddEntry(2, &count);
+            MenuAddEntry(SPEED_FASTER, &count);
+        if (GameVars->game_speed < MAX_GAME_SPEED)
+            MenuAddEntry(SPEED_SLOWER, &count);
+        MenuAddEntry(SPEED_EXIT, &count);
         MenuSelection = highlight;
         choice = ChooseMenu(GameSpeedTitle, GameSpeedMenuText, 1, 1);
         highlight = MenuSelection;
         if (SpecialChoiceFlag) {
             switch (choice) {
-            case KEY_ESC:   choice = 2; break;
+            case KEY_ESC:   choice = SPEED_EXIT; break;
             case KEYPAD(4): if (GameVars->game_speed > 0) GameVars->game_speed--; break;
-            case KEYPAD(8): if (GameVars->game_speed < 9) GameVars->game_speed++; break;
+            case KEYPAD(8): if (GameVars->game_speed < MAX_GAME_SPEED) GameVars->game_speed++; break;
             }
-        } else if (choice == 0) {
+        } else if (choice == SPEED_FASTER) {
             if (GameVars->game_speed > 0)
                 GameVars->game_speed--;
-        } else if (choice == 1) {
-            if (GameVars->game_speed < 9)
+        } else if (choice == SPEED_SLOWER) {
+            if (GameVars->game_speed < MAX_GAME_SPEED)
                 GameVars->game_speed++;
         }
-    } while (choice != 2);
+    } while (choice != SPEED_EXIT);
     ClearMessageArea();
 }

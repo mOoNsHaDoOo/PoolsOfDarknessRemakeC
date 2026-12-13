@@ -15,6 +15,8 @@
  * SndSample, SndEnvPoint) are in pod_shared.h */
 #include "pod_shared.h"
 
+#define EFFECT_CHANNEL  16      /* number of SndSfxChannel (after SndChannels[15]) */
+
 /* an element of the instrument table (64 at $73FB8, 22 bytes): the
  * instrument and its own index */
 struct SndPatch {

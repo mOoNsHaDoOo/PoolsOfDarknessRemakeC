@@ -387,7 +387,7 @@ void EclJournalEntry(void)
     TextRow = 17;
     TextColumn = 1;
     strcpy(text, FormatText(FmtJournalEntry, ByteToText(entry)));
-    PrintTextBox(1, 17, 38, 22, 10, 0, 1, text);
+    PrintTextBox(1, 17, 38, 22, COLOUR_NORMAL, 0, 1, text);
     strcpy(text, ContinueChoiceText);
     EclHorizontalChoice(EmptyChoiceTitle4, text, 1, (int8_t)YesNoKeys);
     ClearStatusLine();

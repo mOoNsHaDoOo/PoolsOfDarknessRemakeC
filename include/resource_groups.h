@@ -7,6 +7,7 @@
 #define RESOURCE_IDS     48     /* ResourceIndex entries */
 #define RES_FREE_SIZE    (-1)   /* ResourceSize: room left (groups not used count as free) */
 #define RES_AREA_SIZE    (-2)   /* ResourceSize: the whole area */
+#define NOT_LOADED       0x80   /* bit 7 of a ResourceIndex entry */
 
 int8_t GrowLastGroup(int32_t bytes);
 void DropLastGroup(void);

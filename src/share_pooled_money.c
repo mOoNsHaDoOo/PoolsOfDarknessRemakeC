@@ -16,8 +16,6 @@ extern __far char MsgOverloaded22[];     /* $3BDE4 */
 
 /* Player.control of the members whose money is pooled: the player
  * characters and the charmed NPCs */
-#define CONTROL_PLAYER   0x00
-
 #define SHARES_MONEY(pl) ((pl)->control == CONTROL_PLAYER || (pl)->control == CONTROL_CHARMED)
 
 /*
