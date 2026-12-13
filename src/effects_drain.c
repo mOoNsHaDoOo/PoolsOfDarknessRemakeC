@@ -177,7 +177,7 @@ void PetrifyingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
         return;
 
     ActionTarget = FirstSpellTarget;
-    PlayerMessage(pl, MsgGazes, 10, 0);
+    PlayerMessage(pl, MsgGazes, PANEL_MESSAGE_ROW, 0);
     LoadMissileFrames(MISSILE_LIGHTNING);
     gaze_missile(pl, ActionTarget);
     if (FindEffect(pl, EF_GAZE_REFLECTABLE, &found) &&

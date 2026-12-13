@@ -109,5 +109,5 @@ void SpellDestruction(void)
     if (!(target->creature_flags2 & CREATURE2_NO_DEATH) && DamageAmount != 0)
         KnockOut(target, STATUS_GONE, MsgIsDestroyed2);
     else
-        PlayerMessage(target, MsgDestroyUnaffected, 10, 1);
+        PlayerMessage(target, MsgDestroyUnaffected, PANEL_MESSAGE_ROW, 1);
 }

@@ -303,13 +303,14 @@ void ShowDamage(int16_t damage, Player *pl)
     else
         strcpy(text, FormatText(FmtIsHit, pl->name, MsgIsHitFor, number,
                                         MsgPointsOfDamage));
-    if (TextRow > 22) {
-        TextRow = 17;
+    if (TextRow > TEXT_BOX_BOTTOM) {
+        TextRow = TEXT_BOX_TOP;
         scrolled = 1;
         ShowMessageAndWait(COLOUR_WHITE, 0, TextPressToContinue);
     }
     TextColumn = 38;
-    PrintTextBox(1, 17, BOX_RIGHT, 22, COLOUR_WHITE, 0, scrolled, text);
+    PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM,
+                 COLOUR_WHITE, 0, scrolled, text);
     UpdateDyingStatus(pl, damage);
     ClearTextArea(17, 1, BOX_RIGHT, 15);
     ShowPartyList(CurrentPlayer);

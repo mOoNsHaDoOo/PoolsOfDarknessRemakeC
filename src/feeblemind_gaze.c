@@ -51,7 +51,7 @@ void FeeblemindGaze(struct Player *pl, struct Effect *ef, int16_t removing)
         return;
 
     DamageType = DMG_GAZE;
-    PlayerMessage(pl, MsgGazes2, 10, 0);
+    PlayerMessage(pl, MsgGazes2, PANEL_MESSAGE_ROW, 0);
     LoadMissileFrames(MISSILE_LIGHTNING);
     to_y = CombatantY(ActionTarget);
     to_x = CombatantX(ActionTarget);

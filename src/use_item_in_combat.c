@@ -74,7 +74,7 @@ void UseItemInCombat(struct Item *item, uint8_t *done)
     if (GameMode == GM_COMBAT && !CurrentPlayer->auto_control)
         CenterViewOnCursor();
     if (SpellFromItem) {
-        PlayerMessage(CurrentPlayer, MsgUsesAnItem, 10, 0);
+        PlayerMessage(CurrentPlayer, MsgUsesAnItem, PANEL_MESSAGE_ROW, 0);
         if (GameMode == GM_COMBAT) {
             PrintAt(0, MESSAGE_ROW, COLOUR_NORMAL, 0, MsgItemLabel);
             PrintItemName((int16_t)((uint32_t)CurrentPlayer >> 16), (int16_t)(uint32_t)CurrentPlayer,

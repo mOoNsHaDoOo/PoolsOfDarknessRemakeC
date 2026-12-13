@@ -43,8 +43,8 @@ void EclProgram(void)
     switch ((uint8_t)EclEvalOperand(1)) {
     case PROGRAM_LOAD_GAME:
         LoadGameMenu(0);
-        if (LoadedPicId != 9 && !GameVars->dungeon_area && GameVars->full_frame == 1 &&
-            !LeaveAdventure) {
+        if (LoadedPicId != OVERLAND_PICTURE && !GameVars->dungeon_area &&
+            GameVars->full_frame == 1 && !LeaveAdventure) {
             RedrawScreen();
             DrawOverlandParty();
         }
@@ -160,10 +160,11 @@ void EclAddExperience(void)
     EclReadOperands(2);
     amount = (int32_t)(uint16_t)EclEvalOperand(2) * 100;
     all = (uint8_t)EclEvalOperand(1);
-    TextRow = 17;
-    TextColumn = 1;
+    TextRow = TEXT_BOX_TOP;
+    TextColumn = TEXT_BOX_LEFT;
     if (all) {
-        PrintTextBox(1, 17, BOX_RIGHT, 22, COLOUR_NORMAL, 0, 1, MsgPartyGainsXp);
+        PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM,
+                     COLOUR_NORMAL, 0, 1, MsgPartyGainsXp);
         WaitShort();
         for (pl = PartyList; pl != NULL; pl = pl->next) {
             if (pl->active)
@@ -173,8 +174,8 @@ void EclAddExperience(void)
     } else {
         pl = CurrentPlayer;
         if (pl->active) {
-            PrintTextBox(1, 17, BOX_RIGHT, 22, COLOUR_NORMAL, 0, 1,
-                         FormatText(FmtMemberGainsXp, pl->name));
+            PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM,
+                         COLOUR_NORMAL, 0, 1, FormatText(FmtMemberGainsXp, pl->name));
             WaitShort();
             add_experience(pl, amount);
         }

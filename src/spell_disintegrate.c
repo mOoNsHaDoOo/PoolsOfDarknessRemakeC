@@ -28,9 +28,9 @@ void SpellDisintegrate(void)
     DamageAmount = 0xff;
     TriggerEvent(EVENT_SPELL_REACHES, &target);
     if (DamageAmount == 0) {
-        PlayerMessage(target, MsgUnaffected, 10, 1);
+        PlayerMessage(target, MsgUnaffected, PANEL_MESSAGE_ROW, 1);
     } else if (SavingThrow(target, SAVE_VS_SPELL, 0)) {
-        PlayerMessage(target, MsgUnaffectedSaved, 10, 1);
+        PlayerMessage(target, MsgUnaffectedSaved, PANEL_MESSAGE_ROW, 1);
     } else {
         KnockOut(target, STATUS_DEAD, MsgDisintegrates);
         while (target->items != NULL)

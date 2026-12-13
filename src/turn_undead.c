@@ -125,7 +125,7 @@ void TurnUndead(struct Player *cleric)
     struct Player *undead;
     int8_t search;
 
-    PlayerMessage(cleric, MsgTurnsUndead, 10, 0);
+    PlayerMessage(cleric, MsgTurnsUndead, PANEL_MESSAGE_ROW, 0);
     ClearStatusLine();
     WaitShort();
     cleric->turn->turned_undead++;
@@ -163,7 +163,7 @@ void TurnUndead(struct Player *cleric)
         if (chance > 0) {
             LeaveCombat(undead, LEAVE_TURNED, MsgIsTurned);
         } else {
-            PlayerMessage(undead, MsgIsDestroyed, 10, 0);
+            PlayerMessage(undead, MsgIsDestroyed, PANEL_MESSAGE_ROW, 0);
             CombatantFalls(undead);
             undead->status = STATUS_GONE;
             undead->active = 0;

@@ -22,7 +22,6 @@ extern __far char MsgPanelHelpless[];    /* $292B5 */
 extern __far char MsgPanelCasting[];     /* $292C0 */
 
 #define AC_ZERO          60     /* Player.armor_class holds 60 - AC */
-#define COLOUR_HURT      4
 
 /*
  * PrintArmorClass   [$28fd4]
@@ -50,7 +49,7 @@ void PrintHitPoints(struct Player *pl, int16_t column, int16_t row, int16_t high
     char text[41];
     uint8_t colour, length;
 
-    colour = (pl->hp < pl->hp_max) ? COLOUR_HURT : COLOUR_NORMAL;
+    colour = (pl->hp < pl->hp_max) ? COLOUR_WARNING : COLOUR_NORMAL;
     if ((int8_t)highlight)
         colour = COLOUR_WHITE;
     strcpy(text, ByteToText(pl->hp));

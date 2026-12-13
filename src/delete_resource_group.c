@@ -37,7 +37,7 @@ void DeleteResourceGroup(int16_t group)
 
     for (i = 0; i < RESOURCE_IDS; i++) {
         if (ResourceIndex[i] == group)
-            ResourceIndex[i] = -1;
+            ResourceIndex[i] = NO_GROUP;
         else if (ResourceIndex[i] > group)
             ResourceIndex[i]--;
         if (i < ResourceGroupCount) {

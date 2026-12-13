@@ -28,12 +28,12 @@ void CampCastMenu(void)
             spell = ChooseSpell(0, 1, &cursor, &has_spells);
             if (spell != 0) {
                 redraw = 1;
-                ClearTextArea(1, 0x11, 0x26, 0x16);
+                ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
                 CastSpell((uint8_t)spell, 0, 1, &cast_result);
             } else if (has_spells) {
                 redraw = 1;
             } else {
-                PlayerMessage(CurrentPlayer, MsgNoSpellsMemorized, 10, 1);
+                PlayerMessage(CurrentPlayer, MsgNoSpellsMemorized, PANEL_MESSAGE_ROW, 1);
             }
         } while (spell != 0);
     }

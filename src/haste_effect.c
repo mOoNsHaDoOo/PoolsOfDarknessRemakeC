@@ -50,7 +50,7 @@ void HasteEffect(struct Player *pl, struct Effect *ef, int16_t removing)
         return;
     if (!(ef->param & HASTE_AGED)) {
         ef->param += HASTE_AGED;
-        PlayerMessage(pl, MsgAges, 10, 1);
+        PlayerMessage(pl, MsgAges, PANEL_MESSAGE_ROW, 1);
         pl->age++;
         StudyState.year_passed = 1;
     }

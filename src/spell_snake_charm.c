@@ -6,9 +6,9 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 #define CREATURE_SNAKE  0x10    /* Player.creature_flags */
-#define EF_SNAKE_CHARMED  0x33  /* effect $33: already charmed */
 
 #define CharmHitPoints  SpellWorkA       /* hit points still charmable */
 

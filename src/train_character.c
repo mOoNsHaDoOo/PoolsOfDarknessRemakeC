@@ -218,7 +218,7 @@ void TrainCharacter(void)
     char *text;
 
     if (CurrentPlayer->status != STATUS_OKAY) {
-        ShowMessageLine(MsgOnlyConscious, 4, 0);
+        ShowMessageLine(MsgOnlyConscious, COLOUR_WARNING, 0);
         return;
     }
 
@@ -296,7 +296,7 @@ void TrainCharacter(void)
         TrainingRefused = 1;
         CurrentPlayer->can_advance_level = 0;
         if (!IsModifyingNewCharacter())
-            ShowMessageLine(MsgNotEnoughExperience, 4, 0);
+            ShowMessageLine(MsgNotEnoughExperience, COLOUR_WARNING, 0);
         return;
     }
 

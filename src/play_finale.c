@@ -157,10 +157,10 @@ void PlayFinale(void)
     int32_t end;
 
     SwitchDisplayMode(5);
-    SetPictureGroup(0x33);
+    SetPictureGroup(DISK_3);
     SelectDrawBuffer(0);
     SetCurrentPicture(NULL);
-    PlaySound(16);
+    PlaySound(SOUND_SONG_1 + 2);
     HidePointer();
     FillScreenColour(0);
 

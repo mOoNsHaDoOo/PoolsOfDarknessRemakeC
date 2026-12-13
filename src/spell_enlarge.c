@@ -42,10 +42,10 @@ void SpellEnlarge(void)
     if (!StrengthRaises(target, EnlargeStrength, EnlargeExcStrength, &param) ||
         FindEffect(target, EF_WITHIN_GLOBE_OF_INVULNERABILITY, &found) ||
         FindEffect(target, EF_IN_MINOR_GLOBE_OF_INVULNERABILITY, &found)) {
-        PlayerMessage(target, MsgEnlargeUnaffected, 10, 1);
+        PlayerMessage(target, MsgEnlargeUnaffected, PANEL_MESSAGE_ROW, 1);
         return;
     }
-    PlayerMessage(target, MsgIsStronger, 10, 1);
+    PlayerMessage(target, MsgIsStronger, PANEL_MESSAGE_ROW, 1);
     AddEffect(target, EF_ENLARGED, SpellDuration(CastingSpell), param, 1);
     RecomputeStat(target, AB_STR);
 }

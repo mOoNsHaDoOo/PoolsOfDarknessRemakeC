@@ -240,7 +240,8 @@ void SilencedEffect(struct Player *pl, struct Effect *ef, int16_t removing)
         return;
     if (!(uint8_t)removing) {
         if (pl->turn->can_use_items)
-            PlayerMessage(pl, FormatText(FmtIsSilenced, EffectNames[EF_SILENCED]), 10, 1);
+            PlayerMessage(pl, FormatText(FmtIsSilenced, EffectNames[EF_SILENCED]),
+                          PANEL_MESSAGE_ROW, 1);
         if (pl->turn->spell != 0)
             MarkSpellCast(pl, pl->turn->spell);
         pl->turn->spell = 0;

@@ -13,9 +13,6 @@
  */
 #include "pod.h"
 
-#define NO_GROUP         (-1)   /* ResourceIndex: not loaded */
-
-
 extern __far char FmtInvalidOffset[];           /* $5169E */
 extern __far char FmtBadLength[];               /* $516BA */
 
@@ -83,7 +80,7 @@ void ResetResources(char *name)
 
     if (name == NULL) {
         ResourceGroupCount = 0;
-        SetMem(ResourceIndex, sizeof(ResourceIndex), -1);
+        SetMem(ResourceIndex, sizeof(ResourceIndex), NO_GROUP);
         return;
     }
     FilePartOf(name, base);
@@ -167,7 +164,7 @@ int32_t ResourceSize(int16_t id)
         }
         return size;
     }
-    if (id >= RESOURCE_IDS || (ResourceIndex[id] & 0x80))
+    if (id >= RESOURCE_IDS || (ResourceIndex[id] & NOT_LOADED))
         return 0;
     return ResourceTable[ResourceIndex[id] + 1] - ResourceTable[ResourceIndex[id]];
 }

@@ -255,7 +255,7 @@ void InitNewCharacterClass(void)
     uint8_t thac0;
 
     ApplyRaceTraits(NewCharacter);
-    NewCharacter->experience = 1500001L;
+    NewCharacter->experience = START_XP_SINGLE;
     NewCharacter->highest_level = 1;
     SetStartingLevels(NewCharacter);
     if (NewCharacter->level[CL_THIEF] != 0)

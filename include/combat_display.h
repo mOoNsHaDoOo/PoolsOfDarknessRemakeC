@@ -9,11 +9,16 @@
 
 #include "pod_shared.h"
 
+/* first row of the messages in the combat panel (PlayerMessage row, up
+ * to row $15) */
+#define PANEL_MESSAGE_ROW 10
+
 #define MISSILE_FRAME    0x95   /* first frame of CombatIconPic for missiles */
 
 /* columns of missile frames (LoadMissileFrames) */
 #define MISSILE_RAY          0x13   /* rays, small spell missiles, breath, gazes */
 #define MISSILE_LIGHTNING    0x14   /* lightning; also some gazes */
+#define MISSILE_BALL         0x20   /* the big ball spells, the meteors */
 
 /* the local frame of RecalcStats ($29400, link a5,#-8): the parts of the
  * armour class (dexterity, shield, magic items, best ring, bracers,

@@ -567,14 +567,14 @@ void MonsterRayAttack(Player *monster)
             continue;
         if (distance <= 2 && !(used & RAY_DISINTEGRATE)) {
             used |= RAY_DISINTEGRATE;
-            PlayerMessage(monster, MsgDisintegrateRay, 10, 1);
+            PlayerMessage(monster, MsgDisintegrateRay, PANEL_MESSAGE_ROW, 1);
             AnimateRay(MISSILE_RAY, target, monster);
             if (!SavingThrow(target, SAVE_VS_BREATH, 0))
                 KnockOut(target, STATUS_GONE, MsgIsDisintegrated);
             AiPickRayTarget(0, &distance, monster, &no_target);
         } else if (distance <= 3 && !(used & RAY_FLESH_TO_STONE)) {
             used |= RAY_FLESH_TO_STONE;
-            PlayerMessage(monster, MsgFleshToStoneRay, 10, 1);
+            PlayerMessage(monster, MsgFleshToStoneRay, PANEL_MESSAGE_ROW, 1);
             AnimateRay(MISSILE_RAY, target, monster);
             if (!SavingThrow(target, SAVE_VS_PETRIFY, 0))
                 KnockOut(target, STATUS_PETRIFIED, MsgIsStoned);
@@ -582,14 +582,14 @@ void MonsterRayAttack(Player *monster)
         } else if (distance <= 4 && !(used & RAY_DEATH)) {
             DamageType = DMG_DEATH | DMG_MAGIC;
             used |= RAY_DEATH;
-            PlayerMessage(monster, MsgDeathRay, 10, 1);
+            PlayerMessage(monster, MsgDeathRay, PANEL_MESSAGE_ROW, 1);
             AnimateRay(MISSILE_RAY, target, monster);
             if (!SavingThrow(target, SAVE_VS_POISON, 0))
                 KnockOut(target, STATUS_DEAD, MsgIsKilled6);
             AiPickRayTarget(0, &distance, monster, &no_target);
         } else if (distance <= 5 && !(used & RAY_CAUSE_WOUNDS)) {
             used |= RAY_CAUSE_WOUNDS;
-            PlayerMessage(monster, MsgCausesSeriousWounds, 10, 1);
+            PlayerMessage(monster, MsgCausesSeriousWounds, PANEL_MESSAGE_ROW, 1);
             AnimateRay(MISSILE_RAY, target, monster);
             CastingSpell = SP_CAUSE_SERIOUS_WOUNDS;
             DamagePlayer(target, RollDamageDice(2, 8) + 1, 0, 0);

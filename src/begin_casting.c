@@ -53,7 +53,7 @@ void BeginCasting(int16_t spell, int16_t ai, uint8_t *done)
     }
 
     *done = 1;
-    PlayerMessage(caster, MsgBeginsCasting, 10, 1);
+    PlayerMessage(caster, MsgBeginsCasting, PANEL_MESSAGE_ROW, 1);
     caster->turn->spell = id;
     if (delay < caster->turn->initiative)
         caster->turn->initiative -= delay;

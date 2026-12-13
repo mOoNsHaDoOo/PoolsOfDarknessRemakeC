@@ -21,11 +21,11 @@ extern __far char FmtNothingNew[];       /* $33315 */
 extern __far char FmtLooksLike[];        /* $3333D */
 
 #define IDENTIFY_PRICE   20
-#define UNIDENTIFIED     7      /* Item.ident_flags: name words still hidden */
 
 static void show_box(char *text)
 {
-    PrintTextBox(1, 0x15, 0x26, 0x16, 4, 0, 1, text);
+    PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_LOW_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM,
+                 COLOUR_WARNING, 0, 1, text);
 }
 
 /*
@@ -59,10 +59,10 @@ void IdentifyItem(struct Item *item, uint8_t *redraw)
         }
     }
     if (paid) {
-        if ((item->ident_flags & UNIDENTIFIED) == 0) {
+        if ((item->ident_flags & IDENT_NAME_WORDS) == 0) {
             show_box(FormatText(FmtNothingNew, item));
         } else {
-            item->ident_flags &= ~UNIDENTIFIED;
+            item->ident_flags &= ~IDENT_NAME_WORDS;
             PrintItemName((int16_t)((uint32_t)SheetPlayer >> 16), (int16_t)(uint32_t)SheetPlayer,
                           item, 0, 0, 0, 0);
             show_box(FormatText(FmtLooksLike, item));
@@ -71,5 +71,5 @@ void IdentifyItem(struct Item *item, uint8_t *redraw)
     }
     if (paid)
         WaitShort();
-    ClearTextArea(1, 0x15, 0x26, 0x16);
+    ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_LOW_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
 }

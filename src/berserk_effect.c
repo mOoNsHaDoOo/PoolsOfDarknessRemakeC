@@ -115,5 +115,5 @@ void BerserkEffect(struct Player *pl, struct Effect *ef, int16_t removing)
     pl->turn->target = COMBATANT(FoundCombatant);
     pl->turn->can_cast = 0;
     pl->combat_side = pl->turn->target->combat_side ^ 1;
-    PlayerMessage(pl, MsgGoesBerserk2, 10, 1);
+    PlayerMessage(pl, MsgGoesBerserk2, PANEL_MESSAGE_ROW, 1);
 }

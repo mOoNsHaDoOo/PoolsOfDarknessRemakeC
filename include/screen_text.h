@@ -16,6 +16,8 @@
 /* text colours (pens; with a background: pen + 16 * background) */
 #define COLOUR_NORMAL    10     /* the usual text */
 #define COLOUR_WHITE     0x0f   /* highlighted text, headers, selected lines */
+#define COLOUR_WARNING   4      /* errors, warnings and questions; hit points
+                                   below the maximum, characters out of the fight */
 #define COLOUR_BLACK_ON_WHITE 0xf0  /* pen 0 on 15: the error line, gadgets with colour 0 */
 
 /* an entry of a picture glib: its 32-colour palette after 8 bytes */

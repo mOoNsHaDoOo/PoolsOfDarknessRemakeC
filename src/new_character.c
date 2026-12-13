@@ -16,14 +16,6 @@ extern struct RaceAges RaceAgeTable[];          /* $7119C */
 
 extern __far char MsgCharacterName[];   /* $1E6B4 */
 
-#define ICON_SLOT_EDITED 0x0f   /* icon slot used by the editor */
-
-/* permanent effect given at creation (the others: pod_game.h) */
-#define EF_GNOME_TO_HIT      0x07   /* +1 to hit creatures with creature_flags2 bit 2 */
-
-#define START_XP_DOUBLE      750000L  /* multi-class characters start with experience */
-#define START_XP_TRIPLE      500000L
-
 #define PERMANENT(pl, ef)    AddEffect((pl), (ef), 0, 0xff, 0)
 
 /*

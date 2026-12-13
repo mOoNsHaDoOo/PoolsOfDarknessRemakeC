@@ -46,6 +46,6 @@ void SpellSticksToSnakes(void)
         if (FindEffect(FirstSpellTarget, EF_HARRASSED_BY_SNAKES, &snakes))
             CallEffectHandler(EF_HARRASSED_BY_SNAKES, FirstSpellTarget, snakes, 0);
     } else if (!IsHelpless(FirstSpellTarget)) {
-        PlayerMessage(FirstSpellTarget, MsgSmashesFlat, 10, 1);
+        PlayerMessage(FirstSpellTarget, MsgSmashesFlat, PANEL_MESSAGE_ROW, 1);
     }
 }

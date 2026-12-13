@@ -406,7 +406,7 @@ void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_d
             if (FindEffect(pl, EF_BLIND, &found))
                 RemoveEffect(pl, EF_BLIND, NULL);
             healed = 1;
-            PlayerMessage(pl, MsgIsHealed, 10, 1);
+            PlayerMessage(pl, MsgIsHealed, PANEL_MESSAGE_ROW, 1);
             (*heal)--;
             RecomputeStat(pl, 1);
             RecomputeStat(pl, 2);
@@ -415,7 +415,7 @@ void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_d
             pl->status = STATUS_OKAY;
             pl->active = 1;
             pl->hp = 1;
-            PlayerMessage(pl, MsgBackToFlesh, 10, 1);
+            PlayerMessage(pl, MsgBackToFlesh, PANEL_MESSAGE_ROW, 1);
             (*stone_to_flesh)--;
         }
         if (*neutralize_poison != 0 && FindEffect(pl, EF_POISONED, &found)) {
@@ -428,7 +428,7 @@ void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_d
             EffectAddSuppressed = 0;
             pl->active = 1;
             pl->status = STATUS_OKAY;
-            PlayerMessage(pl, MsgDetoxified, 10, 1);
+            PlayerMessage(pl, MsgDetoxified, PANEL_MESSAGE_ROW, 1);
             (*neutralize_poison)--;
         }
         if ((*raise_dead != 0 || *resurrection != 0) && pl->status == STATUS_DEAD && pl->race != RACE_ELF) {
@@ -440,23 +440,23 @@ void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_d
             pl->active = 1;
             if (*resurrection == 0) {
                 lose_constitution_hit_points(pl, raise_dead);
-                PlayerMessage(pl, MsgRaisedFromDead, 10, 1);
+                PlayerMessage(pl, MsgRaisedFromDead, PANEL_MESSAGE_ROW, 1);
                 (*raise_dead)--;
             } else {
                 *raise_dead = 0;
-                PlayerMessage(pl, MsgResurrected, 10, 1);
+                PlayerMessage(pl, MsgResurrected, PANEL_MESSAGE_ROW, 1);
                 (*resurrection)--;
             }
         }
         if (*remove_curse != 0 && FindEffect(pl, EF_ACCURSED, &found)) {
             FirstSpellTarget = pl;
             RemoveCurse();
-            PlayerMessage(pl, MsgCurseRemoved, 10, 1);
+            PlayerMessage(pl, MsgCurseRemoved, PANEL_MESSAGE_ROW, 1);
             (*remove_curse)--;
         }
         if (!healed && *cure_blindness != 0 && FindEffect(pl, EF_BLIND, &found)) {
             RemoveEffect(CurrentPlayer, EF_BLIND, NULL);     /* sic: CurrentPlayer */
-            PlayerMessage(CurrentPlayer, MsgRegainsSight, 10, 1);
+            PlayerMessage(CurrentPlayer, MsgRegainsSight, PANEL_MESSAGE_ROW, 1);
         }
     }
 }

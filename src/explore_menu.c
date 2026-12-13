@@ -19,13 +19,6 @@ extern char *ExploreMenuText;           /* menu: Move Area Cast View Encamp Sear
 #define OVERLAND_LAST_Y 14
 #define SKIP_STEP       0xff            /* GameVars.skip_next_step */
 
-/* GameVars.flags */
-#define FLAG_SEARCHING  0x01
-#define FLAG_LOOKING    0x02
-
-enum { EXPLORE_MOVE, EXPLORE_AREA, EXPLORE_CAST, EXPLORE_VIEW, EXPLORE_ENCAMP,
-       EXPLORE_SEARCH, EXPLORE_LOOK };
-
 /*
  * ExploreMenuStub   [$3c81c]
  * An empty function; nothing calls it.
@@ -89,7 +82,7 @@ void WalkForward(void)
         PartyY = 0;
     WallAhead = WallType(PartyX, PartyY, PartyFacing);
     SquareFlagsHere = SquareFlags(PartyX, PartyY);
-    if (GameVars->flags & FLAG_SEARCHING)
+    if (GameVars->flags & FLAG_SEARCH)
         AdvanceTime(1, 2);
     else
         AdvanceTime(1, 1);
@@ -212,7 +205,7 @@ static uint8_t area_menu(uint8_t *highlight)
                 /* the map, unless the area hides it (the cheat code shows it) */
                 if (GameVars->hide_coords &&
                     CompareStrings(GetProgramArg(3), CheatCode) != 0) {
-                    ShowMessageLine(MsgNotHere, 4, 0);
+                    ShowMessageLine(MsgNotHere, COLOUR_WARNING, 0);
                 } else {
                     AreaViewMode = !AreaViewMode;
                     BackdropChanged = 1;
@@ -230,7 +223,7 @@ static uint8_t area_menu(uint8_t *highlight)
                 done = 1;
                 break;
             case EXPLORE_SEARCH:
-                GameVars->flags ^= FLAG_SEARCHING;
+                GameVars->flags ^= FLAG_SEARCH;
                 ShowPositionLine();
                 break;
             case EXPLORE_LOOK:
@@ -305,7 +298,7 @@ int8_t ExploreMenu(void)
         break;
     }
     if (!TextAreaClear) {
-        ClearTextArea(1, 0x11, BOX_RIGHT, 0x16);
+        ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
         TextAreaClear = 1;
     }
     return (int8_t)choice;

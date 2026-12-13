@@ -236,7 +236,7 @@ int8_t CanUseMagicHere(int16_t action)
         }
     }
     if (why[0] != '\0') {
-        PlayerMessage(CurrentPlayer, why, 10, 1);
+        PlayerMessage(CurrentPlayer, why, PANEL_MESSAGE_ROW, 1);
         return 0;
     }
     return 1;

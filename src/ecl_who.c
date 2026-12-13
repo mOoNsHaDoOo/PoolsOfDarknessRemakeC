@@ -37,7 +37,7 @@ void EclPrintReturn(void)
 {
     EclPC++;
     PrintReturnPending = 0;
-    TextColumn = 1;
+    TextColumn = TEXT_BOX_LEFT;
     TextRow++;
 }
 
@@ -73,7 +73,7 @@ void EclWho(void)
     MenuHasKeys = 0;
     NoSuchMember = 0;
     EclReadOperands(1);
-    ClearTextArea(1, 17, BOX_RIGHT, 22);
+    ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
     strcpy(question, EclStringBuffer);
     if (StringsEqualNoCase(question, MsgWhoDisarmLong))
         strcpy(question, MsgWhoDisarm);

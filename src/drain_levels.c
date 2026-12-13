@@ -91,7 +91,7 @@ void DrainLevels(struct Player *pl, int16_t levels)
 
     if (pl == NULL)
         return;
-    PlayerMessage(pl, MsgGetsDrained, 10, 0);
+    PlayerMessage(pl, MsgGetsDrained, PANEL_MESSAGE_ROW, 0);
     WaitShort();
 
     for (n = 1; n <= (uint8_t)levels; n++) {

@@ -26,7 +26,7 @@ void LoadFromDisk(int16_t disk, char *name, int16_t mode, FileCallback callback)
     int16_t key, slot;
 
     while (!TryLoadFile(d, name, mode, callback)) {
-        AskForDisk(1, d, name);
+        AskForDisk(DISK_PROMPT_INSERT, d, name);
         Beep();
         FlushInput();
         while (!InputPending())
@@ -36,7 +36,7 @@ void LoadFromDisk(int16_t disk, char *name, int16_t mode, FileCallback callback)
             key = GetKey();
         else
             FlushInput();
-        AskForDisk(0, 0, 0);
+        AskForDisk(DISK_PROMPT_RESTORE, 0, 0);
         if (key == KEY_DISK_QUIT) {
             ShutdownSystem();
             RunExitHandlers(1);

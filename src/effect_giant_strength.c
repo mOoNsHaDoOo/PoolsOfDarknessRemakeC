@@ -18,5 +18,6 @@ void EffectGiantStrength(struct Player *pl, struct Effect *ef, int16_t removing)
 {
     if (!(uint8_t)removing)
         PlayerMessage(pl, FormatText(FmtGainsStrength, TextGains,
-                                              EffectNames[EF_GIANT_STRENGTH]), 10, 1);
+                                              EffectNames[EF_GIANT_STRENGTH]),
+                      PANEL_MESSAGE_ROW, 1);
 }

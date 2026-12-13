@@ -41,7 +41,7 @@ void SpellMassCharm(void)
             continue;
         if (!(target->creature_flags2 & CREATURE2_PERSON) || target->combat_size > 1 ||
             target->combat_side == CurrentPlayer->combat_side) {
-            PlayerMessage(target, MsgCharmUnaffected2, 10, 1);
+            PlayerMessage(target, MsgCharmUnaffected2, PANEL_MESSAGE_ROW, 1);
             continue;
         }
         hit_dice = target->highest_level;

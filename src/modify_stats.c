@@ -386,7 +386,7 @@ static int8_t name_is_unique(char *message)
             taken = 1;
     }
     if (taken)
-        ShowMessageLine(message, 4, 0, CurrentPlayer->name);
+        ShowMessageLine(message, COLOUR_WARNING, 0, CurrentPlayer->name);
     return (int8_t)!taken;
 }
 

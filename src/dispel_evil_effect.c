@@ -32,6 +32,6 @@ void DispelEvilEffect(struct Player *pl, struct Effect *ef, int16_t removing)
         RemoveEffect(pl, EF_DISPELLING_EVIL, NULL);
         RemoveEffect(pl, EF_DISPEL_EVIL_HIT, NULL);
     } else {
-        PlayerMessage(ActionTarget, MsgResistsDispelEvil, 10, 1);
+        PlayerMessage(ActionTarget, MsgResistsDispelEvil, PANEL_MESSAGE_ROW, 1);
     }
 }

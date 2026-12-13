@@ -106,7 +106,7 @@ void EclWriteCharVar(int16_t var, int16_t value)
  */
 void KnockOut(Player *pl, int16_t status, char *message)
 {
-    PlayerMessage(pl, message, 10, 0);
+    PlayerMessage(pl, message, PANEL_MESSAGE_ROW, 0);
     switch ((int8_t)pl->status) {
     case STATUS_DEAD:
     case STATUS_PETRIFIED:
@@ -296,15 +296,15 @@ void TriggerEvent(int16_t event, Player **target)
     case EVENT_DAMAGE_RECEIVED:
         EffectEventCheck(target, EF_DUPLICATED);
         EffectEventCheck(target, EF_PROTECTED_FROM_NORMAL_MISSILES);
-        EffectEventCheck(target, 0x3c);
-        EffectEventCheck(target, 0x42);
-        EffectEventCheck(target, 0x43);
-        EffectEventCheck(target, 0x50);
-        EffectEventCheck(target, 0x51);
+        EffectEventCheck(target, EF_NEEDS_PLUS3);
+        EffectEventCheck(target, EF_RESISTS_BLUNT);
+        EffectEventCheck(target, EF_RESISTS_OTHER);
+        EffectEventCheck(target, EF_HALF_DAMAGE_BELOW_PLUS3);
+        EffectEventCheck(target, EF_HALF_DAMAGE_BELOW_PLUS4);
         EffectEventCheck(target, EF_FIRE_SHIELD_70);
         EffectEventCheck(target, 0x52);
-        EffectEventCheck(target, 0x67);
-        EffectEventCheck(target, 0x7d);
+        EffectEventCheck(target, EF_NEEDS_PLUS1);
+        EffectEventCheck(target, EF_NEEDS_PLUS2);
         break;
     case EVENT_DAMAGE:
         CheckMagicResistance(*target);
@@ -333,7 +333,7 @@ void TriggerEvent(int16_t event, Player **target)
         EffectEventCheck(target, EF_HELD);
         EffectEventCheck(target, EF_ASLEEP);
         EffectEventCheck(target, EF_STUNNED);
-        EffectEventCheck(target, 0x33);
+        EffectEventCheck(target, EF_SNAKE_CHARMED);
         break;
     case EVENT_PLACED:
         EffectEventCheck(target, EF_INVISIBLE_RING);
@@ -468,7 +468,7 @@ extern __far char MsgCutByKnives[];     /* $22CDD */
 /* Cloudkill: poisoned and killed */
 static void poisoned_to_death(Player *pl, char *poisoned, char *killed)
 {
-    PlayerMessage(pl, poisoned, 10, 0);
+    PlayerMessage(pl, poisoned, PANEL_MESSAGE_ROW, 0);
     WaitShort();
     AddEffect(pl, EF_POISONED, 0, 0xff, 0);
     KnockOut(pl, STATUS_DEAD, killed);
@@ -515,7 +515,7 @@ void CheckCombatantInCloud(Player *pl, int16_t save_allowed, int16_t no_stinking
         TriggerEvent(EVENT_SPELL_REACHES, &pl);
         if (DamageAmount && pl->active &&
             (!(uint8_t)save_allowed || !SavingThrow(pl, SAVE_VS_SPELL, 0))) {
-            PlayerMessage(pl, MsgCutByKnives, 10, 0);
+            PlayerMessage(pl, MsgCutByKnives, PANEL_MESSAGE_ROW, 0);
             WaitShort();
             DamagePlayer(pl, RollDamageDice(8, 8), 0, 0);
         }

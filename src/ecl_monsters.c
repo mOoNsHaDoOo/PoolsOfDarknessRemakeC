@@ -76,8 +76,8 @@ void EclExit(void)
         PoolFree(EclReturnStack, sizeof(struct EclReturn), &EclStackPool);
         EclReturnStack = next;
     }
-    TextRow = 17;
-    TextColumn = 1;
+    TextRow = TEXT_BOX_TOP;
+    TextColumn = TEXT_BOX_LEFT;
     TextBoxCleared = 0;
 }
 

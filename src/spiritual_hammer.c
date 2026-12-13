@@ -68,7 +68,7 @@ void SpiritualHammerEffect(struct Player *pl, struct Effect *ef, int16_t removin
             it->readied = 1;
         }
         CurrentPlayer = saved;
-        PlayerMessage(pl, MsgGainsAnItem, 10, 1);
+        PlayerMessage(pl, MsgGainsAnItem, PANEL_MESSAGE_ROW, 1);
     }
     RecalcStats(pl);
 }

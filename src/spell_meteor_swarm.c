@@ -12,7 +12,6 @@
 
 #define METEORS          4
 #define METEOR_DAMAGE    0x09     /* DamageType: fire + magic */
-#define MISSILE_METEOR   0x20     /* missile frames of the meteor */
 
 extern int16_t MeteorDX[], MeteorDY[];      /* $72FD6, $72FDE offset of meteor n from the target */
 
@@ -115,12 +114,12 @@ void SpellMeteorSwarm(void)
             ;
         CombatViewChanged = 1;
         CenterOnCombatant(caster, dir, 1, 0);
-        LoadMissileFrames(MISSILE_METEOR);
-        LoadMissileFrameForDir(dir, MISSILE_METEOR);
+        LoadMissileFrames(MISSILE_BALL);
+        LoadMissileFrameForDir(dir, MISSILE_BALL);
         AnimateMissile(from.x, from.y, end.x, end.y, 1, 30);
         TargetX = end.x;
         TargetY = end.y;
-        AnimateSpellBurst(1, 25, 12);
+        AnimateSpellBurst(1, 25, SOUND_BURST);
 
         /* targets: those on the path, then those around the landing square */
         FindConeTargets(from.x, from.y, end.x, end.y, 1, distance);

@@ -44,7 +44,7 @@ void SpellStoneToFlesh(void)
         target->status = STATUS_OKAY;
         target->active = 1;
         target->hp = 1;
-        PlayerMessage(target, MsgNoLongerStatue, 10, 0);
+        PlayerMessage(target, MsgNoLongerStatue, PANEL_MESSAGE_ROW, 0);
         if (GameMode == GM_COMBAT)
             raise_body(target);
     }

@@ -47,8 +47,8 @@ void AddItemSpells(int16_t selected_only, int16_t skip_wands)
     if (FindEffect(CurrentPlayer, EF_READING_MAGIC, &found) ||
         ((uint8_t)ClassLevel(CurrentPlayer, CL_CLERIC) != 0 &&
          ItemTypes[SpellItem->type].slot == SLOT_WAND))
-        SpellItem->ident_flags &= 0xf8;
-    if (SpellItem->ident_flags & 7)
+        SpellItem->ident_flags &= (uint8_t)~IDENT_NAME_WORDS;
+    if (SpellItem->ident_flags & IDENT_NAME_WORDS)
         return;
     for (slot = 1; slot <= 3; slot++) {
         entry = SpellItem->spell_slot[slot];

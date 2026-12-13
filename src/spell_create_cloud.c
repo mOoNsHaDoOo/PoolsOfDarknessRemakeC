@@ -166,11 +166,11 @@ void SpellHeal(void)
     uint8_t roll, heal;
 
     if (CureDiseaseEffects())
-        PlayerMessage(target, MsgIsCured2, 10, 0);
+        PlayerMessage(target, MsgIsCured2, PANEL_MESSAGE_ROW, 0);
     if (CureEffect(target, EF_BLIND))
-        PlayerMessage(target, MsgNoLongerBlind, 10, 0);
+        PlayerMessage(target, MsgNoLongerBlind, PANEL_MESSAGE_ROW, 0);
     if (CureEffect(target, EF_MENTALLY_ENFEEBLED)) {
-        PlayerMessage(target, MsgRegainsIntellect, 10, 0);
+        PlayerMessage(target, MsgRegainsIntellect, PANEL_MESSAGE_ROW, 0);
         RecomputeStat(target, AB_INT);
         RecomputeStat(target, AB_WIS);
     }
@@ -180,5 +180,5 @@ void SpellHeal(void)
     else
         heal = target->hp_max - target->hp - roll;
     if (HealPlayer(target, heal, 0))
-        PlayerMessage(target, MsgIsHealedSpell, 10, 0);
+        PlayerMessage(target, MsgIsHealedSpell, PANEL_MESSAGE_ROW, 0);
 }

@@ -15,8 +15,14 @@ struct MusicVoice {
     uint16_t  tick_length;     /* +$08: timer ticks per note unit (SongTimeToTicks) */
     uint16_t  remainder;       /* +$0A: fraction of a tick carried over */
     uint8_t  instrument;      /* +$0C: instrument (event $84) */
-    int8_t   state;           /* +$0D: 0 rest, 1 note, 2 tied, 3 off (signed compares) */
+    int8_t   state;           /* +$0D: VOICE_* (signed compares) */
 };
+
+/* MusicVoice.state */
+#define VOICE_REST       0      /* one tick of silence before a repeated note */
+#define VOICE_NOTE       1
+#define VOICE_TIED       2
+#define VOICE_OFF        3
 
 /* header of the song library file (SongLibrary, DATA $75088, 10 bytes) */
 struct SongLibraryHeader {

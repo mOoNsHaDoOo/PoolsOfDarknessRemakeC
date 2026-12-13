@@ -138,8 +138,9 @@ static int8_t ask_lose(char *message, char *question)
 {
     PrintPlayerName(CurrentPlayer, 1, 21, 0);
     TextColumn = (uint8_t)(StrLength(CurrentPlayer->name) + 2);
-    TextRow = 21;
-    PrintTextBox(1, 21, BOX_RIGHT, 22, 4, 0, 0, message);
+    TextRow = TEXT_BOX_LOW_TOP;
+    PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_LOW_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM,
+                 COLOUR_WARNING, 0, 0, message);
     return AskYesNo(question);
 }
 
@@ -181,6 +182,6 @@ int8_t AskLoseScrollSpells(struct Item *item)
     } else {
         allowed = 1;
     }
-    ClearTextArea(1, 21, BOX_RIGHT, 22);
+    ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_LOW_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
     return allowed;
 }

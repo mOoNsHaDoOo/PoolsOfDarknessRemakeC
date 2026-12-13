@@ -965,7 +965,7 @@ void TempleCureBlindness(void)
         go_on = TempleRefuse(TempleNotBlindText);
     if (go_on == 1)
         RemoveEffect(CurrentPlayer, EF_BLIND, NULL);
-    PlayerMessage(CurrentPlayer, message, 10, 1);
+    PlayerMessage(CurrentPlayer, message, PANEL_MESSAGE_ROW, 1);
 }
 
 /*

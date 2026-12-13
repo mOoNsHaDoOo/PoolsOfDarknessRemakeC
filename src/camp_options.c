@@ -163,7 +163,7 @@ void PartyOrderMenu(void)
         } else if (choice < 2) {
             SetPartyOrderMoving(!IsPartyOrderMoving());
             if (IsPartyOrderMoving())
-                PlayerMessage(CurrentPlayer, MsgHasBeenSelected, 10, 0);
+                PlayerMessage(CurrentPlayer, MsgHasBeenSelected, PANEL_MESSAGE_ROW, 0);
             else
                 ClearMessageArea();
         }

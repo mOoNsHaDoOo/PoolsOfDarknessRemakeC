@@ -8,6 +8,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 #include "inventory_vars.h"
 
 /* messages of this module (code hunk) */
@@ -17,7 +18,6 @@ extern __far char MsgCureAnyway[];       /* $33F96 */
 extern __far char FmtIsCured[];          /* $33FA4, never shown */
 extern __far char FmtCuresTheHealthy[];  /* $33FB0 */
 
-#define EF_CURE_DISEASE_USED 0x6e
 #define CURE_DISEASE_TIME    0x2760
 
 /*

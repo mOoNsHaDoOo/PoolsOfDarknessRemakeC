@@ -37,7 +37,7 @@ void SpellCharmPerson(void)
         return;
     if ((target->race == RACE_MONSTER && target->creature_flags == 0) ||
         target->combat_size > 1) {
-        PlayerMessage(target, MsgCharmUnaffected, 10, 1);
+        PlayerMessage(target, MsgCharmUnaffected, PANEL_MESSAGE_ROW, 1);
         return;
     }
     /* the caster level first, then the side (the original order) */

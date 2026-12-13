@@ -39,14 +39,6 @@ extern __far char MsgIsKilled[];        /* $1832A */
 
 #define ITEM_TYPE(it)       (&ItemTypes[(it)->type])
 
-/* effects (EffectNames entries without a name) */
-#define EFX_NEEDS_PLUS2     0x7d        /* hit only by weapons +2 */
-#define EFX_NEEDS_PLUS3     0x3c        /* hit only by weapons +3 */
-#define EFX_NEEDS_PLUS1_A   0x50        /* hit only by magic weapons */
-#define EFX_NEEDS_PLUS1_B   0x51
-#define EFX_NEEDS_PLUS1_C   0x67
-#define EFX_RESISTS_BLUNT   0x42        /* half damage from damage kinds 0 and 1 */
-#define EFX_RESISTS_OTHER   0x43        /* half damage from damage kinds with bit 7 */
 
 #define INIT_MAX            20
 
@@ -106,20 +98,21 @@ void AiReadyBestWeapon(struct Player *pl, struct Player *target)
     /* what the target is protected by */
     TargetMinMeleePlus = 0;
     if (target != NULL) {
-        if (FindEffect(target, EFX_NEEDS_PLUS2, &FoundEffectBuf))
+        if (FindEffect(target, EF_NEEDS_PLUS2, &FoundEffectBuf))
             TargetMinMeleePlus = 2;
-        if (FindEffect(target, EFX_NEEDS_PLUS3, &FoundEffectBuf))
+        if (FindEffect(target, EF_NEEDS_PLUS3, &FoundEffectBuf))
             TargetMinMeleePlus = 3;
-        if (FindEffect(target, EFX_NEEDS_PLUS1_A, &FoundEffectBuf) ||
-            FindEffect(target, EFX_NEEDS_PLUS1_B, &FoundEffectBuf) ||
-            FindEffect(target, EFX_NEEDS_PLUS1_C, &FoundEffectBuf))
+        /* the half damage effects count as "hurt only by +1" */
+        if (FindEffect(target, EF_HALF_DAMAGE_BELOW_PLUS3, &FoundEffectBuf) ||
+            FindEffect(target, EF_HALF_DAMAGE_BELOW_PLUS4, &FoundEffectBuf) ||
+            FindEffect(target, EF_NEEDS_PLUS1, &FoundEffectBuf))
             TargetMinMeleePlus = 1;
         TargetMinWeaponPlus = TargetMinMeleePlus;
         if (TargetMinWeaponPlus == 0 &&
             FindEffect(target, EF_PROTECTED_FROM_NORMAL_MISSILES, &FoundEffectBuf))
             TargetMinWeaponPlus = 1;
-        TargetResistsBlunt = FindEffect(target, EFX_RESISTS_BLUNT, &FoundEffectBuf);
-        TargetResistsOther = FindEffect(target, EFX_RESISTS_OTHER, &FoundEffectBuf);
+        TargetResistsBlunt = FindEffect(target, EF_RESISTS_BLUNT, &FoundEffectBuf);
+        TargetResistsOther = FindEffect(target, EF_RESISTS_OTHER, &FoundEffectBuf);
     } else {
         TargetMinWeaponPlus = 0;
         TargetResistsOther = 0;
@@ -417,7 +410,7 @@ void DealDamage(struct Player *attacker, struct Player *defender, int16_t kind, 
     case ATTACK_HELPLESS: strcpy(text, MsgSlaysHelpless); break;
     default:              strcpy(text, MsgAttacks);       break;
     }
-    PlayerMessage(attacker, text, 10, 0);
+    PlayerMessage(attacker, text, PANEL_MESSAGE_ROW, 0);
     row = 12;
     PrintPlayerName(defender, PANEL_LEFT, row, 0);
     row++;

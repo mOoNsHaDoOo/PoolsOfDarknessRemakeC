@@ -151,7 +151,7 @@ void CampMenu(uint8_t *done)
     strcpy(CampPicFileName, LoadedPicFileName);
     SavedPicIndex = LoadedPicId;
     RedrawScreen();
-    ClearTextArea(1, 0x11, BOX_RIGHT, 0x16);
+    ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
     PrintAt(1, 0x12, COLOUR_NORMAL, 0, TextCampTitle);
     CancelPartyPendingScribes();
     *done = 0;

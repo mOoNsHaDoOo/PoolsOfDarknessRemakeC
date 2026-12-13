@@ -7,15 +7,6 @@
  */
 #include "pod.h"
 
-/* sound commands of PlaySound */
-#define SOUND_OFF         0     /* sound effects off */
-#define SOUND_ON          1     /* sound effects on */
-#define SOUND_WAIT        2     /* wait for the music to end, then silence */
-#define SOUND_SAMPLE_1    3     /* 3..13: sample n - 3 of SOUNDS.GLB */
-#define SOUND_SAMPLE_LAST 13
-#define SOUND_SONG_1     14     /* 14..21: song n - 14 of the music module */
-#define SOUND_SONG_LAST  21
-
 #define ModuleLoad   MusicLoadPerf          /* loads the music module from a file */
 
 extern __far char DiskNamePod[];        /* $3FC90 */
@@ -90,7 +81,7 @@ void LoadMusicData(void)
     SoundsData = AllocBlock(SOUNDS_SIZE);
     MusicModuleLoaded = 0;
     if (SndInit() == 0) {
-        SetDiskPromptHook(0, 1, DiskNamePod, 0x33);
+        SetDiskPromptHook(0, 1, DiskNamePod, DISK_3);
         if (!TryLoadFile(DISK_1, ModuleFileName, FILE_READ, (FileCallback)LoadModuleFromFile))
             SndShutdown();
     }

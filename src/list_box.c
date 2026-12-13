@@ -34,7 +34,6 @@ extern __far char MsgInsertSaveDisk[];   /* $351CC */
 extern __far char SaveDiskMenuText[];    /* $351E2 */
 
 #define DOUBLE_CLICK_TICKS 0x30
-#define ORIGIN           8000       /* see above */
 
 /* the next entry of a list (after the one asked last) */
 #define NEXT_ENTRY       (-1)

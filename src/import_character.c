@@ -221,7 +221,7 @@ void SaveCharacter(Player *pl, char *file_name)
             continue;
         ClearStatusLine();
         do {
-            strcpy(path, InputTextLine(MsgNewFileName, 10, 0, 15));
+            strcpy(path, InputTextLine(MsgNewFileName, COLOUR_NORMAL, 0, 15));
             MakeFileName(path);
         } while (path[0] == '\0' && LastInputAccepted());
         if (!LastInputAccepted())

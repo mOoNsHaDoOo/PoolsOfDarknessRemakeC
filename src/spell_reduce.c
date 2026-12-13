@@ -28,6 +28,6 @@ void SpellReduce(void)
     if (FindEffect(target, EF_ENLARGED, &found)) {
         RemoveEffect(target, EF_ENLARGED, NULL);
         RecomputeStat(target, AB_STR);
-        PlayerMessage(target, MsgHasBeenReduced, 10, 1);
+        PlayerMessage(target, MsgHasBeenReduced, PANEL_MESSAGE_ROW, 1);
     }
 }

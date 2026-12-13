@@ -39,11 +39,6 @@ extern __far char EmptyChoiceTitle[];   /* $2ED06 "" */
 
 #define FIRST_BIG_PIC   0xf0            /* pictures from here on fill the view */
 
-/* the text box of the scripts: columns 1-38, rows 17-22 */
-#define ECL_BOX_LEFT    1
-#define ECL_BOX_TOP     17
-#define ECL_BOX_BOTTOM  22
-
 /* data without a name before (names given for this module) */
 extern uint8_t EventPicShown;           /* $772B9 an event picture is shown */
 
@@ -167,12 +162,12 @@ void EclPrint(void)
     if (EclOperandType[1] < OPERAND_STRING)
         strcpy(EclStringBuffer, WordToText(EclEvalOperand(1)));
     if (EclOpcode == OP_PRINT_CLEAR) {
-        PrintTextBox(ECL_BOX_LEFT, ECL_BOX_TOP, BOX_RIGHT, ECL_BOX_BOTTOM, colour, 0, 0,
+        PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM, colour, 0, 0,
                      EclStringBuffer);
     } else {
-        TextRow = ECL_BOX_TOP;
-        TextColumn = ECL_BOX_LEFT;
-        PrintTextBox(ECL_BOX_LEFT, ECL_BOX_TOP, BOX_RIGHT, ECL_BOX_BOTTOM, colour, 0, 1,
+        TextRow = TEXT_BOX_TOP;
+        TextColumn = TEXT_BOX_LEFT;
+        PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM, colour, 0, 1,
                      EclStringBuffer);
     }
     CombatJustEnded = 0;
@@ -374,9 +369,10 @@ void EclVerticalMenu(void)
     EclReadOperands(count);
     MenuAlloc(count, &line);
     first = line;
-    TextColumn = ECL_BOX_LEFT;
-    TextRow = ECL_BOX_TOP;
-    PrintTextBox(ECL_BOX_LEFT, ECL_BOX_TOP, BOX_RIGHT, ECL_BOX_BOTTOM, COLOUR_NORMAL, 0, 1, text);
+    TextColumn = TEXT_BOX_LEFT;
+    TextRow = TEXT_BOX_TOP;
+    PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM,
+                 COLOUR_NORMAL, 0, 1, text);
     for (; line != NULL; line = line->next) {
         var_type = EclOperandType[1];
         strcpy(line->text, EclStrings[i]);
@@ -385,12 +381,12 @@ void EclVerticalMenu(void)
     }
     line = first;
     choice = 0;
-    EclListMenu(EmptyMenuTitle, EmptyMenuTitle2, ECL_BOX_LEFT, TextRow + 1,
-                BOX_RIGHT, ECL_BOX_BOTTOM, line, 0, &first_shown, &choice,
+    EclListMenu(EmptyMenuTitle, EmptyMenuTitle2, TEXT_BOX_LEFT, TextRow + 1,
+                BOX_RIGHT, TEXT_BOX_BOTTOM, line, 0, &first_shown, &choice,
                 &first);
     EclWriteVar(target, choice, var_type);
     MenuFree(&line);
-    ClearTextArea(ECL_BOX_LEFT, ECL_BOX_TOP, BOX_RIGHT, ECL_BOX_BOTTOM);
+    ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
 }
 
 /*
@@ -406,7 +402,7 @@ void EclHorizontalMenu(int16_t show_prompt)
     char choices[81];
 
     if ((uint8_t)show_prompt)
-        PrintTextBox(ECL_BOX_LEFT, ECL_BOX_TOP, BOX_RIGHT, ECL_BOX_BOTTOM, COLOUR_NORMAL, 0, 0,
+        PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM, COLOUR_NORMAL, 0, 0,
                      MsgWhatDoYouDo);
     MenuSelection = 1;
     strcpy(choices, EmptyChoices);

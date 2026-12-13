@@ -4,6 +4,10 @@
 #ifndef POD_EXPLORE_MENU_H
 #define POD_EXPLORE_MENU_H
 
+/* entries of the exploring menu (the answer of ExploreMenu) */
+enum { EXPLORE_MOVE, EXPLORE_AREA, EXPLORE_CAST, EXPLORE_VIEW, EXPLORE_ENCAMP,
+       EXPLORE_SEARCH, EXPLORE_LOOK };
+
 void ExploreMenuStub(void);
 void MoveForward(void);
 void WalkForward(void);
