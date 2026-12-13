@@ -74,13 +74,13 @@ void RollAbilityScores(Player *pl)
     int8_t any;
     char levels[41];
 
-    for (cls = 0; cls <= 6; cls++) {
+    for (cls = 0; cls <= CL_THIEF; cls++) {
         if (CurrentPlayer->level[cls] != 0)
             CurrentPlayer->level[cls] = 1;
     }
 
     pl->exc_strength = 0;
-    for (ab = 0; ab <= 5; ab++) {
+    for (ab = 0; ab <= AB_CHA; ab++) {
         pl->ability[ab].current = 0;
         for (roll_no = 1; roll_no <= 6; roll_no++) {
             roll = (uint8_t)(RollDice(3, 6) + 1);
@@ -123,13 +123,13 @@ void RollAbilityScores(Player *pl)
     /* spells: a pure cleric knows all the first level spells */
     classes = 0;
     SetMem(pl->spells_per_level, SPELLS_PER_LEVEL, 0);
-    for (cls = 0; cls <= 6; cls++) {
+    for (cls = 0; cls <= CL_THIEF; cls++) {
         if (pl->level[cls] == 0)
             continue;
         if (cls == CL_CLERIC) {
             pl->spells_per_level[SLOTS(SPELLS_CLERIC, 1)] = 2;
             ComputeClericSpells(pl);
-            for (LoopCounter = 1; LoopCounter <= 0x7e; LoopCounter++) {
+            for (LoopCounter = 1; LoopCounter <= LAST_SPELL_ID; LoopCounter++) {
                 if (pl->char_class == CC_CLERIC && SpellTable[LoopCounter].spell_level == 1)
                     LEARN_SPELL(pl, LoopCounter);
             }
@@ -160,7 +160,7 @@ void RollAbilityScores(Player *pl)
     /* the levels, as "1/1/2 " */
     any = 0;
     levels[0] = '\0';
-    for (cls = 0; cls <= 6; cls++) {
+    for (cls = 0; cls <= CL_THIEF; cls++) {
         if (CurrentPlayer->level[cls] != 0 ||
             ((uint8_t)DualClassLevel(CurrentPlayer) > CurrentPlayer->level_former[cls] &&
              CurrentPlayer->level_former[cls] != 0)) {
@@ -172,7 +172,7 @@ void RollAbilityScores(Player *pl)
         }
     }
     StrCat(levels, LevelsEndText);
-    PrintAt(7, 7, 15, 0, levels);
+    PrintAt(7, 7, COLOUR_WHITE, 0, levels);
     ShowCombatStats();
     ShowMoney();
 }
@@ -238,7 +238,7 @@ int8_t RollStartingAge(Player *pl)
     if (RollScoresChoice == ROLL_EXIT)
         return 0;
     ShowCharacterSheet();
-    for (ab = 0; ab <= 5; ab++)
+    for (ab = 0; ab <= AB_CHA; ab++)
         pl->ability[ab].base = pl->ability[ab].current;
     pl->exc_strength_base = pl->exc_strength;
     return 1;
@@ -262,7 +262,7 @@ void InitNewCharacterClass(void)
         ComputeThiefSkills(NewCharacter);
     NewCharacter->weapon_mask = 0;
     NewCharacter->thac0_base = 0;
-    for (cls = 0; cls <= 6; cls++) {
+    for (cls = 0; cls <= CL_THIEF; cls++) {
         if (NewCharacter->level[cls] == 0)
             continue;
         thac0 = ClassThac0Table[cls].level[NewCharacter->level[cls]];

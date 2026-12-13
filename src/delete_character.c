@@ -55,7 +55,7 @@ void DeleteCharacterMenu(void)
         struct TextLine *names; /* the list shown */
     } v;
 
-    ClearTextArea(1, 1, 0x26, 0x16);
+    ClearTextArea(1, 1, BOX_RIGHT, 0x16);
     CharacterSource = 1;
     ListCharacterFiles(&v.names, &v.files, 1);
     if (v.names == NULL)
@@ -70,7 +70,7 @@ void DeleteCharacterMenu(void)
     do {
         v.redraw = 1;
         MenuInitEntries(1);
-        choice = ListMenu(DeleteTitleText, DeleteMenuText, 1, 2, 0x26, 0x16,
+        choice = ListMenu(DeleteTitleText, DeleteMenuText, 1, 2, BOX_RIGHT, 0x16,
                           v.names, 1, 0,
                           &v.redraw, &v.selected, &v.line);
         if (SpecialChoiceFlag && choice == KEY_ESC)

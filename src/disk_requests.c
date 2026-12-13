@@ -99,7 +99,7 @@ void ShowDiskRequest(int16_t show, int16_t disk, char *format)
     ClearStatusLine();
     if ((uint8_t)show) {
         FormatTo(text, format, (int16_t)disk_number((int8_t)disk));
-        PrintAt(0, 0x18, 10, 6, text);
+        PrintAt(0, STATUS_ROW, COLOUR_NORMAL, 6, text);
     }
     UpdateScreen();
 }
@@ -114,7 +114,7 @@ void InsertDiskMessage(int16_t unused, int16_t disk, char *format)
 {
     int8_t number = disk_number((int8_t)disk);
 
-    SetMessageColour(15);
+    SetMessageColour(COLOUR_WHITE);
     PrintMessageNoWait(format, (int16_t)number);
 }
 
@@ -124,8 +124,8 @@ void InsertDiskMessage(int16_t unused, int16_t disk, char *format)
  */
 void PrintTitleCredits(void)
 {
-    PrintAt(0x0b, 5, 10, 0, TitleText);
-    PrintAt(4, 6, 10, 0, CreditsText);
+    PrintAt(0x0b, 5, COLOUR_NORMAL, 0, TitleText);
+    PrintAt(4, 6, COLOUR_NORMAL, 0, CreditsText);
 }
 
 /*
@@ -168,14 +168,14 @@ void CheckSaveDisk(void)
 
     SetDrawMode(1);
     DrawPlainFrame();
-    PrintAt(6, 4, 15, 0, MsgWriteProtect1);
-    PrintAt(6, 6, 15, 0, MsgWriteProtect2);
-    PrintAt(6, 8, 15, 0, MsgWriteProtect3);
-    PrintAt(6, 10, 15, 0, MsgWriteProtect4);
-    PrintAt(6, 12, 15, 0, MsgWriteProtect5);
-    PrintAt(6, 14, 15, 0, MsgWriteProtect6);
-    PrintAt(6, 16, 15, 0, MsgWriteProtect7);
-    PrintAt(6, 18, 15, 0, MsgWriteProtect8);
+    PrintAt(6, 4, COLOUR_WHITE, 0, MsgWriteProtect1);
+    PrintAt(6, 6, COLOUR_WHITE, 0, MsgWriteProtect2);
+    PrintAt(6, 8, COLOUR_WHITE, 0, MsgWriteProtect3);
+    PrintAt(6, 10, COLOUR_WHITE, 0, MsgWriteProtect4);
+    PrintAt(6, 12, COLOUR_WHITE, 0, MsgWriteProtect5);
+    PrintAt(6, 14, COLOUR_WHITE, 0, MsgWriteProtect6);
+    PrintAt(6, 16, COLOUR_WHITE, 0, MsgWriteProtect7);
+    PrintAt(6, 18, COLOUR_WHITE, 0, MsgWriteProtect8);
     SetDrawMode(0);
     UpdateScreen();
     key = ((ChooseMenu8Fn)ChooseMenu)(MsgContinueAnyway, MenuYesNo,

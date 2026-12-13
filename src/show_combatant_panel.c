@@ -9,6 +9,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char MsgAcSpace[];          /* $29068 after the armour class */
@@ -85,12 +86,12 @@ void ShowCombatantPanel(struct Player *pl)
     PrintAt(PANEL_LEFT, row + 1, COLOUR_NORMAL, 0, MsgPanelAc);
     PrintArmorClass(pl, 0x1a, row + 1);
     TextRow = row + 1;
-    weapon = pl->readied[0];
+    weapon = pl->readied[RD_WEAPON];
     if (weapon != NULL) {
         row += 2;
         PrintItemName((int16_t)((uint32_t)pl >> 16), (int16_t)(uint32_t)pl, weapon, 0, 0, 0, 0);
         PrintTextBox(PANEL_LEFT, row + 1, BOX_RIGHT, row + 3, COLOUR_NORMAL, 0, 1,
-                     pl->readied[0]->name);
+                     pl->readied[RD_WEAPON]->name);
     }
     row = TextRow + 1;
     if (!pl->active)

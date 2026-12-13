@@ -247,14 +247,14 @@ void PrintRestTime(int16_t edited)
 
     f.frame_pointer = __builtin_getreg(REG_A5);
     for (u = 0; u < TU_COUNT; u++)
-        f.color[u] = 10;
-    f.color[(int8_t)edited] = 15;
-    PrintAt(1, 0x11, 10, 0, MsgRestTime);
+        f.color[u] = COLOUR_NORMAL;
+    f.color[(int8_t)edited] = COLOUR_WHITE;
+    PrintAt(1, 0x11, COLOUR_NORMAL, 0, MsgRestTime);
     column = 11;
     for (u = TU_DAYS; u >= TU_HOURS; u--) {
         TwoDigits(RestTimeField.unit[u], f.text);
         PrintAt(column + 1, 0x11, f.color[u], 0, f.text);
-        PrintAt(column + 3, 0x11, 10, 0, TextColon);
+        PrintAt(column + 3, 0x11, COLOUR_NORMAL, 0, TextColon);
         column += 3;
     }
     minutes = RestTimeField.unit[TU_TENS] * 10 + RestTimeField.unit[TU_MINUTES];

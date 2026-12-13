@@ -95,7 +95,7 @@ void BerserkEffect(struct Player *pl, struct Effect *ef, int16_t removing)
             pl->control = 0;
             pl->auto_control = 0;
         }
-        pl->combat_side = 0;
+        pl->combat_side = SIDE_PARTY;
         return;
     }
 

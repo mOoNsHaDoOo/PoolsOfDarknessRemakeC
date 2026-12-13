@@ -32,7 +32,7 @@ void SpellRaiseDead(void)
     Player *target = FirstSpellTarget;
 
     if ((target->status == STATUS_DEAD || target->status == STATUS_ANIMATED) &&
-        target->ability[AB_CON].base != 0 && target->race != 0) {
+        target->ability[AB_CON].base != 0 && target->race != RACE_ELF) {
         EffectAddSuppressed = 1;
         RemoveEffect(target, EF_POISONED, NULL);
         EffectAddSuppressed = 0;

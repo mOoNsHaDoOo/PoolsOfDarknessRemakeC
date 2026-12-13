@@ -151,15 +151,15 @@ void CampMenu(uint8_t *done)
     strcpy(CampPicFileName, LoadedPicFileName);
     SavedPicIndex = LoadedPicId;
     RedrawScreen();
-    ClearTextArea(1, 0x11, 0x26, 0x16);
-    PrintAt(1, 0x12, 10, 0, TextCampTitle);
+    ClearTextArea(1, 0x11, BOX_RIGHT, 0x16);
+    PrintAt(1, 0x12, COLOUR_NORMAL, 0, TextCampTitle);
     CancelPartyPendingScribes();
     *done = 0;
-    choice = 0xff;
+    choice = NO_CHOICE;
     highlight = 1;
 
     while (!*done && choice != CAMP_EXIT) {
-        SetMem(MenuEntries, 0x28, 0xff);
+        SetMem(MenuEntries, sizeof(MenuEntries), 0xff);
         count = 0;
         for (LoopCounter = 0; LoopCounter <= CAMP_EXIT; LoopCounter++) {
             if ((LoopCounter == CAMP_REST || LoopCounter == CAMP_FIX) &&

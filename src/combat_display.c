@@ -77,7 +77,7 @@ int8_t ComputeMovement(struct Player *pl)
     if (FindEffect(pl, EF_WEARING_MAGICAL_BOOTS, &found))
         pl->movement *= 2;
     MovementRate = pl->movement;
-    if (pl->combat_side == 0) {
+    if (pl->combat_side == SIDE_PARTY) {
         if (MovementRate + GameVars->party_movement_bonus < 1)
             MovementRate = 1;
         else
@@ -480,7 +480,7 @@ void GiveItemCopy(struct Player *pl, struct Item *it)
 void ShowStatus(char *text)
 {
     ClearStatusLine();
-    PrintAt(0, 0x18, COLOUR_NORMAL, 6, FmtStatus, text);
+    PrintAt(0, STATUS_ROW, COLOUR_NORMAL, 6, FmtStatus, text);
     WaitGameSpeed();
     ClearStatusLine();
 }
@@ -535,7 +535,7 @@ void PrintPlayerName(struct Player *pl, int16_t column, int16_t row, int16_t pos
 
     if (!pl->active)
         colour = 4;
-    else if (pl->combat_side == 1 && GameMode == GM_COMBAT)
+    else if (pl->combat_side == SIDE_MONSTERS && GameMode == GM_COMBAT)
         colour = 9;
     else if (pl->can_advance_level)
         colour = 13;
@@ -554,7 +554,7 @@ void PrintPlayerName(struct Player *pl, int16_t column, int16_t row, int16_t pos
  */
 void CopyMissileFrame(int16_t column, int16_t row, int16_t slot, int16_t mirror)
 {
-    CopyGlibEntry(CombatIconPic, (uint8_t)column + (uint8_t)row * 0x25, 0,
+    CopyGlibEntry(CombatIconPic, (uint8_t)column + (uint8_t)row * ICON_SLOTS, 0,
                   CombatIconPic, (uint8_t)slot + MISSILE_FRAME);
     if ((int8_t)mirror)
         MirrorPictureFrame(CombatIconPic, (uint8_t)slot + MISSILE_FRAME);
@@ -579,7 +579,7 @@ void LoadMissileFrames(int16_t column)
  */
 int16_t MissileCellToRow(int16_t third)
 {
-    return third * 4 + 0x1f44;
+    return third * 4 + VIEW_ORIGIN;
 }
 
 /*
@@ -589,7 +589,7 @@ int16_t MissileCellToRow(int16_t third)
  */
 int16_t MissileCellToColumn(int16_t third)
 {
-    return third * 4 + 0x1f44;
+    return third * 4 + VIEW_ORIGIN;
 }
 
 /*
@@ -648,10 +648,10 @@ void AnimateMissile(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, 
     int16_t dx, dy;
     int16_t column, row;
 
-    if (from_x < 0) from_x = 0; else if (from_x > 0x31) from_x = 0x31;
-    if (from_y < 0) from_y = 0; else if (from_y > 0x18) from_y = 0x18;
-    if (to_x < 0) to_x = 0; else if (to_x > 0x31) to_x = 0x31;
-    if (to_y < 0) to_y = 0; else if (to_y > 0x18) to_y = 0x18;
+    if (from_x < 0) from_x = 0; else if (from_x > MAP_WIDTH - 1) from_x = MAP_WIDTH - 1;
+    if (from_y < 0) from_y = 0; else if (from_y > MAP_HEIGHT - 1) from_y = MAP_HEIGHT - 1;
+    if (to_x < 0) to_x = 0; else if (to_x > MAP_WIDTH - 1) to_x = MAP_WIDTH - 1;
+    if (to_y < 0) to_y = 0; else if (to_y > MAP_HEIGHT - 1) to_y = MAP_HEIGHT - 1;
 
     SetMem(dirs, sizeof(dirs), 8);
     SetMem(&line, sizeof(line), 0);
@@ -737,12 +737,12 @@ void AnimateMissile(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, 
             part_x = 0;
             from_x = to_x;
             from_y = to_y;
-            if (to_x + 3 > 0x31)
-                shift_x = to_x - 0x31;
+            if (to_x + 3 > MAP_WIDTH - 1)
+                shift_x = to_x - (MAP_WIDTH - 1);
             else if (to_x < 3)
                 shift_x = 3 - to_x;
-            if (to_y + 3 > 0x18)
-                shift_y = to_y - 0x18;
+            if (to_y + 3 > MAP_HEIGHT - 1)
+                shift_y = to_y - (MAP_HEIGHT - 1);
             else if (to_y < 3)
                 shift_y = 3 - to_y;
             centre_x = to_x + shift_x;

@@ -44,7 +44,7 @@ int8_t HumanFormerClass(struct Player *pl)
 
     if (pl->race != RACE_HUMAN)
         return NO_CLASS;
-    for (cls = 0; cls < 6 && pl->level_former[cls] == 0; cls++)
+    for (cls = 0; cls < CL_THIEF && pl->level_former[cls] == 0; cls++)
         ;
     return (int8_t)(pl->level_former[cls] != 0 ? cls : NO_CLASS);
 }
@@ -59,7 +59,7 @@ int8_t HumanCurrentClass(struct Player *pl)
 
     if (pl->race != RACE_HUMAN)
         return NO_CLASS;
-    for (cls = 0; cls < 6 && pl->level[cls] == 0; cls++)
+    for (cls = 0; cls < CL_THIEF && pl->level[cls] == 0; cls++)
         ;
     return (int8_t)(pl->level[cls] != 0 ? cls : NO_CLASS);
 }
@@ -74,7 +74,7 @@ int8_t DualClassLevel(struct Player *pl)
 
     if (pl->race != RACE_HUMAN)
         return 0;
-    for (cls = 0; cls < 6 && pl->level[cls] == 0; cls++)
+    for (cls = 0; cls < CL_THIEF && pl->level[cls] == 0; cls++)
         ;
     return (int8_t)pl->level[cls];
 }
@@ -129,7 +129,7 @@ int32_t ExperienceForLevel(struct Player *pl, int16_t level, int16_t cls)
 {
     uint8_t lvl = (uint8_t)level;
     int8_t c = (int8_t)cls;
-    int32_t needed = 0x7fffffff;
+    int32_t needed = INT32_MAX;
 
     if (lvl <= MAX_LEVEL) {
         if (lvl < MAX_TABLE_LEVEL)
@@ -302,10 +302,10 @@ void TrainCharacter(void)
 
     if (!IsModifyingNewCharacter()) {
         /* "<name> will become: a level N <class> and a level ..." */
-        ClearTextArea(1, 1, 38, 22);
+        ClearTextArea(1, 1, BOX_RIGHT, 22);
         row = 4;
         PrintPlayerName(CurrentPlayer, 4, row, 0);
-        PrintAt(StrLength(CurrentPlayer->name) + 4, row, 10, 0, MsgWillBecome);
+        PrintAt(StrLength(CurrentPlayer->name) + 4, row, COLOUR_NORMAL, 0, MsgWillBecome);
         for (cls = 0; cls < CLASS_COUNT; cls++) {
             if (CurrentPlayer->level[cls] == 0 || !(ClassMasks[cls] & train_mask))
                 continue;
@@ -318,7 +318,7 @@ void TrainCharacter(void)
                 text = FormatText(FmtNextNewLevel,
                                           ByteToText(CurrentPlayer->level[cls] + 1),
                                           ClassNames[cls]);
-            PrintAt(6, row, 10, 0, text);
+            PrintAt(6, row, COLOUR_NORMAL, 0, text);
         }
         /* the original also pushes a word 1 the function does not read */
         if (!AskYesNo(MsgWishToTrain))

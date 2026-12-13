@@ -24,7 +24,7 @@ extern __far char MarkUnchanged[];      /* $3149C " " */
 void PrintAbilityScore(int16_t ability, int16_t highlight)
 {
     int8_t ab = (int8_t)ability;
-    uint8_t colour = (uint8_t)highlight ? 15 : 10;
+    uint8_t colour = (uint8_t)highlight ? COLOUR_WHITE : COLOUR_NORMAL;
     uint8_t column = 5;
     struct AbilityScore *score;
     struct Player *pl;

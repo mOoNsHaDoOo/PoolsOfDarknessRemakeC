@@ -111,7 +111,7 @@ int8_t BandageDying(int16_t bandage)
     int8_t dying = 0;
 
     for (pl = PartyList; pl != NULL; pl = pl->next) {
-        if (pl->turn->not_party || pl->combat_side != 0 || pl->status != STATUS_DYING)
+        if (pl->turn->not_party || pl->combat_side != SIDE_PARTY || pl->status != STATUS_DYING)
             continue;
         dying = 1;
         if ((int8_t)bandage) {

@@ -7,6 +7,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern int8_t  AttacksLeft;  /* $76ADC attacks left to the attacker this round */
 extern __far char MsgAvoidsIt[];        /* $24C80 */
@@ -29,7 +30,7 @@ void EffectBlockSpellsBelow8(struct Player *pl, struct Effect *ef, int16_t remov
  */
 void AvoidMissile(struct Player *pl, int16_t chance)
 {
-    if (CurrentPlayer->readied[0] == NULL)
+    if (CurrentPlayer->readied[RD_WEAPON] == NULL)
         return;
     if ((uint8_t)CombatantDistance(CurrentPlayer, pl) <= 1)
         return;

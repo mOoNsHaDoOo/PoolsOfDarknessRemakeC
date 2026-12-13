@@ -19,9 +19,6 @@ extern __far char MsgIsTerrified[];     /* $25C8A */
  * has missed already */
 #define DISPLACEMENT_USED   0x10
 
-
-#define EF_TERRIFIED        0x78
-
 /* the bonus to the saving throws given by constitution 4..20: +1 for 4-6,
  * +2 for 7-10, +3 for 11-13, +4 for 14-17, +5 for 18-20.  For any other
  * value the original adds whatever its register D2 holds: the value the
@@ -179,7 +176,7 @@ void EffectTerrifyAura(struct Player *pl, struct Effect *ef, int16_t removing)
 
     AreaSpell = 1;
     for (member = PartyList; member != NULL; member = member->next) {
-        if (member->combat_side == pl->combat_side || member->status != 0)
+        if (member->combat_side == pl->combat_side || member->status != STATUS_OKAY)
             continue;
         if (!SavingThrow(member, SAVE_VS_PETRIFY, -4) &&
             !FindEffect(member, EF_TERRIFIED, &found))

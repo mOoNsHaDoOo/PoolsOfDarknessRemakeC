@@ -67,5 +67,5 @@ void EffectChangingWeaponPlus4(struct Player *pl, struct Effect *ef, int16_t rem
         strcpy(text, FormatText(FmtWeapon6, TextSpear, TextPlus4));
         break;
     }
-    PrintTextBox(0x17, 7, 0x26, 9, 10, 0, 1, text);
+    PrintTextBox(0x17, 7, BOX_RIGHT, 9, COLOUR_NORMAL, 0, 1, text);
 }

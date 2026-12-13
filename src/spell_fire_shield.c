@@ -8,8 +8,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define EF_FIRE_SHIELD_70    0x70   /* effect $70, added with both shields */
-
 extern char *FireShieldTitle;           /* $7348A title of the choice */
 extern char *FireShieldMenuText;        /* $734FE entries: hot, cold */
 extern __far char MsgHotShield[];       /* $42AFC */

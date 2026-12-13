@@ -45,9 +45,9 @@ void TrimMemorizedSpells(struct Player *pl)
         spell = pl->memorized[i] & SPELL_ID_MASK;
         cls = SpellTable[spell].spell_class;
         lvl = SpellTable[spell].spell_level;
-        if (counts[cls * 9 + lvl - 1] < pl->spells_per_level[cls * 9 + lvl - 1])
-            counts[cls * 9 + lvl - 1]++;
-        else if (pl->spells_per_level[cls * 9 + lvl - 1] == 0 || !ExtraMageSpells ||
+        if (counts[SLOTS(cls, lvl)] < pl->spells_per_level[SLOTS(cls, lvl)])
+            counts[SLOTS(cls, lvl)]++;
+        else if (pl->spells_per_level[SLOTS(cls, lvl)] == 0 || !ExtraMageSpells ||
                  cls != SPELLS_MAGE)
             pl->memorized[i] = 0;
         else
@@ -60,8 +60,8 @@ void TrimMemorizedSpells(struct Player *pl)
         spell = pl->memorized[i] & SPELL_ID_MASK;
         cls = SpellTable[spell].spell_class;
         lvl = SpellTable[spell].spell_level;
-        if (counts[cls * 9 + lvl - 1] < pl->spells_per_level[cls * 9 + lvl - 1])
-            counts[cls * 9 + lvl - 1]++;
+        if (counts[SLOTS(cls, lvl)] < pl->spells_per_level[SLOTS(cls, lvl)])
+            counts[SLOTS(cls, lvl)]++;
         else
             pl->memorized[i] = 0;
     }

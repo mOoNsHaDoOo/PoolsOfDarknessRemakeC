@@ -8,6 +8,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_keys.h"
 
 extern uint8_t  GameStarted;  /* $7791D a real game (not the demo) was started */
 extern uint8_t  SkipLoadMenu;  /* $77923 skip the load menu (never set) */
@@ -133,7 +134,7 @@ void GameMain(int16_t argc, char **argv)
             MenuInitEntries(2);
             choice = ChooseMenu(EmptyTextPtr, TitleMenuText, 0, 0);
             MenuTimeout = 0;
-            MenuTimeoutKey = 0x1b;
+            MenuTimeoutKey = KEY_ESC;
             DemoMode = (choice == TITLE_DEMO);
         }
     }

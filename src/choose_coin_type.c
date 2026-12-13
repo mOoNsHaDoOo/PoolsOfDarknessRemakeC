@@ -101,7 +101,7 @@ void ChooseCoinType(int16_t from_sheet)
             } else {
                 strcpy(prompt, FormatText(FmtDrop, prompt));
             }
-            amount = InputAmount((uint32_t)COINS(CurrentPlayer, coin), prompt, 10);
+            amount = InputAmount((uint32_t)COINS(CurrentPlayer, coin), prompt, COLOUR_NORMAL);
             DropMoney(CurrentPlayer, (uint32_t)amount, coin);
             done = 1;
             for (n = 0; n < COIN_KINDS; n++) {

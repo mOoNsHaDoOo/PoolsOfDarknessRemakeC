@@ -169,7 +169,7 @@ void RecomputeStat(Player *pl, int16_t stat)
     for (; item != NULL; item = item->next) {
         if (item->spell_slot[3] <= EFFECT_PASSIVE || !item->readied)
             continue;
-        kind = item->spell_slot[3] & 0x7f;
+        kind = item->spell_slot[3] & EFFECT_MASK;
         if (st != AB_STR)
             continue;
         switch (kind) {
@@ -231,7 +231,7 @@ void RecomputeStat(Player *pl, int16_t stat)
         classes = 0;
         old_max = pl->hp_max;
         pl->hp_max = pl->hp_base;
-        for (cls = 0; cls <= 6; cls++) {
+        for (cls = 0; cls <= CL_THIEF; cls++) {
             lv = pl->level_former[cls];
             if (lv > 0)
                 AddConHitPointBonus(cls, lv, &f.con_bonus, &f.value);

@@ -49,7 +49,7 @@ int8_t ForceFlee(struct Player *mon)
     MoraleValue = EnemyStrength;
     TriggerEvent(EVENT_MORALE, &mon);
     if (100 - (int16_t)GameVars->monster_morale <= (int16_t)MoraleValue &&
-        MoraleValue != 0 && mon->combat_side != 0)
+        MoraleValue != 0 && mon->combat_side != SIDE_PARTY)
         return result;
 
     side_movement = SideMaxMovement(mon);

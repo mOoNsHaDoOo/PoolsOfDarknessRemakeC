@@ -64,15 +64,15 @@ void ShowCharacterSheet(void)
     SheetPlayer = CurrentPlayer;
     DrawCharacterFrame();
     PrintPlayerName(SheetPlayer, 1, 1, 0);
-    PrintAt(20, 1, 15, 0, LabelStatus);
-    PrintAt(27, 1, 10, 0, StatusNames[(int8_t)SheetPlayer->status]);
+    PrintAt(20, 1, COLOUR_WHITE, 0, LabelStatus);
+    PrintAt(27, 1, COLOUR_NORMAL, 0, StatusNames[(int8_t)SheetPlayer->status]);
     strcpy(text, SexNames[(int8_t)SheetPlayer->sex]);
-    PrintAt(1, 3, 15, 0, text);
-    PrintAt(8, 3, 15, 0, FormatText(FmtYears, SheetPlayer->age));
+    PrintAt(1, 3, COLOUR_WHITE, 0, text);
+    PrintAt(8, 3, COLOUR_WHITE, 0, FormatText(FmtYears, SheetPlayer->age));
     strcpy(text, AlignmentNames[(int8_t)SheetPlayer->alignment]);
-    PrintAt(1, 4, 15, 0, text);
+    PrintAt(1, 4, COLOUR_WHITE, 0, text);
     strcpy(text, RaceNames[(int8_t)SheetPlayer->race]);
-    PrintAt(20, 4, 15, 0, text);
+    PrintAt(20, 4, COLOUR_WHITE, 0, text);
 
     /* class */
     strcpy(text, ClassNames[(int8_t)SheetPlayer->char_class]);
@@ -87,10 +87,10 @@ void ShowCharacterSheet(void)
             }
         }
     }
-    PrintAt(1, 5, 15, 0, text);
+    PrintAt(1, 5, COLOUR_WHITE, 0, text);
 
     /* levels */
-    PrintAt(1, 7, 15, 0, LabelLevel);
+    PrintAt(1, 7, COLOUR_WHITE, 0, LabelLevel);
     strcpy(text, EmptyLevels);
     if (dual_class) {
         for (cls = 0; cls < CLASS_COUNT; cls++) {
@@ -121,22 +121,22 @@ void ShowCharacterSheet(void)
             separator = 1;
         }
     }
-    PrintAt(7, 7, 15, 0, text);
+    PrintAt(7, 7, COLOUR_WHITE, 0, text);
 
     /* experience, centred in columns 20-39 */
-    PrintAt(24, 6, 15, 0, LabelExperience);
+    PrintAt(24, 6, COLOUR_WHITE, 0, LabelExperience);
     strcpy(text, LongToText(SheetPlayer->experience));
-    PrintAt((20 - StrLength(text)) / 2 + 20, 7, 10, 0, text);
+    PrintAt((20 - StrLength(text)) / 2 + 20, 7, COLOUR_NORMAL, 0, text);
 
     for (ability = AB_STR; ability <= AB_CHA; ability++) {
         strcpy(text, ability_label(ability));
-        PrintAt(1, ability + 9, 10, 0, text);
+        PrintAt(1, ability + 9, COLOUR_NORMAL, 0, text);
         PrintAbilityScore(ability, 0);
     }
     ShowMoney();
     ShowCombatStats();
-    if (SheetPlayer->readied[0] != NULL)
-        PrintItemName(OWNER_WORDS(SheetPlayer), SheetPlayer->readied[0], 1, 21, 0, 1);
-    if (SheetPlayer->readied[2] != NULL)
-        PrintItemName(OWNER_WORDS(SheetPlayer), SheetPlayer->readied[2], 1, 22, 0, 1);
+    if (SheetPlayer->readied[RD_WEAPON] != NULL)
+        PrintItemName(OWNER_WORDS(SheetPlayer), SheetPlayer->readied[RD_WEAPON], 1, 21, 0, 1);
+    if (SheetPlayer->readied[RD_ARMOR] != NULL)
+        PrintItemName(OWNER_WORDS(SheetPlayer), SheetPlayer->readied[RD_ARMOR], 1, 22, 0, 1);
 }

@@ -49,7 +49,7 @@ void ChooseCharacter(char *prompt, int16_t allow_none, int16_t mode, struct Play
     saved_flag = PartyListKeys;
     PlayerChoiceMode = (uint8_t)mode;
     ChoiceStartPlayer = CurrentPlayer;
-    choice = 0xff;
+    choice = NO_CHOICE;
     saved_text_flag = MenuHasKeys;
     MenuHasKeys = 0;
     while (choice >= 2 && choice != KEY_ESC) {

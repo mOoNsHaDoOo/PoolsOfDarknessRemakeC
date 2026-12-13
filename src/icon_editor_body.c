@@ -64,7 +64,7 @@ void BodyGridClick(int16_t gadget, int16_t x, int16_t y)
         LoadCharacterIcon(1);
         DrawCombatIcon(BodyGridCol, BodyGridRow, 0, 0, ICON_EDITED);
     } else if (Abs(x - IconGridClickX) < 5 && Abs(y - IconGridClickY) < 5 && IsDoubleClick()) {
-        GadgetMessage(gadget, 0x14);
+        GadgetMessage(gadget, GMSG_SET_FLAG + 4);
     }
     IconGridClickX = x;
     IconGridClickY = y;
@@ -81,7 +81,7 @@ void BodyGridClick(int16_t gadget, int16_t x, int16_t y)
 void DrawBodyChoices(void)
 {
     DrawOnFrontScreen(0);
-    ClearTextArea(1, 1, 0x26, 0x16);
+    ClearTextArea(1, 1, BOX_RIGHT, 0x16);
     DrawCombatFrame();
     UpdateScreen();
     for (LoopCounter = 0; LoopCounter < BODY_COUNT; LoopCounter++) {
@@ -120,10 +120,10 @@ void ChooseIconBody(void)
                     G_CALLBACK, BodyGridClick,
                 G_AREA, 0x1f74, G_CENTRE, 0x0c, 0x30,
                     G_CALLBACK, BodyGridClick,
-                G_BUTTON, 0x1f9e, G_CENTRE, BodyDoneText,
+                G_BUTTON, BUTTON_X, G_CENTRE, BodyDoneText,
                     G_SET_FLAG(4), G_HOTKEY, 'D', G_HEIGHT, 4,
                     G_CALLBACK, IconBodyDoneClick, G_SET_FLAG(5),
-                G_BUTTON, 0x1f9e, 0x1f58, BodyExitText,
+                G_BUTTON, BUTTON_X, 0x1f58, BodyExitText,
                     G_SET_FLAG(4), G_HOTKEY, 'E', G_HOTKEY2, '#', G_HEIGHT, 4,
                     G_CALLBACK, CancelIconBodyPick, G_SET_FLAG(5),
                 0);

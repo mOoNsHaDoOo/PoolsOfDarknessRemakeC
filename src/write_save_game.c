@@ -81,7 +81,7 @@ void ChooseSaveSlot(void)
     if (!RequestSaveDisk())
         return;
     ClearStatusLine();
-    PrintAt(0, 0x18, 10, 0, MsgSaving);
+    PrintAt(0, STATUS_ROW, COLOUR_NORMAL, 0, MsgSaving);
     FormatTo(path, FmtSaveSlotName, SaveNameBase2, (int16_t)slot);
     SetFileExtension(path, ExtParty2, 1);
     CharacterSource = SOURCE_SAVE_DISK;

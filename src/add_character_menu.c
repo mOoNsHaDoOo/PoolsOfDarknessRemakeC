@@ -68,7 +68,7 @@ void AddCharacterMenu(void)
         struct TextLine *names; /* the list shown */
     } v;
 
-    ClearTextArea(1, 1, 0x26, 0x16);
+    ClearTextArea(1, 1, BOX_RIGHT, 0x16);
     MenuInitEntries(2);
     choice = ChooseMenu(AskSourceText, SourceMenuText, 0, 0);
     if (SpecialChoiceFlag && choice == KEY_ESC)
@@ -99,7 +99,7 @@ void AddCharacterMenu(void)
         }
         v.redraw = 1;
         MenuInitEntries(1);
-        choice = ListMenu(AddTitleText, AddMenuText, 1, 2, 0x26, 0x16,
+        choice = ListMenu(AddTitleText, AddMenuText, 1, 2, BOX_RIGHT, 0x16,
                           v.names, 1, 0,
                           &v.redraw, &v.selected, &v.line);
         if (SpecialChoiceFlag && choice == KEY_ESC)

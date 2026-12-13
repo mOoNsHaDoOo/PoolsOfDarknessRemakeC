@@ -20,9 +20,9 @@ extern __far char FmtFrameGroup[];       /* $2C37F "%s%d" */
  */
 void LoadFrameLibrary(int16_t disk_char, char *name, int16_t id, int16_t group)
 {
-    char work[158];
+    char work[2 * FILE_NAME_SIZE];
     char *library = work;               /* "name.tlb" */
-    char *group_name = work + 79;       /* "name<id>" */
+    char *group_name = work + FILE_NAME_SIZE;       /* "name<id>" */
 
     FormatTo(library, FmtFrameLibrary, name);
     FormatTo(group_name, FmtFrameGroup, name, id);

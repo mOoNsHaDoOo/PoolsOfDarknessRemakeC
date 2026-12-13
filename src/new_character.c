@@ -18,13 +18,8 @@ extern __far char MsgCharacterName[];   /* $1E6B4 */
 
 #define ICON_SLOT_EDITED 0x0f   /* icon slot used by the editor */
 
-/* permanent effects given at creation (no names in EffectNames) */
-#define EF_ELF_TRAIT         0x5f
-#define EF_HALF_ELF_TRAIT    0x12
-#define EF_DWARF_TRAIT       0x2f
-#define EF_GNOME_TRAIT       0x30
+/* permanent effect given at creation (the others: pod_game.h) */
 #define EF_GNOME_TO_HIT      0x07   /* +1 to hit creatures with creature_flags2 bit 2 */
-#define EF_SHORT_RACE_SAVES  0x61   /* dwarves, gnomes, halflings */
 
 #define START_XP_DOUBLE      750000L  /* multi-class characters start with experience */
 #define START_XP_TRIPLE      500000L
@@ -310,7 +305,7 @@ int8_t AskCharacterName(Player *pl)
     char file_name[16];
 
     for (;;) {
-        strcpy(pl->name, InputTextLine(MsgCharacterName, 10, 0, 15));
+        strcpy(pl->name, InputTextLine(MsgCharacterName, COLOUR_NORMAL, 0, 15));
         strcpy(file_name, pl->name);
         MakeFileName(file_name);
         if (file_name[0] == '\0' && LastInputAccepted())

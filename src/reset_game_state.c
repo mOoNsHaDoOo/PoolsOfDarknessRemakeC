@@ -7,6 +7,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 extern __far char NameItemDat[];        /* $2DDB6 */
 
@@ -24,17 +25,17 @@ extern __far char NameItemDat[];        /* $2DDB6 */
  */
 void ResetGameState(void)
 {
-    SetMem(&GameVars->monster_hit_bonus, 0x400, 0);  /* ECL variables from 1 */
+    SetMem(&GameVars->monster_hit_bonus, GAMEVARS_SAVED, 0);  /* ECL variables from 1 */
     GameVars->difficulty = 3;
     GameVars->dungeon_area = 1;
     GameVars->current_area = 0;
-    VaultSlot = 0x5a;
+    VaultSlot = VAULT_NONE;
     GameVars->print_colour = 11;
     SetMem(&EclCode[ECL_BASE], 0x1e00, 0);
-    SetMem(&PartyX, 6, 0);
+    SetMem(&PartyX, POSITION_SIZE, 0);
     PartyX = 7;
     PartyY = 13;
-    PartyFacing = 2;
+    PartyFacing = DIR_EAST;
     PartyListKeys = 1;
     ClearMem(&CurrentWallSet, 4);   /* and CurrentWallSet2 */
     CombatJustEnded = 1;
@@ -43,7 +44,7 @@ void ResetGameState(void)
     PartyList = NULL;
     CurrentPlayer = NULL;
     PartyRowToRedraw = NULL;
-    EclPC = 0x8000;
+    EclPC = ECL_BASE;
     GameVars->game_speed = 4;
     AreaViewMode = 0;
     GameVars->party_count = 0;
@@ -59,18 +60,18 @@ void ResetGameState(void)
     ReadingRecord = 0;
     LoadedPicFileName[0] = '\0';
     CampPicFileName[0] = '\0';
-    LoadedPicId = 0xff;
+    LoadedPicId = NO_PICTURE;
     SavedPicIndex = 0xff;
     GameSaved = 0;
     Unused77A26 = 0xe8;
     Unused77A27 = 0xdb;
     Unused77A04 = 0;
     TurnIsVisible = 1;
-    BigPicId = 0xff;
+    BigPicId = NO_PICTURE;
     ClearStatusLine();
     MenuSelection = 1;
     GameMode = GM_EXPLORE;
-    PrevGameMode = 0;
+    PrevGameMode = GM_PARTY_MENU;
     EffectHandlersDisabled = 0;
     Unused77A01 = 0;
     UnusedCombatFlag1 = 0;
