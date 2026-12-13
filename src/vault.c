@@ -83,6 +83,7 @@ void FreeVaultItems(void)
 
 /*
  * SetVaultItemCount   [$4da50]
+ * Sets the number of items in the vault.
  */
 void SetVaultItemCount(int16_t count)
 {
@@ -91,6 +92,7 @@ void SetVaultItemCount(int16_t count)
 
 /*
  * VaultItemCount   [$4da58]
+ * The number of items in the vault.
  */
 int16_t VaultItemCount(void)
 {
@@ -346,6 +348,8 @@ void DrawExploreFrame(void)
 
 /*
  * DrawPictureFrame   [$4e05c]
+ * The screen frame with the divider under row 16 (picture above, text
+ * below).
  */
 void DrawPictureFrame(void)
 {
@@ -355,6 +359,8 @@ void DrawPictureFrame(void)
 
 /*
  * DrawMemorizeFrame   [$4e06c]
+ * The frame of DrawPictureFrame with no current picture (its palette is
+ * no longer used).
  */
 void DrawMemorizeFrame(void)
 {
@@ -381,6 +387,7 @@ void DrawCombatFrame(void)
 
 /*
  * DrawTextOnlyFrame   [$4e10a]
+ * The screen frame with the divider under row 2 and no current picture.
  */
 void DrawTextOnlyFrame(void)
 {

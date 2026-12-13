@@ -40,6 +40,8 @@ static struct PodDosListEntry *FirstDosEntry(void)
 
 /*
  * ClosePrinter   [$56aee]
+ * Closes the printer (the handle is not checked) and brings the game
+ * screen back.
  */
 void ClosePrinter(void)
 {
@@ -65,6 +67,7 @@ void PrinterPutChar(int16_t ch)
 
 /*
  * PrinterOk   [$56b2e]
+ * True when the last character reached the printer.
  */
 int16_t PrinterOk(void)
 {

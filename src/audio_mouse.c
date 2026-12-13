@@ -28,6 +28,8 @@ int16_t InputMouseClick(int16_t buttons, int16_t *x, int16_t *y)
 
 /*
  * InputMouseRelease   [$56ed0]
+ * Input layer: GetMouseRelease (1 and where the button was released, else
+ * 0 and the pointer position).
  */
 int8_t InputMouseRelease(int16_t *x, int16_t *y)
 {
@@ -36,6 +38,7 @@ int8_t InputMouseRelease(int16_t *x, int16_t *y)
 
 /*
  * InputMousePos   [$56ee2]
+ * Input layer: the pointer position in *x, *y.
  */
 void InputMousePos(int16_t *x, int16_t *y)
 {
@@ -44,6 +47,7 @@ void InputMousePos(int16_t *x, int16_t *y)
 
 /*
  * InputClickPending   [$56ef2]
+ * Input layer: true when a mouse click has not been taken yet.
  */
 int8_t InputClickPending(void)
 {
@@ -52,6 +56,7 @@ int8_t InputClickPending(void)
 
 /*
  * InputKeyPressed   [$56efa]
+ * Input layer: true when a key is waiting.
  */
 int8_t InputKeyPressed(void)
 {
@@ -60,6 +65,7 @@ int8_t InputKeyPressed(void)
 
 /*
  * InputGetKey   [$56f02]
+ * Input layer: the next key.
  */
 int16_t InputGetKey(void)
 {
@@ -68,6 +74,7 @@ int16_t InputGetKey(void)
 
 /*
  * InputJoyButton   [$56f08]
+ * Input layer: true while the joystick fire button is down.
  */
 int8_t InputJoyButton(void)
 {

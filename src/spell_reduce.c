@@ -12,6 +12,9 @@ extern __far char MsgHasBeenReduced[];  /* $409D4 */
 
 /*
  * SpellReduce   [$40964]
+ * Undoes an enlarge on the first target unless he saves: the effect is
+ * removed and his strength recomputed; a target not enlarged is not
+ * affected.
  */
 void SpellReduce(void)
 {

@@ -15,6 +15,7 @@ extern __far char MsgDispelEvilAffected[]; /* $424BB */
 
 /*
  * SpellCureCriticalWounds   [$42410]
+ * Heals the first target 3d8 + 3 hit points and tells it.
  */
 void SpellCureCriticalWounds(void)
 {

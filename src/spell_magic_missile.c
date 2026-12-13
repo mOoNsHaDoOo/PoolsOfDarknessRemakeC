@@ -27,6 +27,7 @@ void SpellMagicMissile(void)
 
 /*
  * SpellShield   [$40a8a]
+ * Gives the shield effect to the targets.
  */
 void SpellShield(void)
 {

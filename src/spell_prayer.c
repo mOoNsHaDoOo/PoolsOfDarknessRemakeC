@@ -11,6 +11,8 @@ extern __far char MsgIsPraying[];       /* $4186A */
 
 /*
  * SpellPrayer   [$41828]
+ * Gives the prayer effect to the targets with level = the caster's side
+ * * $80 + his level, so that the effect knows which side it helps.
  */
 void SpellPrayer(void)
 {

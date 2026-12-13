@@ -30,6 +30,7 @@ extern __far char PrinterDeviceName[];          /* $56AE8 */
 
 /*
  * AllocBlockShort   [$55b54]
+ * AllocBlock with a word size (sign extended: at most 32767 bytes).
  */
 void *AllocBlockShort(int16_t size)
 {
@@ -57,6 +58,7 @@ void *AllocBlock(int32_t size)
 
 /*
  * FreeAllBlocks   [$55bb0]
+ * Frees every block allocated by AllocBlock (at shutdown).
  */
 void FreeAllBlocks(void)
 {
@@ -71,6 +73,7 @@ void FreeAllBlocks(void)
 
 /*
  * ConsolePrintfPutChar   [$55bde]
+ * Output function of the console printf: one character to the console.
  */
 void ConsolePrintfPutChar(int16_t c)
 {
@@ -88,6 +91,8 @@ void ConsolePrintf(char *fmt, ...)
 
 /*
  * FormatToPutChar   [$55c06]
+ * Output function of FormatTo: stores the character at FormatToPtr and
+ * advances it.
  */
 void FormatToPutChar(int16_t c)
 {
@@ -130,6 +135,7 @@ void DebugPrintf(char *fmt, ...)
 
 /*
  * IsLowerCase   [$55c74]
+ * True for an ASCII lower case letter.
  */
 int8_t IsLowerCase(int16_t c)
 {
@@ -138,6 +144,7 @@ int8_t IsLowerCase(int16_t c)
 
 /*
  * IsUpperCase   [$55c96]
+ * True for an ASCII upper case letter.
  */
 int8_t IsUpperCase(int16_t c)
 {
@@ -146,6 +153,7 @@ int8_t IsUpperCase(int16_t c)
 
 /*
  * IsLetter   [$55cb8]
+ * True for an ASCII letter.
  */
 int16_t IsLetter(int16_t c)
 {
@@ -154,6 +162,7 @@ int16_t IsLetter(int16_t c)
 
 /*
  * IsDigitChar   [$55ce2]
+ * True for a decimal digit.
  */
 int8_t IsDigitChar(int16_t c)
 {
@@ -162,6 +171,7 @@ int8_t IsDigitChar(int16_t c)
 
 /*
  * ToUpperCase   [$55d04]
+ * The upper case of an ASCII letter; other characters unchanged.
  */
 int16_t ToUpperCase(int16_t c)
 {
@@ -172,6 +182,7 @@ int16_t ToUpperCase(int16_t c)
 
 /*
  * ToLowerCase   [$55d28]
+ * The lower case of an ASCII letter; other characters unchanged.
  */
 int16_t ToLowerCase(int16_t c)
 {
@@ -182,6 +193,7 @@ int16_t ToLowerCase(int16_t c)
 
 /*
  * UpperCaseString   [$55d4c]
+ * Turns the text to upper case in place.
  */
 void UpperCaseString(char *s)
 {
@@ -191,6 +203,7 @@ void UpperCaseString(char *s)
 
 /*
  * ConsolePutChar   [$55d6e]
+ * One character to the console (PutChar).
  */
 void ConsolePutChar(int16_t c)
 {
@@ -230,6 +243,7 @@ int16_t FileOpenNew(char *name)
 
 /*
  * GetFileHandle   [$55dd0]
+ * The AmigaDOS handle of a file slot (-1 when the slot is free).
  */
 int32_t GetFileHandle(int16_t slot)
 {
@@ -238,6 +252,8 @@ int32_t GetFileHandle(int16_t slot)
 
 /*
  * FileWrite   [$55de2]
+ * Writes length bytes to the file of the slot; the count written (-1 on
+ * error), as a word.
  */
 int16_t FileWrite(int16_t slot, void *buffer, int16_t length)
 {
@@ -357,6 +373,7 @@ void ConsoleReadLine(char *buffer, int16_t size)
 
 /*
  * MinWord   [$55fe2]
+ * The smaller of two signed words.
  */
 int16_t MinWord(int16_t a, int16_t b)
 {
@@ -365,6 +382,7 @@ int16_t MinWord(int16_t a, int16_t b)
 
 /*
  * MaxWord   [$55ffe]
+ * The larger of two signed words.
  */
 int16_t MaxWord(int16_t a, int16_t b)
 {
@@ -373,6 +391,7 @@ int16_t MaxWord(int16_t a, int16_t b)
 
 /*
  * Abs   [$5601a]
+ * The absolute value of a word.
  */
 int16_t Abs(int16_t a)
 {
@@ -381,6 +400,7 @@ int16_t Abs(int16_t a)
 
 /*
  * MinUWord   [$56034]
+ * The smaller of two unsigned words.
  */
 int16_t MinUWord(uint16_t a, uint16_t b)
 {
@@ -389,6 +409,7 @@ int16_t MinUWord(uint16_t a, uint16_t b)
 
 /*
  * MaxUWord   [$56050]
+ * The larger of two unsigned words.
  */
 int16_t MaxUWord(uint16_t a, uint16_t b)
 {
@@ -414,6 +435,8 @@ int16_t CompareStrings(char *a, char *b)
 
 /*
  * FileRead   [$560a4]
+ * Reads up to length bytes from the file of the slot; the count read (-1
+ * on error), as a word.
  */
 int16_t FileRead(int16_t slot, void *buffer, int16_t length)
 {
@@ -422,6 +445,7 @@ int16_t FileRead(int16_t slot, void *buffer, int16_t length)
 
 /*
  * FileReadLong   [$560c8]
+ * FileRead with a long length and result.
  */
 int32_t FileReadLong(int16_t slot, void *buffer, int32_t length)
 {
@@ -430,6 +454,7 @@ int32_t FileReadLong(int16_t slot, void *buffer, int32_t length)
 
 /*
  * FileClose   [$560ea]
+ * Closes the file of the slot and frees the slot; always 0.
  */
 int32_t FileClose(int16_t slot)
 {
@@ -440,6 +465,7 @@ int32_t FileClose(int16_t slot)
 
 /*
  * ConsolePutString   [$56120]
+ * Writes the text to the console, a character at a time.
  */
 void ConsolePutString(char *s)
 {
@@ -954,6 +980,7 @@ int16_t FindWordIndex(int16_t *p, int16_t count, int16_t w)
 
 /*
  * StringsEqualNoCase   [$56a0e]
+ * True when the two texts are equal, ignoring the case of the letters.
  */
 int16_t StringsEqualNoCase(char *a, char *b)
 {
@@ -988,6 +1015,8 @@ int16_t StringAfterNoCase(char *a, char *b)
 
 /*
  * OpenPrinter   [$56ace]
+ * Opens the printer device for writing and sets PrinterReady (the result
+ * of Open is not checked).
  */
 void OpenPrinter(void)
 {

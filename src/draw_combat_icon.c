@@ -44,6 +44,7 @@ void DrawCombatIcon(int16_t col, int16_t row, int16_t facing, int16_t frame, int
 
 /*
  * FreeCombatTileset   [$47076]
+ * Frees the picture of the combat map tiles.
  */
 void FreeCombatTileset(void)
 {

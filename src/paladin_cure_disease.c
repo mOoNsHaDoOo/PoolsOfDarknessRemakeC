@@ -22,6 +22,9 @@ extern __far char FmtCuresTheHealthy[];  /* $33FB0 */
 
 /*
  * PaladinCureDisease   [$33e7a]
+ * The paladin's cure disease on a character he chooses.  The original
+ * never looks for a disease (sic): it always says the target is not
+ * diseased, and if the player insists only uses up a cure of the paladin.
  */
 void PaladinCureDisease(struct Player *paladin)
 {

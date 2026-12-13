@@ -107,6 +107,8 @@ void DefaultCombatIcon(void)
 
 /*
  * SetModifyingNewCharacter   [$1c7e4]
+ * Sets the flag that the character being edited is a new one (creation
+ * rather than modify or training).
  */
 void SetModifyingNewCharacter(int16_t is_new)
 {
@@ -115,6 +117,7 @@ void SetModifyingNewCharacter(int16_t is_new)
 
 /*
  * IsModifyingNewCharacter   [$1c7ec]
+ * True while the character being edited is a new one.
  */
 int8_t IsModifyingNewCharacter(void)
 {

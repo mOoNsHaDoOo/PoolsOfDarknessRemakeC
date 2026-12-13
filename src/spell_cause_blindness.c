@@ -10,6 +10,7 @@ extern __far char MsgIsBlind[];         /* $414BC */
 
 /*
  * SpellCauseBlindness   [$4149e]
+ * Blinds the targets (with the saving throw the spell allows, if any).
  */
 void SpellCauseBlindness(void)
 {

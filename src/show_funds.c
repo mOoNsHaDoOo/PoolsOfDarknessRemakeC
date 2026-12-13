@@ -17,6 +17,8 @@ extern __far char MsgPooledFunds[];     /* $3F54F */
 
 /*
  * ShowFunds   [$3f49a]
+ * Prints, right aligned on rows 20 and 21, the current character's
+ * platinum and the platinum in the party pool.
  */
 void ShowFunds(void)
 {

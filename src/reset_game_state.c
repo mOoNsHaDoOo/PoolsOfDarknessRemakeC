@@ -96,6 +96,7 @@ int16_t ReadItemDataBlock(int16_t file)
 
 /*
  * LoadItemData   [$2dd8c]
+ * Loads the item data file from the game disk into ItemDataBlock.
  */
 void LoadItemData(void)
 {

@@ -59,6 +59,8 @@ static void convert_scroll(struct Item *scroll)
 
 /*
  * LoadPcCharacter   [$35b86]
+ * Reads a saved character file from the save disk into pl (via
+ * LoadTarget).
  */
 void LoadPcCharacter(char *file_name, struct Player *pl)
 {
@@ -71,6 +73,8 @@ void LoadPcCharacter(char *file_name, struct Player *pl)
 
 /*
  * LoadImportCharacter   [$35bb6]
+ * Reads a character to import, from the import directory (a plain path,
+ * disk 0), into pl (via LoadTarget).
  */
 void LoadImportCharacter(char *file_name, struct Player *pl)
 {

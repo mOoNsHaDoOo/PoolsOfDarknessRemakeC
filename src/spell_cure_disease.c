@@ -10,6 +10,8 @@ extern __far char MsgDiseaseCured[];    /* $414E6 */
 
 /*
  * SpellCureDisease   [$414c6]
+ * Removes the diseases of the first target and tells it (always:
+ * CureDiseaseEffects returns 1).
  */
 void SpellCureDisease(void)
 {

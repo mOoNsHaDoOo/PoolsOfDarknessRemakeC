@@ -10,6 +10,7 @@ extern __far char MsgIsToughened[];     /* $42C6E */
 
 /*
  * SpellBarkskin   [$42c50]
+ * Gives the barkskin effect to the targets.
  */
 void SpellBarkskin(void)
 {

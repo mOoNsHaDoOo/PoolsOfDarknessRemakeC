@@ -17,6 +17,9 @@ extern __far char MsgOverloaded[];       /* $3241B */
 
 /*
  * TradeItem   [$3237a]
+ * Gives the item to another character (the last trade partner first):
+ * refused when he cannot carry it; a copy goes to him, the original is
+ * destroyed, and his statistics are recomputed.
  */
 void TradeItem(struct Item *item)
 {

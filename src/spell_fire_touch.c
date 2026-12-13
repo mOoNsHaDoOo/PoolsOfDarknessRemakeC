@@ -10,6 +10,7 @@ extern __far char MsgCoveredInFlame[];   /* $4399A */
 
 /*
  * SpellFireTouch   [$4397c]
+ * Gives the fire touch effect to the targets.
  */
 void SpellFireTouch(void)
 {

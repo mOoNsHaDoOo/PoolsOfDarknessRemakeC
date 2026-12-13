@@ -14,6 +14,7 @@ extern __far char MsgTooManyGadgets[];  /* $589A0 */
 
 /*
  * MainHookNop   [$58776]
+ * Empty hook called by the main loop just before shutdown.
  */
 void MainHookNop(void)
 {
@@ -35,6 +36,8 @@ GadgetHandler *SetGadgetClass(int16_t class_number, GadgetHandler *handler)
 
 /*
  * BeginGadgets   [$587b0]
+ * Starts building a new dialog: the gadget table is emptied (GadgetTable
+ * back to GadgetBuffer), gadgets active and not yet drawn.
  */
 void BeginGadgets(void)
 {

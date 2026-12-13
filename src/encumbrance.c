@@ -88,6 +88,8 @@ int8_t WouldBeOverloaded(struct Player *pl, int32_t amount, uint32_t *room)
 
 /*
  * MaxEncumbrance   [$3b548]
+ * The weight the character can carry: the base load plus the allowance
+ * for his strength.
  */
 int16_t MaxEncumbrance(struct Player *pl)
 {
@@ -96,6 +98,7 @@ int16_t MaxEncumbrance(struct Player *pl)
 
 /*
  * SubtractEncumbrance   [$3b564]
+ * Takes amount from the character's carried weight.
  */
 void SubtractEncumbrance(struct Player *pl, int16_t amount)
 {
@@ -104,6 +107,7 @@ void SubtractEncumbrance(struct Player *pl, int16_t amount)
 
 /*
  * AddEncumbrance   [$3b57e]
+ * Adds amount to the character's carried weight.
  */
 void AddEncumbrance(struct Player *pl, int16_t amount)
 {

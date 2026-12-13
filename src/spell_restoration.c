@@ -20,6 +20,8 @@ extern __far char MsgDestroyUnaffected[];/* $431F1 */
 
 /*
  * SpellBestowCurseAlt   [$42f7e]
+ * Second handler of bestow curse (spell 100): the effect on the targets,
+ * with no message.
  */
 void SpellBestowCurseAlt(void)
 {

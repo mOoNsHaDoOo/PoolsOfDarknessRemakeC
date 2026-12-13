@@ -199,6 +199,7 @@ char *ByteToText(int16_t value)
 
 /*
  * WordToText   [$296e6]
+ * The number in decimal, in a static buffer (overwritten by the next call).
  */
 char *WordToText(int16_t value)
 {
@@ -208,6 +209,8 @@ char *WordToText(int16_t value)
 
 /*
  * LongToText   [$296fc]
+ * The long as an unsigned decimal, in a static buffer (overwritten by the
+ * next call).
  */
 char *LongToText(int32_t value)
 {
@@ -301,6 +304,8 @@ int8_t StrengthIndex(struct Player *pl)
 
 /*
  * StrengthHitBonus   [$29894]
+ * Bonus to hit for the character's strength (StrengthIndex row): -3 to
+ * +7; 0 for an index of 0 or above 30.
  */
 int8_t StrengthHitBonus(struct Player *pl)
 {
@@ -332,6 +337,8 @@ int8_t StrengthHitBonus(struct Player *pl)
 
 /*
  * StrengthDamageBonus   [$29914]
+ * Damage bonus for the character's strength (StrengthIndex row): -2 to
+ * +14; 0 for an index of 0 or above 30.
  */
 int8_t StrengthDamageBonus(struct Player *pl)
 {
@@ -506,6 +513,8 @@ void PlayerMessage(struct Player *pl, char *text, int16_t row, int16_t wait)
 
 /*
  * ClearMessageArea   [$29ca6]
+ * Clears the message area: the right panel of the combat screen (rows 10
+ * to 21), else the rows under the picture (18 to 22).
  */
 void ClearMessageArea(void)
 {
@@ -575,6 +584,8 @@ int16_t MissileCellToRow(int16_t third)
 
 /*
  * MissileCellToColumn   [$29e3e]
+ * The same as MissileCellToRow: a third of a cell of the combat view in
+ * virtual coordinates (the view is square).
  */
 int16_t MissileCellToColumn(int16_t third)
 {
@@ -583,6 +594,8 @@ int16_t MissileCellToColumn(int16_t third)
 
 /*
  * DrawMissileFrame   [$29e4a]
+ * Draws a frame of the missile picture on the visible screen at a third of
+ * cell of the view; mode is passed on but not used.
  */
 void DrawMissileFrame(int16_t x, int16_t y, int16_t frame, int16_t mode, struct PictureSlot *picture)
 {
@@ -897,6 +910,8 @@ void UpdateDyingStatus(struct Player *pl, int16_t damage)
 
 /*
  * ReportHealing   [$2a7be]
+ * Tells whether the character is fully or partially healed; out of combat
+ * also redraws his row of the party list.
  */
 void ReportHealing(struct Player *pl)
 {

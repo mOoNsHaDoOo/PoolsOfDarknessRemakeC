@@ -24,6 +24,7 @@ extern __far char TextPic4[];           /* $3DA1F "PIC" */
 
 /*
  * IsOdd   [$3d4be]
+ * True when the value is odd.
  */
 int8_t IsOdd(int16_t value)
 {
@@ -32,6 +33,7 @@ int8_t IsOdd(int16_t value)
 
 /*
  * CopyBytes   [$3d4ca]
+ * Copies length bytes from 'from' to 'to' (MoveMem).
  */
 void CopyBytes(void *from, void *to, int16_t length)
 {
@@ -49,6 +51,7 @@ int16_t Random(int16_t limit)
 
 /*
  * PollKey   [$3d4ec]
+ * Updates the screen, then true when a key is waiting.
  */
 int8_t PollKey(void)
 {
@@ -58,6 +61,7 @@ int8_t PollKey(void)
 
 /*
  * HighByte   [$3d4f8]
+ * The high byte of a word.
  */
 int8_t HighByte(int16_t value)
 {
@@ -66,6 +70,7 @@ int8_t HighByte(int16_t value)
 
 /*
  * LowByte   [$3d508]
+ * The low byte of a word.
  */
 int8_t LowByte(int16_t value)
 {
@@ -74,6 +79,7 @@ int8_t LowByte(int16_t value)
 
 /*
  * SetProgramArgs   [$3d516]
+ * Keeps the program arguments (argc, argv) for GetProgramArg.
  */
 void SetProgramArgs(int16_t count, char **argv)
 {

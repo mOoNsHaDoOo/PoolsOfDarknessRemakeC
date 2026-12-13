@@ -377,6 +377,7 @@ void DrawPictureById(int16_t y, int16_t x, int16_t res, int16_t entry)
 
 /*
  * SetTileGroup   [$5062a]
+ * Number of rows of the masked top part of the IMG_TILE_SPLIT images.
  */
 void SetTileGroup(int16_t rows)
 {

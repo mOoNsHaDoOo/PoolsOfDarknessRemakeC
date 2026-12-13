@@ -49,6 +49,7 @@ void ShowBigPic(void)
 
 /*
  * FreeBigPic   [$3db74]
+ * Frees the big picture and marks none loaded (BigPicId).
  */
 void FreeBigPic(void)
 {

@@ -415,6 +415,9 @@ void UpdateClassGadgets(void)
 
 /*
  * LawChaosGadgetClick   [$1f38c]
+ * Law/chaos radio button of the creation screen: enables the good/evil
+ * buttons the class allows, makes the alignment fit the class, shows the
+ * good/evil choice again and sets the alignment.
  */
 void LawChaosGadgetClick(void)
 {
@@ -426,6 +429,7 @@ void LawChaosGadgetClick(void)
 
 /*
  * GoodEvilGadgetClick   [$1f3ac]
+ * Good/evil radio button of the creation screen: sets the alignment.
  */
 void GoodEvilGadgetClick(void)
 {
@@ -434,6 +438,7 @@ void GoodEvilGadgetClick(void)
 
 /*
  * SexGadgetClick   [$1f3b2]
+ * Sex radio button of the creation screen: sets the new character's sex.
  */
 void SexGadgetClick(void)
 {
@@ -506,6 +511,8 @@ void ClassGadgetClick(void)
 
 /*
  * DrawCreationLabels   [$1f640]
+ * Draws the frame and the four headings (race, alignment, sex, class) of
+ * the creation screen.
  */
 void DrawCreationLabels(void)
 {

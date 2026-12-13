@@ -19,6 +19,9 @@ extern __far char MsgNoneToLoad[];       /* $355AA */
 
 /*
  * ListCharacterFiles   [$35516]
+ * The characters that can be loaded (or deleted) from the save disk or
+ * the import directory: their names and their file names in two lists.
+ * Both NULL when no save disk is given; when none is found, a message.
  */
 void ListCharacterFiles(struct TextLine **names, struct TextLine **files, int16_t deleting)
 {

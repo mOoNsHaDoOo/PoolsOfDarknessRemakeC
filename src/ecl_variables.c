@@ -38,6 +38,7 @@ extern __far char FmtAppendChar2[];     /* $2115B the same */
 
 /*
  * MakeWord   [$20714]
+ * The word made of two bytes (hi * $100 + lo); used for the ECL operands.
  */
 int16_t MakeWord(int16_t lo, int16_t hi)
 {
@@ -60,6 +61,8 @@ int8_t DecodeEclChar(int16_t code)
 
 /*
  * EclVarRegion   [$20748]
+ * The region of an ECL variable address: GameVars ($001-$400), current
+ * character ($401-$800), ECL memory ($8000-$9DFF), or REGION_NONE.
  */
 int8_t EclVarRegion(int16_t var)
 {

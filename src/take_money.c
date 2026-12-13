@@ -19,6 +19,9 @@ extern __far char FmtHowMuch[];         /* $3C0CB "%s%s%s" */
 
 /*
  * TakeMoney   [$3be9a]
+ * The current character takes coins from the party pool: a list of the
+ * kinds of coins in the pool, then the amount; again while the pool is not
+ * empty.  ShopVisitFlag ends up set when money is left in the pool.
  */
 void TakeMoney(void)
 {

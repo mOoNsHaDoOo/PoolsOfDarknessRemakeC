@@ -574,6 +574,7 @@ void __asm SndPitchBend(register __a0 struct SndChannel *channel, register __a1 
 
 /*
  * SndLongDivS   [$5b84a]
+ * Signed 32-bit division in registers (the sound driver's own helper).
  */
 int32_t __asm SndLongDivS(register __d0 int32_t a, register __d1 int32_t b)
 {
@@ -591,6 +592,7 @@ uint32_t __asm SndLongModU(register __d0 uint32_t a, register __d1 uint32_t b)
 
 /*
  * SndLongDivU   [$5b872]
+ * Unsigned 32-bit division in registers (the sound driver's own helper).
  */
 uint32_t __asm SndLongDivU(register __d0 uint32_t a, register __d1 uint32_t b)
 {
@@ -599,6 +601,7 @@ uint32_t __asm SndLongDivU(register __d0 uint32_t a, register __d1 uint32_t b)
 
 /*
  * SndLongMul   [$5b8c6]
+ * 32-bit multiplication in registers (the sound driver's own helper).
  */
 int32_t __asm SndLongMul(register __d0 int32_t a, register __d1 int32_t b)
 {

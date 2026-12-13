@@ -10,6 +10,7 @@ extern __far char MsgInvisibleToAnimals[]; /* $42714 */
 
 /*
  * SpellInvisibilityToAnimals   [$426f6]
+ * Makes the targets invisible to animals.
  */
 void SpellInvisibilityToAnimals(void)
 {

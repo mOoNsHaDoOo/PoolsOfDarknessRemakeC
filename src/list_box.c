@@ -78,6 +78,7 @@ int16_t PickCharacterMenu(void)
 
 /*
  * ResetDoubleClickTimer   [$34060]
+ * Starts the double-click interval from now (LastClickTicks).
  */
 void ResetDoubleClickTimer(void)
 {
@@ -289,6 +290,8 @@ int8_t ConHpAdjustment(struct Player *pl, int16_t cls)
 
 /*
  * ListBoxCount   [$345aa]
+ * Number of entries of the list box, counted through its get_entry
+ * function (first entry, then NEXT_ENTRY until NULL).
  */
 int16_t ListBoxCount(struct ListBox *box)
 {

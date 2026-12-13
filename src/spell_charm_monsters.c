@@ -12,6 +12,8 @@ extern __far char MsgMonsterCharmed[];  /* $4278C */
 
 /*
  * SpellCharmMonsters   [$42722]
+ * Charms the targets that fail their saving throw, then runs the charm
+ * handler of each charmed target at once (it changes side).
  */
 void SpellCharmMonsters(void)
 {

@@ -19,6 +19,8 @@ int16_t ReadSoundsFile(int16_t file)
 
 /*
  * LoadSounds   [$3fcc0]
+ * Loads the sound effects file from the game disk into SoundsData (the
+ * music task is stopped first if a module is loaded) and turns music on.
  */
 void LoadSounds(void)
 {

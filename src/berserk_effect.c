@@ -27,6 +27,7 @@ void EffectMagicallyHighlighted(struct Player *pl, struct Effect *ef, int16_t re
 
 /*
  * EffectImmuneDragonBreath   [$256b4]
+ * Cancels the damage and effect of an incoming breath attack (DMG_BREATH).
  */
 void EffectImmuneDragonBreath(struct Player *pl, struct Effect *ef, int16_t removing)
 {
@@ -67,6 +68,7 @@ void EffectSlayerDamage(struct Player *pl, struct Effect *ef, int16_t removing)
 
 /*
  * EffectImmuneDisease   [$25742]
+ * Cancels an incoming disease effect.
  */
 void EffectImmuneDisease(struct Player *pl, struct Effect *ef, int16_t removing)
 {

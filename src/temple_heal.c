@@ -55,6 +55,8 @@ void TempleRemoveCurse(void)
 
 /*
  * TempleStoneToFlesh   [$4a696]
+ * Temple cure of petrification: back to okay with 1 hit point.  When the
+ * character is not petrified, the player may pay anyway for nothing.
  */
 void TempleStoneToFlesh(void)
 {
@@ -103,6 +105,9 @@ struct HealMenuState {
 
 /*
  * TempleHealMenu   [$4a74e]
+ * The temple's healing menu for the current character: his name and hit
+ * points, the list of cures; runs the chosen one until exit, then frees
+ * the list and redraws the screen and the party list.
  */
 void TempleHealMenu(void)
 {

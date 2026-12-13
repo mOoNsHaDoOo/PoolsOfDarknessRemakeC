@@ -14,6 +14,7 @@ extern __far char MsgFrostStronger[];   /* $420A2 */
 
 /*
  * SpellCureSeriousWounds   [$41ff4]
+ * Heals the first target 2d8 + 1 hit points and tells it.
  */
 void SpellCureSeriousWounds(void)
 {

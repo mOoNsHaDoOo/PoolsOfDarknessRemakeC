@@ -14,6 +14,8 @@ extern __far char MsgBecomesYounger[];  /* $421AC */
 
 /*
  * ElixirOfYouth   [$42134]
+ * Makes the current character 2 to 5 years younger, but not below
+ * YOUNGEST_AGE (with a different message when he reaches it).
  */
 void ElixirOfYouth(void)
 {
