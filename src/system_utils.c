@@ -24,7 +24,7 @@
 
 /* the text cursor of the pixel print */
 extern int16_t  PrintColour;               /* $75034 ink | paper << 4, flags in the high byte */
-extern uint8_t PrintPaper;                 /* $75032 high byte of PrintColour */
+extern uint8_t PrintFlags;                 /* $75032 high byte of PrintColour */
 extern int16_t  PrintX;                    /* $75036 */
 extern int16_t  PrintY;                    /* $75038 */
 
@@ -241,18 +241,18 @@ void FillScreenColour(int16_t colour)
 void SetPrintColours(int16_t ink, int16_t paper)
 {
     PrintColour = ink + (paper << 4);
-    PrintPaper = 0;
+    PrintFlags = 0;
 }
 
 /*
  * SetTextColour   [$4e4c6]
  * Colour of the pixel print: ink | paper << 4, flags in the high byte
- * (also kept in PrintPaper).
+ * (also kept in PrintFlags).
  */
 void SetTextColour(int16_t colour)
 {
     PrintColour = colour;
-    PrintPaper = (uint8_t)(colour >> 8);
+    PrintFlags = (uint8_t)(colour >> 8);
 }
 
 /*

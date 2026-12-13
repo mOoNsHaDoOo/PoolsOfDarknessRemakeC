@@ -227,7 +227,7 @@ extern struct SndChannel SndChannels[16];        /* $74608 */
 extern struct SndChannel SndSfxChannel;          /* $74748 notes and samples of the game */
 extern struct SndScore SndScores[8];             /* $7475C the scores */
 extern uint8_t MusicTargetVolume;                /* $7479E volume the module player fades to */
-extern volatile uint8_t MusicFading;             /* $747A0 copy of the public SndFlags bits (bit 0: a score is playing) */
+extern volatile uint8_t MusicStatus;             /* $747A0 copy of the public SndFlags bits (bit 0: a score is playing) */
 extern uint8_t MusicVolumeChanged;               /* $747A1 */
 extern uint32_t SndNextSampleHandle;             /* $747A2 handle of the next sample played */
 extern int32_t SndTickTime;                      /* $747B2 (milliseconds << 8) per vertical blank */
@@ -477,7 +477,7 @@ extern uint8_t EncounterPic;                     /* $77A1C */
 extern uint8_t EncounterSprite;                  /* $77A1D */
 extern uint8_t Unused77A26;                      /* $77A26 only set at the start */
 extern uint8_t Unused77A27;                      /* $77A27 only set at the start */
-extern uint8_t ShopVisitFlag;                    /* $77A3C set while money is left in the party pool */
+extern uint8_t PoolMoneyLeft;                    /* $77A3C set while money is left in the party pool */
 extern struct LoadedPicture LoadedPictures[3];   /* $77A48 */
 extern struct PictureSlot *BigPicture;                      /* $77A4A = LoadedPictures[0].picture */
 extern uint8_t GameLoaded;                       /* $77A72 set once a saved game is read */

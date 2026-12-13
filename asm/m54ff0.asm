@@ -36,7 +36,7 @@
 	xref	_DrawPacked4Planes
 	xref	_DrawPacked5Planes
 	xref	_FreeFileSlot
-	xref	_FileOpenOld
+	xref	_FileCreate
 	xref	_FileDelete
 	xref	_ConsoleAskYesNo
 
@@ -183,7 +183,7 @@ _UnusedPlaneRoutineBody:
 
 ; _FreeFileSlot [$55a6c-$55a9a] is implemented in C (src/)
 
-; _FileOpenOld [$55a9a-$55ad4] is implemented in C (src/)
+; _FileCreate [$55a9a-$55ad4] is implemented in C (src/)
 
 ; _FileDelete [$55ad4-$55aea] is implemented in C (src/)
 

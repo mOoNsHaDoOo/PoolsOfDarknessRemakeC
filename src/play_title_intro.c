@@ -28,7 +28,7 @@ void PlayTitleIntro(void)
     SelectDrawBuffer(0);
     SetCurrentPicture(NULL);
     PlaySound(14);
-    SetPictureGroup(0x31);
+    SetPictureGroup(DISK_1);
     HidePointer();
     for (scene = 0; scene <= 9; scene++) {
         /* scene 0: the title picture, then the intro pictures 1-9 */

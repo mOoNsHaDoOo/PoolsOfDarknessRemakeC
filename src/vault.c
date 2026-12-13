@@ -227,7 +227,7 @@ void VaultMenu(void)
     ShowPartyList(CurrentPlayer);
     FreeVaultItems();
     LoadVaultFile();
-    ShopVisitFlag = 0;
+    PoolMoneyLeft = 0;
     done = 0;
     highlight = 1;
     do {

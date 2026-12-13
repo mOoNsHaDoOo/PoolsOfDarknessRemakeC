@@ -228,11 +228,11 @@ int8_t DrawingHidden(void)
 }
 
 /*
- * ReadPaletteFile   [$53392]
+ * ReadFontFile   [$53392]
  * LoadFromDisk callback of the font file: the 96 glyphs, then (if the
  * file has them) the 32 extra ones.  Returns 1 if the first part was read.
  */
-int32_t ReadPaletteFile(int16_t file)
+int32_t ReadFontFile(int16_t file)
 {
     if (FileRead(file, FontGlyphs, 96 * GLYPH_ROWS) != 96 * GLYPH_ROWS)
         return 0;
@@ -242,17 +242,17 @@ int32_t ReadPaletteFile(int16_t file)
 }
 
 /*
- * LoadPaletteFile   [$533d8]
+ * LoadFontFile   [$533d8]
  * Loads the font name.FON from the disk.
  */
-void LoadPaletteFile(int16_t disk, char *name)
+void LoadFontFile(int16_t disk, char *name)
 {
     char file_name[79];
 
     strcpy(file_name, name);
     ColourRemapLoaded = 0;
     SetFileExtension(file_name, FontExtension, 1);
-    LoadFromDisk((int8_t)disk, file_name, FILE_READ, (FileCallback)ReadPaletteFile);
+    LoadFromDisk((int8_t)disk, file_name, FILE_READ, (FileCallback)ReadFontFile);
 }
 
 /*

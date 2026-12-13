@@ -16,8 +16,8 @@
 	xref	_MergeScreenPlanes
 	xref	_SelectDrawBuffer
 	xref	_DrawingHidden
-	xref	_ReadPaletteFile
-	xref	_LoadPaletteFile
+	xref	_ReadFontFile
+	xref	_LoadFontFile
 	xref	_ColourPlaneMasks
 	xref	_PlotPixel
 	xref	_FillRect
@@ -73,9 +73,9 @@
 
 ; _DrawingHidden [$5338a-$53392] is implemented in C (src/)
 
-; _ReadPaletteFile [$53392-$533d8] is implemented in C (src/)
+; _ReadFontFile [$53392-$533d8] is implemented in C (src/)
 
-; _LoadPaletteFile [$533d8-$5341a] is implemented in C (src/)
+; _LoadFontFile [$533d8-$5341a] is implemented in C (src/)
 _FontExtension:
 	dc.b	$46,$4f,$4e,$00
 

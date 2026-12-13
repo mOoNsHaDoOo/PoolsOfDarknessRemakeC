@@ -119,7 +119,7 @@ void TempleMenu(void)
     ShopShows3DView = 1;
     ShowPartyList(CurrentPlayer);
     ClearMem(PooledMoney, sizeof(PooledMoney));
-    ShopVisitFlag = 0;
+    PoolMoneyLeft = 0;
     done = 0;
     do {
         MenuInitEntries(3);

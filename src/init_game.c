@@ -93,7 +93,7 @@ void InitGame(void)
 {
     uint8_t i;
 
-    LoadPaletteFile(DISK_1, NamePalette);
+    LoadFontFile(DISK_1, NamePalette);
     ResetDoubleClickTimer();
     PrintAtColour(0x1fa0, 0x1f40, 11, MsgLoadingWait);
     LoadTileLibrary(DISK_1, NameTileLibrary, 0);

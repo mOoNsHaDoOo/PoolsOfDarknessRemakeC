@@ -9,7 +9,7 @@ sono in `tools/names.json`.
 * `LoadFromDisk(disk, name, ..., callback)` apre un file sul disco indicato
   (lettera `A`, `S`, ... del disco del gioco) e, se manca, chiede il disco
   (`AskForDisk`) finché non c'è; la `callback` legge il contenuto (per
-  esempio `ReadPaletteFile`, `ReadDecodeTable`).
+  esempio `ReadFontFile`, `ReadDecodeTable`).
 * `LoadDataFile(name, ..., id, &size, dest)` carica il blocco `id` di un
   file dati (gruppo scelto con `SetLoadGroup`); `LoadPicture` fa lo stesso
   per le immagini, che occupano uno dei 16 slot di `PictureSlots`

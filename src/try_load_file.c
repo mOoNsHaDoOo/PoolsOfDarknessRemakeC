@@ -52,12 +52,12 @@ int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, FileCallback callback
         BuildDiskPath(path, (int8_t)d, d != 0 ? DriveOfDisk[slot] : 0, name);
         /* the original also passes the mode (0 for FILE_DELETE) to the
          * open functions, which do not read it */
-        if (mode == FILE_CREATE || (file = FileOpenNew(path)) >= 0) {
+        if (mode == FILE_CREATE || (file = FileOpenExisting(path)) >= 0) {
             if (mode == FILE_REWRITE) {
                 FileClose(file);
-                file = FileOpenOld(path);
+                file = FileCreate(path);
             } else if (mode == FILE_CREATE) {
-                file = FileOpenOld(path);
+                file = FileCreate(path);
             }
             if (file >= 0 && (callback == NULL || callback(file, path))) {
                 FileClose(file);

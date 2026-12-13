@@ -141,7 +141,7 @@ void SpellLightningBolt(void)
 {
     int16_t damage;
 
-    DamageType = 12;
+    DamageType = DMG_ELECTRICITY | DMG_MAGIC;
     damage = RollDamageDice((uint8_t)SpellCasterLevel(CastingSpell, 0), 6);
     LightningBoltPath(7, damage, 1);
 }

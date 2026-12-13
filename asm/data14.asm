@@ -96,7 +96,7 @@
 	xdef	_DemoAbortedFlag
 	xdef	_VaultItemCountVar
 	xdef	_GenFramePicture
-	xdef	_PrintPaper
+	xdef	_PrintFlags
 	xdef	_PrintColour
 	xdef	_PrintX
 	xdef	_PrintY
@@ -306,7 +306,7 @@ _VaultItemCountVar:
 	ds.b	2
 _GenFramePicture:
 	ds.b	4
-_PrintPaper:
+_PrintFlags:
 	ds.b	2
 _PrintColour:
 	ds.b	2

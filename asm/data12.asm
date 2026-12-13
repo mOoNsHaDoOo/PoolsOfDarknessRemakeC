@@ -63,7 +63,7 @@
 	xdef	_MusicScoreCount
 	xdef	_MusicTargetVolume
 	xdef	_MusicSyncValue
-	xdef	_MusicFading
+	xdef	_MusicStatus
 	xdef	_MusicVolumeChanged
 	xdef	_SndNextSampleHandle
 	xdef	_SndTimerClock
@@ -547,7 +547,7 @@ _MusicTargetVolume:
 	dc.b	$00
 _MusicSyncValue:
 	dc.b	$00
-_MusicFading:
+_MusicStatus:
 	dc.b	$00
 _MusicVolumeChanged:
 	dc.b	$00

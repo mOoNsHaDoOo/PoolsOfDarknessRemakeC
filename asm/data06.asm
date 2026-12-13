@@ -58,7 +58,7 @@
 	xref	_ShowFrontScreen
 	xref	_CopyHiddenScreen
 	xref	_SelectDrawBuffer
-	xref	_LoadPaletteFile
+	xref	_LoadFontFile
 	xref	_FillRect
 	xref	_ScrollArea
 	xref	_SetPalette
@@ -175,7 +175,7 @@ _ALV_709a8:
 _ALV_709ae:
 	jmp	_SelectDrawBuffer
 _ALV_709b4:
-	jmp	_LoadPaletteFile
+	jmp	_LoadFontFile
 _ALV_709ba:
 	jmp	_FillRect
 _ALV_709c0:

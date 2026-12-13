@@ -81,11 +81,11 @@ void LoadMapIconSet(int16_t set, int16_t index)
     MapIconSetIds[i] = n;
     MapIconSetIsDungeon[i] = dungeon;
     if (!dungeon)
-        SetPictureGroup(0x31);
+        SetPictureGroup(DISK_1);
     else
-        SetPictureGroup(0x32);
+        SetPictureGroup(DISK_2);
     LoadPicture(file, n, 1, 7, &MapIconSets[i]);
     if (!dungeon)
-        SetPictureGroup(0x32);
+        SetPictureGroup(DISK_2);
     FlushKeys();
 }

@@ -5077,7 +5077,7 @@
  ],
  "0x73a0c": [
   "ColourRemapLoaded",
-  "ReadPaletteFile sets 1 after reading the extra 0x100-byte remap table; PlotPixel uses remapped colours only when set"
+  "ReadFontFile sets 1 after reading the extra 0x100-byte remap table; PlotPixel uses remapped colours only when set"
  ],
  "0x73f44": [
   "SamplePlaying",

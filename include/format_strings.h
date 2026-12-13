@@ -41,7 +41,7 @@ int16_t ToLowerCase(int16_t c);
 void UpperCaseString(char *s);
 void ConsolePutChar(int16_t c);
 void PutChar(int16_t c);
-int16_t FileOpenNew(char *name);
+int16_t FileOpenExisting(char *name);
 int32_t GetFileHandle(int16_t slot);
 int16_t FileWrite(int16_t slot, void *buffer, int16_t length);
 void FileSeekRecord(int16_t slot, int16_t record);

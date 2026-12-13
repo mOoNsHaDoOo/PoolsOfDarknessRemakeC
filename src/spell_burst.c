@@ -301,12 +301,11 @@ void InitEffectPool(int16_t count)
 
 /*
  * InitCloudPool   [$2baee]
- * Allocates the pool of count cloud records ($22 bytes each, written as
- * a number in the original).
+ * Allocates the pool of count cloud records ($22 bytes each).
  */
 void InitCloudPool(int16_t count)
 {
-    init_pool(&CloudPool, count, 0x22);
+    init_pool(&CloudPool, count, sizeof(struct Cloud));
 }
 
 /*

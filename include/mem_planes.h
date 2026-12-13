@@ -49,7 +49,7 @@ void DrawPacked4Planes(uint8_t *image, uint16_t plane_size, uint8_t **planes, ui
 void DrawPacked5Planes(uint8_t *image, uint16_t plane_size, uint8_t **planes, uint16_t offset,
                        int16_t rows, int16_t bytes, uint16_t src_skip, uint16_t dest_skip);
 int16_t FreeFileSlot(void);
-int16_t FileOpenOld(char *name);
+int16_t FileCreate(char *name);
 int32_t FileDelete(char *name);
 int32_t ConsoleAskYesNo(char *format, ...);
 

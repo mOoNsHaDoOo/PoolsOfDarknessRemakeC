@@ -1236,8 +1236,8 @@
 0x53214 MergeScreenPlanes
 0x53362 SelectDrawBuffer
 0x5338a DrawingHidden
-0x53392 ReadPaletteFile
-0x533d8 LoadPaletteFile
+0x53392 ReadFontFile
+0x533d8 LoadFontFile
 0x5341e ColourPlaneMasks
 0x53470 PlotPixel
 0x53650 FillRect
@@ -1318,7 +1318,7 @@
 0x55958 DrawPacked4Planes
 0x559dc DrawPacked5Planes
 0x55a6c FreeFileSlot
-0x55a9a FileOpenOld
+0x55a9a FileCreate
 0x55ad4 FileDelete
 0x55aea ConsoleAskYesNo
 0x55b54 AllocBlockShort
@@ -1338,7 +1338,7 @@
 0x55d4c UpperCaseString
 0x55d6e ConsolePutChar
 0x55d7c PutChar
-0x55d94 FileOpenNew
+0x55d94 FileOpenExisting
 0x55dd0 GetFileHandle
 0x55de2 FileWrite
 0x55e06 FileSeekRecord

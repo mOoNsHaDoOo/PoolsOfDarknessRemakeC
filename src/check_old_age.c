@@ -18,7 +18,6 @@ extern __far char FmtTwoStrings2[];     /* $137E8 "%s%s" */
 extern __far char FmtTwoStrings3[];     /* $137ED "%s%s" */
 extern __far char FmtThreeStrings2[];   /* $137F2 "%s%s%s" */
 
-#define CLOUD_SIZE  0x22
 
 extern uint16_t RaceMaxAge[];              /* $70CA4 oldest age of each race */
 
@@ -73,7 +72,7 @@ void EndCombatCleanup(void)
 
     while (CloudList != NULL) {
         next = CloudList->next;
-        PoolFree(CloudList, CLOUD_SIZE, &CloudPool);
+        PoolFree(CloudList, sizeof(struct Cloud), &CloudPool);
         CloudList = next;
     }
     for (pl = PartyList; pl != NULL; pl = pl->next) {

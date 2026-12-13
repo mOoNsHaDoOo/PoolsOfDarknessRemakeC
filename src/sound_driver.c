@@ -58,7 +58,7 @@ extern __far char AudioDeviceName[];            /* $5BCA2 */
 void SndBeginIO(struct PodIOAudio *request);
 #pragma libcall SndAudioDevice SndBeginIO 1e 901
 
-/* SndFlags (bits 0, 2, 3, 4 are copied to MusicFading for the game) */
+/* SndFlags (bits 0, 2, 3, 4 are copied to MusicStatus for the game) */
 #define SNDF_PLAYING    0x01
 #define SNDF_NOTE_ON    0x02    /* the last SndNoteOn started a voice */
 #define SNDF_SILENT     0x04    /* no voice busy */
@@ -114,7 +114,7 @@ int32_t __saveds SndStart(void)
         return 0;
     SndSavedFilter = GetAudioFilter();
     SndFlags &= ~SNDF_PLAYING;
-    MusicFading &= ~SNDF_PLAYING;
+    MusicStatus &= ~SNDF_PLAYING;
     SndVoicesInUse = 0;
     for (i = 15; i >= 0; i--) {
         channel = &SndChannels[i];
@@ -187,7 +187,7 @@ void SndStop(void)
     if (SndAudioDevice == NULL)
         return;
     SndFlags &= ~SNDF_PLAYING;
-    MusicFading &= ~SNDF_PLAYING;
+    MusicStatus &= ~SNDF_PLAYING;
     SndReleaseAllVoices();
     voice = SndVoices;
     for (i = 3; i >= 0; i--) {
@@ -562,7 +562,7 @@ void __saveds SndTick(void)
 
     if (MusicVolumeChanged) {
         MusicMasterVolume = MusicTargetVolume;
-        SndFlags = (SndFlags & ~SNDF_VELOCITY) | (MusicFading & SNDF_VELOCITY);
+        SndFlags = (SndFlags & ~SNDF_VELOCITY) | (MusicStatus & SNDF_VELOCITY);
         voice = SndVoices;
         for (i = 3; i >= 0; i--) {
             if (voice->channel != NULL)
@@ -715,7 +715,7 @@ void __saveds SndTick(void)
             SndCheckSample(voice);
         voice++;
     }
-    MusicFading = (MusicFading & ~SNDF_PUBLIC) | (SndFlags & SNDF_PUBLIC);
+    MusicStatus = (MusicStatus & ~SNDF_PUBLIC) | (SndFlags & SNDF_PUBLIC);
 }
 
 /*
@@ -786,7 +786,7 @@ int32_t __asm SndPlaySong(register __d0 int16_t song)
     if (SndStart() != 0)
         return 0;
     SndFlags &= ~SNDF_PLAYING;
-    MusicFading &= ~SNDF_PLAYING;
+    MusicStatus &= ~SNDF_PLAYING;
     SndFlags &= ~SNDF_LOOP;
     SndReleaseAllVoices();
     SndNextEvent = SndCurrentScore->events;
@@ -802,7 +802,7 @@ int32_t __asm SndPlaySong(register __d0 int16_t song)
     SndTempoRampTime = 0;
     SndSongTime = 0;
     SndFlags |= SNDF_PLAYING;
-    MusicFading |= SNDF_PLAYING;
+    MusicStatus |= SNDF_PLAYING;
     return 1;
 }
 
@@ -831,7 +831,7 @@ void MusicStopSong(void)
     int16_t i;
 
     SndFlags &= ~SNDF_PLAYING;
-    MusicFading &= ~SNDF_PLAYING;
+    MusicStatus &= ~SNDF_PLAYING;
     voice = SndVoices;
     for (i = 3; i >= 0; i--) {
         if (voice->channel != NULL)
@@ -847,7 +847,7 @@ void MusicStopSong(void)
 void MusicContinueSong(void)
 {
     SndFlags |= SNDF_PLAYING;
-    MusicFading |= SNDF_PLAYING;
+    MusicStatus |= SNDF_PLAYING;
 }
 
 /*
@@ -859,7 +859,7 @@ int8_t MusicSelectScore(int32_t score)
     if (!NEGATIVE16((uint16_t)score - SndScoresLoaded))
         return 0;
     SndFlags &= ~SNDF_PLAYING;
-    MusicFading &= ~SNDF_PLAYING;
+    MusicStatus &= ~SNDF_PLAYING;
     SndCurrentScore = WORD_INDEX(SndScores, score);
     SndReleaseAllVoices();
     return 1;
@@ -1337,10 +1337,10 @@ int8_t MusicLoadPerf(char *name, int32_t what, int32_t file)
         header_flags = buf.header.flags;
         MusicFilterOn = header_flags & 1;
         SndFlags &= ~SNDF_VELOCITY;
-        MusicFading &= ~SNDF_VELOCITY;
+        MusicStatus &= ~SNDF_VELOCITY;
         if (header_flags & 2) {
             SndFlags |= SNDF_VELOCITY;
-            MusicFading |= SNDF_VELOCITY;
+            MusicStatus |= SNDF_VELOCITY;
         }
     }
     /* sic: with what == 2 the original tests a register left over by

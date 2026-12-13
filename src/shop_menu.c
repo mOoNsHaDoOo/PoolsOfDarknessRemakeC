@@ -49,7 +49,7 @@ void ShopMenu(void)
     ShopShows3DView = 1;
     ShowPartyList(CurrentPlayer);
     ClearMem(PooledMoney, sizeof(PooledMoney));
-    ShopVisitFlag = 0;
+    PoolMoneyLeft = 0;
     leave = 0;
     for (it = TreasureItems; it != NULL; it = it->next)
         PrintItemName(0, 0, it, 0, 0, 0, 0);

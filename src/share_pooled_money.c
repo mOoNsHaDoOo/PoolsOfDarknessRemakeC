@@ -29,7 +29,7 @@ void PoolPartyMoney(void)
     struct Player *pl;
     int8_t type;
 
-    ShopVisitFlag = 1;
+    PoolMoneyLeft = 1;
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         if (!SHARES_MONEY(pl))
             continue;
@@ -128,11 +128,11 @@ void SharePooledMoney(void)
         }
     }
 
-    ShopVisitFlag = 0;
+    PoolMoneyLeft = 0;
     for (type = 0; type < COIN_KINDS; type++) {
         PooledMoney[type] = left[type];
         if (PooledMoney[type] != 0)
-            ShopVisitFlag = 1;
+            PoolMoneyLeft = 1;
     }
 }
 

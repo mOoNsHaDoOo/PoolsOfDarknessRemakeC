@@ -72,7 +72,7 @@
 	xdef	_EclPrevOpcode
 	xdef	_Unused77A26
 	xdef	_Unused77A27
-	xdef	_ShopVisitFlag
+	xdef	_PoolMoneyLeft
 	xdef	_ScrollBeingRead
 	xdef	_LoadedPictures
 	xdef	_BigPicture
@@ -286,7 +286,7 @@ _Unused77A26:
 	ds.b	1
 _Unused77A27:
 	ds.b	21
-_ShopVisitFlag:
+_PoolMoneyLeft:
 	ds.b	2
 _ScrollBeingRead:
 	ds.b	10

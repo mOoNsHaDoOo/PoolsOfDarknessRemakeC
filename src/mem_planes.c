@@ -777,11 +777,11 @@ int16_t FreeFileSlot(void)
 }
 
 /*
- * FileOpenOld   [$55a9a]
+ * FileCreate   [$55a9a]
  * Opens the file name (mode 1006, MODE_NEWFILE) in a free slot; returns
  * the slot, -1 on failure.
  */
-int16_t FileOpenOld(char *name)
+int16_t FileCreate(char *name)
 {
     int16_t slot;
     int32_t handle;

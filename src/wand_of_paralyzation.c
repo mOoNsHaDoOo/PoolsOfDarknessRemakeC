@@ -7,6 +7,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 
 extern __far char MsgIsParalyzed[];     /* $420E4 */
@@ -18,7 +19,7 @@ extern __far char MsgIsParalyzed[];     /* $420E4 */
  */
 void JavelinOfLightning(void)
 {
-    DamageType = 12;
+    DamageType = DMG_ELECTRICITY | DMG_MAGIC;
     LightningBoltPath(3, 20, 0);
 }
 

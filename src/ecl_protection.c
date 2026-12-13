@@ -180,7 +180,7 @@ void ShowTitlePictures(void)
 {
     int16_t picture;
 
-    SetPictureGroup(0x31);
+    SetPictureGroup(DISK_1);
     for (picture = 2; picture <= 5; picture++) {
         ShowFullPicture(NameTitle, picture, 1, 1);
         if (WaitKeyTimeout(10) == KEY_ESC)

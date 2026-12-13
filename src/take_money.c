@@ -21,7 +21,7 @@ extern __far char FmtHowMuch[];         /* $3C0CB "%s%s%s" */
  * TakeMoney   [$3be9a]
  * The current character takes coins from the party pool: a list of the
  * kinds of coins in the pool, then the amount; again while the pool is not
- * empty.  ShopVisitFlag ends up set when money is left in the pool.
+ * empty.  PoolMoneyLeft ends up set when money is left in the pool.
  */
 void TakeMoney(void)
 {
@@ -73,11 +73,11 @@ void TakeMoney(void)
             amount = InputAmount(PooledMoney[type], text, COLOUR_NORMAL);
             TakePooledMoney(CurrentPlayer, amount, type);
             MenuFree(&first);
-            ShopVisitFlag = 0;
+            PoolMoneyLeft = 0;
             done = 1;
             for (type = 0; type < COIN_KINDS; type++) {
                 if (PooledMoney[type] > 0) {
-                    ShopVisitFlag = 1;
+                    PoolMoneyLeft = 1;
                     done = 0;
                 }
             }

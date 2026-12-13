@@ -23,7 +23,7 @@
 	xref	_UpperCaseString
 	xref	_ConsolePutChar
 	xref	_PutChar
-	xref	_FileOpenNew
+	xref	_FileOpenExisting
 	xref	_GetFileHandle
 	xref	_FileWrite
 	xref	_FileSeekRecord
@@ -93,7 +93,7 @@ _FmtRecursive2:
 
 ; _PutChar [$55d7c-$55d94] is implemented in C (src/)
 
-; _FileOpenNew [$55d94-$55dd0] is implemented in C (src/)
+; _FileOpenExisting [$55d94-$55dd0] is implemented in C (src/)
 
 ; _GetFileHandle [$55dd0-$55de2] is implemented in C (src/)
 

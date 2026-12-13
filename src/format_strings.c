@@ -222,11 +222,11 @@ void PutChar(int16_t c)
 }
 
 /*
- * FileOpenNew   [$55d94]
+ * FileOpenExisting   [$55d94]
  * Opens the existing file name (mode 1005, MODE_OLDFILE) in a free slot;
  * returns the slot, -1 on failure.
  */
-int16_t FileOpenNew(char *name)
+int16_t FileOpenExisting(char *name)
 {
     int16_t slot;
     int32_t handle;

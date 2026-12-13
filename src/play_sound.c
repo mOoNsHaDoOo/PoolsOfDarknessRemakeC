@@ -43,7 +43,7 @@ void PlaySound(int16_t command)
         break;
     case SOUND_WAIT:
         if (MusicModuleLoaded && ModuleSongPlaying) {
-            while (MusicFading & 1)
+            while (MusicStatus & 1)
                 ;
             ResumeMusic();
         } else {
