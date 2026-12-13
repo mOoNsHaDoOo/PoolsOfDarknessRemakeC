@@ -127,5 +127,14 @@ ha un nome solo (gli id degli incantesimi sono tutti `SP_*`, i tipi di
 oggetto `IT_*`, i flag di danno `DMG_*`, i colori del testo `COLOUR_*`, la
 voce di uscita dei menu `ENTRY_EXIT`, ...): due costanti con lo stesso
 valore restano distinte solo se indicano cose diverse.
+Le famiglie condivise principali: `EVENT_*` gli eventi di `TriggerEvent`
+(`effect_events.h`), `EF_*` i tipi di effetto senza nome in `EffectNames`
+(blocco in fondo a `pod_game.h`), `SOUND_*` i suoni (`play_sound.h`),
+`TEXT_BOX_*` il riquadro dei messaggi (`print_text_box.h`),
+`PANEL_MESSAGE_ROW` la riga dei messaggi in combattimento, `DISK_PROMPT_*`
+le richieste di disco. I prefissi non si riusano per concetti diversi
+(`MIDI_CC_*` i controller MIDI, `MUSIC_EV_*` e `SCORE_EV_*` gli eventi delle
+musiche). Un numero resta scritto come tale solo se è una quantità (dadi,
+coordinate, contatori) o se il suo significato non è certo.
 `python3 tools/macros.py` elenca le costanti definite più di una volta
 (`--conflicts`: quelle con valori diversi): deve non elencarne nessuna.
