@@ -189,7 +189,7 @@ static uint8_t overland_menu(uint8_t *highlight, uint8_t choice)
 /* the area menu; with Esc the keypad turns the party or steps forward */
 static uint8_t area_menu(uint8_t *highlight)
 {
-    uint8_t choice = 0xff;
+    uint8_t choice = NO_CHOICE;
     uint8_t count, entry;
     uint8_t view_result;      /* output of CharacterViewMenu, not used */
     int8_t done = 0;
@@ -255,21 +255,21 @@ static uint8_t area_menu(uint8_t *highlight)
                 break;
             case KEYPAD(2):
                 turn_party(2);
-                choice = 0xff;
+                choice = NO_CHOICE;
                 break;
             case KEYPAD(4):
                 turn_party(4);
-                choice = 0xff;
+                choice = NO_CHOICE;
                 break;
             case KEYPAD(6):
                 turn_party(6);
-                choice = 0xff;
+                choice = NO_CHOICE;
                 break;
             case KEYPAD(8):
                 MoveForward();
                 done = 1;
                 ShowPositionLine();
-                choice = 0xff;
+                choice = NO_CHOICE;
                 break;
             default:
                 CyclePartyMember(choice);
@@ -305,7 +305,7 @@ int8_t ExploreMenu(void)
         break;
     }
     if (!TextAreaClear) {
-        ClearTextArea(1, 0x11, 0x26, 0x16);
+        ClearTextArea(1, 0x11, BOX_RIGHT, 0x16);
         TextAreaClear = 1;
     }
     return (int8_t)choice;

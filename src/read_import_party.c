@@ -71,7 +71,7 @@ int16_t ReadImportParty(int16_t file)
  */
 void LoadImportParty(char *file_name)
 {
-    char path[79];
+    char path[FILE_NAME_SIZE];
 
     PrevAreaStyle = GameVars->area_style;
     VaultSlot = VAULT_NONE;

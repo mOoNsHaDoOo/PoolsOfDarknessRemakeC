@@ -131,7 +131,7 @@ void EclInputNumber(void)
 
     EclReadOperands(2);
     target = operand_address(2);
-    number = InputNumberField(EmptyPrompt, 10, 0);
+    number = InputNumberField(EmptyPrompt, COLOUR_NORMAL, 0);
     EclWriteVar(target, number, EclOperandType[2]);
 }
 
@@ -146,7 +146,7 @@ void EclInputString(void)
 
     EclReadOperands(2);
     target = operand_address(2);
-    strcpy(answer, InputTextLine(EmptyPrompt2, 10, 0, 40));
+    strcpy(answer, InputTextLine(EmptyPrompt2, COLOUR_NORMAL, 0, 40));
     if (answer[0] == '\0')
         strcpy(answer, OneSpace);
     EclWriteStringVar(target, answer);
@@ -159,7 +159,7 @@ void EclInputString(void)
  */
 void EclPrint(void)
 {
-    uint8_t colour = GameVars->print_colour ? 15 : 10;
+    uint8_t colour = GameVars->print_colour ? COLOUR_WHITE : COLOUR_NORMAL;
 
     EclReadOperands(1);
     TextAreaClear = 0;
@@ -376,7 +376,7 @@ void EclVerticalMenu(void)
     first = line;
     TextColumn = ECL_BOX_LEFT;
     TextRow = ECL_BOX_TOP;
-    PrintTextBox(ECL_BOX_LEFT, ECL_BOX_TOP, BOX_RIGHT, ECL_BOX_BOTTOM, 10, 0, 1, text);
+    PrintTextBox(ECL_BOX_LEFT, ECL_BOX_TOP, BOX_RIGHT, ECL_BOX_BOTTOM, COLOUR_NORMAL, 0, 1, text);
     for (; line != NULL; line = line->next) {
         var_type = EclOperandType[1];
         strcpy(line->text, EclStrings[i]);
@@ -406,7 +406,7 @@ void EclHorizontalMenu(int16_t show_prompt)
     char choices[81];
 
     if ((uint8_t)show_prompt)
-        PrintTextBox(ECL_BOX_LEFT, ECL_BOX_TOP, BOX_RIGHT, ECL_BOX_BOTTOM, 10, 0, 0,
+        PrintTextBox(ECL_BOX_LEFT, ECL_BOX_TOP, BOX_RIGHT, ECL_BOX_BOTTOM, COLOUR_NORMAL, 0, 0,
                      MsgWhatDoYouDo);
     MenuSelection = 1;
     strcpy(choices, EmptyChoices);

@@ -22,9 +22,6 @@ extern __far char MsgTurnedToStone[];   /* $2514C */
 
 #define PRAYER_SIDE             0x80    /* prayer parameter: side of the caster */
 
-/* petrifying gaze */
-#define EF_STONE_IMMUNE_B       0x4f
-
 /* a missile from one creature to another on the combat map */
 static void gaze_missile(struct Player *from, struct Player *to)
 {

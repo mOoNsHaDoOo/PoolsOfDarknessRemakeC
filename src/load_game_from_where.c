@@ -51,7 +51,7 @@ static void load_game_from_where(char *extension)
     char *dot;
     uint8_t choice, entry, count;
 
-    ClearTextArea(1, 1, 0x26, 0x16);
+    ClearTextArea(1, 1, BOX_RIGHT, 0x16);
     MenuInitEntries(2);
     choice = ChooseMenu(LoadFromWhereTitle, SourceMenuText, 0, 0);
     switch (choice) {
@@ -98,7 +98,7 @@ static void load_game_from_where(char *extension)
     }
 
     /* menu entries: only those slots (two bytes per entry) */
-    SetMem(MenuEntries, 0x28, 0xff);
+    SetMem(MenuEntries, sizeof(MenuEntries), 0xff);
     count = 0;
     entry = 0;
     for (SaveSlotLetter = FIRST_SLOT; (int8_t)SaveSlotLetter <= LAST_SLOT; SaveSlotLetter++) {
@@ -128,7 +128,7 @@ static void load_game_from_where(char *extension)
     dot = FindCharPtr(path, '.');
     path[dot - path - 1] = SaveSlotLetter;
     ClearStatusLine();
-    PrintAt(0, 0x18, 10, 0, MsgLoading2);
+    PrintAt(0, STATUS_ROW, COLOUR_NORMAL, 0, MsgLoading2);
     GameJustLoaded = 1;
     switch (CharacterSource) {
     case SOURCE_SAVE_DISK: LoadSavedGame(path); break;
@@ -136,7 +136,7 @@ static void load_game_from_where(char *extension)
     }
     FlushKeys();
     ClearStatusLine();
-    GameMode = 0;
+    GameMode = GM_PARTY_MENU;
 }
 
 void LoadGameFromWhere(void)

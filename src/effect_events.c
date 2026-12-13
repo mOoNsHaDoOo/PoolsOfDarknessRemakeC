@@ -57,7 +57,7 @@ void EclWriteCharVar(int16_t var, int16_t value)
 {
     uint16_t v = var;
 
-    if (v >= CV_MEMORIZED && v <= CV_MEMORIZED + 0x8c) {
+    if (v >= CV_MEMORIZED && v <= CV_MEMORIZED + MEMORIZED_SIZE - 1) {
         CurrentPlayer->memorized[v - CV_MEMORIZED] = (uint8_t)value;
         return;
     }
@@ -178,7 +178,7 @@ void CheckMagicResistance(Player *pl)
 
     if (resistance == 0)
         return;
-    if (!IncomingEffect && !(DamageType & 8))
+    if (!IncomingEffect && !(DamageType & DMG_MAGIC))
         return;
     caster_level = (uint8_t)SpellCasterLevel(CastingSpell, 0);
     needed = (int16_t)((11 - caster_level) * 5L) + resistance;
@@ -272,24 +272,24 @@ void TriggerEvent(int16_t event, Player **target)
         EffectEventCheck(target, EF_FIRE_TOUCH);
         EffectEventCheck(target, 0x41);
         EffectEventCheck(target, EF_VORPAL_WEAPON);
-        EffectEventCheck(target, 0x20);
+        EffectEventCheck(target, EF_DISPEL_EVIL_HIT);
         EffectEventCheck(target, 0x58);
         break;
     case 3:
-        EffectEventCheck(target, 0x40);
+        EffectEventCheck(target, EF_POISON_ATTACK);
         EffectEventCheck(target, 0x56);
         EffectEventCheck(target, 0x65);
         EffectEventCheck(target, 0x66);
         EffectEventCheck(target, EF_FIRE_TOUCH);
         EffectEventCheck(target, 0x41);
-        EffectEventCheck(target, 0x20);
+        EffectEventCheck(target, EF_DISPEL_EVIL_HIT);
         EffectEventCheck(target, 0x68);
         EffectEventCheck(target, 0x6c);
         break;
     case 4:
         EffectEventCheck(target, EF_WEAKENED);
         EffectEventCheck(target, 0x69);
-        EffectEventCheck(target, 0x78);
+        EffectEventCheck(target, EF_TERRIFIED);
         EffectEventCheck(target, 0x4b);
         EffectEventCheck(target, 0x74);
         break;
@@ -301,7 +301,7 @@ void TriggerEvent(int16_t event, Player **target)
         EffectEventCheck(target, 0x43);
         EffectEventCheck(target, 0x50);
         EffectEventCheck(target, 0x51);
-        EffectEventCheck(target, 0x70);
+        EffectEventCheck(target, EF_FIRE_SHIELD_70);
         EffectEventCheck(target, 0x52);
         EffectEventCheck(target, 0x67);
         EffectEventCheck(target, 0x7d);
@@ -318,7 +318,7 @@ void TriggerEvent(int16_t event, Player **target)
         EffectEventCheck(target, EF_FIRE_SHIELD_COLD_FLAMES);
         EffectEventCheck(target, EF_FIRE_RESISTANT_RING);
         EffectEventCheck(target, EF_IMMUNE_TO_DRAGON_BREATH);
-        EffectEventCheck(target, 0x4f);
+        EffectEventCheck(target, EF_STONE_IMMUNE_B);
         EffectEventCheck(target, EF_IMMUNE_TO_FIRE);
         EffectEventCheck(target, EF_IMMUNE_TO_COLD);
         EffectEventCheck(target, EF_IN_MINOR_GLOBE_OF_INVULNERABILITY);
@@ -342,25 +342,25 @@ void TriggerEvent(int16_t event, Player **target)
         break;
     case 9:     /* a spell reaches him */
         CheckMagicResistance(*target);
-        EffectEventCheck(target, 0x12);
+        EffectEventCheck(target, EF_HALF_ELF_TRAIT);
         EffectEventCheck(target, EF_DUPLICATED);
         EffectEventCheck(target, 0x28);
         EffectEventCheck(target, EF_WITHIN_GLOBE_OF_INVULNERABILITY);
         EffectEventCheck(target, EF_IN_MINOR_GLOBE_OF_INVULNERABILITY);
         EffectEventCheck(target, EF_IMMUNE_TO_DISEASE);
-        EffectEventCheck(target, 0x4f);
+        EffectEventCheck(target, EF_STONE_IMMUNE_B);
         EffectEventCheck(target, EF_IMMUNE_TO_FEAR);
-        EffectEventCheck(target, 0x5f);
+        EffectEventCheck(target, EF_ELF_TRAIT);
         EffectEventCheck(target, EF_SHIELDED_BY_MIND_BLANK);
         break;
     case 10:    /* to-hit modifiers */
         EffectEventCheck(target, EF_BLESSED);
         EffectEventCheck(target, EF_CURSED);
-        EffectEventCheck(target, 0x1a);
+        EffectEventCheck(target, EF_DWARF_TO_HIT);
         EffectEventCheck(target, EF_BLIND);
         EffectEventCheck(target, EF_ACCURSED);
         EffectEventCheck(target, EF_AFFECTED_BY_PRAYER);
-        EffectEventCheck(target, 0x78);
+        EffectEventCheck(target, EF_TERRIFIED);
         break;
     case 11:    /* armour class */
         EffectEventCheck(target, EF_DISPELLING_EVIL);
@@ -372,7 +372,7 @@ void TriggerEvent(int16_t event, Player **target)
         EffectEventCheck(target, EF_BLIND);
         EffectEventCheck(target, EF_PROTECTED_FROM_EVIL_10FT);
         EffectEventCheck(target, EF_PROTECTED_FROM_GOOD_10FT);
-        EffectEventCheck(target, 0x76);
+        EffectEventCheck(target, EF_DANCING);
         EffectEventCheck(target, EF_MAGICALLY_HIGHLIGHTED);
         EffectEventCheck(target, EF_IRON_SKIN);
         break;
@@ -392,19 +392,19 @@ void TriggerEvent(int16_t event, Player **target)
         EffectEventCheck(target, EF_FIRE_SHIELD_COLD_FLAMES);
         EffectEventCheck(target, EF_FIRE_RESISTANT_RING);
         EffectEventCheck(target, 0x5e);
-        EffectEventCheck(target, 0x61);
-        EffectEventCheck(target, 0x7e);
+        EffectEventCheck(target, EF_SHORT_RACE_SAVES);
+        EffectEventCheck(target, EF_GAZE_IMMUNE);
         break;
     case 13:    /* knocked out: nothing */
         break;
     case 14:
         EffectEventCheck(target, 0x46);
-        EffectEventCheck(target, 0x53);
-        EffectEventCheck(target, 0x54);
-        EffectEventCheck(target, 0x55);
-        EffectEventCheck(target, 0x5a);
-        EffectEventCheck(target, 0x5b);
-        EffectEventCheck(target, 0x60);
+        EffectEventCheck(target, EF_BREATH_FIRE);
+        EffectEventCheck(target, EF_BREATH_FIRE2);
+        EffectEventCheck(target, EF_BREATH_COLD);
+        EffectEventCheck(target, EF_BREATH_POISON);
+        EffectEventCheck(target, EF_BREATH_LIGHTNING);
+        EffectEventCheck(target, EF_BREATH_ACID);
         EffectEventCheck(target, 0x3a);
         EffectEventCheck(target, 0x75);
         EffectEventCheck(target, 0x72);
@@ -420,8 +420,8 @@ void TriggerEvent(int16_t event, Player **target)
         EffectEventCheck(target, EF_INVISIBLE_SPELL);
         EffectEventCheck(target, EF_INVISIBLE_TO_ANIMALS);
         EffectEventCheck(target, EF_BLINKING);
-        EffectEventCheck(target, 0x2f);
-        EffectEventCheck(target, 0x30);
+        EffectEventCheck(target, EF_DWARF_TRAIT);
+        EffectEventCheck(target, EF_GNOME_TRAIT);
         EffectEventCheck(target, EF_WEARING_MAGICAL_CLOAK);
         break;
     case 17:
@@ -514,7 +514,7 @@ void CheckCombatantInCloud(Player *pl, int16_t save_allowed, int16_t no_stinking
         DamageAmount = 0xff;
         TriggerEvent(9, &pl);
         if (DamageAmount && pl->active &&
-            (!(uint8_t)save_allowed || !SavingThrow(pl, 4, 0))) {
+            (!(uint8_t)save_allowed || !SavingThrow(pl, SAVE_VS_SPELL, 0))) {
             PlayerMessage(pl, MsgCutByKnives, 10, 0);
             WaitShort();
             DamagePlayer(pl, RollDamageDice(8, 8), 0, 0);
@@ -530,7 +530,7 @@ void CheckCombatantInCloud(Player *pl, int16_t save_allowed, int16_t no_stinking
             poisoned_to_death(pl, MsgIsPoisoned1, MsgIsKilled1);
             break;
         case 5:
-            if (!SavingThrow(pl, 0, -4))
+            if (!SavingThrow(pl, SAVE_VS_POISON, -4))
                 poisoned_to_death(pl, MsgIsPoisoned2, MsgIsKilled2);
             break;
         case 6:

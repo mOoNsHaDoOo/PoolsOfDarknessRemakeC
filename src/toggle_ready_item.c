@@ -23,9 +23,6 @@ extern __far char MsgWrongMagicalOrder[]; /* $3233B, never shown */
 extern __far char MsgOnlyKender[];       /* $3234F, never shown */
 extern __far char MsgThiefLevelTooLow[]; /* $32365, never shown */
 
-/* Item.spell_slot[3] of a magic item: effect, bit 7 while readied only */
-#define EFFECT_MASK      0x7f
-
 #define MAGE_LEVEL_5        SLOTS(SPELLS_MAGE, 5)
 
 /* why an item cannot be readied */
@@ -57,8 +54,8 @@ void ApplyItemSpecial(struct Item *item, int16_t readying)
          * 5th level spells memorized beyond them are forgotten */
         level = (uint8_t)ClassLevel(pl, CL_MAGE);
         pl->spells_per_level[MAGE_LEVEL_5] = 0;
-        if (level > 29)
-            level = 29;
+        if (level > CLASS_LEVELS_MAX)
+            level = CLASS_LEVELS_MAX;
         else if (level < 2)
             level = 2;
         pl->spells_per_level[MAGE_LEVEL_5] +=

@@ -266,7 +266,7 @@ void VaultMenu(void)
                 break;
             case VAULT_SHARE:
                 ChooseCoinType(0);
-                ClearTextArea(1, 17, 38, 22);
+                ClearTextArea(1, 17, BOX_RIGHT, 22);
                 break;
             case VAULT_DROP:
                 DropItemToVault(&redraw);
@@ -312,7 +312,7 @@ void DrawFrameDivider(int16_t row)
 void DrawPlainFrame(void)
 {
     DrawOnFrontScreen(0);
-    ClearTextArea(1, 1, 38, 22);
+    ClearTextArea(1, 1, BOX_RIGHT, 22);
     DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_TOP);
     DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_LEFT);
     DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_RIGHT);
@@ -376,7 +376,7 @@ void DrawMemorizeFrame(void)
 void DrawCombatFrame(void)
 {
     DrawOnFrontScreen(0);
-    ClearTextArea(23, 1, 38, 21);
+    ClearTextArea(23, 1, BOX_RIGHT, 21);
     DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_TOP);
     DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_LEFT);
     DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_RIGHT);
@@ -405,7 +405,7 @@ void ShowGenFrame(void)
     SetPictureGroup(DISK_3);
     LoadPicture(GenFrameName, 1, 0, 0, &GenFramePicture);
     DrawOnFrontScreen(0);
-    ClearTextArea(1, 1, 38, 13);
+    ClearTextArea(1, 1, BOX_RIGHT, 13);
     DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_TOP);
     DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_LEFT);
     DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_RIGHT);

@@ -127,7 +127,7 @@ int16_t InputNumberField(char *prompt, int16_t text_colour, int16_t background)
     open_input_box(back);
     SetMessageColour(COLOURS(colour, back));
     do {
-        number = InputNumber(0, 0x7fff, prompt, (int16_t)(callers_d2 >> 16));
+        number = InputNumber(0, INT16_MAX, prompt, (int16_t)(callers_d2 >> 16));
     } while (number < 0);
     PopMessageWindow();
     return number;
@@ -310,5 +310,5 @@ void PressButtonToContinue(void)
 void ShowLoadingMessage(void)
 {
     ClearTextArea(21, STATUS_ROW, 39, STATUS_ROW);
-    PrintAt(0, STATUS_ROW, 10, 0, MsgLoading);
+    PrintAt(0, STATUS_ROW, COLOUR_NORMAL, 0, MsgLoading);
 }

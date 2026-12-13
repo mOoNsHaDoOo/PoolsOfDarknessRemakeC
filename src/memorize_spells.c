@@ -196,7 +196,7 @@ int8_t SpellsLeftToMemorize(int16_t level, int16_t spell_class, uint8_t *selecte
     }
     *selected = count;
 
-    allowed = pl->spells_per_level[(int8_t)cls * 9 + lvl - 1];
+    allowed = pl->spells_per_level[SLOTS((int8_t)cls, lvl)];
     if (count > allowed)
         count = allowed;
     left = (int8_t)(allowed - count);
@@ -227,7 +227,7 @@ int8_t CanUseMagicHere(int16_t action)
     why[0] = '\0';
     if ((uint8_t)action == MAGIC_CAST && GameVars->no_magic != 0) {
         strcpy(why, MsgNoMagicHere);
-    } else if (CurrentPlayer->status == 1 || CurrentPlayer->active == 0) {
+    } else if (CurrentPlayer->status == STATUS_ANIMATED || CurrentPlayer->active == 0) {
         strcpy(why, MsgNotInCondition);
         switch ((uint8_t)action) {
         case MAGIC_CAST:     StrCat(why, MsgToCastSpells); break;

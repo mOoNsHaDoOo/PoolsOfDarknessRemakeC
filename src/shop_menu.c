@@ -96,13 +96,13 @@ void ShopMenu(void)
             if (!f.has_treasure) {
                 leave = 1;
             } else {
-                PrintTextBox(1, 17, 38, 22, 10, 0, 1, ShopkeeperSaysText);
-                PrintTextBox(1, 17, 38, 22, 15, 0, 0, GoBackForItemsText);
+                PrintTextBox(1, 17, BOX_RIGHT, 22, COLOUR_NORMAL, 0, 1, ShopkeeperSaysText);
+                PrintTextBox(1, 17, BOX_RIGHT, 22, COLOUR_WHITE, 0, 0, GoBackForItemsText);
                 /* the original also pushes a word 1 after the text */
                 if (!AskYesNo(EmptyTextPtr))
                     leave = 1;
                 else
-                    ClearTextArea(1, 17, 38, 22);
+                    ClearTextArea(1, 17, BOX_RIGHT, 22);
             }
             break;
         }

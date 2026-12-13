@@ -20,7 +20,7 @@ void SpellResurrection(void)
     struct Player *target = FirstSpellTarget;
 
     if (target->status == STATUS_DEAD && target->ability[AB_CON].base != 0 &&
-        (int8_t)target->race > 0) {
+        (int8_t)target->race > RACE_ELF) {
         RemoveEffect(target, EF_POISONED, NULL);
         target->status = STATUS_OKAY;
         target->active = 1;

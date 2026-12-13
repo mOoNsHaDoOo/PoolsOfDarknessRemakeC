@@ -63,7 +63,7 @@ void SpiritualHammerEffect(struct Player *pl, struct Effect *ef, int16_t removin
         }
         saved = CurrentPlayer;
         CurrentPlayer = pl;
-        if (it != NULL && pl->readied[0] == NULL) {
+        if (it != NULL && pl->readied[RD_WEAPON] == NULL) {
             ToggleReadyItem(it);
             it->readied = 1;
         }

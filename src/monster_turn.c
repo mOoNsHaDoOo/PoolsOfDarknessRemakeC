@@ -52,7 +52,7 @@ int8_t MonsterTurn(struct Player *mon)
     going = 1;
     done = 0;
     TriggerEvent(EVENT_AI_TURN, &mon);
-    if (mon->combat_side == 0 && BandageDying(1))
+    if (mon->combat_side == SIDE_PARTY && BandageDying(1))
         mon->turn->initiative = 0;      /* a party member bandaged a friend */
     if (mon->turn->initiative == 0)
         going = 0;
@@ -78,12 +78,12 @@ int8_t MonsterTurn(struct Player *mon)
         /* can it hit its target from here? */
         HasAmmunition = 0;
         reach = 1;
-        if (mon->readied[0] != NULL)
-            reach = ItemTypes[mon->readied[0]->type].range;
+        if (mon->readied[RD_WEAPON] != NULL)
+            reach = ItemTypes[mon->readied[RD_WEAPON]->type].range;
         if (reach == 0 || reach == 0xff)
             reach = 1;
         target = mon->turn->target;
-        if (!target->active || target->combat_side == 0)
+        if (!target->active || target->combat_side == SIDE_PARTY)
             target = NULL;
         if (target != NULL && CanAttack(mon, target, 0)) {
             target_x = CombatantX(target);
@@ -190,7 +190,7 @@ int8_t CheckCombatHotkeys(struct Player *mon)
             break;
         case KEY_SPACE:
             for (pl = PartyList; pl != NULL; pl = pl->next) {
-                if (pl->control < 0x80 && pl->status != STATUS_ANIMATED)
+                if (pl->control < CONTROL_NPC && pl->status != STATUS_ANIMATED)
                     pl->auto_control = 0;
             }
             if (!mon->auto_control) {

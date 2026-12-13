@@ -26,9 +26,9 @@ void ShowFunds(void)
 
     strcpy(amount, FormatText(FmtPersonalFundsNum, CurrentPlayer->platinum));
     PadLeft(amount, FUNDS_WIDTH);
-    PrintAt(1, 20, 15, 0, FormatText(MsgPersonalFunds, amount));
+    PrintAt(1, 20, COLOUR_WHITE, 0, FormatText(MsgPersonalFunds, amount));
 
     strcpy(amount, FormatText(FmtPooledFundsNum, PooledMoney[COIN_PLATINUM]));
     PadLeft(amount, FUNDS_WIDTH);
-    PrintAt(1, 21, 15, 0, FormatText(MsgPooledFunds, amount));
+    PrintAt(1, 21, COLOUR_WHITE, 0, FormatText(MsgPooledFunds, amount));
 }

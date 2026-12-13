@@ -73,7 +73,7 @@ void EclWho(void)
     MenuHasKeys = 0;
     NoSuchMember = 0;
     EclReadOperands(1);
-    ClearTextArea(1, 17, 38, 22);
+    ClearTextArea(1, 17, BOX_RIGHT, 22);
     strcpy(question, EclStringBuffer);
     if (StringsEqualNoCase(question, MsgWhoDisarmLong))
         strcpy(question, MsgWhoDisarm);

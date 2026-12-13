@@ -12,8 +12,6 @@
 extern __far char MsgIsDispelled[];        /* $24854 */
 extern __far char MsgResistsDispelEvil[];  /* $24861 */
 
-#define EF_DISPEL_EVIL_HIT  0x20
-
 /*
  * DispelEvilEffect   [$247b8]
  * When the cleric hits his target: an evil creature that fails its

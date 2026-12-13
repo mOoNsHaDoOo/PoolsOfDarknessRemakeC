@@ -306,7 +306,7 @@ void ComputeSavingThrows(Player *pl)
 
     for (it = pl->items; it != NULL && !con_item; it = it->next) {
         if (it->spell_slot[3] > EFFECT_PASSIVE && it->readied)
-            con_item = (it->spell_slot[3] & 0x7f) == POWER_CON_SAVES;
+            con_item = (it->spell_slot[3] & EFFECT_MASK) == POWER_CON_SAVES;
     }
     for (kind = 0; kind < SAVE_KINDS; kind++) {
         save = &pl->saving_throw[kind];
@@ -404,17 +404,17 @@ int8_t CanDualClassTo(int16_t new_class, Player *pl)
 
     current = HumanCurrentClass(pl);
     ok = (uint8_t)current != RaceClassLists[(int8_t)pl->race].cls[LoopCounter - 1];
-    for (ability = 0; ability <= 5; ability++) {
+    for (ability = 0; ability <= AB_CHA; ability++) {
         if (ClassMinAbilities[HumanCurrentClass(pl)].ability[ability] >= 9 &&
             pl->ability[ability].base <= 14)
             break;
     }
-    ok = ok && ability > 5;
-    for (ability = 0; ability <= 5; ability++) {
+    ok = ok && ability > AB_CHA;
+    for (ability = 0; ability <= AB_CHA; ability++) {
         if (ClassMinAbilities[cls].ability[ability] >= 9 && pl->ability[ability].base <= 16)
             break;
     }
-    ok = ok && ability > 5;
+    ok = ok && ability > AB_CHA;
     for (n = 0; ClassAlignmentTable[cls].count > n && ClassAlignmentTable[cls].alignment[n] != pl->alignment; n++)
         ;
     ok = ok && ClassAlignmentTable[cls].count > n;
@@ -474,7 +474,7 @@ int8_t DualClassMenu(Player *pl)
     DualClassRedraw = 1;
     for (;;) {
         MenuInitEntries(1);
-        DualClassChoice = ListMenu(TextDualClassTitle, TextDualClassExit, 1, 2, 0x26,
+        DualClassChoice = ListMenu(TextDualClassTitle, TextDualClassExit, 1, 2, BOX_RIGHT,
                                    0x16, DualClassMenuList, DualClassFirst, 0,
                                    &DualClassRedraw, &DualClassEntries,
                                    &DualClassLine);
@@ -487,7 +487,7 @@ int8_t DualClassMenu(Player *pl)
     /* the class picked */
     pl->experience = 0;
     pl->attacks_base[0] = 2;
-    for (new_class = 0; new_class <= 6; new_class++) {
+    for (new_class = 0; new_class <= CL_THIEF; new_class++) {
         if (StringsEqualNoCase(ClassNames[new_class], DualClassLine->text))
             break;
     }
@@ -515,7 +515,7 @@ int8_t DualClassMenu(Player *pl)
     }
     pl->char_class = new_class;
     ClearStatusLine();
-    ShowMessageLine(FmtDualClassBecomes, 10, 0, pl->name, MsgBecomesA, ClassNames[new_class]);
+    ShowMessageLine(FmtDualClassBecomes, COLOUR_NORMAL, 0, pl->name, MsgBecomesA, ClassNames[new_class]);
     SetMem(pl->memorized, sizeof(pl->memorized), 0);
     UpdateClassAbilities(pl);
     ComputeClericSpells(pl);

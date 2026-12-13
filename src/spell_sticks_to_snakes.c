@@ -5,8 +5,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
-
-#define EF_POISON_ATTACK  0x40  /* handler: the poison of the attack */
+#include "pod_game.h"
 
 
 extern __far char NoMsgPoison[];        /* $42360 "" */

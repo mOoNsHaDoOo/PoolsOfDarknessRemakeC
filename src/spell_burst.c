@@ -116,7 +116,7 @@ int8_t CanAdvanceLevel(struct Player *pl)
     uint8_t level;
     int32_t needed;
 
-    for (cls = 0; cls < 7 && !can; cls++) {
+    for (cls = 0; cls < CLASS_COUNT && !can; cls++) {
         if (pl->level[cls] == 0 || pl->level[cls] >= MAX_LEVEL)
             continue;
         level = pl->level[cls];

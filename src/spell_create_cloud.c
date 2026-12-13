@@ -10,11 +10,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-/* spells that make a cloud, and the cell code drawn for each */
-#define CELL_STINKING_CLOUD  0x1d
-#define CELL_CLOUDKILL       0x1c
-#define CELL_CLOUD_65        0x1b
-
 extern __far char MsgIsCured2[];         /* $41436 */
 extern __far char MsgNoLongerBlind[];   /* $4143F */
 extern __far char MsgRegainsIntellect[]; /* $41452 */
@@ -85,7 +80,7 @@ void SpellCreateCloud(void)
         }
         f.occupant[part - 1] = f.who;
         f.cell = (uint8_t)CombatCellWithOverlays(x, y);
-        f.cloud->present[part] = (f.cell != 0 && CombatTileInfo[f.cell].move_cost != 0xff);
+        f.cloud->present[part] = (f.cell != 0 && CombatTileInfo[f.cell].move_cost != IMPASSABLE);
         f.cloud->cell[part] = f.cell;
         if (f.cloud->present[part])
             Combatants.map->cell[y][x] = f.cloud->kind;

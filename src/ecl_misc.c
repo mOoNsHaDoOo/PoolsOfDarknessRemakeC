@@ -306,11 +306,11 @@ void ShowDamage(int16_t damage, Player *pl)
     if (TextRow > 22) {
         TextRow = 17;
         scrolled = 1;
-        ShowMessageAndWait(15, 0, TextPressToContinue);
+        ShowMessageAndWait(COLOUR_WHITE, 0, TextPressToContinue);
     }
     TextColumn = 38;
-    PrintTextBox(1, 17, 38, 22, 15, 0, scrolled, text);
+    PrintTextBox(1, 17, BOX_RIGHT, 22, COLOUR_WHITE, 0, scrolled, text);
     UpdateDyingStatus(pl, damage);
-    ClearTextArea(17, 1, 38, 15);
+    ClearTextArea(17, 1, BOX_RIGHT, 15);
     ShowPartyList(CurrentPlayer);
 }

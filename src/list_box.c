@@ -438,7 +438,7 @@ void ListBoxClick(int16_t gadget, int16_t x, int16_t y)
     VirtualDistance(box->top + VIRTUAL_ORIGIN, box->left + VIRTUAL_ORIGIN, x, y, &row, &column);
     if (ListBoxSelect((row >> 2) + box->first, 1, box) == 1 && box->activate != NULL) {
         if ((int8_t)box->activate())        /* the original tests the low byte */
-            GadgetMessage(gadget, 0x14);
+            GadgetMessage(gadget, GMSG_SET_FLAG + 4);
         return;
     }
     while (!GetMouseRelease(&x, &y)) {

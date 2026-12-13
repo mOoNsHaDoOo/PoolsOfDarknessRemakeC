@@ -234,8 +234,8 @@ void AddMenuWordGadgets(int16_t x, int16_t count, char **words)
             row = BAR_ROW;
         lower = ToLowerCase((int8_t)words[n][0]);
         upper = ToUpperCase((int8_t)words[n][0]);
-        AddUiGadget(1, row, x, words[n], 0x24, length, 0x20, upper, 0x21, lower,
-                    0x14, 0x15, 0);
+        AddUiGadget(G_BUTTON, row, x, words[n], G_HEIGHT, length, G_HOTKEY, upper, G_HOTKEY2, lower,
+                    G_SET_FLAG(4), G_SET_FLAG(5), 0);
         if (MenuWordMarked && MarkedMenuWord == n)
             x = start_x;
         else
@@ -271,12 +271,12 @@ void AddMenuBarGadgets(int16_t count, char **words, char *prompt, int16_t all_ke
             length++;
         }
         if ((int8_t)show)
-            PrintAt(0, 0x18, 10, 6, FmtString, text);
+            PrintAt(0, STATUS_ROW, COLOUR_NORMAL, 6, FmtString, text);
         x = length * 4 + BAR_LEFT;
     }
     if (!(int8_t)show)
         return;
-    AddUiGadget(7, (int8_t)all_keys ? MenuBarKeyFilter : MenuBarEscKeyFilter, 0x14, 0);
+    AddUiGadget(G_KEY_HANDLER, (int8_t)all_keys ? MenuBarKeyFilter : MenuBarEscKeyFilter, G_SET_FLAG(4), 0);
     if (*words[0] != '\0')
         AddMenuWordGadgets(x, count, words);
 }

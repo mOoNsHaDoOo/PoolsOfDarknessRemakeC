@@ -13,6 +13,12 @@
 #define MAX_ITEM_SPELLS  0x33   /* entries of SpellMenuItems */
 #define RANGE_TOUCH      0xff   /* SpellInfo.range_base of the touch spells */
 
+/* spell ids with a duration or range of their own (SpellNames) */
+#define SP_MIND_BLANK        0x7a
+#define SP_POWER_WORD_KILL   0x7d
+#define SP_POTION_OF_SPEED   0x7f
+#define SP_POTION_OF_FROST   0x80
+
 /* the character knows spell n (as KNOWS in camp_fix.c, the byte read signed) */
 #define KNOWS_SIGNED(pl, n)  ((int8_t)(pl)->known_spells[((n) - 1) >> 3] & BitMasks[((n) - 1) & 7])
 
@@ -169,8 +175,7 @@ int8_t BuildSpellList(int16_t kind)
     case LIST_KNOWN:
         for (i = 1; i <= LAST_SPELL_ID; i++) {
             if (KNOWS_SIGNED(pl, i) &&
-                pl->spells_per_level[(int8_t)SpellTable[i].spell_class * 9 +
-                                     (SpellTable[i].spell_level - 1)] != 0 &&
+                pl->spells_per_level[SLOTS((int8_t)SpellTable[i].spell_class, SpellTable[i].spell_level)] != 0 &&
                 CanUseSpellClass(pl, i, 0))
                 InsertSpellEntry(i);
         }
@@ -228,7 +233,7 @@ int8_t SpellRange(int16_t spell)
     } else {
         range = (uint8_t)(si->range_base + si->range_per_level * 6);
     }
-    if ((uint8_t)spell == 0x7d)
+    if ((uint8_t)spell == SP_POWER_WORD_KILL)
         range /= 4;
     if (range == 0 && si->targeting != 0)
         range = 1;
@@ -250,14 +255,14 @@ int16_t SpellDuration(int16_t spell)
     switch ((uint8_t)spell) {
     case 0x1a:
         return 0xec4;
-    case 0x79:
+    case SP_IRRESISTIBLE_DANCE:
         return RollDice(1, 4) + 1;
-    case 0x7a:
+    case SP_MIND_BLANK:
         return 0x5a0;
-    case 0x7f:
-    case 0x82:
+    case SP_POTION_OF_SPEED:
+    case SP_WAND_OF_PARALYZATION:
         return RollDice(5, 4);
-    case 0x80:
+    case SP_POTION_OF_FROST:
         return RollDice(1, 4) * 10 + 40;
     default:
         level = (uint8_t)SpellCasterLevel((uint8_t)spell, 0);

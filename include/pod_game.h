@@ -250,5 +250,20 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 /* item types shown flying even when not ammunition (ShowMissileAttack) */
 #define IT_DART_A            0x1c
 #define IT_DART_B            0x1d
+/* Item.spell_slot[3]: the power, without EFFECT_PASSIVE */
+#define EFFECT_MASK          0x7f
+
+/* effect types without a name in EffectNames, added by one module and
+ * checked by TriggerEvent */
+#define EF_HALF_ELF_TRAIT    0x12   /* permanent effects given at creation */
+#define EF_DWARF_TRAIT       0x2f
+#define EF_GNOME_TRAIT       0x30
+#define EF_ELF_TRAIT         0x5f
+#define EF_SHORT_RACE_SAVES  0x61   /* dwarves, gnomes, halflings */
+#define EF_DISPEL_EVIL_HIT   0x20   /* removed with EF_DISPELLING_EVIL */
+#define EF_POISON_ATTACK     0x40   /* handler: the poison of the attack */
+#define EF_STONE_IMMUNE_B    0x4f   /* the petrifying gaze fails against it */
+#define EF_FIRE_SHIELD_70    0x70   /* effect $70, added with both fire shields */
+#define EF_TERRIFIED         0x78
 
 #endif

@@ -19,7 +19,7 @@ extern __far char MsgNoMemoryMLoadNl[]; /* $4F22A */
  */
 void LoadSongLibrary(int16_t disk, char *name)
 {
-    char path[79];
+    char path[FILE_NAME_SIZE];
 
     strcpy(path, name);
     SetFileExtension(path, SongLibraryExt, 1);
