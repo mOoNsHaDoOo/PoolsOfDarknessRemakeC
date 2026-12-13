@@ -10,11 +10,12 @@
 #include "pod.h"
 
 /* events of a voice: two bytes, a note (pitch, length code) or a command */
-#define EV_REST          0x80   /* note: silence */
-#define EV_KEY_OFF       0x81   /* command: note off, set the voice parameter */
-#define EV_INSTRUMENT    0x84   /* command: instrument */
-#define LEN_COMMAND      0x80   /* length byte: the event is a command */
-#define LEN_TIED         0x40   /* length byte: tied to the next note */
+#define MUSIC_EV_REST       0x80   /* note: silence */
+#define MUSIC_EV_KEY_OFF    0x81   /* command: note off, set the voice parameter */
+#define MUSIC_EV_INSTRUMENT 0x84   /* command: instrument */
+#define MUSIC_EV_END        0xff   /* end of the voice's events */
+#define LEN_COMMAND         0x80   /* length byte: the event is a command */
+#define LEN_TIED            0x40   /* length byte: tied to the next note */
 
 /* MusicVoice.state */
 #define VOICE_REST       0      /* one tick of silence before a repeated note */
@@ -83,20 +84,21 @@ void MusicTick(int32_t now)
             continue;
         }
         /* commands */
-        for (ev = voice->events; (ev[0] > EV_REST || (ev[1] & LEN_COMMAND)) && ev[0] != EV_END;
+        for (ev = voice->events;
+             (ev[0] > MUSIC_EV_REST || (ev[1] & LEN_COMMAND)) && ev[0] != MUSIC_EV_END;
              ev += 2) {
             switch (ev[0]) {
-            case EV_KEY_OFF:
+            case MUSIC_EV_KEY_OFF:
                 voice_off(v, voice);
                 SetVoiceInstrument(v, ev[1]);
                 break;
-            case EV_INSTRUMENT:
+            case MUSIC_EV_INSTRUMENT:
                 voice->instrument = ev[1];
                 break;
             }
             voice->events += 2;
         }
-        if (ev[0] == EV_END) {
+        if (ev[0] == MUSIC_EV_END) {
             voice->next_time = 0;
             voice_off(v, voice);
             ended = 1;
@@ -111,7 +113,7 @@ void MusicTick(int32_t now)
             voice->next_time++;
             voice->remainder -= voice->tick_length;
         }
-        if (ev[0] == EV_REST) {
+        if (ev[0] == MUSIC_EV_REST) {
             voice_off(v, voice);
         } else {
             if (voice->state != VOICE_TIED && MusicEnabled) {

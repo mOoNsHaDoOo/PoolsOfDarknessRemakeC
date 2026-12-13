@@ -21,11 +21,6 @@ extern __far char MsgIsCured[];         /* $231B8 */
 #define CRITICAL_ABOVE      16
 
 
-/* events (TriggerEvent) */
-#define EV_TO_HIT           10
-#define EV_SAVING_THROW     12
-#define EV_ATTACKED         16
-
 /*
  * EclAttackHits   [$22cee]
  * A to-hit roll of a script against target: d20 + bonus above his armour
@@ -42,7 +37,7 @@ int8_t EclAttackHits(Player *target, int16_t bonus)
     CriticalHit = HitRollValue > CRITICAL_ABOVE;
     if (HitRollValue == 20)
         HitRollValue = ROLL_NATURAL_20;
-    TriggerEvent(EV_ATTACKED, &target);
+    TriggerEvent(EVENT_TO_HIT_AGAINST, &target);
     if (HitRollValue < 0)
         return hit;
     if (HitRollValue + (uint8_t)bonus > target->armor_class)
@@ -71,8 +66,8 @@ int8_t AttackRoll(Player *attacker, Player *target, int16_t needed)
     CriticalHit = HitRollValue > CRITICAL_ABOVE;
     if (HitRollValue == 20)
         HitRollValue = ROLL_NATURAL_20;
-    TriggerEvent(EV_TO_HIT, &attacker);
-    TriggerEvent(EV_ATTACKED, &target);
+    TriggerEvent(EVENT_TO_HIT, &attacker);
+    TriggerEvent(EVENT_TO_HIT_AGAINST, &target);
 
     if (attacker->combat_side == SIDE_PARTY) {
         bonus = GameVars->party_hit_bonus;
@@ -118,7 +113,7 @@ int8_t SavingThrow(Player *pl, int16_t type, int16_t bonus)
     default:
         SaveRollValue = SaveRollValue + pl->save_bonus + (int8_t)bonus;
         SavingThrowType = kind;
-        TriggerEvent(EV_SAVING_THROW, &pl);
+        TriggerEvent(EVENT_SAVING_THROW, &pl);
         SaveSucceeded = (uint8_t)SaveRollValue >= pl->saving_throw[kind];   /* unsigned here */
         break;
     }

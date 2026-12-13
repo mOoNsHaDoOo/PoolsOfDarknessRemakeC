@@ -8,8 +8,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define EVENT_SPELL_EFFECT   0x12   /* TriggerEvent: a spell effect was added */
-
 
 extern __far char NoMsgFireball[];      /* $41AA8 "" */
 extern __far char MsgIsHasted[];        /* $41BA6 */
@@ -46,7 +44,8 @@ void SpellFireball(void)
  * CounterEffectOnSide   [$41aaa]
  * Keeps the targets of the given side, as many as the caster level; on a
  * target that has 'effect' (the opposite spell) it is only cancelled.
- * The others get the spell, and the event of a new effect.
+ * The others get the spell, and their attacks of the round are counted
+ * again (EVENT_ROUND_ATTACKS).
  */
 void CounterEffectOnSide(int16_t effect, int16_t side, char *message)
 {
@@ -67,7 +66,7 @@ void CounterEffectOnSide(int16_t effect, int16_t side, char *message)
     ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, message);
     for (i = 1; i <= SpellTargetCount; i++) {
         if (SpellTargets[i] != NULL)
-            TriggerEvent(EVENT_SPELL_EFFECT, &SpellTargets[i]);
+            TriggerEvent(EVENT_ROUND_ATTACKS, &SpellTargets[i]);
     }
 }
 

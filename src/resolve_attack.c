@@ -23,8 +23,6 @@ extern __far char MsgAlreadyTargeted2[];  /* $19D2D, same text */
 #define AREA_FOUND(i)        COMBATANT(AreaFound[(i) - 1].combatant)   /* i-th (1-based) in the area */
 #define BLOWS_HIT(a)         BlowsHit[a]
 #define BLOWS_TRIED(a)       BlowsTried[a]
-#define EVENT_DEFENDS        0x0b       /* TriggerEvent: the defender is attacked */
-#define EVENT_HIT_BASE       1          /* + attack number: a blow did damage */
 #define LARGE_SIZE(pl)       ((pl)->combat_size > 0x80 || ((pl)->combat_size & 7) > 1)
 
 /* spells and targeting (SpellInfo.targeting: low nibble kind) */
@@ -109,7 +107,7 @@ void ResolveAttack(struct Player *attacker, struct Player *defender, int16_t fro
                                         weapon.large_damage_bonus;
         }
         RecalcStats(defender);
-        TriggerEvent(EVENT_DEFENDS, &defender);
+        TriggerEvent(EVENT_ARMOR_CLASS, &defender);
 
         /* armour class to hit: from behind when it is busy with others */
         rear = 0;
@@ -144,7 +142,7 @@ void ResolveAttack(struct Player *attacker, struct Player *defender, int16_t fro
                 if (defender->active)
                     DealDamage(attacker, defender, kind, DamageAmount, DamageAmount, 1);
                 if (defender->active && DamageAmount > 0)
-                    TriggerEvent(EVENT_HIT_BASE + a, &attacker);
+                    TriggerEvent(EVENT_HIT_1 - 1 + a, &attacker);
                 if (!defender->active)
                     defender_down = 1;
                 if (!attacker->active)

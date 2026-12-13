@@ -27,7 +27,7 @@ void SpellPoison(void)
     ApplySpellToTargets(CastingSpell, 0, 0, 0, 8, NoMsgPoison);
     target = CurrentPlayer->turn->target;
     IncomingEffect = EF_POISON_ATTACK;
-    TriggerEvent(EVENT_ATTACKED, &target);
+    TriggerEvent(EVENT_SPELL_REACHES, &target);
     if (IncomingEffect == EF_POISON_ATTACK)
         CallEffectHandler(EF_POISON_ATTACK, CurrentPlayer, NULL, 0);
 }

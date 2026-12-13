@@ -9,9 +9,32 @@
 
 #include "pod_shared.h"
 
-/* TriggerEvent */
-#define EVENT_ATTACKED       9      /* the target is attacked */
-#define EVENT_ROUND_ATTACKS  0x12   /* attacks of the round computed */
+/* events of TriggerEvent: what happens to the character *target; the
+ * effects that react to it may change the globals named */
+#define EVENT_ATTACK_DECLARED   0   /* he attacks turn->target (no effect reacts) */
+#define EVENT_TARGET_CHOSEN     1   /* CurrentPlayer chooses him as target (AttackForbidden) */
+#define EVENT_HIT_1             2   /* his first attack hit and did damage */
+#define EVENT_HIT_2             3   /* ... his second attack */
+#define EVENT_DAMAGE_ROLLED     4   /* he rolled the damage of an attack (DamageAmount) */
+#define EVENT_DAMAGE_RECEIVED   5   /* an attack's damage reaches him: mirror images, ... */
+#define EVENT_DAMAGE            6   /* he takes damage (DamageAmount): resistances, immunities */
+#define EVENT_CAN_ACT           7   /* his combat turn comes: held, asleep, stunned (initiative) */
+#define EVENT_PLACED            8   /* placed on the combat map */
+#define EVENT_SPELL_REACHES     9   /* a spell reaches him: magic resistance, globes, immunities
+                                     * (IncomingEffect, DamageAmount) */
+#define EVENT_TO_HIT           10   /* he makes a to-hit roll (HitRollValue) */
+#define EVENT_ARMOR_CLASS      11   /* he is about to be attacked: his armour class */
+#define EVENT_SAVING_THROW     12   /* he makes a saving throw (SaveRollValue) */
+#define EVENT_KNOCKED_OUT      13   /* he went down (no effect reacts) */
+#define EVENT_AI_TURN          14   /* an automatic turn starts: breath weapons, ... */
+#define EVENT_TURN_BEGUN       15   /* his turn begins: charm, silence, nausea */
+#define EVENT_TO_HIT_AGAINST   16   /* a to-hit roll is made against him (HitRollValue) */
+#define EVENT_MORALE           17   /* a morale check is made (MoraleValue) */
+#define EVENT_ROUND_ATTACKS    18   /* his attacks of the round are counted (RoundAttacks) */
+#define EVENT_ROUND_END        19   /* the combat round ends */
+#define EVENT_DAMAGE_NOT_SAVED 20   /* he takes damage he did not save against: fire shields */
+#define EVENT_NO_SPELL         21   /* his turn begins with no spell prepared: confusion */
+#define EVENT_COMBAT_START     24   /* the combat starts */
 
 /* locals of CheckCombatantInCloud, laid out as in the original frame */
 struct CloudCheckFrame {

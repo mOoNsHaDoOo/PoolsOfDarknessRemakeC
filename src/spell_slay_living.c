@@ -23,7 +23,7 @@ void SpellSlayLiving(void)
 
     DamageType = DMG_DEATH;
     DamageAmount = 0x43;
-    TriggerEvent(EVENT_ATTACKED, &target);
+    TriggerEvent(EVENT_SPELL_REACHES, &target);
     if (DamageAmount == 0) {
         PlayerMessage(target, MsgSlayUnaffected, 10, 1);
         return;

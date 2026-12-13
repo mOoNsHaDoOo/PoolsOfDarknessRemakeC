@@ -26,20 +26,20 @@
 #define BEND_CENTRE    0x2000       /* Channel.bend: the pitch not bent */
 
 /* controllers (first byte of a control change message) */
-#define CC_GLIDE_TIME       5
-#define CC_DATA_ENTRY       6       /* value of the registered parameter */
-#define CC_VOLUME           7
-#define CC_PAN              10
-#define CC_GLIDE_TIME_LSB   37
-#define CC_SUSTAIN          64
-#define CC_GLIDE            65
-#define CC_FILTER           81      /* the Amiga low-pass filter */
-#define CC_RPN_LSB          100
-#define CC_RPN_MSB          101
-#define CC_RESET            121     /* reset all controllers */
-#define CC_NOTES_OFF        123
-#define CC_MONO             126
-#define CC_POLY             127
+#define MIDI_CC_GLIDE_TIME      5
+#define MIDI_CC_DATA_ENTRY      6       /* value of the registered parameter */
+#define MIDI_CC_VOLUME          7
+#define MIDI_CC_PAN             10
+#define MIDI_CC_GLIDE_TIME_LSB  37
+#define MIDI_CC_SUSTAIN         64
+#define MIDI_CC_GLIDE           65
+#define MIDI_CC_FILTER          81      /* the Amiga low-pass filter */
+#define MIDI_CC_RPN_LSB         100
+#define MIDI_CC_RPN_MSB         101
+#define MIDI_CC_RESET           121     /* reset all controllers */
+#define MIDI_CC_NOTES_OFF       123
+#define MIDI_CC_MONO            126
+#define MIDI_CC_POLY            127
 
 
 /* the round robin of SndPickVoice: for each side, bit 1 of the audio
@@ -466,13 +466,13 @@ void __saveds __asm SndControlChange(register __a0 struct SndChannel *channel,
     int16_t i;
 
     switch (msg->data1) {
-    case CC_GLIDE_TIME:
+    case MIDI_CC_GLIDE_TIME:
         channel->glide_time = (uint16_t)msg->data2 << 7;
         break;
-    case CC_GLIDE_TIME_LSB:
+    case MIDI_CC_GLIDE_TIME_LSB:
         channel->glide_time = (channel->glide_time & 0x3f80) | msg->data2;
         break;
-    case CC_DATA_ENTRY:
+    case MIDI_CC_DATA_ENTRY:
         if (channel->rpn_msb != 0 || channel->rpn_lsb != 0)
             break;
         /* parameter 0: the pitch wheel range */
@@ -488,20 +488,20 @@ void __saveds __asm SndControlChange(register __a0 struct SndChannel *channel,
             channel->flags |= SCF_CHANGED;
         }
         break;
-    case CC_VOLUME:
+    case MIDI_CC_VOLUME:
         value = msg->data2;
         if (value != 0)
             value++;
         channel->volume = value;
         break;
-    case CC_PAN:
+    case MIDI_CC_PAN:
         value = msg->data2;
         if ((int8_t)(value - 0x40) < 0 || (value == 0x40 && !(channel->number & 1)))
             channel->flags |= SCF_PAIR_12;
         else
             channel->flags &= ~SCF_PAIR_12;
         break;
-    case CC_SUSTAIN:
+    case MIDI_CC_SUSTAIN:
         if (msg->data2 & 0x40) {
             channel->flags |= SCF_SUSTAIN;
         } else {
@@ -516,7 +516,7 @@ void __saveds __asm SndControlChange(register __a0 struct SndChannel *channel,
             }
         }
         break;
-    case CC_GLIDE:
+    case MIDI_CC_GLIDE:
         if (msg->data2 & 0x40) {
             channel->flags |= SCF_GLIDE;
         } else {
@@ -524,7 +524,7 @@ void __saveds __asm SndControlChange(register __a0 struct SndChannel *channel,
             caller_a2->last_note = 0xff;        /* sic: A2, not the channel */
         }
         break;
-    case CC_FILTER:
+    case MIDI_CC_FILTER:
         value = msg->data2;
         if (value == 0x40)
             SetAudioFilter(MusicFilterOn);
@@ -533,23 +533,23 @@ void __saveds __asm SndControlChange(register __a0 struct SndChannel *channel,
         else
             SetAudioFilter(1);
         break;
-    case CC_RPN_LSB:
+    case MIDI_CC_RPN_LSB:
         channel->rpn_lsb = msg->data2;
         break;
-    case CC_RPN_MSB:
+    case MIDI_CC_RPN_MSB:
         channel->rpn_msb = msg->data2;
         break;
-    case CC_RESET:
+    case MIDI_CC_RESET:
         SndResetVoice(channel);
         break;
-    case CC_NOTES_OFF:
+    case MIDI_CC_NOTES_OFF:
         SndChannelNotesOff(channel);
         break;
-    case CC_MONO:
+    case MIDI_CC_MONO:
         channel->flags |= SCF_MONO;
         SndChannelNotesOff(channel);
         break;
-    case CC_POLY:
+    case MIDI_CC_POLY:
         channel->flags &= ~SCF_MONO;
         SndChannelNotesOff(channel);
         break;

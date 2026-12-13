@@ -12,8 +12,6 @@
 
 extern __far char MsgIsUnaffected[];    /* $23B90 */
 
-#define EV_SPELL        9               /* TriggerEvent: a spell reaches the character */
-
 /*
  * ApplySpellEffect   [$23ab6]
  * The effects of the character may cancel the incoming effect (magic
@@ -28,7 +26,7 @@ void ApplySpellEffect(Player *pl, int16_t type, int16_t duration, int16_t param,
     struct Effect *eff;
 
     IncomingEffect = t;
-    TriggerEvent(EV_SPELL, &pl);
+    TriggerEvent(EVENT_SPELL_REACHES, &pl);
     if (!IncomingEffect || ((int8_t)saved && (int8_t)save_kind == SAVE_NEGATES)) {
         PlayerMessage(pl, MsgIsUnaffected, 10, 1);
         return;

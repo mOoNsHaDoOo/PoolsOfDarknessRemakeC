@@ -21,14 +21,14 @@ static void add_dance_effect(struct Player *target, uint16_t type, char *text)
 
 /*
  * SpellIrresistibleDance   [$43b38]
- * Event 11 (touched by a spell) may change the target.
+ * EVENT_ARMOR_CLASS may change the target's armour class.
  */
 void SpellIrresistibleDance(void)
 {
     struct Player *target = FirstSpellTarget;
 
     RecalcStats(target);
-    TriggerEvent(11, &target);
+    TriggerEvent(EVENT_ARMOR_CLASS, &target);
     if (AttackRoll(CurrentPlayer, target, target->armor_class)) {
         add_dance_effect(target, EF_BEFUDDLED, EmptyTextPtr);
         add_dance_effect(target, EF_DANCING, MsgBeginsToDance);

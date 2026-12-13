@@ -15,7 +15,6 @@
 extern __far char MsgForcedToFlee[];    /* $175D0 */
 extern __far char MsgSurrenders[];      /* $175E2 */
 
-#define EVENT_MORALE      0x11  /* TriggerEvent: a morale check is made */
 #define LEAVE_SURRENDER   4     /* LeaveCombat: the combatant surrenders */
 #define MIN_INT_SURRENDER 6     /* intelligence needed to surrender */
 

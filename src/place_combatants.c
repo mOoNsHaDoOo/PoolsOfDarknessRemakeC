@@ -40,7 +40,6 @@ extern uint8_t PlacingIndex;              /* $76418 combatant being placed (inde
 
 #define TILE_BODY        0x1f
 #define TILE_STATUE      0x1e
-#define EVENT_COMBAT_TURN 8
 
 /*
  * InitCombatants   [$1586c]
@@ -427,7 +426,7 @@ void StartCombat(void)
     SetCurrentPicture(NULL);
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         pl->turn->turned_undead = 0;
-        TriggerEvent(EVENT_COMBAT_TURN, &pl);
+        TriggerEvent(EVENT_PLACED, &pl);
     }
     ComputeEnemyStrength();
     UnusedCombatFlag1 = 0;

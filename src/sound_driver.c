@@ -622,7 +622,7 @@ void __saveds SndTick(void)
                     off->channel = event->data & 0x0f;
                     off->time = (uint32_t)event->u.duration << 8;
                 }
-            } else if (command == EV_TEMPO) {
+            } else if (command == SCORE_EV_TEMPO) {
                 if (!NEGATIVE16((uint16_t)(SndTempoStep >> 8) - event->u.duration)) {
                     SndSetTempo(event->data << 4);
                     SndTempoRampTime = 0;
@@ -632,7 +632,7 @@ void __saveds SndTick(void)
                     SndTempoRampTime = (uint32_t)event->u.duration << 8;
                     SndTempoRampElapsed = 0;
                 }
-            } else if (command == EV_END) {
+            } else if (command == SCORE_EV_END) {
                 if (SndFlags & SNDF_LOOP) {
                     event = SndCurrentScore->events;
                     SndSongTime = 0;
@@ -641,21 +641,21 @@ void __saveds SndTick(void)
                     SndFlags &= ~SNDF_PLAYING;
                 }
                 break;
-            } else if (command == EV_BEND) {
+            } else if (command == SCORE_EV_BEND) {
                 args.data1 = event->u.param[1] & 0x7f;
                 args.data2 = event->u.param[0] & 0x7f;
                 SndPitchBend(&SndChannels[event->data & 0x0f], &args);
-            } else if (command == EV_CONTROL) {
+            } else if (command == SCORE_EV_CONTROL) {
                 args.data1 = event->u.param[0];
                 args.data2 = event->u.param[1];
                 /* the event goes along in A2: SndControlChange writes through it
                  * (controller $41 off: a byte $11 past the event, sic) */
                 SndControlChange(&SndChannels[event->data & 0x0f], &args,
                                  (struct SndChannel *)event);
-            } else if (command == EV_PROGRAM) {
+            } else if (command == SCORE_EV_PROGRAM) {
                 args.data1 = event->u.param[1];
                 SndGetInstrument(&SndChannels[event->data & 0x0f], &args);
-            } else if (command == EV_SPECIAL) {
+            } else if (command == SCORE_EV_SPECIAL) {
                 value = event->u.param[1];
                 if (event->u.param[0] == SPEC_SYNC) {
                     if (MusicSyncTask != NULL) {
@@ -730,12 +730,12 @@ void __saveds __asm SndAdvanceSong(register __d0 uint16_t marks)
     event = start;
     while (marks-- != 0) {
         for (;;) {
-            if (event->command == EV_END) {
+            if (event->command == SCORE_EV_END) {
                 event = SndCurrentScore->events;
                 start = event;
                 break;
             }
-            if (event->command == EV_SPECIAL && event->u.param[0] == SPEC_MARK) {
+            if (event->command == SCORE_EV_SPECIAL && event->u.param[0] == SPEC_MARK) {
                 event++;
                 start = event;
                 break;

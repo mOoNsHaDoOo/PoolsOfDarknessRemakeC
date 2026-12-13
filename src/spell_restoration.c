@@ -105,7 +105,7 @@ void SpellDestruction(void)
 
     DamageType = DMG_DEATH | DMG_MAGIC;
     DamageAmount = 0xff;
-    TriggerEvent(EVENT_ATTACKED, &target);
+    TriggerEvent(EVENT_SPELL_REACHES, &target);
     if (!(target->creature_flags2 & CREATURE2_NO_DEATH) && DamageAmount != 0)
         KnockOut(target, STATUS_GONE, MsgIsDestroyed2);
     else

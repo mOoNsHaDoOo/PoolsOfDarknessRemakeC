@@ -48,9 +48,6 @@ extern __far char MsgIsKilled[];        /* $1832A */
 #define EFX_RESISTS_BLUNT   0x42        /* half damage from damage kinds 0 and 1 */
 #define EFX_RESISTS_OTHER   0x43        /* half damage from damage kinds with bit 7 */
 
-#define EVENT_ATTACKER      4           /* TriggerEvent: damage rolled by the attacker */
-#define EVENT_DEFENDER      5           /* ... and taken by the defender */
-
 #define INIT_MAX            20
 
 /*
@@ -390,8 +387,8 @@ void AttackDamage(struct Player *attacker, struct Player *defender, int16_t atta
                    attacker->damage_bonus[a];
     if (DamageAmount < 0)
         DamageAmount = 0;
-    TriggerEvent(EVENT_ATTACKER, &attacker);
-    TriggerEvent(EVENT_DEFENDER, &defender);
+    TriggerEvent(EVENT_DAMAGE_ROLLED, &attacker);
+    TriggerEvent(EVENT_DAMAGE_RECEIVED, &defender);
     if (IsBackstab(attacker, defender)) {
         multiplier = ((int16_t)(uint8_t)ClassLevel(attacker, CL_THIEF) - 1) / 4 + 2;
         if (multiplier > 5)

@@ -31,11 +31,6 @@ extern __far char MsgIsKilled4[];        /* $23AAC */
 #define EXC_MAX     100
 
 
-/* events (TriggerEvent) */
-#define EV_DAMAGE           6
-#define EV_KNOCKED_OUT      13
-#define EV_FIRE_SHIELD      20
-
 
 /*
  * StrengthEffectValue   [$231c2]
@@ -285,7 +280,7 @@ void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved)
     char text[81];
 
     DamageAmount = (uint8_t)damage;
-    TriggerEvent(EV_DAMAGE, &pl);
+    TriggerEvent(EVENT_DAMAGE, &pl);
     if ((int8_t)saved) {
         switch ((int8_t)on_save) {
         case SAVE_NEGATES:
@@ -296,7 +291,7 @@ void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved)
             break;
         }
     } else {
-        TriggerEvent(EV_FIRE_SHIELD, &pl);
+        TriggerEvent(EVENT_DAMAGE_NOT_SAVED, &pl);
     }
     if ((int16_t)DamageAmount <= 0 || !pl->active)
         return;
@@ -347,7 +342,7 @@ void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved)
             WaitGameSpeed();
         } else {
             DropEffects(pl);
-            TriggerEvent(EV_KNOCKED_OUT, &pl);
+            TriggerEvent(EVENT_KNOCKED_OUT, &pl);
             if (!pl->active && pl->status != STATUS_REMOVED)
                 CombatantFalls(pl);
             else

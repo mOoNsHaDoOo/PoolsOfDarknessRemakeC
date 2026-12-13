@@ -142,7 +142,7 @@ void SpellMeteorSwarm(void)
 /*
  * SpellPowerWordKill   [$4408e]
  * Kills one target with 11 to 60 hit points (maximum), or else every
- * target with 10 or less.  Event 9 may cancel the damage.
+ * target with 10 or less.  EVENT_SPELL_REACHES may cancel the damage.
  */
 void SpellPowerWordKill(void)
 {
@@ -154,7 +154,7 @@ void SpellPowerWordKill(void)
     if (FirstSpellTarget != NULL && FirstSpellTarget->hp_max <= 60 &&
         FirstSpellTarget->hp_max > 10) {
         DamageAmount = 0xff;
-        TriggerEvent(EVENT_ATTACKED, &FirstSpellTarget);
+        TriggerEvent(EVENT_SPELL_REACHES, &FirstSpellTarget);
         if (DamageAmount != 0)
             KnockOut(FirstSpellTarget, STATUS_DEAD, MsgIsSlain3);
         return;
@@ -162,7 +162,7 @@ void SpellPowerWordKill(void)
     for (i = 1; i <= SpellTargetCount; i++) {
         if (SpellTargets[i] != NULL && SpellTargets[i]->hp_max <= 10) {
             DamageAmount = 0xff;
-            TriggerEvent(EVENT_ATTACKED, &SpellTargets[i]);
+            TriggerEvent(EVENT_SPELL_REACHES, &SpellTargets[i]);
             if (DamageAmount != 0)
                 KnockOut(SpellTargets[i], STATUS_DEAD, MsgIsSlain22);
         }

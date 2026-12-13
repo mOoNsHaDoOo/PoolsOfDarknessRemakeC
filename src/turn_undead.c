@@ -21,9 +21,6 @@ extern __far char MsgNothingHappens[];  /* $18E1D */
  * (-roll needed); row undead_type - 1, column cleric level 0..10 */
 #define TURN_CHANCE(type, lvl)  TurnUndeadTable[((int8_t)(type) - 1) * 11 + (lvl)]
 
-#define EVENT_MAY_ATTACK     0          /* TriggerEvent: an attack is declared */
-#define EVENT_IS_TARGET      1          /* ... the target is chosen */
-
 #define LEAVE_TURNED         3          /* LeaveCombat: runs away */
 #define MAX_DESTROYED        6          /* the destroyed ones add to the count up to this */
 
@@ -99,12 +96,12 @@ int8_t CanAttack(struct Player *attacker, struct Player *target, int16_t same_si
     AttackForbidden = 0;
     saved = CurrentPlayer;
     CurrentPlayer = attacker;
-    TriggerEvent(EVENT_IS_TARGET, &target);
+    TriggerEvent(EVENT_TARGET_CHOSEN, &target);
     CurrentPlayer = saved;
     if (!AttackForbidden && (target->combat_side != attacker->combat_side || (int8_t)same_side_ok)) {
         SavedAttackTarget = attacker->turn->target;
         attacker->turn->target = target;
-        TriggerEvent(EVENT_MAY_ATTACK, &attacker);
+        TriggerEvent(EVENT_ATTACK_DECLARED, &attacker);
         attacker->turn->target = SavedAttackTarget;
     } else {
         AttackForbidden = 1;

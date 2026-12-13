@@ -45,7 +45,7 @@ void SpellDeathSpell(void)
         target = SpellTargets[i];
         set_death_cost(target);
         DamageAmount = 100;
-        TriggerEvent(EVENT_ATTACKED, &target);      /* may cancel the damage */
+        TriggerEvent(EVENT_SPELL_REACHES, &target);      /* may cancel the damage */
         if (!(target->creature_flags2 & CREATURE2_NO_DEATH) && DeathPool >= DeathCost &&
             DamageAmount != 0) {
             DeathPool -= DeathCost;

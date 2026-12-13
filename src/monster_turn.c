@@ -24,8 +24,6 @@ extern __far char MsgMagicOff[];        /* $17471 */
 #define MAX_AI_ROUNDS      20   /* rounds of the loop before giving up */
 
 
-#define EVENT_AI_TURN      0x0e /* TriggerEvent: an automatic turn starts (breath weapons, ...) */
-
 /*
  * MonsterTurn   [$16f84]
  * Plays the turn of a combatant under computer control.  Returns non zero

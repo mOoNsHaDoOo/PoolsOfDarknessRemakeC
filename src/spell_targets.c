@@ -303,7 +303,7 @@ void ApplySpellToTargets(int16_t spell, int16_t level, int16_t param, int16_t da
             saved = SavingThrow(SpellTargets[i], (int8_t)si->save_type, 0);
         if (SpellTable[CastingSpell].range_base == RANGE_TOUCH) {
             RecalcStats(SpellTargets[i]);
-            TriggerEvent(11, &SpellTargets[i]);
+            TriggerEvent(EVENT_ARMOR_CLASS, &SpellTargets[i]);
             if (!AttackRoll(CurrentPlayer, SpellTargets[i], SpellTargets[i]->armor_class)) {
                 dmg = 0;
                 saved = 1;

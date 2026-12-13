@@ -17,7 +17,7 @@ extern __far char MsgUnaffected[];       /* $43550, same text */
 
 /*
  * SpellDisintegrate   [$43482]
- * Event 9 (a target is hit) may cancel the damage, e.g. by a protection.
+ * EVENT_SPELL_REACHES may cancel the damage, e.g. by a protection.
  */
 void SpellDisintegrate(void)
 {
@@ -26,7 +26,7 @@ void SpellDisintegrate(void)
     DamageType = DMG_DISINTEGRATE;
     target = FirstSpellTarget;
     DamageAmount = 0xff;
-    TriggerEvent(EVENT_ATTACKED, &target);
+    TriggerEvent(EVENT_SPELL_REACHES, &target);
     if (DamageAmount == 0) {
         PlayerMessage(target, MsgUnaffected, 10, 1);
     } else if (SavingThrow(target, SAVE_VS_SPELL, 0)) {

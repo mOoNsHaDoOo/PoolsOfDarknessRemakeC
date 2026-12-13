@@ -24,12 +24,6 @@ extern char *TextMagicOn;                 /* $733F6 status: magic on */
 extern char *TextMagicOff;                /* $733FA status: magic off */
 
 
-/* events of TriggerEvent */
-#define EVENT_CAN_ACT        7    /* TriggerEvent: the turn starts: can he act (held, asleep...) */
-#define EVENT_TURN_BEGUN     0xf
-#define EVENT_NO_SPELL       0x15
-#define EVENT_COMBAT_START   0x18
-
 /* initiative of a delayed turn, and of a combatant who quick-ended it */
 #define INITIATIVE_QUICK     0x14
 

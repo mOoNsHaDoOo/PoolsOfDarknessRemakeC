@@ -33,12 +33,12 @@ struct SndMidiArgs {
 };
 
 /* commands of the score */
-#define EV_TEMPO        0x80    /* data: tempo / 16; duration: slide time */
-#define EV_SPECIAL      0xa0    /* param[0]: kind (SPEC_*), param[1]: value */
-#define EV_CONTROL      0xb0    /* param[0]: controller, param[1]: value */
-#define EV_PROGRAM      0xc0    /* param[1]: patch */
-#define EV_BEND         0xe0    /* param[1]: low 7 bits, param[0]: high 7 bits */
-#define EV_END          0xff
+#define SCORE_EV_TEMPO   0x80    /* data: tempo / 16; duration: slide time */
+#define SCORE_EV_SPECIAL 0xa0    /* param[0]: kind (SPEC_*), param[1]: value */
+#define SCORE_EV_CONTROL 0xb0    /* param[0]: controller, param[1]: value */
+#define SCORE_EV_PROGRAM 0xc0    /* param[1]: patch */
+#define SCORE_EV_BEND    0xe0    /* param[1]: low 7 bits, param[0]: high 7 bits */
+#define SCORE_EV_END     0xff
 #define SPEC_MARK       0       /* place to start from (SndAdvanceSong) */
 #define SPEC_SYNC       1       /* signal the synchronised task */
 #define SPEC_REPEAT     2       /* start of a repeated part; value: times */
@@ -46,7 +46,7 @@ struct SndMidiArgs {
 
 /* an event of a score (6 bytes); a command below $80 is a note */
 struct SndEvent {
-    uint8_t command;            /* $00 note number or EV_* */
+    uint8_t command;            /* $00 note number or SCORE_EV_* */
     uint8_t data;               /* $01 note: velocity (high nibble), channel (low) */
     uint16_t delta;             /* $02 ticks after the previous event */
     union {

@@ -26,7 +26,6 @@ enum { CMB_MOVE, CMB_AIM, CMB_USE, CMB_CAST, CMB_TURN, CMB_GUARD, CMB_QUICK, CMB
 
 /* a dying member bleeds to death after this many rounds */
 #define ROUNDS_TO_DIE      9
-#define EVENT_ROUND_END    0x13
 
 /*
  * BuildCombatMenu   [$13f6c]
