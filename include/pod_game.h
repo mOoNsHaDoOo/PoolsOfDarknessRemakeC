@@ -242,14 +242,19 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 
 /* directions (PartyFacing, combat steps): 0..7 clockwise from north */
 #define DIR_NORTH            0
+#define DIR_NORTHEAST        1
 #define DIR_EAST             2
+#define DIR_SOUTHEAST        3
 #define DIR_SOUTH            4
+#define DIR_SOUTHWEST        5
 #define DIR_WEST             6
+#define DIR_NORTHWEST        7
 #define DIR_NONE             8      /* no step: the square itself */
 
 /* item types shown flying even when not ammunition (ShowMissileAttack) */
 #define IT_DART_A            0x1c
 #define IT_DART_B            0x1d
+
 /* Item.spell_slot[3]: the power, without EFFECT_PASSIVE */
 #define EFFECT_MASK          0x7f
 
@@ -265,6 +270,7 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 #define EF_STONE_IMMUNE_B    0x4f   /* the petrifying gaze fails against it */
 #define EF_FIRE_SHIELD_70    0x70   /* effect $70, added with both fire shields */
 #define EF_TERRIFIED         0x78
+
 /* Player.control: a player character (the control the charms and fears
  * give back) */
 #define CONTROL_PLAYER       0x00
@@ -276,11 +282,5 @@ enum { SPEED_FASTER, SPEED_SLOWER, SPEED_EXIT };
 
 /* FindUndead *max_type: every undead type */
 #define ANY_UNDEAD           13
-
-/* the diagonal directions (between DIR_NORTH .. DIR_WEST) */
-#define DIR_NORTHEAST        1
-#define DIR_SOUTHEAST        3
-#define DIR_SOUTHWEST        5
-#define DIR_NORTHWEST        7
 
 #endif
