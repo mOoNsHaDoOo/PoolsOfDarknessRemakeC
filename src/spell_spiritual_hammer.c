@@ -12,6 +12,9 @@ extern __far char MsgIsInvisible[];     /* $40E76 */
 
 /*
  * SpellSpiritualHammer   [$40e26]
+ * Spiritual hammer: the effect (its handler called on removal too), then
+ * the handler of the hammer is called for the first target to make the
+ * weapon.
  */
 void SpellSpiritualHammer(void)
 {
@@ -21,6 +24,7 @@ void SpellSpiritualHammer(void)
 
 /*
  * SpellInvisibility   [$40e58]
+ * Invisibility: the targets become invisible.
  */
 void SpellInvisibility(void)
 {

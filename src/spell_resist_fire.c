@@ -10,6 +10,7 @@ extern __far char MsgIsFireResistant[]; /* $40CB4 */
 
 /*
  * SpellResistFire   [$40c96]
+ * Resist fire: the targets get the spell's effect.
  */
 void SpellResistFire(void)
 {

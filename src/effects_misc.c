@@ -47,6 +47,7 @@ void DispellingEvilEffect(struct Player *pl, struct Effect *ef, int16_t removing
 
 /*
  * ImmuneElectricityEffect   [$240fc]
+ * Effect handler: electrical damage does not touch the creature.
  */
 void ImmuneElectricityEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 {
@@ -157,6 +158,7 @@ void BarkskinEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 
 /*
  * EmptyEffectHandler   [$2428a]
+ * Effect handler that does nothing (the one of the friendly effect).
  */
 void EmptyEffectHandler(void)
 {
@@ -181,6 +183,7 @@ void SlowPoisonEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 
 /*
  * EmptyEffectHandler2   [$242fa]
+ * Effect handler that does nothing (the one of the reading magic effect).
  */
 void EmptyEffectHandler2(void)
 {

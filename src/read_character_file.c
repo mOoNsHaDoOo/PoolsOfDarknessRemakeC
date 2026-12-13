@@ -29,6 +29,8 @@ static int8_t read_item(int16_t file, struct Item *it)
 
 /*
  * DeleteCharacterFile   [$35790]
+ * Deletes the file of the character (its name made into a file name, with
+ * the character extension) from the save disk.
  */
 void DeleteCharacterFile(struct Player *pl)
 {

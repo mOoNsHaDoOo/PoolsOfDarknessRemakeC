@@ -49,6 +49,7 @@ static int8_t disk_number(int8_t disk)
 
 /*
  * DisplayHookNop   [$27030]
+ * Empty hook; nothing in the C sources calls it.
  */
 void DisplayHookNop(void)
 {
@@ -56,6 +57,7 @@ void DisplayHookNop(void)
 
 /*
  * IconHookNop   [$27032]
+ * Empty hook called at the end of LoadCharacterIcon.
  */
 void IconHookNop(void)
 {
@@ -104,6 +106,9 @@ void ShowDiskRequest(int16_t show, int16_t disk, char *format)
 
 /*
  * InsertDiskMessage   [$270fa]
+ * Disk prompt hook (SetDiskPromptHook) used at the start of the game:
+ * prints the request (format with the number of the disk) in the message
+ * window in colour 15, without waiting.  The first argument is ignored.
  */
 void InsertDiskMessage(int16_t unused, int16_t disk, char *format)
 {
@@ -115,6 +120,7 @@ void InsertDiskMessage(int16_t unused, int16_t disk, char *format)
 
 /*
  * PrintTitleCredits   [$2713c]
+ * Prints the title of the game and the credits line on text rows 5 and 6.
  */
 void PrintTitleCredits(void)
 {

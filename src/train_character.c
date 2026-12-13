@@ -81,6 +81,7 @@ int8_t DualClassLevel(struct Player *pl)
 
 /*
  * IsHuman   [$4cfd6]
+ * True when the character is human.
  */
 int8_t IsHuman(struct Player *pl)
 {

@@ -62,6 +62,8 @@ static int16_t modify_action(uint8_t key)
 
 /*
  * SetModifyFieldClicked   [$39e18]
+ * Records whether the player has clicked a field of the Modify screen
+ * (instead of choosing a word of the menu).
  */
 void SetModifyFieldClicked(int16_t clicked)
 {
@@ -70,6 +72,7 @@ void SetModifyFieldClicked(int16_t clicked)
 
 /*
  * ModifyFieldClicked   [$39e20]
+ * True when the last choice was a click on a field of the Modify screen.
  */
 int8_t ModifyFieldClicked(void)
 {
@@ -120,6 +123,9 @@ int8_t MinimumMaxHp(Player *pl)
 
 /*
  * UndoModifyCharacter   [$39fb4]
+ * Puts back the abilities, exceptional strength, maximum hit points (the
+ * character healed to them) and name saved when the screen opened,
+ * recomputes the character and ends the screen.
  */
 void UndoModifyCharacter(void)
 {
@@ -215,6 +221,8 @@ void ModifyStrength(int16_t key)
 
 /*
  * ModifyIntelligence   [$3a3f2]
+ * Up to the racial maximum, down to the higher of the racial and class
+ * minimums; next field wisdom, previous strength.
  */
 void ModifyIntelligence(int16_t key)
 {
@@ -272,6 +280,8 @@ void ModifyWisdom(int16_t key)
 
 /*
  * ModifyDexterity   [$3a6ec]
+ * Up to the racial maximum, down to the higher of the racial and class
+ * minimums; next field constitution, previous wisdom.
  */
 void ModifyDexterity(int16_t key)
 {

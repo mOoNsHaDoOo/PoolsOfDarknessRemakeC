@@ -203,6 +203,7 @@ int32_t GetTimeoutClock(void)
 
 /*
  * FillScreenBlack   [$2d53c]
+ * Fills the whole screen with colour 0.
  */
 void FillScreenBlack(void)
 {
@@ -243,6 +244,8 @@ void ClearTextWindow(void)
 
 /*
  * SetTextWindow   [$2d614]
+ * Sets the text window (text cells left, top to right, bottom) and its
+ * background colour, and clears it.
  */
 void SetTextWindow(int16_t left, int16_t top, int16_t right, int16_t bottom, int16_t colour)
 {
@@ -291,6 +294,8 @@ void PrintWrapped(int16_t colour, char *text)
 
 /*
  * PressButtonToContinue   [$2d730]
+ * Throws away the keys typed ahead, then waits for the player with the
+ * "press a button" prompt (WaitPressReturn).
  */
 void PressButtonToContinue(void)
 {

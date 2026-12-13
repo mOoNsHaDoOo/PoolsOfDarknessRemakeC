@@ -10,6 +10,7 @@ extern __far char MsgCanSee[];          /* $41496 */
 
 /*
  * SpellCureBlindness   [$4146e]
+ * Cures the blindness of the first target and, if it was blind, says so.
  */
 void SpellCureBlindness(void)
 {

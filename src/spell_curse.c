@@ -11,6 +11,8 @@ extern __far char FmtCurseIsEffect[];   /* $40600 "is %s" */
 
 /*
  * SpellCurse   [$405da]
+ * Curse: the effect on the side opposite the caster's, with a message
+ * naming the cursed effect.
  */
 void SpellCurse(void)
 {

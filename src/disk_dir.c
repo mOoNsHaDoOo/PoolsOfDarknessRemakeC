@@ -30,6 +30,9 @@ extern __far char MsgNoMemoryDBInit[];  /* $4FE0A */
 
 /*
  * SetDiskPromptHook   [$4fb90]
+ * Sets the routine that asks for a disk (hook(kind, disk, text); NULL: no
+ * requests), whether the disks are found by volume name, the name of the
+ * game disk (DiskPromptArg, never read) and the letter of the save disk.
  */
 void SetDiskPromptHook(void (*hook)(int16_t kind, int16_t disk, char *text), int16_t use_volumes,
                        char *disk_name, int16_t save_disk)

@@ -10,6 +10,8 @@ extern __far char MsgTeleports[];       /* $428AC */
 
 /*
  * SpellTeleport   [$42838]
+ * The caster leaves his cell for the cell aimed at (TargetX, TargetY); the
+ * view is centred on him and a message is shown.
  */
 void SpellTeleport(void)
 {

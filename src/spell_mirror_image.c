@@ -11,6 +11,8 @@ extern __far char MsgIsDuplicated[];    /* $40EFA */
 
 /*
  * SpellMirrorImage   [$40eae]
+ * Mirror image: the effect's parameter holds the number of images (1d4,
+ * bits 5-7) and the caster level (bits 0-4).
  */
 void SpellMirrorImage(void)
 {

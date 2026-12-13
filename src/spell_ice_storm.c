@@ -22,6 +22,7 @@ void SpellIceStorm(void)
 
 /*
  * SpellMinorGlobe   [$42c24]
+ * Minor globe of invulnerability: the targets get the spell's effect.
  */
 void SpellMinorGlobe(void)
 {

@@ -37,6 +37,8 @@ extern uint8_t LoadGameRequested;       /* $74E12 */
 
 /*
  * SetLoadGameRequested   [$2ddc0]
+ * Sets the flag that makes the adventure loop and the main loop load a
+ * saved game once the current party has gone.
  */
 void SetLoadGameRequested(int16_t requested)
 {
@@ -45,6 +47,7 @@ void SetLoadGameRequested(int16_t requested)
 
 /*
  * IsLoadGameRequested   [$2ddc8]
+ * True when a saved game is to be loaded (SetLoadGameRequested).
  */
 int8_t IsLoadGameRequested(void)
 {

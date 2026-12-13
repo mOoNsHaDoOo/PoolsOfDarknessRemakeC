@@ -183,6 +183,8 @@ int8_t WaitMenuChoice(int16_t pic_id, char **words)
 
 /*
  * SetMenuMode   [$3909a]
+ * Which menu is waiting (MENU_MODE_*): changes how the menu bar and the
+ * clicks are handled.
  */
 void SetMenuMode(int16_t mode)
 {

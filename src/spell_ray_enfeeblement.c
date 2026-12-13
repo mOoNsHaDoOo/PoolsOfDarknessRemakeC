@@ -10,6 +10,7 @@ extern __far char MsgIsWeakened2[];      /* $40F26 */
 
 /*
  * SpellRayOfEnfeeblement   [$40f08]
+ * Ray of enfeeblement: the targets are weakened unless they save.
  */
 void SpellRayOfEnfeeblement(void)
 {

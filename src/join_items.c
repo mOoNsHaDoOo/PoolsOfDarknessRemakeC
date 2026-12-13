@@ -144,6 +144,10 @@ static int8_t same_kind(struct Item *a, struct Item *b)
 
 /*
  * JoinItems   [$3264e]
+ * Gathers into this item the other items of the character of the same
+ * kind, up to the group maximum; the rest goes on in the next such item.
+ * Scrolls and bundles are joined by join_scrolls; an item that is not a
+ * group cannot be joined.
  */
 void JoinItems(struct Item *item)
 {

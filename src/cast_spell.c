@@ -174,6 +174,7 @@ void LineInitPoints(int16_t x0, int16_t y0, int16_t x1, int16_t y1, struct Line 
 
 /*
  * ClampToCombatMap   [$46552]
+ * Keeps the cell *x, *y inside the combat map (0..49, 0..24).
  */
 void ClampToCombatMap(int8_t *x, int8_t *y)
 {

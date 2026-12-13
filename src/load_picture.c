@@ -90,6 +90,8 @@ int32_t ReadPictureBlock(int16_t file)
 
 /*
  * SetPictureGroup   [$2c166]
+ * The disk group (DISK_1 ...) the pictures and tile libraries are read
+ * from.
  */
 void SetPictureGroup(int16_t group)
 {

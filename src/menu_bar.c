@@ -44,6 +44,8 @@ extern __far char FmtConcat[];           /* $38CE7 "%s%s" */
 
 /*
  * WaitPressReturn   [$38396]
+ * Shows the prompt with its Return button and runs the gadgets until it
+ * is chosen.
  */
 void WaitPressReturn(void)
 {
@@ -406,6 +408,7 @@ void AddPartyListGadget(int16_t x, int16_t y)
 
 /*
  * InvalidateMenuBar   [$38a7c]
+ * Makes PrepareMenuBar draw the menu bar again next time.
  */
 void InvalidateMenuBar(void)
 {
@@ -456,6 +459,8 @@ int16_t PrepareMenuBar(char *hotkey_text, char **words, char *prompt, uint8_t *a
 
 /*
  * SetMenuWordCount   [$38b72]
+ * Number of words of the current menu bar (AddPartyListGadget also uses
+ * it as the index of the party list gadget).
  */
 void SetMenuWordCount(int16_t count)
 {
@@ -464,6 +469,7 @@ void SetMenuWordCount(int16_t count)
 
 /*
  * MenuWordCount   [$38b7a]
+ * Number of words of the current menu bar (SetMenuWordCount).
  */
 int16_t MenuWordCount(void)
 {

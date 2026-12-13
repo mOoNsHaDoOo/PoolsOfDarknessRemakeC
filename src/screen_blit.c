@@ -99,6 +99,7 @@ void CloseDisplay(void)
 
 /*
  * SuspendDisplay   [$52f8e]
+ * Closes the display (CloseDisplay) unless it is already closed.
  */
 void SuspendDisplay(void)
 {
@@ -219,6 +220,7 @@ void SelectDrawBuffer(int16_t hidden)
 
 /*
  * DrawingHidden   [$5338a]
+ * True when the drawing goes to the hidden screen (SelectDrawBuffer).
  */
 int8_t DrawingHidden(void)
 {
@@ -560,6 +562,7 @@ void ConvertPalette(uint8_t *rgb)
 
 /*
  * SetPalette   [$53e88]
+ * Palette from 8-bit RGB triplets, loaded into both screens.
  */
 void SetPalette(uint8_t *rgb)
 {
@@ -582,6 +585,8 @@ void SetPaletteSwap(uint8_t *rgb)
 
 /*
  * PaletteHookNop   [$53f10]
+ * Empty: called by LoadImagePalette with the colours it read (the original
+ * passes them as arguments, which nothing uses).
  */
 void PaletteHookNop(void)
 {
@@ -589,6 +594,7 @@ void PaletteHookNop(void)
 
 /*
  * ScreenHeight   [$53f12]
+ * Height of the screen in pixels.
  */
 int16_t ScreenHeight(void)
 {
@@ -597,6 +603,7 @@ int16_t ScreenHeight(void)
 
 /*
  * ScreenWidth   [$53f18]
+ * Width of the screen in pixels.
  */
 int16_t ScreenWidth(void)
 {
@@ -614,6 +621,7 @@ int16_t PixelByteShift(void)
 
 /*
  * PlaneCount   [$53f22]
+ * Bitplanes of the screens: 5 with 32 colours, else 4.
  */
 int16_t PlaneCount(void)
 {
@@ -622,6 +630,9 @@ int16_t PlaneCount(void)
 
 /*
  * PaletteLockedStub   [$53f30]
+ * Always 0.  The callers (LoadImagePalette, SetPointerFromImage) take
+ * 256 colours and copy every plane of an image when it is true: a display
+ * the Amiga version never has (the name is a guess).
  */
 int8_t PaletteLockedStub(void)
 {
@@ -737,6 +748,8 @@ void PutMaskedBlock(uint8_t *src, uint8_t *mask, int16_t rows, int16_t bytes, in
 
 /*
  * BlitHookNop   [$54178]
+ * Empty: the routine DrawImageType7 calls for each plane (with arguments
+ * it ignores), so images of type 7 draw nothing.
  */
 void BlitHookNop(void)
 {
