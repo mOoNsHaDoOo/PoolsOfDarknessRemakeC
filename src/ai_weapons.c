@@ -39,7 +39,6 @@ extern __far char MsgIsKilled[];        /* $1832A */
 
 #define ITEM_TYPE(it)       (&ItemTypes[(it)->type])
 
-
 #define INIT_MAX            20
 
 /*
