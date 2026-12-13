@@ -13,9 +13,6 @@
  */
 #include "pod.h"
 
-#define NOT_LOADED        0x80  /* bit 7 of a ResourceIndex entry */
-
-
 extern __far char MsgInvalidGroup[];              /* $51914 */
 extern __far char MsgGroupNotLoaded[];            /* $5192E */
 

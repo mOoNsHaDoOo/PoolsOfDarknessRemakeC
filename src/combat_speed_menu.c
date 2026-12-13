@@ -7,15 +7,12 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 #include "pod_keys.h"
 
 extern __far char FmtFourStrings[];     /* $1483A "%s%s%s%s" */
 extern __far char TextOpenParen[];      /* $14843 "(" */
 extern __far char TextCloseParen[];     /* $14845 ") " */
-
-enum { SPEED_FASTER, SPEED_SLOWER, SPEED_EXIT };
-
-#define MAX_GAME_SPEED   9
 
 /*
  * CombatSpeedMenu   [$14722]
@@ -32,7 +29,7 @@ void CombatSpeedMenu(void)
     while (choice != SPEED_EXIT) {
         strcpy(title, FormatText(FmtFourStrings, GameSpeedTitle, TextOpenParen,
                                          ByteToText(GameVars->game_speed), TextCloseParen));
-        SetMem(MenuEntries, 0x28, 0xff);
+        SetMem(MenuEntries, sizeof(MenuEntries), 0xff);
         count = 0;
         if (GameVars->game_speed > 0)
             MenuAddEntry(SPEED_FASTER, &count);

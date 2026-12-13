@@ -159,11 +159,11 @@ void ShowPositionLine(void)
     strcpy(line, FormatText(FmtPositionTime, line, hours, minutes));
     ClearTextArea(STATUS_LINE_LEFT, STATUS_LINE_ROW, 0x26, STATUS_LINE_ROW);
     if (GameMode == GM_CAMP)
-        PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, 10, 0,
+        PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, COLOUR_NORMAL, 0,
                 FormatText(FmtCamping, line, MsgCamping));
     else if (GameVars->flags & 1)
-        PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, 10, 0,
+        PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, COLOUR_NORMAL, 0,
                 FormatText(FmtSearching, line, MsgSearching));
     else
-        PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, 10, 0, line);
+        PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, COLOUR_NORMAL, 0, line);
 }

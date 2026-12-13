@@ -247,4 +247,22 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 #define DIR_WEST             6
 #define DIR_NONE             8      /* no step: the square itself */
 
+/* Player.control: a player character (the control the charms and fears
+ * give back) */
+#define CONTROL_PLAYER       0x00
+
+/* GameVars->game_speed: 0 (fastest) .. MAX_GAME_SPEED; the entries of
+ * GameSpeedMenuText */
+#define MAX_GAME_SPEED       9
+enum { SPEED_FASTER, SPEED_SLOWER, SPEED_EXIT };
+
+/* FindUndead *max_type: every undead type */
+#define ANY_UNDEAD           13
+
+/* the diagonal directions (between DIR_NORTH .. DIR_WEST) */
+#define DIR_NORTHEAST        1
+#define DIR_SOUTHEAST        3
+#define DIR_SOUTHWEST        5
+#define DIR_NORTHWEST        7
+
 #endif

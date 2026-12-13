@@ -7,6 +7,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 
 #define SPELL_CLASSES 3         /* cleric, druid, magic-user */
 #define LEVELS   9
@@ -40,7 +41,7 @@ int8_t ShowSpellsLeftTable(void)
         uses_class[cls] = 0;
         for (lvl = 1; lvl <= LEVELS; lvl++) {
             left[lvl - 1][cls] = SpellsLeftToMemorize(lvl, cls, (uint8_t *)&selected);
-            if (CurrentPlayer->spells_per_level[cls * 9 + lvl - 1] == 0) {
+            if (CurrentPlayer->spells_per_level[SLOTS(cls, lvl)] == 0) {
                 left[lvl - 1][cls] = -1;
             } else {
                 uses_class[cls] = 1;
@@ -57,16 +58,16 @@ int8_t ShowSpellsLeftTable(void)
         if (!uses_class[cls])
             continue;
         switch (cls) {
-        case 0: strcpy(label, LabelClericSpells); break;
-        case 1: strcpy(label, LabelDruidSpells);  break;
-        case 2: strcpy(label, LabelMageSpells);   break;
+        case SPELLS_CLERIC: strcpy(label, LabelClericSpells); break;
+        case SPELLS_DRUID:  strcpy(label, LabelDruidSpells);  break;
+        case SPELLS_MAGE:   strcpy(label, LabelMageSpells);   break;
         }
-        PrintAt(1, row + 0x11, 10, 0, label);
+        PrintAt(1, row + 0x11, COLOUR_NORMAL, 0, label);
         column = 13;
         for (lvl = 1; lvl <= LEVELS; lvl++) {
             n = left[lvl - 1][cls];
             if (n >= 0)
-                PrintAt(column + 1, row + 0x11, 10, 0, FmtNumber, (int16_t)n);
+                PrintAt(column + 1, row + 0x11, COLOUR_NORMAL, 0, FmtNumber, (int16_t)n);
             column += 3;
         }
         row++;

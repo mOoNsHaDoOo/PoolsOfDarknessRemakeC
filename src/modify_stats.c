@@ -10,6 +10,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_game.h"
 #include "pod_keys.h"
 
 /* the fields of the screen (ModifyField, DrawModifyField) */
@@ -260,8 +261,8 @@ void ModifyWisdom(int16_t key)
         CUR(AB_WIS)++;
         if (LIMITS(CurrentPlayer)->wis_max < CUR(AB_WIS))
             CUR(AB_WIS) = LIMITS(CurrentPlayer)->wis_max;
-        if (CurrentPlayer->spells_per_level[0] != 0)
-            CurrentPlayer->spells_per_level[0] = 1;
+        if (CurrentPlayer->spells_per_level[SLOTS(SPELLS_CLERIC, 1)] != 0)
+            CurrentPlayer->spells_per_level[SLOTS(SPELLS_CLERIC, 1)] = 1;
         break;
     case ACT_DOWN:
         CUR(AB_WIS)--;
@@ -269,8 +270,8 @@ void ModifyWisdom(int16_t key)
             CUR(AB_WIS) = LIMITS(CurrentPlayer)->wis_min;
         if (CLASS_MIN(CurrentPlayer, AB_WIS) > CUR(AB_WIS))
             CUR(AB_WIS) = CLASS_MIN(CurrentPlayer, AB_WIS);
-        if (CurrentPlayer->spells_per_level[0] != 0)
-            CurrentPlayer->spells_per_level[0] = 1;
+        if (CurrentPlayer->spells_per_level[SLOTS(SPELLS_CLERIC, 1)] != 0)
+            CurrentPlayer->spells_per_level[SLOTS(SPELLS_CLERIC, 1)] = 1;
         break;
     case ACT_EXIT: CommitModifyCharacter(); break;
     case ACT_UNDO: UndoModifyCharacter(); break;

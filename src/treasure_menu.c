@@ -10,12 +10,12 @@
 #include "pod_regs.h"
 #include "pod_vars.h"
 #include "pod_game.h"
+#include "pod_keys.h"
 
 extern char *MsgTreasureLeft;           /* "there is still treasure left." */
 extern char *MsgGoBackForIt;            /* "do you want to go back and claim it?" */
 extern char *TreasureMenuText;          /* menu: View Take Pool Share Detect Exit */
 extern __far char MsgMonstersRejoice[]; /* $3EC10 */
-#define COMBAT_TURN_SIZE  0x1a          /* struct CombatTurn */
 
 enum { TREASURE_VIEW, TREASURE_TAKE, TREASURE_POOL, TREASURE_SHARE, TREASURE_DETECT,
        TREASURE_EXIT };
@@ -82,15 +82,15 @@ void TreasureMenu(void)
         highlight = MenuSelection;
         if (SpecialChoiceFlag) {
             switch (choice) {
-            case 0x1b:
+            case KEY_ESC:
                 choice = TREASURE_EXIT;
                 break;
-            case 0x84:
-            case 0x88:
+            case KEY_NEXT1:
+            case KEY_PREV2:
                 PrintPartyRow(CurrentPlayer, 0);
                 CyclePartyMember(choice);
                 PrintPartyRow(CurrentPlayer, 1);
-                choice = 0xff;
+                choice = NO_CHOICE;
                 break;
             }
         }
@@ -120,7 +120,7 @@ void TreasureMenu(void)
             if (!TreasureHasMoney && !TreasureHasItems) {
                 done = 1;
             } else {
-                PrintTextBox(1, 0x11, 0x26, 0x16, 10, 0, 1, MsgTreasureLeft);
+                PrintTextBox(1, 0x11, 0x26, 0x16, COLOUR_NORMAL, 0, 1, MsgTreasureLeft);
                 PrintTextBox(1, 0x11, 0x26, 0x16, 4, 0, 0, MsgGoBackForIt);
                 if (!AskYesNo(EmptyTextPtr))
                     done = 1;
@@ -155,7 +155,7 @@ void RemoveCombatMonsters(void)
             pl = next;
         } else {
             if (pl->turn != NULL) {
-                PoolFree(pl->turn, COMBAT_TURN_SIZE, &CombatTurnPool);
+                PoolFree(pl->turn, sizeof(struct CombatTurn), &CombatTurnPool);
                 pl->turn = NULL;
             }
             pl = pl->next;
@@ -210,7 +210,7 @@ void EndCombat(void)
         DrawPlainFrame();
         TextColumn = 2;
         TextRow = 6;
-        PrintTextBox(2, 5, 0x25, 0x16, 10, 0, 1, MsgMonstersRejoice);
+        PrintTextBox(2, 5, 0x25, 0x16, COLOUR_NORMAL, 0, 1, MsgMonstersRejoice);
         ShowMessageAndWait(10, 0, TextPressToContinue);
     }
     CombatJustEnded = 1;

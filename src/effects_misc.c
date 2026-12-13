@@ -126,7 +126,7 @@ void CharmedEffect(struct Player *pl, struct Effect *ef, int16_t removing)
     if ((uint8_t)removing) {
         pl->combat_side = (ef->param & CHARM_OLD_SIDE) / CHARM_OLD_SIDE;
         if (pl->control == CONTROL_CHARMED) {
-            pl->control = 0;
+            pl->control = CONTROL_PLAYER;
             pl->auto_control = 0;
         }
     } else {

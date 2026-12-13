@@ -23,6 +23,7 @@
 
 #define TOP_PITCH      0x9fd77L     /* log period of pitch 0 (see SndVoicePeriod) */
 #define OCTAVE         0x10000L     /* one octave in a log period */
+#define BEND_CENTRE    0x2000       /* Channel.bend: the pitch not bent */
 
 /* controllers (first byte of a control change message) */
 #define CC_GLIDE_TIME       5
@@ -415,7 +416,7 @@ void __saveds __asm SndReleaseVoice(register __a0 struct SndVoice *voice)
 {
     struct SndChannel *channel = voice->channel;
 
-    if (channel->number != 16) {
+    if (channel->number != EFFECT_CHANNEL) {
         channel->voices--;
         SndVoicesInUse--;
     }
@@ -436,7 +437,7 @@ void __saveds __asm SndReleaseVoice(register __a0 struct SndVoice *voice)
 void __asm SndResetVoice(register __a0 struct SndChannel *channel)
 {
     channel->glide_time = 500;
-    channel->bend = 0x2000;
+    channel->bend = BEND_CENTRE;
     channel->bend_offset = 0;
     channel->bend_range = 24;
     channel->volume = 0x80;
@@ -479,7 +480,7 @@ void __saveds __asm SndControlChange(register __a0 struct SndChannel *channel,
         if ((int8_t)value > 24)
             value = 24;
         channel->bend_range = value;
-        diff = channel->bend - 0x2000;
+        diff = channel->bend - BEND_CENTRE;
         if (diff != 0) {
             /* sic: unsigned, so a wheel below the centre gives a wrong
              * offset until it moves (SndPitchBend is signed) */
@@ -567,7 +568,7 @@ void __asm SndPitchBend(register __a0 struct SndChannel *channel, register __a1 
     /* sic: a byte add, the carry is lost (none with MIDI data below $80) */
     bend = (bend & 0xff00) | (uint8_t)(bend + msg->data1);
     channel->bend = bend;
-    channel->bend_offset = divs_w((int32_t)(int16_t)(bend - 0x2000)
+    channel->bend_offset = divs_w((int32_t)(int16_t)(bend - BEND_CENTRE)
                                   * (int16_t)((uint16_t)channel->bend_range << 8), 0x2000);
     channel->flags |= SCF_CHANGED;
 }

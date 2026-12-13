@@ -44,7 +44,7 @@ static int8_t read_item(int16_t file, struct Item *it)
 /* the scroll gets the type and name words of this game */
 static void convert_scroll(struct Item *scroll)
 {
-    if ((int8_t)SpellTable[scroll->spell_slot[1] & 0x7f].spell_class >= 2)
+    if ((int8_t)SpellTable[scroll->spell_slot[1] & SPELL_ID_MASK].spell_class >= SPELLS_MAGE)
         scroll->type = IT_SCROLL_MAGE;
     else
         scroll->type = IT_SCROLL_CLERIC;
@@ -78,7 +78,7 @@ void LoadPcCharacter(char *file_name, struct Player *pl)
  */
 void LoadImportCharacter(char *file_name, struct Player *pl)
 {
-    char path[79];
+    char path[FILE_NAME_SIZE];
 
     LoadTarget = pl;
     strcpy(path, ImportPath);

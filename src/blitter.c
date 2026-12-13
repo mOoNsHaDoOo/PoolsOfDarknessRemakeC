@@ -53,7 +53,7 @@ int32_t GetTicks(void)
     int32_t ticks;
 
     DoIO(TimerRequest);
-    ticks = (TimerRequest->seconds - TimerBaseSeconds) * 72;
+    ticks = (TimerRequest->seconds - TimerBaseSeconds) * TICKS_PER_SEC;
     return ticks + (int32_t)(TimerRequest->micros / 13888);
 }
 

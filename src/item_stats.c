@@ -229,8 +229,8 @@ void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_
                    (n == 1 && known > 4) ||
                    (n == 1 && it->type == IT_BUNDLE) ||
                    (n == 2 && !IsOdd(known)) ||
-                   (n == 3 && (it->type == 0x37 || it->type == 0x1e || it->type == 5 ||
-                               it->type == 7 || it->type == 0xc) &&
+                   (n == 3 && (it->type == 0x37 || it->type == IT_ARROWS || it->type == 5 ||
+                               it->type == 7 || it->type == IT_BOLTS) &&
                     it->name_word[2] != 0x5d)) {
             StrCat(it->name, MsgPluralSpace);
             plural = 1;
@@ -240,5 +240,5 @@ void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_
     }
 
     if ((int8_t)print)
-        PrintAt((uint8_t)column, (uint8_t)row, 10, 0, it->name);
+        PrintAt((uint8_t)column, (uint8_t)row, COLOUR_NORMAL, 0, it->name);
 }

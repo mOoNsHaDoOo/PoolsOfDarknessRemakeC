@@ -25,7 +25,6 @@ extern __far char MsgNothingHappens[];  /* $18E1D */
 #define EVENT_IS_TARGET      1          /* ... the target is chosen */
 
 #define LEAVE_TURNED         3          /* LeaveCombat: runs away */
-#define SEARCH_RANGE         13         /* FindUndead: squares searched */
 #define MAX_DESTROYED        6          /* the destroyed ones add to the count up to this */
 
 /*
@@ -45,7 +44,7 @@ void ComputeAttacksThisRound(struct Player *pl)
     pl->attacks[0] = pl->attacks_base[0];
     if (HasRangedWeapon(pl) && GetAmmunition(pl, &ammo)) {
         missile = 1;
-        attacks = ItemTypes[pl->readied[0]->type].rate;
+        attacks = ItemTypes[pl->readied[RD_WEAPON]->type].rate;
         if (attacks < 2)
             attacks = 2;
         RoundAttacks = attacks;
@@ -133,7 +132,7 @@ void TurnUndead(struct Player *cleric)
     ClearStatusLine();
     WaitShort();
     cleric->turn->turned_undead++;
-    search = SEARCH_RANGE;
+    search = ANY_UNDEAD;
     max_destroyed = MAX_DESTROYED;
     roll = (uint8_t)RollDice(1, 20);
 

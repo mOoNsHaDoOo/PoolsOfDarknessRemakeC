@@ -34,9 +34,9 @@ void DrawModifyField(int16_t highlight, int16_t field)
     case FIELD_NAME:
         if (hl) {
             PrintSpacesAt(1, 1, 0, 16);
-            PrintAt(1, 1, 15, 0, CurrentPlayer->name);
+            PrintAt(1, 1, COLOUR_WHITE, 0, CurrentPlayer->name);
         } else {
-            PrintAt(1, 1, 10, 0, CurrentPlayer->name);
+            PrintAt(1, 1, COLOUR_NORMAL, 0, CurrentPlayer->name);
         }
         break;
     case FIELD_HP:
@@ -56,7 +56,7 @@ void ForgetMageSpells(void)
 {
     uint8_t spell;
 
-    for (spell = 1; spell <= 0x7e; spell++) {
+    for (spell = 1; spell <= LAST_SPELL_ID; spell++) {
         if (SpellTable[spell].spell_class == SPELLS_MAGE)
             CurrentPlayer->known_spells[spell / 8] &= ~BitMasks[spell % 8];   /* sic */
     }

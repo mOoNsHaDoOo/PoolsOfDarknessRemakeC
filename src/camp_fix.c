@@ -97,7 +97,7 @@ int8_t CountDrainedLevels(struct Player *pl)
 {
     int8_t cls, lost = 0;
 
-    for (cls = 0; cls < 7; cls++) {
+    for (cls = 0; cls < CLASS_COUNT; cls++) {
         if (pl->level[cls] < pl->level_max[cls])
             lost += pl->level_max[cls] - pl->level[cls];
     }
@@ -360,7 +360,7 @@ static void lose_constitution_hit_points(struct Player *pl, uint16_t *raise_dead
     if (CON(pl) <= 13)
         return;
     per_level = 0;
-    for (cls = 0; cls < 7; cls++) {
+    for (cls = 0; cls < CLASS_COUNT; cls++) {
         if (pl->level[cls] == 0)
             continue;
         if (cls == CL_FIGHTER || cls == CL_PALADIN || cls == CL_RANGER || cls == CL_KNIGHT)
@@ -423,7 +423,7 @@ void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_d
                 pl->hp = 1;
             EffectAddSuppressed = 1;
             RemoveEffect(pl, EF_POISONED, NULL);
-            RemoveEffect(pl, 0x16, NULL);
+            RemoveEffect(pl, EF_POISON_DAMAGE, NULL);
             RemoveEffect(pl, EF_SLOW_POISON, NULL);
             EffectAddSuppressed = 0;
             pl->active = 1;
@@ -431,7 +431,7 @@ void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_d
             PlayerMessage(pl, MsgDetoxified, 10, 1);
             (*neutralize_poison)--;
         }
-        if ((*raise_dead != 0 || *resurrection != 0) && pl->status == STATUS_DEAD && pl->race != 0) {
+        if ((*raise_dead != 0 || *resurrection != 0) && pl->status == STATUS_DEAD && pl->race != RACE_ELF) {
             EffectAddSuppressed = 1;
             RemoveEffect(pl, EF_POISONED, NULL);
             EffectAddSuppressed = 0;

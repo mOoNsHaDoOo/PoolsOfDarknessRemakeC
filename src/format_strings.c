@@ -279,13 +279,13 @@ int32_t FileSeek(int16_t slot, int32_t position, int16_t mode)
     int16_t dos_mode = mode;
 
     switch (mode) {
-    case 0:
+    case SEEK_FROM_START:
         dos_mode = OFFSET_BEGINNING;
         break;
-    case 1:
+    case SEEK_FROM_CURRENT:
         dos_mode = OFFSET_CURRENT;
         break;
-    case 2:
+    case SEEK_FROM_END:
         dos_mode = OFFSET_END;
         break;
     }

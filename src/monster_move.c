@@ -37,7 +37,7 @@ int8_t AiTryTurnUndead(struct Player *pl)
 
     if (pl->turn->fleeing)
         return 0;
-    range = 0xd;
+    range = ANY_UNDEAD;
     if (pl->turn->turned_undead < UndeadMonsterCount &&
         ((uint8_t)ClassLevel(pl, CL_CLERIC) > 0 || (uint8_t)ClassLevel(pl, CL_PALADIN) > 2) &&
         FindUndead(pl, &found, &range)) {
@@ -131,14 +131,15 @@ int8_t AiStepDirection(struct Player *pl, int16_t try_word, int16_t base_word, u
         break;
     case CLOUD_CLOUDKILL:
         if (!FindEffect(pl, EF_WITHIN_GLOBE_OF_INVULNERABILITY, &found) &&
-            !(pl->creature_flags2 & 0x10) && !pl->turn->forced_flee)
+            !(pl->creature_flags2 & CREATURE2_NO_POISON) && !pl->turn->forced_flee)
             cost = pl->turn->movement_left + 1;
         break;
     case CLOUD_STINKING:
         if (!FindEffect(pl, EF_NAUSEATED, &found) &&
             !FindEffect(pl, EF_IN_MINOR_GLOBE_OF_INVULNERABILITY, &found) &&
             !pl->turn->forced_flee &&
-            ((pl->creature_flags2 == 0) & 0x18))           /* sic: always 0 */
+            ((pl->creature_flags2 == 0) &
+             (CREATURE2_NO_POISON | CREATURE2_NO_DEATH)))  /* sic: always 0 */
             cost = pl->turn->movement_left + 1;
         break;
     }
@@ -168,17 +169,17 @@ void MonsterMove(struct Player *pl)
 
     done = 0;
     if (pl->turn->movement_left / 2 < 10)
-        PrintAt(0, 0x18, 10, 0,
+        PrintAt(0, STATUS_ROW, COLOUR_NORMAL, 0,
                 FormatText(FmtMoveLeftPadded, ByteToText(pl->turn->movement_left / 2)));
     else
-        PrintAt(0, 0x18, 10, 0,
+        PrintAt(0, STATUS_ROW, COLOUR_NORMAL, 0,
                 FormatText(FmtMoveLeft2, ByteToText(pl->turn->movement_left / 2)));
     if (CheckCombatHotkeys(pl))
         return;
 
     if (pl->turn->movement_left / 2 <= 0 || pl->turn->initiative <= 0 ||
-        ((pl->control & 0x80) &&
-         RollDice(1, 100) + AllyBoldness < EnemyStrength && pl->combat_side != 1) ||
+        ((pl->control & CONTROL_NPC) &&
+         RollDice(1, 100) + AllyBoldness < EnemyStrength && pl->combat_side != SIDE_MONSTERS) ||
         (!pl->turn->fleeing && pl->char_class == CC_MAGE)) {
         if (pl->turn->movement_left / 2 == 0 && !pl->turn->fleeing)
             done = AiTryCast(pl);
@@ -192,7 +193,7 @@ void MonsterMove(struct Player *pl)
     } else {
         pl->turn->step_deviation = (uint8_t)RollDice(1, 2);
         base = PartyFacing - ((PartyFacing + 2) % 4) / 2 + 1;
-        if (pl->combat_side == 0)
+        if (pl->combat_side == SIDE_PARTY)
             base += 4;
         base %= 8;
     }
@@ -236,7 +237,7 @@ void MonsterMove(struct Player *pl)
     if (done)
         return;
 
-    TurnIsVisible = (HasAmmunition || CombatantVisible(pl, 0) || pl->combat_side == 0);
+    TurnIsVisible = (HasAmmunition || CombatantVisible(pl, 0) || pl->combat_side == SIDE_PARTY);
     CenterOnCombatant(pl, dir, 0, 0);
     CombatAttacks(pl, pl->turn->facing);
     if (!pl->active) {

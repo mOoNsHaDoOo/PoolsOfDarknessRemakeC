@@ -187,7 +187,7 @@ void CombatBlockNorthWest(uint8_t *x, uint8_t *y)
     switch (CombatWallNorth) {
     case WALL_NONE:
         switch (CombatWallWest) {
-        case WALL_NONE:  north_west = 0x16; break;
+        case WALL_NONE:  north_west = TILE_FLOOR; break;
         case WALL_SOLID: north_west = open ? 0 : 0xd; break;
         case WALL_DOOR:  north_west = 0xd; break;
         }
@@ -201,14 +201,14 @@ void CombatBlockNorthWest(uint8_t *x, uint8_t *y)
         break;
     }
     switch (CombatWallNorth) {
-    case WALL_NONE:  north_east = 0x16; break;
+    case WALL_NONE:  north_east = TILE_FLOOR; break;
     case WALL_SOLID: north_east = 5; break;
     case WALL_DOOR:  north_east = 0x11; break;
     }
     switch (CombatWallWest) {
     case WALL_NONE:
         if (CombatWallNorth == WALL_NONE)
-            south_west = 0x16;
+            south_west = TILE_FLOOR;
         else
             south_west = open ? 0x10 : 0xa;
         break;
@@ -219,7 +219,7 @@ void CombatBlockNorthWest(uint8_t *x, uint8_t *y)
     case WALL_NONE:
     case WALL_DOOR:
         switch (CombatWallNorth) {
-        case WALL_NONE:  south_east = 0x16; break;
+        case WALL_NONE:  south_east = TILE_FLOOR; break;
         case WALL_SOLID: south_east = 0xa; break;
         case WALL_DOOR:  south_east = 0x17; break;
         }
@@ -260,14 +260,14 @@ void CombatBlockNorthEast(uint8_t *x, uint8_t *y)
     f.open = north_neighbour_east == WALL_NONE && east_neighbour_north == WALL_NONE;
 
     switch (CombatWallNorth) {
-    case WALL_NONE:  north_west = north_neighbour_east == WALL_SOLID ? 4 : 0x16; break;
+    case WALL_NONE:  north_west = north_neighbour_east == WALL_SOLID ? 4 : TILE_FLOOR; break;
     case WALL_SOLID: north_west = 5; break;
     case WALL_DOOR:  north_west = 0xf; break;
     }
     if (CombatWallNorth == WALL_NONE) {
         switch (north_neighbour_east) {
         case WALL_NONE:
-            north_east = 0x16;
+            north_east = TILE_FLOOR;
             break;
         case WALL_SOLID:
             if (CombatWallEast == WALL_NONE)
@@ -290,13 +290,13 @@ void CombatBlockNorthEast(uint8_t *x, uint8_t *y)
         north_east = f.open ? 0x11 : 0x13;
     }
     switch (CombatWallNorth) {
-    case WALL_NONE:  f.south_west = 0x16; break;
+    case WALL_NONE:  f.south_west = TILE_FLOOR; break;
     case WALL_SOLID: f.south_west = 0xa; break;
     case WALL_DOOR:  f.south_west = 0x10; break;
     }
     if (CombatWallNorth == WALL_NONE) {
         if (north_neighbour_east == WALL_NONE)
-            south_east = 0x16;
+            south_east = TILE_FLOOR;
         else if (CombatWallEast != WALL_NONE)
             south_east = 4;
         else

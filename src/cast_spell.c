@@ -14,6 +14,8 @@
 
 #define MISSILE_BALL       0x20   /* missile frames of the big ball spells */
 #define CONE_ROUND         0xff   /* FindConeTargets: a round area at the end */
+#define SP_HOLD_ANIMAL     0x6c
+#define CREATURE_HOLDABLE_ANIMAL 0x40  /* creature_flags: Hold Animal works on it */
 
 /* the cone's sides: offsets of the two side lines by direction */
 extern int8_t ConeSideAX[8], ConeSideAY[8];   /* $73180, $73188 */
@@ -43,7 +45,8 @@ extern __far char NameCpic3[];           /* $46F2D */
 /* spells with the big missile and a burst */
 static int8_t big_missile(uint8_t spell)
 {
-    return (int8_t)(spell == 0x2f || spell == 0x73 || spell == 0x4a || spell == 0x85);
+    return (int8_t)(spell == SP_FIREBALL || spell == SP_DELAYED_BLAST_FIREBALL ||
+                    spell == SP_FLAME_STRIKE || spell == SP_NECKLACE_OF_MISSILES);
 }
 
 /* the missile from the caster to the target, its sound and the burst */
@@ -69,27 +72,27 @@ static void animate_spell(struct Player *caster, uint8_t spell)
     CombatViewChanged = 1;
     CenterOnCombatant(caster, dir, 1, 0);
     switch (spell) {
-    case 0x2f: PlaySound(12); break;
-    case 0x33: PlaySound(SOUND_LIGHTNING); break;
-    default:   PlaySound(3); break;
+    case SP_FIREBALL:       PlaySound(12); break;
+    case SP_LIGHTNING_BOLT: PlaySound(SOUND_LIGHTNING); break;
+    default:                PlaySound(3); break;
     }
     AnimateMissile(x, y, TargetX, TargetY, speed, 30);
     switch (spell) {
-    case 0x22:
+    case SP_STINKING_CLOUD:
         AnimateSpellBurst(1, 0x1b, 12);
         break;
-    case 0x2f:
-    case 0x73:
-    case 0x85:
-        if (!GameVars->dungeon_area || spell == 0x85)
+    case SP_FIREBALL:
+    case SP_DELAYED_BLAST_FIREBALL:
+    case SP_NECKLACE_OF_MISSILES:
+        if (!GameVars->dungeon_area || spell == SP_NECKLACE_OF_MISSILES)
             AnimateSpellBurst(2, 0x19, 12);
         else
             AnimateSpellBurst(3, 0x19, 12);
         break;
-    case 0x57:
+    case SP_ICE_STORM:
         AnimateSpellBurst(2, 0x1a, 12);
         break;
-    case 0x5b:
+    case SP_CLOUD_KILL:
         AnimateSpellBurst(1, 0x1c, 12);
         break;
     }
@@ -115,13 +118,13 @@ void CastSpell(int16_t spell, int16_t no_confirm, int16_t show_message, uint8_t 
 
     if (GameMode != GM_COMBAT && SpellTable[id].target_choice == 0) {
         if (!SpellFromItem) {
-            PrintAt(1, 0x13, 10, 0, SpellNames[id]);
-            PrintAt(1, 0x14, 10, 0, MsgCant);
+            PrintAt(1, 0x13, COLOUR_NORMAL, 0, SpellNames[id]);
+            PrintAt(1, 0x14, COLOUR_NORMAL, 0, MsgCant);
             if (AskYesNo(MsgLoseIt))
                 MarkSpellCast(caster, id);
         } else {
-            PrintAt(1, 0x13, 10, 0, MsgThatItem);
-            PrintAt(1, 0x14, 10, 0, MsgCombatOnly);
+            PrintAt(1, 0x13, COLOUR_NORMAL, 0, MsgThatItem);
+            PrintAt(1, 0x14, COLOUR_NORMAL, 0, MsgCombatOnly);
             if (AskYesNo(MsgUseIt))
                 *ok = 1;
         }
@@ -392,19 +395,21 @@ void AffectSpellTargets(int16_t save_modifier, char *text)
             cx = CombatantX(CurrentPlayer);
             AnimateMissile(cx, cy, tx, ty, 4, 30);
         }
-        if ((CastingSpell == 0x4f || CastingSpell == 0x51) && i == SpellTargetCount) {
+        if ((CastingSpell == SP_FAERIE_FIRE || CastingSpell == SP_CHARM_MONSTERS) &&
+            i == SpellTargetCount) {
             saved = 1;
-            kind = 1;
+            kind = SAVE_NEGATES;
         } else {
             saved = SavingThrow(target, (int8_t)SpellTable[CastingSpell].save_type,
                                 (int8_t)save_modifier);
             kind = SpellTable[CastingSpell].save_kind;
         }
-        if (target->race == 6 && (CastingSpell == 0x17 || CastingSpell == 0x31))
+        if (target->race == RACE_MONSTER &&
+            (CastingSpell == SP_HOLD_PERSON || CastingSpell == SP_HOLD_PERSON_MAGE))
             saved = 1;
-        if (!(target->creature_flags & 0x40) && CastingSpell == 0x6c)
+        if (!(target->creature_flags & CREATURE_HOLDABLE_ANIMAL) && CastingSpell == SP_HOLD_ANIMAL)
             saved = 1;
-        if (CastingSpell == 0x51) {
+        if (CastingSpell == SP_CHARM_MONSTERS) {
             param = (uint8_t)SpellCasterLevel(CastingSpell, 1);
             param += (uint8_t)((int16_t)(int8_t)CurrentPlayer->combat_side << 7);
             side_flag = 1;
@@ -470,7 +475,7 @@ void FreeCombatIcon(int16_t slot)
  */
 void LoadCombatSprites(char *name, int16_t block, int16_t slot)
 {
-    char file[0x4f];
+    char file[FILE_NAME_SIZE];
     struct PictureSlot *pic;
     uint8_t blk = (uint8_t)block;
     uint8_t n = (uint8_t)slot;

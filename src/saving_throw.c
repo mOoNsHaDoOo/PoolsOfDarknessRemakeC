@@ -74,7 +74,7 @@ int8_t AttackRoll(Player *attacker, Player *target, int16_t needed)
     TriggerEvent(EV_TO_HIT, &attacker);
     TriggerEvent(EV_ATTACKED, &target);
 
-    if (attacker->combat_side == 0) {
+    if (attacker->combat_side == SIDE_PARTY) {
         bonus = GameVars->party_hit_bonus;
         switch (GameVars->difficulty) {
         case 1: bonus += 2; break;
@@ -227,7 +227,7 @@ void DropEffects(Player *pl)
     for (i = 1; i <= 15; i++)
         RemoveEffect(pl, KnockOutEndsEffects[i - 1], NULL);
     if (FindEffect(pl, EF_CONFUSED_4D, &found) && pl->control == CONTROL_CHARMED)
-        pl->combat_side = 0;
+        pl->combat_side = SIDE_PARTY;
 }
 
 /*

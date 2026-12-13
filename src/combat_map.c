@@ -124,21 +124,21 @@ int8_t ReadGameKey(void)
             key = GetKey();
         else
             key = 0;
-        if (key == KEY_ESC || key == '`')
+        if (key == KEY_ESC || key == KEY_BACKQUOTE)
             SetDemoAborted(1);
     } else {
         key = GetKey();
     }
-    if (key == 0x13)
+    if (key == KEY_SOUND)
         ToggleSound();
-    if (key == 0x14)
+    if (key == KEY_MUSIC)
         ToggleMusic();
     if (key != 0) {
         while (KeyPressed()) {
             key = GetKey();
-            if (key == 0x13)
+            if (key == KEY_SOUND)
                 ToggleSound();
-            if (key == 0x14)
+            if (key == KEY_MUSIC)
                 ToggleMusic();
         }
     }
@@ -541,7 +541,7 @@ void CenterOnCombatant(Player *pl, int16_t facing, int16_t frame, int16_t erase)
     if (!CombatantVisible(pl, 1) && TurnIsVisible) {
         y = CombatantY(pl);
         x = CombatantX(pl);
-        CenterView(x, y, 3, DIR_NONE);
+        CenterView(x, y, VIEW_MARGIN, DIR_NONE);
     }
     if ((pl->turn->facing / 4 != (uint8_t)facing / 4 || (int8_t)frame || (int8_t)erase) &&
         TurnIsVisible)
@@ -679,7 +679,7 @@ void CombatantFalls(Player *pl)
     x = CombatantX(pl);
     y = CombatantY(pl);
     if (!CombatantVisible(pl, 1))
-        CenterView(x, y, 3, DIR_NONE);
+        CenterView(x, y, VIEW_MARGIN, DIR_NONE);
     DrawCombatCellAt(0, 0, index);
     PlaySound(SOUND_FALL);
     ClipCombatView();
@@ -713,7 +713,7 @@ void CombatantFalls(Player *pl)
     DrawCombatCellAt(0, 0, index);
     CombatantPos[(uint8_t)CombatantIndex(pl)].shape = 0;
     RebuildOccupancy();
-    CenterView(MAP->view_x + 3, MAP->view_y + 3, 3, DIR_NONE);
+    CenterView(MAP->view_x + 3, MAP->view_y + 3, VIEW_MARGIN, DIR_NONE);
     pl->turn->initiative = 0;
     pl->turn->movement_left = 0;
     pl->turn->guarding = 0;
@@ -854,28 +854,28 @@ int8_t DirectionBetween(int16_t x1, int16_t y1, int16_t x2, int16_t y2)
     dy = AbsByte(y2 - y1);
     while (!found) {
         switch (dir) {
-        case 0:     /* north */
+        case DIR_NORTH:
             found = !(y1 < y2 || dy < STEEP(dx));
             break;
-        case 1:     /* north-east */
+        case DIR_NORTHEAST:
             found = y2 < y1 && x1 < x2 && dy <= STEEP(dx) && SHALLOW(dx) <= dy;
             break;
-        case 2:     /* east */
+        case DIR_EAST:
             found = !(x2 < x1 || SHALLOW(dx) < dy);
             break;
-        case 3:     /* south-east */
+        case DIR_SOUTHEAST:
             found = y1 < y2 && x1 < x2 && dy <= STEEP(dx) && SHALLOW(dx) <= dy;
             break;
-        case 4:     /* south */
+        case DIR_SOUTH:
             found = !(y2 < y1 || dy < STEEP(dx));
             break;
-        case 5:     /* south-west */
+        case DIR_SOUTHWEST:
             found = y1 < y2 && x2 < x1 && dy <= STEEP(dx) && SHALLOW(dx) <= dy;
             break;
-        case 6:     /* west */
+        case DIR_WEST:
             found = !(x1 < x2 || SHALLOW(dx) < dy);
             break;
-        case 7:     /* north-west */
+        case DIR_NORTHWEST:
             found = y2 < y1 && x2 < x1 && dy <= STEEP(dx) && SHALLOW(dx) <= dy;
             break;
         }

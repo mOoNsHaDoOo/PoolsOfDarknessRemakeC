@@ -72,7 +72,7 @@ static void meteor_damage(uint8_t path_targets)
         } else {
             saved = SavingThrow(SpellTargets[i], SAVE_VS_SPELL, 0);
             damage = RollDamageDice(10, 4);
-            DamagePlayer(SpellTargets[i], damage, 2, saved);
+            DamagePlayer(SpellTargets[i], damage, SAVE_HALVES, saved);
         }
     }
 }
@@ -154,7 +154,7 @@ void SpellPowerWordKill(void)
     if (FirstSpellTarget != NULL && FirstSpellTarget->hp_max <= 60 &&
         FirstSpellTarget->hp_max > 10) {
         DamageAmount = 0xff;
-        TriggerEvent(9, &FirstSpellTarget);
+        TriggerEvent(EVENT_ATTACKED, &FirstSpellTarget);
         if (DamageAmount != 0)
             KnockOut(FirstSpellTarget, STATUS_DEAD, MsgIsSlain3);
         return;
@@ -162,7 +162,7 @@ void SpellPowerWordKill(void)
     for (i = 1; i <= SpellTargetCount; i++) {
         if (SpellTargets[i] != NULL && SpellTargets[i]->hp_max <= 10) {
             DamageAmount = 0xff;
-            TriggerEvent(9, &SpellTargets[i]);
+            TriggerEvent(EVENT_ATTACKED, &SpellTargets[i]);
             if (DamageAmount != 0)
                 KnockOut(SpellTargets[i], STATUS_DEAD, MsgIsSlain22);
         }

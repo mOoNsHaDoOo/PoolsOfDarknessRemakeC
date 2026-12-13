@@ -204,11 +204,11 @@ void InstallEffectHandlers(void)
     SET_HANDLER(EF_ABLE_TO_FIND_TRAPS, EmptyEffectHandler5);
     SET_HANDLER(EF_FIRE_RESISTANT_SPELL, ResistFireEffect);
     SET_HANDLER(EF_SILENCED, SilencedEffect);
-    SET_HANDLER(22, PoisonedEffect);
+    SET_HANDLER(EF_POISON_DAMAGE, PoisonedEffect);
     SET_HANDLER(EF_CARRIES_SPIRITUAL_HAMMER, SpiritualHammerEffect);
     SET_HANDLER(EF_SEES_INVISIBLE, EmptyEffectHandler5);
     SET_HANDLER(EF_INVISIBLE_SPELL, InvisibleEffect);
-    SET_HANDLER(26, EffectToHitPlus1FlagBit7);
+    SET_HANDLER(EF_DWARF_TO_HIT, EffectToHitPlus1FlagBit7);
     SET_HANDLER(EF_BEFUDDLED, EndTurnEffect);
     SET_HANDLER(EF_DUPLICATED, MirrorImageEffect);
     SET_HANDLER(EF_WEAKENED, WeakenedEffect);
@@ -225,8 +225,8 @@ void InstallEffectHandlers(void)
     SET_HANDLER(40, EffectBlockSpellsBelow8);
     SET_HANDLER(EF_PROTECTED_FROM_NORMAL_MISSILES, ProtNormalMissilesEffect);
     SET_HANDLER(EF_SLOWED, SlowEffect);
-    SET_HANDLER(43, StrengthDrainEffect);
-    SET_HANDLER(44, HitPointDrainEffect);
+    SET_HANDLER(EF_STRENGTH_DRAIN, StrengthDrainEffect);
+    SET_HANDLER(EF_HP_DRAIN, HitPointDrainEffect);
     SET_HANDLER(EF_PROTECTED_FROM_EVIL_10FT, ProtFromEvilEffect);
     SET_HANDLER(EF_PROTECTED_FROM_GOOD_10FT, ProtFromGoodEffect);
     SET_HANDLER(47, EffectToHitMinus4FlagBit2);
@@ -241,10 +241,10 @@ void InstallEffectHandlers(void)
     SET_HANDLER(EF_INVISIBLE_RING, InvisibilityRingEffect);
     SET_HANDLER(EF_WITHIN_GLOBE_OF_INVULNERABILITY, EffectGlobeOfInvulnerability);
     SET_HANDLER(58, PetrifyingGaze);
-    SET_HANDLER(59, EmptyEffectHandler4);
+    SET_HANDLER(EF_GAZE_REFLECTABLE, EmptyEffectHandler4);
     SET_HANDLER(60, EffectNeedsPlus3Weapon);
     SET_HANDLER(EF_FIRE_RESISTANT_RING, EffectFireResistRing);
-    SET_HANDLER(62, EffectRegeneration);
+    SET_HANDLER(EF_REGENERATION, EffectRegeneration);
     SET_HANDLER(EF_IN_MINOR_GLOBE_OF_INVULNERABILITY, EffectMinorGlobe);
     SET_HANDLER(64, EffectPoisonAttack);
     SET_HANDLER(65, EffectPetrifyingTouch);
@@ -254,7 +254,7 @@ void InstallEffectHandlers(void)
     SET_HANDLER(EF_INVISIBLE_TO_ANIMALS, EffectInvisibleToAnimals);
     SET_HANDLER(70, FeeblemindGaze);
     SET_HANDLER(EF_MAGICALLY_HIGHLIGHTED, EffectMagicallyHighlighted);
-    SET_HANDLER(72, HighlightedEffectTail);
+    SET_HANDLER(EF_REFLECTS_GAZE, HighlightedEffectTail);
     SET_HANDLER(EF_IMMUNE_TO_DRAGON_BREATH, EffectImmuneDragonBreath);
     SET_HANDLER(EF_WEARING_MAGICAL_BOOTS, EffectMagicalBootsSpeed);
     SET_HANDLER(75, EffectSlayerDamage);
@@ -281,7 +281,7 @@ void InstallEffectHandlers(void)
     SET_HANDLER(102, EffectDrainTwoLevels);
     SET_HANDLER(103, EffectNeedsPlus1Weapon);
     SET_HANDLER(104, EffectFireDamage4d6);
-    SET_HANDLER(105, EffectRangerGiantDamage);
+    SET_HANDLER(EF_RANGER_VS_GIANTS, EffectRangerGiantDamage);
     SET_HANDLER(EF_STUNNED, EffectStunned);
     SET_HANDLER(EF_BERSERK, CharmEffect);
     SET_HANDLER(108, EffectFireDamage2d6);
@@ -294,15 +294,15 @@ void InstallEffectHandlers(void)
     SET_HANDLER(EF_VORPAL_WEAPON, EffectVorpalWeapon);
     SET_HANDLER(116, EffectChangingWeaponPlus4);
     SET_HANDLER(117, MonsterRayAttack);
-    SET_HANDLER(118, EffectArmorClassMinus4);
+    SET_HANDLER(EF_DANCING, EffectArmorClassMinus4);
     SET_HANDLER(EF_RESIST_FIRE_DRUID, EffectResistFireDruid);
     SET_HANDLER(120, EffectDamageAndHitMinus2);
     SET_HANDLER(EF_FIRE_TOUCH, EffectFireTouch);
     SET_HANDLER(EF_IRON_SKIN, EffectIronSkin);
     SET_HANDLER(EF_SHIELDED_BY_MIND_BLANK, EffectMindBlank);
     SET_HANDLER(125, EffectNeedsPlus2Weapon);
-    SET_HANDLER(126, EffectAutoSaveDamageBit4);
-    SET_HANDLER(127, EffectToggleItemEffect);
+    SET_HANDLER(EF_GAZE_IMMUNE, EffectAutoSaveDamageBit4);
+    SET_HANDLER(EF_ITEM_POWER, EffectToggleItemEffect);
 }
 
 /*

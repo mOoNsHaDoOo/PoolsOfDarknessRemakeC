@@ -28,11 +28,11 @@ int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, FileCallback callback
     uint8_t d = (uint8_t)disk;
     int8_t fixed;
     int16_t slot, tries, file;
-    char path[79];
+    char path[FILE_NAME_SIZE];
 
     if (d & DISK_FIXED_DRIVE) {
         fixed = 1;
-        d &= 0x7f;
+        d &= (uint8_t)~DISK_FIXED_DRIVE;
     } else if (IsLowerCase((int8_t)d)) {
         fixed = 1;
         d = (uint8_t)ToUpperCase((int8_t)d);
