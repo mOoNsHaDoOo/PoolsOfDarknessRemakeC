@@ -10,6 +10,7 @@ extern __far char MsgKnockKnock[];      /* $40EA2 */
 
 /*
  * SpellKnock   [$40e84]
+ * Knock: the spell's effect on the targets.
  */
 void SpellKnock(void)
 {

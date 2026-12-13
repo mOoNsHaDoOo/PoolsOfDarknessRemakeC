@@ -27,6 +27,7 @@ void UnloadMusicModule(void)
 
 /*
  * ToggleSound   [$3fd10]
+ * Switches the sound effects on or off.
  */
 void ToggleSound(void)
 {

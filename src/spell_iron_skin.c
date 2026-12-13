@@ -10,6 +10,7 @@ extern __far char MsgIronSkinProtected[]; /* $439CC */
 
 /*
  * SpellIronSkin   [$439ae]
+ * Iron skin: the spell's effect on its targets.
  */
 void SpellIronSkin(void)
 {

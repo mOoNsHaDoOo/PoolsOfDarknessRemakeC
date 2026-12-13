@@ -10,6 +10,7 @@ extern __far char MsgIsProtected[];     /* $406B2 */
 
 /*
  * SpellProtection   [$40694]
+ * Protection: the spell's effect on its targets.
  */
 void SpellProtection(void)
 {

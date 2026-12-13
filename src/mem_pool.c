@@ -34,6 +34,8 @@ void DrawOverlandParty(void)
 
 /*
  * EraseOverlandParty   [$3d030]
+ * Removes the party icon from the overland map, putting back the screen
+ * area DrawOverlandParty saved.
  */
 void EraseOverlandParty(void)
 {
@@ -43,6 +45,7 @@ void EraseOverlandParty(void)
 
 /*
  * UpcaseChar   [$3d068]
+ * The character in upper case (ToUpperCase).
  */
 int8_t UpcaseChar(int16_t c)
 {
@@ -51,6 +54,7 @@ int8_t UpcaseChar(int16_t c)
 
 /*
  * AbsByte   [$3d07a]
+ * Absolute value of a signed byte (-128 stays -128).
  */
 int8_t AbsByte(int16_t value)
 {
@@ -77,6 +81,7 @@ int32_t MinUnsignedWord(uint16_t a, uint16_t b)
 
 /*
  * IntToText   [$3d0b6]
+ * Writes the decimal text of value into text.
  */
 void IntToText(int16_t value, char *text)
 {
@@ -97,6 +102,7 @@ char *SubString(char *text, int16_t start, int16_t length)
 
 /*
  * StrLength   [$3d10a]
+ * Length of a text, as a word.
  */
 int16_t StrLength(char *text)
 {

@@ -282,6 +282,7 @@ void SetMessageBeep(int16_t on)
 
 /*
  * PopMessageWindow   [$4ec00]
+ * Goes back to the previous message window (never below the first).
  */
 void PopMessageWindow(void)
 {
@@ -311,6 +312,8 @@ void PrintMessageV(char *format, uint8_t *args)
 
 /*
  * PrintMessage   [$4ed0c]
+ * printf-like: prints the formatted message in the current message
+ * window (PrintMessageV).
  */
 void PrintMessage(char *format, ...)
 {
@@ -444,6 +447,8 @@ void FadePalette(uint8_t *from, uint8_t *to, int16_t steps)
 
 /*
  * InitMusic   [$4ef9e]
+ * Opens the sound (InitSound), clears the music voices, no song, music
+ * on and no tick hook.
  */
 void InitMusic(void)
 {
@@ -462,6 +467,7 @@ void InitMusic(void)
 
 /*
  * CloseMusic   [$4efd4]
+ * Stops the music and closes the sound (CloseSound).
  */
 void CloseMusic(void)
 {
@@ -503,6 +509,9 @@ int8_t MusicVoicesActive(void)
 
 /*
  * SetMusicEnabled   [$4f036]
+ * Turns the music on or off; off silences every channel.  Turning it on
+ * with more than one voice playing calls MusicHookNop, which does
+ * nothing (a hook of the PC version).
  */
 void SetMusicEnabled(int16_t on)
 {
@@ -524,6 +533,7 @@ void UpdateMusic(void)
 
 /*
  * CallMusicHook   [$4f06a]
+ * Calls MusicTickHook, if set, with the current time in music ticks.
  */
 void CallMusicHook(int32_t now)
 {

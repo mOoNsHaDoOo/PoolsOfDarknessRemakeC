@@ -132,6 +132,8 @@ void EffectMindBlank(void)
 
 /*
  * EffectNeedsPlus2Weapon   [$269d2]
+ * Handler: the creature can be hurt only by weapons of +2 or better
+ * (see EffectNeedsMagicWeapon).
  */
 void EffectNeedsPlus2Weapon(void)
 {
@@ -140,8 +142,8 @@ void EffectNeedsPlus2Weapon(void)
 
 /*
  * EffectAutoSaveDamageBit4   [$269de]
- * Gazes (damage kind $10) always miss their saving throw roll: the
- * bonus is set to 20.
+ * The creature always saves against gazes (damage kind $10): its
+ * saving throw roll is set to 20.
  */
 void EffectAutoSaveDamageBit4(void)
 {
@@ -151,6 +153,8 @@ void EffectAutoSaveDamageBit4(void)
 
 /*
  * EmptyEffectHandler5   [$269f0]
+ * Handler that does nothing, shared by several effects that only mark
+ * the creature (detect magic, find traps, see invisible, ...).
  */
 void EmptyEffectHandler5(void)
 {
@@ -334,6 +338,8 @@ void MakeFileName(char *name)
 
 /*
  * SetLoadGroup   [$26e66]
+ * Sets LoadGroup, the disk (resource group) LoadDataFile reads its
+ * files from.
  */
 void SetLoadGroup(int16_t group)
 {

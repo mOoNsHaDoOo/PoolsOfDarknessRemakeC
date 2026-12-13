@@ -19,6 +19,7 @@ extern __far char MsgNoFarMemory[];             /* $50D20 */
 
 /*
  * MinLong   [$50c20]
+ * The smaller of two signed longs.
  */
 int32_t MinLong(int32_t a, int32_t b)
 {
@@ -27,6 +28,7 @@ int32_t MinLong(int32_t a, int32_t b)
 
 /*
  * MaxLong   [$50c3c]
+ * The larger of two signed longs.
  */
 int32_t MaxLong(int32_t a, int32_t b)
 {

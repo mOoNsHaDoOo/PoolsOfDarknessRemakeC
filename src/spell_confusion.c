@@ -12,6 +12,8 @@ extern __far char MsgIsConfused2[];      /* $4282C */
 
 /*
  * SpellConfusion   [$42798]
+ * Confusion: at most 2d8 of the targets, each confused unless it saves
+ * against spells.
  */
 void SpellConfusion(void)
 {

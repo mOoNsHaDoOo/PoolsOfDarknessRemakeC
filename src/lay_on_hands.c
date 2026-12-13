@@ -32,6 +32,9 @@ static int8_t is_paladin(struct Player *pl)
 
 /*
  * CanLayOnHands   [$33cd2]
+ * True when the character can lay on hands now: a paladin whose status
+ * is okay, outside combat, without the effect left by the last laying on
+ * of hands.
  */
 int8_t CanLayOnHands(struct Player *pl)
 {
@@ -43,6 +46,8 @@ int8_t CanLayOnHands(struct Player *pl)
 
 /*
  * CanCureDisease   [$33d30]
+ * True when the character can cure disease now: a paladin whose status
+ * is okay, outside combat, with uses of the cure left.
  */
 int8_t CanCureDisease(struct Player *pl)
 {

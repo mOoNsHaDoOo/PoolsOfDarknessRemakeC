@@ -127,6 +127,7 @@ void FireShieldColdEffect(struct Player *pl, struct Effect *ef, int16_t removing
 
 /*
  * EmptyEffectHandler3   [$24f34]
+ * Effect handler that does nothing (the one of the poisoned effect).
  */
 void EmptyEffectHandler3(void)
 {

@@ -23,7 +23,7 @@
 #define ERROR_Y1         0x1fe0
 
 /* the text cursor of the pixel print */
-extern int16_t  PrintColour;               /* $75034 low byte ink, high byte paper */
+extern int16_t  PrintColour;               /* $75034 ink | paper << 4, flags in the high byte */
 extern uint8_t PrintPaper;                 /* $75032 high byte of PrintColour */
 extern int16_t  PrintX;                    /* $75036 */
 extern int16_t  PrintY;                    /* $75038 */
@@ -190,6 +190,7 @@ int32_t DirectionFromDelta(int16_t x1, int16_t y1, int16_t x2, int16_t y2)
 
 /*
  * SeedRandom   [$4e436]
+ * Seeds the random generator from the timer.
  */
 void SeedRandom(void)
 {
@@ -222,6 +223,7 @@ int16_t RandomBelow(int16_t n)
 
 /*
  * FillScreenColour   [$4e494]
+ * Fills the whole screen with a colour.
  */
 void FillScreenColour(int16_t colour)
 {
@@ -244,6 +246,8 @@ void SetPrintColours(int16_t ink, int16_t paper)
 
 /*
  * SetTextColour   [$4e4c6]
+ * Colour of the pixel print: ink | paper << 4, flags in the high byte
+ * (also kept in PrintPaper).
  */
 void SetTextColour(int16_t colour)
 {

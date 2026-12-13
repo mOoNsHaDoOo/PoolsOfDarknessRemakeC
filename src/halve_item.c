@@ -76,6 +76,9 @@ static void halve_bundle(struct Item *bundle, uint8_t half)
 
 /*
  * HalveItem   [$32426]
+ * Splits a group of items into two halves: the new item (half, rounded
+ * down, not readied) follows the old one in the list.  A bundle is halved
+ * by halve_bundle; a single item cannot be halved.
  */
 void HalveItem(struct Item *item)
 {

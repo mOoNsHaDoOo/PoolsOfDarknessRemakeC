@@ -34,6 +34,9 @@ static void show_box(char *text)
 
 /*
  * SellItem   [$32d7a]
+ * Sells the item to the shop for half its value (times the quantity; for
+ * arrows and bolts per 20), or gets rid of a worthless one, after asking.
+ * The platinum the character cannot carry goes to the pooled money.
  */
 void SellItem(struct Item *item)
 {

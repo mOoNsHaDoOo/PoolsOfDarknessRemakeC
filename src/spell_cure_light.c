@@ -13,6 +13,7 @@ extern __far char MsgDetectAffected[];  /* $40688 */
 
 /*
  * SpellCureLightWounds   [$40606]
+ * Cure light wounds: heals the target 1d8 and reports it.
  */
 void SpellCureLightWounds(void)
 {

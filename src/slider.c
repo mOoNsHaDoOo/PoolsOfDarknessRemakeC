@@ -482,6 +482,8 @@ int32_t __saveds InputHandler(struct PodInputEvent *events)
 
 /*
  * InputPollNop   [$59a70]
+ * Empty: called before the mouse state is read; the input handler keeps
+ * it up to date.
  */
 void InputPollNop(void)
 {

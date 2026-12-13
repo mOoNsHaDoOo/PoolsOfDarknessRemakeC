@@ -47,6 +47,8 @@ extern __far char MsgGadgetNoMemory[];  /* $58756 */
 
 /*
  * AllocSampleBuffer   [$574f8]
+ * Allocates the chip memory buffer the samples are copied into before
+ * they are played (no check of the result).
  */
 void AllocSampleBuffer(void)
 {
@@ -133,6 +135,8 @@ void PlaySampleRepeat(int16_t times, int16_t sample, int16_t unused1, int16_t un
 
 /*
  * PlaySampleTimes   [$57648]
+ * Plays a sample 'times' times while the sound is on; a key, a click or
+ * the joystick button stops the repetitions.
  */
 void PlaySampleTimes(int16_t times, void *sample)
 {

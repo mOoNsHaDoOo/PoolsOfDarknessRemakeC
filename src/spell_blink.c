@@ -10,6 +10,7 @@ extern __far char MsgIsBlinking[];      /* $41998 */
 
 /*
  * SpellBlink   [$4197a]
+ * Blink: the targets get the spell's effect.
  */
 void SpellBlink(void)
 {

@@ -12,6 +12,9 @@ extern __far char MsgGazes4[];            /* $44B92 */
 
 /*
  * GazeAttack   [$44ad6]
+ * The monster's gaze: chooses a target as for charm person (nothing
+ * without one), shows a ray from the monster to it and charms it with
+ * the charm person handler, as an area spell with DamageType gaze.
  */
 void GazeAttack(struct Player *monster)
 {

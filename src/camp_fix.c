@@ -141,6 +141,7 @@ void CountPartyAilments(uint16_t *dead, uint16_t *cursed, uint16_t *blind, uint1
 
 /*
  * IsPlayerOkay   [$11950]
+ * True when the character's status is okay (not unconscious, dead, ...).
  */
 int8_t IsPlayerOkay(struct Player *pl)
 {
@@ -217,6 +218,8 @@ void RollCampHealing(uint16_t *hit_points, uint16_t *cure4, uint16_t *cure3, uin
 
 /*
  * PartyHitPointsLost   [$11b8a]
+ * Total hit points the party is missing (maximum minus current, summed
+ * over all members).
  */
 int16_t PartyHitPointsLost(void)
 {

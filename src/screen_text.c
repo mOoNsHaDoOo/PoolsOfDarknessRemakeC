@@ -43,6 +43,7 @@ extern __far char MsgPunctuation[];      /* $2CDDA */
 
 /*
  * PictureFrameCount   [$2c418]
+ * Number of frames (glib entries) of the picture.
  */
 int8_t PictureFrameCount(struct PictureSlot *pic)
 {
@@ -62,6 +63,8 @@ void DrawFrameFrontAtCell(int16_t x, int16_t y, int16_t frame, int16_t unused, s
 
 /*
  * DrawFrameFrontAt   [$2c462]
+ * Draws frame of the picture on the visible screen at x, y (virtual
+ * coordinates).
  */
 void DrawFrameFrontAt(int16_t x, int16_t y, int16_t frame, int16_t unused, struct PictureSlot *pic)
 {
@@ -71,6 +74,8 @@ void DrawFrameFrontAt(int16_t x, int16_t y, int16_t frame, int16_t unused, struc
 
 /*
  * DrawFrameAt   [$2c48a]
+ * Draws frame of the picture at x, y (virtual coordinates) on the
+ * current draw buffer.  Nothing calls it.
  */
 void DrawFrameAt(int16_t x, int16_t y, int16_t frame, int16_t unused, struct PictureSlot *pic)
 {
@@ -79,6 +84,7 @@ void DrawFrameAt(int16_t x, int16_t y, int16_t frame, int16_t unused, struct Pic
 
 /*
  * MirrorPictureFrame   [$2c4a8]
+ * Mirrors a frame of the picture left to right, in place.
  */
 void MirrorPictureFrame(struct PictureSlot *pic, int16_t frame)
 {
@@ -96,6 +102,7 @@ void DrawPictureAtCell(int16_t column, int16_t row, struct PictureSlot *pic)
 
 /*
  * DrawPictureFrameAtCell   [$2c4f8]
+ * Draws frame of the picture at a text cell.
  */
 void DrawPictureFrameAtCell(int16_t column, int16_t row, int16_t frame, struct PictureSlot *pic)
 {
@@ -241,6 +248,8 @@ void SetPicturePalette(int16_t fade, struct PictureSlot *pic)
 
 /*
  * TranslatePictureColours   [$2c7e4]
+ * Recolours a frame of the picture through the pen table (one entry per
+ * pen).
  */
 void TranslatePictureColours(uint8_t *table, int16_t frame, struct PictureSlot *pic)
 {
@@ -279,6 +288,7 @@ void CopyGlibEntry(struct PictureSlot *src, int16_t frame, int16_t by_id, struct
 
 /*
  * ClearPictureSlots   [$2c8d6]
+ * Marks the 16 picture slots as empty (no resource).
  */
 void ClearPictureSlots(void)
 {
@@ -335,6 +345,7 @@ void SaveScreenArea(int16_t y, int16_t x, int16_t height, int16_t width)
 
 /*
  * RestoreScreenArea   [$2ca12]
+ * Puts back the screen area saved by SaveScreenArea (same arguments).
  */
 void RestoreScreenArea(int16_t y, int16_t x, int16_t height, int16_t width)
 {
@@ -359,6 +370,7 @@ void BackdropHookNop(void)
 
 /*
  * ScreenTextStub   [$2cad2]
+ * Empty; nothing calls it.
  */
 void ScreenTextStub(void)
 {
@@ -366,6 +378,8 @@ void ScreenTextStub(void)
 
 /*
  * ViewHookNop1   [$2cad4]
+ * Empty hook called after the area view is drawn when the backdrop
+ * changed (PC version).
  */
 void ViewHookNop1(void)
 {
@@ -373,6 +387,8 @@ void ViewHookNop1(void)
 
 /*
  * ViewHookNop2   [$2cad6]
+ * Empty hook called after the area view is drawn when the backdrop
+ * changed (PC version).
  */
 void ViewHookNop2(void)
 {
@@ -380,6 +396,7 @@ void ViewHookNop2(void)
 
 /*
  * LastInputAccepted   [$2cad8]
+ * Whether the last text input was confirmed (not left with Esc).
  */
 int8_t LastInputAccepted(void)
 {
@@ -388,6 +405,8 @@ int8_t LastInputAccepted(void)
 
 /*
  * InitMessageWindow   [$2cae0]
+ * The first message window: the bottom line of the screen, its colours
+ * and the beep before waiting.
  */
 void InitMessageWindow(void)
 {

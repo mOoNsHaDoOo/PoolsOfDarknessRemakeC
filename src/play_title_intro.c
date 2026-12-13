@@ -14,6 +14,10 @@ extern __far char NameTitle2[];         /* $309BE file of the title picture */
 
 /*
  * PlayTitleIntro   [$30918]
+ * The title picture, then the intro pictures 1 to 9, eight seconds each,
+ * with the title song; Esc ends the intro at once (pointer shown again),
+ * another key skips to the title pictures.  A click or Space give the same
+ * result as the time running out (WaitKeyTimeout), so they skip nothing.
  */
 void PlayTitleIntro(void)
 {

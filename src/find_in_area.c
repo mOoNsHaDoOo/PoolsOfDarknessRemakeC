@@ -37,6 +37,7 @@ void EmptyFunction(void)
 
 /*
  * SignOf   [$374da]
+ * -1, 0 or 1 by the sign of n.
  */
 int16_t SignOf(int16_t n)
 {
@@ -444,6 +445,9 @@ int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mou
 
 /*
  * InstallButtonClass   [$38160]
+ * Installs ButtonClassProc as handler of gadget class 1 (the buttons),
+ * keeping the previous one in PrevButtonClassProc for what it does not
+ * handle.
  */
 void InstallButtonClass(void)
 {
@@ -454,6 +458,8 @@ void InstallButtonClass(void)
 
 /*
  * PartyListReclicked   [$38174]
+ * Whether the member already selected was clicked again in the party
+ * list (PartyListReclick).
  */
 int8_t PartyListReclicked(void)
 {
@@ -462,6 +468,7 @@ int8_t PartyListReclicked(void)
 
 /*
  * SetPartyListReclicked   [$3817c]
+ * Sets or clears PartyListReclick.
  */
 void SetPartyListReclicked(int16_t reclicked)
 {
@@ -470,6 +477,7 @@ void SetPartyListReclicked(int16_t reclicked)
 
 /*
  * SetChosenPlayer   [$38184]
+ * Sets ChosenPlayer, the member picked in the party list.
  */
 void SetChosenPlayer(Player *pl)
 {
@@ -478,6 +486,7 @@ void SetChosenPlayer(Player *pl)
 
 /*
  * GetChosenPlayer   [$3818c]
+ * The member picked in the party list (ChosenPlayer).
  */
 Player *GetChosenPlayer(void)
 {
@@ -486,6 +495,8 @@ Player *GetChosenPlayer(void)
 
 /*
  * SetTreasurePartyPick   [$38192]
+ * Sets or clears the flag telling the treasure menu that a member was
+ * picked in the party list.
  */
 void SetTreasurePartyPick(int16_t picked)
 {
@@ -494,6 +505,8 @@ void SetTreasurePartyPick(int16_t picked)
 
 /*
  * TreasurePartyPicked   [$3819a]
+ * Whether a member was picked in the party list while the treasure menu
+ * was up.
  */
 int8_t TreasurePartyPicked(void)
 {
@@ -517,6 +530,7 @@ struct TextLine *MenuEntryAt(int16_t index, struct TextLine *line)
 
 /*
  * MenuLength   [$381d0]
+ * Number of lines of a menu list (TextLine).
  */
 int16_t MenuLength(struct TextLine *line)
 {
@@ -545,6 +559,8 @@ void ClearStatusLine(void)
 
 /*
  * ClearMenuLine   [$38244]
+ * Redraws the frame picture under the menu line (rows 22-23), always
+ * the combat frame (picture 6), unlike ClearStatusLine.
  */
 void ClearMenuLine(void)
 {
@@ -555,6 +571,8 @@ void ClearMenuLine(void)
 
 /*
  * RedrawFrameResetMenu   [$38276]
+ * Redraws the whole combat frame (picture 6) and marks the menu bar for
+ * redrawing.
  */
 void RedrawFrameResetMenu(void)
 {

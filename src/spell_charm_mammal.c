@@ -69,6 +69,7 @@ void SpellFeeblemind(void)
 
 /*
  * ScrollOfProtection   [$42df0]
+ * Scroll of protection: the targets get the spell's effect (no message).
  */
 void ScrollOfProtection(void)
 {

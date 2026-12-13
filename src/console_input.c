@@ -45,6 +45,8 @@ extern __far char StrCursorOff2[];      /* $5A2D9 */
 
 /*
  * StartInput   [$59b56]
+ * Opens the input (input.device and the input handler) unless it is
+ * already open.
  */
 void StartInput(void)
 {
@@ -84,6 +86,7 @@ void HidePointer(void)
 
 /*
  * HidePointerAlias   [$59c0a]
+ * Another entry of HidePointer.
  */
 void HidePointerAlias(void)
 {
@@ -92,6 +95,8 @@ void HidePointerAlias(void)
 
 /*
  * ShowPointer   [$59c0e]
+ * Undoes one HidePointer: when the count of the nested calls comes back to
+ * 1 the game's pointer (16 x 16) is set in both windows.
  */
 void ShowPointer(void)
 {
@@ -103,6 +108,7 @@ void ShowPointer(void)
 
 /*
  * ClearMouseClicks   [$59c64]
+ * Marks the last clicks of both buttons as read.
  */
 void ClearMouseClicks(void)
 {
@@ -178,6 +184,7 @@ int8_t GetMouseRelease(int16_t *x, int16_t *y)
 
 /*
  * GetMousePos   [$59d74]
+ * The pointer position, as last recorded by the input handler.
  */
 void GetMousePos(int16_t *x, int16_t *y)
 {
@@ -188,6 +195,7 @@ void GetMousePos(int16_t *x, int16_t *y)
 
 /*
  * MouseButtonHeld   [$59d8a]
+ * True while one of the mouse buttons is down.
  */
 int16_t MouseButtonHeld(void)
 {
@@ -196,6 +204,7 @@ int16_t MouseButtonHeld(void)
 
 /*
  * MouseClickPending   [$59da0]
+ * True when a click of either button has not been read yet.
  */
 int8_t MouseClickPending(void)
 {
@@ -362,6 +371,7 @@ int16_t GetKey(void)
 
 /*
  * IsShiftHeld   [$5a10c]
+ * True while a shift key is held (as seen by the input handler).
  */
 int16_t IsShiftHeld(void)
 {

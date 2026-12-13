@@ -64,6 +64,8 @@ int16_t JoystickDelta(int16_t *dx, int16_t *dy)
 
 /*
  * JoystickDirection   [$55064]
+ * Direction of the joystick (0 centre, 1-8), polling the game port; 0 when
+ * it is not open.
  */
 int16_t JoystickDirection(void)
 {
@@ -133,6 +135,7 @@ void IntersectClipRect(int16_t top, int16_t left, int16_t bottom, int16_t right)
 
 /*
  * SaveClipRect   [$551cc]
+ * Saves the clipping rectangle (RestoreClipRect brings it back).
  */
 void SaveClipRect(void)
 {
@@ -144,6 +147,7 @@ void SaveClipRect(void)
 
 /*
  * RestoreClipRect   [$551e6]
+ * The clipping rectangle saved by SaveClipRect.
  */
 void RestoreClipRect(void)
 {

@@ -20,6 +20,8 @@ extern __far char MsgChoicePromptEnd[];  /* $2B0AD */
 
 /*
  * CenterViewOnCursor   [$2aef2]
+ * Draws the combat frame again with the combat tiles and redraws the view
+ * around its own centre (view corner + 3), without scrolling it.
  */
 void CenterViewOnCursor(void)
 {

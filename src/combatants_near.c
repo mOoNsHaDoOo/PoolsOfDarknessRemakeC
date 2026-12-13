@@ -17,6 +17,7 @@ extern __far char MsgGuarding[];         /* $2AAC8 */
 
 /*
  * IsPartySide   [$2a854]
+ * True when the combatant fights on the party's side.
  */
 int8_t IsPartySide(struct Player *pl)
 {

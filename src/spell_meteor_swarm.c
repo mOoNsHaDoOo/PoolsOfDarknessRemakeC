@@ -79,6 +79,9 @@ static void meteor_damage(uint8_t path_targets)
 
 /*
  * SpellMeteorSwarm   [$43dc4]
+ * Meteor swarm: four meteors around the target square, each on a square
+ * the caster can see if one of four tries is; a meteor hurts everyone on
+ * its path (no save) and bursts on the landing square (save for half).
  */
 void SpellMeteorSwarm(void)
 {

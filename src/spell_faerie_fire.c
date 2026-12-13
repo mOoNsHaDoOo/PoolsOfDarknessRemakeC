@@ -11,6 +11,8 @@ extern __far char MsgIsHighlighted[];   /* $426E6 */
 
 /*
  * SpellFaerieFire   [$426d8]
+ * Faerie fire: the targets are highlighted unless they save (no
+ * modifier).
  */
 void SpellFaerieFire(void)
 {

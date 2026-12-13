@@ -469,6 +469,7 @@ void __saveds __asm SndGetInstrument(register __a0 struct SndChannel *channel, r
 
 /*
  * MusicSetTempo   [$5c266]
+ * C entry of SndSetTempo (tempo: beats per minute << 4).
  */
 void MusicSetTempo(int32_t tempo)
 {
@@ -490,6 +491,7 @@ void __saveds __asm SndSetTempo(register __d0 uint16_t tempo)
 
 /*
  * SndGetTempo   [$5c290]
+ * The current tempo (beats per minute << 4).
  */
 int32_t SndGetTempo(void)
 {
@@ -508,6 +510,7 @@ void MusicSyncSong(void *task, int32_t signals)
 
 /*
  * MusicSetFilter   [$5c2b6]
+ * C entry of SetAudioFilter.
  */
 void MusicSetFilter(int32_t on)
 {
@@ -766,6 +769,7 @@ int32_t MusicAdvanceSong(int32_t marks)
 
 /*
  * MusicPlaySong   [$5c796]
+ * C entry of SndPlaySong.
  */
 int32_t MusicPlaySong(int32_t song)
 {
@@ -818,6 +822,8 @@ int32_t MusicLoopSong(int32_t song)
 
 /*
  * MusicStopSong   [$5c84e]
+ * Stops the score and releases the voices it was using; the score stays
+ * where it was (MusicContinueSong).
  */
 void MusicStopSong(void)
 {
@@ -836,6 +842,7 @@ void MusicStopSong(void)
 
 /*
  * MusicContinueSong   [$5c882]
+ * Lets the score stopped by MusicStopSong play on.
  */
 void MusicContinueSong(void)
 {
@@ -860,6 +867,7 @@ int8_t MusicSelectScore(int32_t score)
 
 /*
  * MusicPlayNote   [$5c8cc]
+ * C entry of SndPlayNote.
  */
 int32_t MusicPlayNote(int32_t note, int32_t patch, int32_t duration, int32_t volume, int32_t pan)
 {
@@ -886,6 +894,7 @@ int32_t __asm SndPlayNote(register __d0 int16_t note, register __d1 int16_t patc
 
 /*
  * MusicPlaySample   [$5c936]
+ * C entry of SndPlaySample.
  */
 int32_t MusicPlaySample(int8_t *data, int32_t length, int32_t volume, int32_t period, int32_t flags)
 {
@@ -912,6 +921,8 @@ int32_t __asm SndPlaySample(register __a0 int8_t *data, register __d0 uint32_t l
 
 /*
  * MusicStopSample   [$5c9a0]
+ * Stops the sample with that handle (from SndPlaySample), through the
+ * command interrupt.
  */
 void MusicStopSample(int32_t handle)
 {
@@ -1212,6 +1223,8 @@ void __asm SndFreeInstrument(register __d0 int16_t patch)
 
 /*
  * MusicUnloadPerf   [$5cf52]
+ * C entry of SndFreeAllSamples (what: 0 all, 1 the scores, 2 the
+ * instruments).
  */
 void MusicUnloadPerf(int32_t what)
 {
@@ -1434,6 +1447,7 @@ int32_t __saveds SndVblankServer(void)
 
 /*
  * SndTickServer   [$5d2c6]
+ * Software interrupt caused by SndVblankServer: runs SndTick.
  */
 int32_t __saveds SndTickServer(void)
 {
@@ -1443,6 +1457,7 @@ int32_t __saveds SndTickServer(void)
 
 /*
  * SndCommandServer   [$5d2d2]
+ * Software interrupt caused by send_command: runs SndCommandHandler.
  */
 int32_t __saveds SndCommandServer(void)
 {

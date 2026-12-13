@@ -18,6 +18,8 @@ extern __far char MsgIsKilled5[];        /* $2533A */
 
 /*
  * EmptyEffectHandler4   [$25160]
+ * Effect handler that does nothing (the one of effect $3B, the reflectable
+ * gaze).
  */
 void EmptyEffectHandler4(void)
 {
@@ -49,6 +51,7 @@ void EffectNeedsMagicWeapon(int16_t min_bonus)
 
 /*
  * EffectNeedsPlus3Weapon   [$251be]
+ * Effect handler: only weapons of +3 or better hurt the creature.
  */
 void EffectNeedsPlus3Weapon(void)
 {

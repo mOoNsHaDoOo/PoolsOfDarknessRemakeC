@@ -72,6 +72,7 @@ void InitHookNop(void)
 
 /*
  * SetDemoAborted   [$4890c]
+ * Sets the flag of the demo stopped by the player (Esc or `).
  */
 void SetDemoAborted(int16_t aborted)
 {
@@ -80,6 +81,7 @@ void SetDemoAborted(int16_t aborted)
 
 /*
  * IsDemoAborted   [$48914]
+ * True when the player has stopped the demo (SetDemoAborted).
  */
 int8_t IsDemoAborted(void)
 {
@@ -88,6 +90,7 @@ int8_t IsDemoAborted(void)
 
 /*
  * ClearMem   [$4891c]
+ * Fills size bytes at address with zeros.
  */
 void ClearMem(void *address, int16_t size)
 {
@@ -146,6 +149,7 @@ int8_t ReadGameKey(void)
 
 /*
  * FlushKeys   [$489ce]
+ * Another entry of FlushKeyboard.
  */
 void FlushKeys(void)
 {
@@ -154,6 +158,8 @@ void FlushKeys(void)
 
 /*
  * FlushKeyboard   [$489d2]
+ * Throws away the pending input: one key through ReadGameKey (so that
+ * Ctrl-S and Ctrl-T still work), then everything else (FlushInput).
  */
 void FlushKeyboard(void)
 {
@@ -226,6 +232,7 @@ void UpdateViewPositions(void)
 
 /*
  * SelectCombatTileset   [$48b02]
+ * The combat tiles become the current picture (their palette is used).
  */
 void SelectCombatTileset(void)
 {
@@ -551,6 +558,7 @@ void CenterOnCombatant(Player *pl, int16_t facing, int16_t frame, int16_t erase)
 
 /*
  * CombatantX   [$4958c]
+ * Map column of the combatant (from CombatantPos).
  */
 int8_t CombatantX(Player *pl)
 {
@@ -559,6 +567,7 @@ int8_t CombatantX(Player *pl)
 
 /*
  * CombatantY   [$495b8]
+ * Map row of the combatant (from CombatantPos).
  */
 int8_t CombatantY(Player *pl)
 {
@@ -567,6 +576,7 @@ int8_t CombatantY(Player *pl)
 
 /*
  * CombatantSize   [$495e4]
+ * Shape (size) of the combatant on the map; 0 when not on the map.
  */
 int8_t CombatantSize(Player *pl)
 {
@@ -786,6 +796,8 @@ void SetCombatantFrame(Player *pl, int16_t margin, int16_t mark)
 
 /*
  * ClipCombatView   [$49d22]
+ * Clipping to the 7 x 7 cells of the combat view (ResetClipRect undoes
+ * it).
  */
 void ClipCombatView(void)
 {
@@ -875,6 +887,8 @@ int8_t DirectionBetween(int16_t x1, int16_t y1, int16_t x2, int16_t y2)
 
 /*
  * DirectionToward   [$4a02a]
+ * Direction (0 north .. 7, clockwise) from one combatant towards another,
+ * from their map cells.
  */
 int8_t DirectionToward(Player *from, Player *to)
 {
