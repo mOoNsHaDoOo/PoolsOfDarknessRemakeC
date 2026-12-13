@@ -100,7 +100,7 @@ void CastSpellMessage(struct Player *caster, char *text, int16_t spell)
     int16_t column;
 
     if (GameMode == GM_COMBAT) {
-        PlayerMessage(caster, MsgCastsASpell, 10, 1);
+        PlayerMessage(caster, MsgCastsASpell, PANEL_MESSAGE_ROW, 1);
         ClearMenuLine();
         line = FormatText(MsgSpellName, SpellNames[(uint8_t)spell]);
         PrintAt(0, 0x17, COLOUR_NORMAL, 0, line);

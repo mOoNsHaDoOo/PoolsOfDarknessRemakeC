@@ -41,6 +41,6 @@ void SpellRaiseDead(void)
         target->ability[AB_CON].base--;
         RecomputeStat(target, AB_CON);
         target->hp = 1;
-        PlayerMessage(target, MsgIsRaised, 10, 1);
+        PlayerMessage(target, MsgIsRaised, PANEL_MESSAGE_ROW, 1);
     }
 }

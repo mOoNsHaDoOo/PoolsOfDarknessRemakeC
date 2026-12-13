@@ -80,7 +80,7 @@ void MemorizeMenu(void)
 
     if (!CanUseMagicHere(MAGIC_MEMORIZE)) {
         if (CurrentPlayer->active)
-            PlayerMessage(CurrentPlayer, MsgCannotMemorize2, 10, 1);
+            PlayerMessage(CurrentPlayer, MsgCannotMemorize2, PANEL_MESSAGE_ROW, 1);
         return;
     }
 
@@ -105,7 +105,7 @@ void MemorizeMenu(void)
     while (!done) {
         done = !ShowSpellsLeftTable();
         if (done) {
-            PlayerMessage(CurrentPlayer, MsgCannotMemorize, 10, 1);
+            PlayerMessage(CurrentPlayer, MsgCannotMemorize, PANEL_MESSAGE_ROW, 1);
             continue;
         }
         spell = ChooseSpell(1, 2, &cursor, &listed);

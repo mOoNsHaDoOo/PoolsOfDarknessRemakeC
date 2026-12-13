@@ -22,7 +22,7 @@ void SpellHarm(void)
     DamageType = DMG_MAGIC;
     ApplySpellEffect(target, EF_DISEASED, 0, 0, 0, 0, 0, NoMsgHarm);
     PlayerMessage(target, FormatText(FmtHarmIsEffect, EffectNames[EF_DISEASED]),
-                  10, 1);
+                  PANEL_MESSAGE_ROW, 1);
     if (target->hp > 4)
         DamagePlayer(target, target->hp - RollDice(1, 4), 0, 0);
 }

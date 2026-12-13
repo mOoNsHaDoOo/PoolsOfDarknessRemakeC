@@ -7,6 +7,8 @@
 #include "pod_shared.h"           /* struct PicInfo */
 
 #define NO_PICTURE     0xff       /* picture id: none (or: keep what is loaded) */
+#define OVERLAND_PICTURE  9      /* LoadedPicId of the overland map picture: the
+                                   view is redrawn by game mode, not as a picture */
 
 int8_t IsOdd(int16_t value);
 void CopyBytes(void *from, void *to, int16_t length);

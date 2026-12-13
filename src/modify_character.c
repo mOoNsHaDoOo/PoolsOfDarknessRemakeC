@@ -11,6 +11,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_keys.h"
+#include "pod_game.h"
 
 /* DATA hunk objects (asm/data*.asm) */
 extern char *MsgCannotBeModified;       /* text: "... can't be modified" */
@@ -26,11 +27,6 @@ enum { MODIFY_STR, MODIFY_INT, MODIFY_WIS, MODIFY_DEX, MODIFY_CON, MODIFY_CHA,
 
 /* the entries of the modify menu */
 enum { MOD_NEXT, MOD_PREVIOUS, MOD_ADD, MOD_SUB, MOD_KEEP, MOD_EXIT };
-
-/* experience of a new character at the levels the game starts with */
-#define START_XP_1   1500001L
-#define START_XP_2   750000L
-#define START_XP_3   500000L
 
 /*
  * ModifyHitPoints   [$3b04e]
@@ -93,11 +89,12 @@ void ModifyCharacter(void)
     uint8_t choice;   /* undefined before the first menu (the original's D2):
                      * only the name field, which ignores it, skips the menu */
 
-    if (CurrentPlayer->experience != START_XP_1 &&
-        CurrentPlayer->experience != START_XP_2 &&
-        CurrentPlayer->experience != START_XP_3 &&
+    if (CurrentPlayer->experience != START_XP_SINGLE &&
+        CurrentPlayer->experience != START_XP_DOUBLE &&
+        CurrentPlayer->experience != START_XP_TRIPLE &&
         GetProgramArg(3) != ModifyCheatWord) {      /* sic: compares the pointers */
-        ShowMessageLine(FmtCannotModify, 4, 0, CurrentPlayer->name, MsgCannotBeModified);
+        ShowMessageLine(FmtCannotModify, COLOUR_WARNING, 0, CurrentPlayer->name,
+                        MsgCannotBeModified);
         return;
     }
 

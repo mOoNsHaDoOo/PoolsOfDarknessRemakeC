@@ -101,6 +101,6 @@ void SpellCharmPersonOrMammal(void)
     } else {
         PlayerMessage(target,
                       FormatText(FmtMammalIsNotEffect, EffectNames[EF_CHARMED]),
-                      10, 1);
+                      PANEL_MESSAGE_ROW, 1);
     }
 }

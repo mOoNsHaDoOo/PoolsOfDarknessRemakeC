@@ -131,7 +131,7 @@ void GiveStartingEquipment(Player *pl)
             pl->items = item;
             pl->items->next = rest;
         }
-        pl->items->ident_flags &= 0xf8;     /* name fully identified */
+        pl->items->ident_flags &= (uint8_t)~IDENT_NAME_WORDS;     /* name fully identified */
         if ((n == 5 && kit == KIT_WARRIOR) || (n == 4 && kit == KIT_MAGE))
             pl->items->quantity = 50;
         if (n != 4)

@@ -71,10 +71,10 @@ int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, FileCallback callback
             if (file >= 0)
                 FileClose(file);
             /* read or write error */
-            AskForDisk(2, mode != FILE_READ, 0);
+            AskForDisk(DISK_PROMPT_ERROR, mode != FILE_READ, 0);
             Beep();
             WaitForInput();
-            AskForDisk(0, 0, 0);
+            AskForDisk(DISK_PROMPT_RESTORE, 0, 0);
         }
         if (d == 0 || fixed)
             return 0;

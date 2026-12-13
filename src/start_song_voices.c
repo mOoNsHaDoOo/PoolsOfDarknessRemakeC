@@ -52,7 +52,7 @@ void StartSongVoices(int16_t song, int32_t start)
         start = GetMusicTicks();
     for (v = 0; v < header->voice_count; v++) {
         MusicVoices[v].instrument = header->instrument;
-        MusicVoices[v].state = 3;
+        MusicVoices[v].state = VOICE_OFF;
         MusicVoices[v].tick_length = ticks;
         MusicVoices[v].events = events + header->voice_offset[v];
         MusicVoices[v].remainder = 0;

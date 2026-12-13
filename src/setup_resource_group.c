@@ -40,7 +40,7 @@ int8_t SetupResourceGroup(char *name, int16_t id)
     base[GROUP_NAME_SIZE - 1] = 0;
     if (id < 0 || id >= RESOURCE_IDS)
         ShowError(FmtInvalidGroup, id);
-    if (!(ResourceIndex[id] & 0x80))
+    if (!(ResourceIndex[id] & NOT_LOADED))
         ShowError(FmtGroupInUse, id, ResourceGroupNames[ResourceIndex[id]]);
     for (g = 0; g < ResourceGroupCount; g++) {
         if (StringsEqualNoCase(ResourceGroupNames[g], base)) {

@@ -102,7 +102,7 @@ void TradeMoney(void)
                 coin = ParseCoinType(line->text, prompt);
                 strcpy(prompt, FormatText(FmtCoinPrompt, TextHowMuch, prompt,
                                           TextWillYouTrade));
-                amount = InputAmount((uint32_t)COINS(CurrentPlayer, coin), prompt, 10);
+                amount = InputAmount((uint32_t)COINS(CurrentPlayer, coin), prompt, COLOUR_NORMAL);
                 GiveMoney(&CurrentPlayer, &to, (uint32_t)amount, coin);
                 list_done = 1;
                 all_given = 1;

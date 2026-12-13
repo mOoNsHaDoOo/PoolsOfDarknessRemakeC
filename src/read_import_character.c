@@ -192,7 +192,7 @@ int8_t ReadImportCharacter(int16_t file)
     LoadTarget->turn = NULL;
     LoadTarget->next = NULL;
     if (!error && any_dropped)
-        ShowMessageLine(MsgScrollsDropped2, 4, 0);
+        ShowMessageLine(MsgScrollsDropped2, COLOUR_WARNING, 0);
     if (!error) {
         for (it = LoadTarget->items; it != NULL; it = it->next) {
             if (it->type == IT_SPECIAL_48 && it->spell_slot[3] == (EFFECT_PASSIVE | POWER_STR_18_100)) {

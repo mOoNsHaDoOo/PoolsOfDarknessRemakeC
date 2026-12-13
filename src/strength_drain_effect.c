@@ -66,7 +66,7 @@ void StrengthDrainEffect(struct Player *pl, struct Effect *ef, int16_t removing)
     if (!AddEffectUnlessSuppressed(pl, EF_STRENGTH_DRAIN, ef->param, DRAIN_PERIOD))
         return;
     if (pl->ability[AB_STR].current > DRAIN_MIN_STRENGTH) {
-        PlayerMessage(pl, MsgIsWeakened, 10, 1);
+        PlayerMessage(pl, MsgIsWeakened, PANEL_MESSAGE_ROW, 1);
         pl->ability[AB_STR].current--;
     } else {
         /* helpless for good, not removed through the handler */

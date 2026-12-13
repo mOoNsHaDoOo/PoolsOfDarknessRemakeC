@@ -89,5 +89,5 @@ void SpellSummon(void)
     } while (!done);
 
     if (cell.count == 0)
-        PlayerMessage(CurrentPlayer, MsgNotAnswered, 10, 1);
+        PlayerMessage(CurrentPlayer, MsgNotAnswered, PANEL_MESSAGE_ROW, 1);
 }

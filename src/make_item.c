@@ -117,7 +117,7 @@ int8_t BandageDying(int16_t bandage)
         if ((int8_t)bandage) {
             pl->status = STATUS_UNCONSCIOUS;
             pl->turn->rounds_below_zero = 0;
-            PlayerMessage(pl, MsgIsBandaged, 10, 1);
+            PlayerMessage(pl, MsgIsBandaged, PANEL_MESSAGE_ROW, 1);
             bandage = 0;
         }
     }

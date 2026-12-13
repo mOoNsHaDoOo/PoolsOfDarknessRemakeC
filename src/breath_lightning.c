@@ -31,7 +31,7 @@ void BreathLightning(struct Player *monster, struct Effect *breath)
     (*ChooseSpellTargetsHook)(SP_LIGHTNING_BOLT, 1, &TargetsChosen);
     if (!TargetsChosen)
         return;
-    PlayerMessage(monster, MsgBreathesLightning, 10, 1);
+    PlayerMessage(monster, MsgBreathesLightning, PANEL_MESSAGE_ROW, 1);
     dir = DirectionToward(monster, FirstSpellTarget);
     ShowCombatantPanel(monster);
     CenterOnCombatant(monster, dir, 1, 0);

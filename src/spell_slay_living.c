@@ -25,7 +25,7 @@ void SpellSlayLiving(void)
     DamageAmount = 0x43;
     TriggerEvent(EVENT_ATTACKED, &target);
     if (DamageAmount == 0) {
-        PlayerMessage(target, MsgSlayUnaffected, 10, 1);
+        PlayerMessage(target, MsgSlayUnaffected, PANEL_MESSAGE_ROW, 1);
         return;
     }
     if (!SavingThrow(target, SAVE_VS_SPELL, 0) && target->creature_flags2 == 0) {

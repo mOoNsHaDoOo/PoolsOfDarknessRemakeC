@@ -34,7 +34,7 @@ void SpellFear(void)
     for (i = 1; i <= SpellTargetCount; i++) {
         target = SpellTargets[i];
         if (SavingThrow(target, SAVE_VS_SPELL, 0)) {
-            PlayerMessage(target, MsgFearUnaffected, 10, 1);
+            PlayerMessage(target, MsgFearUnaffected, PANEL_MESSAGE_ROW, 1);
             continue;
         }
         ApplySpellEffect(target, EF_FRIGHTENED, SpellDuration(SP_FEAR), 0, 1, 1, 0,

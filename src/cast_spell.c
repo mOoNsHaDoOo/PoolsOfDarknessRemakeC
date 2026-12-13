@@ -12,7 +12,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-#define MISSILE_BALL       0x20   /* missile frames of the big ball spells */
 #define CONE_ROUND         0xff   /* FindConeTargets: a round area at the end */
 #define SP_HOLD_ANIMAL     0x6c
 #define CREATURE_HOLDABLE_ANIMAL 0x40  /* creature_flags: Hold Animal works on it */
@@ -72,28 +71,28 @@ static void animate_spell(struct Player *caster, uint8_t spell)
     CombatViewChanged = 1;
     CenterOnCombatant(caster, dir, 1, 0);
     switch (spell) {
-    case SP_FIREBALL:       PlaySound(12); break;
+    case SP_FIREBALL:       PlaySound(SOUND_BURST); break;
     case SP_LIGHTNING_BOLT: PlaySound(SOUND_LIGHTNING); break;
-    default:                PlaySound(3); break;
+    default:                PlaySound(SOUND_SPELL); break;
     }
     AnimateMissile(x, y, TargetX, TargetY, speed, 30);
     switch (spell) {
     case SP_STINKING_CLOUD:
-        AnimateSpellBurst(1, 0x1b, 12);
+        AnimateSpellBurst(1, 0x1b, SOUND_BURST);
         break;
     case SP_FIREBALL:
     case SP_DELAYED_BLAST_FIREBALL:
     case SP_NECKLACE_OF_MISSILES:
         if (!GameVars->dungeon_area || spell == SP_NECKLACE_OF_MISSILES)
-            AnimateSpellBurst(2, 0x19, 12);
+            AnimateSpellBurst(2, 0x19, SOUND_BURST);
         else
-            AnimateSpellBurst(3, 0x19, 12);
+            AnimateSpellBurst(3, 0x19, SOUND_BURST);
         break;
     case SP_ICE_STORM:
-        AnimateSpellBurst(2, 0x1a, 12);
+        AnimateSpellBurst(2, 0x1a, SOUND_BURST);
         break;
     case SP_CLOUD_KILL:
-        AnimateSpellBurst(1, 0x1c, 12);
+        AnimateSpellBurst(1, 0x1c, SOUND_BURST);
         break;
     }
     if (CombatantVisible(caster, 0)) {
@@ -387,7 +386,7 @@ void AffectSpellTargets(int16_t save_modifier, char *text)
             continue;
         target = SpellTargets[i];
         if (i < SpellTargetCount) {
-            PlaySound(3);
+            PlaySound(SOUND_SPELL);
             LoadMissileFrames(MISSILE_RAY);
             ty = CombatantY(target);
             tx = CombatantX(target);
@@ -438,7 +437,7 @@ void CastSpellStub(void)
  */
 void LoadCombatTileset(char *file, int16_t block, int16_t tileset)
 {
-    SetPictureGroup(0x32);
+    SetPictureGroup(DISK_2);
     if ((uint8_t)tileset)
         CombatTileset = (uint8_t)tileset;
     LoadPicture(file, (uint8_t)block, 0, 0, &CombatTilesetPic);

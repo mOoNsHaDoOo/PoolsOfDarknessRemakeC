@@ -23,5 +23,5 @@ void SpellTeleport(void)
     y = CombatantY(caster);
     x = CombatantX(caster);
     CenterView(x, y, 0, 8);
-    PlayerMessage(caster, MsgTeleports, 10, 1);
+    PlayerMessage(caster, MsgTeleports, PANEL_MESSAGE_ROW, 1);
 }

@@ -29,7 +29,8 @@ extern __far char MsgMoneyToPool[];      /* $330CD */
 
 static void show_box(char *text)
 {
-    PrintTextBox(VAULT_BOX_LEFT, VAULT_BOX_TOP, BOX_RIGHT, VAULT_BOX_BOTTOM, 4, 0, 1, text);
+    PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_LOW_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM,
+                 COLOUR_WARNING, 0, 1, text);
 }
 
 /*
@@ -90,5 +91,5 @@ void SellItem(struct Item *item)
             CurrentPlayer->platinum += price;
         }
     }
-    ClearTextArea(VAULT_BOX_LEFT, VAULT_BOX_TOP, BOX_RIGHT, VAULT_BOX_BOTTOM);
+    ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_LOW_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
 }

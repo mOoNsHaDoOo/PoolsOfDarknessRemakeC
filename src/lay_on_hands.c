@@ -13,7 +13,6 @@
 #include "inventory_vars.h"
 
 
-#define EF_LAID_ON_HANDS     0x8c   /* the power was used today */
 #define LAID_ON_HANDS_TIME   0x5a0  /* minutes: one day */
 #define HEAL_PER_LEVEL       2
 

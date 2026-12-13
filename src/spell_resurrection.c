@@ -25,6 +25,6 @@ void SpellResurrection(void)
         target->status = STATUS_OKAY;
         target->active = 1;
         target->hp = target->hp_max;
-        PlayerMessage(target, MsgIsResurrected, 10, 1);
+        PlayerMessage(target, MsgIsResurrected, PANEL_MESSAGE_ROW, 1);
     }
 }

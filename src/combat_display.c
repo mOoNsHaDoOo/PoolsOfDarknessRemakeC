@@ -519,7 +519,7 @@ void PlayerMessage(struct Player *pl, char *text, int16_t row, int16_t wait)
 void ClearMessageArea(void)
 {
     if (GameMode == GM_COMBAT)
-        ClearTextArea(PANEL_LEFT, 10, BOX_RIGHT, 0x15);
+        ClearTextArea(PANEL_LEFT, PANEL_MESSAGE_ROW, BOX_RIGHT, 0x15);
     else
         ClearTextArea(1, 0x12, BOX_RIGHT, 0x16);
 }
@@ -534,7 +534,7 @@ void PrintPlayerName(struct Player *pl, int16_t column, int16_t row, int16_t pos
     uint8_t colour;
 
     if (!pl->active)
-        colour = 4;
+        colour = COLOUR_WARNING;
     else if (pl->combat_side == SIDE_MONSTERS && GameMode == GM_COMBAT)
         colour = 9;
     else if (pl->can_advance_level)
@@ -820,7 +820,7 @@ void ShowCombatHit(struct Player *pl, int16_t healed, char *text)
     int16_t cx, cy;
 
     if (GameMode != GM_COMBAT) {
-        PlayerMessage(pl, text, COLOUR_NORMAL, 1);
+        PlayerMessage(pl, text, PANEL_MESSAGE_ROW, 1);
         return;
     }
     LoadMissileFrames((int8_t)healed ? 0x17 : 0x19);
@@ -830,10 +830,10 @@ void ShowCombatHit(struct Player *pl, int16_t healed, char *text)
         CenterView(cx, cy, 3, 8);
     }
     if ((int8_t)healed)
-        PlaySound(5);
+        PlaySound(SOUND_HEAL);
     else
-        PlaySound(4);
-    PlayerMessage(pl, text, COLOUR_NORMAL, 0);
+        PlaySound(SOUND_SPELL_HIT);
+    PlayerMessage(pl, text, PANEL_MESSAGE_ROW, 0);
     repeats = (int8_t)healed ? GameVars->game_speed : 0;
     x = CombatantViewX[(uint8_t)CombatantIndex(pl)] * 3;
     y = CombatantViewY[(uint8_t)CombatantIndex(pl)] * 3;
@@ -921,7 +921,7 @@ void ReportHealing(struct Player *pl)
         strcpy(text, MsgFullyHealed);
     else
         strcpy(text, MsgPartiallyHealed);
-    PlayerMessage(pl, text, COLOUR_NORMAL, 1);
+    PlayerMessage(pl, text, PANEL_MESSAGE_ROW, 1);
     if (GameMode != GM_COMBAT)
         PrintPartyRow(pl, pl == CurrentPlayer);
 }

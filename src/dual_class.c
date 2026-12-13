@@ -435,11 +435,11 @@ int8_t DualClassMenu(Player *pl)
     uint8_t former_level;
 
     if (CurrentPlayer->status != STATUS_OKAY) {
-        ShowMessageLine(MsgOnlyConsciousHumans, 4, 0);
+        ShowMessageLine(MsgOnlyConsciousHumans, COLOUR_WARNING, 0);
         return NO_CLASS;
     }
     if (!IsHuman(CurrentPlayer) || HumanFormerClass(CurrentPlayer) != NO_CLASS) {
-        ShowMessageLine(FmtDualClassName, 4, 0, pl->name, MsgDualClassNotQualified);
+        ShowMessageLine(FmtDualClassName, COLOUR_WARNING, 0, pl->name, MsgDualClassNotQualified);
         return NO_CLASS;
     }
 
@@ -463,7 +463,7 @@ int8_t DualClassMenu(Player *pl)
         }
     }
     if (DualClassEntries == 1) {
-        ShowMessageLine(FmtDualClassName2, 4, 6, pl->name, MsgDualClassNotQualified2);
+        ShowMessageLine(FmtDualClassName2, COLOUR_WARNING, 6, pl->name, MsgDualClassNotQualified2);
         MenuFree(&DualClassMenuList);
         return NO_CLASS;
     }

@@ -48,7 +48,7 @@ static void clear_box(void)
 static void show_box(int16_t color, char *text)
 {
     PrintTextBox(PANEL_LEFT, AGE_BOX_TOP, BOX_RIGHT, AGE_BOX_BOTTOM, color, 0, 1, text);
-    ShowMessageAndWait(10, 0, TextPressToContinue);
+    ShowMessageAndWait(COLOUR_NORMAL, 0, TextPressToContinue);
 }
 
 /*
@@ -118,7 +118,7 @@ void CheckOldAge(void)
         if (!too_old)
             nearly = (uint16_t)(RaceMaxAge[(int8_t)pl->race] - 10) < pl->age;
         if (nearly)
-            PlayerMessage(pl, TextLookingVeryOld, 10, 1);
+            PlayerMessage(pl, TextLookingVeryOld, PANEL_MESSAGE_ROW, 1);
         if (!too_old)
             continue;
 

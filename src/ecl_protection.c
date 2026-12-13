@@ -20,10 +20,7 @@ extern __far char NameTitle[];          /* $30912 file of the title pictures */
  * item list (ITEM.DAT records, $FF a random scroll) */
 #define SHOPS           11
 
-
-#define IDENT_NAME_WORDS   0x07         /* Item.ident_flags: unidentified name words */
-
-#define SOUND_EFFECT       0x80         /* $2C: bit 7 an effect, else a sound 2..14 */
+#define PARLAY_SONG        0x80         /* $2C: bit 7 a song (1..), else a sound 2..14 */
 
 /* data without a name before (names given for this module) */
 extern uint16_t ShopFirstItem[SHOPS];      /* $721CC ECL shops: first item */
@@ -36,15 +33,16 @@ extern uint16_t ShopItems[];            /* $721F8 ECL shops: item list (low byte
  */
 void EclSurprise(void)
 {
-    ClearTextArea(1, 17, BOX_RIGHT, 22);
+    ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
     UpdateAfterMove();
     EclExit();
 }
 
 /*
  * EclParlay   [$3062a]
- * (opcode $2C) plays a sound: with bit 7, effect 13 + the low bits; else
- * sounds 3..15 for the values 2..14.
+ * (opcode $2C) plays a sound: with bit 7, song n (the low bits, from 1)
+ * of the music module; else the PlaySound commands 3..15 for the values
+ * 2..14.
  */
 void EclParlay(void)
 {
@@ -52,8 +50,8 @@ void EclParlay(void)
 
     EclReadOperands(1);
     sound = (uint8_t)EclEvalOperand(1);
-    if (sound & SOUND_EFFECT)
-        PlaySound((sound & 0x7f) + 13);
+    if (sound & PARLAY_SONG)
+        PlaySound((sound & 0x7f) + (SOUND_SONG_1 - 1));
     else if (sound < 15 && sound > 1)
         PlaySound(sound + 1);
 }

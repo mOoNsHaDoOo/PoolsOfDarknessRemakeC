@@ -120,12 +120,14 @@ void TreasureMenu(void)
             if (!TreasureHasMoney && !TreasureHasItems) {
                 done = 1;
             } else {
-                PrintTextBox(1, 0x11, 0x26, 0x16, COLOUR_NORMAL, 0, 1, MsgTreasureLeft);
-                PrintTextBox(1, 0x11, 0x26, 0x16, 4, 0, 0, MsgGoBackForIt);
+                PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM,
+                             COLOUR_NORMAL, 0, 1, MsgTreasureLeft);
+                PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM,
+                             COLOUR_WARNING, 0, 0, MsgGoBackForIt);
                 if (!AskYesNo(EmptyTextPtr))
                     done = 1;
                 else
-                    ClearTextArea(1, 0x11, 0x26, 0x16);
+                    ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
             }
             break;
         }
@@ -211,7 +213,7 @@ void EndCombat(void)
         TextColumn = 2;
         TextRow = 6;
         PrintTextBox(2, 5, 0x25, 0x16, COLOUR_NORMAL, 0, 1, MsgMonstersRejoice);
-        ShowMessageAndWait(10, 0, TextPressToContinue);
+        ShowMessageAndWait(COLOUR_NORMAL, 0, TextPressToContinue);
     }
     CombatJustEnded = 1;
     GameVars->monster_hit_bonus = 0;

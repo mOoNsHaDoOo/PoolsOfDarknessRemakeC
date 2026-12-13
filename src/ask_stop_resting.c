@@ -111,7 +111,7 @@ int8_t AskStopResting(int16_t show)
     hour_steps = 0;
     redraw_steps = 0;
     if ((int8_t)show) {
-        ClearTextArea(1, 0x11, 0x26, 0x16);
+        ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
         PrintRestTime(0);
     }
     RestInProgress = 1;
@@ -155,7 +155,7 @@ int8_t AskStopResting(int16_t show)
             }
         }
     }
-    ClearTextArea(1, 0x11, 0x26, 0x16);
+    ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
     RestInProgress = 0;
     return interrupted;
 }

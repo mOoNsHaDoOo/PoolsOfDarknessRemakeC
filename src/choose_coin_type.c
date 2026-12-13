@@ -82,7 +82,8 @@ void ChooseCoinType(int16_t from_sheet)
         if ((int8_t)from_sheet) {
             left = 0x14; right = 0x26; top_row = 9; bottom = 0xf;
         } else {
-            left = 1; right = 0x26; top_row = 0x11; bottom = 0x16;
+            left = TEXT_BOX_LEFT; right = BOX_RIGHT;
+            top_row = TEXT_BOX_TOP; bottom = TEXT_BOX_BOTTOM;
         }
         choice = ListMenu(TextSelectCoin, ChoiceMenuText, left, top_row, right, bottom,
                           list, 1, 1, &redraw, &top, &line);

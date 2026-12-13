@@ -177,6 +177,6 @@ int8_t ReadCharacterFile(int16_t file)
     LoadTarget->turn = NULL;
     LoadTarget->next = NULL;
     if (!error && dropped)
-        ShowMessageLine(MsgScrollsDropped, 4, 0);
+        ShowMessageLine(MsgScrollsDropped, COLOUR_WARNING, 0);
     return (int8_t)!error;
 }

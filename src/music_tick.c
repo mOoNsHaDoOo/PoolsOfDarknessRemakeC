@@ -16,12 +16,6 @@
 #define LEN_COMMAND      0x80   /* length byte: the event is a command */
 #define LEN_TIED         0x40   /* length byte: tied to the next note */
 
-/* MusicVoice.state */
-#define VOICE_REST       0      /* one tick of silence before a repeated note */
-#define VOICE_NOTE       1
-#define VOICE_TIED       2
-#define VOICE_OFF        3
-
 #define NOTE_OFF         (-1)
 
 extern int8_t  MusicTickLock;             /* $73880 1: free (no reentry) */
@@ -39,11 +33,6 @@ extern __far char FmtFileNotFound[];    /* $4F75B */
 extern __far char FmtDiskError[];       /* $4F76A */
 extern __far char TextWrite[];          /* $4F778 */
 extern __far char TextRead[];           /* $4F77E */
-
-/* AskForDisk kinds */
-#define DISK_RESTORE     0
-#define DISK_INSERT      1
-#define DISK_ERROR       2
 
 /* silences a voice that is sounding */
 static void voice_off(int8_t v, struct MusicVoice *voice)
@@ -143,10 +132,10 @@ void MusicTick(int32_t now)
 /*
  * AskForDisk   [$4f5ee]
  * Message about the disks, through DiskPromptHook when set:
- *  DISK_RESTORE: clears the message, back to the drawing buffer used;
- *  DISK_INSERT: "Insert Disk X" ('S' the save disk, ' ' any disk), or,
+ *  DISK_PROMPT_RESTORE: clears the message, back to the drawing buffer used;
+ *  DISK_PROMPT_INSERT: "Insert Disk X" ('S' the save disk, ' ' any disk), or,
  *    with disk 0, "'file' not found";
- *  DISK_ERROR: read error (disk 0) or write error.
+ *  DISK_PROMPT_ERROR: read error (disk 0) or write error.
  */
 void AskForDisk(int16_t kind, int16_t disk, char *file)
 {
@@ -157,20 +146,20 @@ void AskForDisk(int16_t kind, int16_t disk, char *file)
 
     ShowFrontScreen();
     switch (k) {
-    case DISK_RESTORE:
+    case DISK_PROMPT_RESTORE:
         if (DiskPromptHook != NULL)
             DiskPromptHook(k, d, EmptyDiskPrompt);
         else
             PrintMessageNoWait(EmptyDiskPrompt2);
         SelectDrawBuffer(SavedDrawBuffer);
         break;
-    case DISK_INSERT:
-        if (d == 'S')
+    case DISK_PROMPT_INSERT:
+        if (d == DISK_SAVE)
             d = SaveDiskLetter;
         if (d != 0) {
             if (d == ' ')
                 what = TextTheDisk;
-            else if (d == 'S')
+            else if (d == DISK_SAVE)
                 what = TextSaveDisk;
             else
                 what = FmtDiskLetter;   /* its %c is the disk letter, below */
@@ -179,12 +168,12 @@ void AskForDisk(int16_t kind, int16_t disk, char *file)
             FormatTo(text, FmtFileNotFound, file);
         }
         break;
-    case DISK_ERROR:
+    case DISK_PROMPT_ERROR:
         what = (d != 0) ? TextWrite : TextRead;
         FormatTo(text, FmtDiskError, what);
         break;
     }
-    if (k != DISK_RESTORE) {
+    if (k != DISK_PROMPT_RESTORE) {
         SavedDrawBuffer = DrawingHidden();
         SelectDrawBuffer(1);
         if (DiskPromptHook != NULL)

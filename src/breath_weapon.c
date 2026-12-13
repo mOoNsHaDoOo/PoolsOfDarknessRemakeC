@@ -86,7 +86,7 @@ void BreathWeapon(struct Player *monster, struct Effect *breath)
         }
         if (SpellTargetCount != 0 && TargetsChosen) {
             text = FormatText(MsgBreathes, kind);
-            PlayerMessage(monster, text, 10, 1);
+            PlayerMessage(monster, text, PANEL_MESSAGE_ROW, 1);
             dir = DirectionToward(monster, FirstSpellTarget);
             ShowCombatantPanel(monster);
             CenterOnCombatant(monster, dir, 1, 0);

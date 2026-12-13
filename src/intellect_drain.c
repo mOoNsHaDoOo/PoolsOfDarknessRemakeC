@@ -53,7 +53,7 @@ void IntellectDrain(struct Player *pl, struct Effect *ef, int16_t removing)
         return;
     pl->ability[AB_INT].current = 3;
     pl->ability[AB_WIS].current = 3;
-    PlayerMessage(pl, MsgLosesIntellect, 10, 1);
+    PlayerMessage(pl, MsgLosesIntellect, PANEL_MESSAGE_ROW, 1);
     if (GameMode == GM_COMBAT) {
         pl->turn->can_cast = 0;
         if (pl->turn->spell != 0) {

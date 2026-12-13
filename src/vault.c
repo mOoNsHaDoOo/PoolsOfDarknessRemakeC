@@ -266,7 +266,7 @@ void VaultMenu(void)
                 break;
             case VAULT_SHARE:
                 ChooseCoinType(0);
-                ClearTextArea(1, 17, BOX_RIGHT, 22);
+                ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
                 break;
             case VAULT_DROP:
                 DropItemToVault(&redraw);

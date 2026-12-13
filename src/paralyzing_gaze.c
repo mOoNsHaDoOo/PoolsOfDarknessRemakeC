@@ -48,7 +48,7 @@ void ParalyzingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
 
     DamageType = DMG_GAZE;
     ActionTarget = FirstSpellTarget;
-    PlayerMessage(pl, MsgGazes3, 10, 0);
+    PlayerMessage(pl, MsgGazes3, PANEL_MESSAGE_ROW, 0);
     LoadMissileFrames(MISSILE_LIGHTNING);
     gaze_missile(pl, ActionTarget);
     if (FindEffect(pl, EF_GAZE_REFLECTABLE, &found) &&

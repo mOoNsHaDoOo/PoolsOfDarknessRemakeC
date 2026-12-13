@@ -46,7 +46,7 @@ void SpellNeutralizePoison(void)
         return;
     }
     if (!FindEffect(target, EF_POISONED, &found)) {
-        PlayerMessage(target, MsgPoisonUnaffected, 10, 1);
+        PlayerMessage(target, MsgPoisonUnaffected, PANEL_MESSAGE_ROW, 1);
         return;
     }
     if (target->hp == 0)
@@ -56,7 +56,7 @@ void SpellNeutralizePoison(void)
     RemoveEffect(target, EF_POISON_DAMAGE, NULL);
     RemoveEffect(target, EF_SLOW_POISON, NULL);
     EffectAddSuppressed = 0;
-    PlayerMessage(target, MsgIsUnpoisoned, 10, 1);
+    PlayerMessage(target, MsgIsUnpoisoned, PANEL_MESSAGE_ROW, 1);
     target->active = 1;
     target->status = STATUS_OKAY;
 }

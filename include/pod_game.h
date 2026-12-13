@@ -89,32 +89,6 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
                                      * disintegration, destruction */
 #define DMG_POISON           0x80
 
-/* effect types besides the EF_* of pod_structs.h (no names in
- * EffectNames; handlers: InitEffectHandlers) */
-#define EF_POISON_DAMAGE     0x16   /* the effect removed with the poison */
-#define EF_DWARF_TO_HIT      0x1a   /* +1 to hit creatures with creature_flags bit 7 */
-#define EF_STRENGTH_DRAIN    0x2b   /* StrengthDrainEffect: half of the disease */
-#define EF_HP_DRAIN          0x2c   /* HitPointDrainEffect: the other half */
-#define EF_GAZE_REFLECTABLE  0x3b   /* the gazer's gaze can be reflected */
-#define EF_REGENERATION      0x3e   /* EffectRegeneration (constitution 20 and above) */
-#define EF_REFLECTS_GAZE     0x48   /* the target reflects gazes */
-#define EF_RANGER_VS_GIANTS  0x69   /* EffectRangerGiantDamage, comes with the ranger class */
-#define EF_DANCING           0x76   /* armour class -4, every saving throw fails */
-#define EF_GAZE_IMMUNE       0x7e   /* gazes always fail against it (the saving
-                                     * throw roll is set to 20) */
-#define EF_ITEM_POWER        0x7f   /* EffectToggleItemEffect: the power of a readied
-                                     * item; called in place of every handler while
-                                     * EffectHandlersDisabled is set */
-
-/* effect types of the monsters' special attacks (EffectHandlers, $77700) */
-#define EF_BREATH_FIRE       0x53
-#define EF_BREATH_FIRE2      0x54
-#define EF_BREATH_COLD       0x55
-#define EF_BREATH_POISON     0x5a
-#define EF_BREATH_LIGHTNING  0x5b
-#define EF_BREATH_ACID       0x60
-#define EF_GAZE              0x7c
-
 /* Player.memorized[]: a spell id, the high bit set while the spell is
  * not memorized: selected to be memorized, or cast and to be memorized
  * again */
@@ -208,6 +182,10 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
                                      * with effect $52 */
 #define NO_ITEM              0xff   /* an unused item record */
 
+/* Item.ident_flags: bits 0..2 set while name words 3..1 are still hidden
+ * (cleared: the name fully identified) */
+#define IDENT_NAME_WORDS     0x07
+
 /* Item.spell_slot[3] of a magic item: the power of the item, bit 7 when
  * it works only while the item is readied */
 #define EFFECT_PASSIVE       0x80
@@ -258,22 +236,66 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 /* Item.spell_slot[3]: the power, without EFFECT_PASSIVE */
 #define EFFECT_MASK          0x7f
 
-/* effect types without a name in EffectNames, added by one module and
- * checked by TriggerEvent */
+/* effect types besides the EF_* of pod_structs.h (no names in
+ * EffectNames; handlers: InitEffectHandlers, EffectHandlers $77700) */
+#define EF_GNOME_TO_HIT      0x07   /* +1 to hit creatures with creature_flags2 bit 2 */
 #define EF_HALF_ELF_TRAIT    0x12   /* permanent effects given at creation */
+#define EF_POISON_DAMAGE     0x16   /* the effect removed with the poison */
+#define EF_DWARF_TO_HIT      0x1a   /* +1 to hit creatures with creature_flags bit 7 */
+#define EF_DISPEL_EVIL_HIT   0x20   /* removed with EF_DISPELLING_EVIL */
+#define EF_STRENGTH_DRAIN    0x2b   /* StrengthDrainEffect: half of the disease */
+#define EF_HP_DRAIN          0x2c   /* HitPointDrainEffect: the other half */
 #define EF_DWARF_TRAIT       0x2f
 #define EF_GNOME_TRAIT       0x30
+#define EF_SNAKE_CHARMED     0x33   /* already charmed by snake charm */
+#define EF_GAZE_REFLECTABLE  0x3b   /* the gazer's gaze can be reflected */
+#define EF_NEEDS_PLUS3       0x3c   /* hurt only by weapons of +3 or better */
+#define EF_REGENERATION      0x3e   /* EffectRegeneration (constitution 20 and above) */
+#define EF_POISON_ATTACK     0x40   /* handler: the poison of the attack */
+#define EF_RESISTS_BLUNT     0x42   /* half damage from damage kinds 0 and 1 */
+#define EF_RESISTS_OTHER     0x43   /* half damage from damage kinds with bit 7 */
+#define EF_REFLECTS_GAZE     0x48   /* the target reflects gazes */
+#define EF_STONE_IMMUNE_B    0x4f   /* the petrifying gaze fails against it */
+#define EF_HALF_DAMAGE_BELOW_PLUS3 0x50  /* weapons below +3 do half damage */
+#define EF_HALF_DAMAGE_BELOW_PLUS4 0x51  /* weapons below +4 do half damage */
 #define EF_ELF_TRAIT         0x5f
 #define EF_SHORT_RACE_SAVES  0x61   /* dwarves, gnomes, halflings */
-#define EF_DISPEL_EVIL_HIT   0x20   /* removed with EF_DISPELLING_EVIL */
-#define EF_POISON_ATTACK     0x40   /* handler: the poison of the attack */
-#define EF_STONE_IMMUNE_B    0x4f   /* the petrifying gaze fails against it */
+#define EF_NEEDS_PLUS1       0x67   /* hurt only by weapons of +1 or better */
+#define EF_RANGER_VS_GIANTS  0x69   /* EffectRangerGiantDamage, comes with the ranger class */
+#define EF_CURE_DISEASE_USED 0x6e   /* the paladin's cures of disease are used up */
 #define EF_FIRE_SHIELD_70    0x70   /* effect $70, added with both fire shields */
+#define EF_DANCING           0x76   /* armour class -4, every saving throw fails */
 #define EF_TERRIFIED         0x78
+#define EF_NEEDS_PLUS2       0x7d   /* hurt only by weapons of +2 or better */
+#define EF_GAZE_IMMUNE       0x7e   /* gazes always fail against it (the saving
+                                     * throw roll is set to 20) */
+#define EF_ITEM_POWER        0x7f   /* EffectToggleItemEffect: the power of a readied
+                                     * item; called in place of every handler while
+                                     * EffectHandlersDisabled is set */
+#define EF_LAID_ON_HANDS     0x8c   /* the power was used today */
+
+/* effect types of the monsters' special attacks */
+#define EF_BREATH_FIRE       0x53
+#define EF_BREATH_FIRE2      0x54
+#define EF_BREATH_COLD       0x55
+#define EF_BREATH_POISON     0x5a
+#define EF_BREATH_LIGHTNING  0x5b
+#define EF_BREATH_ACID       0x60
+#define EF_GAZE              0x7c
 
 /* Player.control: a player character (the control the charms and fears
  * give back) */
 #define CONTROL_PLAYER       0x00
+
+/* experience of a new character (the levels the game starts with): one
+ * class, and each class of a multi-class character */
+#define START_XP_SINGLE      1500001L
+#define START_XP_DOUBLE      750000L
+#define START_XP_TRIPLE      500000L
+
+/* GameVars->flags */
+#define FLAG_SEARCH          0x01   /* search mode */
+#define FLAG_LOOKING         0x02   /* "look": one step of searching */
 
 /* GameVars->game_speed: 0 (fastest) .. MAX_GAME_SPEED; the entries of
  * GameSpeedMenuText */

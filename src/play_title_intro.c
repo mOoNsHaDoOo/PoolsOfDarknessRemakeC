@@ -27,7 +27,7 @@ void PlayTitleIntro(void)
     SwitchDisplayMode(5);
     SelectDrawBuffer(0);
     SetCurrentPicture(NULL);
-    PlaySound(14);
+    PlaySound(SOUND_SONG_1);
     SetPictureGroup(DISK_1);
     HidePointer();
     for (scene = 0; scene <= 9; scene++) {

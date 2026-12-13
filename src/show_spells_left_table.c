@@ -52,7 +52,7 @@ int8_t ShowSpellsLeftTable(void)
     if (!any)
         return 0;
 
-    ClearTextArea(1, 0x11, 0x26, 0x16);
+    ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
     row = 1;
     for (cls = 0; cls < SPELL_CLASSES; cls++) {
         if (!uses_class[cls])

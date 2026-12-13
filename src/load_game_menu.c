@@ -18,13 +18,10 @@ extern char *AskQuitNotSaved;  /* $73326 "not saved, quit?" */
 extern __far char EmptyCharacterFile[]; /* $280C0 "" */
 extern __far char MsgLoadNotSaved[];    /* $280C1 */
 
-#define DISPLAY_PARTY_MENU  6
-#define PIC_NONE            9
-
 /* the view of the game when the adventure goes on */
 static void draw_game_screen(void)
 {
-    if (!GameJustLoaded && LoadedPicId != PIC_NONE) {
+    if (!GameJustLoaded && LoadedPicId != OVERLAND_PICTURE) {
         if (GameMode == GM_OVERLAND && GameVars->full_frame == 1)
             DrawPictureFrame();
         else

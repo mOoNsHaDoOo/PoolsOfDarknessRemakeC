@@ -45,7 +45,7 @@ void FleeInPanic(struct Player *pl)
     if (!done)
         done = ForceFlee(pl);
     if (pl->turn->fleeing && !pl->turn->forced_flee)
-        PlayerMessage(pl, MsgFleesInPanic, 10, 1);
+        PlayerMessage(pl, MsgFleesInPanic, PANEL_MESSAGE_ROW, 1);
     if (done)
         return;
 

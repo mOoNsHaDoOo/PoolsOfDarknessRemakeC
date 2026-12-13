@@ -32,7 +32,7 @@ int8_t ForceFlee(struct Player *mon)
     mon->turn->fleeing = 0;
     if (mon->turn->forced_flee) {
         mon->turn->fleeing = 1;
-        PlayerMessage(mon, MsgForcedToFlee, 10, 1);
+        PlayerMessage(mon, MsgForcedToFlee, PANEL_MESSAGE_ROW, 1);
         return result;
     }
     if (!(mon->control & CONTROL_NPC))

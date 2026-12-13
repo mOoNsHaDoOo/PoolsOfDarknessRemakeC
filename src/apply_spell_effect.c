@@ -30,7 +30,7 @@ void ApplySpellEffect(Player *pl, int16_t type, int16_t duration, int16_t param,
     IncomingEffect = t;
     TriggerEvent(EV_SPELL, &pl);
     if (!IncomingEffect || ((int8_t)saved && (int8_t)save_kind == SAVE_NEGATES)) {
-        PlayerMessage(pl, MsgIsUnaffected, 10, 1);
+        PlayerMessage(pl, MsgIsUnaffected, PANEL_MESSAGE_ROW, 1);
         return;
     }
     /* the effect already there is replaced, unless it is permanent */

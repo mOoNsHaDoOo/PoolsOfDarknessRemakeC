@@ -23,11 +23,6 @@ extern uint8_t EclPrevOpcode;           /* $77A1F */
 
 /* entry points of the area program (read by EclStartArea) */
 
-/* game state */
-
-#define EXPLORE_CAMP     4              /* answer of ExploreMenu */
-#define FLAG_SEARCH      1              /* GameVars->flags: search mode */
-
 /* EclArea */
 #define ECL_AREA_DEMO    4              /* program of the demo */
 #define ECL_AREA_START   16             /* program of a new game */
@@ -261,9 +256,9 @@ void AdventureLoop(void)
             for (;;) {
                 if (!EclNewProgram)
                     GameVars->current_area = EclArea;
-                if (!((GameVars->flags > 1 || choice == EXPLORE_CAMP) && PLAYING()))
+                if (!((GameVars->flags > 1 || choice == EXPLORE_ENCAMP) && PLAYING()))
                     break;
-                if (choice == EXPLORE_CAMP) {
+                if (choice == EXPLORE_ENCAMP) {
                     EclCampMenu();
                 } else {
                     /* search: the after-step script runs in search mode */
@@ -384,10 +379,11 @@ void EclJournalEntry(void)
 
     EclReadOperands(1);
     entry = EclEvalOperand(1);
-    TextRow = 17;
-    TextColumn = 1;
+    TextRow = TEXT_BOX_TOP;
+    TextColumn = TEXT_BOX_LEFT;
     strcpy(text, FormatText(FmtJournalEntry, ByteToText(entry)));
-    PrintTextBox(1, 17, 38, 22, COLOUR_NORMAL, 0, 1, text);
+    PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM,
+                 COLOUR_NORMAL, 0, 1, text);
     strcpy(text, ContinueChoiceText);
     EclHorizontalChoice(EmptyChoiceTitle4, text, 1, (int8_t)YesNoKeys);
     ClearStatusLine();

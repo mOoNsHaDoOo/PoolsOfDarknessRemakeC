@@ -28,7 +28,6 @@ extern __far char MsgSearching[];        /* $2AEE9 */
 
 #define ITEM_CASTER_LEVEL  6            /* level of a spell cast from an item */
 #define MAX_CASTER_LEVEL   31
-#define OVERLAND_PICTURE   9
 
 #define STATUS_LINE_ROW    0x0f
 #define STATUS_LINE_LEFT   0x11
@@ -161,7 +160,7 @@ void ShowPositionLine(void)
     if (GameMode == GM_CAMP)
         PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, COLOUR_NORMAL, 0,
                 FormatText(FmtCamping, line, MsgCamping));
-    else if (GameVars->flags & 1)
+    else if (GameVars->flags & FLAG_SEARCH)
         PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, COLOUR_NORMAL, 0,
                 FormatText(FmtSearching, line, MsgSearching));
     else

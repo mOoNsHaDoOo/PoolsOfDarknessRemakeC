@@ -135,7 +135,7 @@ void ScribeMenu(void)
             if (listed)
                 redraw = 1;
             else
-                PlayerMessage(CurrentPlayer, MsgNoCopyableScrolls, 10, 1);
+                PlayerMessage(CurrentPlayer, MsgNoCopyableScrolls, PANEL_MESSAGE_ROW, 1);
             continue;
         }
         redraw = 1;
