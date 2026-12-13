@@ -23,6 +23,10 @@ extern __far char FmtCoinPrompt[];       /* $33625 "%s%s%s" */
 
 /*
  * TradeMoney   [$3335c]
+ * Gives coins of the current character to another member: after each
+ * gift the coin list comes back while the giver has coins left, and
+ * leaving it asks for another receiver.  Ends when no receiver is chosen,
+ * nothing is left, or the coin list is left before any gift.
  */
 void TradeMoney(void)
 {

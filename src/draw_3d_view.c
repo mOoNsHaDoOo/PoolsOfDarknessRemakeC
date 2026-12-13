@@ -61,6 +61,8 @@ void DrawMapSymbol(int16_t x, int16_t y, int16_t wall, int16_t slot)
 
 /*
  * InsideArea   [$4b064]
+ * True when square x, y (taken as signed bytes) lies inside the 16 x 16
+ * area map.
  */
 int8_t InsideArea(int16_t x, int16_t y)
 {
@@ -150,6 +152,9 @@ int8_t WallType(int16_t x, int16_t y, int16_t dir)
 
 /*
  * SquareFlags   [$4b2f8]
+ * The flags (plane 2 of the area map) of square x, y; outside the area
+ * the coordinates wrap around, or the result is 0 where the edges do not
+ * wrap (NO_WRAP).
  */
 int8_t SquareFlags(int16_t x, int16_t y)
 {

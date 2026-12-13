@@ -10,6 +10,7 @@ extern __far char MsgHasBeenCursed[];   /* $41968 */
 
 /*
  * SpellBestowCurse   [$4194a]
+ * Bestow curse: the spell's effect on its targets.
  */
 void SpellBestowCurse(void)
 {

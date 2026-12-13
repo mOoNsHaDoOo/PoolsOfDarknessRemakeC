@@ -13,6 +13,7 @@ extern __far char NoMsgPotionInvisibility[]; /* $42F06 "" */
 
 /*
  * PotionOfInvisibility   [$42ee8]
+ * Potion of invisibility: the spell's effect on the drinker, silently.
  */
 void PotionOfInvisibility(void)
 {
@@ -21,6 +22,7 @@ void PotionOfInvisibility(void)
 
 /*
  * SpellCureLightWoundsAlt   [$42f08]
+ * A second copy of SpellCureLightWounds: heals the target 1d8.
  */
 void SpellCureLightWoundsAlt(void)
 {

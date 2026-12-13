@@ -49,6 +49,8 @@ void SetPartyOrderMoving(int16_t moving)
 
 /*
  * IsPartyOrderMoving   [$10010]
+ * Whether the party order menu is moving a member (see
+ * SetPartyOrderMoving).
  */
 int8_t IsPartyOrderMoving(void)
 {
@@ -160,6 +162,8 @@ void CancelPendingScribe(struct Player *pl)
 
 /*
  * CancelPartyPendingScribes   [$10232]
+ * Cancels the spells marked for scribing on the scrolls of every party
+ * member (CancelPendingScribe).
  */
 void CancelPartyPendingScribes(void)
 {

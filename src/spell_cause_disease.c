@@ -10,6 +10,8 @@ extern __far char FmtDiseaseIsEffect[]; /* $4154C "is %s" */
 
 /*
  * SpellCauseDisease   [$414f0]
+ * Cause disease: the disease effect on the target, then its handler is
+ * called at once if the target got it.
  */
 void SpellCauseDisease(void)
 {

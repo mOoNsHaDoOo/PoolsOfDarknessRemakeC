@@ -47,6 +47,7 @@ void EffectDrainOneLevel(struct Player *pl, struct Effect *ef, int16_t removing)
 
 /*
  * EffectDrainTwoLevels   [$26148]
+ * In combat the target of the creature's attack loses two levels.
  */
 void EffectDrainTwoLevels(struct Player *pl, struct Effect *ef, int16_t removing)
 {
@@ -56,6 +57,8 @@ void EffectDrainTwoLevels(struct Player *pl, struct Effect *ef, int16_t removing
 
 /*
  * EffectNeedsPlus1Weapon   [$26168]
+ * Handler: the creature can be hurt only by weapons of +1 or better
+ * (see EffectNeedsMagicWeapon).
  */
 void EffectNeedsPlus1Weapon(void)
 {
@@ -64,6 +67,8 @@ void EffectNeedsPlus1Weapon(void)
 
 /*
  * EffectFireDamage4d6   [$26174]
+ * The target of the creature's attack also takes 4d6 of magical fire
+ * (half if it saves); in combat only.
  */
 void EffectFireDamage4d6(struct Player *pl, struct Effect *ef, int16_t removing)
 {
@@ -129,6 +134,8 @@ void CharmEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 
 /*
  * EffectFireDamage2d6   [$262f6]
+ * The target of the creature's attack also takes 2d6 of magical fire
+ * (half if it saves); in combat only.
  */
 void EffectFireDamage2d6(struct Player *pl, struct Effect *ef, int16_t removing)
 {

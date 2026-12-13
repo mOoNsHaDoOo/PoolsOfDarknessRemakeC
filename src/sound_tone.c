@@ -65,6 +65,7 @@ void InitSound(void)
 
 /*
  * CloseAudio   [$571ca]
+ * Silences all channels and closes audio.device.
  */
 void CloseAudio(void)
 {
@@ -97,6 +98,7 @@ void CloseSound(void)
 
 /*
  * MusicHookNop   [$5726c]
+ * Empty (a hook of the PC version's music).
  */
 void MusicHookNop(void)
 {
@@ -117,6 +119,7 @@ void SoundStopAll(void)
 
 /*
  * SetSoundEnabled   [$5729a]
+ * Turns sound on or off; off silences all channels at once.
  */
 void SetSoundEnabled(int16_t enabled)
 {
@@ -127,6 +130,7 @@ void SetSoundEnabled(int16_t enabled)
 
 /*
  * SoundEnabled   [$572a6]
+ * Whether sound is on.
  */
 int8_t SoundEnabled(void)
 {
@@ -135,6 +139,8 @@ int8_t SoundEnabled(void)
 
 /*
  * SetVoiceInstrument   [$572ae]
+ * Records the instrument of a voice (0..3; others ignored).  Nothing
+ * reads VoiceInstrument.
  */
 void SetVoiceInstrument(int16_t voice, int16_t instrument)
 {

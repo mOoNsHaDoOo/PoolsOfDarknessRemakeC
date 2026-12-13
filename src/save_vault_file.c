@@ -11,6 +11,8 @@ extern __far char FmtVaultFile2[];       /* $374CC name of a vault file */
 
 /*
  * SaveVaultFile   [$37490]
+ * Writes the vault in memory to the vault file of slot VaultSlot on the
+ * save disk; nothing without a vault slot.
  */
 void SaveVaultFile(void)
 {

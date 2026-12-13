@@ -45,6 +45,7 @@ static void show_icon(void)
 
 /*
  * LoadEditedIcon   [$1cef8]
+ * Reloads the current character's combat icon with its colours.
  */
 void LoadEditedIcon(void)
 {
@@ -76,6 +77,7 @@ void SetIconSize(int16_t gadget, int16_t size)
 
 /*
  * IconEditorDoneClick   [$1cf76]
+ * Gadget callback of the button that ends the editor keeping the changes.
  */
 void IconEditorDoneClick(void)
 {
@@ -84,6 +86,8 @@ void IconEditorDoneClick(void)
 
 /*
  * IconEditorExitClick   [$1cf7e]
+ * Gadget callback of the button that leaves the editor: ends it and sets
+ * EditorCancelled.
  */
 void IconEditorExitClick(void)
 {

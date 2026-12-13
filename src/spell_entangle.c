@@ -13,6 +13,8 @@ extern __far char MsgIsEntangled[];     /* $426CA */
 
 /*
  * SpellEntangle   [$42648]
+ * Entangle: outside dungeons only, each target that fails a saving throw
+ * against spells is entangled; in a dungeon nothing happens.
  */
 void SpellEntangle(void)
 {

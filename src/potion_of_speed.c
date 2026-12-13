@@ -10,6 +10,7 @@ extern __far char MsgIsSpeedy[];        /* $41FEA */
 
 /*
  * PotionOfSpeed   [$41fba]
+ * Cures slowness if the drinker is slowed, otherwise hastes him.
  */
 void PotionOfSpeed(void)
 {

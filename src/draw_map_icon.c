@@ -47,6 +47,7 @@ void DrawMapIcon(int16_t x, int16_t y, int16_t icon, int16_t in_front, int16_t f
 
 /*
  * FreeMapIconSets   [$4724e]
+ * Frees the pictures of all the map icon sets.
  */
 void FreeMapIconSets(void)
 {

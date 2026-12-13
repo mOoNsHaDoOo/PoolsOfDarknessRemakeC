@@ -82,6 +82,8 @@ void EffectDisplacement(struct Player *pl, struct Effect *ef, int16_t removing)
 
 /*
  * EffectImmuneFear   [$25a6c]
+ * The creature cannot be frightened: an incoming fear effect is
+ * cancelled with its damage (not on removal).
  */
 void EffectImmuneFear(struct Player *pl, struct Effect *ef, int16_t removing)
 {
@@ -142,6 +144,8 @@ void EffectConSaveBonusMagic(struct Player *pl, struct Effect *ef, int16_t remov
 
 /*
  * EffectImmuneCold   [$25bb6]
+ * The creature takes no damage and no effect from an attack with cold in
+ * its DamageType (not on removal).
  */
 void EffectImmuneCold(struct Player *pl, struct Effect *ef, int16_t removing)
 {

@@ -216,6 +216,8 @@ int8_t ConHitPointBonus(struct Player *pl, int16_t cls)
 
 /*
  * ClearLoadedMonsters   [$2b982]
+ * Forgets the monsters loaded for a combat (counts and icon slots) and
+ * empties the vault in memory.
  */
 void ClearLoadedMonsters(void)
 {
@@ -246,6 +248,7 @@ void LoadMissileFrameForDir(int16_t dir, int16_t column)
 
 /*
  * PercentChance   [$2ba3c]
+ * True with a chance of percent in 100.
  */
 int8_t PercentChance(int16_t percent)
 {
@@ -262,6 +265,7 @@ static void init_pool(struct MemPool *pool, int16_t count, uint16_t size)
 
 /*
  * InitPlayerPool   [$2ba66]
+ * Allocates the pool of count character records.
  */
 void InitPlayerPool(int16_t count)
 {
@@ -270,6 +274,7 @@ void InitPlayerPool(int16_t count)
 
 /*
  * InitItemPool   [$2ba90]
+ * Allocates the pool of count item records.
  */
 void InitItemPool(int16_t count)
 {
@@ -287,6 +292,7 @@ void InitTextListPool(void)
 
 /*
  * InitEffectPool   [$2bac4]
+ * Allocates the pool of count effect records.
  */
 void InitEffectPool(int16_t count)
 {
@@ -295,6 +301,8 @@ void InitEffectPool(int16_t count)
 
 /*
  * InitCloudPool   [$2baee]
+ * Allocates the pool of count cloud records ($22 bytes each, written as
+ * a number in the original).
  */
 void InitCloudPool(int16_t count)
 {
@@ -303,6 +311,7 @@ void InitCloudPool(int16_t count)
 
 /*
  * InitCombatTurnPool   [$2bb18]
+ * Allocates the pool of count combat turn records.
  */
 void InitCombatTurnPool(int16_t count)
 {
@@ -311,6 +320,8 @@ void InitCombatTurnPool(int16_t count)
 
 /*
  * InitEclStackPool   [$2bb42]
+ * Allocates the pool of count ECL return records (the script call
+ * stack).
  */
 void InitEclStackPool(int16_t count)
 {
@@ -319,6 +330,7 @@ void InitEclStackPool(int16_t count)
 
 /*
  * InitCheatCode   [$2bb72]
+ * Copies the default cheat code into CheatCode.
  */
 void InitCheatCode(void)
 {

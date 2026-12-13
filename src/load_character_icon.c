@@ -21,6 +21,10 @@ extern __far char FmtHeadSprites[];      /* $35788 */
 
 /*
  * LoadCharacterIcon   [$355c2]
+ * Loads the body and head sprites of the current character into his icon
+ * slot of CombatIconPic; with with_colours, maps the pens of the six
+ * parts (two colours each, low and high nibble) to his colours in the
+ * four frames of the icon.  Ends by flushing the keyboard.
  */
 void LoadCharacterIcon(int16_t with_colours)
 {

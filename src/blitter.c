@@ -59,6 +59,8 @@ int32_t GetTicks(void)
 
 /*
  * CloseTimer   [$54462]
+ * Stops the music timer task, then closes timer.device and frees its
+ * request and reply port.
  */
 void CloseTimer(void)
 {
@@ -83,6 +85,7 @@ int32_t GetMusicTicks(void)
 
 /*
  * GetAudioTimeBase   [$544d4]
+ * The constant time base (12000) SongTimeToTicks divides song tempos by.
  */
 int16_t GetAudioTimeBase(void)
 {

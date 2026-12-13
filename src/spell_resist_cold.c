@@ -10,6 +10,7 @@ extern __far char MsgIsColdResistant[]; /* $406DE */
 
 /*
  * SpellResistCold   [$406c0]
+ * Resist cold: the spell's effect on its targets.
  */
 void SpellResistCold(void)
 {

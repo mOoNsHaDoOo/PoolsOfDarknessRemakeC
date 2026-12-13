@@ -33,6 +33,7 @@ extern __far char MsgWordSpace2[];       /* $28CB9 after a word (no plural) */
 
 /*
  * SetExploreFrameFlag   [$28748]
+ * Sets ExploreFrameFlag (only the vault sets it, to 1; nothing reads it).
  */
 void SetExploreFrameFlag(int16_t flag)
 {

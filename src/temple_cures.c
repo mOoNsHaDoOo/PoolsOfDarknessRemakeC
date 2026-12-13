@@ -90,6 +90,9 @@ void TempleRaiseDead(void)
 
 /*
  * TempleNeutralizePoison   [$4a54c]
+ * Neutralize poison: if the character is poisoned, removes the poison
+ * effects silently and makes him well (at least 1 hit point); otherwise
+ * the temple says so and may take the money for nothing.
  */
 void TempleNeutralizePoison(void)
 {

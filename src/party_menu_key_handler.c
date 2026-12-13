@@ -28,6 +28,8 @@ static int8_t can_change_class(void)
 
 /*
  * SliderHookNop   [$27722]
+ * Empty: stands for the vertical slider drawing of the PC version
+ * (called by slider.c with five arguments).
  */
 void SliderHookNop(void)
 {

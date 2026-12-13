@@ -10,6 +10,7 @@ extern __far char MsgIsSilenced[];      /* $40CE4 */
 
 /*
  * SpellSilence   [$40cc6]
+ * Silence: the spell's effect on its targets.
  */
 void SpellSilence(void)
 {

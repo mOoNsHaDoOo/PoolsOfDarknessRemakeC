@@ -17,6 +17,8 @@ extern __far char StrWallDefs[];        /* $4BD90 name of the wall definition fi
 
 /*
  * FreeBackdrop   [$4bcde]
+ * Frees the backdrop and the sky and ground pictures (no sky and ground
+ * frame chosen).
  */
 void FreeBackdrop(void)
 {

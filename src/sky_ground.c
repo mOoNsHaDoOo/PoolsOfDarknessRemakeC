@@ -201,6 +201,8 @@ void AllocViewMemory(void)
 
 /*
  * SetSkyGround   [$4ade6]
+ * Sets the colours of the sky (upper and lower), of the horizon and of
+ * the ground behind the walls of the view.
  */
 void SetSkyGround(int16_t sky, int16_t sky2, int16_t horizon, int16_t ground)
 {
