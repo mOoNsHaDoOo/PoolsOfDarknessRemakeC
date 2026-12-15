@@ -264,7 +264,7 @@ void InstallEffectHandlers(void)
     SET_HANDLER(79, EffectFireHeals);
     SET_HANDLER(EF_HALF_DAMAGE_BELOW_PLUS3, EffectHalveDamageBelowPlus3);
     SET_HANDLER(EF_HALF_DAMAGE_BELOW_PLUS4, EffectHalveDamageBelowPlus4);
-    SET_HANDLER(82, EffectSlainByItemType4A);
+    SET_HANDLER(82, EffectSlainByBlessedBolts);
     SET_HANDLER(86, EffectPoisonAttackMinus2);
     SET_HANDLER(87, EmptyEffectHandler5);
     SET_HANDLER(88, EffectParalyzeAdjacentTarget);

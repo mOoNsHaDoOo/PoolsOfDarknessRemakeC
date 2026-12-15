@@ -167,15 +167,15 @@ void RecalcStats(struct Player *pl)
         }
     }
     /* with a magic armour the rings do not protect, and the item of
-     * ItemType.slot RD_BRACERS (the cloaks in ITEMS.DAT) only when it is
+     * ItemType.slot RD_CLOAK (the cloaks) only when it is
      * a cloak of displacement */
     if (ac.magic_armor) {
         if (ac.part[ACP_RING] > 0)
             ac.part[ACP_RING] = 0;
-        if (ac.part[ACP_BRACERS] > 0 &&
-            (pl->readied[RD_BRACERS] == NULL ||
-             pl->readied[RD_BRACERS]->type != IT_CLOAK_DISPLACEMENT))
-            ac.part[ACP_BRACERS] = 0;
+        if (ac.part[ACP_CLOAK] > 0 &&
+            (pl->readied[RD_CLOAK] == NULL ||
+             pl->readied[RD_CLOAK]->type != IT_CLOAK_DISPLACEMENT))
+            ac.part[ACP_CLOAK] = 0;
     }
     pl->movement = (uint8_t)ComputeMovement(pl) / 2;
     if (ac.part[ACP_ARMOR] < (int16_t)pl->armor_class)
@@ -183,7 +183,7 @@ void RecalcStats(struct Player *pl)
     pl->armor_class = 0;
     for (i = 0; i < AC_PARTS; i++)
         pl->armor_class += ac.part[i];
-    pl->armor_class_rear = ac.part[ACP_ARMOR] + ac.part[ACP_MAGIC] + ac.part[ACP_BRACERS] + ac.part[ACP_RING] - 2;
+    pl->armor_class_rear = ac.part[ACP_ARMOR] + ac.part[ACP_MAGIC] + ac.part[ACP_CLOAK] + ac.part[ACP_RING] - 2;
 }
 
 /*

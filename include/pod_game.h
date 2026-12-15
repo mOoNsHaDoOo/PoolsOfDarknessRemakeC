@@ -237,9 +237,9 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 #define RD_WEAPON            0
 #define RD_SHIELD            1
 #define RD_ARMOR             2
-#define RD_BRACERS           7
+#define RD_CLOAK             7
 #define RD_RING1             9      /* ItemType.slot of the rings */
-#define RD_RING2             10
+#define RD_RING2             10     /* also ItemType.slot of the bracers */
 #define RD_ARROWS            11
 #define RD_BOLTS             12
 #define READIED_SLOTS        13

@@ -126,8 +126,8 @@ void ApplyItemProtection(struct Player *pl, struct Item *it, int8_t *ac, int8_t 
         if (slot == RD_RING1) {
             if (it->bonus > ac[ACP_RING])
                 ac[ACP_RING] = it->bonus;
-        } else if (slot == RD_BRACERS) {
-            ac[ACP_BRACERS] = it->bonus;
+        } else if (slot == RD_CLOAK) {
+            ac[ACP_CLOAK] = it->bonus;
         } else {
             ac[ACP_MAGIC] += it->bonus;
         }

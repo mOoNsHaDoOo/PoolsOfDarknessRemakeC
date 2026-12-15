@@ -342,7 +342,7 @@
 0x2585a EffectFireHeals
 0x25920 EffectHalveDamageBelowPlus3
 0x25958 EffectHalveDamageBelowPlus4
-0x25990 EffectSlainByItemType4A
+0x25990 EffectSlainByBlessedBolts
 0x259d0 EffectPoisonAttackMinus2
 0x259e8 EffectParalyzeAdjacentTarget
 0x25a22 EffectDisplacement

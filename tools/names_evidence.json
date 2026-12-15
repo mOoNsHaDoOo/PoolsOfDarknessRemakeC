@@ -3168,7 +3168,7 @@
   "handler of effect $4B: against target with creature_flags2 bit 0 damage = 6d6 + strength bonus, +1 to hit"
  ],
  "0x25990": [
-  "EffectSlainByItemType4A",
+  "EffectSlainByBlessedBolts",
   "handler of effect $52: if CurrentPlayer's weapon is item type $4A the holder 'is slain' (KnockOut 6)"
  ],
  "0x259e8": [
