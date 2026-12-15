@@ -134,7 +134,7 @@ strutture di CoK/DKK) e da lì vanno sia nell'header sia in Ghidra:
    buffer e costanti votano contro; le funzioni variadiche non votano);
 4. `tools/ghidra2c.py` + `tools/tidy_c.py` ripuliscono il C (locali non
    usati, costanti carattere → numeri, `+=`/`++`, testo delle stringhe
-   dell'originale in commento: `PrintAt(1,0x11,0xf,0,(LONG)LAB_31290 /* "Armor Class" */)`).
+   dell'originale in commento: `PrintAt(1,0x11,0xf,0,(LONG)LAB_31290 /* "..." */)`; nel codice scritto a mano questi commenti descrivono il testo con parole nostre).
 
 Stato dei nomi: tutti i byte di `Player`, `Item`, `SpellInfo`, `CombatTurn`,
 `Effect`, `ItemType` (la tabella dei tipi di oggetto) e `Gadget` hanno un nome
