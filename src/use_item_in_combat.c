@@ -25,17 +25,17 @@ extern __far char MsgOops[];             /* $32D73 */
 static uint8_t item_spell(uint8_t spell)
 {
     switch (spell) {
-    case 0x39: return 0x7f;
-    case 0x3b: return 0x80;
-    case 0x3c: return 0x81;
-    case 0x3d: return 0x82;
-    case 0x3e: return 0x83;
-    case 0x3f: return 0x84;
-    case 0x40: return 0x85;
-    case 0x41: return 0x86;
-    case 0x5f: return 0x87;
-    case 0x61: return 0x88;
-    case 0x63: return 0x89;
+    case SP_ITEM_POTION_OF_SPEED: return SP_POTION_OF_SPEED;
+    case SP_ITEM_POTION_OF_FROST: return SP_POTION_OF_FROST;
+    case SP_ITEM_JAVELIN_OF_LIGHTNING: return SP_JAVELIN_OF_LIGHTNING;
+    case SP_ITEM_WAND_OF_PARALYZATION: return SP_WAND_OF_PARALYZATION;
+    case SP_ITEM_POTION_OF_HEALING: return SP_POTION_OF_HEALING;
+    case SP_ITEM_ELIXIR_OF_YOUTH: return SP_ELIXIR_OF_YOUTH;
+    case SP_ITEM_NECKLACE_OF_MISSILES: return SP_NECKLACE_OF_MISSILES;
+    case SP_ITEM_WAND_OF_MAGIC_MISSILES: return SP_WAND_OF_MAGIC_MISSILES;
+    case SP_ITEM_SCROLL_OF_PROTECTION: return SP_SCROLL_OF_PROTECTION;
+    case SP_ITEM_POTION_OF_INVISIBILITY: return SP_POTION_OF_INVISIBILITY;
+    case SP_ITEM_POTION_OF_EXTRA_HEALING: return SP_POTION_OF_EXTRA_HEALING;
     }
     return spell;
 }

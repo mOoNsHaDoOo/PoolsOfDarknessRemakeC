@@ -13,7 +13,6 @@
 #include "pod_game.h"
 
 #define CONE_ROUND         0xff   /* FindConeTargets: a round area at the end */
-#define SP_HOLD_ANIMAL     0x6c
 #define CREATURE_HOLDABLE_ANIMAL 0x40  /* creature_flags: Hold Animal works on it */
 
 /* the cone's sides: offsets of the two side lines by direction */

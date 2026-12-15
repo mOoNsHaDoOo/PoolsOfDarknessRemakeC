@@ -13,12 +13,6 @@
 #define MAX_ITEM_SPELLS  0x33   /* entries of SpellMenuItems */
 #define RANGE_TOUCH      0xff   /* SpellInfo.range_base of the touch spells */
 
-/* spell ids with a duration or range of their own (SpellNames) */
-#define SP_MIND_BLANK        0x7a
-#define SP_POWER_WORD_KILL   0x7d
-#define SP_POTION_OF_SPEED   0x7f
-#define SP_POTION_OF_FROST   0x80
-
 /* the character knows spell n (as KNOWS in camp_fix.c, the byte read signed) */
 #define KNOWS_SIGNED(pl, n)  ((int8_t)(pl)->known_spells[((n) - 1) >> 3] & BitMasks[((n) - 1) & 7])
 
@@ -253,7 +247,7 @@ int16_t SpellDuration(int16_t spell)
     uint8_t level;
 
     switch ((uint8_t)spell) {
-    case 0x1a:
+    case SP_SLOW_POISON:
         return 0xec4;
     case SP_IRRESISTIBLE_DANCE:
         return RollDice(1, 4) + 1;

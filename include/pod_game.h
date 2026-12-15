@@ -96,72 +96,152 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 #define SPELL_ID_MASK        0x7f
 #define SPELL_SELECTED       0x80
 
-/* spell ids used by name (SpellNames, DATA $7250A; handlers:
- * InitSpellHandlers) */
-#define SP_BLESS                  0x01
-#define SP_CURE_LIGHT_WOUNDS      0x03
-#define SP_DETECT_MAGIC_CLERIC    0x05
-#define SP_CHARM_PERSON           0x0a
-#define SP_DETECT_MAGIC_MAGE      0x0b
-#define SP_MAGIC_MISSILE          0x0f
-#define SP_SLEEP                  0x15
-#define SP_HOLD_PERSON            0x17
-#define SP_STINKING_CLOUD         0x22
-#define SP_HEAL                   0x24
-#define SP_CURE_BLINDNESS         0x25
-#define SP_PRAYER                 0x2a
-#define SP_REMOVE_CURSE           0x2b
-#define SP_FIREBALL               0x2f
-#define SP_HOLD_PERSON_MAGE       0x31
-#define SP_LIGHTNING_BOLT         0x33
-#define SP_SLOW                   0x37
-#define SP_CURE_SERIOUS_WOUNDS    0x3a
-#define SP_CAUSE_SERIOUS_WOUNDS   0x42
-#define SP_NEUTRALIZE_POISON      0x43
-#define SP_POISON                 0x44
-#define SP_CURE_CRITICAL_WOUNDS   0x47
-#define SP_DISPEL_EVIL            0x49
-#define SP_FLAME_STRIKE           0x4a
-#define SP_RAISE_DEAD             0x4b
-#define SP_SLAY_LIVING            0x4c
-#define SP_DETECT_MAGIC_DRUID     0x4d
-#define SP_ENTANGLE               0x4e
-#define SP_FAERIE_FIRE            0x4f
-#define SP_CHARM_MONSTERS         0x51
-#define SP_CONFUSION              0x52
-#define SP_DIMENSION_DOOR         0x53
-#define SP_FEAR                   0x54
-#define SP_FIRE_SHIELD            0x55
-#define SP_FUMBLE                 0x56
-#define SP_ICE_STORM              0x57
-#define SP_MINOR_GLOBE            0x58
-#define SP_REMOVE_CURSE_MAGE      0x59
-#define SP_CLOUD_KILL             0x5b
-#define SP_CONE_OF_COLD           0x5c
-#define SP_HOLD_MONSTERS          0x5e
-#define SP_CHARM_PERSON_OR_MAMMAL 0x60
-#define SP_BLADE_BARRIER          0x65
-#define SP_RESTORATION            0x66
-#define SP_ENERGY_DRAIN           0x67
-#define SP_RESURRECTION           0x69
-#define SP_PROT_FROM_FIRE         0x6d
-#define SP_DEATH_SPELL            0x6e
-#define SP_DISINTEGRATE           0x6f
-#define SP_GLOBE                  0x70
-#define SP_STONE_TO_FLESH         0x71
-#define SP_FLESH_TO_STONE         0x72
-#define SP_DELAYED_BLAST_FIREBALL 0x73
-#define SP_POWER_WORD_STUN        0x75
-#define SP_FIRE_TOUCH             0x76
-#define SP_IRON_SKIN              0x77
-#define SP_MASS_CHARM             0x78
-#define SP_IRRESISTIBLE_DANCE     0x79
-#define SP_METEOR_SWARM           0x7c
-#define LAST_SPELL_ID             0x7e   /* the last spell of the classes; the
-                                          * powers of items follow */
-#define SP_WAND_OF_PARALYZATION   0x82
-#define SP_NECKLACE_OF_MISSILES   0x85
-#define SP_WAND_OF_MAGIC_MISSILES 0x86
+/* spell ids: index of SpellNames (DATA $7250A), SpellTable and
+ * SpellHandlers (InitSpellHandlers).  A spell that two classes share
+ * has an id for each class (suffix _MAGE, _DRUID; the cleric's usually
+ * has none).
+ * The ids SP_ITEM_* are the numbers that magic items keep in their
+ * spell slots: when used they cast the SP_* power with the same name
+ * (UseItemInCombat), and those ids have no handler of their own. */
+#define SP_BLESS                        0x01
+#define SP_CURSE                        0x02
+#define SP_CURE_LIGHT_WOUNDS            0x03  /* cleric version */
+#define SP_CAUSE_LIGHT_WOUNDS           0x04
+#define SP_DETECT_MAGIC_CLERIC          0x05  /* cleric version */
+#define SP_PROT_FROM_EVIL               0x06  /* cleric version */
+#define SP_PROT_FROM_GOOD               0x07  /* cleric version */
+#define SP_RESIST_COLD                  0x08
+#define SP_BURNING_HANDS                0x09
+#define SP_CHARM_PERSON                 0x0a
+#define SP_DETECT_MAGIC_MAGE            0x0b  /* magic-user version */
+#define SP_ENLARGE                      0x0c
+#define SP_REDUCE                       0x0d
+#define SP_FRIENDS                      0x0e
+#define SP_MAGIC_MISSILE                0x0f
+#define SP_PROT_FROM_EVIL_MAGE          0x10  /* magic-user version */
+#define SP_PROT_FROM_GOOD_MAGE          0x11  /* magic-user version */
+#define SP_READ_MAGIC                   0x12
+#define SP_SHIELD                       0x13
+#define SP_SHOCKING_GRASP               0x14
+#define SP_SLEEP                        0x15
+#define SP_FIND_TRAPS                   0x16
+#define SP_HOLD_PERSON                  0x17  /* cleric version */
+#define SP_RESIST_FIRE                  0x18
+#define SP_SILENCE                      0x19
+#define SP_SLOW_POISON                  0x1a
+#define SP_SNAKE_CHARM                  0x1b
+#define SP_SPIRITUAL_HAMMER             0x1c
+#define SP_DETECT_INVISIBILITY          0x1d
+#define SP_INVISIBILITY                 0x1e
+#define SP_KNOCK                        0x1f
+#define SP_MIRROR_IMAGE                 0x20
+#define SP_RAY_OF_ENFEEBLEMENT          0x21
+#define SP_STINKING_CLOUD               0x22
+#define SP_STRENGTH                     0x23
+#define SP_HEAL                         0x24
+#define SP_CURE_BLINDNESS               0x25
+#define SP_CAUSE_BLINDNESS              0x26
+#define SP_CURE_DISEASE                 0x27  /* cleric version */
+#define SP_CAUSE_DISEASE                0x28
+#define SP_DISPEL_MAGIC                 0x29  /* cleric version */
+#define SP_PRAYER                       0x2a
+#define SP_REMOVE_CURSE                 0x2b  /* cleric version */
+#define SP_BESTOW_CURSE                 0x2c  /* cleric version */
+#define SP_BLINK                        0x2d
+#define SP_DISPEL_MAGIC_MAGE            0x2e  /* magic-user version */
+#define SP_FIREBALL                     0x2f
+#define SP_HASTE                        0x30
+#define SP_HOLD_PERSON_MAGE             0x31  /* magic-user version */
+#define SP_INVISIBILITY_10              0x32  /* 10' radius */
+#define SP_LIGHTNING_BOLT               0x33
+#define SP_PROT_FROM_EVIL_10_MAGE       0x34  /* magic-user version */
+#define SP_PROT_FROM_GOOD_10            0x35
+#define SP_PROT_FROM_MISSILES           0x36  /* normal missiles only */
+#define SP_SLOW                         0x37
+#define SP_HARM                         0x38
+#define SP_ITEM_POTION_OF_SPEED         0x39
+#define SP_CURE_SERIOUS_WOUNDS          0x3a
+#define SP_ITEM_POTION_OF_FROST         0x3b
+#define SP_ITEM_JAVELIN_OF_LIGHTNING    0x3c
+#define SP_ITEM_WAND_OF_PARALYZATION    0x3d
+#define SP_ITEM_POTION_OF_HEALING       0x3e
+#define SP_ITEM_ELIXIR_OF_YOUTH         0x3f
+#define SP_ITEM_NECKLACE_OF_MISSILES    0x40
+#define SP_ITEM_WAND_OF_MAGIC_MISSILES  0x41
+#define SP_CAUSE_SERIOUS_WOUNDS         0x42
+#define SP_NEUTRALIZE_POISON            0x43  /* cleric version */
+#define SP_POISON                       0x44
+#define SP_PROT_FROM_EVIL_10            0x45  /* cleric version */
+#define SP_STICKS_TO_SNAKES             0x46
+#define SP_CURE_CRITICAL_WOUNDS         0x47
+#define SP_CAUSE_CRITICAL_WOUNDS        0x48
+#define SP_DISPEL_EVIL                  0x49
+#define SP_FLAME_STRIKE                 0x4a
+#define SP_RAISE_DEAD                   0x4b
+#define SP_SLAY_LIVING                  0x4c
+#define SP_DETECT_MAGIC_DRUID           0x4d  /* druid version */
+#define SP_ENTANGLE                     0x4e
+#define SP_FAERIE_FIRE                  0x4f
+#define SP_INVISIBILITY_TO_ANIMALS      0x50
+#define SP_CHARM_MONSTERS               0x51
+#define SP_CONFUSION                    0x52
+#define SP_DIMENSION_DOOR               0x53
+#define SP_FEAR                         0x54
+#define SP_FIRE_SHIELD                  0x55
+#define SP_FUMBLE                       0x56
+#define SP_ICE_STORM                    0x57
+#define SP_MINOR_GLOBE                  0x58  /* minor globe of invulnerability */
+#define SP_REMOVE_CURSE_MAGE            0x59  /* magic-user version */
+#define SP_BARKSKIN                     0x5a
+#define SP_CLOUD_KILL                   0x5b
+#define SP_CONE_OF_COLD                 0x5c
+#define SP_FEEBLEMIND                   0x5d
+#define SP_HOLD_MONSTERS                0x5e
+#define SP_ITEM_SCROLL_OF_PROTECTION    0x5f
+#define SP_CHARM_PERSON_OR_MAMMAL       0x60
+#define SP_ITEM_POTION_OF_INVISIBILITY  0x61
+#define SP_CURE_LIGHT_WOUNDS_DRUID      0x62  /* druid version */
+#define SP_ITEM_POTION_OF_EXTRA_HEALING 0x63
+#define SP_BESTOW_CURSE_MAGE            0x64  /* magic-user version */
+#define SP_BLADE_BARRIER                0x65
+#define SP_RESTORATION                  0x66
+#define SP_ENERGY_DRAIN                 0x67
+#define SP_DESTRUCTION                  0x68
+#define SP_RESURRECTION                 0x69
+#define SP_CURE_DISEASE_DRUID           0x6a  /* druid version */
+#define SP_NEUTRALIZE_POISON_DRUID      0x6b  /* druid version */
+#define SP_HOLD_ANIMAL                  0x6c
+#define SP_PROT_FROM_FIRE               0x6d
+#define SP_DEATH_SPELL                  0x6e
+#define SP_DISINTEGRATE                 0x6f
+#define SP_GLOBE                        0x70  /* globe of invulnerability */
+#define SP_STONE_TO_FLESH               0x71
+#define SP_FLESH_TO_STONE               0x72
+#define SP_DELAYED_BLAST_FIREBALL       0x73
+#define SP_MASS_INVISIBILITY            0x74
+#define SP_POWER_WORD_STUN              0x75
+#define SP_FIRE_TOUCH                   0x76
+#define SP_IRON_SKIN                    0x77
+#define SP_MASS_CHARM                   0x78
+#define SP_IRRESISTIBLE_DANCE           0x79
+#define SP_MIND_BLANK                   0x7a
+#define SP_POWER_WORD_BLIND             0x7b
+#define SP_METEOR_SWARM                 0x7c
+#define SP_POWER_WORD_KILL              0x7d
+#define SP_MONSTER_SUMMONING            0x7e
+#define LAST_SPELL_ID                   0x7e  /* the last spell of the classes; the
+                                              * powers of items follow */
+#define SP_POTION_OF_SPEED              0x7f
+#define SP_POTION_OF_FROST              0x80
+#define SP_JAVELIN_OF_LIGHTNING         0x81
+#define SP_WAND_OF_PARALYZATION         0x82
+#define SP_POTION_OF_HEALING            0x83
+#define SP_ELIXIR_OF_YOUTH              0x84
+#define SP_NECKLACE_OF_MISSILES         0x85
+#define SP_WAND_OF_MAGIC_MISSILES       0x86
+#define SP_SCROLL_OF_PROTECTION         0x87
+#define SP_POTION_OF_INVISIBILITY       0x88
+#define SP_POTION_OF_EXTRA_HEALING      0x89
 
 /* spell classes (SpellInfo.spell_class, rows of Player.spells_per_level) */
 #define SPELLS_CLERIC        0
