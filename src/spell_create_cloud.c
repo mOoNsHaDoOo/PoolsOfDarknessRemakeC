@@ -140,7 +140,7 @@ void SpellStrength(void)
 /*
  * CureDiseaseEffects   [$412e0]
  * Removes the diseases from the target; the second one also takes the
- * effects $2C and $1F (helpless) with it.  Always returns 1.
+ * effects EF_HP_DRAIN and EF_HELPLESS with it.  Always returns 1.
  */
 int8_t CureDiseaseEffects(void)
 {

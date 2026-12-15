@@ -88,12 +88,12 @@ void InitSpellHandlersPart1(void)
     SpellHandlers[SP_REMOVE_CURSE] = RemoveCurse;
     SpellHandlers[SP_BESTOW_CURSE] = SpellBestowCurse;
     EffectHandlers[EF_BREATH_LIGHTNING] = (EffectHandler)BreathLightning;
-    EffectHandlers[EF_BREATH_FIRE2] = (EffectHandler)BreathWeapon;
     EffectHandlers[EF_BREATH_FIRE] = (EffectHandler)BreathWeapon;
+    EffectHandlers[EF_BREATH_GREAT_FIRE] = (EffectHandler)BreathWeapon;
     EffectHandlers[EF_BREATH_COLD] = (EffectHandler)BreathWeapon;
     EffectHandlers[EF_BREATH_POISON] = (EffectHandler)BreathPoison;
     EffectHandlers[EF_BREATH_ACID] = (EffectHandler)BreathWeapon;
-    EffectHandlers[EF_GAZE] = (EffectHandler)GazeAttack;
+    EffectHandlers[EF_CHARMING_GAZE] = (EffectHandler)GazeAttack;
 }
 
 /*

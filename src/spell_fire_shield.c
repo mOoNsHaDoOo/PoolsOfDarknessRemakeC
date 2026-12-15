@@ -37,14 +37,14 @@ void SpellFireShield(void)
         case SHIELD_HOT:
             ApplySpellEffect(CurrentPlayer, EF_FIRE_SHIELD_HOT_FLAMES,
                              SpellDuration(SP_FIRE_SHIELD), 0, 0, 0, 0, MsgHotShield);
-            ApplySpellEffect(CurrentPlayer, EF_FIRE_SHIELD_70,
+            ApplySpellEffect(CurrentPlayer, EF_ZAP_ATTACKERS,
                              SpellDuration(SP_FIRE_SHIELD), 0, 0, 0, 0, NoMsgHotShield);
             done = 1;
             break;
         case SHIELD_COLD:
             ApplySpellEffect(CurrentPlayer, EF_FIRE_SHIELD_COLD_FLAMES,
                              SpellDuration(SP_FIRE_SHIELD), 0, 0, 0, 0, MsgColdShield);
-            ApplySpellEffect(CurrentPlayer, EF_FIRE_SHIELD_70,
+            ApplySpellEffect(CurrentPlayer, EF_ZAP_ATTACKERS,
                              SpellDuration(SP_FIRE_SHIELD), 0, 0, 0, 0, NoMsgColdShield);
             done = 1;
             break;

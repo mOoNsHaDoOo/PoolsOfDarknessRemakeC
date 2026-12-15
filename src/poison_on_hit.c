@@ -18,8 +18,7 @@ extern __far char MsgIsKilled5[];        /* $2533A */
 
 /*
  * EmptyEffectHandler4   [$25160]
- * Effect handler that does nothing (the one of effect $3B, the reflectable
- * gaze).
+ * Effect handler that does nothing (the one of EF_GAZE_REFLECTABLE).
  */
 void EmptyEffectHandler4(void)
 {

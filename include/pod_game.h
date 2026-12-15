@@ -272,7 +272,7 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 #define IT_LONG_SWORD_DROW   0x3f
 #define IT_DART_HORNETS_NEST 0x42   /* a magic dart with a type of its own */
 #define IT_BOLTS_BLESSED     0x4a   /* also the item type that slays the creatures
-                                     * with effect $52 */
+                                     * with EF_SLAIN_BY_BLESSED_BOLTS */
 #define IT_LONG_SWORD_VORPAL 0x69
 /* $37 and $43 (thrown and missile weapons in ItemTypes) are left as
  * numbers: no item of ITEM.DAT or of the monster file has them */
@@ -339,35 +339,58 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 #define EFFECT_MASK          0x7f
 
 /* effect types besides the EF_* of pod_structs.h (no names in
- * EffectNames; handlers: InstallEffectHandlers, EffectHandlers $77700) */
+ * EffectNames; handlers: InstallEffectHandlers, EffectHandlers $77700).
+ * $57 and $6D have a handler that does nothing and no code adds or tests
+ * them: they stay numbers. */
 #define EF_GNOME_TO_HIT      0x07   /* +1 to hit creatures with creature_flags2 bit 2 */
-#define EF_HALF_ELF_TRAIT    0x12   /* permanent effects given at creation */
+#define EF_HALF_ELF_TRAIT    0x12   /* racial: 30% to resist charm and sleep */
 #define EF_POISON_DAMAGE     0x16   /* the effect removed with the poison */
 #define EF_DWARF_TO_HIT      0x1a   /* +1 to hit creatures with creature_flags bit 7 */
 #define EF_DISPEL_EVIL_HIT   0x20   /* removed with EF_DISPELLING_EVIL */
+#define EF_IMMUNE_BELOW_LEVEL_8 0x28  /* spells below level 8 have no effect */
 #define EF_STRENGTH_DRAIN    0x2b   /* StrengthDrainEffect: half of the disease */
 #define EF_HP_DRAIN          0x2c   /* HitPointDrainEffect: the other half */
-#define EF_DWARF_TRAIT       0x2f
-#define EF_GNOME_TRAIT       0x30
+#define EF_DWARF_TRAIT       0x2f   /* racial: -4 to hit for attackers with creature_flags bit 2 */
+#define EF_GNOME_TRAIT       0x30   /* racial: -4 to hit for attackers with creature_flags bit 5 */
 #define EF_SNAKE_CHARMED     0x33   /* already charmed by snake charm */
+#define EF_PETRIFYING_GAZE   0x3a   /* the monster's gaze turns its target to stone */
 #define EF_GAZE_REFLECTABLE  0x3b   /* the gazer's gaze can be reflected */
 #define EF_NEEDS_PLUS3       0x3c   /* hurt only by weapons of +3 or better */
 #define EF_REGENERATION      0x3e   /* EffectRegeneration (constitution 20 and above) */
 #define EF_POISON_ATTACK     0x40   /* handler: the poison of the attack */
+#define EF_PETRIFYING_TOUCH  0x41   /* the target of the attack turns to stone unless it saves */
 #define EF_RESISTS_BLUNT     0x42   /* half damage from damage kinds 0 and 1 */
 #define EF_RESISTS_OTHER     0x43   /* half damage from damage kinds with bit 7 */
+#define EF_CONFUSING_GAZE    0x46   /* the monster's gaze confuses an adjacent target */
 #define EF_REFLECTS_GAZE     0x48   /* the target reflects gazes */
-#define EF_STONE_IMMUNE_B    0x4f   /* the petrifying gaze fails against it */
+#define EF_SLAYER_WEAPON     0x4b   /* against its kind of foe: +1 to hit, 6d6 damage */
+#define EF_FIRE_HEALS        0x4f   /* nothing hurts it, the petrifying gaze fails;
+                                     * magical fire heals it, electricity slows it */
 #define EF_HALF_DAMAGE_BELOW_PLUS3 0x50  /* weapons below +3 do half damage */
 #define EF_HALF_DAMAGE_BELOW_PLUS4 0x51  /* weapons below +4 do half damage */
-#define EF_ELF_TRAIT         0x5f
+#define EF_SLAIN_BY_BLESSED_BOLTS 0x52  /* a hit by blessed bolts kills it */
+#define EF_STRONG_POISON_ATTACK 0x56  /* the poison of the attack, saving throw at -2 */
+#define EF_PARALYZING_ATTACK 0x58   /* an adjacent target is paralyzed */
+#define EF_CON_SAVE_BONUS    0x5e   /* constitution bonus to the saving throws
+                                     * against spells, rods and poison */
+#define EF_ELF_TRAIT         0x5f   /* racial: 90% to resist charm and sleep */
 #define EF_SHORT_RACE_SAVES  0x61   /* dwarves, gnomes, halflings */
+#define EF_RANDOM_SECOND_ATTACKS 0x63  /* the second attack: 8 or 4 a round, at random */
+#define EF_TERRIFY_AURA      0x64   /* the opponents save or become EF_TERRIFIED */
+#define EF_DRAIN_LEVEL       0x65   /* the target of the attack loses a level */
+#define EF_DRAIN_TWO_LEVELS  0x66   /* the target of the attack loses two levels */
 #define EF_NEEDS_PLUS1       0x67   /* hurt only by weapons of +1 or better */
+#define EF_FIRE_HIT_4D6      0x68   /* the target of the attack also takes 4d6 of fire */
 #define EF_RANGER_VS_GIANTS  0x69   /* EffectRangerGiantDamage, comes with the ranger class */
+#define EF_FIRE_HIT_2D6      0x6c   /* the target of the attack also takes 2d6 of fire */
 #define EF_CURE_DISEASE_USED 0x6e   /* the paladin's cures of disease are used up */
-#define EF_FIRE_SHIELD_70    0x70   /* effect $70, added with both fire shields */
+#define EF_ZAP_ATTACKERS     0x70   /* adjacent attackers take twice the damage they do
+                                     * (added with both fire shields) */
+#define EF_PARALYZING_GAZE   0x72   /* the monster's gaze holds its target */
+#define EF_CHANGING_WEAPON   0x74   /* a +4 weapon that changes shape every round */
+#define EF_EYE_RAYS          0x75   /* the monster fires up to four kinds of rays */
 #define EF_DANCING           0x76   /* armour class -4, every saving throw fails */
-#define EF_TERRIFIED         0x78
+#define EF_TERRIFIED         0x78   /* -2 to hit and to the damage */
 #define EF_NEEDS_PLUS2       0x7d   /* hurt only by weapons of +2 or better */
 #define EF_GAZE_IMMUNE       0x7e   /* gazes always fail against it (the saving
                                      * throw roll is set to 20) */
@@ -377,13 +400,13 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 #define EF_LAID_ON_HANDS     0x8c   /* the power was used today */
 
 /* effect types of the monsters' special attacks */
-#define EF_BREATH_FIRE       0x53
-#define EF_BREATH_FIRE2      0x54
+#define EF_BREATH_GREAT_FIRE 0x53   /* fire, 12 + 24d10 */
+#define EF_BREATH_FIRE       0x54   /* fire, the monster's maximum hit points */
 #define EF_BREATH_COLD       0x55
 #define EF_BREATH_POISON     0x5a
 #define EF_BREATH_LIGHTNING  0x5b
 #define EF_BREATH_ACID       0x60
-#define EF_GAZE              0x7c
+#define EF_CHARMING_GAZE     0x7c
 
 /* Player.control: a player character (the control the charms and fears
  * give back) */

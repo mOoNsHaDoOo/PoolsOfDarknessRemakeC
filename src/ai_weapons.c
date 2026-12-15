@@ -12,8 +12,8 @@
 #include "pod_game.h"
 
 /* DATA hunk */
-extern int8_t TargetResistsBlunt;                  /* $769A8 target resists blunt/edged weapons (effect $42) */
-extern int8_t TargetResistsOther;                  /* $769A9 target resists other weapons (effect $43) */
+extern int8_t TargetResistsBlunt;                  /* $769A8 target resists blunt/edged weapons (EF_RESISTS_BLUNT) */
+extern int8_t TargetResistsOther;                  /* $769A9 target resists other weapons (EF_RESISTS_OTHER) */
 extern uint8_t TargetMinWeaponPlus;       /* $769AA magic bonus a missile weapon needs to hurt the target */
 extern uint8_t TargetMinMeleePlus;                 /* $769AB magic bonus a melee weapon needs to hurt the target */
 extern struct Effect *FoundEffectBuf;          /* $769AC effect found (FindEffect, not used) */
