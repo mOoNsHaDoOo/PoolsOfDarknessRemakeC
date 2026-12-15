@@ -735,7 +735,7 @@ One line of a text list shown by ListMenu (character sheets, effect lists): allo
 | `AB_CON` | 4 | constitution |
 | `AB_CHA` | 5 | charisma |
 | `CL_CLERIC` | 0 | Player.level[]: cleric |
-| `CL_KNIGHT` | 1 | (unused in PoD) |
+| `CL_KNIGHT` | 1 | knight (ClassNames): a warrior class no PoD character can take |
 | `CL_FIGHTER` | 2 | fighter |
 | `CL_PALADIN` | 3 | paladin |
 | `CL_RANGER` | 4 | ranger |
@@ -795,7 +795,7 @@ One line of a text list shown by ListMenu (character sheets, effect lists): allo
 | `EF_IMMUNE_TO_DRAGON_BREATH` | 73 | effect $49: "Immune to Dragon Breath" (EffectNames, DATA $71FA8) |
 | `EF_WEARING_MAGICAL_BOOTS` | 74 | effect $4A: "Wearing Magical Boots" (EffectNames, DATA $71FA8) |
 | `EF_IMMUNE_TO_DISEASE` | 76 | effect $4C: "Immune to Disease" (EffectNames, DATA $71FA8) |
-| `EF_CONFUSED_4D` | 77 | effect $4D: "Confused" (EffectNames, DATA $71FA8) |
+| `EF_CONFUSED_BERSERK` | 77 | effect $4D: "Confused" (EffectNames, DATA $71FA8) |
 | `EF_CARRYING_MAGICAL_STONE` | 78 | effect $4E: "Carrying Magical Stone" (EffectNames, DATA $71FA8) |
 | `EF_WEARING_MAGICAL_CLOAK` | 89 | effect $59: "Wearing Magical Cloak" (EffectNames, DATA $71FA8) |
 | `EF_IMMUNE_TO_FEAR` | 92 | effect $5C: "Immune to Fear" (EffectNames, DATA $71FA8) |

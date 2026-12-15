@@ -73,8 +73,8 @@ void ConfusionEffect(struct Player *pl, struct Effect *ef, int16_t removing)
         EndTurnEffect(pl, ef, 0);
     } else if (roll >= 61 && roll <= 80) {
         /* berserk for 1 round, its parameter the creature's side */
-        ApplySpellEffect(pl, EF_CONFUSED_4D, 1, (int8_t)pl->combat_side, 1, 1, 0, MsgGoesBerserk);
-        CallEffectHandler(EF_CONFUSED_4D, pl, NULL, 0);
+        ApplySpellEffect(pl, EF_CONFUSED_BERSERK, 1, (int8_t)pl->combat_side, 1, 1, 0, MsgGoesBerserk);
+        CallEffectHandler(EF_CONFUSED_BERSERK, pl, NULL, 0);
     } else if (roll >= 81 && roll <= 100) {
         ShowCombatHit(pl, 1, MsgIsEnraged);
         ClearMessageArea();

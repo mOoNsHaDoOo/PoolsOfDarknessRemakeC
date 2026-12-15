@@ -259,7 +259,7 @@ void InstallEffectHandlers(void)
     SET_HANDLER(EF_WEARING_MAGICAL_BOOTS, EffectMagicalBootsSpeed);
     SET_HANDLER(EF_SLAYER_WEAPON, EffectSlayerDamage);
     SET_HANDLER(EF_IMMUNE_TO_DISEASE, EffectImmuneDisease);
-    SET_HANDLER(EF_CONFUSED_4D, BerserkEffect);
+    SET_HANDLER(EF_CONFUSED_BERSERK, BerserkEffect);
     SET_HANDLER(EF_CARRYING_MAGICAL_STONE, EffectMagicalStone);
     SET_HANDLER(EF_FIRE_HEALS, EffectFireHeals);
     SET_HANDLER(EF_HALF_DAMAGE_BELOW_PLUS3, EffectHalveDamageBelowPlus3);

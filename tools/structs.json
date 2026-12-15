@@ -4814,7 +4814,7 @@
    "effect $4C: \"Immune to Disease\" (EffectNames, DATA $71FA8)"
   ],
   [
-   "EF_CONFUSED_4D",
+   "EF_CONFUSED_BERSERK",
    77,
    "effect $4D: \"Confused\" (EffectNames, DATA $71FA8)"
   ],

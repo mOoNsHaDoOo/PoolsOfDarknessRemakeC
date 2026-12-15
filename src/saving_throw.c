@@ -221,7 +221,7 @@ void DropEffects(Player *pl)
 
     for (i = 1; i <= 15; i++)
         RemoveEffect(pl, KnockOutEndsEffects[i - 1], NULL);
-    if (FindEffect(pl, EF_CONFUSED_4D, &found) && pl->control == CONTROL_CHARMED)
+    if (FindEffect(pl, EF_CONFUSED_BERSERK, &found) && pl->control == CONTROL_CHARMED)
         pl->combat_side = SIDE_PARTY;
 }
 
