@@ -463,7 +463,7 @@ int8_t DualClassMenu(Player *pl)
         }
     }
     if (DualClassEntries == 1) {
-        ShowMessageLine(FmtDualClassName2, COLOUR_WARNING, 6, pl->name, MsgDualClassNotQualified2);
+        ShowMessageLine(FmtDualClassName2, COLOUR_WARNING, BACKGROUND_LOW, pl->name, MsgDualClassNotQualified2);
         MenuFree(&DualClassMenuList);
         return NO_CLASS;
     }

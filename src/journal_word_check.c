@@ -58,20 +58,20 @@ int8_t JournalWordCheck(void)
         q = &JournalQuestions[ProtectionQuestion];
         DecodeJournalWord(ProtectionAnswer, q->word[ProtectionWordIndex]);
 
-        PrintAt(3, 2, 11, 0, MsgJournalPage);
-        PrintAt(17, 2, 7, 0,
+        PrintAt(3, 2, COLOUR_LIGHT_GREEN, 0, MsgJournalPage);
+        PrintAt(17, 2, COLOUR_LIGHT_MAGENTA, 0,
                 FormatText(FmtJournalPage, JournalOpenParen,
                            ByteToText(q->page), JournalCloseParen));
-        PrintAt(3, 4, 11, 0, MsgJournalWordNumber);
-        PrintAt(19, 4, 7, 0,
+        PrintAt(3, 4, COLOUR_LIGHT_GREEN, 0, MsgJournalWordNumber);
+        PrintAt(19, 4, COLOUR_LIGHT_MAGENTA, 0,
                 FormatText(FmtJournalWord,
                            ByteToText(q->word_number[ProtectionWordIndex]),
                            JournalWordTabs));
-        PrintAt(3, 6, 11, 0, MsgJournalTypeAny);
+        PrintAt(3, 6, COLOUR_LIGHT_GREEN, 0, MsgJournalTypeAny);
         ClearTextArea(4, 8, 38, 8);
         DecodeJournalWord(hint, q->hint);
-        PrintAt(4, 8, 7, 0, hint);
-        strcpy(ProtectionTyped, InputTextLine(PromptJournalEnter, 9, 0, 20));
+        PrintAt(4, 8, COLOUR_LIGHT_MAGENTA, 0, hint);
+        strcpy(ProtectionTyped, InputTextLine(PromptJournalEnter, COLOUR_YELLOW, 0, 20));
         JournalAnswers[JA_ANSWERED] = 1;
     } while (ProtectionTries != MAX_WORD_TRIES &&
              !StringsEqualNoCase(ProtectionAnswer, ProtectionAnswer)); /* sic */

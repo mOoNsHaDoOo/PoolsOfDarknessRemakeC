@@ -110,7 +110,7 @@ void RedrawScreen(void)
         EventPictureShown = 1;
         break;
     case GM_OVERLAND:
-        if (LoadedPicId != OVERLAND_PICTURE && GameVars->full_frame == 1)
+        if (LoadedPicId != NEVER_LOADED_PICTURE && GameVars->full_frame == 1)
             RedrawView();
         break;
     case GM_EXPLORE:

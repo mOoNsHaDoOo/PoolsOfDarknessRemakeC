@@ -43,7 +43,7 @@ void EclProgram(void)
     switch ((uint8_t)EclEvalOperand(1)) {
     case PROGRAM_LOAD_GAME:
         LoadGameMenu(0);
-        if (LoadedPicId != OVERLAND_PICTURE && !GameVars->dungeon_area &&
+        if (LoadedPicId != NEVER_LOADED_PICTURE && !GameVars->dungeon_area &&
             GameVars->full_frame == 1 && !LeaveAdventure) {
             RedrawScreen();
             DrawOverlandParty();

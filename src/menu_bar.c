@@ -271,7 +271,7 @@ void AddMenuBarGadgets(int16_t count, char **words, char *prompt, int16_t all_ke
             length++;
         }
         if ((int8_t)show)
-            PrintAt(0, STATUS_ROW, COLOUR_NORMAL, 6, FmtString, text);
+            PrintAt(0, STATUS_ROW, COLOUR_NORMAL, BACKGROUND_LOW, FmtString, text);
         x = length * 4 + BAR_LEFT;
     }
     if (!(int8_t)show)

@@ -417,17 +417,19 @@ int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mou
         top = g->y;
         VirtualToPixel(g->x, top, &left, &top);
         if (g->flags & GADF_DISABLED)
-            colour = 0x6e;
+            colour = COLOUR_PAIR(COLOUR_DISABLED, BACKGROUND_LOW);
         else if (g->flags & 0x40)
-            colour = style ? 0x6a : 0x6f;
+            colour = style ? COLOUR_PAIR(COLOUR_NORMAL, BACKGROUND_LOW)
+                           : COLOUR_PAIR(COLOUR_WHITE, BACKGROUND_LOW);
         else
-            colour = style ? 0x68 : 0x6a;
+            colour = style ? COLOUR_PAIR(COLOUR_DARK_CYAN, BACKGROUND_LOW)
+                           : COLOUR_PAIR(COLOUR_NORMAL, BACKGROUND_LOW);
         if (style && ScreenHeight() >= 300)
             style = 2;
         PrintAtColour(left + 1, top, colour, g->text);
         if (!(g->flags & 0x41))
-            PrintAtColour(left + 1, top, (style ? 0x0a : 0x0f) + 0x60, FmtButtonKey,
-                          (int16_t)g->text[0]);
+            PrintAtColour(left + 1, top, (style ? COLOUR_NORMAL : COLOUR_WHITE) + (BACKGROUND_LOW << 4),
+                          FmtButtonKey, (int16_t)g->text[0]);
         return 0;
     }
 

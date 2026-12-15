@@ -343,7 +343,7 @@ extern struct Player *SpellTargets[];            /* $757EE [1..]: targets of the
 extern uint8_t FixingInCamp;                     /* $75B11 AskStopResting: the rest comes from "Fix" */
 extern uint16_t RestSteps;                       /* $75B14 rest steps since the last natural healing */
 extern char  LoadedPicFileName[];                /* $75B16 */
-extern uint8_t LoadedPicId;                      /* $75B40 picture shown on the overland map */
+extern uint8_t LoadedPicId;                      /* $75B40 id of the picture loaded by LoadPicFile (NO_PICTURE: none) */
 extern uint8_t SavedPicIndex;                    /* $75B41 */
 extern uint8_t  GameSaved;                       /* $75B42 the game has been saved (no change since) */
 extern uint8_t PartyGone;                        /* $75B43 the adventure must stop (party removed, game to load) */

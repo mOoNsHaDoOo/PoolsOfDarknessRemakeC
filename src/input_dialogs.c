@@ -256,7 +256,7 @@ int32_t PushMessageWindow(int16_t y, int16_t column)
         MessageWindowDepth++;
     WIN_Y = y;
     WIN_X = column << 2;
-    WIN_COLOURS = 0x0f;
+    WIN_COLOURS = COLOUR_WHITE;
     return (int32_t)MessageWindowDepth * sizeof(int16_t);
 }
 

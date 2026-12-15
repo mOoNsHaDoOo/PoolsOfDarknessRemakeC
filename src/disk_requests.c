@@ -99,7 +99,7 @@ void ShowDiskRequest(int16_t show, int16_t disk, char *format)
     ClearStatusLine();
     if ((uint8_t)show) {
         FormatTo(text, format, (int16_t)disk_number((int8_t)disk));
-        PrintAt(0, STATUS_ROW, COLOUR_NORMAL, 6, text);
+        PrintAt(0, STATUS_ROW, COLOUR_NORMAL, BACKGROUND_LOW, text);
     }
     UpdateScreen();
 }
