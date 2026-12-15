@@ -30,9 +30,9 @@ extern __far char MsgScrollsDropped2[];  /* $35FC6 */
 #define WORD_MAGE        0x28
 #define WORD_CLERIC      0x26
 
-/* items of the earlier games that this one handles differently */
-#define IT_SPECIAL_48    0x48
-#define IT_2D            0x2d
+/* items of the earlier games that this one handles differently: the
+ * gauntlets of POWER_STR_18_100 are put away, the boots of bonus
+ * BONUS_TOO_HIGH get BONUS_ALLOWED */
 #define BONUS_TOO_HIGH   6
 #define BONUS_ALLOWED    2
 
@@ -195,11 +195,11 @@ int8_t ReadImportCharacter(int16_t file)
         ShowMessageLine(MsgScrollsDropped2, COLOUR_WARNING, 0);
     if (!error) {
         for (it = LoadTarget->items; it != NULL; it = it->next) {
-            if (it->type == IT_SPECIAL_48 && it->spell_slot[3] == (EFFECT_PASSIVE | POWER_STR_18_100)) {
+            if (it->type == IT_GAUNTLETS && it->spell_slot[3] == (EFFECT_PASSIVE | POWER_STR_18_100)) {
                 fix_stats = 1;
                 it->readied = 0;
             }
-            if (it->type == IT_2D && it->bonus == BONUS_TOO_HIGH)
+            if (it->type == IT_BOOTS && it->bonus == BONUS_TOO_HIGH)
                 it->bonus = BONUS_ALLOWED;
         }
         if (fix_stats)

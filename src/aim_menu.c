@@ -36,8 +36,9 @@ int8_t IsBackstab(struct Player *attacker, struct Player *defender)
     if (weapon != NULL)
         type = weapon->type;
     if ((uint8_t)ClassLevel(attacker, CL_THIEF) != 0 &&
-        (weapon == NULL || type == 0x03 || type == 0x04 || type == 0x11 || type == 0x12 ||
-         type == 0x13 || type == 0x3f || type == 0x43))
+        (weapon == NULL || type == IT_CLUB || type == IT_DAGGER || type == IT_BROAD_SWORD ||
+         type == IT_LONG_SWORD || type == IT_SHORT_SWORD || type == IT_LONG_SWORD_DROW ||
+         type == 0x43))
         can_backstab = 1;
     if (can_backstab && defender->turn->attacks_received > 1 &&
         (uint8_t)CombatantDistance(attacker, defender) < 2 && SMALL_SIZE(defender) &&
@@ -61,18 +62,19 @@ void ShowMissileAttack(struct Player *attacker, struct Player *defender, struct 
     frames = 1;
     delay = 10;
     switch (missile->type) {
-    case 0x02: case 0x03: case 0x06:
+    case IT_HAND_AXE: case IT_CLUB: case IT_HAMMER:
         LoadMissileFrames(0x12);
         frames = 4;
         delay = 50;
         PlaySound(SOUND_MISS);
         break;
-    case 0x04: case 0x05: case 0x07: case IT_BOLTS: case IT_ARROWS: case 0x42: case IT_BOLTS2:
+    case IT_DAGGER: case IT_DART: case IT_JAVELIN: case IT_BOLTS: case IT_ARROWS:
+    case IT_DART_HORNETS_NEST: case IT_BOLTS_BLESSED:
         /* one picture turned toward the target */
         LoadMissileFrameForDir(dir, 15);
         PlaySound(SOUND_BOLT);
         break;
-    case IT_DART_A: case IT_DART_B: case 0x43:
+    case IT_SLING: case IT_STAFF_SLING: case 0x43:
         CopyMissileFrame(0x16, 0, 0, 0);
         CopyMissileFrame(0x16, 1, 1, 0);
         frames = 2;

@@ -221,8 +221,8 @@ void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from
     WaitMillis(100);
     if (ammo != NULL)
         ShowMissileAttack(attacker, defender, ammo);
-    if (attacker->readied[RD_WEAPON]->type == IT_DART_A ||       /* sic: no NULL check */
-        attacker->readied[RD_WEAPON]->type == IT_DART_B)
+    if (attacker->readied[RD_WEAPON]->type == IT_SLING ||       /* sic: no NULL check */
+        attacker->readied[RD_WEAPON]->type == IT_STAFF_SLING)
         ShowMissileAttack(attacker, defender, attacker->readied[RD_WEAPON]);
 
     *done = 1;

@@ -72,9 +72,11 @@ void ApplyWeaponStats(struct Player *pl)
     if ((ItemTypes[type].weapon_flags & WF_USES_ARROWS) && pl->readied[RD_ARROWS] != NULL)
         bonus += pl->readied[RD_ARROWS]->bonus;
     pl->damage_bonus[0] += bonus;
+    /* elves: +1 with the bows and the long and short swords (the range
+     * also takes the trident and the light crossbow) */
     if (pl->race == RACE_ELF &&
-        ((weapon->type > 0x14 && weapon->type < 0x1c) || weapon->type == 0x13 ||
-         weapon->type == 0x12))
+        ((weapon->type > IT_TWO_HANDED_SWORD && weapon->type < IT_SLING) ||
+         weapon->type == IT_SHORT_SWORD || weapon->type == IT_LONG_SWORD))
         bonus++;
     pl->thac0 += bonus;
     pl->damage_dice[0] = ItemTypes[type].dice_count;
@@ -229,8 +231,8 @@ void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_
                    (n == 1 && known > 4) ||
                    (n == 1 && it->type == IT_BUNDLE) ||
                    (n == 2 && !IsOdd(known)) ||
-                   (n == 3 && (it->type == 0x37 || it->type == IT_ARROWS || it->type == 5 ||
-                               it->type == 7 || it->type == IT_BOLTS) &&
+                   (n == 3 && (it->type == 0x37 || it->type == IT_ARROWS || it->type == IT_DART ||
+                               it->type == IT_JAVELIN || it->type == IT_BOLTS) &&
                     it->name_word[2] != 0x5d)) {
             StrCat(it->name, MsgPluralSpace);
             plural = 1;

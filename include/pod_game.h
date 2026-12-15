@@ -172,14 +172,40 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 /* index of Player.spells_per_level: class * 9 + level - 1 */
 #define SLOTS(cls, lvl)      ((cls) * 9 + (lvl) - 1)
 
-/* Item.type */
-#define IT_BOLTS             0x0c
+/* Item.type: index of ItemTypes (ITEMS.DAT) */
+/* weapons */
+#define IT_HAND_AXE          0x02
+#define IT_CLUB              0x03
+#define IT_DAGGER            0x04
+#define IT_DART              0x05
+#define IT_HAMMER            0x06
+#define IT_JAVELIN           0x07
+#define IT_BOLTS             0x0c   /* crossbow bolts */
+#define IT_BROAD_SWORD       0x11
+#define IT_LONG_SWORD        0x12
+#define IT_SHORT_SWORD       0x13
+#define IT_TWO_HANDED_SWORD  0x14   /* then the trident, the bows and the
+                                     * light crossbow, up to IT_SLING */
+#define IT_SLING             0x1c
+#define IT_STAFF_SLING       0x1d
 #define IT_ARROWS            0x1e   /* sold by the score */
+#define IT_LONG_SWORD_DROW   0x3f
+#define IT_DART_HORNETS_NEST 0x42   /* a magic dart with a type of its own */
+#define IT_BOLTS_BLESSED     0x4a   /* also the item type that slays the creatures
+                                     * with effect $52 */
+#define IT_LONG_SWORD_VORPAL 0x69
+/* $37 and $43 (thrown and missile weapons in ItemTypes) are left as
+ * numbers: no item of ITEM.DAT or of the monster file has them */
+/* worn items */
+#define IT_BOOTS             0x2d
+#define IT_CLOAK_DISPLACEMENT 0x3a
+#define IT_GAUNTLETS         0x48   /* ItemType.slot 3 */
+/* carried items */
 #define IT_SCROLL_MAGE       0x27   /* scroll of magic-user spells */
 #define IT_SCROLL_CLERIC     0x28   /* scroll of cleric spells */
+#define IT_MISC_ITEM         0x2f   /* any other carried item: potions, necklaces,
+                                     * periapts, stones, the gems and jewels kept */
 #define IT_BUNDLE            'I'    /* a bundle holding other items (contents) */
-#define IT_BOLTS2            0x4a   /* also the item type that slays the creatures
-                                     * with effect $52 */
 #define NO_ITEM              0xff   /* an unused item record */
 
 /* Item.ident_flags: bits 0..2 set while name words 3..1 are still hidden
@@ -228,10 +254,6 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 #define DIR_WEST             6
 #define DIR_NORTHWEST        7
 #define DIR_NONE             8      /* no step: the square itself */
-
-/* item types shown flying even when not ammunition (ShowMissileAttack) */
-#define IT_DART_A            0x1c
-#define IT_DART_B            0x1d
 
 /* Item.spell_slot[3]: the power, without EFFECT_PASSIVE */
 #define EFFECT_MASK          0x7f
