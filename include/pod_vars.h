@@ -86,7 +86,7 @@ extern EffectHandler EffectHandlers[];   /* $77700 */
 /* a global used by the original as a loop counter */
 extern int8_t LoopCounter;                /* $757A2 */
 
-/* object pools (struct MemPool, set up by InitObjectPools) */
+/* object pools (struct MemPool, set up by the Init...Pool functions of spell_burst.c) */
 extern struct MemPool PlayerPool;       /* $772D2 the Player records */
 extern struct MemPool ItemPool;         /* $76AE0 the Item records (also TextListPool) */
 extern struct MemPool EclStackPool;     /* $7743E the GOSUB return stack nodes */

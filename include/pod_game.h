@@ -237,7 +237,7 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 #define EFFECT_MASK          0x7f
 
 /* effect types besides the EF_* of pod_structs.h (no names in
- * EffectNames; handlers: InitEffectHandlers, EffectHandlers $77700) */
+ * EffectNames; handlers: InstallEffectHandlers, EffectHandlers $77700) */
 #define EF_GNOME_TO_HIT      0x07   /* +1 to hit creatures with creature_flags2 bit 2 */
 #define EF_HALF_ELF_TRAIT    0x12   /* permanent effects given at creation */
 #define EF_POISON_DAMAGE     0x16   /* the effect removed with the poison */

@@ -269,7 +269,7 @@ typedef int8_t (*FileCallback)(int16_t file, char *path);
 extern struct PictureSlot *CombatTilesetPic;    /* $75CF4 tiles of the terrain */
 extern struct PictureSlot *CombatIconPic;       /* $77942 icons of the combatants, then the missiles */
 
-/* a scrolling list of entries (ListBoxRun) */
+/* a scrolling list of entries (list_box.c) */
 struct ListBox {
     int16_t  top;                       /* +$00 first row, in quarters of a row */
     int16_t  left;                      /* +$02 first column, in quarters */
