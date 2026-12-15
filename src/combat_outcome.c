@@ -26,8 +26,6 @@ extern __far char FmtExperience[];      /* $3E446 "%s%ld" */
 
 /* Player.status values used here (names: DATA $7325E) */
 
-#define IT_NO_LOOT        0x69          /* Item.type of the items monsters keep */
-
 #define ABILITY(pl, ab)   ((pl)->ability[ab].current)
 
 /* the combatants of the party come first in the list; the first one
@@ -144,7 +142,8 @@ void CollectMonsterLoot(int32_t *experience)
         for (type = 0; type < COIN_KINDS; type++)
             PooledMoney[type] += PLAYER_COINS(pl)[type];
         total += pl->monster_xp;
-        if (GameVars->no_monster_loot == 1 || it == NULL || it->type == IT_NO_LOOT)
+        /* nothing either from a monster whose first item is a vorpal sword */
+        if (GameVars->no_monster_loot == 1 || it == NULL || it->type == IT_LONG_SWORD_VORPAL)
             continue;
         /* the monster's items go in front of the treasure */
         old_treasure = TreasureItems;

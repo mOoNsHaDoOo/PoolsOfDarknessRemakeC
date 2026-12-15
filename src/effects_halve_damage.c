@@ -39,12 +39,13 @@ void EffectHalveDamageBelowPlus4(struct Player *pl, struct Effect *ef, int16_t r
 
 /*
  * EffectSlainByItemType4A   [$25990]
- * A hit by an item of type $4A kills the creature at once.
+ * A hit by an item of type $4A (IT_BOLTS_BLESSED) kills the creature at
+ * once.
  */
 void EffectSlainByItemType4A(struct Player *pl, struct Effect *ef, int16_t removing)
 {
     struct Item *weapon = CurrentWeaponItem(CurrentPlayer);
 
-    if (weapon != NULL && weapon->type == IT_BOLTS2)
+    if (weapon != NULL && weapon->type == IT_BOLTS_BLESSED)
         KnockOut(pl, STATUS_DEAD, MsgIsSlain);
 }

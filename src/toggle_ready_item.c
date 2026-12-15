@@ -124,7 +124,7 @@ void ToggleReadyItem(struct Item *item)
         why = READY_SLOT_USED;
         slot = RD_ARROWS;
     }
-    if ((item->type == IT_BOLTS || item->type == IT_BOLTS2) && pl->readied[RD_BOLTS] != NULL) {
+    if ((item->type == IT_BOLTS || item->type == IT_BOLTS_BLESSED) && pl->readied[RD_BOLTS] != NULL) {
         why = READY_SLOT_USED;
         slot = RD_BOLTS;
     }

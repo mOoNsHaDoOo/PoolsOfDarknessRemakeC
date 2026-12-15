@@ -30,9 +30,6 @@ extern __far char MsgFullyHealed[];      /* $2A830 */
 extern __far char MsgPartiallyHealed[];  /* $2A840 */
 
 
-#define IT_SPECIAL_BRACERS 0x3a      /* keep their protection with magic armour */
-
-
 #define VIEW_CELLS       0x12        /* last third-of-cell column/row of the view */
 
 /*
@@ -135,7 +132,7 @@ void RecalcStats(struct Player *pl)
         }
         if (it->type == IT_ARROWS)
             pl->readied[RD_ARROWS] = it;
-        if (it->type == IT_BOLTS || it->type == IT_BOLTS2)
+        if (it->type == IT_BOLTS || it->type == IT_BOLTS_BLESSED)
             pl->readied[RD_BOLTS] = it;
         pl->hands_used += ItemTypes[it->type].hands;
     }
@@ -169,12 +166,15 @@ void RecalcStats(struct Player *pl)
             ApplyItemProtection(pl, it, ac.part, &ac.magic_armor);
         }
     }
+    /* with a magic armour the rings do not protect, and the item of
+     * ItemType.slot RD_BRACERS (the cloaks in ITEMS.DAT) only when it is
+     * a cloak of displacement */
     if (ac.magic_armor) {
         if (ac.part[ACP_RING] > 0)
             ac.part[ACP_RING] = 0;
         if (ac.part[ACP_BRACERS] > 0 &&
             (pl->readied[RD_BRACERS] == NULL ||
-             pl->readied[RD_BRACERS]->type != IT_SPECIAL_BRACERS))
+             pl->readied[RD_BRACERS]->type != IT_CLOAK_DISPLACEMENT))
             ac.part[ACP_BRACERS] = 0;
     }
     pl->movement = (uint8_t)ComputeMovement(pl) / 2;
