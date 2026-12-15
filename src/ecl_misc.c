@@ -24,7 +24,7 @@ extern __far char MsgPointsOfDamage[];  /* $21989 */
 /*
  * EclHorizontalChoice   [$2121e]
  * A menu of the scripts on one line: its entries are the hotkeys marked
- * in text.  A "press to continue" text only waits for a key.  Keys that
+ * in text.  A text that only asks to go on waits for a key.  Keys that
  * cycle the party member are handled here (in a dungeon), Esc ends the
  * menu (answer 0) only when allow_esc is set.
  */
@@ -65,7 +65,7 @@ int8_t EclHorizontalChoice(char *title, char *text, int16_t allow_esc, int16_t f
 
 /*
  * EclListMenu   [$21312]
- * A vertical menu of the scripts: a ListMenu with the "Select" title.
+ * A vertical menu of the scripts: a ListMenu with the select title.
  * The hotkeys of text are parsed on a copy that is never used (the
  * original does the same).
  */

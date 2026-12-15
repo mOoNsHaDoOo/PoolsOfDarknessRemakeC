@@ -13,8 +13,8 @@
 #include "pod_keys.h"
 #include "pod_game.h"
 
-extern char *MsgNotHere;                /* "... not here" */
-extern char *ExploreMenuText;           /* menu: Move Area Cast View Encamp Search Look */
+extern char *MsgNotHere;                /* message: the thing asked for is not in this place */
+extern char *ExploreMenuText;           /* the seven entries of the explore menu */
 #define OVERLAND_LAST_X 37
 #define OVERLAND_LAST_Y 14
 #define SKIP_STEP       0xff            /* GameVars.skip_next_step */
@@ -124,7 +124,7 @@ static void turn_party(uint8_t eighths)
     ShowPositionLine();
 }
 
-/* the overland map: only "Encamp"; with Esc the keypad sets the
+/* the overland map: only the camp entry; with Esc the keypad sets the
  * direction of the next step */
 static uint8_t overland_menu(uint8_t *highlight, uint8_t choice)
 {

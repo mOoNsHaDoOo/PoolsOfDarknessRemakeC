@@ -1,6 +1,6 @@
 /* add_character_menu.c - module m280e0 ($280E0-$283DE) of the original program.
  *
- * "Add Character" of the party menu: the saved characters (of Pools of
+ * The add entry of the party menu: the saved characters (of Pools of
  * Darkness or imported from Secret of the Silver Blades) are listed, the
  * ones already in the party marked with "*", and the chosen one joins.
  *
@@ -12,8 +12,8 @@
 #include "pod_keys.h"
 #include "pod_game.h"
 
-extern char *AskSourceText;  /* $73366 "add from where?" */
-extern char *AddTitleText;  /* $7336A "add a character:" */
+extern char *AskSourceText;  /* $73366 question: where the character comes from */
+extern char *AddTitleText;  /* $7336A title of the list of characters to add */
 extern char *AddMenuText;  /* $73522 its entries */
 
 extern __far char FmtInParty[];         /* $283BA "* %s" */
@@ -42,7 +42,7 @@ int8_t IsNameInParty(char *name)
 
 /*
  * AddCharacterMenu   [$28112]
- * Characters are added until "Exit", six player characters or a full
+ * Characters are added until exit, six player characters or a full
  * party.  NPCs may join while the party has fewer than 8; no more than 3
  * rangers.
  * The count of player characters is set only when one is chosen: the

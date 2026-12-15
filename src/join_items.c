@@ -1,6 +1,6 @@
 /* join_items.c - module m32616 ($32616-$32A52) of the original program.
  *
- * "Join" in the item screen.  Scrolls are put together in a bundle (item
+ * The join entry of the item screen.  Scrolls are put together in a bundle (item
  * type 'I'): the bundle is an item whose contents chain holds copies of
  * its scrolls (up to 10; quantity, weight and the second name word give
  * their number, the value is the sum).  Other items join the identical

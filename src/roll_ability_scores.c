@@ -4,7 +4,7 @@
  * the first data of the chosen class, and the callbacks of the race,
  * alignment, sex and class gadgets of the creation screen (the classes
  * a race may take, the alignments a class may have).
- * The module starts with the end of the "Exit" text of the roll buttons
+ * The module starts with the end of the exit text of the roll buttons
  * ($1E7AE) and has two small texts at $1EB3A, taken for code by the
  * disassembler: those stay in assembler.
  *
@@ -276,7 +276,7 @@ void InitNewCharacterClass(void)
 
 /*
  * IconEditorCancel   [$1efec]
- * "Exit" of the creation screen.
+ * The exit button of the creation screen.
  */
 void IconEditorCancel(void)
 {

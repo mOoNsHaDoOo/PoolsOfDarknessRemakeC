@@ -135,8 +135,8 @@ void MusicTick(int32_t now)
  * AskForDisk   [$4f5ee]
  * Message about the disks, through DiskPromptHook when set:
  *  DISK_PROMPT_RESTORE: clears the message, back to the drawing buffer used;
- *  DISK_PROMPT_INSERT: "Insert Disk X" ('S' the save disk, ' ' any disk), or,
- *    with disk 0, "'file' not found";
+ *  DISK_PROMPT_INSERT: asks for disk X ('S' the save disk, ' ' any disk), or,
+ *    with disk 0, says that the named file is missing;
  *  DISK_PROMPT_ERROR: read error (disk 0) or write error.
  */
 void AskForDisk(int16_t kind, int16_t disk, char *file)

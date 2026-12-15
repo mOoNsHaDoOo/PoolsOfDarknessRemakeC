@@ -62,8 +62,8 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 /* Player.creature_flags2 */
 #define CREATURE2_PERSON     0x02   /* can be charmed or held as a person */
 #define CREATURE2_NO_DEATH   0x08   /* death magic (DMG_DEATH) does nothing to it:
-                                     * not slain, not destroyed, no "dying" or
-                                     * "killed" line */
+                                     * not slain, not destroyed, no message of
+                                     * a dying or killed creature */
 #define CREATURE2_NO_POISON  0x10   /* not hurt by poison (DMG_POISON, Cloudkill) */
 
 /* index of Player.saving_throw */
@@ -420,7 +420,7 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 
 /* GameVars->flags */
 #define FLAG_SEARCH          0x01   /* search mode */
-#define FLAG_LOOKING         0x02   /* "look": one step of searching */
+#define FLAG_LOOKING         0x02   /* the look command: one step of searching */
 
 /* GameVars->game_speed: 0 (fastest) .. MAX_GAME_SPEED; the entries of
  * GameSpeedMenuText */

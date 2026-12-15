@@ -1,7 +1,7 @@
 /* party_spell_effects.c - module m10eb0 ($10EB0-$1120A) of the original
  * program.
  *
- * The "Spells" entry of the camp: a scrollable list with every party member
+ * The spells entry of the camp: a scrollable list with every party member
  * and the spell effects on him (blessed, hasted, invisible, ...).
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */

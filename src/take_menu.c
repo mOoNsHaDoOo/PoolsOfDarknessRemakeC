@@ -1,6 +1,6 @@
 /* take_menu.c - module m3e44c ($3E44C-$3E76E) of the original program.
  *
- * "Take" in the treasure and vault menus: money (TakeMoney) or the items
+ * The take entry of the treasure and vault menus: money (TakeMoney) or the items
  * of the treasure, picked one at a time from a list.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
@@ -10,12 +10,12 @@
 #include "pod_keys.h"
 #include "pod_game.h"
 
-extern char *TakeExitMenu;              /* menu "Take Exit" */
-extern __far char TakeTitle[];          /* $3E734 "Take:" */
+extern char *TakeExitMenu;              /* menu: take and exit */
+extern __far char TakeTitle[];          /* $3E734 title of the take menu */
 extern __far char TakeMoneyItemsMenu[]; /* $3E73A */
-extern __far char TakeTitle2[];         /* $3E74B "Take:" */
+extern __far char TakeTitle2[];         /* $3E74B title of the take menu */
 extern __far char TakeMoneyMenu[];      /* $3E751 */
-extern __far char TakeTitle3[];         /* $3E75C "Take:" */
+extern __far char TakeTitle3[];         /* $3E75C title of the take menu */
 extern __far char TakeItemsMenuText[];  /* $3E762 */
 
 enum { TAKE_MONEY, TAKE_ITEMS, TAKE_EXIT };
@@ -43,7 +43,7 @@ void TakeItemsMenu(uint8_t *answer, struct Item **selected, struct Item **cursor
 
 /*
  * PickUpItems   [$3e4d4]
- * The current character takes items until "Exit" or nothing is left; an
+ * The current character takes items until exit or nothing is left; an
  * item taken from the vault frees its places there.
  */
 void PickUpItems(void)
@@ -102,7 +102,7 @@ static void cycle_member(uint8_t key)
 /*
  * TakeMenu   [$3e5d0]
  * *money and *items: what the treasure has (updated here).  With only
- * one of them it is taken at once; otherwise a menu until "Exit" or no
+ * one of them it is taken at once; otherwise a menu until exit or no
  * items are left.
  */
 void TakeMenu(uint8_t *money, uint8_t *items)
@@ -132,7 +132,7 @@ void TakeMenu(uint8_t *money, uint8_t *items)
         } else {
             MenuInitEntries(1);
             choice = WaitContinue(TakeTitle3, TakeItemsMenuText, 1, 1);
-            choice++;                       /* "Items" is entry 1 */
+            choice++;                       /* the items entry is entry 1 */
         }
         if (SpecialChoiceFlag) {
             if (choice == KEY_ESC)

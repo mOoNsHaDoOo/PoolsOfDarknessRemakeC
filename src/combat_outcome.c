@@ -14,12 +14,12 @@
 extern uint8_t  PartySurvived;          /* $77A0B */
 extern uint8_t  CombatEndEffects[15];   /* effects that end with the combat */
 extern uint8_t  MembersDown;            /* members that did not stand to the end */
-extern char  *MsgPartyFled;             /* "the party has fled." */
-extern char  *MsgLostTheFight;          /* "you have lost the fight." */
-extern char  *MsgFoundTreasure;         /* "the party has found treasure" */
-extern char  *MsgNoTreasure;            /* "the party has found no treasure" */
-extern char  *MsgEachReceives;          /* "each character receives " */
-extern char  *MsgExperiencePts;         /* "experience points." */
+extern char  *MsgPartyFled;             /* message: the party ran away from the combat */
+extern char  *MsgLostTheFight;          /* message: the party was defeated */
+extern char  *MsgFoundTreasure;         /* message: there is treasure after the combat */
+extern char  *MsgNoTreasure;            /* message: there is no treasure after the combat */
+extern char  *MsgEachReceives;          /* start of the experience share (ends with a space) */
+extern char  *MsgExperiencePts;         /* end of the experience share */
 extern __far char MsgPartyHasWon[];     /* $3E430 */
 extern __far char FmtResultLong[];      /* $3E443 "%l" */
 extern __far char FmtExperience[];      /* $3E446 "%s%ld" */

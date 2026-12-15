@@ -1,6 +1,6 @@
 /* combat_terrain.h - module m14846 ($14846-$1585A): the combat map (built
  * from the dungeon walls around the party or generated for the
- * wilderness) and "Quick" in the combat menu.
+ * wilderness) and the quick entry of the combat menu.
  * Hand-written interface of src/combat_terrain.c. */
 #ifndef POD_COMBAT_TERRAIN_H
 #define POD_COMBAT_TERRAIN_H

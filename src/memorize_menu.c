@@ -1,6 +1,6 @@
 /* memorize_menu.c - module m107a4 ($107A4-$10B10) of the original program.
  *
- * The "Memorize" entry of the camp magic menu: the player picks spells from
+ * The memorize entry of the camp magic menu: the player picks spells from
  * the spell book of the current character; the selected spells are learned
  * while resting (see memorize_spells.c for the time it takes).
  * Hand-written from the original machine code; checked by tools/difftest.py.

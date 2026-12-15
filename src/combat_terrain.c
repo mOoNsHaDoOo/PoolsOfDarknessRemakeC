@@ -6,7 +6,7 @@
  * block of tiles (floor, walls, corners, doors).  In the wilderness it
  * is generated: a river or a road across, trees and rocks, scattered
  * ground tiles, more or less of each by the kind of terrain.
- * Also "Quick" of the combat menu (automatic control).
+ * Also the quick entry of the combat menu (automatic control).
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */

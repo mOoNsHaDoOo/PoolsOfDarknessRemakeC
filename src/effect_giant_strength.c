@@ -7,7 +7,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern char *TextGains;  /* $73282 points to the word "gains " */
+extern char *TextGains;  /* $73282 points to the verb of the strength gain (ends with a space) */
 extern __far char FmtGainsStrength[];   /* $26464 "%s%s" */
 
 /*

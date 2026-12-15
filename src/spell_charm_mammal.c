@@ -11,8 +11,8 @@
 extern __far char NoMsgConeOfCold[];    /* $42D30 "" */
 extern __far char NoMsgFeeblemind[];    /* $42DEE "" */
 extern __far char NoMsgScrollProtection[]; /* $42E0E "" */
-extern __far char FmtMammalIsEffect[];  /* $42ED8 "is %s" */
-extern __far char FmtMammalIsNotEffect[];/* $42EDE "is not %s" */
+extern __far char FmtMammalIsEffect[];  /* $42ED8 verb and %s: the name of the effect */
+extern __far char FmtMammalIsNotEffect[];/* $42EDE negated verb and %s: the name of the effect */
 
 /*
  * SpellConeOfCold   [$42c7c]

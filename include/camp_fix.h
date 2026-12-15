@@ -1,5 +1,5 @@
 /* camp_fix.h - module m11722 ($11722-$12372): the alternative camp menu and
- * the "Fix" command (heal the party with the healing spells it knows).
+ * the fix command (heal the party with the healing spells it knows).
  * Hand-written interface of src/camp_fix.c. */
 #ifndef POD_CAMP_FIX_H
 #define POD_CAMP_FIX_H

@@ -33,7 +33,7 @@ extern __far char MenuExitFromGame[];           /* $27C30 */
 /*
  * PartyMenuGadgets   [$278cc]
  * Builds the menu, waits for a button (or a key, PartyMenuKeyHandler)
- * and returns its number; clicking the party list again means "View".
+ * and returns its number; clicking the party list again means view.
  */
 int16_t PartyMenuGadgets(void)
 {

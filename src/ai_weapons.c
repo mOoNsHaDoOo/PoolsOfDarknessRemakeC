@@ -395,7 +395,7 @@ void AttackDamage(struct Player *attacker, struct Player *defender, int16_t atta
  * Messages of an attack: who attacks whom, how (kind: ATTACK_*), the hit
  * and its damage (shown_damage) or the miss; applies `damage' to the
  * defender (UpdateDyingStatus), which also loses the spell it was
- * preparing; then "goes down", dying or killed.
+ * preparing; then the message that it falls, is dying or is killed.
  */
 void DealDamage(struct Player *attacker, struct Player *defender, int16_t kind, int16_t damage,
                 int16_t shown_damage, int16_t hit)

@@ -1,5 +1,5 @@
 /* remove_item_spell.h - module m445EA ($445EA-$4482C): items that hold spells,
- * removing a spell from a scroll, the "casts a spell" message.
+ * removing a spell from a scroll, the message of a spell being cast.
  * Hand-written interface of src/remove_item_spell.c. */
 #ifndef POD_REMOVE_ITEM_SPELL_H
 #define POD_REMOVE_ITEM_SPELL_H

@@ -6,7 +6,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern __far char FmtDiseaseIsEffect[]; /* $4154C "is %s" */
+extern __far char FmtDiseaseIsEffect[]; /* $4154C verb and %s: the name of the effect */
 
 /*
  * SpellCauseDisease   [$414f0]

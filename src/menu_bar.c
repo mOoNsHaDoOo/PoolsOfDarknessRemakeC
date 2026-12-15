@@ -3,7 +3,7 @@
  * The menu bar at the bottom of the screen: a prompt and a row of words,
  * one gadget per word (the capital letter of a word is its hot key), the
  * key filters of the bar, the party list gadget (clicking a member makes
- * him the current one), the "Press Return" waits and the lists of text
+ * him the current one), the waits for Return and the lists of text
  * lines used by the list menus.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
@@ -55,7 +55,7 @@ void WaitPressReturn(void)
 
 /*
  * PressReturnMenu   [$383a4]
- * The "Press Return" prompt as a menu.  The original also pushes
+ * The prompt to press Return, as a menu.  The original also pushes
  * &SpecialChoiceFlag as a third argument, which WaitMenuChoice ignores.
  */
 void PressReturnMenu(int16_t key)

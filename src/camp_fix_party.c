@@ -1,7 +1,7 @@
 /* camp_fix_party.c - module m12372 ($12372-$12792) of the original program.
  *
  * The camp menu (view, magic, rest, alter, fix, load, save, exit) and its
- * "Fix" command: the healers of the party memorize their cure spells as
+ * fix command: the healers of the party memorize their cure spells as
  * often as needed to heal every wound, then the spells that cure the other
  * ailments (drained levels, blindness, poison, petrification, death).
  * Each of the two steps takes time and the player may stop it.
@@ -57,7 +57,7 @@ struct FixCounters {
 
 #define REST_TIME_SIZE  sizeof(struct RestTime)
 
-/* asks whether to stop the rest the "Fix" needs; non zero: stopped */
+/* asks whether to stop the rest the fix command needs; non zero: stopped */
 static int8_t fix_rest(void)
 {
     int8_t stopped;
@@ -70,7 +70,7 @@ static int8_t fix_rest(void)
 
 /*
  * CampFixParty   [$12372]
- * "Fix": first the hit points (the time the cure spells need, shortened
+ * Fix: first the hit points (the time the cure spells need, shortened
  * if they heal more than lost), then the other ailments.  *stopped is set
  * when the player interrupts the rest (or an encounter does).  Nothing
  * happens where magic does not work or when nobody is wounded.
@@ -131,9 +131,9 @@ void CampFixParty(uint8_t *stopped)
 
 /*
  * CampMenu   [$12566]
- * The camp: until the party rested (*done set by the rest), "Exit" or
- * Esc.  "Rest" and "Fix" are hidden when resting here is sure to be
- * interrupted every turn.  "Load" leaves at once (asking first when the
+ * The camp: until the party rested (*done set by the rest), exit or
+ * Esc.  The rest and fix entries are hidden when resting here is sure to be
+ * interrupted every turn.  The load entry leaves at once (asking first when the
  * game was not saved).
  */
 void CampMenu(uint8_t *done)

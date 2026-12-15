@@ -1,6 +1,6 @@
 /* haste_effect.c - module m24b36 ($24B36-$24BE8) of the original program.
  *
- * Effect handlers (see snakes_effect.c): the curse of "accursed", blink,
+ * Effect handlers (see snakes_effect.c): the accursed effect, blink,
  * haste.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.

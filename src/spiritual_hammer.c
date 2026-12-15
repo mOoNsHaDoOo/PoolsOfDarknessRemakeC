@@ -12,7 +12,7 @@
 
 extern __far char MsgGainsAnItem[];     /* $245E2 */
 
-/* the hammer: an IT_HAMMER whose last name word is "spiritual" */
+/* the hammer: an IT_HAMMER whose last name word is the spiritual one */
 #define NAME_HAMMER        6
 #define NAME_SPIRITUAL     0x79
 #define HAMMER_BONUS       1

@@ -1,10 +1,10 @@
 /* modify_character.c - module m3b04e ($3B04E-$3B3B8) of the original program.
  *
- * The "Modify" command of the character sheet: a freshly made character
+ * The modify command of the character sheet: a freshly made character
  * (or one with the starting experience of the game) can have his ability
  * scores, name and maximum hit points changed.  Each field has its own
  * editor (ModifyStrength ... EditCharacterName); the hit point editor is
- * here.  The old values are saved first, so that "Exit" can undo.
+ * here.  The old values are saved first, so that exit can undo.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
@@ -14,7 +14,7 @@
 #include "pod_game.h"
 
 /* DATA hunk objects (asm/data*.asm) */
-extern char *MsgCannotBeModified;       /* text: "... can't be modified" */
+extern char *MsgCannotBeModified;       /* message: the character cannot be changed any more */
 /* code hunk texts */
 extern __far char ModifyCheatWord[];    /* $3B382 program argument that allows any change */
 extern __far char FmtCannotModify[];    /* $3B38A "%s%s" */
@@ -30,9 +30,9 @@ enum { MOD_NEXT, MOD_PREVIOUS, MOD_ADD, MOD_SUB, MOD_KEEP, MOD_EXIT };
 
 /*
  * ModifyHitPoints   [$3b04e]
- * The hit point field: "Add"/"Sub" (or the keypad) change the maximum by
+ * The hit point field: add/subtract (or the keypad) change the maximum by
  * one, within the limits the classes and levels allow; the character is
- * fully healed to it.  "Next"/"Previous" move to the strength field or
+ * fully healed to it.  Next/previous move to the strength field or
  * back to the name (the line before it when the name cannot be edited).
  */
 void ModifyHitPoints(int16_t choice)
@@ -81,7 +81,7 @@ void ModifyHitPoints(int16_t choice)
  * modified (the original also accepts a program argument equal to a cheat
  * word, but compares the pointer with the address of its own text, so
  * that never happens).  Saves the old values, then runs the editor of the
- * selected field until ModifyDone is set (by "Keep" or "Exit").
+ * selected field until ModifyDone is set (by keep or exit).
  */
 void ModifyCharacter(void)
 {

@@ -2,8 +2,8 @@
  *
  * The level at which the current character casts a spell, the redrawing
  * of the whole screen for the current game mode, and the position line
- * under the picture: coordinates, facing, time of day, "camping" or
- * "search".
+ * under the picture: coordinates, facing, time of day, the camp or
+ * search mark.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
@@ -12,7 +12,7 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern struct DirectionName DirectionNames[8];  /* $71BFA "N", "NE", ... */
+extern struct DirectionName DirectionNames[8];  /* $71BFA abbreviations of the eight directions */
 
 extern __far char MsgPicCamp[];          /* $2AD26 file of the camp picture */
 extern __far char MsgPicAfterCombat[];   /* $2AD2A file of the treasure picture */
@@ -132,8 +132,8 @@ void RedrawScreen(void)
 
 /*
  * ShowPositionLine   [$2ad2e]
- * "x,y facing hh:mm" (without x,y where the area hides them), followed
- * by "camping" in camp or "search" in search mode; not on the overland
+ * Coordinates, facing and time (no coordinates where the area hides them),
+ * then the camp mark (in camp) or the search mark; not on the overland
  * map.
  */
 void ShowPositionLine(void)

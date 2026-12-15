@@ -1,6 +1,6 @@
 /* combat_move.c - module m142c4 ($142C4-$146A4) of the original program.
  *
- * "Move" in the combat menu: the member walks one square at a time with
+ * The move entry of the combat menu: the member walks one square at a time with
  * the keypad; walking into an enemy attacks him, walking off the map
  * flees.  Esc puts him back where he started, with his movement points.
  *

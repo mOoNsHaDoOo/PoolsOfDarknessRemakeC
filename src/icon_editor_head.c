@@ -3,7 +3,7 @@
  * The weak monsters around a fighter (for sweep attacks), the default
  * combat icon of a new character, and the first page of the icon editor:
  * the 14 heads drawn in a grid, the player clicks one (a double click
- * accepts it), "Done" keeps it and "Exit" restores the old head.
+ * accepts it), done keeps it and exit restores the old head.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
@@ -143,7 +143,7 @@ void DrawIconPreview(int16_t col_w, int16_t row_w)
 
 /*
  * IconHeadDoneClick   [$1c884]
- * "Done" of the head page: nothing to do, the head is already set.
+ * The done button of the head page: nothing to do, the head is already set.
  */
 void IconHeadDoneClick(void)
 {
@@ -151,7 +151,7 @@ void IconHeadDoneClick(void)
 
 /*
  * CancelIconHeadPick   [$1c886]
- * "Exit" of the head page: the old head comes back.
+ * The exit button of the head page: the old head comes back.
  */
 void CancelIconHeadPick(void)
 {
