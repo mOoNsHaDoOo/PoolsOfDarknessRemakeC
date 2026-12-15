@@ -165,7 +165,7 @@ int8_t ConfirmAttack(struct Player *attacker, struct Player *target)
 /*
  * AimMenu   [$1a252]
  * The menu while aiming from `aimer' at the square x, y (target: the
- * combatant there, or NULL).  Shows the range when attacking.  "Target"
+ * combatant there, or NULL).  Shows the range when attacking.  The target entry
  * is offered only within range when can_target: attacking, at someone
  * else with a melee weapon or with ammunition (and no enemy next to the
  * aimer, unless thrown); otherwise (spells) at a combatant when

@@ -16,7 +16,7 @@ extern struct Player *ChoiceStartPlayer; /* $779C2 current member when the menu 
 extern __far char FmtChoicePrompt[];     /* $2B0A8 "%s%s" */
 extern __far char MsgChoicePromptEnd[];  /* $2B0AD */
 
-#define CHOICE_NONE      1              /* the menu entry "none" (with allow_none) */
+#define CHOICE_NONE      1              /* the menu entry for nobody (with allow_none) */
 
 /*
  * CenterViewOnCursor   [$2aef2]
@@ -34,7 +34,7 @@ void CenterViewOnCursor(void)
  * ChooseCharacter   [$2af22]
  * Lets the player pick a party member, starting from *chosen; the menu
  * title is the prompt.  Return or the menu entry choose; with allow_none
- * Esc or the "none" entry leave NULL in *chosen.  mode is kept in
+ * Esc or the entry for nobody leave NULL in *chosen.  mode is kept in
  * PlayerChoiceMode while the menu runs.
  */
 void ChooseCharacter(char *prompt, int16_t allow_none, int16_t mode, struct Player **chosen)

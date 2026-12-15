@@ -2,7 +2,7 @@
  *
  * ECL interpreter (docs/ECL.md): the commands EXIT, GOTO, GOSUB, COMPARE,
  * the arithmetic (ADD, SUBTRACT, DIVIDE, MULTIPLY), RANDOM, SAVE, LOAD
- * CHARACTER, SETUP MONSTER and LOAD MONSTER; also the "load a saved game"
+ * CHARACTER, SETUP MONSTER and LOAD MONSTER; also the load saved game
  * request flag.
  *
  * Every command handler starts with EclReadOperands(n): operand i (1..n)

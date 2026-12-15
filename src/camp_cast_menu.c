@@ -1,6 +1,6 @@
 /* camp_cast_menu.c - module m104ee ($104EE-$105AC) of the original program.
  *
- * The "Cast" entry of the camp magic menu.
+ * The cast entry of the camp magic menu.
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"

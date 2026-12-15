@@ -108,7 +108,7 @@ void CyclePartyMember(int16_t key)
 
 /*
  * ChooseSpell   [$33b64]
- * Shows a spell list (BuildSpellList) with the title "Spells ..." and
+ * Shows a spell list (BuildSpellList) with the spell list title and
  * lets the player choose; 0 when the list is empty or nothing was chosen.
  * *cursor is the position in the list, -1 the first time: the frame is
  * drawn then, or always with mode 1 (but never with mode 2).

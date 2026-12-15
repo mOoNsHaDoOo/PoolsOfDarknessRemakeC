@@ -65,7 +65,7 @@ void PrintHitPoints(struct Player *pl, int16_t column, int16_t row, int16_t high
  * ShowCombatantPanel   [$29122]
  * Redraws the combat panel when RedrawCombatPanel is set: name, hit
  * points, armour class, the readied weapon and, below it, the state:
- * the status when out of the fight, "helpless" or "casting".
+ * the status when out of the fight, helpless or casting a spell.
  */
 void ShowCombatantPanel(struct Player *pl)
 {

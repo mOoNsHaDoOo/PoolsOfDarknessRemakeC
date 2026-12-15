@@ -4,8 +4,8 @@
  * sight over the terrain, the front arc of a facing, and the search of
  * the combatants a spell area or a missile can reach.  Then small helpers
  * of the user interface: the entries of the next menu, the button gadget
- * class, the status and menu lines, the Yes/No question and the "Press
- * Return" prompt.
+ * class, the status and menu lines, the yes/no question and the prompt
+ * to go on.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  * FmtButtonKey ($3815C) is listed among the functions of the module but
@@ -607,7 +607,7 @@ int8_t AskYesNo(char *question)
 
 /*
  * ShowPressReturn   [$38300]
- * The prompt to go on, with a "Return" button.
+ * The prompt to go on, with a button for the Return key.
  */
 void ShowPressReturn(void)
 {

@@ -1,4 +1,4 @@
-/* combat_move.h - module m142c4 ($142C4-$146A4): "Move" in the combat
+/* combat_move.h - module m142c4 ($142C4-$146A4): the move entry of the combat
  * menu.  Hand-written interface of src/combat_move.c. */
 #ifndef POD_COMBAT_MOVE_H
 #define POD_COMBAT_MOVE_H

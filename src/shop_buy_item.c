@@ -1,6 +1,6 @@
 /* shop_buy_item.c - module m3f560 ($3F560-$3F7EA) of the original program.
  *
- * The "Buy" command of a shop: the current character chooses goods in the
+ * The buy command of a shop: the current character chooses goods in the
  * list and pays with his platinum, then with the pooled money.
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
@@ -8,7 +8,7 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-extern char *NotEnoughMoneyText;        /* $7340E message: not enough money */
+extern char *NotEnoughMoneyText;        /* $7340E message: the character cannot pay */
 extern __far char FmtBuysMany[];        /* $3F7B6 */
 extern __far char FmtBuysOne[];         /* $3F7C2 */
 extern __far char FmtBuysManyPooled[];  /* $3F7D0 same text */

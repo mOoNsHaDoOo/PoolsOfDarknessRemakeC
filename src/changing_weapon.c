@@ -10,13 +10,13 @@
 
 extern uint8_t  WeaponShape;  /* $76ADE shape the changing weapon takes this round */
 /* names of the shapes and of the bonus (pointers in the DATA hunk) */
-extern char *TextDagger;  /* $735BE "Dagger" */
-extern char *TextScimitar;  /* $735E2 "Scimitar" */
-extern char *TextSpear;  /* $735E6 "Spear" */
-extern char *TextBastardSword;  /* $735EE "Bastard Sword" */
-extern char *TextLongSword;  /* $735F6 "Long Sword" */
-extern char *TextTwoHandedSword;  /* $735FE "Two-Handed Sword" */
-extern char *TextPlus4;  /* $73776 "+4" */
+extern char *TextDagger;  /* $735BE name of the dagger shape */
+extern char *TextScimitar;  /* $735E2 name of the scimitar shape */
+extern char *TextSpear;  /* $735E6 name of the spear shape */
+extern char *TextBastardSword;  /* $735EE name of the bastard sword shape */
+extern char *TextLongSword;  /* $735F6 name of the long sword shape */
+extern char *TextTwoHandedSword;  /* $735FE name of the two-handed sword shape */
+extern char *TextPlus4;  /* $73776 text of the +4 bonus */
 
 extern __far char EmptyWeaponText[];    /* $26860 "" */
 extern __far char FmtWeapon1[];         /* $26861 "%s%s" */

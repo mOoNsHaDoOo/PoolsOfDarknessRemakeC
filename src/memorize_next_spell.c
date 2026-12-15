@@ -17,7 +17,7 @@ extern __far char MsgHasMemorized[];    /* $12F48 */
  * When *learned is 0, the first selected spell is memorized (with a
  * message) and *learned is set; the next selected spell found then stops
  * the search and its level is returned (the time it needs).  Returns 0
- * when nothing is left, during "Fix" and for an inactive character.
+ * when nothing is left, during the fix command and for an inactive character.
  */
 int8_t MemorizeNextSpell(struct Player *pl, uint8_t *learned)
 {

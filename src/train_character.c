@@ -301,7 +301,7 @@ void TrainCharacter(void)
     }
 
     if (!IsModifyingNewCharacter()) {
-        /* "<name> will become: a level N <class> and a level ..." */
+        /* the name, then the new level of each class */
         ClearTextArea(1, 1, BOX_RIGHT, 22);
         row = 4;
         PrintPlayerName(CurrentPlayer, 4, row, 0);

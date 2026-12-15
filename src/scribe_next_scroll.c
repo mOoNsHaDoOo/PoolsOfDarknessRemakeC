@@ -2,7 +2,7 @@
  * program.
  *
  * While the party rests, a magic-user copies the scroll spells he marked
- * ("Scribe" in the camp magic menu) into his spell book, one at a time;
+ * (scribe entry of the camp magic menu) into his spell book, one at a time;
  * the spell disappears from the scroll.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
@@ -34,7 +34,7 @@ static void scribe(struct Player *pl, struct Item *scroll, uint8_t slot_value, c
  * As MemorizeNextSpell for the marked scroll spells: when *learned is 0
  * the first marked spell is scribed and *learned set; the next marked
  * spell stops the search and its level is returned (0: nothing left, or
- * during "Fix").  The item given to RemoveItemSpell is the container, not
+ * while fixing).  The item given to RemoveItemSpell is the container, not
  * the scroll inside it, as in the original.
  */
 int8_t ScribeNextScroll(struct Player *pl, uint8_t *learned)

@@ -1,4 +1,4 @@
-/* modify_character.h - module m3b04e ($3B04E-$3B3B8): the "Modify"
+/* modify_character.h - module m3b04e ($3B04E-$3B3B8): the modify
  * command of the character sheet.
  * Hand-written interface of src/modify_character.c. */
 #ifndef POD_MODIFY_CHARACTER_H

@@ -1,6 +1,6 @@
 /* find_in_area.h - module m374d8 ($374D8-$38374): lines and line of sight
  * on the combat map, combatants in an area, menu entries, the button
- * gadget class, status line, Yes/No question, "Press Return".
+ * gadget class, status line, yes/no question, the prompt to go on.
  * Hand-written interface of src/find_in_area.c. */
 #ifndef POD_FIND_IN_AREA_H
 #define POD_FIND_IN_AREA_H

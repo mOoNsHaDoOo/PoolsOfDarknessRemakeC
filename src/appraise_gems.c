@@ -1,6 +1,6 @@
 /* appraise_gems.c - module m3c0d2 ($3C0D2-$3C81C) of the original program.
  *
- * Whether the treasure has money or items, and the "Appraise" command:
+ * Whether the treasure has money or items, and the appraise command:
  * a gem or a piece of jewelry is valued at random, then sold (its value
  * in platinum) or kept as an item worth twice as much.
  *
@@ -12,21 +12,21 @@
 #include "pod_keys.h"
 #include "pod_game.h"
 
-extern char *TextGemsLabel;             /* "gems: " */
-extern char *TextJewelryLabel;          /* "jewelry: " */
-extern char *TextFineCollection;        /* you have a fine collection of... */
-extern char *TextGemValued;             /* the gem is valued at */
-extern char *TextJewelValued;           /* the jewel is valued at */
-extern char *AppraiseTitle;             /* title "Appraise" */
+extern char *TextGemsLabel;             /* label of the gem count (ends with a space) */
+extern char *TextJewelryLabel;          /* label of the jewelry count (ends with a space) */
+extern char *TextFineCollection;        /* heading of the list of gems and jewelry */
+extern char *TextGemValued;             /* start of the value of a gem */
+extern char *TextJewelValued;           /* start of the value of a piece of jewelry */
+extern char *AppraiseTitle;             /* title of the appraise menu */
 extern char *AppraiseMenuText;          /* menu: gems, jewelry, exit */
 extern char *SellKeepMenuText;          /* menu: sell, keep */
 extern __far char MsgNoGemsOrJewelry[]; /* $3C7DA */
 extern __far char FmtGemsLine[];        /* $3C7ED "%s%s" */
 extern __far char FmtJewelryLine[];     /* $3C7F2 "%s%s" */
 extern __far char FmtGemValue[];        /* $3C7F7 "%s%s%s" */
-extern __far char TextPlatinumDot[];    /* $3C7FE " platinum." */
+extern __far char TextPlatinumDot[];    /* $3C7FE unit of the value (leading space, final dot) */
 extern __far char FmtJewelValue[];      /* $3C809 "%s%s%s" */
-extern __far char TextPlatinumDot2[];   /* $3C810 " platinum." */
+extern __far char TextPlatinumDot2[];   /* $3C810 unit of the value (leading space, final dot) */
 
 enum { APPRAISE_GEM, APPRAISE_JEWELRY, APPRAISE_EXIT };
 enum { SELL, KEEP };
@@ -79,7 +79,7 @@ static int16_t jewel_value(uint8_t roll, int16_t value)
     return Random(5000) + 1000;
 }
 
-/* "Sell" or "Keep": keep only when the character can carry one more
+/* sell or keep: keep only when the character can carry one more
  * thing and has room for another item */
 static int8_t ask_sell_or_keep(int8_t *cannot_keep)
 {
@@ -120,7 +120,7 @@ static struct Item *new_gem_item(uint8_t name_word, int16_t value)
 /*
  * AppraiseGems   [$3c114]
  * *acted is set when the character has gems or jewelry to appraise.
- * The menu comes back until "Exit" or nothing is left.  A value not on
+ * The menu comes back until exit or nothing is left.  A value not on
  * the table (a roll outside 1..100, impossible) would keep the previous
  * one; the first time that is whatever the caller left in register D2
  * (sic: the original never sets it).

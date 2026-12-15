@@ -1,8 +1,8 @@
 /* drop_item_to_vault.c - module m3190a ($3190A-$31FB6) of the original program.
  *
- * The "Items" screen of a character: the list of what he carries and the
- * menu Ready, Use, Trade, Deposit (in the vault) or Drop, Drop for ever,
- * Halve, Join, Sell, Identify (the last two in a shop that is not a
+ * The item screen of a character: the list of what he carries and the
+ * menu: ready, use, trade, deposit (in the vault) or drop, destroy,
+ * halve, join, sell, identify (the last two in a shop that is not a
  * temple).  The menu entries call the item commands of the next modules.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.

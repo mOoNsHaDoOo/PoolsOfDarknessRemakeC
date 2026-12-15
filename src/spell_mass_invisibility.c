@@ -7,7 +7,7 @@
 #include "pod_vars.h"
 
 
-extern __far char MsgIsEffect[];         /* $437FC "is <effect name>" format */
+extern __far char MsgIsEffect[];         /* $437FC format: verb and %s, the name of the effect */
 
 /*
  * SpellMassInvisibility   [$43768]

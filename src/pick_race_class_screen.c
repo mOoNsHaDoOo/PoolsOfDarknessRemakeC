@@ -1,7 +1,7 @@
 /* pick_race_class_screen.c - module m1f6ca ($1F6CA-$1FC96) of the original program.
  *
  * The creation screen of a new character: radio buttons for race, sex,
- * class, law/chaos and good/evil, "Done" and "Exit".  The druid, monk
+ * class, law/chaos and good/evil, done and exit.  The druid, monk
  * and cleric/thief buttons exist but are hidden.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.

@@ -12,9 +12,9 @@
 #include "pod_game.h"
 #include "pod_keys.h"
 
-extern char *MsgTreasureLeft;           /* "there is still treasure left." */
-extern char *MsgGoBackForIt;            /* "do you want to go back and claim it?" */
-extern char *TreasureMenuText;          /* menu: View Take Pool Share Detect Exit */
+extern char *MsgTreasureLeft;           /* message: some treasure was not taken */
+extern char *MsgGoBackForIt;            /* question: return to the treasure or not */
+extern char *TreasureMenuText;          /* the six entries of the treasure menu (TREASURE_*) */
 extern __far char MsgMonstersRejoice[]; /* $3EC10 */
 
 enum { TREASURE_VIEW, TREASURE_TAKE, TREASURE_POOL, TREASURE_SHARE, TREASURE_DETECT,
@@ -26,9 +26,9 @@ enum { TREASURE_VIEW, TREASURE_TAKE, TREASURE_POOL, TREASURE_SHARE, TREASURE_DET
 
 /*
  * TreasureMenu   [$3e76e]
- * "Detect" is offered when there are items and the current character has
- * a detect spell memorized; "Exit" with treasure left asks first.  The
- * spell remembered for "Detect" is not reset between the rounds, and
+ * The detect entry is offered when there are items and the current character has
+ * a detect spell memorized; exit with treasure left asks first.  The
+ * spell remembered for detect is not reset between the rounds, and
  * before the first one found it is whatever the caller left in register
  * D5 (sic: the menu entry is then disabled, but the original does not
  * check the answer).  Kept by reading D5.

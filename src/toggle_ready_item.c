@@ -1,6 +1,6 @@
 /* toggle_ready_item.c - module m31fb6 ($31FB6-$3237A) of the original program.
  *
- * "Ready" in the item screen: readies an item or puts it away (not when it
+ * The ready entry of the item screen: readies an item or puts it away (not if it
  * is cursed).  An item needs a free slot and free hands and must be usable
  * by the character's class.  Some magic items do something while they are
  * readied (bit 7 of the effect byte): their power is switched on and off.
@@ -86,8 +86,8 @@ void ApplyItemSpecial(struct Item *item, int16_t readying)
 
 /*
  * ToggleReadyItem   [$3212a]
- * Readies the item, or puts it away.  The original also has the messages
- * "wrong magical order", "only kender" and "thief level too low" (reasons
+ * Readies the item, or puts it away.  The original also has messages for
+ * a wrong order of magic, a kender-only item and too few thief levels (reasons
  * 4..6), but nothing gives those reasons.
  */
 void ToggleReadyItem(struct Item *item)

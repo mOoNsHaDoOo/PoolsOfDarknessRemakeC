@@ -17,7 +17,7 @@ extern uint8_t            PartyOrderMoving; /* $74990 party order menu: moving a
 /* menus and text lists */
 extern struct MemPool *TextListPool;      /* $757C2 pool the text list lines come from */
 extern char  *EmptyTextPtr;             /* $7347A an empty string */
-extern char  *ExitTextPtr;              /* $73542 the "Exit" menu entry */
+extern char  *ExitTextPtr;              /* $73542 the exit menu entry */
 
 /* menus */
 extern uint8_t MenuSelection;             /* $757B0 entry highlighted in the current menu */
@@ -167,11 +167,11 @@ extern int16_t EditorTextColour;          /* $7499E colour of the labels of the 
 extern uint8_t ModifyField;               /* $72368 field being edited in the modify screen (MODIFY_*) */
 
 /* texts of the menus and questions (pointers to strings in DATA) */
-extern char *ChoiceMenuText;              /* $734E6 entries "Select Exit" */
+extern char *ChoiceMenuText;              /* $734E6 entries: select and exit */
 extern char *ShopListTitle;               /* $734CE title of the item lists */
-extern char *ContinueChoiceText;          /* $731BE text of the "continue" choice */
+extern char *ContinueChoiceText;          /* $731BE text of the choice to go on */
 extern char *FireShieldQuitText;          /* $732AA question when no fire shield type was chosen */
-extern char *TextQuitGame;                /* $73322 "quit the game?" question */
+extern char *TextQuitGame;                /* $73322 question: leave the game or not */
 
 
 /* sizes of the tables below */
@@ -199,7 +199,7 @@ extern uint8_t PartyListReclick;                 /* $72362 */
 extern char *SpellNames[];                       /* $7250A name of each spell */
 extern char SpellLevelHeaders[][41];             /* $72FE6 */
 extern uint16_t MapIconSetIds[];                 /* $731B2 picture block of each icon set */
-extern char *TextPressToContinue;             /* $731BA menu text meaning "Press Return" */
+extern char *TextPressToContinue;             /* $731BA menu text asking for Return to go on */
 #define PressButtonText  TextPressToContinue      /* $731BA the same, as the scripts use it */
 extern char *ClassNames[];                       /* $731C2 classes and class combinations */
 extern char *RaceNames[];                        /* $7320A races */
@@ -340,7 +340,7 @@ extern int16_t LeftDownY;                        /* $7579C where the left button
 extern int16_t MouseY;                           /* $7579E */
 extern int16_t MouseX;                           /* $757A0 */
 extern struct Player *SpellTargets[];            /* $757EE [1..]: targets of the spell being cast */
-extern uint8_t FixingInCamp;                     /* $75B11 AskStopResting: the rest comes from "Fix" */
+extern uint8_t FixingInCamp;                     /* $75B11 AskStopResting: the rest comes from the fix command */
 extern uint16_t RestSteps;                       /* $75B14 rest steps since the last natural healing */
 extern char  LoadedPicFileName[];                /* $75B16 */
 extern uint8_t LoadedPicId;                      /* $75B40 id of the picture loaded by LoadPicFile (NO_PICTURE: none) */
@@ -391,7 +391,7 @@ extern uint8_t  MouseChoseTarget;                /* $76D4B the cursor is already
 extern int16_t AimPendingKey;                    /* $76D4C key waiting from the mouse (low byte), 0 none */
 extern uint8_t SavedIconHead;                    /* $76E77 head before the choice (also: head of cell 0) */
 extern uint8_t SavedIconBody;                    /* $76E7C body before the choice (also: body of cell 0) */
-extern uint8_t EditorCancelled;                  /* $76E82 "Exit": the changes are dropped */
+extern uint8_t EditorCancelled;                  /* $76E82 exit chosen: the changes are dropped */
 extern int16_t  EditIconHead;                    /* $76E84 head slider */
 extern int16_t  EditIconBody;                    /* $76E86 body slider */
 extern int16_t RollScoresChoice;                 /* $76E88 button chosen (gadget number) */
@@ -456,7 +456,7 @@ extern int8_t CombatantViewX[];                  /* $77945 view column of each c
 extern int8_t CombatantViewY[];                  /* $77981 row of each combatant in the view */
 extern uint8_t ShopShows3DView;                  /* $779BF cleared while the screen is redrawn */
 extern uint8_t ExploreFrameDirty;                /* $779C0 the explore frame must be drawn again */
-extern uint8_t PrevKeyToStart;                   /* $779C6 the "previous" keys go back to that member */
+extern uint8_t PrevKeyToStart;                   /* $779C6 the keys of the previous member go back to that member */
 extern uint8_t MonstersLoaded;                   /* $779CC */
 extern uint8_t  TreasureHasMoney;                /* $779D3 */
 extern uint8_t VaultSlot;                        /* $779E0 slot of the vault file loaded */

@@ -16,7 +16,7 @@ extern __far char FmtOnFile[];          /* $4FB88 */
 
 /*
  * LoadFromDisk   [$4fa6e]
- * TryLoadFile until it succeeds; after each failure "Insert disk ..." and
+ * TryLoadFile until it succeeds; after each failure the disk request and
  * a key: Q quits the game, C gives up, ? shows the file name.  A disk
  * never found in a drive is looked for in DF0: next time.
  */

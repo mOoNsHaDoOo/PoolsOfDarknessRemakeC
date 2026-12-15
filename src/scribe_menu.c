@@ -1,6 +1,6 @@
 /* scribe_menu.c - module m10b10 ($10B10-$10EB0) of the original program.
  *
- * The "Scribe" entry of the camp magic menu: a magic-user copies spells
+ * The scribe entry of the camp magic menu: a magic-user copies spells
  * from the scrolls he carries into his spell book.  A spell chosen here is
  * marked on its scroll (bit 7 of the spell slot) and is copied while the
  * party rests.
