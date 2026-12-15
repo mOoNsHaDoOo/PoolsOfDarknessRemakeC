@@ -480,7 +480,7 @@ void GiveItemCopy(struct Player *pl, struct Item *it)
 void ShowStatus(char *text)
 {
     ClearStatusLine();
-    PrintAt(0, STATUS_ROW, COLOUR_NORMAL, 6, FmtStatus, text);
+    PrintAt(0, STATUS_ROW, COLOUR_NORMAL, BACKGROUND_LOW, FmtStatus, text);
     WaitGameSpeed();
     ClearStatusLine();
 }
@@ -536,9 +536,9 @@ void PrintPlayerName(struct Player *pl, int16_t column, int16_t row, int16_t pos
     if (!pl->active)
         colour = COLOUR_WARNING;
     else if (pl->combat_side == SIDE_MONSTERS && GameMode == GM_COMBAT)
-        colour = 9;
+        colour = COLOUR_YELLOW;
     else if (pl->can_advance_level)
-        colour = 13;
+        colour = COLOUR_MAGENTA;
     else
         colour = COLOUR_NORMAL;
     PrintAt((uint8_t)column, (uint8_t)row, colour, 0, FmtPlayerName, pl->name);

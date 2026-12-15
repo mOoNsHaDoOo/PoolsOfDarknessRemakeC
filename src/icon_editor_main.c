@@ -56,7 +56,7 @@ int8_t IconEditorMain(void)
     else
         IconSizeChoice = 1;
     IconEditorDone = 0;
-    EditorTextColour = 10;
+    EditorTextColour = COLOUR_NORMAL;
 
     DrawIconEditor();
     LoadEditedIcon();

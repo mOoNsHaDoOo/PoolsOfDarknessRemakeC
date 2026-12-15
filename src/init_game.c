@@ -96,7 +96,7 @@ void InitGame(void)
 
     LoadFontFile(DISK_1, NamePalette);
     ResetDoubleClickTimer();
-    PrintAtColour(0x1fa0, 0x1f40, 11, MsgLoadingWait);
+    PrintAtColour(0x1fa0, 0x1f40, COLOUR_LIGHT_GREEN, MsgLoadingWait);
     LoadTileLibrary(DISK_1, NameTileLibrary, 0);
     /* the original pushes three words; the fourth one LoadResourcePalette
      * reads is the group (0x31) still on the stack from the call before */

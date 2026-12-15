@@ -7,8 +7,10 @@
 #include "pod_shared.h"           /* struct PicInfo */
 
 #define NO_PICTURE     0xff       /* picture id: none (or: keep what is loaded) */
-#define OVERLAND_PICTURE  9      /* LoadedPicId of the overland map picture: the
-                                   view is redrawn by game mode, not as a picture */
+#define NEVER_LOADED_PICTURE 9   /* LoadedPicId for which the view is not redrawn:
+                                   no picture of PIC.TLB or SPRIT.TLB has id 9 and no
+                                   script asks for it (only the debugging one that
+                                   asks for any number), so the tests are always true */
 
 int8_t IsOdd(int16_t value);
 void CopyBytes(void *from, void *to, int16_t length);

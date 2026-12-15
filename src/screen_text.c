@@ -411,7 +411,7 @@ int8_t LastInputAccepted(void)
 void InitMessageWindow(void)
 {
     PushMessageWindow(0x1f9e, 1);
-    SetMessageColour(0x6a);
+    SetMessageColour(COLOUR_PAIR(COLOUR_NORMAL, BACKGROUND_LOW));
     SetMessageBeep(1);
 }
 
@@ -441,7 +441,7 @@ void PrintAt(int16_t column, int16_t row, int16_t colour, int16_t background, ch
     if (bg == 0) {
         if (line >= MESSAGE_ROW) {
             bg = BACKGROUND_LOW;
-            if (fg == 6)
+            if (fg == BACKGROUND_LOW)
                 fg = COLOUR_NORMAL;
             else if (fg == COLOUR_NORMAL)
                 fg = COLOUR_NORMAL;

@@ -154,7 +154,7 @@ void CheckOldAge(void)
             break;
         }
         clear_box();
-        show_box(9, text);
+        show_box(COLOUR_YELLOW, text);
     }
     StudyState.year_passed = 0;
 }

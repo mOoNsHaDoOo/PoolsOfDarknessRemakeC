@@ -36,9 +36,6 @@ extern uint8_t TextWindowRow;           /* $77AD2 row of the next line */
 #define INPUT_MAX_LENGTH     35
 #define INPUT_BOX_WIDTH      38                  /* text cells */
 
-/* the colour pair used by SetMessageColour: background in the high nibble */
-#define COLOURS(text, background)   ((uint8_t)(text) + (uint8_t)(background) * 16)
-
 /* data without a name before (names given for this module) */
 extern uint16_t SpeedDelays[];          /* $721B8 delay in ms of each game speed */
 extern uint8_t TextWindowColumn;        /* $77AD3 text window: column of the lines */
@@ -96,9 +93,9 @@ char *InputTextLine(char *prompt, int16_t text_colour, int16_t background, int16
     InputLineBuffer[0] = 0;
 
     open_input_box(back);
-    SetMessageColour(COLOURS(colour, back));
+    SetMessageColour(COLOUR_PAIR(colour, back));
     InputAccepted = InputString(prompt, InputLineBuffer, length,
-                                COLOURS(colour, back)) != 0;
+                                COLOUR_PAIR(colour, back)) != 0;
     PopMessageWindow();
     UpperCaseString(InputLineBuffer);
     return InputLineBuffer;
@@ -125,7 +122,7 @@ int16_t InputNumberField(char *prompt, int16_t text_colour, int16_t background)
         colour = COLOUR_NORMAL;
 
     open_input_box(back);
-    SetMessageColour(COLOURS(colour, back));
+    SetMessageColour(COLOUR_PAIR(colour, back));
     do {
         number = InputNumber(0, INT16_MAX, prompt, (int16_t)(callers_d2 >> 16));
     } while (number < 0);
@@ -168,7 +165,7 @@ void ShowMessageAndWait(int16_t colour, int16_t background, char *text)
     }
     if (back == 0)
         back = BACKGROUND_LOW;
-    SetMessageColour(COLOURS(colour, back));
+    SetMessageColour(COLOUR_PAIR(colour, back));
     UpdateScreen();
     PrintMessageNoWait(text);
     WaitForInput();
@@ -300,7 +297,7 @@ void PrintWrapped(int16_t colour, char *text)
 void PressButtonToContinue(void)
 {
     FlushKeys();
-    ShowMessageAndWait(0, 15, PressButtonText);
+    ShowMessageAndWait(COLOUR_BLACK, COLOUR_WHITE, PressButtonText);
 }
 
 /*

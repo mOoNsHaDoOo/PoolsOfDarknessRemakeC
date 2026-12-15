@@ -35,7 +35,8 @@ extern __far char MsgGadgetNoMemory[];  /* $58756 */
 #define MEMF_CHIP_PUBLIC    3
 
 #define DEFAULT_PICTURE     14          /* button picture when image is 0 */
-#define DISABLED_COLOUR     0x1e
+#define COLOUR_GADGET_DISABLED  COLOUR_PAIR(COLOUR_DISABLED, 1)  /* disabled label of a gadget of
+                                    colour 0; paper: pen 1 (a colour of the picture shown) */
 #define LABEL_OFFSET        6           /* the label: below the gadget (relative 6 = 12 pixels) */
 
 /* the two word arguments of a message as the long the default handler reads */
@@ -231,11 +232,11 @@ void DrawGadgetFrame(Gadget *gadget, int16_t picture)
         return;
     if (gadget->flags & GADF_DISABLED) {
         if (gadget->colour == 0)
-            colour = DISABLED_COLOUR;
-        else if ((gadget->colour & 0xf0) == 0x90)
-            colour = 0x98;
+            colour = COLOUR_GADGET_DISABLED;
+        else if ((gadget->colour & 0xf0) == COLOUR_YELLOW << 4)
+            colour = COLOUR_PAIR(COLOUR_DARK_CYAN, COLOUR_YELLOW);
         else
-            colour = (gadget->colour & 0xf0) | 0xe;
+            colour = (gadget->colour & 0xf0) | COLOUR_DISABLED;
     } else {
         colour = gadget->colour ? gadget->colour : COLOUR_BLACK_ON_WHITE;
     }
@@ -427,13 +428,13 @@ int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
         VirtualToPixel(gadget->x, top, &left, &top);
         if (gadget->flags & GADF_DISABLED) {
             if (gadget->colour == 0)
-                bottom = DISABLED_COLOUR;
+                bottom = COLOUR_GADGET_DISABLED;
             else if (gadget->width != 0)
                 bottom = gadget->width;
-            else if ((gadget->colour & 0xf0) == 0x90)
-                bottom = 0x98;
+            else if ((gadget->colour & 0xf0) == COLOUR_YELLOW << 4)
+                bottom = COLOUR_PAIR(COLOUR_DARK_CYAN, COLOUR_YELLOW);
             else
-                bottom = (gadget->colour & 0xf0) | 0xe;
+                bottom = (gadget->colour & 0xf0) | COLOUR_DISABLED;
         } else {
             bottom = gadget->colour ? gadget->colour : COLOUR_BLACK_ON_WHITE;
         }
@@ -442,7 +443,7 @@ int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
             state = 2;
         PrintAtColour(left + state, top, bottom, gadget->text);
         if ((gadget->flags & GADF_UNDERLINE) && !(gadget->flags & GADF_DISABLED))
-            PrintAtColour(left + state, top, (gadget->colour & 0xf0) | 4, StrCharFormat,
+            PrintAtColour(left + state, top, (gadget->colour & 0xf0) | COLOUR_WARNING, StrCharFormat,
                           (int16_t)gadget->text[0]);
         return 0;
 
