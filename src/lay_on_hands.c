@@ -1,7 +1,7 @@
 /* lay_on_hands.c - module m33cd2 ($33CD2-$33E7A) of the original program.
  *
  * The paladin powers of the character sheet: can he lay on hands (once a
- * day: the effect $8C marks the use) or cure disease.  A human who was a
+ * day: EF_LAID_ON_HANDS marks the use) or cure disease.  A human who was a
  * paladin keeps the powers once his new class has gone beyond the old one.
  * Laying on hands heals 2 hit points per paladin level.
  *

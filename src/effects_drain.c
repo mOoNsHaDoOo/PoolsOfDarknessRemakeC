@@ -188,6 +188,6 @@ void PetrifyingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
     }
     if (!SavingThrow(ActionTarget, SAVE_VS_PETRIFY, 0) &&
         !FindEffect(ActionTarget, EF_GAZE_IMMUNE, &found) &&
-        !FindEffect(ActionTarget, EF_STONE_IMMUNE_B, &found))
+        !FindEffect(ActionTarget, EF_FIRE_HEALS, &found))
         KnockOut(ActionTarget, STATUS_PETRIFIED, MsgTurnedToStone);
 }

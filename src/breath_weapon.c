@@ -52,13 +52,13 @@ void BreathWeapon(struct Player *monster, struct Effect *breath)
 
     damage = monster->hp_max;
     switch (breath->type) {
+    case EF_BREATH_GREAT_FIRE:
     case EF_BREATH_FIRE:
-    case EF_BREATH_FIRE2:
         DamageType = DMG_BREATH_FIRE;
         cone_a = 3;
         cone_b = 9;
         strcpy(kind, MsgFire);
-        if (breath->type == EF_BREATH_FIRE)
+        if (breath->type == EF_BREATH_GREAT_FIRE)
             damage = RollDamageDice(24, 10) + 12;
         break;
     case EF_BREATH_COLD:

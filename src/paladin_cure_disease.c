@@ -2,7 +2,7 @@
  *
  * The paladin's Cure Disease on the character sheet.  The game has no
  * diseases to look for: the target is always "not diseased", and if the
- * player insists, a use is spent and the paladin gets the effect $6E.
+ * player insists, a use is spent and the paladin gets EF_CURE_DISEASE_USED.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
