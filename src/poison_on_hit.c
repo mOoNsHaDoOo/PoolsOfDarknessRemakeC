@@ -11,7 +11,7 @@
 #include "pod_game.h"
 
 
-extern __far char FmtIsPoisoned[];      /* $25334 "is <effect name>" */
+extern __far char FmtIsPoisoned[];      /* $25334 verb + effect name */
 extern __far char MsgIsKilled5[];        /* $2533A */
 
 #define REGENERATION_PERIOD 60

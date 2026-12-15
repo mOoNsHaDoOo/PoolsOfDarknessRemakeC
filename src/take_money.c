@@ -1,7 +1,7 @@
 /* take_money.c - module m3be9a ($3BE9A-$3C0D2) of the original program.
  *
- * "Take" money from the party's pool (shops, treasure): a list of the
- * coins in the pool; the player picks a kind and types how many the
+ * The take command for money in the party's pool (shops, treasure): a list
+ * of the coins in the pool; the player picks a kind and types how many the
  * current character takes.  The list is shown again while money is left.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
@@ -10,8 +10,8 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-extern char *TextHowMany;               /* "How many " */
-extern char *TextWillYouTake;           /* "... will you take?" */
+extern char *TextHowMany;               /* quantity question, start + space */
+extern char *TextWillYouTake;           /* quantity question, end */
 extern __far char FmtPoolAmount[];      /* $3C0BA "%ld" */
 extern __far char FmtCoinLine3[];        /* $3C0BE "%s %s" */
 extern __far char FmtHowMany[];         /* $3C0C4 "%s%s%s" */

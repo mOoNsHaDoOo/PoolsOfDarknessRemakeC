@@ -4,7 +4,7 @@
  * figures, the movement allowed by the armour and by the weight carried,
  * the parts of the armour class given by shields, armour, rings and
  * bracers; and the name of an item as the item lists show it (only the
- * identified words, "s" for the plural, "*" when the party detects magic).
+ * identified words, the plural ending, "*" when the party detects magic).
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
@@ -16,15 +16,15 @@ extern char *ItemNameWords[];                /* $735AE words the item names are 
 extern uint8_t ExploreFrameFlag;                  /* $77935 flag of the exploration frame */
 
 /* strings of this module */
-extern __far char MsgReadiedYes[];       /* $28C96 column "readied: yes" */
-extern __far char MsgReadiedNo[];        /* $28C9C column "readied: no" */
+extern __far char MsgReadiedYes[];       /* $28C96 readied column: yes */
+extern __far char MsgReadiedNo[];        /* $28C9C readied column: no */
 extern __far char MsgMagicMark[];        /* $28CA2 mark of a magic item */
 extern __far char MsgQuantitySpace[];    /* $28CA5 after the quantity */
 extern __far char FmtItemCount[];        /* $28CA7 "%d" */
 extern __far char FmtItemWord1[];        /* $28CAA "%s%s" */
 extern __far char FmtItemWord2[];        /* $28CAF "%s%s" */
 extern __far char MsgWordSpace1[];       /* $28CB4 after a word (singular) */
-extern __far char MsgPluralSpace[];      /* $28CB6 "s" and a space */
+extern __far char MsgPluralSpace[];      /* $28CB6 plural ending, a space */
 extern __far char MsgWordSpace2[];       /* $28CB9 after a word (no plural) */
 
 /* ItemType.armor_class: bit 7 the item protects, bits 0-6 its armour value */
@@ -168,12 +168,12 @@ void ApplyEncumbranceMovement(struct Player *pl)
  * PrintItemName   [$28a28]
  * Builds in it->name the name of the item as the lists show it, and
  * prints it at (column, row) when print is set.  With show_readied the
- * name starts with the "readied" column.  The words of the name are the
+ * name starts with the readied column.  The words of the name are the
  * identified ones (bit 3-n of ident_flags clear), last word first; a
  * bundle of spell items shows its count as second word.  With more than
- * one piece the noun gets an "s": the only word, the first word of a name
- * with the third, the count word, the second word without the first, or
- * the third word of a few item types.
+ * one piece the noun gets the plural ending: the only word, the first word
+ * of a name with the third, the count word, the second word without the
+ * first, or the third word of a few item types.
  * The caller passes a long first (two words) that is not used.
  */
 void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_t column, int16_t row,

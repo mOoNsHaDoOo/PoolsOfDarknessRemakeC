@@ -9,7 +9,7 @@
 
 
 extern __far char NoMsgHarm[];          /* $41FB2 "" */
-extern __far char FmtHarmIsEffect[];    /* $41FB3 "is %s" */
+extern __far char FmtHarmIsEffect[];    /* $41FB3 verb + effect name (%s) */
 
 /*
  * SpellHarm   [$41f36]

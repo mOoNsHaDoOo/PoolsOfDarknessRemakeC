@@ -9,7 +9,7 @@
 #include "pod_game.h"
 
 
-extern __far char MsgIsStunned[];        /* $43976 "is <effect name>" format */
+extern __far char MsgIsStunned[];        /* $43976 verb + effect name */
 
 /* rounds of stun for a target with hp hit points */
 static uint8_t stun_rounds(uint8_t hp)

@@ -1,9 +1,10 @@
 /* halve_item.c - module m32426 ($32426-$32616) of the original program.
  *
- * "Halve" in the item screen: a group of identical items (arrows, gems...)
- * is split in two items, the new one right after the old one with half of
- * the pieces (rounded down).  A bundle of scrolls gives half of its scrolls
- * to a new bundle; a bundle left with one scroll becomes that scroll.
+ * The halve command of the item screen: a group of identical items (arrows,
+ * gems...) is split in two items, the new one right after the old one with
+ * half of the pieces (rounded down).  A bundle of scrolls gives half of its
+ * scrolls to a new bundle; a bundle left with one scroll becomes that
+ * scroll.
  * In a bundle, quantity, weight and the second name word all hold the
  * number of scrolls, the value is the sum of their values.
  *

@@ -236,8 +236,8 @@ int8_t CanUseSpellClass(struct Player *pl, int16_t spell, int16_t from_scroll)
 /*
  * SpellListMenu   [$450f2]
  * Shows the spell menu built in SpellMenuList (mode: LIST_*; any other
- * value only offers "Exit") until a spell is chosen (0), the menu is left
- * (1) or Esc.  Returns the chosen spell (0 for none); for scribing also
+ * value only offers the exit entry) until a spell is chosen (0), the menu is
+ * left (1) or Esc.  Returns the chosen spell (0 for none); for scribing also
  * sets the scroll it is on.  *selection is the highlighted line (a
  * negative value starts afresh).  The menu list is freed.
  */

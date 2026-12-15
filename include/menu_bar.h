@@ -1,6 +1,6 @@
 /* menu_bar.h - module m38396 ($38396-$38CEC): the menu bar (prompt, word
- * buttons, key filters), the party list gadget, "Press Return", text line
- * lists.  Hand-written interface of src/menu_bar.c. */
+ * buttons, key filters), the party list gadget, the press-Return prompt,
+ * text line lists.  Hand-written interface of src/menu_bar.c. */
 #ifndef POD_MENU_BAR_H
 #define POD_MENU_BAR_H
 

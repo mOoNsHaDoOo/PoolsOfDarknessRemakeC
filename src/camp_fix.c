@@ -1,6 +1,6 @@
 /* camp_fix.c - module m11722 ($11722-$12372) of the original program.
  *
- * "Fix" in camp: the party heals itself with the spells its clerics,
+ * The fix command in camp: the party heals itself with the spells its clerics,
  * druids and magic-users can memorize.  The time needed is computed first
  * (the player may stop), then hit points are rolled and shared out and the
  * ailments are cured one spell at a time: restoration of drained levels,

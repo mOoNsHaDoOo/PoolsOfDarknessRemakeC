@@ -8,7 +8,7 @@
 
 #include "pod_shared.h"
 
-/* answers of the menus "select / exit", "ok / exit" */
+/* answers of the two-entry menus (select or ok, then exit) */
 #define ENTRY_SELECT     0      /* the first entry: select, ok */
 #define ENTRY_EXIT       1      /* exit */
 #define NO_CHOICE        0xff   /* no answer chosen */

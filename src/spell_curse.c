@@ -7,7 +7,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern __far char FmtCurseIsEffect[];   /* $40600 "is %s" */
+extern __far char FmtCurseIsEffect[];   /* $40600 verb + effect name (%s) */
 
 /*
  * SpellCurse   [$405da]

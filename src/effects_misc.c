@@ -13,7 +13,7 @@
 #include "pod_game.h"
 
 
-extern __far char FmtIsSilenced[];      /* $243F6 "is <effect name>" */
+extern __far char FmtIsSilenced[];      /* $243F6 verb + effect name */
 
 /* creature flags */
 #define CREATURE2_GIANT_CLASS   0x04    /* creature_flags2 */

@@ -1,8 +1,9 @@
 /* use_item_in_combat.c - module m32a52 ($32A52-$32D7A) of the original program.
  *
- * "Use" in the item screen (also in combat): casting a spell from a scroll
- * (or a bundle of scrolls) or from a magic item.  Magic-users and clerics
- * read scrolls; a thief above level 9 manages it three times out of four.
+ * The use command of the item screen (also in combat): casting a spell from
+ * a scroll (or a bundle of scrolls) or from a magic item.  Magic-users and
+ * clerics read scrolls; a thief above level 9 manages it three times out of
+ * four.
  * A magic item loses a charge (or a piece of the group); without charges
  * left it is gone.
  *

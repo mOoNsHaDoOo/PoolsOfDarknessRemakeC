@@ -331,7 +331,7 @@ int8_t ChooseCharMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16
 
 /*
  * WaitContinue   [$39666]
- * A menu with the party list; the "Press Return" text gives the prompt
+ * A menu with the party list; the press-Return text gives the prompt
  * to go on instead (answer Return).
  */
 int8_t WaitContinue(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id)
@@ -425,7 +425,7 @@ int8_t OverlandMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t
 
 /*
  * ChooseMenu   [$39a7a]
- * The plain menu: prompt and words; the "Press Return" text gives the
+ * The plain menu: prompt and words; the press-Return text gives the
  * prompt to go on instead (answer Return).
  */
 int8_t ChooseMenu(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id)

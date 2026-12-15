@@ -94,8 +94,8 @@ struct Player *AimCycleTarget(int16_t step, struct Player *aimer)
 /*
  * BuildAimTargetList   [$1ac50]
  * The combatants in sight of the aimer that it may attack, starting with
- * its current target; AimTarget is set to it ("Target" highlighted when
- * it is not the aimer).
+ * its current target; AimTarget is set to it (the target entry
+ * highlighted when it is not the aimer).
  */
 void BuildAimTargetList(struct Player *aimer)
 {

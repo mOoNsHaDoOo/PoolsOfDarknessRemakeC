@@ -21,9 +21,9 @@ extern __far char MsgCharacterName[];   /* $1E6B4 */
 /*
  * EditCombatIcon   [$1d9a4]
  * The combat icon editor: keeps two copies of the character (for undo
- * and for "Exit"), runs the main page or the picker pages until done,
+ * and for the exit entry), runs the main page or the picker pages until done,
  * then puts the icon slot back.  Returns 1 unless the player left with
- * "Exit" (the character is then restored).
+ * the exit entry (the character is then restored).
  */
 int8_t EditCombatIcon(void)
 {

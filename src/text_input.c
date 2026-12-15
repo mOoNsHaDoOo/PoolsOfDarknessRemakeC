@@ -152,7 +152,7 @@ void ShowMessageLine(char *format, int16_t colour, int16_t background, ...)
 
 /*
  * ShowMessageAndWait   [$2d49e]
- * Shows a message and waits for the player; the "press a button" text
+ * Shows a message and waits for the player; the press-a-button text
  * itself is shown by WaitPressReturn.
  */
 void ShowMessageAndWait(int16_t colour, int16_t background, char *text)
@@ -292,7 +292,7 @@ void PrintWrapped(int16_t colour, char *text)
 /*
  * PressButtonToContinue   [$2d730]
  * Throws away the keys typed ahead, then waits for the player with the
- * "press a button" prompt (WaitPressReturn).
+ * press-a-button prompt (WaitPressReturn).
  */
 void PressButtonToContinue(void)
 {
@@ -302,7 +302,7 @@ void PressButtonToContinue(void)
 
 /*
  * ShowLoadingMessage   [$2d746]
- * "Loading" on the status line.
+ * The loading message on the status line.
  */
 void ShowLoadingMessage(void)
 {

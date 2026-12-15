@@ -1,8 +1,8 @@
 /* trade_money.c - module m3335c ($3335C-$3362C) of the original program.
  *
- * "Trade" of coins on the character sheet: the player picks the member
- * who receives, then the kind of coin (platinum, gems, jewelry) and how
- * many, as long as there is something left to give.
+ * The trade command for coins on the character sheet: the player picks the
+ * member who receives, then the kind of coin (platinum, gems, jewelry) and
+ * how many, as long as there is something left to give.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */

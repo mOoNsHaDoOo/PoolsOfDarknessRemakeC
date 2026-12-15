@@ -2,7 +2,7 @@
  * program.
  *
  * The turn of a combatant under the computer's control (the monsters, and
- * the party members on "Quick"): use an item, cast the spell being
+ * the party members left to the computer): use an item, cast the spell being
  * prepared, turn undead, cast, or else fight and move until the turn is
  * over.  Also the random step deviation of a fleeing combatant.
  *

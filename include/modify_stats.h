@@ -1,4 +1,4 @@
-/* modify_stats.h - module m39e18 ($39E18-$3B020): the "Modify" screen of
+/* modify_stats.h - module m39e18 ($39E18-$3B020): the modify screen of
  * a character (abilities, hit points, name).
  * Hand-written interface of src/modify_stats.c.  The Modify functions take
  * the answer of the modify menu. */

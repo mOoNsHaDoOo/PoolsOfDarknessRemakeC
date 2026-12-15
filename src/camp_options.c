@@ -27,7 +27,7 @@ static void cycle_member(uint8_t key)
 
 /*
  * CampMagicMenu   [$1120c]
- * Until "Exit", Esc (when keys are allowed) or *done (set by the rest
+ * Until the exit entry, Esc (when keys are allowed) or *done (set by the rest
  * menu, i.e. the party rested).  The rest entry is hidden when resting
  * here is sure to be interrupted every turn.
  */
@@ -134,8 +134,8 @@ void MoveMemberDown(void)
 
 /*
  * PartyOrderMenu   [$113f4]
- * "Select" picks the highlighted member (or drops it), then the keypad
- * moves it up or down the list; "Exit" or Esc leaves.
+ * The select entry picks the highlighted member (or drops it), then the keypad
+ * moves it up or down the list; the exit entry or Esc leaves.
  */
 void PartyOrderMenu(void)
 {

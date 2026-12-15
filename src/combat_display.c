@@ -5,8 +5,8 @@
  * strength, numbers turned into text, items destroyed or copied, the
  * message area under the picture (or at the right of the combat map),
  * the names in the party colours, the missile and hit animations of the
- * combat map, the effects on a character and the step from "dying" to
- * "dead" when hit points are lost.
+ * combat map, the effects on a character and the step from dying to
+ * dead when hit points are lost.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
@@ -527,7 +527,8 @@ void ClearMessageArea(void)
 /*
  * PrintPlayerName   [$29cde]
  * The name in the colour of the character: out of the fight, an enemy in
- * combat, able to train, normal.  With possessive, followed by "'s".
+ * combat, able to train, normal.  With possessive, followed by the
+ * possessive ending.
  */
 void PrintPlayerName(struct Player *pl, int16_t column, int16_t row, int16_t possessive)
 {

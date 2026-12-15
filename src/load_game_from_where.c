@@ -1,7 +1,7 @@
 /* load_game_from_where.c - module m36d62 ($36D62-$370B8) of the original program.
  *
- * "Load game": the player chooses where the game comes from (a saved game
- * of this game, or a party imported from the "Secret" save disk of the
+ * Loading a game: the player chooses where the game comes from (a saved game
+ * of this game, or a party imported from the save disk of the
  * earlier game), then one of the slots A..J that holds a saved game.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.

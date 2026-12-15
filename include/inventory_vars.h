@@ -33,8 +33,8 @@ extern uint8_t  ClassHitDice[7];        /* $71E9F sides of the hit die */
 extern int8_t   ConHitPointsTable[26];  /* $7130A hit points per level by constitution */
 
 /* texts (pointers in the DATA hunk) */
-extern char    *TextLoseIt;             /* $73292 the question "lose it?" */
-extern char    *CoinNames[3];           /* $73252 "Platinum", "Gems", "Jewelry" */
+extern char    *TextLoseIt;             /* $73292 question: drop the item? */
+extern char    *CoinNames[3];           /* $73252 names of the 3 coin kinds */
 extern char    *TextHowMuch;            /* $732BA */
 extern char    *TextSelectCoin;         /* $732D2 */
 extern char    *TextTradeTo;            /* $732D6 */

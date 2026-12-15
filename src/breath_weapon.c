@@ -1,6 +1,6 @@
 /* breath_weapon.c - module m44370 ($44370-$445EA) of the original program.
  *
- * Dragon breath in combat: fire (also as the stronger "great" fire), cold
+ * Dragon breath in combat: fire (also in a stronger form), cold
  * or acid, in a cone towards the target.  The breath is an effect on the
  * monster whose parameter counts the uses left.
  * Hand-written from the original machine code; checked by tools/difftest.py.

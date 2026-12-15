@@ -13,7 +13,7 @@
 
 extern int16_t  PartyMenuUnusedA;  /* $74A24 set here, read nowhere */
 extern int16_t  PartyMenuUnusedB;  /* $74A22 set here, read nowhere */
-extern char *AskQuitNotSaved;  /* $73326 "not saved, quit?" */
+extern char *AskQuitNotSaved;  /* $73326 question: quit unsaved? */
 /* the buttons enabled in the party menu (PartyMenuGadgets) */
 extern __far char EmptyCharacterFile[]; /* $280C0 "" */
 extern __far char MsgLoadNotSaved[];    /* $280C1 */

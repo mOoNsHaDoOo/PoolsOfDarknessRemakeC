@@ -1,7 +1,7 @@
 /* trade_item.c - module m3237a ($3237A-$32426) of the original program.
  *
- * "Trade" in the item screen: the item goes to another party member, if he
- * can carry it.
+ * The trade command of the item screen: the item goes to another party
+ * member, if he can carry it.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */

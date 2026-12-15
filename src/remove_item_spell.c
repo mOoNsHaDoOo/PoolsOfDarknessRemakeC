@@ -13,7 +13,7 @@
 
 
 extern __far char MsgCastsASpell[];      /* $44814 */
-extern __far char MsgSpellName[];        /* $44822 format: "Spell:" and the name */
+extern __far char MsgSpellName[];        /* $44822 format: spell label, name */
 
 /*
  * ItemHoldsSpells   [$445EA]
@@ -90,9 +90,9 @@ void RemoveItemSpell(struct Player *owner, struct Item *item, int16_t spell)
 
 /*
  * CastSpellMessage   [$44742]
- * In combat: "casts a spell" on the caster and the spell's name on the
- * menu line.  Elsewhere: caster's name, the text (e.g. "casts") and the
- * spell's name in the text area, shown for the game speed's delay.
+ * In combat: the casting message on the caster and the spell's name on the
+ * menu line.  Elsewhere: caster's name, the text (e.g. the verb for casting)
+ * and the spell's name in the text area, shown for the game speed's delay.
  */
 void CastSpellMessage(struct Player *caster, char *text, int16_t spell)
 {

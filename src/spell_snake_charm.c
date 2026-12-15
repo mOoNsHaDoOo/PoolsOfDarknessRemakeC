@@ -12,7 +12,7 @@
 
 #define CharmHitPoints  SpellWorkA       /* hit points still charmable */
 
-extern __far char FmtSnakeCharmIsEffect[]; /* $40E20 "is %s" */
+extern __far char FmtSnakeCharmIsEffect[]; /* $40E20 verb + effect name (%s) */
 
 /*
  * SpellSnakeCharm   [$40d80]

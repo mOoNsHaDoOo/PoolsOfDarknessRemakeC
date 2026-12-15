@@ -306,7 +306,7 @@ void AdventureLoop(void)
 
 /*
  * EclPartyStrength   [$30436]
- * PARTY STRENGTH: in this game only a "continue" choice on the status
+ * PARTY STRENGTH: in this game only a choice to go on, on the status
  * line.
  */
 void EclPartyStrength(void)
@@ -370,7 +370,7 @@ void EclLoadPieces(void)
 /*
  * EclJournalEntry   [$30548]
  * JOURNAL ENTRY n: tells the number of the entry in the printed journal
- * and waits for "continue".
+ * and waits for the player to go on.
  */
 void EclJournalEntry(void)
 {

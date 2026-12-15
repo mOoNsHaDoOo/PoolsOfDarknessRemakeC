@@ -1,9 +1,10 @@
 /* modify_stats.c - module m39e18 ($39E18-$3B020) of the original program.
  *
- * The "Modify" screen of a character: each ability is raised or lowered
+ * The modify screen of a character: each ability is raised or lowered
  * within the limits of race, sex and class (exceptional strength for the
  * fighting classes), the hit points follow the constitution, the name is
- * edited in place; "Exit" keeps the changes, "Undo" restores the values
+ * edited in place; the exit entry keeps the changes, the undo entry
+ * restores the values
  * saved when the screen opened.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.

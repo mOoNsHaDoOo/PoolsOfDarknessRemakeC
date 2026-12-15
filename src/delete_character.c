@@ -1,6 +1,6 @@
 /* delete_character.c - module m283de ($283DE-$28604) of the original program.
  *
- * "Delete Character" of the party menu: a saved character file is
+ * The delete command of the party menu: a saved character file is
  * deleted from the save disk after two confirmations.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
@@ -9,7 +9,7 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-extern char *DeleteTitleText;     /* $7336E "delete a character:" */
+extern char *DeleteTitleText;     /* $7336E title of the delete menu */
 extern char *DeleteMenuText;     /* $73526 its entries */
 
 extern __far char FmtInParty2[];        /* $285DC "* %s" */

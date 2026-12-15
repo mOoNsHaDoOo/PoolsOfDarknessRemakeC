@@ -11,7 +11,7 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-extern uint8_t MenuTrainEnabled;  /* $73289 the "Train" entry of the party menu */
+extern uint8_t MenuTrainEnabled;  /* $73289 party menu: training entry */
 extern int8_t  CouldChangeClass;  /* $7792D the member before the key could change class */
 extern __far char ArgDebug[];           /* $278AE argument that allows free training */
 extern __far char MsgTrainingOn[];      /* $278B3 */

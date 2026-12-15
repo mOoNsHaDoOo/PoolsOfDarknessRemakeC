@@ -1,8 +1,8 @@
 /* identify_item.c - module m330f4 ($330F4-$3335C) of the original program.
  *
- * "Id" in the item screen of a shop: for 20 platinum pieces (taken from
- * the money pool when the character has too few) the shopkeeper tells the
- * true name of the item.
+ * The identify command of a shop's item screen: for 20 platinum pieces
+ * (taken from the money pool when the character has too few) the shopkeeper
+ * tells the true name of the item.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */

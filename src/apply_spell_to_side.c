@@ -10,7 +10,7 @@
 #include "pod_game.h"
 
 
-extern __far char FmtBlessIsEffect[];   /* $405D4 "is %s" */
+extern __far char FmtBlessIsEffect[];   /* $405D4 verb + effect name (%s) */
 
 /*
  * SpellNoEffect   [$40522]

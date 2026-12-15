@@ -11,7 +11,7 @@
 
 
 extern __far char MsgIsHealed2[];       /* $2590E */
-extern __far char FmtIsSlowed[];        /* $25919 "is <effect name>" */
+extern __far char FmtIsSlowed[];        /* $25919 verb + effect name */
 
 /*
  * EffectMagicalStone   [$2584c]

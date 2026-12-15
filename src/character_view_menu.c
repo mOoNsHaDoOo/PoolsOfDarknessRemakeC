@@ -133,7 +133,8 @@ void CharacterViewMenu(uint8_t *done)
                             ((it)->spell_slot[2] & SPELL_SELECTED) || \
                             ((it)->spell_slot[3] & SPELL_SELECTED))
 
-/* "<name> was going to scribe from ..." on row 21, then yes or no */
+/* message on row 21 (the character's name, then that he meant to scribe
+ * from the scroll), then yes or no */
 static int8_t ask_lose(char *message, char *question)
 {
     PrintPlayerName(CurrentPlayer, 1, 21, 0);

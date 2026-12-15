@@ -1,9 +1,9 @@
 /* icon_editor_body.c - module m1cba4 ($1CBA4-$1CEF4) of the original program.
  *
  * The body page of the icon editor: the 32 bodies drawn in a grid, the
- * player clicks one (a double click accepts it), "Done" keeps it and
- * "Exit" restores the old body.
- * The module starts with the end of the "Exit" text of the head page
+ * player clicks one (a double click accepts it), the done entry keeps
+ * it and the exit entry restores the old body.
+ * The module starts with the end of the exit label of the head page
  * ($1CBA4, taken for code by the disassembler: IconEditorBodyTextEnd stays in
  * assembler).
  *
@@ -24,7 +24,7 @@ extern __far char BodyExitText[];       /* $1CEF3 */
 
 /*
  * IconBodyDoneClick   [$1cba8]
- * "Done" of the body page: nothing to do, the body is already set.
+ * The done entry of the body page: nothing to do, the body is already set.
  */
 void IconBodyDoneClick(void)
 {
@@ -32,7 +32,7 @@ void IconBodyDoneClick(void)
 
 /*
  * CancelIconBodyPick   [$1cbaa]
- * "Exit" of the body page: the old body comes back.
+ * The exit entry of the body page: the old body comes back.
  */
 void CancelIconBodyPick(void)
 {

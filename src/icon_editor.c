@@ -3,9 +3,9 @@
  * The main page of the combat icon editor: the character's data at the
  * top, the icon in its two poses, buttons to step the head and the body
  * (or to pick them from a grid), the size, and a palette to colour the
- * six parts of the icon; "Undo" swaps the character with the copy taken
- * when the editor started.
- * The module starts with the end of the "Exit" text of the body page
+ * six parts of the icon; the undo entry swaps the character with the copy
+ * taken when the editor started.
+ * The module starts with the end of the exit label of the body page
  * ($1CEF4, taken for code by the disassembler: IconEditorTextEnd stays in
  * assembler).
  *

@@ -22,7 +22,7 @@ extern __far char MsgScrollsDropped2[];  /* $35FC6 */
 
 #define IMPORT_RECORD    0x154  /* character record of the earlier games */
 
-/* name words of an imported scroll: "scroll of 1/2/3 spells" */
+/* name words of an imported scroll: how many spells (1, 2 or 3) it holds */
 #define WORD_ONE_SPELL   0x64
 #define WORD_TWO_SPELLS  0x65
 #define WORD_THREE_SPELLS 0x66

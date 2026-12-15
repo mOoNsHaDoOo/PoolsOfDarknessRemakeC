@@ -1,6 +1,6 @@
 /* sell_item.c - module m32d7a ($32D7A-$330F4) of the original program.
  *
- * "Sell" in the item screen of a shop: the shopkeeper offers half the
+ * The sell command of a shop's item screen: the shopkeeper offers half the
  * value of the item (for a group: of each piece, arrows and bolts by the
  * score).  An item worth nothing can be left to him.  Coins the character
  * cannot carry go to the money pool.

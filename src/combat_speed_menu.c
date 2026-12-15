@@ -1,7 +1,7 @@
 /* combat_speed_menu.c - module m14722 ($14722-$14846) of the original
  * program.
  *
- * "Speed" in the combat menu: faster / slower game speed (0..9).
+ * The speed command of the combat menu: faster / slower game speed (0..9).
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
