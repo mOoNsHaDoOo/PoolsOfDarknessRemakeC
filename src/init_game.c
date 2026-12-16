@@ -129,7 +129,7 @@ void InitGame(void)
     PartyX = 7;
     PartyY = 13;
     PartyFacing = DIR_NORTH;
-    ClearMem(&CurrentWallSet, 4);   /* and CurrentWallSet2 */
+    ClearMem(&CurrentWallSet, 4);   /* and CurrentWallSlot */
     GameLoaded = 1;
     CombatJustEnded = 1;
     GameJustLoaded = 0;

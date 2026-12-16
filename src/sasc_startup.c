@@ -28,12 +28,12 @@
  */
 void CloseConsole(void)
 {
-    CloseDevice(ConsoleRequest1);
-    DeletePort(ConsoleRequest1->reply_port);
-    DeleteStdIO(ConsoleRequest1);
-    CloseDevice(ConsoleRequest2);
-    DeletePort(ConsoleRequest2->reply_port);
-    DeleteStdIO(ConsoleRequest2);
+    CloseDevice(ConsoleRequestWin1);
+    DeletePort(ConsoleRequestWin1->reply_port);
+    DeleteStdIO(ConsoleRequestWin1);
+    CloseDevice(ConsoleRequestWin0);
+    DeletePort(ConsoleRequestWin0->reply_port);
+    DeleteStdIO(ConsoleRequestWin0);
     FreeMem(KeypadKeyMap, KEYMAP_SIZE);
 }
 

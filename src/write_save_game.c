@@ -38,7 +38,7 @@ int32_t WriteSaveGame(int16_t file)
     failed |= FileWrite(file, &PrevGameMode, 1) != 1;
     failed |= FileWrite(file, &GameMode, 1) != 1;
     failed |= FileWrite(file, &CurrentWallSet, 2) != 2;
-    failed |= FileWrite(file, &CurrentWallSet2, 2) != 2;
+    failed |= FileWrite(file, &CurrentWallSlot, 2) != 2;
 
     members = 0;
     for (pl = PartyList; pl != NULL && members < MAX_PARTY; pl = pl->next)

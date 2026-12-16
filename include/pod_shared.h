@@ -477,7 +477,7 @@ struct SndMsgList {
 };
 
 /* exec struct MsgPort ($22 bytes): the reply ports of the driver
- * (SndReplyPort, SndReplyPort2) */
+ * (SndReplyPort, SndQuickReplyPort) */
 struct SndMsgPort {
     int32_t  succ, pred;                /* +$00 ln_Succ, ln_Pred */
     uint8_t  type;                      /* +$08 ln_Type */

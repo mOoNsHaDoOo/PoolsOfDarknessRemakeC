@@ -23,17 +23,18 @@ extern uint16_t DefaultPointer[32];             /* $73F64 the arrow pointer (16 
 #define IND_REMHANDLER         10
 
 /* console.device */
-extern uint8_t ConsoleChar1;                 /* $75744 character read by the first */
-extern uint8_t ConsoleChar2;                 /* $75745 character read by the second */
+extern uint8_t ConsoleCharWin1;              /* $75744 character read by ConsoleRequestWin1 */
+extern uint8_t ConsoleCharWin0;              /* $75745 character read by ConsoleRequestWin0 */
 extern uint8_t LastKeyChar;               /* $75743 */
 extern uint8_t KeyAvailable;              /* $75742 LastKeyChar not read yet */
 extern uint8_t SavedKeypadChars[10];             /* $75734 the keypad characters it replaced */
 extern int8_t KeypadRawKeys[10];              /* $73FA4 raw key codes of the keypad 0..9 */
 
-extern __far char StrConsoleDevice[];   /* $5A2B6 */
-extern __far char StrCursorOff[];       /* $5A2C5 */
-extern __far char StrConsoleDevice2[];  /* $5A2CA */
-extern __far char StrCursorOff2[];      /* $5A2D9 */
+/* one copy of each string for each console */
+extern __far char StrConsoleDeviceWin1[];   /* $5A2B6 "console.device" */
+extern __far char StrCursorOffWin1[];       /* $5A2C5 cursor off */
+extern __far char StrConsoleDeviceWin0[];   /* $5A2CA "console.device" */
+extern __far char StrCursorOffWin0[];       /* $5A2D9 cursor off */
 
 #define CD_ASKKEYMAP            9
 #define CD_SETKEYMAP           10
@@ -266,10 +267,10 @@ void ConsoleQueueRead(struct PodIOStdReq *req)
 {
 
     req->command = CMD_READ;
-    if (req == ConsoleRequest2)
-        req->data = &ConsoleChar2;
+    if (req == ConsoleRequestWin0)
+        req->data = &ConsoleCharWin0;
     else
-        req->data = &ConsoleChar1;
+        req->data = &ConsoleCharWin1;
     req->io_length = 1;
     SendIO(req);
 }
@@ -284,16 +285,16 @@ int8_t KeyPressed(void)
     InputPollNop();
     if (KeyAvailable)
         return 1;
-    if (GetMsg(ConsoleRequest1->reply_port)) {
-        LastKeyChar = ConsoleChar1;
+    if (GetMsg(ConsoleRequestWin1->reply_port)) {
+        LastKeyChar = ConsoleCharWin1;
         KeyAvailable = 1;
-        ConsoleQueueRead(ConsoleRequest1);
+        ConsoleQueueRead(ConsoleRequestWin1);
         return 1;
     }
-    if (GetMsg(ConsoleRequest2->reply_port)) {
-        LastKeyChar = ConsoleChar2;
+    if (GetMsg(ConsoleRequestWin0->reply_port)) {
+        LastKeyChar = ConsoleCharWin0;
         KeyAvailable = 1;
-        ConsoleQueueRead(ConsoleRequest2);
+        ConsoleQueueRead(ConsoleRequestWin0);
         return 1;
     }
     return 0;
@@ -394,15 +395,15 @@ void OpenConsole(void)
     int16_t i;
 
     port = CreatePort(NULL, 0);
-    ConsoleRequest1 = CreateStdIO(port);
-    ConsoleRequest1->data = ScreenWindow1;
-    ConsoleRequest1->io_length = WINDOW_SIZE;
-    OpenDevice(StrConsoleDevice, 0, ConsoleRequest1, 0);
-    ConsoleWrite(ConsoleRequest1, StrCursorOff, 4);
-    ConsoleRequest1->command = CD_ASKKEYMAP;
-    ConsoleRequest1->data = &keymap;
-    ConsoleRequest1->io_length = sizeof(keymap);
-    DoIO(ConsoleRequest1);
+    ConsoleRequestWin1 = CreateStdIO(port);
+    ConsoleRequestWin1->data = ScreenWindow1;
+    ConsoleRequestWin1->io_length = WINDOW_SIZE;
+    OpenDevice(StrConsoleDeviceWin1, 0, ConsoleRequestWin1, 0);
+    ConsoleWrite(ConsoleRequestWin1, StrCursorOffWin1, 4);
+    ConsoleRequestWin1->command = CD_ASKKEYMAP;
+    ConsoleRequestWin1->data = &keymap;
+    ConsoleRequestWin1->io_length = sizeof(keymap);
+    DoIO(ConsoleRequestWin1);
     KeypadKeyMap = AllocMem(0x100, MEMF_PUBLIC_CHIP_CLEAR);
     MoveMem(keymap.lo_map, KeypadKeyMap, 0x100);
     for (i = 0; i <= 9; i++) {
@@ -412,21 +413,21 @@ void OpenConsole(void)
         entry->chars[3] = entry->chars[2] = 0xb0 + i;
     }
     keymap.lo_map = KeypadKeyMap;
-    ConsoleRequest1->command = CD_SETKEYMAP;
-    DoIO(ConsoleRequest1);
-    ConsoleQueueRead(ConsoleRequest1);
+    ConsoleRequestWin1->command = CD_SETKEYMAP;
+    DoIO(ConsoleRequestWin1);
+    ConsoleQueueRead(ConsoleRequestWin1);
 
     port = CreatePort(NULL, 0);
-    ConsoleRequest2 = CreateStdIO(port);
-    ConsoleRequest2->data = ScreenWindow0;
-    ConsoleRequest2->io_length = WINDOW_SIZE;
-    OpenDevice(StrConsoleDevice2, 0, ConsoleRequest2, 0);
-    ConsoleWrite(ConsoleRequest2, StrCursorOff2, 4);
-    ConsoleRequest2->command = CD_SETKEYMAP;
-    ConsoleRequest2->data = &keymap;
-    ConsoleRequest2->io_length = sizeof(keymap);
-    DoIO(ConsoleRequest2);
-    ConsoleQueueRead(ConsoleRequest2);
+    ConsoleRequestWin0 = CreateStdIO(port);
+    ConsoleRequestWin0->data = ScreenWindow0;
+    ConsoleRequestWin0->io_length = WINDOW_SIZE;
+    OpenDevice(StrConsoleDeviceWin0, 0, ConsoleRequestWin0, 0);
+    ConsoleWrite(ConsoleRequestWin0, StrCursorOffWin0, 4);
+    ConsoleRequestWin0->command = CD_SETKEYMAP;
+    ConsoleRequestWin0->data = &keymap;
+    ConsoleRequestWin0->io_length = sizeof(keymap);
+    DoIO(ConsoleRequestWin0);
+    ConsoleQueueRead(ConsoleRequestWin0);
 
     while (KeyPressed())
         GetKey();

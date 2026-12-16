@@ -16,7 +16,7 @@ extern char *TextSpear;  /* $735E6 name of the spear shape */
 extern char *TextBastardSword;  /* $735EE name of the bastard sword shape */
 extern char *TextLongSword;  /* $735F6 name of the long sword shape */
 extern char *TextTwoHandedSword;  /* $735FE name of the two-handed sword shape */
-extern char *TextPlus4;  /* $73776 text of the +4 bonus */
+extern char *TextPlus4;  /* $73776 ItemNameWords[114], the word "+4" */
 
 extern __far char EmptyWeaponText[];    /* $26860 "" */
 extern __far char FmtWeapon1[];         /* $26861 "%s%s" */

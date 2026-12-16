@@ -16,7 +16,7 @@
 #define VIRTUAL_ORIGIN   8000
 
 /* CursorOff2Tail [$5A2DA] (in assembler): not code.  These four bytes are
- * the end of the string StrCursorOff2 ("\x9b" "0 p"), which starts in the
+ * the end of the string StrCursorOffWin0 ("\x9b" "0 p"), which starts in the
  * last byte of module m59B56; the disassembly took them for a function
  * that falls into CloseConsole.  They stay in asm/m5a2da.asm so that the
  * string stays whole (the two modules are linked one after the other). */

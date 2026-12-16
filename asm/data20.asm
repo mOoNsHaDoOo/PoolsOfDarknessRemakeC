@@ -100,8 +100,8 @@
 	xdef	_ComSprPicture
 	xdef	_Unused77AD8
 	xdef	_Unused77ADC
-	xdef	_PartyCheckFlag
-	xdef	_PartyCheckFlag2
+	xdef	_UnusedPartyCheckSet
+	xdef	_UnusedPartyCheckClear
 
 	section	__MERGED,bss
 _DAT_778c4:
@@ -342,9 +342,9 @@ _Unused77AD8:
 	ds.b	4
 _Unused77ADC:
 	ds.b	5
-_PartyCheckFlag:
+_UnusedPartyCheckSet:
 	ds.b	1
-_PartyCheckFlag2:
+_UnusedPartyCheckClear:
 	ds.b	2
 
 	end

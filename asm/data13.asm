@@ -28,7 +28,7 @@
 	xdef	_SndStopRequest
 	xdef	_SndPerVolRequest
 	xdef	_SndReplyPort
-	xdef	_SndReplyPort2
+	xdef	_SndQuickReplyPort
 	xdef	_SndAudioDevice
 	xdef	_SndInstrumentSamples
 	xref	_SndVblankServer
@@ -101,7 +101,7 @@ _SndPerVolRequest:
 	dc.b	$00,$00,$00,$00
 _SndReplyPort:
 	dc.b	$00,$00,$00,$00
-_SndReplyPort2:
+_SndQuickReplyPort:
 	dc.b	$00,$00,$00,$00
 _SndAudioDevice:
 	dc.b	$00,$00,$00,$00

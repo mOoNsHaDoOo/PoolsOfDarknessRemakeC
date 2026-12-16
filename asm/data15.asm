@@ -61,10 +61,10 @@
 	xdef	_KeypadKeyMap
 	xdef	_KeyAvailable
 	xdef	_LastKeyChar
-	xdef	_ConsoleChar1
-	xdef	_ConsoleChar2
-	xdef	_ConsoleRequest2
-	xdef	_ConsoleRequest1
+	xdef	_ConsoleCharWin1
+	xdef	_ConsoleCharWin0
+	xdef	_ConsoleRequestWin0
+	xdef	_ConsoleRequestWin1
 	xdef	_InputInterrupt
 	xdef	_InputRequest
 	xdef	_PointerYOffset
@@ -249,13 +249,13 @@ _KeyAvailable:
 	ds.b	1
 _LastKeyChar:
 	ds.b	1
-_ConsoleChar1:
+_ConsoleCharWin1:
 	ds.b	1
-_ConsoleChar2:
+_ConsoleCharWin0:
 	ds.b	1
-_ConsoleRequest2:
+_ConsoleRequestWin0:
 	ds.b	4
-_ConsoleRequest1:
+_ConsoleRequestWin1:
 	ds.b	4
 _InputInterrupt:
 	ds.b	9

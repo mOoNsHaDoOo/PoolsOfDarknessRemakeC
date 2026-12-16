@@ -51,7 +51,7 @@ int32_t SndInit(void)
     SndReplyPort = &mem->reply_port;
     mem->reply_port2.type = NT_MSGPORT;
     mem->reply_port2.flags = PA_IGNORE;
-    SndReplyPort2 = &mem->reply_port2;
+    SndQuickReplyPort = &mem->reply_port2;
 
     rate = EXEC->vblank_frequency;
     SndVblankRate = rate;

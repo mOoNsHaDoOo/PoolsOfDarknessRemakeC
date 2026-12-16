@@ -138,7 +138,7 @@ int32_t __saveds SndStart(void)
     list->tail_pred = list;
     list->tail = NULL;
     list->head = &list->tail;
-    list = &SndReplyPort2->msg_list;
+    list = &SndQuickReplyPort->msg_list;
     list->tail_pred = list;
     list->tail = NULL;
     list->head = &list->tail;
@@ -171,8 +171,8 @@ int32_t __saveds SndStart(void)
     request = SndPerVolRequest;
     CopyMem(flush, request, sizeof (struct PodIOAudio));
     request->command = ADCMD_PERVOL;
-    flush->reply_port = SndReplyPort2;
-    request->reply_port = SndReplyPort2;
+    flush->reply_port = SndQuickReplyPort;
+    request->reply_port = SndQuickReplyPort;
     return 0;
 }
 

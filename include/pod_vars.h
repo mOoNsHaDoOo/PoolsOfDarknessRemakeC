@@ -109,7 +109,7 @@ extern struct StudyState StudyState;    /* $75B81 learning spells while resting 
 extern char CampPicFileName[21];        /* $75B2B picture to show again after the camp ("" none) */
 
 /* 3D view and maps */
-extern int16_t CurrentWallSet;          /* $75F2C wall set of the backdrop (0: none), followed by CurrentWallSet2 */
+extern int16_t CurrentWallSet;          /* $75F2C wall set of the backdrop (0: none), followed by CurrentWallSlot */
 extern struct PictureSlot *BackdropPicture;      /* $779EC backdrop of the 3D view (followed by SkyGroundPicture) */
 extern struct PictureSlot *MapIconSets[3];      /* $77A5C pictures of the map icon sets (NULL: not loaded) */
 
@@ -125,7 +125,7 @@ extern void *ScreenWindow1;             /* $77F3E intuition Window of screen 1 *
 
 /* sound and music */
 extern struct SndMsgPort *SndReplyPort; /* $7487E reply port of the write requests (those not playing wait in it) */
-extern struct SndMsgPort *SndReplyPort2; /* $74882 reply port of the flush/volume requests */
+extern struct SndMsgPort *SndQuickReplyPort; /* $74882 reply port of the flush and period/volume requests, sent IOF_QUICK: never read */
 extern uint32_t SndTempoRampTime;       /* $747B6 duration of the tempo slide (<< 8; 0: none) */
 extern struct TaskData *MusicTask;      /* $755E4 the music task (AllocMem) */
 
@@ -311,8 +311,8 @@ extern int16_t GadgetCount;                      /* $7572C */
 extern Gadget *GadgetBuffer;                     /* $7572E room for MaxGadgets gadgets */
 extern int16_t MaxGadgets;                       /* $75732 */
 extern struct PodKeyMapEntry *KeypadKeyMap;      /* $7573E the keymap changed for the keypad */
-extern struct PodIOStdReq *ConsoleRequest2;      /* $75746 reads the keys of window 0 */
-extern struct PodIOStdReq *ConsoleRequest1;      /* $7574A reads the keys of window 1 */
+extern struct PodIOStdReq *ConsoleRequestWin0;  /* $75746 console.device on ScreenWindow0: reads its keys into ConsoleCharWin0 */
+extern struct PodIOStdReq *ConsoleRequestWin1;  /* $7574A console.device on ScreenWindow1: reads its keys into ConsoleCharWin1 (also asks the keymap) */
 extern struct PodInterrupt InputInterrupt;       /* $7574E the input handler */
 extern struct PodIOStdReq *InputRequest;         /* $75764 */
 extern struct PointerSprite *BlankPointerData;   /* $75776 an empty sprite */
@@ -362,14 +362,14 @@ extern uint8_t CombatMenuAnswered;               /* $75E29 (here) result of the 
 extern uint8_t PartyFacing;                      /* $75F22 0..7 (north, north-east, ...) */
 extern uint8_t WallAhead;                        /* $75F23 */
 extern uint8_t SquareFlagsHere;                  /* $75F24 flags of the party's square */
-extern int16_t CurrentWallSet2;                  /* $75F2E slot the current wall set went into */
+extern int16_t CurrentWallSlot;                  /* $75F2E slot of WallDefs the current wall set went into (LoadWallSet; saved with the game) */
 extern struct Body Bodies[];                     /* $768F6 */
 extern uint8_t EnemyDirections;                  /* $768FC directions (bits 0-3) the enemies come from */
 extern uint8_t CombatantCount;                   /* $768FD */
 extern uint8_t BodyCount;                        /* $768FE */
 extern uint8_t ViewRedrawFlag;                   /* $76950 cleared before every 3D view */
-extern uint8_t UnusedCombatFlag1;                /* $76958 */
-extern uint8_t UnusedCombatFlag2;                /* $76959 */
+extern uint8_t UnusedCombatFlag1;                /* $76958 cleared by InitGame, ResetGameState and StartCombat, never read */
+extern uint8_t UnusedCombatFlag2;                /* $76959 cleared with UnusedCombatFlag1, never read */
 extern uint8_t MenuHasKeys;                      /* $7695A the menu has the keyboard (Esc: the keypad moves) */
 extern uint8_t MoraleValue;                      /* $76961 morale value checked (scripts may change it) */
 extern uint8_t EnemyStrength;                    /* $76962 hit points left to the opponents, % (steps of 5) */

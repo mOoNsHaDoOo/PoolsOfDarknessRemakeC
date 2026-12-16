@@ -49,7 +49,7 @@
 	xdef	_CombatWallSouth
 	xdef	_CombatTerrainKind
 	xdef	_CurrentWallSet
-	xdef	_CurrentWallSet2
+	xdef	_CurrentWallSlot
 	xdef	_CombatTurnPool
 	xdef	_PlacingSide
 	xdef	_DeployMasks
@@ -220,7 +220,7 @@ _CombatTerrainKind:
 	ds.b	2
 _CurrentWallSet:
 	ds.b	2
-_CurrentWallSet2:
+_CurrentWallSlot:
 	ds.b	2
 _CombatTurnPool:
 	ds.b	2

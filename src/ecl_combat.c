@@ -28,9 +28,9 @@ extern __far char MsgPartyKilled[];     /* $2F47C */
 #define ECL_DMG_SAVE_TYPE      0x07
 #define ECL_DMG_CURRENT_PLAYER 0x80
 
-/* flags written only by PARTY CHECK */
-extern uint8_t PartyCheckFlag;          /* $77AE1 set to $FF by PARTY CHECK */
-extern uint8_t PartyCheckFlag2;         /* $77AE2 cleared by PARTY CHECK */
+/* flags written only by PARTY CHECK (EclCheckParty), never read */
+extern uint8_t UnusedPartyCheckSet;     /* $77AE1 set to $FF by PARTY CHECK */
+extern uint8_t UnusedPartyCheckClear;   /* $77AE2 cleared by PARTY CHECK */
 
 /*
  * EclClearMonsters   [$2ed08]
@@ -59,8 +59,8 @@ void EclCheckParty(void)
     MakeWord(EclOperandLo[4], EclOperandHi[4]);
     MakeWord(EclOperandLo[5], EclOperandHi[5]);
     MakeWord(EclOperandLo[6], EclOperandHi[6]);
-    PartyCheckFlag = 0xff;
-    PartyCheckFlag2 = 0;
+    UnusedPartyCheckSet = 0xff;
+    UnusedPartyCheckClear = 0;
 }
 
 /*

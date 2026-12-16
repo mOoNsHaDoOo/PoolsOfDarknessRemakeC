@@ -52,5 +52,5 @@ void LoadWallSet(int16_t wall_set, int16_t slot)
     LoadBackdrop((uint8_t)wall_set);
     BackdropHookNop();          /* the original passes $20, $73 and the picture data */
     CurrentWallSet = (uint8_t)wall_set;
-    CurrentWallSet2 = (uint8_t)slot;
+    CurrentWallSlot = (uint8_t)slot;
 }

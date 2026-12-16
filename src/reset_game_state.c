@@ -31,7 +31,7 @@ void ResetGameState(void)
     PartyY = 13;
     PartyFacing = DIR_EAST;
     PartyListKeys = 1;
-    ClearMem(&CurrentWallSet, 4);   /* and CurrentWallSet2 */
+    ClearMem(&CurrentWallSet, 4);   /* and CurrentWallSlot */
     CombatJustEnded = 1;
     GameJustLoaded = 0;
     RestEncounterCounter = 0;

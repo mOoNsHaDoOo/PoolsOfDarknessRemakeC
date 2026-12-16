@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_StrConsoleDevice
-	xdef	_StrCursorOff
-	xdef	_StrConsoleDevice2
-	xdef	_StrCursorOff2
+	xdef	_StrConsoleDeviceWin1
+	xdef	_StrCursorOffWin1
+	xdef	_StrConsoleDeviceWin0
+	xdef	_StrCursorOffWin0
 	xref	_StartInput
 	xref	_CloseInput
 	xref	_HidePointer
@@ -61,13 +61,13 @@
 ; _IsShiftHeld [$5a10c-$5a114] is implemented in C (src/)
 
 ; _OpenConsole [$5a114-$5a2b6] is implemented in C (src/)
-_StrConsoleDevice:
+_StrConsoleDeviceWin1:
 	dc.b	'console.device',0
-_StrCursorOff:
+_StrCursorOffWin1:
 	dc.b	$9b,$30,$20,$70,$00
-_StrConsoleDevice2:
+_StrConsoleDeviceWin0:
 	dc.b	'console.device',0
-_StrCursorOff2:
+_StrCursorOffWin0:
 	dc.b	$9b
 
 	end

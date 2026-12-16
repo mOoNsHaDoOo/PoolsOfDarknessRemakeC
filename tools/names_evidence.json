@@ -5492,20 +5492,20 @@
   "set by EclStartArea; UpdateAfterMove forces a full redraw then clears it"
  ],
  "0x7119e": [
-  "RaceAgeLimit1",
-  "per race (stride 10) age threshold: strength +1 above it (ApplyAbilityLimits); elf 550"
+  "RaceMiddleAge",
+  "RaceAgeTable[].middle_age (stride 10; this address: elf 550 = DMG start of middle age); ApplyAbilityLimits: strength +1 above it, wisdom -1 up to it"
  ],
  "0x711a0": [
-  "RaceAgeLimit2",
-  "second age threshold: strength -1, intelligence/wisdom +1; elf 875"
+  "RaceOldAge",
+  "RaceAgeTable[].old (elf 875 = DMG start of old age); above it strength/constitution -1, intelligence/wisdom +1"
  ],
  "0x711a2": [
-  "RaceAgeLimit3",
-  "third age threshold: strength -2; elf 1200"
+  "RaceVenerableAge",
+  "RaceAgeTable[].venerable (elf 1200 = DMG start of venerable age); above it strength/dexterity -2, constitution -1, wisdom +1"
  ],
  "0x711a4": [
-  "RaceAgeLimit4",
-  "fourth age threshold: strength -1; elf 1600 (AD&D thresholds shifted by one step)"
+  "RaceAncientAge",
+  "RaceAgeTable[].ancient (elf 1600 = DMG end of venerable age); above it strength/dexterity/constitution -1, intelligence/wisdom +1 (the DMG effects applied one category late)"
  ],
  "0x5a45c": [
   "CStartup",

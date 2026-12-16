@@ -31,7 +31,7 @@ int16_t ReadSaveGame(int16_t file)
     failed |= FileRead(file, &PrevGameMode, 1) != 1;
     failed |= FileRead(file, &GameMode, 1) != 1;
     failed |= FileRead(file, &CurrentWallSet, 2) != 2;
-    failed |= FileRead(file, &CurrentWallSet2, 2) != 2;
+    failed |= FileRead(file, &CurrentWallSlot, 2) != 2;
     failed |= FileRead(file, &members, 2) != 2;
 
     GameLoaded = 1;
@@ -75,7 +75,7 @@ void LoadSavedGame(char *file_name)
         LoadBigPic(AreaStyleBigPics[GameVars->area_style]);
     } else if (CurrentWallSet > 0) {
         LoadAreaMap(GameVars->area_map_request);
-        LoadWallSet(CurrentWallSet, CurrentWallSet2);
+        LoadWallSet(CurrentWallSet, CurrentWallSlot);
     }
 
     if (PrevAreaStyle != GameVars->area_style) {
