@@ -48,7 +48,7 @@ void LoadImagePalette(int16_t res, int16_t entry)
         count = info.count;
     } else {
         first = 0;
-        if (PaletteLockedStub())
+        if (Is256ColourDisplay())
             count = 0x100;
         else
             count = (PixelByteShift() != 0) ? 0x10 : 0x100;

@@ -60,7 +60,7 @@ extern struct RastPortData *DrawRastPort;       /* $7559A RastPort of the pen (S
  * below the space when the font file has them */
 extern uint8_t FontGlyphs[][GLYPH_ROWS];           /* $73A0D 96 glyphs */
 extern uint8_t FontExtraGlyphs[][GLYPH_ROWS];      /* $73D0D 32 glyphs */
-extern int8_t  ColourRemapLoaded;                 /* $73A0C the extra glyphs are there */
+extern int8_t  FontExtraGlyphsLoaded;              /* $73A0C the extra glyphs are there */
 
 /* PlotPixel: masks of the last colour drawn, per plane (and, then xor);
  * stored from plane 3 down to plane 0 */
@@ -244,7 +244,7 @@ int32_t ReadFontFile(int16_t file)
     if (FileRead(file, FontGlyphs, 96 * GLYPH_ROWS) != 96 * GLYPH_ROWS)
         return 0;
     if (FileRead(file, FontExtraGlyphs, 32 * GLYPH_ROWS) == 32 * GLYPH_ROWS)
-        ColourRemapLoaded = 1;
+        FontExtraGlyphsLoaded = 1;
     return 1;
 }
 
@@ -257,7 +257,7 @@ void LoadFontFile(int16_t disk, char *name)
     char file_name[FILE_NAME_SIZE];
 
     strcpy(file_name, name);
-    ColourRemapLoaded = 0;
+    FontExtraGlyphsLoaded = 0;
     SetFileExtension(file_name, FontExtension, 1);
     LoadFromDisk((int8_t)disk, file_name, FILE_READ, (FileCallback)ReadFontFile);
 }
@@ -303,7 +303,7 @@ int16_t PlotPixel(int16_t row, int16_t column, int16_t ch, int16_t colour)
             || column > SCREEN_WIDTH - 8)
         return entry_d0;
     if (c < FIRST_GLYPH) {
-        if (ColourRemapLoaded)
+        if (FontExtraGlyphsLoaded)
             c += 0x60;          /* the extra glyphs follow the 96 */
         else
             c = 0;
@@ -636,12 +636,12 @@ int16_t PlaneCount(void)
 }
 
 /*
- * PaletteLockedStub   [$53f30]
- * Always 0.  The callers (LoadImagePalette, SetPointerFromImage) take
- * 256 colours and copy every plane of an image when it is true: a display
- * the Amiga version never has (the name is a guess).
+ * Is256ColourDisplay   [$53f30]
+ * Always 0.  When it is true the callers (LoadImagePalette,
+ * SetPointerFromImage) take 256 colours and copy every plane of an
+ * image: a 256-colour display, which the Amiga version never has.
  */
-int8_t PaletteLockedStub(void)
+int8_t Is256ColourDisplay(void)
 {
     return 0;
 }

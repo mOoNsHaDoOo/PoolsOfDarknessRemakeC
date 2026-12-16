@@ -1257,7 +1257,7 @@
 0x53f18 ScreenWidth
 0x53f1e PixelByteShift
 0x53f22 PlaneCount
-0x53f30 PaletteLockedStub
+0x53f30 Is256ColourDisplay
 0x53f34 SelectPlane
 0x53f88 SetDrawPos
 0x53fc2 DrawPosAddr

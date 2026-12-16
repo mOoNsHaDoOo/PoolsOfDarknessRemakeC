@@ -4056,7 +4056,7 @@
   "empty function called by LoadImagePalette"
  ],
  "0x53f30": [
-  "PaletteLockedStub",
+  "Is256ColourDisplay",
   "always returns 0; called by LoadImagePalette and SetPointerFromImage"
  ],
  "0x5726c": [
@@ -5076,8 +5076,8 @@
   "block allocated by AllocDBBuffer and returned by TextHuffmanTable"
  ],
  "0x73a0c": [
-  "ColourRemapLoaded",
-  "ReadFontFile sets 1 after reading the extra 0x100-byte remap table; PlotPixel uses remapped colours only when set"
+  "FontExtraGlyphsLoaded",
+  "ReadFontFile sets 1 after reading the 32 extra glyphs (0x100 bytes); PlotPixel draws codes below the first glyph with them only when set"
  ],
  "0x73f44": [
   "SamplePlaying",

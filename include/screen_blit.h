@@ -43,7 +43,7 @@ int16_t ScreenHeight(void);
 int16_t ScreenWidth(void);
 int16_t PixelByteShift(void);
 int16_t PlaneCount(void);
-int8_t PaletteLockedStub(void);
+int8_t Is256ColourDisplay(void);
 void SelectPlane(int16_t plane);
 void SetDrawPos(int16_t row, int16_t column);
 void *DrawPosAddr(void);

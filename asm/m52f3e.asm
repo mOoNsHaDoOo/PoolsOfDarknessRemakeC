@@ -37,7 +37,7 @@
 	xref	_ScreenWidth
 	xref	_PixelByteShift
 	xref	_PlaneCount
-	xref	_PaletteLockedStub
+	xref	_Is256ColourDisplay
 	xref	_SelectPlane
 	xref	_SetDrawPos
 	xref	_DrawPosAddr
@@ -117,7 +117,7 @@ _FontExtension:
 
 ; _PlaneCount [$53f22-$53f30] is implemented in C (src/)
 
-; _PaletteLockedStub [$53f30-$53f34] is implemented in C (src/)
+; _Is256ColourDisplay [$53f30-$53f34] is implemented in C (src/)
 
 ; _SelectPlane [$53f34-$53f88] is implemented in C (src/)
 

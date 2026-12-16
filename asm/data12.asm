@@ -29,7 +29,7 @@
 	xdef	_ScreenSetups
 	xdef	_Palette
 	xdef	_BlackPalette
-	xdef	_ColourRemapLoaded
+	xdef	_FontExtraGlyphsLoaded
 	xdef	_FontGlyphs
 	xdef	_FontExtraGlyphs
 	xdef	_GlyphMaskColour
@@ -214,7 +214,7 @@ _BlackPalette:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-_ColourRemapLoaded:
+_FontExtraGlyphsLoaded:
 	dc.b	$00
 _FontGlyphs:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$18,$18,$18,$18,$18,$00,$18,$00

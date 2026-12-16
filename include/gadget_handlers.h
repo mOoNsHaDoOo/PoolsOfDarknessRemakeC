@@ -46,7 +46,9 @@ struct Sample {
 #define GADF_EXIT       0x10    /* activating it ends the dialog */
 #define GADF_UNDERLINE  0x20    /* first letter of the label in the hotkey colour */
 #define GADF_HORIZONTAL 0x40    /* slider: horizontal (along the row); button: label
-                                   not centred; area: the owner tests the hits */
+                                   not centred; underlined button (find_in_area.c):
+                                   label in white, no hot-key letter; area: the
+                                   owner tests the hits */
 #define GADF_DRAWN      0x80    /* up to date on screen (cleared: redraw) */
 
 /* index of a gadget in GadgetTable, the argument of the owner callbacks */

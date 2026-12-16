@@ -442,8 +442,8 @@ void SetPointerFromImage(int16_t res, int16_t entry)
     CustomPointerImage.hot_x = (int8_t)info.x_origin;
     CustomPointerImage.height = (uint8_t)info.height;
     CustomPointerImage.width = info.width;
-    MoveMem(data, CustomPointerImage.image, (PaletteLockedStub() ? PlaneCount() : 1) * copy_size);
-    data += (int32_t)(PaletteLockedStub() ? PlaneCount() : 1) * plane_size;
+    MoveMem(data, CustomPointerImage.image, (Is256ColourDisplay() ? PlaneCount() : 1) * copy_size);
+    data += (int32_t)(Is256ColourDisplay() ? PlaneCount() : 1) * plane_size;
     for (p = 0; p < MinWord(PlaneCount(), 4); p++) {
         if (p == 0 || !(info.format & 0xe0) || (info.format & 0xf0) >= 0xd0)
             MoveMem(data, CustomPointerImage.planes[p], copy_size);
