@@ -59,8 +59,9 @@ void EffectNeedsPlus3Weapon(void)
 
 /*
  * EffectFireResistRing   [$251c8]
- * Fire does 2 less per die (at least 1 per die), +4 to the saving throw;
- * a fire that is not a spell has no further effect.
+ * Fire does 2 less per die (at least 1 per die) and gives +4 to the
+ * saving throw; a fire that is not magical (no DMG_MAGIC) is cancelled
+ * altogether, damage included (CancelIncomingEffect).
  */
 void EffectFireResistRing(struct Player *pl, struct Effect *ef, int16_t removing)
 {

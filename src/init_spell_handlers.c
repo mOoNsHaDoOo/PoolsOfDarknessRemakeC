@@ -198,8 +198,8 @@ void InitSpellHandlers(void)
  * Can the character use spells of the class of this spell?  Cleric
  * spells: wisdom 9+ and a cleric, or a paladin above level 8.  Druid
  * spells: wisdom 9+ and a ranger.  Magic-user spells: intelligence 9+
- * and a magic-user (not a human holding something in readied slot 2 in
- * combat), a ranger above level 8 or, reading a scroll (from_scroll), a
+ * and a magic-user (not a human wearing armour, RD_ARMOR, in combat), a
+ * ranger above level 8 or, reading a scroll (from_scroll), a
  * thief above level 10.
  */
 int8_t CanUseSpellClass(struct Player *pl, int16_t spell, int16_t from_scroll)

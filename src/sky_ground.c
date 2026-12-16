@@ -50,7 +50,8 @@ static int8_t has_drained_levels(Player *pl)
 /*
  * FullyRestoreParty   [$4aa02]
  * Every member is cured of everything: enfeeblement, blindness, disease,
- * poison, death (resurrection, playable races only), petrification,
+ * poison, death (resurrection: not for elves, see SpellResurrection),
+ * petrification,
  * drained levels; abilities recomputed and hit points restored.
  */
 void FullyRestoreParty(void)

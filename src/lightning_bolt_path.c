@@ -2,7 +2,8 @@
  * program.
  *
  * Lightning bolt: the bolt goes from the cell aimed at away from the
- * caster and can bounce back from a wall of a dungeon map; slow.
+ * caster and can bounce back from a wall of a dungeon map.  Also the
+ * Slow spell.
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"

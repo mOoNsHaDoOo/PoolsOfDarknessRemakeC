@@ -16,7 +16,7 @@ extern __far char MsgFallsAsleep[];     /* $40C2C */
 
 /*
  * SpellShockingGrasp   [$40ab4]
- * Damage type 12.
+ * Damage type 12 (DMG_ELECTRICITY | DMG_MAGIC).
  */
 void SpellShockingGrasp(void)
 {

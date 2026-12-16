@@ -13,8 +13,8 @@
  * ($2FA58, $2FA5E, ... $2FA94, all equal); the first one is used */
 extern __far char NameFinal[];          /* $2FA58 */
 
-/* operands of the current command (index 1..) */
-
+/* the operands of the current command (index 1..) are EclOperandLo,
+ * EclOperandHi and EclOperandType of pod_vars.h */
 
 #define NOT_FOUND        0xff
 
@@ -26,7 +26,9 @@ extern __far char NameFinal[];          /* $2FA58 */
 /*
  * EclAddNpc   [$2f5e6]
  * ADD NPC id, share: the character joins the party as an NPC; share is
- * halved into the control byte.
+ * halved into the control byte of CurrentPlayer.  With a full party
+ * AddNpcToParty adds nobody, and the member who was current gets that
+ * control byte (and becomes an NPC) all the same.
  */
 void EclAddNpc(void)
 {

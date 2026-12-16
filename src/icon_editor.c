@@ -222,7 +222,7 @@ void IconBodyPickClick(void)
 /*
  * DrawIconEditor   [$1d248]
  * The frame and the picture of the editor; name (and NPC), sex, race,
- * age, alignment, class (a dual-class human: old and new class), the
+ * age, alignment, class (a dual-class human: new and old class), the
  * labels and the colour grid.
  */
 void DrawIconEditor(void)
@@ -254,7 +254,8 @@ void DrawIconEditor(void)
 
     strcpy(text, ClassNames[(int8_t)CurrentPlayer->char_class]);
     if (CurrentPlayer->race == RACE_HUMAN) {
-        /* a former class still in use is shown first */
+        /* the first former class that works again (its level below the
+         * new one) is added after the current class */
         for (cls = 0; cls <= 6; cls++) {
             if (CurrentPlayer->level_former[cls] != 0 &&
                 (uint8_t)DualClassLevel(CurrentPlayer) > CurrentPlayer->level_former[cls]) {

@@ -9,8 +9,9 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-/* chooses the targets of a spell or special attack: kind, count, set to
- * non zero when a target was found */
+/* ChooseSpellTargetsHook (pod_vars.h) chooses the targets of a spell or
+ * special attack: the spell whose targeting is used, the computer-control
+ * flag, and *ok set to non zero when a target was found */
 
 extern __far char MsgGazes2[];          /* $2566C */
 extern __far char MsgStaresBlankly[];   /* $25675 */

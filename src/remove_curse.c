@@ -1,7 +1,7 @@
 /* remove_curse.c - module m41876 ($41876-$4194A) of the original program.
  *
- * Remove curse: the curse effect, otherwise the first cursed item of the
- * target (it can be unreadied).
+ * Remove curse: cures a strength drain (EF_STRENGTH_DRAIN) of the target,
+ * otherwise frees its first cursed item (it can be unreadied).
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"

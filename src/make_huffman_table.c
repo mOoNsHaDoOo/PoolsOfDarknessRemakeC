@@ -20,8 +20,8 @@ extern __far char MsgMakeTableCount[];      /* $521CE */
 /*
  * MakeHuffmanTable   [$52144]
  * Arguments after the table: pairs (int16_t code length, char *symbols with
- * that length), ended by a length 0.  Error if the codes do not fill the
- * first table exactly.
+ * that length), ended by a length 0.  Error if the codes and the two
+ * escape entries do not fill the first table exactly.
  */
 void MakeHuffmanTable(uint8_t *table, ...)
 {

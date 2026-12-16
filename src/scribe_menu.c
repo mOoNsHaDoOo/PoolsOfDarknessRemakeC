@@ -26,8 +26,9 @@ static int16_t knows_spell(uint8_t spell)
 #define SLOT_MARKED_WITH(slot, spell) \
     (((slot) & SPELL_SELECTED) && ((slot) & SPELL_ID_MASK) == (spell))
 
-/* looks for the spell already marked on a carried scroll; shows a message
- * for every match (the original does the same) */
+/* looks for the spell already marked on a carried scroll and shows a
+ * message; on a plain scroll the message is shown once per marked slot
+ * holding the spell (the original does the same) */
 static int8_t already_scribing(uint8_t spell)
 {
     struct Item *it, *scroll;
@@ -60,8 +61,9 @@ static int8_t already_scribing(uint8_t spell)
     return found;
 }
 
-/* marks the first slot holding the spell on the first carried item (or
- * scroll inside a container) that has it */
+/* marks the first slot holding the spell (unmarked) on the first carried
+ * item (or scroll inside a container) that has it; the item type is not
+ * checked */
 static void mark_for_scribing(uint8_t spell)
 {
     struct Item *it, *scroll;

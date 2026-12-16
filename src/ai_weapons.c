@@ -44,9 +44,11 @@ extern __far char MsgIsKilled[];        /* $1832A */
 /*
  * AiRateWeapon   [$175ee]
  * Worth of a weapon for the combatant against the current target (set up
- * by AiReadyBestWeapon): average of its damage dice, magic bonus, rate of
- * fire of a missile weapon, one-handed bonus; 0 when the hands are not
- * enough, the weapon is cursed or its bonus does not hurt the target.
+ * by AiReadyBestWeapon): dice count x sides (its maximum damage), 8 per
+ * point of magic bonus, 2 per point of damage bonus, 2 x rate - 2 for a
+ * launcher, 3 when one-handed; halved when the target resists that kind
+ * of weapon; 0 when the hands are not enough, the weapon is cursed or its
+ * bonus does not hurt the target.
  */
 int8_t AiRateWeapon(struct Player *pl, struct Item *weapon)
 {
@@ -320,8 +322,8 @@ void AiUnusedHook(void)
 
 /*
  * PrepareCombatTurn   [$17d36]
- * Start of a combatant's round: can it cast spells (it has some memorized)
- * and use items (not inside a cloud), its attacks, its initiative (d6 +
+ * Start of a combatant's round: can it cast spells (it has some memorized
+ * and is not inside a cloud) and use items (not inside a cloud), its attacks, its initiative (d6 +
  * dexterity bonus, -6 when its side is surprised; 0 = no turn) and its
  * movement.
  */
@@ -367,7 +369,7 @@ void PrepareCombatTurn(struct Player *pl)
 /*
  * AttackDamage   [$17f1c]
  * Rolls the damage of the attacker's attack number `attack' (1 or 2) into
- * DamageAmount (scripts can change it through the events); a backstab
+ * DamageAmount (the effects can change it through the events); a backstab
  * multiplies it by 2 + (thief level - 1) / 4, at most 5.
  */
 void AttackDamage(struct Player *attacker, struct Player *defender, int16_t attack)

@@ -33,8 +33,6 @@ extern uint8_t LoadGameRequested;       /* $74E12 */
 #define OP_DIVIDE       6
 #define OP_MULTIPLY     7
 
-/* data without a name before (names given for this module) */
-
 /*
  * SetLoadGameRequested   [$2ddc0]
  * Sets the flag that makes the adventure loop and the main loop load a
@@ -224,8 +222,9 @@ void EclLoadCharacter(void)
 
 /*
  * EclSetupMonster   [$2e0a8]
- * SETUP MONSTER sprite, distance, picture, x: the monster seen in the 3D
- * view, at the given distance or closer when a wall is nearer.
+ * SETUP MONSTER sprite, distance, picture, directions: the monster seen
+ * in the 3D view, at the given distance or closer when a wall is nearer;
+ * the fourth operand goes to EnemyDirections.
  */
 void EclSetupMonster(void)
 {

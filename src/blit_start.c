@@ -8,7 +8,8 @@
  */
 #include "pod.h"
 
-/* shadow copy of the blitter registers prepared by the callers */
+/* BlitShadow (pod_vars.h): the shadow copy of the blitter registers that
+ * the callers prepare */
 
 /*
  * BlitStart   [$544e8]

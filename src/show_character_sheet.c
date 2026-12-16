@@ -28,7 +28,8 @@ extern __far char LabelCon[];           /* $30F12 */
 extern __far char LabelCha[];           /* $30F17 */
 
 
-/* names (DATA) */
+/* the name tables (StatusNames, SexNames, RaceNames, ...) are declared in
+ * pod_vars.h */
 
 /* PrintItemName takes the owner as two words it does not read */
 #define OWNER_WORDS(pl)  (int16_t)((uint32_t)(pl) >> 16), (int16_t)(uint32_t)(pl)

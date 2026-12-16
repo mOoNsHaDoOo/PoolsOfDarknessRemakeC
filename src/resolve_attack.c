@@ -269,8 +269,8 @@ void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from
 
 /*
  * RangePenalty   [$19596]
- * Missiles beyond a third of the weapon's range hit an armour class 2
- * worse, beyond two thirds 3 more.  Without a missile weapon the step is
+ * Beyond a third of the weapon's range the target's armour class counts
+ * 2 better (armor_class + 2: harder to hit), beyond two thirds 3 more.  Without a missile weapon the step is
  * the distance itself (no penalty).
  */
 void RangePenalty(struct Player *attacker, struct Player *defender, uint8_t *armor_class)

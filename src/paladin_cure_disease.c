@@ -1,8 +1,8 @@
 /* paladin_cure_disease.c - module m33e7a ($33E7A-$33FC6) of the original program.
  *
  * The paladin's Cure Disease on the character sheet.  The game has no
- * diseases to look for: the target is always "not diseased", and if the
- * player insists, a use is spent and the paladin gets EF_CURE_DISEASE_USED.
+ * diseases to look for: the target is always reported free of disease,
+ * and if the player insists, a use is spent and the paladin gets EF_CURE_DISEASE_USED.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
@@ -18,7 +18,7 @@ extern __far char MsgCureAnyway[];       /* $33F96 */
 extern __far char FmtIsCured[];          /* $33FA4, never shown */
 extern __far char FmtCuresTheHealthy[];  /* $33FB0 */
 
-#define CURE_DISEASE_TIME    0x2760
+#define CURE_DISEASE_TIME    0x2760     /* minutes: one week */
 
 /*
  * PaladinCureDisease   [$33e7a]

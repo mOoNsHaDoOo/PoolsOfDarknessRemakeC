@@ -15,7 +15,7 @@
 
 extern __far char MsgLoadUnsavedGame[]; /* $12774 */
 
-/* DATA hunk objects not named yet (addresses of the original) */
+/* DATA hunk pointers used only by this module */
 extern char *TextCampTitle;               /* $733E6 title of the camp screen */
 extern char *CampMenuText;                /* $7359A entries of the camp menu */
 

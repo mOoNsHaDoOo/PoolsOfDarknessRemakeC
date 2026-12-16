@@ -21,8 +21,6 @@ extern __far char FmtMemberGainsXp[];   /* $2FDD4 the same for one member (%s: n
 #define DESTROY_MAGIC_ONLY  0x80        /* DESTROY ITEMS: only items with a bonus */
 #define DESTROY_TYPE        0x7f
 
-/* data without a name before (names given for this module) */
-
 /*
  * EclProgram   [$2fa9a]
  * PROGRAM n: 0 the load game menu, 1 the finale, 2 quit, 9 the camp menu

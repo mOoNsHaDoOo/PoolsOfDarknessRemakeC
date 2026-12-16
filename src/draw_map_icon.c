@@ -11,7 +11,7 @@
 #define ICON_SETS   4
 
 #define SET_IS_DUNGEON(n)  ((uint8_t)MapIconSetIsDungeon[n])
-extern uint16_t MapIconSetBase[];           /* $71C1C icon number before the first of set n */
+extern uint16_t MapIconSetBase[];           /* $71C1C base of set n: an icon is entry icon - base + 1 of its set */
 extern uint16_t MapIconSetLast[];           /* $71C24 last icon number of set n */
 
 /*
