@@ -7,7 +7,8 @@
  * or around it), filling the group in growing rings from its middle; a
  * group that is full, or blocked by walls, moves to another side.  The
  * party members that cannot be placed but are not real members (summoned
- * creatures...) are removed; the dead and the petrified lie as bodies.
+ * creatures...) are removed; the members placed that are down (but not
+ * gone) lie on the map as bodies, or as statues when petrified.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
@@ -38,6 +39,7 @@ extern int8_t DeployCol;                  /* $76416 column being set / of a body
 extern uint8_t EnemyDeployDir;            /* $76417 direction the last enemy group came from */
 extern uint8_t PlacingIndex;              /* $76418 combatant being placed (index of Combatants) */
 
+/* not used: lay_body writes CELL_BODY / CELL_STONE_BODY (the same codes) */
 #define TILE_BODY        0x1f
 #define TILE_STATUE      0x1e
 

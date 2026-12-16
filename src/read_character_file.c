@@ -44,7 +44,8 @@ void DeleteCharacterFile(struct Player *pl)
 
 /*
  * ReadCharacterFile   [$357de]
- * Called by LoadFromDisk with the open file; reads into LoadTarget.
+ * Reads a character from the open file into LoadTarget (a LoadFromDisk
+ * callback; ReadSaveGame also calls it for each member of a saved game).
  * True when the whole character was read.
  */
 int8_t ReadCharacterFile(int16_t file)

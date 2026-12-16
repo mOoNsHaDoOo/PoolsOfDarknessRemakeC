@@ -1,7 +1,7 @@
 /* spell_create_cloud.c - module m40f32 ($40F32-$4146E) of the original
  * program.
  *
- * The cloud spells (stinking cloud, cloudkill, and spell $65), strength,
+ * The cloud spells (stinking cloud, cloudkill, blade barrier), strength,
  * curing disease, heal.
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
@@ -18,8 +18,8 @@ extern __far char MsgIsHealedSpell[];   /* $41464 */
 /*
  * SpellCreateCloud   [$40f32]
  * Puts a cloud of the spell being cast on the target cell: its parts are
- * the centre and the cells around it (4 for stinking cloud and spell $65,
- * whose duration is tripled, 9 for cloudkill).  Each part that falls on
+ * the centre and the cells around it (4 for stinking cloud and blade
+ * barrier, whose duration is tripled, 9 for cloudkill).  Each part that falls on
  * the map takes the cell's place; then every combatant under the cloud
  * (counted once) is checked against it.
  *
@@ -139,8 +139,10 @@ void SpellStrength(void)
 
 /*
  * CureDiseaseEffects   [$412e0]
- * Removes the diseases from the target; the second one also takes the
- * effects EF_HP_DRAIN and EF_HELPLESS with it.  Always returns 1.
+ * Cures EF_DISEASED and EF_STRENGTH_DRAIN on the first target (effects
+ * added meanwhile are suppressed); curing the second also removes
+ * EF_HP_DRAIN and EF_HELPLESS and recomputes the strength.  Always
+ * returns 1, whether anything was cured or not.
  */
 int8_t CureDiseaseEffects(void)
 {
@@ -158,7 +160,9 @@ int8_t CureDiseaseEffects(void)
 /*
  * SpellHeal   [$4134a]
  * Cures disease, blindness and feeblemind, and heals all the hit points
- * but 1d4.
+ * but 1d4 (nothing when fewer than 1d4 are missing).  The message of the
+ * cured disease is shown every time, since CureDiseaseEffects always
+ * returns 1 (sic).
  */
 void SpellHeal(void)
 {

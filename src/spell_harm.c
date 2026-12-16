@@ -13,7 +13,10 @@ extern __far char FmtHarmIsEffect[];    /* $41FB3 verb + effect name (%s) */
 
 /*
  * SpellHarm   [$41f36]
- * Damage type 8.  A target with 4 hit points or less loses none.
+ * DamageType DMG_MAGIC.  The target gets the diseased effect (the effect
+ * name is shown, even when ApplySpellEffect found him unaffected) and the
+ * damage leaves him 1d4 hit points; a target with 4 hit points or less
+ * loses none.
  */
 void SpellHarm(void)
 {

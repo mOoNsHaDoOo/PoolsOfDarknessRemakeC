@@ -36,8 +36,8 @@ extern __far char EclFileName[];        /* $20514 base name of the ECL files */
 /*
  * GrantStartingSpells   [$1fdf2]
  * A new magic-user knows every magic-user spell up to level 3, plus a
- * fixed choice for each higher level he can already memorize; at level 9
- * he knows them all.
+ * fixed choice for each higher spell level he can already memorize; with
+ * slots for level 9 spells he knows them all.
  */
 void GrantStartingSpells(Player *pl)
 {
@@ -89,8 +89,8 @@ void GrantStartingSpells(Player *pl)
  * GiveStartingEquipment   [$20054]
  * Six items from the kit of the character's class (warriors, thieves,
  * clerics, magic-users), all readied but the fourth; the fifth item of
- * the warrior kit and the fourth of the magic-user kit come in a bundle
- * of 50 (missiles).  Empty or unused entries are skipped, but an item
+ * the warrior kit and the fourth of the magic-user kit get quantity 50
+ * (missiles).  Each item is put at the head of the list.  Empty or unused entries are skipped, but an item
  * record is allocated for each of them anyway.
  */
 void GiveStartingEquipment(Player *pl)

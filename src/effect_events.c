@@ -192,10 +192,11 @@ void CheckMagicResistance(Player *pl)
 
 /*
  * EffectEventCheck   [$21fee]
- * Calls the handler of effect type for the character *target when he has
+ * Calls the handler of effect type for the character *who when he has
  * it.  Silence, protection from evil/good 10' and prayer also work from a
  * party member who has them: anywhere out of combat, in combat only when
- * the character is within 1 square (prayer: 6) of him.
+ * the character is within 1 square (prayer: 6) of him; the handler then
+ * gets that member's effect record.
  */
 void EffectEventCheck(Player **who, int16_t type)
 {
@@ -478,7 +479,8 @@ static void poisoned_to_death(Player *pl, char *poisoned, char *killed)
  * CheckCombatantInCloud   [$22822]
  * An active combatant stands in (or enters) a cloud on the combat map:
  * blade barrier (8d8, saving throw when save_allowed), Cloudkill (kills
- * up to 6 hit dice: 5 with a save at -4, 6 with a save; 1d10 above),
+ * up to 4 hit dice at once, 5 unless he saves against poison at -4, 6
+ * unless he makes a saving throw of kind 0; 1d10 above),
  * stinking cloud (nauseated if he saves, helpless otherwise; ignored when
  * no_stinking), cloud $20 (1d6).  The view follows him when he is out of
  * sight.

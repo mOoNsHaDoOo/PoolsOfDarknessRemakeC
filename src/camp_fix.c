@@ -236,9 +236,10 @@ int16_t PartyHitPointsLost(void)
  * Counts the cure spells of the members in good shape with some wisdom
  * and sets the rest time of the camp menu to the longest time a member
  * needs to memorize his (15, 30, 60, 75, 90 minutes per spell); if the
- * spells can heal more than the party lost, the time shrinks in
- * proportion.  A member not in good shape repeats the time of the member
- * before him (the original keeps the values).
+ * spells can heal more than the party lost, the time is divided by
+ * their ratio, in whole numbers (CampFixParty calls it only when some
+ * hit points are lost, so the ratio never divides by zero).  A member not in good shape repeats the time
+ * of the member before him (the original keeps the values).
  */
 void ComputeHealTime(uint16_t *cure4, uint16_t *cure3, uint16_t *cure2, uint16_t *cure1, uint16_t *hit_points)
 {
@@ -284,6 +285,8 @@ void ComputeHealTime(uint16_t *cure4, uint16_t *cure3, uint16_t *cure2, uint16_t
  * to what curing the ailments needs: per cure 105 minutes (restoration,
  * resurrection), 90 (heal, stone to flesh), 75 (raise dead, only without
  * resurrection), 60 (neutralize poison), 45 (cure blindness, remove curse).
+ * The magic-user's remove curse is counted with the level 4 slots here,
+ * with the level 3 slots in CountHealingSpells.
  */
 void ComputeCureTime(uint16_t *cursed, uint16_t *blind, uint16_t *poisoned, uint16_t *petrified,
                      uint16_t *enfeebled, uint16_t *dead, uint16_t *drained,
@@ -347,8 +350,11 @@ void DistributeHealing(uint16_t *hit_points)
     }
 }
 
-/* raise dead: the constitution bonus of the maximum hit points is lost,
- * level by level */
+/* raise dead: the character loses a point of constitution; above 13 the
+ * maximum hit points then lose (hp_max - hp_base) divided by the
+ * constitution bonus of all his levels added up (not the bonus itself),
+ * except for a character of constitution 17 or more who is neither
+ * fighter nor paladin (nor a former fighter, by dual_class_level) */
 static void lose_constitution_hit_points(struct Player *pl, uint16_t *raise_dead)
 {
     uint8_t bonus_hp, per_level;

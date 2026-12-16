@@ -171,9 +171,9 @@ void ApplyEncumbranceMovement(struct Player *pl)
  * name starts with the readied column.  The words of the name are the
  * identified ones (bit 3-n of ident_flags clear), last word first; a
  * bundle of spell items shows its count as second word.  With more than
- * one piece the noun gets the plural ending: the only word, the first word
- * of a name with the third, the count word, the second word without the
- * first, or the third word of a few item types.
+ * one piece the noun gets the plural ending, once: the only word known,
+ * word 1 when word 3 is known too, word 1 of a bundle, word 2 when word 1
+ * is not known, or word 3 of a few missile item types.
  * The caller passes a long first (two words) that is not used.
  */
 void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_t column, int16_t row,

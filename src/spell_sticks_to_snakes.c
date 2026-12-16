@@ -16,7 +16,9 @@ extern __far char MsgSmashesFlat[];     /* $423FD */
  * SpellPoison   [$422e8]
  * Only in combat (the caster has a turn block).  The target of the
  * caster's turn gets the event; unless it stopped the poison, the poison
- * handler is called (with the caster).  Damage type 8.
+ * handler is called (with the caster).  The damage type 8 passed to
+ * ApplySpellToTargets has no effect: with no damage it sets DamageType
+ * to 0.
  */
 void SpellPoison(void)
 {
@@ -34,7 +36,10 @@ void SpellPoison(void)
 
 /*
  * SpellSticksToSnakes   [$42362]
- * A target of 6 hit dice or more smashes the snakes (if he can move).
+ * A target below level 6 (highest_level) gets the snakes effect, with
+ * the caster's level as parameter, and its handler is called at once; a
+ * target of level 6 or more smashes the snakes (a message only, and only
+ * if he is not helpless).  As in SpellPoison the damage type 8 is unused.
  */
 void SpellSticksToSnakes(void)
 {

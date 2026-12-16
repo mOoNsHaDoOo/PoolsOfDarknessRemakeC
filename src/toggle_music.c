@@ -34,7 +34,9 @@ void ToggleSound(void)
 
 /*
  * ToggleMusic   [$3fd28]
- * With the music module the volume fades to full or to silence.
+ * Flips MusicOnFlag.  With the music module loaded the volume fades to
+ * full or to silence; otherwise SetMusicEnabled switches the music on
+ * or off.
  */
 void ToggleMusic(void)
 {

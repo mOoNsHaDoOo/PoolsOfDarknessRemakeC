@@ -15,7 +15,8 @@
 extern __far char MsgOverloaded22[];     /* $3BDE4 */
 
 /* Player.control of the members whose money is pooled: the player
- * characters and the charmed NPCs */
+ * characters, also while the computer moves them (CONTROL_CHARMED); not
+ * the NPCs */
 #define SHARES_MONEY(pl) ((pl)->control == CONTROL_PLAYER || (pl)->control == CONTROL_CHARMED)
 
 /*
@@ -57,10 +58,13 @@ int8_t CountPartyMembers(void)
 
 /*
  * SharePooledMoney   [$3b94e]
- * Every player character (not the NPCs) gets an equal share of each kind
- * of coin, as far as he can carry it; then the remainders (one more coin
- * each while they last, then what each member can still carry, any member
- * this time) and what is left stays in the pool.
+ * The pool is divided by the members SHARES_MONEY counts, but the shares
+ * go only to those below CONTROL_NPC: each gets an equal share of each
+ * kind of coin, as far as he can carry it, and one more coin while the
+ * remainder lasts; then what is left goes to whoever can still carry
+ * some (any member this time), and the rest stays in the pool.  The share
+ * of a player character under CONTROL_CHARMED is counted but given to
+ * nobody, and not kept in the pool either: it is lost (sic).
  */
 void SharePooledMoney(void)
 {

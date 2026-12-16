@@ -1,7 +1,7 @@
 /* icon_editor_head.c - module m1c62c ($1C62C-$1CBA4) of the original program.
  *
- * The weak monsters around a fighter (for sweep attacks), the default
- * combat icon of a new character, and the first page of the icon editor:
+ * The enemies within reach of a fighter (for sweep attacks), the default
+ * combat icon of a new character, and the head page of the icon editor:
  * the 14 heads drawn in a grid, the player clicks one (a double click
  * accepts it), done keeps it and exit restores the old head.
  *
@@ -126,8 +126,10 @@ int8_t IsModifyingNewCharacter(void)
 
 /*
  * DrawIconPreview   [$1c7f4]
- * Draws the edited icon at (col, row) in its ready pose, and three
- * columns to the right in its attack pose, each in a cleared frame.
+ * Draws the edited icon at (col, row) in its ready pose, in a cleared
+ * frame, and three columns to the right in its attack pose, in the
+ * selection frame.  The rows are passed less 1000, which DrawCombatIcon
+ * adds back.
  */
 void DrawIconPreview(int16_t col_w, int16_t row_w)
 {
@@ -227,8 +229,9 @@ void DrawHeadChoices(void)
 
 /*
  * ChooseIconHead   [$1cada]
- * The head page of the icon editor: the grid and the Done (D) and Exit
- * (E, #) buttons, until one of them is used.
+ * The head page of the icon editor: the grid and the done (D) and exit
+ * (E, #) buttons, until one of them is used.  Unlike ChooseIconBody it
+ * does not reset HeadGridLastCell, which keeps the cell of the last visit.
  */
 void ChooseIconHead(void)
 {

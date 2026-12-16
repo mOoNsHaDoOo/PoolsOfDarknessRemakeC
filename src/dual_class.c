@@ -90,8 +90,10 @@ void LimitSpellsByInt(Player *pl)
  * paladins from level 9) know all the cleric spells of the levels they
  * can cast; rangers from level 8 get druid and magic-user spells and know
  * the druid ones (the original tests the druid slots for the magic-user
- * spells too).  A readied item of effect $41 doubles the 5th level
- * magic-user spells.
+ * spells too: a magic-user spell is known only when the druid slots of
+ * its level are not 0 either).  A readied item of effect $41 doubles the
+ * 5th level magic-user spells.  The loop goes up to class 7, one past
+ * CL_THIEF (its "level" is the byte after level[]); no case handles it.
  */
 void ComputeSpellSlots(Player *pl)
 {

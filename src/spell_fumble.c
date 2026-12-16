@@ -13,7 +13,10 @@ extern __far char MsgFumbleSlowed[];    /* $42BE4 */
 
 /*
  * SpellFumble   [$42b18]
- * The handler of the effect is called at once.
+ * The target saves against spells: failing, he is befuddled (clumsy),
+ * otherwise slowed, for the spell's duration; when the effect is in
+ * place its handler is called at once.  DamageType is set to $40
+ * (DMG_DEATH, written as a number) and left so.
  */
 void SpellFumble(void)
 {

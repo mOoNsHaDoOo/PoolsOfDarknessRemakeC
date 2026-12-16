@@ -13,7 +13,8 @@ extern __far char MsgIsCharmed[];       /* $407EE */
 
 /*
  * SpellBurningHands   [$406f0]
- * Damage type 9.
+ * Burning hands: 1 point of damage per caster level (uncapped) to the
+ * targets, DamageType DMG_FIRE | DMG_MAGIC.
  */
 void SpellBurningHands(void)
 {

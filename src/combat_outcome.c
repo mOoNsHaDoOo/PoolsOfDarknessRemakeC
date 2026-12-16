@@ -24,8 +24,6 @@ extern __far char MsgPartyHasWon[];     /* $3E430 */
 extern __far char FmtResultLong[];      /* $3E443 "%l" */
 extern __far char FmtExperience[];      /* $3E446 "%s%ld" */
 
-/* Player.status values used here (names: DATA $7325E) */
-
 #define ABILITY(pl, ab)   ((pl)->ability[ab].current)
 
 /* the combatants of the party come first in the list; the first one
@@ -232,8 +230,13 @@ void AwardExperience(int32_t experience)
  * CheckCombatOutcome   [$3dfea]
  * After a combat: whether the party fled, survived or is lost; the
  * survivors get the loot and the experience and stand up again (the
- * dying die, unless the fight was not lethal); members left behind when
- * the party fled are removed.  In the demo only the flags are set.
+ * unconscious with hit points left; the dying become unconscious, or
+ * after a non-lethal fight are up again with 1 hit point, as are the
+ * unconscious at 0); members left behind when the party fled are
+ * removed.  In the demo the loot and the experience are collected once
+ * for every member still standing (sic: the monsters' coins are added to
+ * the pool each time), the members standing become active again and the
+ * dying unconscious; nobody is removed.
  */
 void CheckCombatOutcome(void)
 {

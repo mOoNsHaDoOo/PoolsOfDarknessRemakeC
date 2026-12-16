@@ -40,9 +40,13 @@ extern __far char PartWeaponText[];     /* $1D99C */
 
 /*
  * IconEditorMain   [$1d5a8]
- * Shows the editor (first colour of the shield chosen) and runs its
- * gadgets until Done or Exit; returns IconEditorDone, or 0 when a
- * picker page was asked for (IconEditorMode).
+ * Shows the editor and runs its gadgets until the done or exit button;
+ * returns IconEditorDone, or 0 when a picker page was asked for
+ * (IconEditorMode).  The colour radio button 4 (the row level with the
+ * fourth part label) starts selected, with IconColourSlot 3 but
+ * IconColourNibble 1, where IconColourSelected would give 0 for that
+ * button: until the player picks a button, the grid sets the other
+ * colour of the part than the one the button shows.
  */
 int8_t IconEditorMain(void)
 {

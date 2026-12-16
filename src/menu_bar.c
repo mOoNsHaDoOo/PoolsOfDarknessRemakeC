@@ -283,8 +283,8 @@ void AddMenuBarGadgets(int16_t count, char **words, char *prompt, int16_t all_ke
 
 /*
  * TargetMapClickHandler   [$38796]
- * A click on the combat map: the cell (12 pixels each) into
- * TargetMapClickX/Y.
+ * A click on the combat map: the cell (12 virtual units, 24 pixels
+ * each) into TargetMapClickX/Y.
  */
 void TargetMapClickHandler(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
 {

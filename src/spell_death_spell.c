@@ -15,7 +15,8 @@
 
 extern __far char MsgDropsDead[];        /* $43476 */
 
-/* what slaying a creature costs, by its hit dice */
+/* what slaying a creature costs, by its hit dice (highest_level): levels
+ * 2, 4, 7 and above 8 have no case and get COST_UNKILLABLE */
 static void set_death_cost(struct Player *target)
 {
     switch (target->highest_level) {
@@ -31,7 +32,10 @@ static void set_death_cost(struct Player *target)
 
 /*
  * SpellDeathSpell   [$4334c]
- * Targets that survive are taken off the target list.
+ * Each target in turn is slain when it is not immune
+ * (CREATURE2_NO_DEATH), the pool still covers its cost and
+ * EVENT_SPELL_REACHES left DamageAmount; the cost is taken from the
+ * pool.  Targets that survive are taken off the target list.
  */
 void SpellDeathSpell(void)
 {

@@ -654,9 +654,10 @@ void ProbeCombatStep(Player *pl, int16_t dir, uint8_t *occupant, uint8_t *terrai
 
 /*
  * CombatantFalls   [$497c4]
- * A combatant falls: the animation, and for a party member a body left on
- * the map (unless it already has one); the combatant leaves the map.
- * Outside combat only the sound.
+ * A combatant falls: the animation, and for a party member not gone a
+ * body left on the map (drawn unless the cell holds a stinking cloud or
+ * cloudkill); the combatant leaves the map.  Nothing at all happens when
+ * he already lies among the Bodies.  Outside combat only the sound.
  */
 void CombatantFalls(Player *pl)
 {
@@ -731,8 +732,9 @@ struct PlaceLocals {
  * PlaceCombatant   [$49ace]
  * Puts the combatant on map cell x, y if the cells are free and passable
  * (true; outside combat always true).  With 'revive' a party member's
- * body is taken away and the terrain under it restored, unless another
- * body lies on that cell.
+ * body is taken out of Bodies and cell x, y (where he is put, not
+ * necessarily where the body lay) gets the terrain that was under the
+ * body, unless another body lies on that cell.
  */
 int8_t PlaceCombatant(Player *pl, int16_t x, int16_t y, int16_t revive)
 {
@@ -953,7 +955,9 @@ int8_t TempleRefuse(char *message)
 
 /*
  * TempleCureBlindness   [$4a238]
- * The original prints a message buffer it never fills (sic).
+ * Removes the blindness of the current character; one who is not blind
+ * is told so and cured only if the player still wants to pay.  The
+ * original then prints a message buffer it never fills (sic).
  */
 void TempleCureBlindness(void)
 {

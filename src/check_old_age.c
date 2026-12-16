@@ -61,9 +61,11 @@ void CheckOldAgeStub(void)
 
 /*
  * EndCombatCleanup   [$1349a]
- * Frees the clouds, sets charmed members in good shape as fled (when there
- * were enemies, else back to okay), drops the effects of the combat,
- * frees the combat pictures and restores the spell target chooser.
+ * Frees the clouds, sets the charmed combatants still okay as fled when
+ * more than one enemy is still standing (EnemySideCount > 1; otherwise
+ * they stay okay), drops the effects of the combat of everybody, frees
+ * the combat pictures (the tileset twice: FreeCombatTileset already
+ * empties CombatTilesetPic) and restores the spell target chooser.
  */
 void EndCombatCleanup(void)
 {

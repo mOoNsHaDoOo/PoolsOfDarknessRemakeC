@@ -12,15 +12,13 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-/* Player.race (names: DATA $7320A) */
-
 #define MAX_TABLE_LEVEL  12    /* levels 0..11 are in the experience table */
 
 
-#define FOREVER          0xff  /* AddEffect duration */
+#define FOREVER          0xff  /* AddEffect parameter of the permanent powers of
+                                * a former class (the duration passed is 0) */
 
-/* experience needed for each level 0..11, per class */
-/* experience for each level beyond 11, per class */
+/* experience for each level beyond 11, per class (levels 0..11: XpTable) */
 extern int32_t ExperiencePerHighLevel[];                         /* $70F34 */
 
 
@@ -35,8 +33,8 @@ extern __far char MsgCongratulations[];     /* $4D9A2 */
 
 /*
  * HumanFormerClass   [$4ceea]
- * The first class with levels among the former levels of a human
- * (classes 0..5), or NO_CLASS; non-humans have none.
+ * The first class with levels among the former levels of a human (all
+ * the classes, CL_CLERIC..CL_THIEF), or NO_CLASS; non-humans have none.
  */
 int8_t HumanFormerClass(struct Player *pl)
 {
@@ -51,7 +49,8 @@ int8_t HumanFormerClass(struct Player *pl)
 
 /*
  * HumanCurrentClass   [$4cf3a]
- * The first class with levels of a human (classes 0..5), or NO_CLASS.
+ * The first class with levels of a human (CL_CLERIC..CL_THIEF), or
+ * NO_CLASS.
  */
 int8_t HumanCurrentClass(struct Player *pl)
 {
@@ -339,7 +338,8 @@ void TrainCharacter(void)
     UpdateClassAbilities(CurrentPlayer);
 
     if (!IsModifyingNewCharacter()) {
-        /* a new magic-user level (or a ranger above 8) teaches a spell */
+        /* a new magic-user level teaches a spell; so does every training of
+         * a ranger above level 8, whether his ranger level rose or not */
         if (CurrentPlayer->level[CL_MAGE] > old_mage_level
             || CurrentPlayer->level[CL_RANGER] > 8) {
             spell_cursor = -1;

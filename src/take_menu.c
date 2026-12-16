@@ -22,7 +22,8 @@ enum { TAKE_MONEY, TAKE_ITEMS, TAKE_EXIT };
 
 /*
  * TakeItemsMenu   [$3e44c]
- * The list of the treasure items; *answer is the menu answer (0 Take),
+ * The list of the treasure items; *answer is the menu answer (0: the take
+ * entry),
  * *selected the item highlighted.  *cursor and *top keep the position in
  * the list between calls.
  */

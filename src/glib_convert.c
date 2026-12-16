@@ -33,9 +33,10 @@ uint8_t *UnpackLZBlock(uint8_t *src, uint8_t *dst, int16_t size)
  * GlibUnpackEntry   [$52290]
  * Unpacks the archive at offset in group (packed_size bytes, unpacked_size
  * when unpacked) in place.  The packed data starts with a word: extra room
- * the unpacker needs.  The group is enlarged after the header, the packed
- * data ends up at the end and is unpacked from there towards the header,
- * in chunks; then the extra room is removed.
+ * the unpacker needs.  Room is inserted right after the header (the size
+ * difference plus that extra room), which moves the packed data to the
+ * end; it is then unpacked front to back into the space after the header,
+ * in chunks, and finally the extra room left at the end is removed.
  */
 void GlibUnpackEntry(int16_t group, int32_t offset, int32_t packed_size, int32_t unpacked_size, int16_t method)
 {

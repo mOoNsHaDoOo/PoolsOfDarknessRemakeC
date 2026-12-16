@@ -12,10 +12,10 @@ extern __far char MsgIsProtected22[];     /* $4333F, same text */
 
 /*
  * SpellProtectionFromFire   [$432ac]
- * A ranger (class level 4) gets the permanent druid fire resistance,
- * whose strength is the caster's level; anybody else gets the spell
- * resistance for the spell's duration (with the target's ranger level,
- * i.e. 0, as parameter).
+ * A target with ranger levels (CL_RANGER) gets the permanent druid fire
+ * resistance, whose parameter is the caster's level (uncapped); anybody
+ * else gets the spell's fire resistance for the spell's duration, with
+ * the target's ranger level (always 0 there) as parameter.
  */
 void SpellProtectionFromFire(void)
 {

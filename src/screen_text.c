@@ -6,8 +6,9 @@
  * restoring a small screen area (under a missile), and printing text at a
  * text cell (the status line at row 24 gets a box around it).
  * Coordinates are "virtual": 8000 + 4 * cell (rows first).
- * Two pieces of the module are not code and stay in assembler: $2CDBC
- * (FmtPrintChar) is the format "%c" of PrintCharAt.
+ * The strings of the module stay in assembler, among them $2CDBC
+ * (FmtPrintChar), the format "%c" of PrintCharAt, which the disassembler
+ * took for an instruction.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
@@ -111,7 +112,8 @@ void DrawPictureFrameAtCell(int16_t column, int16_t row, int16_t frame, struct P
 
 /*
  * FindPictureFrameId   [$2c522]
- * (The original leaves the index found in d0; it is declared void.)
+ * Looks up id in the picture's glib (GlibFindId).  (The original leaves
+ * the index found in d0; it is declared void.)
  */
 void FindPictureFrameId(struct PictureSlot *pic, int16_t id)
 {
@@ -362,7 +364,7 @@ void RestoreScreenArea(int16_t y, int16_t x, int16_t height, int16_t width)
 
 /*
  * BackdropHookNop   [$2cad0]
- * Empty functions called while drawing (hooks of the PC version).
+ * Empty function called while drawing (a hook of the PC version).
  */
 void BackdropHookNop(void)
 {
@@ -496,7 +498,8 @@ void PrintCharAt(int16_t column, int16_t row, int16_t colour, int16_t background
 
 /*
  * IsPunctuation   [$2cdc0]
- * (A character not in the list makes the original read address 0.)
+ * True when ch is one of the characters of MsgPunctuation.  (A character
+ * not in the list makes the original read address 0.)
  */
 int8_t IsPunctuation(int16_t ch)
 {

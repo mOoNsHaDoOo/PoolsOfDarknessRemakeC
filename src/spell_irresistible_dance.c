@@ -21,7 +21,9 @@ static void add_dance_effect(struct Player *target, uint16_t type, char *text)
 
 /*
  * SpellIrresistibleDance   [$43b38]
- * EVENT_ARMOR_CLASS may change the target's armour class.
+ * The caster needs an attack roll against the target's armour class
+ * (recomputed, then EVENT_ARMOR_CLASS may change it); on a hit the
+ * target gets the befuddled effect (silently) and the dancing effect.
  */
 void SpellIrresistibleDance(void)
 {

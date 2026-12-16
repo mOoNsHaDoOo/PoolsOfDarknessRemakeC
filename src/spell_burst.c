@@ -231,8 +231,9 @@ void ClearLoadedMonsters(void)
 /*
  * LoadMissileFrameForDir   [$2b99a]
  * Frame 0 of the missile pictures for a direction (0..7): the straight
- * directions from the pictures of the column, the diagonals from the
- * next column, mirrored for 5 and 7.
+ * directions from column (0, 4) or column + 2 (2, 6), row 0 or 1 (4 and
+ * 6); the diagonals from column + 1 (row 0 for 1 and 7, row 1 for 3 and
+ * 5), mirrored for 5 and 7.
  */
 void LoadMissileFrameForDir(int16_t dir, int16_t column)
 {
