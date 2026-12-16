@@ -71,7 +71,11 @@ variabili, strutture, costanti con nome, commenti; l'interfaccia è in
 `include/<nome>.h`. Ogni variabile globale ha una sola dichiarazione, con
 un solo tipo: in `include/pod_vars.h` se la usano più moduli, nel suo `.c`
 se la usa un modulo solo (`tools/globals.py` lo controlla), e lo stesso
-vale per le costanti `#define` (`tools/macros.py`); le strutture
+vale per le costanti `#define` (`tools/macros.py`; i numeri con un significato
+hanno un nome: id degli incantesimi `SP_*`, tipi di effetto `EF_*`, eventi
+`EVENT_*`, tipi di oggetto `IT_*`, colori del testo `COLOUR_*`, ... ricavati dal
+codice e dai dati originali); i commenti descrivono i testi del gioco con
+parole nostre invece di citarli; le strutture
 usate da più moduli (mappa del combattimento, corpi, nubi, liste di
 bersagli, tabelle della creazione dei personaggi, ...) sono in
 `include/pod_shared.h`, i registri custom in `include/pod_custom.h`. I tipi interi sono quelli di `stdint.h`
@@ -138,7 +142,7 @@ strutture di CoK/DKK) e da lì vanno sia nell'header sia in Ghidra:
 
 Stato dei nomi: tutti i byte di `Player`, `Item`, `SpellInfo`, `CombatTurn`,
 `Effect`, `ItemType` (la tabella dei tipi di oggetto) e `Gadget` hanno un nome
-(i pochi byte che il gioco non usa sono `pad_XX`/`import_XX`, con la spiegazione) (layout uguali a quelli di DKK); nuove `GameVars` (stato
+(i pochi byte che il gioco non usa sono `pad_XX`/`import_XX`/`unused_XX`, con la spiegazione) (layout uguali a quelli di DKK); nuove `GameVars` (stato
 di gioco salvato: orologio, velocità, party, posizione sulla mappa esterna) e
 `Gadget` (elementi dell'interfaccia). 1438 delle 1494 funzioni del gioco hanno un
 nome (le altre sono inizi spuri o funzioni vuote; nella runtime sono
