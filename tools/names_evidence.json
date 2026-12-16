@@ -3241,7 +3241,7 @@
  ],
  "0x29e4a": [
   "DrawMissileFrame",
-  "wrapper of DrawFrameFrontAtCell with byte arguments, used by AnimateMissile/ShowCombatHit/AnimateSpellBurst"
+  "wrapper of DrawFrameHiddenAtCell with byte arguments, used by AnimateMissile/ShowCombatHit/AnimateSpellBurst"
  ],
  "0x2b0e6": [
   "IsThrowingWeaponReadied",
@@ -3284,16 +3284,16 @@
   "GlibCount of the picture's resource"
  ],
  "0x2c42e": [
-  "DrawFrameFrontAtCell",
-  "DrawOnFrontScreen(1) then DrawResourcePicture at cell coordinates n*4+$1F44"
+  "DrawFrameHiddenAtCell",
+  "DrawOnHiddenScreen(1) then DrawResourcePicture at cell coordinates n*4+$1F44"
  ],
  "0x2c462": [
-  "DrawFrameFrontAt",
-  "DrawOnFrontScreen(1) then DrawResourcePicture at raw coordinates; used by DrawCombatCell/DrawCombatIcon"
+  "DrawFrameHiddenAt",
+  "DrawOnHiddenScreen(1) then DrawResourcePicture at raw coordinates; used by DrawCombatCell/DrawCombatIcon"
  ],
  "0x2c48a": [
   "DrawFrameAt",
-  "DrawResourcePicture of picture frame at raw coordinates (unreferenced twin of DrawFrameFrontAt)"
+  "DrawResourcePicture of picture frame at raw coordinates (unreferenced twin of DrawFrameHiddenAt)"
  ],
  "0x2c4a8": [
   "MirrorPictureFrame",
@@ -3849,7 +3849,7 @@
  ],
  "0x5320a": [
   "SwapAndCopyScreen",
-  "SwapScreens(); CopyHiddenScreen()"
+  "SwapScreens(); CopyVisibleToHidden()"
  ],
  "0x53214": [
   "MergeScreenPlanes",
@@ -4592,8 +4592,8 @@
   "SwapScreens toggles it and ScreenToFront(screens[it]); ShowFrontScreen uses it"
  ],
  "0x755b2": [
-  "DrawHiddenFlag",
-  "SelectDrawBuffer(p1) stores p1!=0 here; DrawingHidden() returns it"
+  "DrawOnVisibleFlag",
+  "SelectDrawBuffer(p1) stores p1!=0 here; DrawingOnVisible() returns it; always equal to DrawBufferIndex == VisibleScreen (OpenDisplay sets 1/0/0, SwapScreens toggles both indexes)"
  ],
  "0x738d8": [
   "DisplaySuspended",
@@ -5480,12 +5480,12 @@
   "set by SetPictureGroup; disk/group id for LoadFromDisk/LoadTileLibrary in LoadPicture"
  ],
  "0x721b1": [
-  "DrawingOnFront",
-  "set by DrawOnFrontScreen after SelectDrawBuffer(0); UpdateScreen swaps back and clears it"
+  "DrawingOnHidden",
+  "set by DrawOnHiddenScreen after SelectDrawBuffer(0); UpdateScreen brings the hidden screen to the front (SwapScreens), SelectDrawBuffer(1) and clears it"
  ],
  "0x721b2": [
   "DrawMode",
-  "set by SetDrawMode (2 = forces UpdateScreen); tested by DrawOnFrontScreen/UpdateScreen"
+  "set by SetDrawMode (2 = forces UpdateScreen); tested by DrawOnHiddenScreen/UpdateScreen"
  ],
  "0x772b7": [
   "AreaJustEntered",

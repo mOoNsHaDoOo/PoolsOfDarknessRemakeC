@@ -342,12 +342,12 @@ void PrintAtColour(int16_t y, int16_t x, int16_t colour, char *format, ...)
  */
 void ShowError(char *format, ...)
 {
-    int8_t hidden;
+    int8_t on_visible;
     va_list args;
 
     va_start(args, format);
 
-    hidden = DrawingHidden();
+    on_visible = DrawingOnVisible();
     SelectDrawBuffer(1);
     FillRect(ERROR_TOP, ERROR_LEFT, ERROR_BOTTOM, ERROR_RIGHT, COLOUR_WHITE);
     SetTextColour(COLOUR_BLACK_ON_WHITE);
@@ -364,5 +364,5 @@ void ShowError(char *format, ...)
     FlushInput();
     SetTextColour(COLOUR_WHITE);
     FillRect(ERROR_TOP, ERROR_LEFT, ERROR_BOTTOM, ERROR_RIGHT, 0);
-    SelectDrawBuffer(hidden);
+    SelectDrawBuffer(on_visible);
 }

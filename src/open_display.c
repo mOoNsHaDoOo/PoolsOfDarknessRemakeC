@@ -47,7 +47,8 @@ static void open_game_screen(int16_t n)
 /*
  * OpenDisplay   [$52d44]
  * Opens the libraries, both screens with their windows, clears them and
- * shows the first one with the game palette.
+ * shows the first one with the game palette; the drawing goes to the
+ * visible screen.
  */
 void OpenDisplay(void)
 {
@@ -62,7 +63,7 @@ void OpenDisplay(void)
     ClearMenuStrip(ScreenWindow0);
     ScreenRowWords = SCREEN_ROW_WORDS;
     NarrowRows = 1;
-    DrawHiddenFlag = 1;
+    DrawOnVisibleFlag = 1;              /* drawing on screen 0, in front */
     VisibleScreen = 0;
     DrawBufferIndex = 0;
     FillScreenColour(0);
@@ -71,9 +72,9 @@ void OpenDisplay(void)
     open_game_screen(1);
     ScreenWindow1 = OpenWindow(&ScreenSetups[1].new_window);
     ClearMenuStrip(ScreenWindow1);
-    SelectDrawBuffer(0);
+    SelectDrawBuffer(0);                /* clears the hidden screen 1 */
     FillScreenColour(0);
-    SelectDrawBuffer(1);
+    SelectDrawBuffer(1);                /* back to the visible screen 0 */
     LoadRGB4(&GameScreen[1]->viewport, Palette, COLOUR_COUNT);
     ScreenToFront(GameScreen[0]);
     DisplaySuspended = 0;

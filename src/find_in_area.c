@@ -614,7 +614,7 @@ int8_t AskYesNo(char *question)
 void ShowPressReturn(void)
 {
     FlushKeys();
-    DrawOnFrontScreen(1);
+    DrawOnHiddenScreen(1);
     ClearStatusLine();
     PrintAt(7, STATUS_ROW, COLOUR_NORMAL, BACKGROUND_LOW, MsgPressReturn);
     InvalidateMenuBar();

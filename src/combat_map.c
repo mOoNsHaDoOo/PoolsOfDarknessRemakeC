@@ -496,7 +496,7 @@ void CenterView(int16_t x, int16_t y, int16_t margin, int16_t dir)
     uint8_t i;
     Player *pl;
 
-    DrawOnFrontScreen(1);
+    DrawOnHiddenScreen(1);
     target_x = (int8_t)x + DirDX[(uint8_t)dir];
     target_y = (int8_t)y + DirDY[(uint8_t)dir];
     if (ScrollViewTo(target_x, target_y, (uint8_t)margin)) {
@@ -932,10 +932,10 @@ void DrawCombatCell(int16_t view_x, int16_t view_y, int16_t map_x, int16_t map_y
         }
         if (code > TERRAIN_LAST || code == 0)
             code = TERRAIN_DEFAULT;
-        DrawFrameFrontAt(sx, sy, CombatTileInfo[code].kind + 1, 0, CombatTilesetPic);
-        DrawFrameFrontAt(sx, sy, frame + 0xf, 1, CombatIconPic);
+        DrawFrameHiddenAt(sx, sy, CombatTileInfo[code].kind + 1, 0, CombatTilesetPic);
+        DrawFrameHiddenAt(sx, sy, frame + 0xf, 1, CombatIconPic);
     } else {
-        DrawFrameFrontAt(sx, sy, frame + 1, 0, CombatTilesetPic);
+        DrawFrameHiddenAt(sx, sy, frame + 1, 0, CombatTilesetPic);
     }
 }
 

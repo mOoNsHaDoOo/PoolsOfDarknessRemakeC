@@ -314,7 +314,7 @@ void DrawFrameDivider(int16_t row)
  */
 void DrawPlainFrame(void)
 {
-    DrawOnFrontScreen(0);
+    DrawOnHiddenScreen(0);
     ClearTextArea(1, 1, BOX_RIGHT, 22);
     DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_TOP);
     DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_LEFT);
@@ -378,7 +378,7 @@ void DrawMemorizeFrame(void)
  */
 void DrawCombatFrame(void)
 {
-    DrawOnFrontScreen(0);
+    DrawOnHiddenScreen(0);
     ClearTextArea(23, 1, BOX_RIGHT, 21);
     DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_TOP);
     DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_LEFT);
@@ -407,7 +407,7 @@ void ShowGenFrame(void)
 {
     SetPictureGroup(DISK_3);
     LoadPicture(GenFrameName, 1, 0, 0, &GenFramePicture);
-    DrawOnFrontScreen(0);
+    DrawOnHiddenScreen(0);
     ClearTextArea(1, 1, BOX_RIGHT, 13);
     DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_TOP);
     DrawResourcePicture(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, RES_FRAME, FRAME_LEFT);

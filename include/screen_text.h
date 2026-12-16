@@ -50,14 +50,14 @@ struct SavedPlane {
 };
 
 int8_t PictureFrameCount(struct PictureSlot *pic);
-void DrawFrameFrontAtCell(int16_t x, int16_t y, int16_t frame, int16_t unused, struct PictureSlot *pic);
-void DrawFrameFrontAt(int16_t x, int16_t y, int16_t frame, int16_t unused, struct PictureSlot *pic);
+void DrawFrameHiddenAtCell(int16_t x, int16_t y, int16_t frame, int16_t unused, struct PictureSlot *pic);
+void DrawFrameHiddenAt(int16_t x, int16_t y, int16_t frame, int16_t unused, struct PictureSlot *pic);
 void DrawFrameAt(int16_t x, int16_t y, int16_t frame, int16_t unused, struct PictureSlot *pic);
 void MirrorPictureFrame(struct PictureSlot *pic, int16_t frame);
 void DrawPictureAtCell(int16_t column, int16_t row, struct PictureSlot *pic);
 void DrawPictureFrameAtCell(int16_t column, int16_t row, int16_t frame, struct PictureSlot *pic);
 void FindPictureFrameId(struct PictureSlot *pic, int16_t id);
-void DrawOnFrontScreen(int16_t copy_hidden);
+void DrawOnHiddenScreen(int16_t copy_visible);
 void SetDrawMode(int16_t mode);
 void SetCurrentPicture(struct PictureSlot *pic);
 void UpdateScreen(void);

@@ -22,7 +22,7 @@
 extern int8_t  MusicTickLock;             /* $73880 1: free (no reentry) */
 
 /* disk messages */
-extern int8_t  SavedDrawBuffer;                 /* $75096 */
+extern int8_t  SavedDrawOnVisible;              /* $75096 DrawingOnVisible() before the message */
 
 extern __far char EmptyDiskPrompt[];    /* $4F724 "" */
 extern __far char EmptyDiskPrompt2[];   /* $4F725 "" */
@@ -134,7 +134,8 @@ void MusicTick(int32_t now)
 /*
  * AskForDisk   [$4f5ee]
  * Message about the disks, through DiskPromptHook when set:
- *  DISK_PROMPT_RESTORE: clears the message, back to the drawing buffer used;
+ *  DISK_PROMPT_RESTORE: clears the message, back to the screen drawn on
+ *    before (the messages go to the visible screen);
  *  DISK_PROMPT_INSERT: asks for disk X ('S' the save disk, ' ' any disk), or,
  *    with disk 0, says that the named file is missing;
  *  DISK_PROMPT_ERROR: read error (disk 0) or write error.
@@ -153,7 +154,7 @@ void AskForDisk(int16_t kind, int16_t disk, char *file)
             DiskPromptHook(k, d, EmptyDiskPrompt);
         else
             PrintMessageNoWait(EmptyDiskPrompt2);
-        SelectDrawBuffer(SavedDrawBuffer);
+        SelectDrawBuffer(SavedDrawOnVisible);
         break;
     case DISK_PROMPT_INSERT:
         if (d == DISK_SAVE)
@@ -176,7 +177,7 @@ void AskForDisk(int16_t kind, int16_t disk, char *file)
         break;
     }
     if (k != DISK_PROMPT_RESTORE) {
-        SavedDrawBuffer = DrawingHidden();
+        SavedDrawOnVisible = DrawingOnVisible();
         SelectDrawBuffer(1);
         if (DiskPromptHook != NULL)
             DiskPromptHook(k, d, text);

@@ -9,14 +9,14 @@
 	xdef	_FmtPrintChar
 	xdef	_MsgPunctuation
 	xref	_PictureFrameCount
-	xref	_DrawFrameFrontAtCell
-	xref	_DrawFrameFrontAt
+	xref	_DrawFrameHiddenAtCell
+	xref	_DrawFrameHiddenAt
 	xref	_DrawFrameAt
 	xref	_MirrorPictureFrame
 	xref	_DrawPictureAtCell
 	xref	_DrawPictureFrameAtCell
 	xref	_FindPictureFrameId
-	xref	_DrawOnFrontScreen
+	xref	_DrawOnHiddenScreen
 	xref	_SetDrawMode
 	xref	_SetCurrentPicture
 	xref	_UpdateScreen
@@ -42,9 +42,9 @@
 
 ; _PictureFrameCount [$2c418-$2c42e] is implemented in C (src/)
 
-; _DrawFrameFrontAtCell [$2c42e-$2c462] is implemented in C (src/)
+; _DrawFrameHiddenAtCell [$2c42e-$2c462] is implemented in C (src/)
 
-; _DrawFrameFrontAt [$2c462-$2c48a] is implemented in C (src/)
+; _DrawFrameHiddenAt [$2c462-$2c48a] is implemented in C (src/)
 
 ; _DrawFrameAt [$2c48a-$2c4a8] is implemented in C (src/)
 
@@ -56,7 +56,7 @@
 
 ; _FindPictureFrameId [$2c522-$2c53c] is implemented in C (src/)
 
-; _DrawOnFrontScreen [$2c53c-$2c564] is implemented in C (src/)
+; _DrawOnHiddenScreen [$2c53c-$2c564] is implemented in C (src/)
 
 ; _SetDrawMode [$2c564-$2c57e] is implemented in C (src/)
 

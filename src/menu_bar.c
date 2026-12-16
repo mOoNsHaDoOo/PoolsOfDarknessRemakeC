@@ -442,7 +442,7 @@ int16_t PrepareMenuBar(char *hotkey_text, char **words, char *prompt, uint8_t *a
 
     if (MenuBarDirty) {
         BeginGadgets();
-        DrawOnFrontScreen(1);
+        DrawOnHiddenScreen(1);
         SetDrawMode(1);
         ClearStatusLine();
     }

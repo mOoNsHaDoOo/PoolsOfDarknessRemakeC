@@ -50,7 +50,7 @@ void BodyGridClick(int16_t gadget, int16_t y, int16_t x)
     int16_t grid_row, grid_col;    /* output of VirtualDistance */
     int16_t cell;
 
-    DrawOnFrontScreen(1);
+    DrawOnHiddenScreen(1);
     VirtualDistance(G_INSET, G_INSET, y, x, &grid_row, &grid_col);
     BodyGridRow = grid_row / CELL_SIZE;
     BodyGridCol = grid_col / CELL_SIZE;
@@ -80,12 +80,12 @@ void BodyGridClick(int16_t gadget, int16_t y, int16_t x)
  */
 void DrawBodyChoices(void)
 {
-    DrawOnFrontScreen(0);
+    DrawOnHiddenScreen(0);
     ClearTextArea(1, 1, BOX_RIGHT, 0x16);
     DrawCombatFrame();
     UpdateScreen();
     for (LoopCounter = 0; LoopCounter < BODY_COUNT; LoopCounter++) {
-        DrawOnFrontScreen(1);
+        DrawOnHiddenScreen(1);
         if (LoopCounter == 0)
             DrawCombatIcon(0, 0, 0, 0, ICON_FRAME_SEL);
         else

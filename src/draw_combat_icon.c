@@ -17,9 +17,9 @@ static void draw_part(int16_t x, int16_t y, uint8_t facing, int16_t entry)
     if (facing > 3) {
         CopyGlibEntry(CombatIconPic, entry, 0, CombatIconPic, ICON_SCRATCH);
         MirrorPictureFrame(CombatIconPic, ICON_SCRATCH);
-        DrawFrameFrontAt(x, y, ICON_SCRATCH, 1, CombatIconPic);
+        DrawFrameHiddenAt(x, y, ICON_SCRATCH, 1, CombatIconPic);
     } else {
-        DrawFrameFrontAt(x, y, entry, 1, CombatIconPic);
+        DrawFrameHiddenAt(x, y, entry, 1, CombatIconPic);
     }
 }
 

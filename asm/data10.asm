@@ -6,7 +6,7 @@
 
 	xdef	_BitMasks
 	xdef	_PictureGroup
-	xdef	_DrawingOnFront
+	xdef	_DrawingOnHidden
 	xdef	_DrawMode
 	xdef	_PaletteChanged
 	xdef	_CurrentPictureSize
@@ -418,7 +418,7 @@ _DAT_721af:
 	dc.b	$80
 _PictureGroup:
 	dc.b	$31
-_DrawingOnFront:
+_DrawingOnHidden:
 	dc.b	$00
 _DrawMode:
 	dc.b	$00

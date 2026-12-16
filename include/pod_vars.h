@@ -157,7 +157,7 @@ extern uint8_t NarrowRows;                /* $77F3C bitmap rows of 40 bytes inst
 extern int16_t ScreenRowWords;            /* $77F3A bytes per bitplane row / 2 */
 extern int8_t DrawBufferIndex;            /* $755B0 the screen drawn into (0 or 1) */
 extern int8_t VisibleScreen;              /* $755B1 the screen in front (0 or 1) */
-extern uint8_t DrawHiddenFlag;            /* $755B2 drawing goes to the hidden screen */
+extern uint8_t DrawOnVisibleFlag;         /* $755B2 drawing on the visible screen (DrawBufferIndex == VisibleScreen) */
 
 /* text */
 extern uint8_t TextRow;                   /* $76AD4 row of the message area where the next line goes */

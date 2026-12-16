@@ -12,12 +12,12 @@
 	xref	_LoadPicture
 	xref	_LoadFrameLibrary
 	xref	_PictureFrameCount
-	xref	_DrawFrameFrontAtCell
-	xref	_DrawFrameFrontAt
+	xref	_DrawFrameHiddenAtCell
+	xref	_DrawFrameHiddenAt
 	xref	_MirrorPictureFrame
 	xref	_DrawPictureAtCell
 	xref	_DrawPictureFrameAtCell
-	xref	_DrawOnFrontScreen
+	xref	_DrawOnHiddenScreen
 	xref	_SetDrawMode
 	xref	_SetCurrentPicture
 	xref	_UpdateScreen
@@ -83,9 +83,9 @@ _ALV_702f4:
 _ALV_702fa:
 	jmp	_PictureFrameCount
 _ALV_70300:
-	jmp	_DrawFrameFrontAtCell
+	jmp	_DrawFrameHiddenAtCell
 _ALV_70306:
-	jmp	_DrawFrameFrontAt
+	jmp	_DrawFrameHiddenAt
 _ALV_7030c:
 	jmp	_MirrorPictureFrame
 _ALV_70312:
@@ -93,7 +93,7 @@ _ALV_70312:
 _ALV_70318:
 	jmp	_DrawPictureFrameAtCell
 _ALV_7031e:
-	jmp	_DrawOnFrontScreen
+	jmp	_DrawOnHiddenScreen
 _ALV_70324:
 	jmp	_SetDrawMode
 _ALV_7032a:
