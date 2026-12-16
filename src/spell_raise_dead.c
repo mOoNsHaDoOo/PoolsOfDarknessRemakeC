@@ -13,7 +13,7 @@ extern __far char MsgIsRaised[];        /* $4257A */
 
 /*
  * SpellFlameStrike   [$424c8]
- * Damage type 9.
+ * 6d8 damage, damage type 9 (DMG_FIRE | DMG_MAGIC).
  */
 void SpellFlameStrike(void)
 {
@@ -23,9 +23,9 @@ void SpellFlameStrike(void)
 
 /*
  * SpellRaiseDead   [$424fe]
- * A dead (or animated) character with some constitution left, not a
- * monster of race 0, stands up with 1 hit point and one point of
- * constitution less.
+ * A dead (or animated) character with some constitution left, not an elf
+ * (RACE_ELF), stands up with 1 hit point and one point of constitution
+ * less; his poison is removed quietly.
  */
 void SpellRaiseDead(void)
 {

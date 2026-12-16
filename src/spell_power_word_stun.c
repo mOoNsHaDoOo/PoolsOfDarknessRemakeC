@@ -27,8 +27,10 @@ static uint8_t stun_rounds(uint8_t hp)
 
 /*
  * SpellPowerWordStun   [$43802]
- * Rounds: 4d4 up to 30 hit points, 2d4 up to 60, 1d4 up to 90; a target
- * with more is not stunned (the effect is added with duration 0).
+ * Rounds: 4d4 up to 30 hit points, 2d4 up to 60, 1d4 up to 90.  A target
+ * with more (or with 0 or 25) still gets the effect, with duration 0:
+ * for ExpireEffects that is a permanent effect, so instead of no stun it
+ * is stunned for good (sic).
  */
 void SpellPowerWordStun(void)
 {

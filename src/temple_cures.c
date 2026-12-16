@@ -20,7 +20,8 @@ extern __far char MsgNotPoisoned[];     /* $4A60A */
  * TempleCureWounds   [$4a374]
  * Cure light (1d8), serious (2d8+1) and critical (3d8+3) wounds; strength
  * 4 (heal) also cures blindness and mental enfeeblement, but heals the
- * wounds less 1d4 points (nothing when the 1d4 would overflow; sic).
+ * wounds less 1d4 points (nothing when the character is less than 1d4
+ * below his maximum; sic).
  */
 void TempleCureWounds(int16_t strength)
 {
@@ -58,9 +59,9 @@ void TempleCureWounds(int16_t strength)
 
 /*
  * TempleRaiseDead   [$4a4b2]
- * Casts raise dead on a dead (or animated) character of a playable race
- * that is not gone; otherwise the temple explains and the money may be
- * spent for nothing.
+ * Casts raise dead on a dead (or animated) character that is not an elf
+ * (race 0, RACE_ELF, as in SpellRaiseDead); otherwise the temple explains
+ * and the money may be spent for nothing.
  */
 void TempleRaiseDead(void)
 {

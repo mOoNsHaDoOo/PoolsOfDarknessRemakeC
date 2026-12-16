@@ -12,7 +12,8 @@
 #include "inventory_vars.h"
 #include "pod_game.h"
 
-/* table of SpellSlotTable used by each class (CL_*; $FF: no spells) */
+/* ClassSpellTable (inventory_vars.h): the table of SpellSlotTable used
+ * by each class (CL_*; $FF: no spells) */
 
 /* messages of this module (code hunk) */
 extern __far char MsgItemIsCursed[];     /* $322FC */

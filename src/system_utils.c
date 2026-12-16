@@ -333,7 +333,7 @@ void PrintAtColour(int16_t x, int16_t y, int16_t colour, char *format, ...)
 /*
  * ShowError   [$4e5b8]
  * Shows an error message on a line at the top of the screen and waits for
- * input; Q quits the game.
+ * input; the key q (lower case only) quits the game.
  */
 void ShowError(char *format, ...)
 {

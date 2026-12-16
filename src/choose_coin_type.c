@@ -12,8 +12,9 @@
 #include "inventory_vars.h"
 #include "pod_keys.h"
 
-/* the program's table of text pointers (DATA $73252-$735AA): the entries
- * without a name of their own are reached from EmptyTextPtr ($7347A) */
+/* the title and entries of the list (TextSelectCoin, ChoiceMenuText) are
+ * in the program's table of text pointers (DATA $73252-$735AA), declared
+ * in inventory_vars.h and pod_vars.h */
 
 /* messages of this module (code hunk) */
 extern __far char EmptyCoinText3[];      /* $33946 "" */

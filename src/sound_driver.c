@@ -58,7 +58,9 @@ extern __far char AudioDeviceName[];            /* $5BCA2 */
 void SndBeginIO(struct PodIOAudio *request);
 #pragma libcall SndAudioDevice SndBeginIO 1e 901
 
-/* SndFlags (bits 0, 2, 3, 4 are copied to MusicStatus for the game) */
+/* SndFlags (bits 0, 2 and 4, SNDF_PUBLIC, are copied to MusicStatus for
+ * the game at every tick; bit 3 goes the other way: SndTick takes it from
+ * MusicStatus when the volume changed) */
 #define SNDF_PLAYING    0x01
 #define SNDF_NOTE_ON    0x02    /* the last SndNoteOn started a voice */
 #define SNDF_SILENT     0x04    /* no voice busy */

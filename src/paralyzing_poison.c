@@ -16,8 +16,9 @@ extern __far char MsgParalyzedByPoison[];  /* $23F9A */
 
 /*
  * CheckDamageTypeImmunity   [$23efa]
- * Poison (and damage type $40) does nothing to creatures immune to it:
- * the damage and the incoming effect are cancelled.
+ * Poison (DMG_POISON) does nothing to a creature with
+ * CREATURE2_NO_POISON, death magic (DMG_DEATH) nothing to one with
+ * CREATURE2_NO_DEATH: the damage and the incoming effect are cancelled.
  */
 void CheckDamageTypeImmunity(struct Player *pl)
 {

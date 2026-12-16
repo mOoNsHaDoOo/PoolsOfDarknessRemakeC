@@ -20,8 +20,8 @@ extern __far char MsgEscapeBlocked[];   /* $189F9 */
 
 /*
  * GuardAttacks   [$18334]
- * Every combatant on guard next to the mover (and not helpless) attacks
- * it once and stops guarding.
+ * Every enemy of the mover on guard next to it (and not helpless)
+ * attacks it once and stops guarding.
  */
 void GuardAttacks(struct Player *mover)
 {
@@ -96,8 +96,8 @@ void CombatStep(struct Player *mover, int16_t dir)
  * CombatAttacks   [$185cc]
  * Before a step in direction dir: every enemy next to the mover that will
  * not be next to it after the step (and is not helpless, fleeing or
- * befuddled) gets a free attack with its best attack, if it can strike in
- * melee.  One that has already acted this round and was attacked must
+ * befuddled) gets a free attack, if it can strike in melee: with the last
+ * of its two attacks that has blows left (given one blow if it has none).  One that has already acted this round and was attacked must
  * also face the mover.
  */
 void CombatAttacks(struct Player *mover, int16_t dir)

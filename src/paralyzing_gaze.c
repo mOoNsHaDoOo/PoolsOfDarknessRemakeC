@@ -8,8 +8,9 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-/* chooses the targets of a spell or special attack: kind, count, set to
- * non zero when a target was found */
+/* ParalyzingGaze chooses its target through ChooseSpellTargetsHook
+ * (pod_vars.h): spell, count, and a flag set to non zero when a target
+ * was found */
 
 extern __far char MsgGazes3[];          /* $26604 */
 extern __far char MsgReflectsIt2[];     /* $2660D */

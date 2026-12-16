@@ -114,8 +114,10 @@ int8_t CanAttack(struct Player *attacker, struct Player *target, int16_t same_si
  * One d20 roll against every undead found around (FindUndead): the table
  * gives, by undead type and cleric level (paladins count two levels
  * less), the roll that turns it (it flees) or destroys it.  The number of
- * undead affected is rolled at the first success: d12, or d6+6 when they
- * are destroyed; destroyed ones up to six do not count.
+ * undead affected is rolled at the first undead found, success or not:
+ * d12, or d6+6 when the table says destroyed for it.  Every undead
+ * affected uses one; when the last one goes on a destroyed undead it is
+ * given back while fewer than six undead have been affected.
  */
 void TurnUndead(struct Player *cleric)
 {

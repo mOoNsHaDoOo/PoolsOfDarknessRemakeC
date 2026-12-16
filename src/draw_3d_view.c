@@ -71,7 +71,8 @@ int8_t InsideArea(int16_t x, int16_t y)
     return (int8_t)(sx <= AREA_SIZE - 1 && sx >= 0 && sy <= AREA_SIZE - 1 && sy >= 0);
 }
 
-/* outside the area: false where the edges do not wrap around */
+/* true in the areas whose edges do not wrap around: there a square outside
+ * the map gives 0 (no wall, no passage, no flags) */
 #define NO_WRAP()   (EclArea == ECL_AREA_NONE || EclArea == ECL_AREA_P)
 
 /* a coordinate past an edge comes back from the other side */

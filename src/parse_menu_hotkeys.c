@@ -17,7 +17,8 @@ extern __far char FmtAppendHotkey[];    /* $21218 "%s%c" */
  * Turns the upper-case letters of the menu text to lower case (digits
  * too move up by $20: the original adds $20 to both), removes every '~'
  * and collects the character after it into hotkeys; *count receives how
- * many there are.
+ * many there are.  The character after a '~' is skipped by the loop, so
+ * the hotkeys keep their case.
  */
 void ParseMenuHotkeys(char *text, char *hotkeys, uint8_t *count)
 {

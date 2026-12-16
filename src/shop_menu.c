@@ -26,10 +26,12 @@ extern __far char MsgSongNotFound[];    /* $3FADE */
 
 /*
  * ShopMenu   [$3f7ea]
- * The full menu while there is treasure on the counter (TreasureAvailable),
- * otherwise without Take and Share; the keys that cycle the party member
- * move the highlight.  Leaving with goods still there
- * asks whether to go back for them.  After every command but View and
+ * The full menu while the party has money in the pool, otherwise without
+ * Take and Share; the keys that cycle the party member move the
+ * highlight.  TreasureAvailable writes its first output (coins in the
+ * pool) into f.has_treasure and the second (TreasureItems, here the goods
+ * of the shop) into f.has_money: the names of the two fields are crossed.
+ * Leaving with money still in the pool asks whether to go back for it.  After every command but View and
  * Share the screen is redrawn; after Pool only when the appraisal last
  * asked for it (sic: the flag of AppraiseGems, possibly never set).
  */
@@ -60,7 +62,7 @@ void ShopMenu(void)
         if (f.has_treasure) {
             MenuInitEntries(6);
         } else {
-            /* nothing left on the counter: no Take and no Share */
+            /* no money in the pool: no Take and no Share */
             f.entry_count = 0;
             for (entry = SHOP_BUY; entry <= SHOP_EXIT; entry++) {
                 if (entry != SHOP_TAKE && entry != SHOP_SHARE)

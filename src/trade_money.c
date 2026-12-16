@@ -11,8 +11,10 @@
 #include "inventory_vars.h"
 #include "pod_keys.h"
 
-/* the program's table of text pointers (DATA $73252-$735AA): the entries
- * without a name of their own are reached from EmptyTextPtr ($7347A) */
+/* the questions, the title and the entries (TextTradeTo, TextSelectCoin,
+ * ChoiceMenuText, TextHowMuch, TextWillYouTrade) are in the program's
+ * table of text pointers (DATA $73252-$735AA), declared in
+ * inventory_vars.h and pod_vars.h */
 
 /* messages of this module (code hunk) */
 extern __far char EmptyCoinText[];       /* $33618 "" */
@@ -26,7 +28,9 @@ extern __far char FmtCoinPrompt[];       /* $33625 "%s%s%s" */
  * Gives coins of the current character to another member: after each
  * gift the coin list comes back while the giver has coins left, and
  * leaving it asks for another receiver.  Ends when no receiver is chosen,
- * nothing is left, or the coin list is left before any gift.
+ * nothing is left, or the coin list is left before the first gift of the
+ * command (later, leaving it without a gift keeps the result of the last
+ * gift: coins left, so another receiver is asked).
  */
 void TradeMoney(void)
 {

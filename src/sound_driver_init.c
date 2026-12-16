@@ -3,8 +3,9 @@
  *
  * SndInit allocates the driver's memory (the three audio.device requests
  * and two message ports), works out the tick time from the vertical blank
- * rate and the timer clock, resets the sound effects channel and installs
- * the vertical blank server that plays the music.
+ * rate and the timer clock of the machine (PAL or NTSC), resets the sound
+ * effects channel and installs the vertical blank server that plays the
+ * music.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */

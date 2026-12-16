@@ -24,7 +24,8 @@ extern char *TextMagicOn;                 /* $733F6 status: magic on */
 extern char *TextMagicOff;                /* $733FA status: magic off */
 
 
-/* initiative of a delayed turn, and of a combatant who quick-ended it */
+/* initiative given by ctrl-A / ctrl-Q to the combatant whose turn is then
+ * run again under automatic control (CombatantTurn lowers it by one) */
 #define INITIATIVE_QUICK     0x14
 
 /* SetCombatantFrame: the active combatant within 2 cells of the view centre */
@@ -36,8 +37,9 @@ enum { CMB_MOVE, CMB_AIM, CMB_USE, CMB_CAST, CMB_TURN, CMB_GUARD, CMB_QUICK, CMB
 
 /*
  * BuildTurnOrder   [$137fa]
- * Inserts the party members in TurnOrder by initiative (higher first,
- * ties decided by a coin), shifting the following ones down.
+ * Inserts the combatants (all in PartyList during a combat) in TurnOrder
+ * by initiative (higher first, ties decided by a coin), shifting the
+ * following ones down.
  */
 void BuildTurnOrder(void)
 {
@@ -204,7 +206,8 @@ static void delay_turn(struct Player *pl)
     TurnOrderIndex--;
 }
 
-/* ctrl-A, ctrl-Q: every party member ends his turn the quick way */
+/* ctrl-A, ctrl-Q: every combatant goes under automatic control
+ * (CombatQuick), and the turn of pl is run again */
 static void all_quick(struct Player *pl)
 {
     struct Player *member;

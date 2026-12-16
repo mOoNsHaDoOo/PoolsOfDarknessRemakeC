@@ -13,7 +13,7 @@
 #include "pod_game.h"
 
 #define CONE_ROUND         0xff   /* FindConeTargets: a round area at the end */
-#define CREATURE_HOLDABLE_ANIMAL 0x40  /* creature_flags: Hold Animal works on it */
+#define CREATURE_HOLDABLE_ANIMAL 0x40  /* creature_flags: SP_HOLD_ANIMAL works on it */
 
 /* the cone's sides: offsets of the two side lines by direction */
 extern int8_t ConeSideAX[8], ConeSideAY[8];   /* $73180, $73188 */
@@ -364,10 +364,12 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
  * AffectSpellTargets   [$46a3e]
  * The effect of the spell being cast on each target (last to first; a
  * missile flies to all but the last), each with its saving throw
- * (modifier save_modifier).  Exceptions: the last target of spells $4F
- * and $51 is affected anyway (saved, kind 1); race 6 always saves against
- * $17 and $31, a creature without flag $40 against $6C.  The parameter
- * of spell $51 adds $80 for a caster of side 1.
+ * (modifier save_modifier).  Exceptions: the last target of
+ * SP_FAERIE_FIRE and SP_CHARM_MONSTERS gets no saving throw (saved set,
+ * kind SAVE_NEGATES); a RACE_MONSTER target always saves against both
+ * hold person spells, a creature without CREATURE_HOLDABLE_ANIMAL against
+ * SP_HOLD_ANIMAL.  For SP_CHARM_MONSTERS the parameter (the caster level)
+ * gets $80 added for a caster of side 1, and the side flag is passed set.
  */
 void AffectSpellTargets(int16_t save_modifier, char *text)
 {
@@ -467,9 +469,11 @@ void FreeCombatIcon(int16_t slot)
  * LoadCombatSprites   [$46cea]
  * Loads the two frames of a combat icon into slot.  "CH..." and "CB..."
  * names are monster icons (CH: large); a final "T" selects the second
- * block set (+$40); the two letters are dropped from the name.  "CPIC"
- * files hold the icons of the characters (block, 3 frames); others are
- * sprite files.
+ * block set (+$40), and the last character of such a name (whatever it
+ * is) is dropped.  "CPIC" (file CPIC1, group $32) holds the icons of the
+ * characters (block, 3 frames); others are sprite files ("COMSPR": group
+ * $31, the rest $33) with the second frame at block + $80 (the same block
+ * for a CH icon).
  */
 void LoadCombatSprites(char *name, int16_t block, int16_t slot)
 {

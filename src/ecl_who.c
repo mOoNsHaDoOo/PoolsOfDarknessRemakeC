@@ -12,8 +12,6 @@ extern __far char MsgWhoDisarmLong[];   /* $2F5A8 question of the scripts, too l
 extern __far char MsgWhoDisarm[];       /* $2F5CD shorter question shown instead */
 
 
-/* data without a name before (names given for this module) */
-
 /*
  * EclClock   [$2f498]
  * CLOCK amount, unit: the game time goes forward.

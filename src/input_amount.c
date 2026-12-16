@@ -1,7 +1,7 @@
 /* input_amount.c - module m3b63e ($3B63E-$3B7FC) of the original program.
  *
  * Asks the player for a number of coins on the status line: digits are
- * text.typed after the prompt, Backspace deletes the last one, Return accepts
+ * typed after the prompt, Backspace deletes the last one, Return accepts
  * and Esc (or `) gives 0.  A number above the maximum is replaced by the
  * maximum itself.
  *

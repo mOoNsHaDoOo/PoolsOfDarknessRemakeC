@@ -9,8 +9,9 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-/* $72FE6 header line of each spell level, 41 characters each (a table of
- * strings: a struct of 41 bytes would be padded to 42 by SAS/C) */
+/* SpellLevelHeaders ($72FE6, declared in pod_vars.h): the header line of
+ * each spell level, 41 characters each (a table of strings: a struct of 41
+ * bytes would be padded to 42 by SAS/C) */
 
 extern __far char MsgSelectedMark[];     /* $45486 mark of a selected spell */
 extern __far char MsgSpellIndent[];      /* $45489 a tab */

@@ -8,7 +8,8 @@
 
 extern __far char MsgOverloaded3[];      /* $3B898 */
 
-/* the coins of a character: platinum, gems, jewelry (Player +$4C...) */
+/* PLAYER_COINS (share_pooled_money.h): the coins of a character as an
+ * array indexed by coin type, platinum, gems, jewelry (Player +$4C...) */
 
 /*
  * GiveMoney   [$3b7fc]

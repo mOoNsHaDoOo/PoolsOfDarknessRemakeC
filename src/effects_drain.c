@@ -10,8 +10,9 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-/* chooses the targets of a spell or special attack (see the combat spell
- * code): kind, count, set to non zero when a target was found */
+/* PetrifyingGaze chooses its target through ChooseSpellTargetsHook
+ * (pod_vars.h): spell, count, and a flag set to non zero when a target
+ * was found */
 
 extern __far char MsgGazes[];           /* $25136 */
 extern __far char MsgReflectsIt[];      /* $2513F */

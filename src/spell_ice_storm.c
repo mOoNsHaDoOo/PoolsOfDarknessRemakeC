@@ -12,7 +12,7 @@ extern __far char MsgGlobeProtected[];  /* $42C42 */
 
 /*
  * SpellIceStorm   [$42bee]
- * Damage type 8.
+ * 3d10 damage of type 8 (DMG_MAGIC alone: not DMG_COLD).
  */
 void SpellIceStorm(void)
 {

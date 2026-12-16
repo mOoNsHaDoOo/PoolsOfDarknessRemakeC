@@ -12,7 +12,7 @@
 #include "pod_keys.h"
 #include "pod_game.h"
 
-extern char *TargetMenuText;                   /* $73552 entries Target, Center, Exit */
+extern char *TargetMenuText;                   /* $73552 entries: take the square, centre the view, exit */
 
 extern __far char FmtRangeTab[];        /* $1AA1C */
 
@@ -53,8 +53,9 @@ void AimSelectTarget(struct Player *aimer, struct Player *target, int16_t mode, 
 /*
  * TargetMenu   [$1a518]
  * Manual aiming from `aimer', the cursor starting on `start': the keypad
- * moves it, space centres the view, Target takes the square (and who is
- * there), Exit or Esc gives up.  *can_target: the square under the cursor
+ * moves it, space (or MANUAL_CENTER) centres the view, MANUAL_TARGET (or
+ * Return, or a click on the target) takes the square and who is there,
+ * MANUAL_EXIT or Esc gives up.  *can_target: the square under the cursor
  * may be taken (in sight and range, not a wall; a combatant when
  * combatant_ok and it may be attacked, an empty square when square_ok);
  * *chosen and sel: the choice.

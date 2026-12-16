@@ -91,7 +91,8 @@ int8_t AttackRoll(Player *attacker, Player *target, int16_t needed)
 /*
  * SavingThrow   [$22e88]
  * d20 + the character's bonus + bonus against his saving throw of the
- * given type; 1 always fails (also when doomed), 20 always succeeds.
+ * given type; 1 always fails (a creature with EF_DANCING always rolls
+ * 1), 20 always succeeds.
  * Effects can change SaveRollValue.
  */
 int8_t SavingThrow(Player *pl, int16_t type, int16_t bonus)
@@ -174,7 +175,8 @@ void AddEffect(Player *pl, int16_t type, int16_t duration, int16_t param, int16_
  * LeaveCombat   [$23026]
  * An active combatant leaves the combat map (flees, turned, ...): his
  * figure goes, he gets the new status (and 0 hit points unless running);
- * if his turn was under way, his effects of the moment end.
+ * his turn ends, and as ResetCombatTurn always returns 1 the effects that
+ * need a conscious character end too (DropEffects).
  */
 void LeaveCombat(Player *pl, int16_t status, char *message)
 {
@@ -211,8 +213,10 @@ void RemoveInvisibility(Player *pl)
 
 /*
  * DropEffects   [$230fc]
- * The effects that need a conscious character end (sleep, hold, charm,
- * ...); a charmed combatant (confused $4D) goes back to the party side.
+ * The effects that need a conscious character end (the 15 types of
+ * KnockOutEndsEffects: sleep, hold, charm, ...); a combatant under
+ * CONTROL_CHARMED that has EF_CONFUSED_BERSERK goes back to the party
+ * side.
  */
 void DropEffects(Player *pl)
 {
