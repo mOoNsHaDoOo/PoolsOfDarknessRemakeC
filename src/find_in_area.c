@@ -49,9 +49,9 @@ int16_t SignOf(int16_t n)
 
 /*
  * SortAreaResults   [$374fc]
- * Sorts the combatants found by distance; at the same distance one in an
- * orthogonal direction comes before one in a diagonal direction of a
- * higher number.
+ * Sorts the combatants found by distance (an exchange sort); at the same
+ * distance the lower direction number comes first, except that a
+ * diagonal direction (odd) never moves before an orthogonal one (even).
  */
 void SortAreaResults(void)
 {
@@ -96,7 +96,8 @@ void LineInit(struct Line *ln)
 /*
  * LineStep   [$3766e]
  * Moves to the next cell of the line; false when the end was reached
- * already.  Also sets the direction of the step.
+ * already.  Also sets the direction of the step; length grows in half
+ * cells: 2 for a straight step, 3 for a diagonal one.
  */
 int8_t LineStep(struct Line *ln)
 {
@@ -390,7 +391,7 @@ void MenuInitEntries(int16_t last)
  * InstallButtonClass), for the gadgets with flag $20; the others go to
  * the handler it replaced.  Message 1 draws the button (pressed with
  * flags 1 or 8; flag 2 hidden; flag 1 or $40 change the colour of the
- * label, flags 1 and $40 leave out the hot key, the first letter drawn
+ * label, flag 1 or $40 leaves out the hot key, the first letter drawn
  * again in another colour); message 2 tells whether the pointer (mouse_x,
  * mouse_y) is on it.  The button is `height` cells of 4 units long.
  */

@@ -145,7 +145,8 @@ void CharmedEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 
 /*
  * BarkskinEffect   [$24272]
- * +1 to the saving throws except against spells, -1 to the attacks.
+ * +1 to the saving throws except against spells, -1 to the attacks
+ * against the creature.
  */
 void BarkskinEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 {

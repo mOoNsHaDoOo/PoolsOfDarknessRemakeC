@@ -144,7 +144,8 @@ void EffectFireDamage2d6(struct Player *pl, struct Effect *ef, int16_t removing)
 
 /*
  * EffectPaladinCureUses   [$2634e]
- * When it runs out (a day) the paladin gets back his cures of disease:
+ * When it runs out (a week: CURE_DISEASE_TIME, paladin_cure_disease.c)
+ * the paladin gets back his cures of disease:
  * one plus one per 5 levels.
  */
 void EffectPaladinCureUses(struct Player *pl, struct Effect *ef, int16_t removing)

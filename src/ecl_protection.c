@@ -22,7 +22,6 @@ extern __far char NameTitle[];          /* $30912 file of the title pictures */
 
 #define PARLAY_SONG        0x80         /* $2C: bit 7 a song (1..), else a sound 2..14 */
 
-/* data without a name before (names given for this module) */
 extern uint16_t ShopFirstItem[SHOPS];      /* $721CC ECL shops: first item */
 extern uint16_t ShopLastItem[SHOPS];       /* $721E2 ECL shops: last item */
 extern uint16_t ShopItems[];            /* $721F8 ECL shops: item list (low byte: ITEM.DAT record) */
@@ -68,7 +67,8 @@ void EclEncounterMenu(void)
 /*
  * EclProtection   [$30686]
  * (opcode $3C) shop n (1-11, else 1): its stock is put in the treasure
- * list, unidentified, and the shop menu opens on it.
+ * list, identified (IDENT_NAME_WORDS cleared), and the shop menu opens
+ * on it.
  */
 void EclProtection(void)
 {

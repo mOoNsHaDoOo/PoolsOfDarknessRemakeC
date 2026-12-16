@@ -17,7 +17,10 @@ extern __far char TryAgainMenuText[];    /* $35260 */
 
 /*
  * RetryFileAccess   [$351ea]
- * The result of TryLoadFile, or 1 when the player gives up.
+ * Creates the file on the save disk with the handler, offering the
+ * retry/exit menu after each failure.  Returns the result of TryLoadFile
+ * once it succeeds, or 1 when the player gives up: the same value as a
+ * success, so a caller cannot tell the two apart.
  */
 int8_t RetryFileAccess(char *file_name, FileCallback handler)
 {

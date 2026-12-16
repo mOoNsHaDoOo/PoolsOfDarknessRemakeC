@@ -1,8 +1,8 @@
 /* drop_item_to_vault.c - module m3190a ($3190A-$31FB6) of the original program.
  *
  * The item screen of a character: the list of what he carries and the
- * menu: ready, use, trade, deposit (in the vault) or drop, destroy,
- * halve, join, sell, identify (the last two in a shop that is not a
+ * menu: ready, use, trade, deposit (in the vault) or drop (the item is
+ * destroyed), halve, join, sell, identify (the last two in a shop that is not a
  * temple).  The menu entries call the item commands of the next modules.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
@@ -67,7 +67,9 @@ static void build_item_menu(struct Player *pl)
     MenuAddEntry(ITEM_EXIT, &count);
 }
 
-/* Deposit (vault) or Drop: the item goes into the vault list, or away */
+/* Deposit: the item goes into the vault list (the menu offers the entry
+ * only in the vault, so the drop branch here is never reached; Drop is
+ * handled in DropItemToVault) */
 static void deposit_item(struct Player *pl, struct Item *item, uint8_t *redraw_list)
 {
     int16_t pieces;

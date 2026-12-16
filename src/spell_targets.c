@@ -19,8 +19,9 @@
 extern uint8_t ItemSpellCount;             /* $77D77 entries of SpellMenuItems */
 #define SpellItem  ScrollBeingRead             /* $77A3E item whose spells are listed / used */
 #define LastSpellTarget  LastTradePartner       /* $77A6E target chosen last time */
-/* $72FE6 header line of each spell level, 41 characters each (a table of
- * strings: a struct of 41 bytes would be padded to 42 by SAS/C) */
+/* SpellLevelHeaders ($72FE6, pod_vars.h): the header line of each spell
+ * level, 41 characters each (a table of strings: a struct of 41 bytes
+ * would be padded to 42 by SAS/C) */
 
 extern __far char MsgCastOnWhom[];       /* $4612E */
 
@@ -212,7 +213,7 @@ int8_t BuildSpellList(int16_t kind)
 /*
  * SpellRange   [$45cf0]
  * Range in squares: base + per level x caster level (level 6 for a spell
- * from an item); a quarter for spell $7D; 1 for touch spells and for a
+ * from an item); a quarter for power word kill; 1 for touch spells and for a
  * targeted spell of range 0.
  */
 int8_t SpellRange(int16_t spell)
@@ -269,8 +270,9 @@ int16_t SpellDuration(int16_t spell)
  * ApplySpellToTargets   [$45e88]
  * Damage and effect of the spell on every target: damage (if any, with
  * DamageType) halved or avoided by a saving throw when the spell allows
- * one; the spell's effect for its duration with level (the caster's when
- * 0) and param as parameters.  A touch spell (the spell being cast)
+ * one; the spell's effect for its duration, through ApplySpellEffect:
+ * level (the caster's when 0) becomes the effect's parameter and param
+ * its call_on_remove flag.  A touch spell (the spell being cast)
  * needs an attack roll; a miss cancels the damage, for the following
  * targets too (sic), and counts as a saving throw.
  */

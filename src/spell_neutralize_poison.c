@@ -15,7 +15,7 @@ extern __far char MsgPoisonUnaffected[]; /* $422DA */
 
 /*
  * WandOfMagicMissiles   [$421bc]
- * Damage type 8.
+ * 2d4+2 damage of type 8 (DMG_MAGIC).
  */
 void WandOfMagicMissiles(void)
 {
@@ -24,7 +24,7 @@ void WandOfMagicMissiles(void)
 
 /*
  * SpellCauseSeriousWounds   [$421ee]
- * Damage type 8.
+ * 2d8+1 damage of type 8 (DMG_MAGIC).
  */
 void SpellCauseSeriousWounds(void)
 {

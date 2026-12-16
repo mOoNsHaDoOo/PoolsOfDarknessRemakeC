@@ -12,8 +12,9 @@ extern __far char MsgIsResurrected[];    /* $43254 (misspelt in the game) */
 
 /*
  * SpellResurrection   [$43200]
- * Works only on a dead character with some constitution left and a
- * real race (monsters, race 0 or "negative", cannot come back).
+ * Works only on a dead character with some constitution left whose race
+ * byte, read signed, is above RACE_ELF: elves (race 0) cannot come back,
+ * nor a race byte of $80 or more; monsters (race 6 and up) can.
  */
 void SpellResurrection(void)
 {

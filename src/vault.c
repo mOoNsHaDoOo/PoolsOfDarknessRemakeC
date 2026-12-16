@@ -102,8 +102,9 @@ int16_t VaultItemCount(void)
 /*
  * WriteVault   [$4da5e]
  * Writes the vault to an open file: the money, a header, the items
- * (ITEM_DISK_SIZE bytes each, the contents of a container after it), blank
- * records up to VAULT_ITEMS.  Empties the vault in memory and returns 1,
+ * (ITEM_DISK_SIZE bytes each, the contents of a container after it), then
+ * filler up to VAULT_ITEMS records: not blank, but the first bytes of
+ * ItemDataBlock.  Empties the vault in memory and returns 1,
  * or 0 when a write fails.
  */
 int32_t WriteVault(int16_t file)
@@ -146,8 +147,9 @@ int32_t WriteVault(int16_t file)
 /*
  * ReadVault   [$4db74]
  * Reads the vault written by WriteVault from an open file into the
- * treasure records.  A container whose contents are cut short keeps the
- * items read.  Returns 1, or 0 (vault emptied) when a read fails.
+ * treasure records.  A container whose contents are cut short gets the
+ * quantity of the items read, but the failure then empties the whole
+ * vault anyway.  Returns 1, or 0 (vault emptied) when a read fails.
  */
 int32_t ReadVault(int16_t file)
 {
@@ -210,7 +212,8 @@ int32_t ReadVault(int16_t file)
 /*
  * VaultMenu   [$4dd14]
  * The vault: view a character, take money and items, pool the party's
- * money, share it, drop items into the vault, exit (saves the vault file).
+ * money, deposit the current character's coins (the VAULT_SHARE entry:
+ * ChooseCoinType), drop items into the vault, exit (saves the vault file).
  */
 void VaultMenu(void)
 {

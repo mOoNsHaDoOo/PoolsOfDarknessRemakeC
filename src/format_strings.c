@@ -548,7 +548,7 @@ static void skip_to(char **fmt, char end)
  *   + - * / # & | ^ < > \ ~   arithmetic with n (\ unsigned division,
  *               # remainder, ~ not); * with no width: width and n from
  *               the argument, the next argument is used
- *   =           the argument becomes the width
+ *   =           the value becomes the width (%5=d prints 5)
  *   g           to argument number width
  *   ( ... %)    repeats the text argument times
  *   [ a %; b %; c %]  chooses the argument-th text (%: ends a choice)

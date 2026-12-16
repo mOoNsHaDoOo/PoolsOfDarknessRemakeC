@@ -1,6 +1,7 @@
 /* poisoned_effect.c - module m243fc ($243FC-$2446A) of the original program.
  *
- * Effect handler of poison (see snakes_effect.c for the handlers).
+ * Effect handler of EF_POISON_DAMAGE, the effect that comes with poison
+ * (see snakes_effect.c for the handlers).
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */

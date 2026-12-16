@@ -42,13 +42,13 @@
 #define RLE_DATA           0x40     /* alone: bytes with a mask each */
 #define RLE_COUNT          0x3f     /* 0 with no flag: end of the row */
 
-/* display state (open_display.c) */
+/* the display state (GameScreen, ScreenPlanes, DrawBufferIndex, ...), the
+ * clipping rectangle (ClipTop, ...) and the timer request are declared in
+ * pod_vars.h */
 
 /* drawing position of the blitter routines */
 extern int16_t  CurrentPlane;                      /* $755AE */
 extern struct RastPortData *DrawRastPort;       /* $7559A RastPort of the pen (SetPen) */
-
-/* clipping rectangle (mem_planes.c) */
 
 /* the 8x8 font: 96 glyphs from the space, then 32 more for the codes
  * below the space when the font file has them */
@@ -61,8 +61,6 @@ extern int8_t  ColourRemapLoaded;                 /* $73A0C the extra glyphs are
 extern struct GlyphMasks GlyphMasks[4];          /* $7559E */
 #define GlyphPlaneMask(plane) GlyphMasks[3 - (plane)]
 extern int16_t GlyphMaskColour;                          /* $73E10 colour of those masks */
-
-/* the timer */
 
 extern __far char FontExtension[];              /* $5341A */
 extern __far char TimerDeviceName[];            /* $54416 */
@@ -178,8 +176,9 @@ void SwapAndCopyScreen(void)
 
 /*
  * MergeScreenPlanes   [$53214]
- * Merges the planes of the screen not being drawn into the other one
- * (MergePlanes4/5, a dissolve).
+ * Dissolves (MergePlanes4/5) screen `from` onto the other one: `from` is
+ * the screen that is not the drawing buffer when DrawHiddenFlag is set,
+ * otherwise the drawing buffer itself.
  */
 void MergeScreenPlanes(void)
 {

@@ -15,8 +15,8 @@
 
 extern __far char MsgIsTerrified[];     /* $25C8A */
 
-/* displacement: bit 4 of the parameter, the first attack of the round
- * has missed already */
+/* displacement: bit 4 of the parameter, the first attack against the
+ * creature in this combat has missed already */
 #define DISPLACEMENT_USED   0x10
 
 /* the bonus to the saving throws given by constitution 4..20: +1 for 4-6,
@@ -62,8 +62,9 @@ void EffectParalyzeAdjacentTarget(struct Player *pl, struct Effect *ef, int16_t 
 
 /*
  * EffectDisplacement   [$25a22]
- * The first attack of every round against the creature misses.  At the
- * start of the combat (round 0, no attack yet) the flag is cleared.
+ * The first attack against the creature in a combat misses.  The flag
+ * is cleared only when the combatants are placed (EVENT_PLACED: round 0,
+ * HitRollValue 0), never at a new round.
  */
 void EffectDisplacement(struct Player *pl, struct Effect *ef, int16_t removing)
 {

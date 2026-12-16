@@ -42,8 +42,10 @@ extern __far char MsgEditName[];         /* $39DF4 */
 /*
  * WaitMenuEvent   [$38cec]
  * Waits for a gadget event (>= 0), animating the picture (pic_id) in the
- * plain menus; a menu with MenuTimeout set ends after that many ticks
- * with MenuTimedOut.  The two overland clocks are kept but never used.
+ * plain menus (CLOCKED_MODE).  In those menus only, MenuTimeout (when
+ * set) ends the wait with MenuTimedOut once that many ticks have passed
+ * since anim_start, which each animation step resets: with an animated
+ * picture a timeout longer than 30 ticks never comes.  The two overland clocks are kept but never used.
  * In the other menus the original leaves the clocks unset (whatever the
  * caller had in D2-D4); they are not used there either.
  * Returns the gadget (0 when the treasure menu picked a member).

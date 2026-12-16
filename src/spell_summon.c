@@ -18,8 +18,10 @@ extern __far char MsgNotAnswered[];      /* $44357 */
 
 /*
  * SpellSummon   [$4417a]
- * Every free floor cell around a member of the caster's side is tried in
- * turn (8 directions, then the next member, at last the caster himself).
+ * Every free floor cell around a combatant is tried in turn (8
+ * directions), the combatants in the order of PartyList whatever their
+ * side, up to the last one or the first waiting creature; at last the
+ * caster himself.
  * In the original a cell beyond the map edge is retried for ever (the
  * direction is not advanced); kept (sic).
  */

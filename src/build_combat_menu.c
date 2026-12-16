@@ -24,7 +24,8 @@ enum { CMB_MOVE, CMB_AIM, CMB_USE, CMB_CAST, CMB_TURN, CMB_GUARD, CMB_QUICK, CMB
        CMB_BANDAGE, CMB_VIEW, CMB_SPEED, CMB_END };
 
 
-/* a dying member bleeds to death after this many rounds */
+/* a dying member dies when his rounds below zero exceed this (the 10th
+ * round) */
 #define ROUNDS_TO_DIE      9
 
 /*
@@ -96,7 +97,7 @@ void BuildCombatMenu(struct Player *pl, uint8_t *choice)
  * EndCombatRound   [$14190]
  * A minute passes (clouds age, effects run out); every member gets the
  * end-of-round event and the clouds around him; the dying bleed (dead
- * after ROUNDS_TO_DIE rounds).  *over is set when a side is gone or the
+ * when the count passes ROUNDS_TO_DIE).  *over is set when a side is gone or the
  * last round is reached; when the enemies are gone the player may still
  * choose to go on (outside the demo).
  */

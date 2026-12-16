@@ -309,7 +309,8 @@ int16_t ListBoxCount(struct ListBox *box)
  * Shows the list from entry first with entry selected highlighted (a
  * disabled entry is not selected).  When the list moves by less than a
  * page the lines already shown are scrolled.  Returns 0 when nothing had
- * to change, -1 when the entry was disabled, otherwise 1.
+ * to change (even if the entry asked for was disabled), else -1 when the
+ * entry was disabled (the old selection stays), otherwise 1.
  */
 int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct ListBox *box)
 {
@@ -576,9 +577,11 @@ void ListBoxInit(struct ListBox *box, int16_t keep_selection)
 
 /*
  * ListBoxSelect   [$34f52]
- * Highlights entry n (scrolling when it is not shown).  Returns -1 for a
- * disabled entry, 1 when it was selected already (with clicked: 0), 0
- * when the selection changed (then the box's change callback is called).
+ * Highlights entry n.  For an entry shown: -1 when it is disabled, 1 when
+ * it was selected already (without clicked nothing is redrawn then), 0
+ * when the selection changed.  For an entry not shown the box scrolls and
+ * the result is that of ListBoxScrollTo, where 1 means changed and 0
+ * unchanged (sic).  A result of 0 calls the box's change callback.
  */
 int16_t ListBoxSelect(int16_t n, int16_t clicked, struct ListBox *box)
 {
@@ -620,8 +623,9 @@ int16_t ListBoxSelect(int16_t n, int16_t clicked, struct ListBox *box)
 
 /*
  * ListBoxMove   [$350ca]
- * Moves the selection by delta (skipping up to two disabled entries).
- * True when the selection did not change.
+ * Moves the selection by delta (clamped to the list); when that entry is
+ * disabled it tries the one beyond it, then the one a step short of the
+ * target.  True when the selection did not change.
  */
 int8_t ListBoxMove(int16_t delta, struct ListBox *box)
 {

@@ -28,7 +28,8 @@ extern __far char FmtSpellsTitle[];      /* $33CC8 */
 
 #define EXTRA_WEIGHT     1500   /* carried beyond the strength allowance */
 
-/* keys that cycle the party member (numeric keypad) */
+/* the keys that cycle the party member (numeric keypad) are KEY_NEXT1/2
+ * and KEY_PREV1/2 of pod_keys.h */
 
 /* the item would join the group "it" */
 static int8_t same_group(struct Item *it, struct Item *item)
@@ -71,8 +72,8 @@ int8_t CannotCarry(struct Player *pl, int16_t may_stack, struct Item *item)
 
 /*
  * CyclePartyMember   [$33ad4]
- * Keypad 4/5: the next member (stays on the last), 7/8: the previous one
- * (from the first to the last).
+ * Keypad 4/5: the next member (from the last back to the first), 7/8:
+ * the previous one (from the first to the last).
  */
 void CyclePartyMember(int16_t key)
 {
@@ -111,7 +112,8 @@ void CyclePartyMember(int16_t key)
  * Shows a spell list (BuildSpellList) with the spell list title and
  * lets the player choose; 0 when the list is empty or nothing was chosen.
  * *cursor is the position in the list, -1 the first time: the frame is
- * drawn then, or always with mode 1 (but never with mode 2).
+ * drawn then, or always with mode 1 (outside combat never with mode 2;
+ * in combat the plain frame is drawn whatever the mode).
  * *listed: the list is not empty.
  */
 int8_t ChooseSpell(int16_t list, int16_t mode, int16_t *cursor, int8_t *listed)

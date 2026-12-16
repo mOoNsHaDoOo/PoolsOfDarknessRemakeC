@@ -21,13 +21,12 @@ extern __far char EmptyChoiceTitle4[];  /* $30608 "" */
 /* the interpreter */
 extern uint8_t EclPrevOpcode;           /* $77A1F */
 
-/* entry points of the area program (read by EclStartArea) */
+/* the entry points of the area program (EclEntryStart, EclEntryStep,
+ * EclEntryAfterStep, ...) are set by EclStartArea */
 
 /* EclArea */
 #define ECL_AREA_DEMO    4              /* program of the demo */
 #define ECL_AREA_START   16             /* program of a new game */
-
-/* data without a name before (names given for this module) */
 
 /*
  * EclDispatch   [$2fdfa]
@@ -194,8 +193,9 @@ static uint8_t explore_menu(uint8_t *highlight)
  * AdventureLoop   [$301e4]
  * Loads the program of the current area (the first area of a new game or
  * the demo) and plays: the explore menu, then a step forward with the
- * scripts before and after it.  Camping and searching (GameVars->flags
- * above 1) run the after-step script without moving.  When a game is
+ * scripts before and after it.  Camping opens the camp menu, and search
+ * mode (GameVars->flags above 1) runs the after-step script, both
+ * without moving.  When a game is
  * loaded (LeaveAdventure) the loop starts again; when the party is dead its
  * members are removed and the load menu may follow.  In the demo the
  * start script plays everything and the party is removed at once.
