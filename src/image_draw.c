@@ -25,8 +25,8 @@ struct ImagePart {
     int16_t  dy, dx;
 };
 
-/* the clip rectangle (pixels) */
-extern int16_t TileGroupRows;                  /* $752AA rows of the masked part of IMG_TILE_SPLIT */
+/* (the clip rectangle, ClipTop ... ClipRight in pixels, is in pod_vars.h) */
+extern int16_t TileGroupRows;                  /* $752AA rows of the plain bottom part of IMG_TILE_SPLIT */
 
 /* the mouse pointer made from an image */
 extern struct PointerPicture CustomPointerImage;  /* $750A2 */
@@ -377,7 +377,8 @@ void DrawPictureById(int16_t y, int16_t x, int16_t res, int16_t entry)
 
 /*
  * SetTileGroup   [$5062a]
- * Number of rows of the masked top part of the IMG_TILE_SPLIT images.
+ * Number of rows of the plain bottom part of the IMG_TILE_SPLIT images
+ * (the rows above it are the masked part).
  */
 void SetTileGroup(int16_t rows)
 {

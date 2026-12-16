@@ -16,9 +16,10 @@ extern __far char MsgIsCharmed2[];        /* $43B2C */
  * SpellMassCharm   [$439da]
  * Targets are taken in order; one too strong for the levels left is
  * skipped, and the spell stops when the levels are used up exactly.
- * Large creatures, those that cannot be charmed and members of the
- * caster's side are unaffected.  The charm (parameter: caster level, plus
- * $80 for a caster of side 1) is started at once by its effect handler.
+ * Creatures that are not persons (CREATURE2_PERSON), large ones and
+ * members of the caster's side are unaffected (and use no levels); the
+ * others save at -2.  The charm (parameter: caster level, plus $80 for a
+ * caster of side 1) is started at once by its effect handler.
  */
 void SpellMassCharm(void)
 {

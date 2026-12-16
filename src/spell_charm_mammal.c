@@ -17,7 +17,7 @@ extern __far char FmtMammalIsNotEffect[];/* $42EDE negated verb and %s: the name
 /*
  * SpellConeOfCold   [$42c7c]
  * A cone (level + 1) / 2 cells long from the caster towards the cell
- * aimed at; one d4 + 1 per caster level, damage type 10.
+ * aimed at; one d4 + 1 per caster level, damage DMG_COLD | DMG_MAGIC.
  */
 void SpellConeOfCold(void)
 {

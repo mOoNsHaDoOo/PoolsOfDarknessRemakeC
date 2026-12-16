@@ -23,7 +23,7 @@ void SpellCureLightWounds(void)
 
 /*
  * SpellCauseLightWounds   [$4063a]
- * Touch spell: 1d8 damage (damage type 8).
+ * Touch spell: 1d8 damage (damage type 8, DMG_MAGIC).
  */
 void SpellCauseLightWounds(void)
 {

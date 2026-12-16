@@ -14,7 +14,9 @@ extern __far char ModuleFileName[];     /* $3FC94 */
 
 /*
  * PlaySound   [$3faf0]
- * Every command but SOUND_WAIT first stops a song of the module.
+ * Commands above SOUND_SONG_LAST (but SOUND_STOP) are ignored; every
+ * other command but SOUND_WAIT first stops a song of the module
+ * (ResumeMusic).
  */
 void PlaySound(int16_t command)
 {
@@ -74,7 +76,8 @@ int32_t LoadModuleFromFile(int16_t file)
 /*
  * LoadMusicData   [$3fc3e]
  * Allocates the block of the sound samples and, if the sound system
- * starts, loads the music module (asking for the disk "Pod").
+ * starts, loads the music module (the disk request names the disk with
+ * DiskNamePod).
  */
 void LoadMusicData(void)
 {

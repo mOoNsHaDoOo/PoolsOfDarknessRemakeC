@@ -381,8 +381,10 @@ void PlaceWildStripCrossing(int16_t x_word, int16_t y_word, uint8_t *width)
 /*
  * PlaceWildStrip   [$15128]
  * When the area has a river: it runs from top to bottom, one column to the
- * right on every row, starting from a random column.  On each row it
- * widens (a 1 in 20 chance per square of width) or gets a crossing.
+ * right on every row, starting from a random column, always 6 squares
+ * wide (bank, water, bank).  On each row a crossing replaces the water
+ * with a chance of width in 20, where width counts the rows since the
+ * last crossing (it starts at 1 and goes back to 1 after a crossing).
  */
 void PlaceWildStrip(void)
 {
@@ -424,8 +426,11 @@ void PlaceWildStrip(void)
 
 /*
  * PlaceWildTallObjects   [$152ce]
- * Trees and rocks two squares tall on open ground (not on barren
- * terrain): the chance per square depends on the terrain flags.
+ * Trees and rocks on the squares of open ground with open ground above
+ * them (not on barren terrain): the chance in 100 per square depends on
+ * the terrain flags (a negative one becomes 1); a second roll within the
+ * same chance gives a one-square object, otherwise it is two squares
+ * tall.
  */
 void PlaceWildTallObjects(void)
 {

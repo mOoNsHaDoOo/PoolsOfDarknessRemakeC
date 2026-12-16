@@ -18,7 +18,7 @@ extern __far char FmtTwoDigits[];       /* $12BC6 "%d" */
 extern __far char MsgRestTime[];        /* $12CCC */
 extern __far char TextColon[];          /* $12CD7 ":" */
 
-extern uint16_t TimeUnitSizes[7];          /* $71DD2 size of each unit in the one below */
+extern uint16_t TimeUnitSizes[7];          /* $71DD2 how many of each unit make one of the next */
 
 
 
@@ -46,7 +46,7 @@ void SetGameTime(int16_t fraction, int16_t minutes, int16_t minutes_tens, int16_
 /*
  * ExpireEffects   [$127fa]
  * Time passes for the effects on the party: count units of the given unit,
- * converted into the smallest unit, are taken from the duration of every
+ * converted into minutes (16 bits), are taken from the duration of every
  * effect that has one (10 at a time); an effect whose duration runs out is
  * removed.  A member is checked only while he still has such effects.  In
  * camp nothing happens unless some member is flagged; the original starts

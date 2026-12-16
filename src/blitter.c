@@ -25,7 +25,7 @@
 
 #define DMAF_BLTDONE        0x4000  /* DMACONR: blitter busy */
 #define DMAF_BLTNZERO       0x2000  /* DMACONR: the result was zero */
-#define DMAB_BLTDONE_HI     0x40    /* the same, in the high byte */
+#define DMAB_BLTDONE_HI     0x40    /* DMAF_BLTDONE, in the high byte */
 
 #define MUSIC_TICK_MICROS   10000   /* the music task wakes 100 times a second */
 

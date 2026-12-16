@@ -22,7 +22,7 @@ extern __far char MsgIsSlain22[];         /* $44171, same text */
  * MeteorLineOfSight   [$43cea]
  * Where meteor number meteor (1..4) lands, at the given attempt: 1 the
  * square diagonal to the target, 2 straight above or below it, 3 beside
- * it, 4 the target column again (attempts 2 and 4 change only x and keep
+ * it, 4 the target square itself (attempts 2 and 4 change only x and keep
  * the y of the previous attempt).  True when the caster sees it;
  * *distance is half the length of the path.
  */

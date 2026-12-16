@@ -70,8 +70,8 @@ void TrimMemorizedSpells(struct Player *pl)
 /*
  * DrainLevels   [$25e8c]
  * The character loses the given number of levels.  The class drained is
- * the one with the highest level (on a tie the one needing more
- * experience); the highest values reached are kept in level_max,
+ * the one with the highest level (on a tie the one that needs less
+ * experience for that level); the highest values reached are kept in level_max,
  * experience_max, hp_max_prev for a later restoration.  A character left
  * without levels or hit points is gone; one left without current hit
  * points falls unconscious.

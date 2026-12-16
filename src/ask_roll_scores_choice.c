@@ -15,8 +15,8 @@ extern __far char RollExitText[];       /* $1E7AD */
 
 /*
  * AskRollScoresChoice   [$1e6c4]
- * Done (D), Reroll Stats (R), Modify (M), Exit (E, #): returns the
- * gadget used, also kept in RollScoresChoice.
+ * Four buttons: done (hotkey D), roll again (R), modify (M) and exit
+ * (E or #): returns the gadget used, also kept in RollScoresChoice.
  */
 int16_t AskRollScoresChoice(void)
 {

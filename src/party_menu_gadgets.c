@@ -26,7 +26,8 @@ extern __far char MenuExitFromGame[];           /* $27C30 */
 
 #define CHOICE_VIEW         5       /* the party list clicked twice: view */
 
-/* the rest of the arguments of a button: style and colours */
+/* the arguments of one button: position, label, hotkey, height and the
+ * flags 4 and 5 (style and colours) */
 #define BUTTON(x, y, label, key) \
     G_BUTTON, x, y, label, G_HOTKEY, key, G_HEIGHT, 0x12, G_SET_FLAG(4), G_SET_FLAG(5)
 

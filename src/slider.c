@@ -11,7 +11,8 @@
 #include "pod_amiga.h"
 
 
-/* mouse state kept by MouseButtonEvent (positions as words) */
+/* the mouse state kept by MouseButtonEvent (positions as words) is
+ * declared in pod_vars.h */
 
 /* input.device */
 
@@ -412,9 +413,11 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
 
 /*
  * MouseButtonEvent   [$5995a]
- * A mouse event from the input handler: where each button went down and
- * up, the pointer position.  When the release of a click being read has
- * not come yet (Left/RightReleaseTaken), it is filled in now.
+ * A mouse event from the input handler: a move event records the pointer
+ * position (x, y), a button event records where the button went down or
+ * up, taken from the last position recorded (not from x, y).  When the
+ * release of a click being read has not come yet (Left/RightReleaseTaken),
+ * it is filled in now.
  */
 void MouseButtonEvent(int16_t code, int16_t x, int16_t y)
 {

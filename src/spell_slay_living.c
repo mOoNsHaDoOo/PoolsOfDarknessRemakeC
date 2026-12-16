@@ -14,8 +14,8 @@ extern __far char MsgSlayUnaffected[];  /* $42639 */
 /*
  * SpellSlayLiving   [$42584]
  * The event of the target may stop the spell.  A target that fails the
- * saving throw dies, unless it has creature flags (2); otherwise damage
- * type 8.
+ * saving throw dies, unless it has any creature_flags2 bit set; otherwise
+ * it takes 2d8 + 1 damage of type 8 (DMG_MAGIC).
  */
 void SpellSlayLiving(void)
 {

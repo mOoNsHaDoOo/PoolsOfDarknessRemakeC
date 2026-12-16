@@ -11,7 +11,8 @@
 #include "pod_amiga.h"
 #include "pod_keys.h"
 
-/* mouse state kept by MouseButtonEvent (see slider.c) */
+/* the mouse state (LeftClickTaken, LeftDownX, ...) is declared in
+ * pod_vars.h and kept by MouseButtonEvent (see slider.c) */
 
 /* the pointer */
 extern int16_t PointerXOffset;             /* $75774 */

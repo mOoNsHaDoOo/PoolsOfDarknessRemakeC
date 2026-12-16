@@ -21,7 +21,8 @@ extern __far char FmtNumber[];           /* $107A1 "%d" */
  * ShowSpellsLeftTable   [$105ac]
  * Prints one row per spell class the current character has spells in,
  * with the free slots of every level (levels without slots stay empty).
- * Returns non zero when the character can memorize anything at all.
+ * Returns non zero when the character has spell slots at all (then the
+ * table is drawn).  ExtraMageSpells is reset first.
  */
 int8_t ShowSpellsLeftTable(void)
 {

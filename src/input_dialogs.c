@@ -36,7 +36,7 @@ extern int16_t  MessageWindowDepth;        /* $7385C */
 extern int16_t  MessageWindowY[5];         /* $73860 row (virtual coordinates) */
 extern int16_t  MessageWindowX[5];         /* $7386A first column * 4 */
 extern int16_t  MessageWindowColours[5];   /* $73874 ink | paper << 4 */
-extern uint8_t MessageBeepFlag;           /* $73880 */
+extern uint8_t MessageBeepFlag;           /* $7387E PrintMessageWait beeps first */
 
 #define WIN_Y        MessageWindowY[MessageWindowDepth]
 #define WIN_X        MessageWindowX[MessageWindowDepth]
@@ -44,8 +44,6 @@ extern uint8_t MessageBeepFlag;           /* $73880 */
 
 /* random generators */
 extern int32_t  AltRandomSeed;             /* $7503A */
-
-/* music */
 
 extern __far char FmtString2[];          /* $4EA82 "%s" */
 extern __far char FmtStringSpace[];     /* $4EA85 "%s " */

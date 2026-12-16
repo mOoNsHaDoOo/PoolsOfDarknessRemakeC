@@ -61,10 +61,10 @@ int8_t AiTryUseItem(struct Player *pl)
 /*
  * AiTryCast   [$168b6]
  * Where magic works, a monster (or a party member with the MagicOn cheat)
- * that can cast picks a spell; the more levels of spell casting classes
- * (fighter, paladin, ranger, druid: the fighter in place of the
- * magic-user, sic), the less often it casts (roll 1d100 above 4 x
- * levels), and only spells whose AI level passes 1d5.  Returns what
+ * that can cast picks a spell; the more levels it has in the warrior
+ * classes (fighter, paladin, ranger, knight: CL_KNIGHT .. CL_RANGER), the
+ * less often it casts (roll 1d100 above 4 x levels, the product cut to a
+ * byte), and only spells whose AI level passes 1d5.  Returns what
  * BeginCasting reports (the turn is over).
  */
 int8_t AiTryCast(struct Player *pl)
@@ -81,7 +81,7 @@ int8_t AiTryCast(struct Player *pl)
         return cast;
     result = 0;
     spell = AiChooseSpell(pl);      /* the original also passes a pointer it ignores */
-    sum = (uint8_t)ClassLevel(pl, CL_FIGHTER);   /* sic: 2 is the magic-user as a spell class */
+    sum = (uint8_t)ClassLevel(pl, CL_FIGHTER);   /* the warrior classes */
     sum += (uint8_t)ClassLevel(pl, CL_PALADIN);
     sum += (uint8_t)ClassLevel(pl, CL_RANGER);
     sum += (uint8_t)ClassLevel(pl, CL_KNIGHT);

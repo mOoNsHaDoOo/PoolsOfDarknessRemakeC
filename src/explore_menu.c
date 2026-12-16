@@ -2,8 +2,8 @@
  *
  * Moving around: the step forward in an area (16 x 16 squares, wrapping
  * at the edges) and on the overland map, and the menu of the exploring
- * screen (Move, Area, Cast, View, Encamp, Search, Look) with the keypad
- * keys that turn the party or move it.
+ * screen (its seven entries EXPLORE_MOVE ... EXPLORE_LOOK) with the
+ * keypad keys that turn the party or move it.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
@@ -64,7 +64,7 @@ void MoveForward(void)
 /*
  * WalkForward   [$3c8c0]
  * One step in the area (wrapping round at the edges); a minute passes,
- * two when searching.
+ * ten minutes (one TU_TENS unit) when searching.
  */
 void WalkForward(void)
 {
@@ -90,7 +90,7 @@ void WalkForward(void)
 
 /*
  * MoveOverland   [$3c992]
- * One step on the overland map (no wrapping); twelve time units pass.
+ * One step on the overland map (no wrapping); twelve hours pass.
  */
 void MoveOverland(void)
 {

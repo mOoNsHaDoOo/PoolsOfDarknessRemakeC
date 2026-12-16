@@ -14,9 +14,11 @@ extern __far char MsgIsHasted[];        /* $41BA6 */
 
 /*
  * SpellFireball   [$419a4]
- * One d6 per caster level (fire, damage type 9) on everyone in the area
- * around the cell aimed at.  Outside the dungeon areas the targets are
- * all the combatants found around that cell.
+ * One d6 per caster level (damage type 9, DMG_FIRE | DMG_MAGIC) on
+ * everyone in the area around the cell aimed at; the necklace of
+ * missiles rolls 2 x 1d3 + 1 dice instead, the delayed blast fireball
+ * adds one point per die.  Outside the dungeon areas the targets are all
+ * the combatants found within 2 cells of that cell.
  */
 void SpellFireball(void)
 {

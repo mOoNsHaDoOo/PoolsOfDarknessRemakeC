@@ -21,16 +21,10 @@ extern __far char NameItemsDat[];       /* $2DBEE file of the item types */
 
 #define ITEM_TYPES_SIZE     0x800       /* bytes of ITEMS.DAT */
 
-/* memory blocks */
-
 /* pictures */
 extern struct PictureSlot *ComSprPicture; /* $77AD4 */
 
-/* position and modes */
-
-/* other state without a name yet */
-
-/* data without a name before (names given for this module) */
+/* variables the game never reads */
 extern int32_t Unused779FA;             /* $779FA only cleared by InitGame */
 extern uint8_t Unused77A76[];           /* $77A76 36 bytes cleared by InitGame */
 extern uint8_t Unused77A9A[];           /* $77A9A 32 bytes cleared by InitGame */

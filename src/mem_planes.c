@@ -455,8 +455,8 @@ int16_t SwapWord(int16_t value)
 
 /*
  * SwapLong   [$55642]
- * Swaps the bytes of each word (the words stay in place but change
- * places through SWAP: the result is fully byte-reversed).
+ * Reverses the four bytes of a long: the bytes of each word are swapped
+ * and the two words exchanged (SWAP in the original).
  */
 int32_t SwapLong(int32_t value)
 {

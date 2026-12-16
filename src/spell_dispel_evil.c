@@ -25,7 +25,7 @@ void SpellCureCriticalWounds(void)
 
 /*
  * SpellCauseCriticalWounds   [$42446]
- * Damage type 8.
+ * 3d8 + 3 damage, damage type 8 (DMG_MAGIC).
  */
 void SpellCauseCriticalWounds(void)
 {

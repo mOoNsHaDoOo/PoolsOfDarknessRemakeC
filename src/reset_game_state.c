@@ -11,17 +11,11 @@
 
 extern __far char NameItemDat[];        /* $2DDB6 */
 
-
-
-/* other state without a name yet (also set by InitGame) */
-
-/* data without a name before (names given for this module) */
-
 /*
  * ResetGameState   [$2dbf8]
  * Clears the ECL variables and the program and gives the game state the
- * values of a new game (as InitGame, but facing 2 and without touching
- * the pictures).
+ * values of a new game (as InitGame, but facing east instead of north,
+ * with PartyListKeys set and without touching the pictures).
  */
 void ResetGameState(void)
 {
