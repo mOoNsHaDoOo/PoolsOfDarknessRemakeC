@@ -138,7 +138,7 @@ struct TargetSel {
     struct Player *target;              /* +0 combatant aimed at (NULL: a square) */
     int16_t x;                          /* +4 square aimed at */
     int16_t y;                          /* +6 */
-    int16_t unk8;                       /* +8 */
+    int16_t unused_8;                   /* +8 never read */
 };
 
 /* A line from (x0, y0) to (x1, y1) on the combat map, walked one cell at

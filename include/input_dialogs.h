@@ -26,7 +26,7 @@ struct MusicVoice {
 
 /* header of the song library file (SongLibrary, DATA $75088, 10 bytes) */
 struct SongLibraryHeader {
-    uint8_t unknown[8];
+    uint8_t unused[8];          /* not read by the game */
     uint8_t song_count;         /* $75090 (SongCount) */
     uint8_t pad;
 };
