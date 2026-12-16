@@ -115,7 +115,7 @@ extern struct PictureSlot *MapIconSets[3];      /* $77A5C pictures of the map ic
 
 /* resources and libraries */
 extern int8_t ResourceIndex[RESOURCE_IDS];  /* $77DF0 resource id -> group; NO_GROUP: not loaded */
-extern int8_t ResourceGroupOrder[48];   /* $752BC groups, from the least recently used */
+extern int8_t ResourceGroupOrder[48];   /* $752BC groups, the most recently used first */
 extern GlibConverter LibConverters[4];  /* $77EF6 converter of each library signature (MAX_LIB_SIGNATURES = 3 used) */
 extern void (*DiskPromptHook)(int16_t kind, int16_t disk, char *text); /* $7509E shows the disk requests (NULL: none) */
 

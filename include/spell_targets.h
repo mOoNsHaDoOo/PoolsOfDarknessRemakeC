@@ -14,8 +14,8 @@ void CollectItemSpells(int16_t selected_only, int16_t skip_wands);
 int8_t BuildSpellList(int16_t kind);
 int8_t SpellRange(int16_t spell);
 int16_t SpellDuration(int16_t spell);
-void ApplySpellToTargets(int16_t spell, int16_t level, int16_t param, int16_t damage, int16_t damage_type,
-                         char *text);
+void ApplySpellToTargets(int16_t spell, int16_t effect_param, int16_t call_on_remove,
+                         int16_t damage, int16_t damage_type, char *text);
 void ChooseSpellTargets(int16_t spell, int16_t unused, uint8_t *ok);
 
 #endif

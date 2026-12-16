@@ -28,9 +28,9 @@ extern __far char MsgSongNotFound[];    /* $3FADE */
  * ShopMenu   [$3f7ea]
  * The full menu while the party has money in the pool, otherwise without
  * Take and Share; the keys that cycle the party member move the
- * highlight.  TreasureAvailable writes its first output (coins in the
- * pool) into f.has_treasure and the second (TreasureItems, here the goods
- * of the shop) into f.has_money: the names of the two fields are crossed.
+ * highlight.  TreasureAvailable tells whether coins are left in the pool
+ * (f.has_money) and whether items are (TreasureItems, here the goods of
+ * the shop: f.has_items).
  * Leaving with money still in the pool asks whether to go back for it.  After every command but View and
  * Share the screen is redrawn; after Pool only when the appraisal last
  * asked for it (sic: the flag of AppraiseGems, possibly never set).
@@ -58,8 +58,8 @@ void ShopMenu(void)
 
     highlight = 1;
     do {
-        TreasureAvailable(&f.has_treasure, &f.has_money);
-        if (f.has_treasure) {
+        TreasureAvailable(&f.has_money, &f.has_items);
+        if (f.has_money) {
             MenuInitEntries(6);
         } else {
             /* no money in the pool: no Take and no Share */
@@ -94,8 +94,8 @@ void ShopMenu(void)
         case SHOP_SHARE:    SharePooledMoney(); break;
         case SHOP_APPRAISE: AppraiseGems(&f.appraise_redraw); break;
         case SHOP_EXIT:
-            TreasureAvailable(&f.has_treasure, &f.has_money);
-            if (!f.has_treasure) {
+            TreasureAvailable(&f.has_money, &f.has_items);
+            if (!f.has_money) {
                 leave = 1;
             } else {
                 PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM,

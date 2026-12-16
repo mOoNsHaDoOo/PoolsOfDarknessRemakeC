@@ -39,10 +39,6 @@ extern int8_t DeployCol;                  /* $76416 column being set / of a body
 extern uint8_t EnemyDeployDir;            /* $76417 direction the last enemy group came from */
 extern uint8_t PlacingIndex;              /* $76418 combatant being placed (index of Combatants) */
 
-/* not used: lay_body writes CELL_BODY / CELL_STONE_BODY (the same codes) */
-#define TILE_BODY        0x1f
-#define TILE_STATUE      0x1e
-
 /*
  * InitCombatants   [$1586c]
  * Gives every combatant a cleared turn record, his facing (the party's,

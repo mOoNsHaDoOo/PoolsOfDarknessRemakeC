@@ -11,7 +11,7 @@ extern __far char MsgIsFriendly[];      /* $40A20 */
 
 /*
  * SpellFriends   [$409e6]
- * Friends: the effect with 2d4 as level argument, then the caster's
+ * Friends: the effect with 2d4 as its parameter, then the caster's
  * charisma is recomputed.
  */
 void SpellFriends(void)

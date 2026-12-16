@@ -270,18 +270,18 @@ int16_t SpellDuration(int16_t spell)
  * ApplySpellToTargets   [$45e88]
  * Damage and effect of the spell on every target: damage (if any, with
  * DamageType) halved or avoided by a saving throw when the spell allows
- * one; the spell's effect for its duration, through ApplySpellEffect:
- * level (the caster's when 0) becomes the effect's parameter and param
- * its call_on_remove flag.  A touch spell (the spell being cast)
- * needs an attack roll; a miss cancels the damage, for the following
- * targets too (sic), and counts as a saving throw.
+ * one; the spell's effect for its duration, through ApplySpellEffect
+ * with effect_param (the caster's level when 0) and call_on_remove.  A
+ * touch spell (the spell being cast) needs an attack roll; a miss cancels
+ * the damage, for the following targets too (sic), and counts as a saving
+ * throw.
  */
-void ApplySpellToTargets(int16_t spell, int16_t level, int16_t param, int16_t damage, int16_t damage_type,
+void ApplySpellToTargets(int16_t spell, int16_t effect_param, int16_t call_on_remove, int16_t damage, int16_t damage_type,
                          char *text)
 {
     struct SpellInfo *si = &SpellTable[(uint8_t)spell];
     uint8_t dmg = (uint8_t)damage;
-    uint8_t lvl;
+    uint8_t param;
     uint8_t i;
     int8_t saved;
     int16_t duration;
@@ -289,7 +289,7 @@ void ApplySpellToTargets(int16_t spell, int16_t level, int16_t param, int16_t da
     DamageType = dmg ? damage_type : 0;
     if (SpellTargetCount == 0)
         return;
-    lvl = (uint8_t)level ? (uint8_t)level : (uint8_t)SpellCasterLevel((uint8_t)spell, 1);
+    param = (uint8_t)effect_param ? (uint8_t)effect_param : (uint8_t)SpellCasterLevel((uint8_t)spell, 1);
     for (i = 1; i <= SpellTargetCount; i++) {
         if (SpellTargets[i] == NULL)
             continue;
@@ -309,7 +309,7 @@ void ApplySpellToTargets(int16_t spell, int16_t level, int16_t param, int16_t da
             DamagePlayer(SpellTargets[i], dmg, (int8_t)si->save_kind, saved);
         if (si->effect != 0) {
             duration = SpellDuration((uint8_t)spell);
-            ApplySpellEffect(SpellTargets[i], si->effect, duration, lvl, (int8_t)param,
+            ApplySpellEffect(SpellTargets[i], si->effect, duration, param, (int8_t)call_on_remove,
                              (int8_t)si->save_kind, saved, text);
         }
     }

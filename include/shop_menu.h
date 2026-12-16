@@ -11,8 +11,8 @@ struct ShopFrame {
     uint8_t pad;
     uint8_t appraise_redraw;      /* -5: AppraiseGems: the screen must be redrawn */
     uint8_t entry_count;          /* -4: MenuAddEntry */
-    uint8_t has_money;            /* -3: TreasureAvailable: money left */
-    uint8_t has_treasure;         /* -2: TreasureAvailable: anything left */
+    uint8_t has_items;            /* -3: TreasureAvailable: items left (the goods of the shop) */
+    uint8_t has_money;            /* -2: TreasureAvailable: money left in the pool */
     uint8_t view_flag;            /* -1: CharacterViewMenu */
 };
 

@@ -19,8 +19,6 @@
 extern __far char ExtCharacter[];        /* $357DA "pc" */
 extern __far char MsgScrollsDropped[];   /* $35B74 */
 
-#define ACCESS_DELETE    3      /* TryLoadFile: delete the file */
-
 /* reads the file part of an item; true on an error */
 static int8_t read_item(int16_t file, struct Item *it)
 {
