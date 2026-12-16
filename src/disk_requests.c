@@ -146,7 +146,7 @@ int32_t StoreSaveDiskPath(int16_t unused, char *path)
  */
 void CheckSaveDisk(void)
 {
-    int16_t d5 = (int16_t)__builtin_getreg(REG_D5);
+    int16_t caller_d5 = (int16_t)__builtin_getreg(REG_D5);
     char buffer[39];            /* room for an aligned DiskInfoData */
     struct DiskInfoData *info;
     int32_t lock;
@@ -179,7 +179,7 @@ void CheckSaveDisk(void)
     SetDrawMode(0);
     UpdateScreen();
     key = ((ChooseMenu8Fn)ChooseMenu)(MsgContinueAnyway, MenuYesNo,
-                                      10, 10, 15, 0, 0, (int8_t)d5);
+                                      10, 10, 15, 0, 0, (int8_t)caller_d5);
     if (key == 'N')
         QuitGame();
 }
