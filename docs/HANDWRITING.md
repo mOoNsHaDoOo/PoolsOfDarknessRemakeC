@@ -138,3 +138,19 @@ musiche). Un numero resta scritto come tale solo se è una quantità (dadi,
 coordinate, contatori) o se il suo significato non è certo.
 `python3 tools/macros.py` elenca le costanti definite più di una volta
 (`--conflicts`: quelle con valori diversi): deve non elencarne nessuna.
+
+## Coordinate dello schermo
+
+Il motore passa le posizioni sullo schermo sempre nell'ordine **riga, poi
+colonna** (`PlotPixel(row, column)`, `FillRect(top, left, bottom, right)`,
+`VirtualToPixel(y, x, ...)`, i gadget `top`/`left`, il mouse
+`GetMousePos(&y, &x)`); i nomi dei parametri, dei campi e delle variabili
+seguono lo stesso ordine. Fanno eccezione le funzioni in caselle di testo
+(`PrintAt(column, row, ...)`) e quelle che prendono (x, y) e le riordinano
+dentro: lo dice il loro commento. Nelle coordinate virtuali l'altezza va
+fino a `$1FA4` e la larghezza fino a `$1FE0`: un valore più alto di
+`$1FA4` è per forza una colonna.
+
+Il doppio buffer: si disegna sullo schermo `DrawBufferIndex`, quello
+mostrato è `VisibleScreen`, e `DrawOnVisibleFlag` vale 1 quando i due
+coincidono (si disegna su quello visibile).
