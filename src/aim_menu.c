@@ -4,7 +4,8 @@
  * of a missile flying to its target, the strength left to the opponents
  * (for their morale), the speed of the fastest combatant of a side,
  * confirming an attack on an ally, and the menu shown while aiming
- * (Next, Prev, Manual, Target, Center, Exit).
+ * (entries AIM_NEXT...AIM_EXIT: next and previous combatant, manual aim,
+ * target, centre the view, exit).
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */

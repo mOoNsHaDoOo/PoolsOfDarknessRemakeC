@@ -73,7 +73,9 @@ int8_t MonsterTurn(struct Player *mon)
             going = !MonsterEndTurn(mon);
         }
 
-        /* can it hit its target from here? */
+        /* can it hit its target from here?  (A target on the party's side
+         * is dropped, so for the monsters this never succeeds and they
+         * always go on to pick someone near.) */
         HasAmmunition = 0;
         reach = 1;
         if (mon->readied[RD_WEAPON] != NULL)

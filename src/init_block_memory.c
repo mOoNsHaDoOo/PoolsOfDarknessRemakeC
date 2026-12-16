@@ -37,8 +37,9 @@ int32_t MaxLong(int32_t a, int32_t b)
 
 /*
  * InitBlockMemory   [$50c58]
- * Allocates the resource area: the free chip memory less 40K, at least
- * min_kb and at most max_kb kilobytes (min_kb when that fails).
+ * Allocates the resource area: the largest free chip memory block less
+ * 40K, at least min_kb and at most max_kb kilobytes (min_kb when that
+ * fails; an error when even that fails or the area is below min_kb).
  */
 void InitBlockMemory(int16_t min_kb, int16_t max_kb)
 {

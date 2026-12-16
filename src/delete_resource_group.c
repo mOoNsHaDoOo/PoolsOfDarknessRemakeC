@@ -5,8 +5,8 @@
  * one after the other.  ResourceTable[g] is where group g starts (and
  * ResourceTable[g + 1] where it ends), ResourceGroupNames[g] its file name;
  * ResourceIndex maps the 48 resource ids to a group ($FF = not loaded) and
- * ResourceGroupOrder lists the groups from the least to the most recently
- * used.  Here: deleting a group (the groups after it slide down), purging
+ * ResourceGroupOrder lists the groups from the most to the least recently
+ * used (SetupResourceGroup puts a group used at its front).  Here: deleting a group (the groups after it slide down), purging
  * one when memory runs out, and the check of a resource id.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
@@ -64,8 +64,8 @@ void DeleteResourceGroup(int16_t group)
  * PurgeResourceGroup   [$51834]
  * Memory is short: deletes a group that no resource id uses any more.
  * Two times out of three the groups are tried from the last one down,
- * otherwise in the order of use, most recent first (sic: the list is
- * walked backwards).  for_group says who asked (only counted).
+ * otherwise in the order of use, the least recently used first (the
+ * list, most recent first, is walked from its end).  for_group says who asked (only counted).
  * Returns 1 if a group was deleted.
  */
 int8_t PurgeResourceGroup(int16_t for_group)
@@ -97,7 +97,9 @@ int8_t PurgeResourceGroup(int16_t for_group)
 
 /*
  * CheckResourceId   [$518d4]
- * Stops with an error if id is out of range or not loaded.
+ * Shows an error (ShowError: the player may quit there) if id is out of
+ * range or not loaded; an id out of range is still used to index
+ * ResourceIndex for the second check.
  */
 void CheckResourceId(int16_t id)
 {

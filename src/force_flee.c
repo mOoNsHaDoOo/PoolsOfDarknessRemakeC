@@ -1,9 +1,10 @@
 /* force_flee.c - module m1747c ($1747C-$175EE) of the original program.
  *
  * Morale of a combatant: one forced to flee (fear) runs away; a combatant
- * under computer control may lose heart when badly hurt or when its side
- * is weak, and then runs away, or surrenders when it cannot outrun the
- * enemy (only if it is clever enough to surrender).
+ * under computer control (CONTROL_NPC) loses heart when it is badly hurt
+ * and, for a monster, its side is weak too (one of the party's side needs
+ * only the first condition); it then runs away, or surrenders when it
+ * cannot outrun the enemy (only if it is clever enough to surrender).
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */

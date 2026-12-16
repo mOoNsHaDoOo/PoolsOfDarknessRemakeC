@@ -350,8 +350,9 @@ void SetLoadGroup(int16_t group)
  * ReadDataFileBlock   [$26e6e]
  * Called by LoadFromDisk with the open .GLB file: reads the entry wanted
  * (DataFileEntryId, or else file number * 100 + entry) into
- * DataFileBuffer.  An entry that exists but is empty gives size 0.
- * Returns 1 when done, 0 on an error.
+ * DataFileBuffer.  When neither id is in the file nothing is read and
+ * the size is 0, which still counts as done.  Returns 1 when done, 0 on
+ * an error.
  */
 int32_t ReadDataFileBlock(int16_t file)
 {

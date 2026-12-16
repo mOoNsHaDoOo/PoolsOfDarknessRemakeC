@@ -150,9 +150,10 @@ void MoveAimCursorTo(int16_t mode, int16_t row, int16_t column)
  * AiSpellWorth   [$1b680]
  * What a spell cast by the computer is worth on one combatant: -10 when
  * he is not on the side the spell is meant for, 1 when it would do
- * something (a cure on the wounded, a charm on a person not charmed yet,
- * an effect he does not have), 0 otherwise.  A globe of invulnerability
- * or more than 100% magic resistance makes it worthless.
+ * something (a cure on the wounded, a charm on a person of man size, an
+ * effect he does not have, ...), 0 otherwise.  A globe of invulnerability
+ * (spells below level 5), a minor globe (below level 4) or more than 100%
+ * magic resistance makes it worthless.
  */
 int8_t AiSpellWorth(Player *pl, int16_t spell_w, int16_t side)
 {
@@ -311,9 +312,12 @@ int8_t AiSpellTargetScore(Player *caster, int16_t spell_w)
  * part of SpellInfo.targeting, one less for the fireballs outdoors): every
  * combatant in reach adds the worth of the spell to each centre whose
  * area would cover him; the best centre in range and in sight of the
- * caster wins (a tie goes to a later one at 25%).  Stinking cloud and
- * cloud kill only spread downwards from the centre.  Returns 1 with the
- * square in *aim, 0 when no centre is worth anything.
+ * caster wins (a tie goes to a later one at 25%).  For stinking cloud and
+ * cloudkill a combatant only adds to the centres on his row or below and
+ * on his column or to the right.  The combatants looked at start at the
+ * narrower bound (span instead of reach) for stinking cloud and blade
+ * barrier, not cloudkill (sic).  Returns 1 with the square in *aim, 0
+ * when no centre is worth anything.
  */
 int8_t CombatSpellTargets(int16_t spell_w, struct TargetSel *aim)
 {

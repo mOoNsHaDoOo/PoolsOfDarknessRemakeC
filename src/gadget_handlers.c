@@ -37,7 +37,8 @@ extern __far char MsgGadgetNoMemory[];  /* $58756 */
 #define DEFAULT_PICTURE     14          /* button picture when image is 0 */
 #define COLOUR_GADGET_DISABLED  COLOUR_PAIR(COLOUR_DISABLED, 1)  /* disabled label of a gadget of
                                     colour 0; paper: pen 1 (a colour of the picture shown) */
-#define LABEL_OFFSET        6           /* the label: below the gadget (relative 6 = 12 pixels) */
+#define LABEL_OFFSET        6           /* the label: right of the gadget picture (6 virtual
+                                           units = 12 pixels) */
 
 /* the two word arguments of a message as the long the default handler reads */
 #define ARG(a1, a2)     (((int32_t)(a1) << 16) | (uint16_t)(a2))

@@ -41,9 +41,10 @@ void EffectHalveDamageKind80(struct Player *pl, struct Effect *ef, int16_t remov
 
 /*
  * IntellectDrain   [$25442]
- * Intelligence and wisdom drop to 3: in combat the creature cannot cast
- * and loses the spell it was preparing; the spells selected for
- * memorizing are forgotten.
+ * Only for a character with a combat turn block: intelligence and wisdom
+ * drop to 3; in combat mode he cannot cast any more and loses the spell
+ * he was preparing; the spells selected for memorizing (SPELL_SELECTED)
+ * are forgotten.
  */
 void IntellectDrain(struct Player *pl, struct Effect *ef, int16_t removing)
 {

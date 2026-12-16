@@ -281,8 +281,9 @@ void WaitMillis(int16_t ms)
 
 /*
  * DrawPicFrame   [$3d83a]
- * Shows the picture loaded from the file: frame + 1 at the given cell,
- * over the backdrop (frame 1) when frame is not 0.
+ * Shows the picture loaded from the file: when draw is set, frame + 1 at
+ * the given cell, over the backdrop (frame 1) when frame is not 0; then
+ * it becomes the current picture and the screen is updated.
  */
 void DrawPicFrame(int16_t x, int16_t y, int16_t draw, int16_t frame)
 {

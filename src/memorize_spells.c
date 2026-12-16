@@ -21,8 +21,6 @@
 
 #define SPELL_OF(entry)   (&SpellTable[(entry) & SPELL_ID_MASK])
 
-/* spell classes (SpellInfo.spell_class, index of Player.spells_per_level) */
-
 /* messages of the original program (code hunk) */
 extern __far char MsgNoMagicHere[];      /* $10484 */
 extern __far char MsgNotInCondition[];   /* $104A4 */
@@ -60,10 +58,11 @@ int8_t IsPartyOrderMoving(void)
 /*
  * PlayerMemorizeMinutes   [$10018]
  * Minutes this character needs to memorize the selected spells and to
- * scribe the selected scroll spells: 15 minutes per spell level, plus an
- * hour (4 x 15) for any work, two hours for a spell above level 2.  Also
- * sets pl->rest_flag: 0 nothing to do, 4 something to learn, 6 a spell
- * above level 2.
+ * scribe the selected scroll spells: 15 minutes per spell level, plus
+ * rest_flag hours: 4 hours for any work, 6 when a spell is above level 2
+ * (the spells of the book count only while the character is active).
+ * Also sets pl->rest_flag: 0 nothing to do, 4 something to learn, 6 a
+ * spell above level 2.
  */
 int16_t PlayerMemorizeMinutes(struct Player *pl)
 {
@@ -178,7 +177,8 @@ void CancelPartyPendingScribes(void)
  * Spells of the given level and class the current character can still
  * select for memorizing.  *selected receives how many are selected or
  * memorized already.  Magic-users need intelligence 12/14/16/18 for spell
- * levels 7/8/9 and above, clerics wisdom 17/18 for levels 7/8 and above.
+ * levels 7/8/9/10 and above (there is no level 10: the last test never
+ * matters), clerics wisdom 17/18 for levels 7/8 and above.
  */
 int8_t SpellsLeftToMemorize(int16_t level, int16_t spell_class, uint8_t *selected)
 {
@@ -217,8 +217,8 @@ int8_t SpellsLeftToMemorize(int16_t level, int16_t spell_class, uint8_t *selecte
  * CanUseMagicHere   [$103BE]
  * True when the current character can cast (action MAGIC_CAST), memorize
  * (MAGIC_MEMORIZE) or scribe (MAGIC_SCRIBE) here; otherwise shows why not:
- * no magic in this area (casting only) or the character is unconscious
- * or not active.
+ * no magic in this area (casting only), or the character is animated
+ * (STATUS_ANIMATED) or not active.
  */
 int8_t CanUseMagicHere(int16_t action)
 {

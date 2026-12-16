@@ -17,7 +17,9 @@ extern __far char MsgUnaffected[];       /* $43550, same text */
 
 /*
  * SpellDisintegrate   [$43482]
- * EVENT_SPELL_REACHES may cancel the damage, e.g. by a protection.
+ * EVENT_SPELL_REACHES may cancel the spell (DamageAmount cleared, e.g. by
+ * a protection); otherwise a failed saving throw against spells kills the
+ * target and destroys all his items.
  */
 void SpellDisintegrate(void)
 {

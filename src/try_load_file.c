@@ -20,8 +20,9 @@ extern __far char TextDriveDF1[];       /* $4FA69 */
  * for a plain path; lower case or bit 7: only the drive remembered) and
  * passes it to the callback (non zero when done).  A read or write error
  * is shown and retried; a missing file moves on to the next drive, three
- * tries in all.  After a write the save disk is read once.  Returns 1 when
- * done.
+ * tries in all (DF1: not mounted costs one of them).  After any mode but
+ * FILE_READ (a write, a deletion) a file of the save disk is read once.
+ * Returns 1 when done.
  */
 int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, FileCallback callback)
 {

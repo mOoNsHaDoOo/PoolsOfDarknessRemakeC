@@ -15,7 +15,8 @@ extern __far char MsgIsParalyzed[];     /* $420E4 */
 /*
  * JavelinOfLightning   [$420ae]
  * Javelin of lightning: a bolt 3 long of 20 points that does not bounce;
- * DamageType is 12 (electricity and magic), written as a number.
+ * DamageType is DMG_ELECTRICITY | DMG_MAGIC ($0C, one constant in the
+ * original).
  */
 void JavelinOfLightning(void)
 {

@@ -90,10 +90,11 @@ int8_t ComputeMovement(struct Player *pl)
  * rings, arrows and bolts apart), the item count, the hands used, the
  * encumbrance (coins included), the damage of the two attacks, THAC0,
  * movement, saving throw bonus and armour class.  The armour class is
- * the sum of its parts: dexterity, shield, magic items, best ring,
- * bracers, armour (at least the base value); with a magic armour the
- * rings and the bracers (except type $3A) no longer count.  From behind
- * dexterity and shield do not count.
+ * the sum of its parts (ArmorClassParts): dexterity, shield, magic items,
+ * best ring, the item of the cloak slot, armour (at least the base
+ * value); with a magic armour the rings and the cloak slot (except a
+ * cloak of displacement, type $3A) no longer count.  From behind
+ * dexterity and shield do not count, and 2 more is taken off.
  */
 void RecalcStats(struct Player *pl)
 {
@@ -563,8 +564,8 @@ void CopyMissileFrame(int16_t column, int16_t row, int16_t slot, int16_t mirror)
 
 /*
  * LoadMissileFrames   [$29dd6]
- * The four frames of a missile: the picture of the column, mirrored, the
- * one below, mirrored.
+ * The four frames of a missile: the picture of the column (row 0), the
+ * same mirrored, then the one below it (row 1) mirrored, and as it is.
  */
 void LoadMissileFrames(int16_t column)
 {
@@ -629,8 +630,8 @@ static void flash_missile(int16_t x, int16_t y, uint8_t frame, int16_t millis)
  * its picture.  When both ends cannot be seen at once the view follows
  * the missile: when it leaves the view, the view is centred on the target
  * and the missile is followed back from the target to the edge of the
- * view, then forward again.  With delay 0 only every third position is
- * drawn.
+ * view, then forward again.  With delay 0 only the positions on a cell
+ * boundary (x or y a multiple of 3) are drawn.
  */
 void AnimateMissile(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, int16_t frames, int16_t delay)
 {

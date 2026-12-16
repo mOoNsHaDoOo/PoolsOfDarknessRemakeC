@@ -27,7 +27,8 @@ extern __far char MsgNewFileName[];      /* $36588 prompt for another file name 
  * Builds the Player pl from an imported record: the same data at other
  * offsets.  The pointers of the record (items, effects, list) are copied
  * too, and the list pointers cleared afterwards; the race is 1-based in
- * the imported format.  The spell slots of the record have 4 rows of 7
+ * the imported format.  The creature flags are not taken over: every
+ * imported character is a mammal and a person.  The spell slots of the record have 4 rows of 7
  * levels: rows 0, 1 and 3 become the cleric, druid and magic-user rows
  * (row 2 is skipped, row 3 goes to MinWord(3, 2) = 2).
  */
@@ -191,7 +192,7 @@ int8_t WriteCharacterFile(int16_t file)
  * Saves pl in a .pc file: file_name when given (no question then),
  * otherwise a name made from the character's name.  If that file exists
  * the player is asked whether to update it, or else for another name
- * (an empty name with the input cancelled gives up).
+ * (an empty name is asked again; cancelling the input gives up).
  */
 void SaveCharacter(Player *pl, char *file_name)
 {
