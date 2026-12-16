@@ -180,12 +180,14 @@ void DrawImageBits(uint8_t *data, int16_t y, int16_t x, int16_t plane_size, int1
 }
 
 /*
- * DrawImageType7   [$500c2]
- * IMG_TYPE7 images: for each plane the original calls an empty routine
- * ($54178) with (skip_top, skip_bottom, rows, skip_left, visible width,
- * data) and takes what is left in D0 as the next data; nothing is drawn.
+ * DrawPackedPlanesImage   [$500c2]
+ * IMG_TYPE7 images, packed plane by plane: for each plane the original
+ * calls an unpacking routine (BlitHookNop $54178, empty here) with
+ * (skip_top, skip_bottom, rows, skip_left, visible width, data) and takes
+ * what it returns in D0 as the start of the next plane's data, as
+ * UnpackRleClipped does for IMG_RLE_CLIPPED; nothing is drawn.
  */
-void DrawImageType7(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t planes, int16_t skip_top,
+void DrawPackedPlanesImage(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t planes, int16_t skip_top,
                     int16_t skip_left, int16_t skip_bottom, int16_t skip_right, uint8_t *data)
 {
     int16_t p;
@@ -314,7 +316,7 @@ void DrawImageClipped(uint8_t *data, int16_t height, int16_t width, int16_t y, i
     } else if ((uint8_t)format == IMG_RLE) {
         DrawRLEImage(y, x, height, width, planes, skip_top, skip_left, skip_right, data);
     } else if ((uint8_t)format == IMG_TYPE7) {
-        DrawImageType7(y, x, height, width, planes, skip_top, skip_left, skip_bottom,
+        DrawPackedPlanesImage(y, x, height, width, planes, skip_top, skip_left, skip_bottom,
                        skip_right, data);
     } else {
         data += (int16_t)(skip_top * width + skip_left);

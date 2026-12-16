@@ -82,13 +82,13 @@
 	xref	_LAB_52d1c
 	xref	_LAB_52d28
 	xref	_LAB_52d2e
-	xref	_GadgetHandler1
-	xref	_GadgetHandler2
-	xref	_GadgetHandler3
-	xref	_GadgetHandler4
-	xref	_GadgetHandler5
-	xref	_GadgetHandler6
-	xref	_GadgetHandler7
+	xref	_ButtonGadgetHandler
+	xref	_RadioGroupGadgetHandler
+	xref	_RadioButtonGadgetHandler
+	xref	_CheckBoxGadgetHandler
+	xref	_AreaGadgetHandler
+	xref	_LabelGadgetHandler
+	xref	_HotkeyGadgetHandler
 
 	section	__MERGED,data
 _SlotFirstSymbol:
@@ -377,14 +377,14 @@ _SamplePlaying:
 _SampleLibrarySet:
 	dc.b	$00
 _GadgetClasses:
-	dc.l	_GadgetHandler1
+	dc.l	_ButtonGadgetHandler
 _DAT_73f4a:
-	dc.l	_GadgetHandler2
-	dc.l	_GadgetHandler3
-	dc.l	_GadgetHandler4
-	dc.l	_GadgetHandler5
-	dc.l	_GadgetHandler6
-	dc.l	_GadgetHandler7
+	dc.l	_RadioGroupGadgetHandler
+	dc.l	_RadioButtonGadgetHandler
+	dc.l	_CheckBoxGadgetHandler
+	dc.l	_AreaGadgetHandler
+	dc.l	_LabelGadgetHandler
+	dc.l	_HotkeyGadgetHandler
 _InputOpen:
 	dc.b	$00,$00
 _DefaultPointer:

@@ -744,7 +744,7 @@
   "effect handler $51: halves damage when the attacker's weapon bonus < 4"
  ],
  "0x259d0": [
-  "EffectPoisonAttackMinus2",
+  "EffectStrongPoisonAttack",
   "effect handler $56: PoisonOnHit with -2 save (DKK effect_poison_attack_minus_2)"
  ],
  "0x25a22": [
@@ -764,7 +764,7 @@
   "effect handler $5E: save bonus 1..5 from Constitution (ability +$79) vs save kinds 0/2/4 (DKK effect_con_save_bonus)"
  ],
  "0x25b0c": [
-  "EffectResistCharmSleep90",
+  "EffectElfTrait",
   "effect handler $5F: 90% (RollDice(1,100)<91) cancels Charmed $0B and Asleep $35 (DKK effect_resist_charm_90)"
  ],
  "0x25b3c": [
@@ -3124,11 +3124,11 @@
   "unless flag: SaveRollValue+1 and HitRollValue+1; called by PrayerEffect (DKK H043+$032C)"
  ],
  "0x2410e": [
-  "EffectToHitPlus1Flag2Bit2",
+  "EffectGnomeToHit",
   "handler of effect 7 (EffectHandlers+$1C): +1 HitRollValue against a target with creature_flags2 bit 2"
  ],
  "0x2461a": [
-  "EffectToHitPlus1FlagBit7",
+  "EffectDwarfToHit",
   "handler of effect $1A (EffectHandlers+$68): +1 HitRollValue against a target with creature_flags bit 7 (DKK effect_to_hit_plus_1_flag7)"
  ],
  "0x24be8": [
@@ -3136,11 +3136,11 @@
   "handler of effect $28: cancels incoming effects of CastingSpell with spell_level < 8"
  ],
  "0x24e2e": [
-  "EffectToHitMinus4FlagBit2",
+  "EffectDwarfTrait",
   "handler of effect $2F: -4 HitRollValue when CurrentPlayer creature_flags bit 2 (DKK H043+$1540)"
  ],
  "0x24e4c": [
-  "EffectToHitMinus4FlagBit5",
+  "EffectGnomeTrait",
   "handler of effect $30: -4 HitRollValue when CurrentPlayer creature_flags bit 5"
  ],
  "0x251c8": [
@@ -3156,7 +3156,7 @@
   "handler of effect $42: halves DamageAmount if attacker's weapon damage_kind < 2"
  ],
  "0x25402": [
-  "EffectHalveDamageKind80",
+  "EffectResistsOther",
   "handler of effect $43: halves DamageAmount if attacker's weapon damage_kind bit 7"
  ],
  "0x256d2": [
@@ -3192,15 +3192,15 @@
   "handler of effect $74: damage and message as a +4 Two-Handed Sword/Bastard/Long Sword/Scimitar/Dagger/Spear chosen by DAT_76ade"
  ],
  "0x26880": [
-  "EffectArmorClassMinus4",
+  "EffectDancing",
   "handler of effect $76: armor_class and armor_class_rear -4"
  ],
  "0x2691a": [
-  "EffectDamageAndHitMinus2",
+  "EffectTerrified",
   "handler of effect $78: DamageAmount -2 (min 0) and HitRollValue -2"
  ],
  "0x269de": [
-  "EffectAutoSaveDamageBit4",
+  "EffectGazeImmune",
   "handler of effect $7E: SaveRollValue = 20 when DamageType bit 4"
  ],
  "0x269f2": [
@@ -3488,7 +3488,7 @@
   "LoadFromDisk callback in ScanCharacterFiles: FileSeek(fd,0x60) then read 16-byte Player.name (+$60)"
  ],
  "0x352b6": [
-  "ReadCharFileNameAt0",
+  "ReadImportCharFileName",
   "LoadFromDisk callback (path mode 2) in ScanCharacterFiles: reads 16-byte name from file start into DAT_74e28"
  ],
  "0x37432": [
@@ -3688,11 +3688,11 @@
   "CureEffect EF_DISEASED and 0x2b; if cured removes 0x2c and EF_HELPLESS; from SpellCureDisease/SpellHeal"
  ],
  "0x42f08": [
-  "SpellCureLightWoundsAlt",
+  "SpellCureLightWoundsDruid",
   "SpellHandlers[98] (SpellNames[98]='Cure Light Wounds'): HealPlayer 1d8 + ReportHealing"
  ],
  "0x42f7e": [
-  "SpellBestowCurseAlt",
+  "SpellBestowCurseMage",
   "SpellHandlers[100] (SpellNames[100]='Bestow Curse', second entry; SpellBestowCurse is [44]): ApplySpellToTargets(CastingSpell,...)"
  ],
  "0x43cea": [
@@ -3700,7 +3700,7 @@
   "SpellMeteorSwarm helper: offsets target by direction tables 0x72fd6/0x72fde then LineOfSight"
  ],
  "0x44b98": [
-  "InitSpellHandlersPart1",
+  "InitLowSpellHandlers",
   "fills SpellHandlers[1..] with SpellBless, SpellCurse, ...; called from FUN_44d32"
  ],
  "0x44d32": [
@@ -4040,15 +4040,15 @@
   "empty function called by InitGame"
  ],
  "0x4e440": [
-  "ShutdownHookNop1",
+  "ShutdownRandom",
   "empty function called by ShutdownSystem"
  ],
  "0x4fd9a": [
-  "ShutdownHookNop2",
+  "CloseTileLibrary",
   "empty function called by ShutdownSystem"
  ],
  "0x51966": [
-  "ShutdownHookNop3",
+  "CloseLibrarySignatures",
   "empty function called by ShutdownSystem"
  ],
  "0x53f10": [
@@ -4561,7 +4561,7 @@
  ],
  "0x75726": [
   "GadgetRepeatTicks",
-  "GadgetHandler1: set to GetTicks() on press, re-fires callback when GetTicks()>=it and adds 0xc (auto-repeat time)"
+  "ButtonGadgetHandler: set to GetTicks() on press, re-fires callback when GetTicks()>=it and adds 0xc (auto-repeat time)"
  ],
  "0x7577a": [
   "PointerImage",
@@ -5145,7 +5145,7 @@
  ],
  "0x74e28": [
   "CharNameDest",
-  "destination buffer for the 16-byte character name read by ReadCharFileName/ReadCharFileNameAt0 (set in ScanCharacterFiles)"
+  "destination buffer for the 16-byte character name read by ReadCharFileName/ReadImportCharFileName (set in ScanCharacterFiles)"
  ],
  "0x74f34": [
   "MenuBarText",

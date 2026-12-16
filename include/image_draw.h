@@ -33,7 +33,7 @@ void InvertBytes(uint8_t *end, uint8_t *data, int16_t count);
 void InvertImageMask(int16_t id, int32_t offset);
 void DrawImageBits(uint8_t *data, int16_t y, int16_t x, int16_t plane_size, int16_t rows, int16_t width,
                    int16_t planes, int16_t skip, int16_t mode);
-void DrawImageType7(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t planes, int16_t skip_top,
+void DrawPackedPlanesImage(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t planes, int16_t skip_top,
                     int16_t skip_left, int16_t skip_bottom, int16_t skip_right, uint8_t *data);
 void DrawRLEImage(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t planes, int16_t skip_top,
                   int16_t skip_left, int16_t skip_right, uint8_t *data);

@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FmtButtonKey
-	xref	_EmptyFunction
+	xref	_FindInAreaStub
 	xref	_SignOf
 	xref	_SortAreaResults
 	xref	_LineInit
@@ -33,7 +33,7 @@
 
 	section	text,code
 
-; _EmptyFunction [$374d8-$374da] is implemented in C (src/)
+; _FindInAreaStub [$374d8-$374da] is implemented in C (src/)
 
 ; _SignOf [$374da-$374fc] is implemented in C (src/)
 

@@ -39,10 +39,10 @@ static uint8_t con_save_bonus(uint8_t con, uint8_t bonus)
 }
 
 /*
- * EffectPoisonAttackMinus2   [$259d0]
- * The target of the attack is poisoned (-2 to its saving throw).
+ * EffectStrongPoisonAttack   [$259d0]
+ * Handler of EF_STRONG_POISON_ATTACK: the target of the attack is poisoned (-2 to its saving throw).
  */
-void EffectPoisonAttackMinus2(struct Player *pl, struct Effect *ef, int16_t removing)
+void EffectStrongPoisonAttack(struct Player *pl, struct Effect *ef, int16_t removing)
 {
     if (!(uint8_t)removing)
         PoisonOnHit(pl, -2);
@@ -115,10 +115,10 @@ void EffectConSaveBonus(struct Player *pl, struct Effect *ef, int16_t removing)
 }
 
 /*
- * EffectResistCharmSleep90   [$25b0c]
- * 90% chance to resist charm and sleep.
+ * EffectElfTrait   [$25b0c]
+ * Handler of EF_ELF_TRAIT (racial): 90% chance to resist charm and sleep.
  */
-void EffectResistCharmSleep90(struct Player *pl, struct Effect *ef, int16_t removing)
+void EffectElfTrait(struct Player *pl, struct Effect *ef, int16_t removing)
 {
     if (!(uint8_t)removing && RollDice(1, 100) <= 90) {
         CancelIncomingEffect(EF_CHARMED);

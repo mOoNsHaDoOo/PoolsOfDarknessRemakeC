@@ -4,15 +4,15 @@
 #ifndef POD_EFFECT_HANDLERS_H
 #define POD_EFFECT_HANDLERS_H
 
-void EffectArmorClassMinus4(struct Player *pl, struct Effect *ef, int16_t removing);
+void EffectDancing(struct Player *pl, struct Effect *ef, int16_t removing);
 void EffectResistFireDruid(struct Player *pl, struct Effect *ef, int16_t removing);
-void EffectDamageAndHitMinus2(void);
+void EffectTerrified(void);
 void EffectFireTouch(struct Player *pl, struct Effect *ef, int16_t removing);
 void EffectIronSkin(struct Player *pl, struct Effect *ef, int16_t removing);
 void EffectMindBlank(void);
 void EffectNeedsPlus2Weapon(void);
-void EffectAutoSaveDamageBit4(void);
-void EmptyEffectHandler5(void);
+void EffectGazeImmune(void);
+void EffectMarkerNop(void);
 void EffectToggleItemEffect(struct Player *pl, struct Item *item, int16_t removing);
 void InstallEffectHandlers(void);
 void StripChar(char *str, int16_t ch);

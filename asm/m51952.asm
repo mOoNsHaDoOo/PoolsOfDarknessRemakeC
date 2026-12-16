@@ -6,14 +6,14 @@
 
 	xdef	_MsgTooManySignatures
 	xref	_InitLibrarySignatures
-	xref	_ShutdownHookNop3
+	xref	_CloseLibrarySignatures
 	xref	_RegisterLibSignature
 
 	section	text,code
 
 ; _InitLibrarySignatures [$51952-$51966] is implemented in C (src/)
 
-; _ShutdownHookNop3 [$51966-$51968] is implemented in C (src/)
+; _CloseLibrarySignatures [$51966-$51968] is implemented in C (src/)
 
 ; _RegisterLibSignature [$51968-$519a6] is implemented in C (src/)
 _MsgTooManySignatures:

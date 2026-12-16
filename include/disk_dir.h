@@ -9,7 +9,7 @@ void SetDiskPromptHook(void (*hook)(int16_t kind, int16_t disk, char *text), int
 int8_t ScanDiskDirFirst(int16_t disk, char *path, char *extension, int16_t want_files, int16_t want_dirs);
 char *ScanDirNextFiltered(uint8_t *is_dir);
 void InitTileLibrary(void);
-void ShutdownHookNop2(void);
+void CloseTileLibrary(void);
 void LoadTileLibrary(int16_t disk, char *name, int16_t group);
 void AllocDBBuffer(int32_t size);
 

@@ -17,7 +17,7 @@
 	xref	_Beep
 	xref	_DirectionFromDelta
 	xref	_SeedRandom
-	xref	_ShutdownHookNop1
+	xref	_ShutdownRandom
 	xref	_RandomBelow
 	xref	_FillScreenColour
 	xref	_SetPrintColours
@@ -53,7 +53,7 @@
 
 ; _SeedRandom [$4e436-$4e440] is implemented in C (src/)
 
-; _ShutdownHookNop1 [$4e440-$4e442] is implemented in C (src/)
+; _ShutdownRandom [$4e440-$4e442] is implemented in C (src/)
 
 ; _RandomBelow [$4e442-$4e494] is implemented in C (src/)
 

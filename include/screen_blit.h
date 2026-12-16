@@ -13,7 +13,7 @@ struct GlyphMasks {
 void ResumeDisplay(void);
 void CloseDisplay(void);
 void SuspendDisplay(void);
-void SwapScreensEntry2(void);
+void SwapScreensAlias(void);
 void SwapScreens(void);
 void ShowFrontScreen(void);
 void CopyVisibleToHidden(void);

@@ -6,7 +6,7 @@
 
 	xdef	_FmtIsPoisoned
 	xdef	_MsgIsKilled5
-	xref	_EmptyEffectHandler4
+	xref	_EffectGazeReflectableNop
 	xref	_EffectNeedsMagicWeapon
 	xref	_EffectNeedsPlus3Weapon
 	xref	_EffectFireResistRing
@@ -16,7 +16,7 @@
 
 	section	text,code
 
-; _EmptyEffectHandler4 [$25160-$25162] is implemented in C (src/)
+; _EffectGazeReflectableNop [$25160-$25162] is implemented in C (src/)
 
 ; _EffectNeedsMagicWeapon [$25162-$251be] is implemented in C (src/)
 

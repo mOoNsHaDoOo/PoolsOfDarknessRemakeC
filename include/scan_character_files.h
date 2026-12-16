@@ -5,7 +5,7 @@
 #define POD_SCAN_CHARACTER_FILES_H
 
 int32_t ReadCharFileName(int16_t file);
-int16_t ReadCharFileNameAt0(int16_t file);
+int16_t ReadImportCharFileName(int16_t file);
 void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine **files);
 
 #endif

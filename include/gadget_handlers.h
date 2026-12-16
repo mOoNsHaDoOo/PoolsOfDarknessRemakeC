@@ -64,13 +64,13 @@ void PlaySample(void *sample);
 int8_t HotkeyMatches(int16_t hotkey, int16_t key);
 void DrawGadgetFrame(Gadget *gadget, int16_t picture);
 int32_t GadgetDefaultHandler(Gadget *gadget, int16_t message, int32_t arg);
-int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2);
-void GadgetHandler2(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2);
-int32_t GadgetHandler3(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2);
-void GadgetHandler4(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2);
-int16_t GadgetHandler5(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2);
-int32_t GadgetHandler6(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2);
-void GadgetHandler7(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2);
+int32_t ButtonGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2);
+void RadioGroupGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2);
+int32_t RadioButtonGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2);
+void CheckBoxGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2);
+int16_t AreaGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2);
+int32_t LabelGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2);
+void HotkeyGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2);
 void InitGadgets(int16_t max_gadgets);
 
 #endif

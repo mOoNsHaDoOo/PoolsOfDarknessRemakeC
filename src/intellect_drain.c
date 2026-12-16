@@ -28,10 +28,11 @@ void EffectHalveDamageKindLow(struct Player *pl, struct Effect *ef, int16_t remo
 }
 
 /*
- * EffectHalveDamageKind80   [$25402]
- * Weapons with bit 7 of the damage kind do half damage.
+ * EffectResistsOther   [$25402]
+ * Handler of EF_RESISTS_OTHER (EffectHalveDamageKindLow is that of
+ * EF_RESISTS_BLUNT): weapons with bit 7 of the damage kind do half damage.
  */
-void EffectHalveDamageKind80(struct Player *pl, struct Effect *ef, int16_t removing)
+void EffectResistsOther(struct Player *pl, struct Effect *ef, int16_t removing)
 {
     struct Item *weapon = CurrentWeaponItem(CurrentPlayer);
 

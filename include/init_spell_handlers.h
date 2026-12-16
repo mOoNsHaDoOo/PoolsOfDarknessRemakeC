@@ -5,7 +5,7 @@
 #ifndef POD_INIT_SPELL_HANDLERS_H
 #define POD_INIT_SPELL_HANDLERS_H
 
-void InitSpellHandlersPart1(void);
+void InitLowSpellHandlers(void);
 void InitSpellHandlers(void);
 int8_t CanUseSpellClass(struct Player *pl, int16_t spell, int16_t from_scroll);
 int8_t SpellListMenu(int16_t mode, int16_t *selection);

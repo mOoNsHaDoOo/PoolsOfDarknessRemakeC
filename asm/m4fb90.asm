@@ -12,7 +12,7 @@
 	xref	_ScanDiskDirFirst
 	xref	_ScanDirNextFiltered
 	xref	_InitTileLibrary
-	xref	_ShutdownHookNop2
+	xref	_CloseTileLibrary
 	xref	_LoadTileLibrary
 	xref	_AllocDBBuffer
 
@@ -30,7 +30,7 @@ _TextDriveDF1b:
 
 ; _InitTileLibrary [$4fd7e-$4fd9a] is implemented in C (src/)
 
-; _ShutdownHookNop2 [$4fd9a-$4fd9c] is implemented in C (src/)
+; _CloseTileLibrary [$4fd9a-$4fd9c] is implemented in C (src/)
 
 ; _LoadTileLibrary [$4fd9c-$4fdd8] is implemented in C (src/)
 _TileLibraryExt:

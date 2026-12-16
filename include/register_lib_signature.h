@@ -6,7 +6,7 @@
 #include "pod_shared.h"
 
 void InitLibrarySignatures(void);
-void ShutdownHookNop3(void);
+void CloseLibrarySignatures(void);
 void RegisterLibSignature(int32_t signature, GlibConverter converter);
 
 #endif

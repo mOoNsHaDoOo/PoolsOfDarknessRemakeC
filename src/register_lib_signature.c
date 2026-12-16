@@ -23,10 +23,11 @@ void InitLibrarySignatures(void)
 }
 
 /*
- * ShutdownHookNop3   [$51966]
- * Nothing to release at shutdown.
+ * CloseLibrarySignatures   [$51966]
+ * Counterpart of InitLibrarySignatures (just before it) in
+ * ShutdownSystem: nothing to release at shutdown.
  */
-void ShutdownHookNop3(void)
+void CloseLibrarySignatures(void)
 {
 }
 

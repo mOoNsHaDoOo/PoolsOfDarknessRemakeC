@@ -7,14 +7,14 @@
 	xdef	_MsgLosesIntellect
 	xdef	_MsgLostASpell3
 	xref	_EffectHalveDamageKindLow
-	xref	_EffectHalveDamageKind80
+	xref	_EffectResistsOther
 	xref	_IntellectDrain
 
 	section	text,code
 
 ; _EffectHalveDamageKindLow [$253be-$25402] is implemented in C (src/)
 
-; _EffectHalveDamageKind80 [$25402-$25442] is implemented in C (src/)
+; _EffectResistsOther [$25402-$25442] is implemented in C (src/)
 
 ; _IntellectDrain [$25442-$254f6] is implemented in C (src/)
 _MsgLosesIntellect:

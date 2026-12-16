@@ -4,6 +4,6 @@
 #define POD_SPELL_CURE_LIGHT_ALT_H
 
 void PotionOfInvisibility(void);
-void SpellCureLightWoundsAlt(void);
+void SpellCureLightWoundsDruid(void);
 
 #endif

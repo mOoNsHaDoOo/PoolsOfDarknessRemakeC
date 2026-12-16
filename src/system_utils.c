@@ -61,11 +61,11 @@ void InitSystem(int16_t argc, char **argv, int16_t near_blocks, int16_t far_bloc
  */
 void ShutdownSystem(void)
 {
-    ShutdownHookNop2();
-    ShutdownHookNop3();
+    CloseTileLibrary();
+    CloseLibrarySignatures();
     FreeBlockMemory();
     CloseConsole();
-    ShutdownHookNop1();
+    ShutdownRandom();
     CloseTimer();
     CloseInput();
     CloseMusic();
@@ -199,10 +199,11 @@ void SeedRandom(void)
 }
 
 /*
- * ShutdownHookNop1   [$4e440]
- * Empty.
+ * ShutdownRandom   [$4e440]
+ * Empty: the counterpart of SeedRandom (just before it), called by
+ * ShutdownSystem; the random generator has nothing to release.
  */
-void ShutdownHookNop1(void)
+void ShutdownRandom(void)
 {
 }
 

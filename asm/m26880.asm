@@ -7,15 +7,15 @@
 	xdef	_FmtGlbName
 	xdef	_FmtEntryNumber
 	xdef	_MsgLoadingAsData
-	xref	_EffectArmorClassMinus4
+	xref	_EffectDancing
 	xref	_EffectResistFireDruid
-	xref	_EffectDamageAndHitMinus2
+	xref	_EffectTerrified
 	xref	_EffectFireTouch
 	xref	_EffectIronSkin
 	xref	_EffectMindBlank
 	xref	_EffectNeedsPlus2Weapon
-	xref	_EffectAutoSaveDamageBit4
-	xref	_EmptyEffectHandler5
+	xref	_EffectGazeImmune
+	xref	_EffectMarkerNop
 	xref	_EffectToggleItemEffect
 	xref	_InstallEffectHandlers
 	xref	_StripChar
@@ -26,11 +26,11 @@
 
 	section	text,code
 
-; _EffectArmorClassMinus4 [$26880-$268a6] is implemented in C (src/)
+; _EffectDancing [$26880-$268a6] is implemented in C (src/)
 
 ; _EffectResistFireDruid [$268a6-$2691a] is implemented in C (src/)
 
-; _EffectDamageAndHitMinus2 [$2691a-$26932] is implemented in C (src/)
+; _EffectTerrified [$2691a-$26932] is implemented in C (src/)
 
 ; _EffectFireTouch [$26932-$2698a] is implemented in C (src/)
 
@@ -40,9 +40,9 @@
 
 ; _EffectNeedsPlus2Weapon [$269d2-$269de] is implemented in C (src/)
 
-; _EffectAutoSaveDamageBit4 [$269de-$269f0] is implemented in C (src/)
+; _EffectGazeImmune [$269de-$269f0] is implemented in C (src/)
 
-; _EmptyEffectHandler5 [$269f0-$269f2] is implemented in C (src/)
+; _EffectMarkerNop [$269f0-$269f2] is implemented in C (src/)
 
 ; _EffectToggleItemEffect [$269f2-$26a40] is implemented in C (src/)
 

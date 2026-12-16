@@ -5,13 +5,13 @@
 	include	"pod.i"
 
 	xdef	_MsgIsTerrified
-	xref	_EffectPoisonAttackMinus2
+	xref	_EffectStrongPoisonAttack
 	xref	_EffectParalyzeAdjacentTarget
 	xref	_EffectDisplacement
 	xref	_EffectImmuneFear
 	xref	_EffectImmuneFire
 	xref	_EffectConSaveBonus
-	xref	_EffectResistCharmSleep90
+	xref	_EffectElfTrait
 	xref	_EffectConSaveBonusMagic
 	xref	_EffectImmuneCold
 	xref	_EffectRandomSecondAttacks
@@ -19,7 +19,7 @@
 
 	section	text,code
 
-; _EffectPoisonAttackMinus2 [$259d0-$259e8] is implemented in C (src/)
+; _EffectStrongPoisonAttack [$259d0-$259e8] is implemented in C (src/)
 
 ; _EffectParalyzeAdjacentTarget [$259e8-$25a22] is implemented in C (src/)
 
@@ -31,7 +31,7 @@
 
 ; _EffectConSaveBonus [$25a8c-$25b0c] is implemented in C (src/)
 
-; _EffectResistCharmSleep90 [$25b0c-$25b3c] is implemented in C (src/)
+; _EffectElfTrait [$25b0c-$25b3c] is implemented in C (src/)
 
 ; _EffectConSaveBonusMagic [$25b3c-$25bb6] is implemented in C (src/)
 

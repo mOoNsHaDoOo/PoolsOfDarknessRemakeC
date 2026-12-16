@@ -56,20 +56,20 @@ void HitPointDrainEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 }
 
 /*
- * EffectToHitMinus4FlagBit2   [$24e2e]
- * -4 to hit for an attacker with bit 2 of creature_flags.
+ * EffectDwarfTrait   [$24e2e]
+ * Handler of EF_DWARF_TRAIT (racial): -4 to hit for an attacker with bit 2 of creature_flags.
  */
-void EffectToHitMinus4FlagBit2(struct Player *pl, struct Effect *ef, int16_t removing)
+void EffectDwarfTrait(struct Player *pl, struct Effect *ef, int16_t removing)
 {
     if (!(uint8_t)removing && (CurrentPlayer->creature_flags & CREATURE_BIT2))
         HitRollValue -= 4;
 }
 
 /*
- * EffectToHitMinus4FlagBit5   [$24e4c]
- * -4 to hit for an attacker with bit 5 of creature_flags.
+ * EffectGnomeTrait   [$24e4c]
+ * Handler of EF_GNOME_TRAIT (racial): -4 to hit for an attacker with bit 5 of creature_flags.
  */
-void EffectToHitMinus4FlagBit5(struct Player *pl, struct Effect *ef, int16_t removing)
+void EffectGnomeTrait(struct Player *pl, struct Effect *ef, int16_t removing)
 {
     if (!(uint8_t)removing && (CurrentPlayer->creature_flags & CREATURE_BIT5))
         HitRollValue -= 4;
@@ -124,10 +124,10 @@ void FireShieldColdEffect(struct Player *pl, struct Effect *ef, int16_t removing
 }
 
 /*
- * EmptyEffectHandler3   [$24f34]
- * Effect handler that does nothing (the one of the poisoned effect).
+ * EffectPoisonedNop   [$24f34]
+ * Effect handler that does nothing (the one of EF_POISONED).
  */
-void EmptyEffectHandler3(void)
+void EffectPoisonedNop(void)
 {
 }
 

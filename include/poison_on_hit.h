@@ -4,7 +4,7 @@
 #ifndef POD_POISON_ON_HIT_H
 #define POD_POISON_ON_HIT_H
 
-void EmptyEffectHandler4(void);
+void EffectGazeReflectableNop(void);
 void EffectNeedsMagicWeapon(int16_t min_bonus);
 void EffectNeedsPlus3Weapon(void);
 void EffectFireResistRing(struct Player *pl, struct Effect *ef, int16_t removing);

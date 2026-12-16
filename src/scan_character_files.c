@@ -33,10 +33,11 @@ int32_t ReadCharFileName(int16_t file)
 }
 
 /*
- * ReadCharFileNameAt0   [$352b6]
- * The same for a character to import (the name comes first).
+ * ReadImportCharFileName   [$352b6]
+ * The same for a character to import from the earlier games (the name
+ * comes first in the file).
  */
-int16_t ReadCharFileNameAt0(int16_t file)
+int16_t ReadImportCharFileName(int16_t file)
 {
     return FileRead(file, CharNameDest, NAME_SIZE) == NAME_SIZE;
 }
@@ -109,7 +110,7 @@ void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine 
         case SOURCE_IMPORT:
             strcpy(path, ImportPath);
             AppendPathPart(path, file_name);
-            LoadFromDisk(0, path, FILE_READ, (FileCallback)ReadCharFileNameAt0);
+            LoadFromDisk(0, path, FILE_READ, (FileCallback)ReadImportCharFileName);
             break;
         }
         file_name = ScanDirNextFiltered(&kind);

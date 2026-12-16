@@ -8,7 +8,7 @@
 	xref	_ResumeDisplay
 	xref	_CloseDisplay
 	xref	_SuspendDisplay
-	xref	_SwapScreensEntry2
+	xref	_SwapScreensAlias
 	xref	_SwapScreens
 	xref	_ShowFrontScreen
 	xref	_CopyVisibleToHidden
@@ -57,7 +57,7 @@
 
 ; _SuspendDisplay [$52f8e-$52f98] is implemented in C (src/)
 
-; _SwapScreensEntry2 [$52f98-$52f9c] is implemented in C (src/)
+; _SwapScreensAlias [$52f98-$52f9c] is implemented in C (src/)
 
 ; _SwapScreens [$52f9c-$52fe0] is implemented in C (src/)
 

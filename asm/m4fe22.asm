@@ -12,7 +12,7 @@
 	xref	_InvertBytes
 	xref	_InvertImageMask
 	xref	_DrawImageBits
-	xref	_DrawImageType7
+	xref	_DrawPackedPlanesImage
 	xref	_DrawRLEImage
 	xref	_DrawImageClipped
 	xref	_DrawPicture
@@ -39,7 +39,7 @@
 
 ; _DrawImageBits [$4ff78-$500c2] is implemented in C (src/)
 
-; _DrawImageType7 [$500c2-$5011a] is implemented in C (src/)
+; _DrawPackedPlanesImage [$500c2-$5011a] is implemented in C (src/)
 
 ; _DrawRLEImage [$5011a-$5024e] is implemented in C (src/)
 

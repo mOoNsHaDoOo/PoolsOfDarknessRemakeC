@@ -56,11 +56,11 @@ void ImmuneElectricityEffect(struct Player *pl, struct Effect *ef, int16_t remov
 }
 
 /*
- * EffectToHitPlus1Flag2Bit2   [$2410e]
- * +1 to hit when the creature's target has bit 2 of creature_flags2
+ * EffectGnomeToHit   [$2410e]
+ * Handler of EF_GNOME_TO_HIT (racial): +1 to hit when the creature's target has bit 2 of creature_flags2
  * (only in combat).
  */
-void EffectToHitPlus1Flag2Bit2(struct Player *pl, struct Effect *ef, int16_t removing)
+void EffectGnomeToHit(struct Player *pl, struct Effect *ef, int16_t removing)
 {
     if (pl->turn == NULL)
         return;
@@ -158,10 +158,10 @@ void BarkskinEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 }
 
 /*
- * EmptyEffectHandler   [$2428a]
- * Effect handler that does nothing (the one of the friendly effect).
+ * EffectFriendlyNop   [$2428a]
+ * Effect handler that does nothing (the one of EF_FRIENDLY).
  */
-void EmptyEffectHandler(void)
+void EffectFriendlyNop(void)
 {
 }
 
@@ -183,10 +183,10 @@ void SlowPoisonEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 }
 
 /*
- * EmptyEffectHandler2   [$242fa]
- * Effect handler that does nothing (the one of the reading magic effect).
+ * EffectReadingMagicNop   [$242fa]
+ * Effect handler that does nothing (the one of EF_READING_MAGIC).
  */
-void EmptyEffectHandler2(void)
+void EffectReadingMagicNop(void)
 {
 }
 

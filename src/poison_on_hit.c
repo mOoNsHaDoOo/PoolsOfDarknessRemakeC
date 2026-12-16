@@ -17,10 +17,11 @@ extern __far char MsgIsKilled5[];        /* $2533A */
 #define REGENERATION_PERIOD 60
 
 /*
- * EmptyEffectHandler4   [$25160]
- * Effect handler that does nothing (the one of EF_GAZE_REFLECTABLE).
+ * EffectGazeReflectableNop   [$25160]
+ * Effect handler that does nothing (the one of EF_GAZE_REFLECTABLE: the
+ * gaze code tests the effect).
  */
-void EmptyEffectHandler4(void)
+void EffectGazeReflectableNop(void)
 {
 }
 

@@ -4,7 +4,7 @@
 #define POD_INTELLECT_DRAIN_H
 
 void EffectHalveDamageKindLow(struct Player *pl, struct Effect *ef, int16_t removing);
-void EffectHalveDamageKind80(struct Player *pl, struct Effect *ef, int16_t removing);
+void EffectResistsOther(struct Player *pl, struct Effect *ef, int16_t removing);
 void IntellectDrain(struct Player *pl, struct Effect *ef, int16_t removing);
 
 #endif

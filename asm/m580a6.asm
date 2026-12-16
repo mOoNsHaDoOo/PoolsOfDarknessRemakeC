@@ -6,29 +6,29 @@
 
 	xdef	_StrCharFormat
 	xdef	_MsgGadgetNoMemory
-	xref	_GadgetHandler2
-	xref	_GadgetHandler3
-	xref	_GadgetHandler4
-	xref	_GadgetHandler5
-	xref	_GadgetHandler6
-	xref	_GadgetHandler7
+	xref	_RadioGroupGadgetHandler
+	xref	_RadioButtonGadgetHandler
+	xref	_CheckBoxGadgetHandler
+	xref	_AreaGadgetHandler
+	xref	_LabelGadgetHandler
+	xref	_HotkeyGadgetHandler
 	xref	_InitGadgets
 
 	section	text,code
 _StrCharFormat:
 	dc.b	$25,$63,$00,$00
 
-; _GadgetHandler2 [$580aa-$581e4] is implemented in C (src/)
+; _RadioGroupGadgetHandler [$580aa-$581e4] is implemented in C (src/)
 
-; _GadgetHandler3 [$581e4-$5836e] is implemented in C (src/)
+; _RadioButtonGadgetHandler [$581e4-$5836e] is implemented in C (src/)
 
-; _GadgetHandler4 [$5836e-$584a0] is implemented in C (src/)
+; _CheckBoxGadgetHandler [$5836e-$584a0] is implemented in C (src/)
 
-; _GadgetHandler5 [$584a0-$58642] is implemented in C (src/)
+; _AreaGadgetHandler [$584a0-$58642] is implemented in C (src/)
 
-; _GadgetHandler6 [$58642-$586be] is implemented in C (src/)
+; _LabelGadgetHandler [$58642-$586be] is implemented in C (src/)
 
-; _GadgetHandler7 [$586be-$5871c] is implemented in C (src/)
+; _HotkeyGadgetHandler [$586be-$5871c] is implemented in C (src/)
 
 ; _InitGadgets [$5871c-$58756] is implemented in C (src/)
 _MsgGadgetNoMemory:

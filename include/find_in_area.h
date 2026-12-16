@@ -20,7 +20,7 @@ struct AreaArgs {
     int16_t x, y, range, facing, shape;
 };
 
-void EmptyFunction(void);
+void FindInAreaStub(void);
 int16_t SignOf(int16_t n);
 void SortAreaResults(void);
 void LineInit(struct Line *ln);

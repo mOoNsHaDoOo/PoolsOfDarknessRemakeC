@@ -8,15 +8,15 @@
 	xdef	_FmtIsSilenced
 	xref	_DispellingEvilEffect
 	xref	_ImmuneElectricityEffect
-	xref	_EffectToHitPlus1Flag2Bit2
+	xref	_EffectGnomeToHit
 	xref	_ProtFromEvilEffect
 	xref	_ProtFromGoodEffect
 	xref	_ResistColdEffect
 	xref	_CharmedEffect
 	xref	_BarkskinEffect
-	xref	_EmptyEffectHandler
+	xref	_EffectFriendlyNop
 	xref	_SlowPoisonEffect
-	xref	_EmptyEffectHandler2
+	xref	_EffectReadingMagicNop
 	xref	_ShieldEffect
 	xref	_ResistCharmEffect
 	xref	_ResistFireEffect
@@ -28,7 +28,7 @@
 
 ; _ImmuneElectricityEffect [$240fc-$2410e] is implemented in C (src/)
 
-; _EffectToHitPlus1Flag2Bit2 [$2410e-$24148] is implemented in C (src/)
+; _EffectGnomeToHit [$2410e-$24148] is implemented in C (src/)
 
 ; _ProtFromEvilEffect [$24148-$2417c] is implemented in C (src/)
 
@@ -42,11 +42,11 @@ _CharmedEffectTail:
 
 ; _BarkskinEffect [$24272-$2428a] is implemented in C (src/)
 
-; _EmptyEffectHandler [$2428a-$2428c] is implemented in C (src/)
+; _EffectFriendlyNop [$2428a-$2428c] is implemented in C (src/)
 
 ; _SlowPoisonEffect [$2428c-$242fa] is implemented in C (src/)
 
-; _EmptyEffectHandler2 [$242fa-$242fc] is implemented in C (src/)
+; _EffectReadingMagicNop [$242fa-$242fc] is implemented in C (src/)
 
 ; _ShieldEffect [$242fc-$2432e] is implemented in C (src/)
 

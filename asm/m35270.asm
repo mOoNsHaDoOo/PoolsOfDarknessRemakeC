@@ -9,14 +9,14 @@
 	xdef	_OkExitMenuText
 	xdef	_PathDf0Save
 	xref	_ReadCharFileName
-	xref	_ReadCharFileNameAt0
+	xref	_ReadImportCharFileName
 	xref	_ScanCharacterFiles
 
 	section	text,code
 
 ; _ReadCharFileName [$35270-$352b6] is implemented in C (src/)
 
-; _ReadCharFileNameAt0 [$352b6-$352d8] is implemented in C (src/)
+; _ReadImportCharFileName [$352b6-$352d8] is implemented in C (src/)
 
 ; _ScanCharacterFiles [$352d8-$354d2] is implemented in C (src/)
 _PathSecretDrawer:

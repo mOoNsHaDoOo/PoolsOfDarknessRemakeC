@@ -8,12 +8,12 @@
 	xdef	_MsgReflectsIt
 	xdef	_MsgTurnedToStone
 	xref	_HitPointDrainEffect
-	xref	_EffectToHitMinus4FlagBit2
-	xref	_EffectToHitMinus4FlagBit5
+	xref	_EffectDwarfTrait
+	xref	_EffectGnomeTrait
 	xref	_PrayerEffect
 	xref	_FireShieldHotEffect
 	xref	_FireShieldColdEffect
-	xref	_EmptyEffectHandler3
+	xref	_EffectPoisonedNop
 	xref	_InvisibilityRingEffect
 	xref	_EffectGlobeOfInvulnerability
 	xref	_PetrifyingGaze
@@ -22,9 +22,9 @@
 
 ; _HitPointDrainEffect [$24da8-$24e2e] is implemented in C (src/)
 
-; _EffectToHitMinus4FlagBit2 [$24e2e-$24e4c] is implemented in C (src/)
+; _EffectDwarfTrait [$24e2e-$24e4c] is implemented in C (src/)
 
-; _EffectToHitMinus4FlagBit5 [$24e4c-$24e6a] is implemented in C (src/)
+; _EffectGnomeTrait [$24e4c-$24e6a] is implemented in C (src/)
 
 ; _PrayerEffect [$24e6a-$24ec4] is implemented in C (src/)
 
@@ -32,7 +32,7 @@
 
 ; _FireShieldColdEffect [$24f04-$24f34] is implemented in C (src/)
 
-; _EmptyEffectHandler3 [$24f34-$24f36] is implemented in C (src/)
+; _EffectPoisonedNop [$24f34-$24f36] is implemented in C (src/)
 
 ; _InvisibilityRingEffect [$24f36-$24f7c] is implemented in C (src/)
 

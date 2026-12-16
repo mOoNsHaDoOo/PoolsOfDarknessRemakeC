@@ -19,11 +19,11 @@ extern __far char MsgIsDestroyed2[];     /* $431E4 */
 extern __far char MsgDestroyUnaffected[];/* $431F1 */
 
 /*
- * SpellBestowCurseAlt   [$42f7e]
+ * SpellBestowCurseMage   [$42f7e]
  * Bestow curse of the magic-users (spell 100, SP_BESTOW_CURSE_MAGE): the
  * effect on the targets, with no message.
  */
-void SpellBestowCurseAlt(void)
+void SpellBestowCurseMage(void)
 {
     ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, NoMsgBestowCurse);
 }

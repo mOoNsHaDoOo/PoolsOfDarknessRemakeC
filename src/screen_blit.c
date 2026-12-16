@@ -112,10 +112,10 @@ void SuspendDisplay(void)
 }
 
 /*
- * SwapScreensEntry2   [$52f98]
- * Another entry of SwapScreens; nothing calls it.
+ * SwapScreensAlias   [$52f98]
+ * Another entry of SwapScreens (calls it); nothing calls it.
  */
-void SwapScreensEntry2(void)
+void SwapScreensAlias(void)
 {
     SwapScreens();
 }
@@ -755,7 +755,7 @@ void PutMaskedBlock(uint8_t *src, uint8_t *mask, int16_t rows, int16_t bytes, in
 
 /*
  * BlitHookNop   [$54178]
- * Empty: the routine DrawImageType7 calls for each plane (with arguments
+ * Empty: the routine DrawPackedPlanesImage calls for each plane (with arguments
  * it ignores), so images of type 7 draw nothing.
  */
 void BlitHookNop(void)

@@ -3,7 +3,7 @@
 #ifndef POD_SPELL_RESTORATION_H
 #define POD_SPELL_RESTORATION_H
 
-void SpellBestowCurseAlt(void);
+void SpellBestowCurseMage(void);
 void SpellRestoration(void);
 void SpellEnergyDrain(void);
 void SpellDestruction(void);

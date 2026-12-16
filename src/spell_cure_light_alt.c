@@ -21,10 +21,11 @@ void PotionOfInvisibility(void)
 }
 
 /*
- * SpellCureLightWoundsAlt   [$42f08]
- * A second copy of SpellCureLightWounds: heals the target 1d8.
+ * SpellCureLightWoundsDruid   [$42f08]
+ * Cure light wounds of the druids (SP_CURE_LIGHT_WOUNDS_DRUID): a second
+ * copy of SpellCureLightWounds, heals the target 1d8.
  */
-void SpellCureLightWoundsAlt(void)
+void SpellCureLightWoundsDruid(void)
 {
     if (SpellTargetCount != 0 && HealPlayer(FirstSpellTarget, RollDice(1, 8), 0))
         ReportHealing(FirstSpellTarget);

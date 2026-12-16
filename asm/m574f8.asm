@@ -14,7 +14,7 @@
 	xref	_HotkeyMatches
 	xref	_DrawGadgetFrame
 	xref	_GadgetDefaultHandler
-	xref	_GadgetHandler1
+	xref	_ButtonGadgetHandler
 
 	section	text,code
 
@@ -38,6 +38,6 @@
 
 ; _GadgetDefaultHandler [$578c2-$57bc6] is implemented in C (src/)
 
-; _GadgetHandler1 [$57bc6-$580a6] is implemented in C (src/)
+; _ButtonGadgetHandler [$57bc6-$580a6] is implemented in C (src/)
 
 	end

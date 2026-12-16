@@ -7,13 +7,13 @@
  * the default handler.  Positions are (row, column): the gadget's top and
  * left in virtual coordinates, the mouse (y, x) in pixels.  The standard
  * classes:
- *   1 push button        GadgetHandler1
- *   2 radio group head   GadgetHandler2 (followed by its buttons)
- *   3 radio button       GadgetHandler3
- *   4 check box          GadgetHandler4
- *   5 area               GadgetHandler5 (the owner tests the hits)
- *   6 label              GadgetHandler6
- *   7 hotkey only        GadgetHandler7
+ *   1 push button        ButtonGadgetHandler
+ *   2 radio group head   RadioGroupGadgetHandler (followed by its buttons)
+ *   3 radio button       RadioButtonGadgetHandler
+ *   4 check box          CheckBoxGadgetHandler
+ *   5 area               AreaGadgetHandler (the owner tests the hits)
+ *   6 label              LabelGadgetHandler
+ *   7 hotkey only        HotkeyGadgetHandler
  * GadgetDefaultHandler implements the messages common to all classes.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
@@ -372,8 +372,8 @@ int32_t GadgetDefaultHandler(Gadget *gadget, int16_t message, int32_t arg)
 }
 
 /*
- * GadgetHandler1   [$57bc6]
- * Push button.  Gadget.image: >= 0 a picture (library << 10 | number, 0:
+ * ButtonGadgetHandler   [$57bc6]
+ * Class 1 (G_BUTTON): push button.  Gadget.image: >= 0 a picture (library << 10 | number, 0:
  * the default button) with the label centred on it; < -1 a horizontal
  * bar of `width' pieces (-image gives library and first picture); -1 only
  * the label.  With GADF_HORIZONTAL (or no picture) the label starts at the
@@ -381,7 +381,7 @@ int32_t GadgetDefaultHandler(Gadget *gadget, int16_t message, int32_t arg)
  * every 12 ticks).  The colour of the label is kept in `right', as in the
  * original.
  */
-int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
+int32_t ButtonGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
 {
     int16_t state;
     int16_t top, left, bottom, right;
@@ -499,47 +499,47 @@ int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
 }
 
 /*
- * GadgetHandler2   [$580aa]
- * Head of a group of radio buttons: the `height' gadgets after it are its
+ * RadioGroupGadgetHandler   [$580aa]
+ * Class 2 (G_RADIO_GROUP): head of a group of radio buttons: the `height' gadgets after it are its
  * buttons, `width' is the one selected (1..height, 0 none), also kept in
  * *value.  Flag messages go to all the buttons.
  */
-void GadgetHandler2(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
+void RadioGroupGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
 {
     int16_t i;
 
     switch (message) {
     case GMSG_INIT:
-        GadgetHandler2(gadget, GMSG_ACTIVATE, gadget->value ? *gadget->value : 1, 0);
+        RadioGroupGadgetHandler(gadget, GMSG_ACTIVATE, gadget->value ? *gadget->value : 1, 0);
         return;
     case GMSG_ACTIVATE:                 /* select button arg1 */
         if (arg1 != gadget->width) {
             if (gadget->width != 0)
-                GadgetHandler3(gadget + gadget->width, GMSG_CLEAR_FLAG + 2, 0, 0);
+                RadioButtonGadgetHandler(gadget + gadget->width, GMSG_CLEAR_FLAG + 2, 0, 0);
             gadget->width = arg1;
             if (gadget->value)
                 *gadget->value = arg1;
         }
         if (arg1 != 0)
-            GadgetHandler3(gadget + arg1, GMSG_SET_FLAG + 2, 0, 0);
+            RadioButtonGadgetHandler(gadget + arg1, GMSG_SET_FLAG + 2, 0, 0);
         if (gadget->callback)
             gadget->callback(GADGET_INDEX(gadget), arg1);
         return;
     case 0x10: case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16:
     case 0x18: case 0x19: case 0x1a: case 0x1b: case 0x1c: case 0x1d: case 0x1e:
         for (i = 1; i <= gadget->height; i++)
-            GadgetHandler3(gadget + i, message, 0, 0);
+            RadioButtonGadgetHandler(gadget + i, message, 0, 0);
         break;
     }
     GadgetDefaultHandler(gadget, message, ARG(arg1, arg2));
 }
 
 /*
- * GadgetHandler3   [$581e4]
- * Radio button: a picture with the label to its right; choosing it
+ * RadioButtonGadgetHandler   [$581e4]
+ * Class 3 (G_RADIO): radio button: a picture with the label to its right; choosing it
  * selects it in its group (the class 2 gadget before it).
  */
-int32_t GadgetHandler3(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
+int32_t RadioButtonGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
 {
     int16_t top, left, bottom, right;
     int16_t length;
@@ -572,7 +572,7 @@ int32_t GadgetHandler3(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
         number = 0;
         for (head = gadget; head->handler != GadgetClasses[1]; head--)
             number++;
-        GadgetHandler2(head, GMSG_ACTIVATE, number, 0);
+        RadioGroupGadgetHandler(head, GMSG_ACTIVATE, number, 0);
         if (gadget->callback)
             gadget->callback(GADGET_INDEX(gadget));
         return 0;
@@ -581,22 +581,22 @@ int32_t GadgetHandler3(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
 }
 
 /*
- * GadgetHandler4   [$5836e]
- * Check box: GADF_ON toggles, *value follows it.
+ * CheckBoxGadgetHandler   [$5836e]
+ * Class 4 (G_CHECK_BOX): check box: GADF_ON toggles, *value follows it.
  */
-void GadgetHandler4(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
+void CheckBoxGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
 {
     switch (message) {
     case GMSG_INIT:
         if (gadget->value)
-            GadgetHandler4(gadget, *gadget->value ? GMSG_SET_FLAG + 2
+            CheckBoxGadgetHandler(gadget, *gadget->value ? GMSG_SET_FLAG + 2
                                                           : GMSG_CLEAR_FLAG + 2, 0, 0);
         return;
     case GMSG_DRAW:
         DrawGadgetFrame(gadget, 0x15);
         return;
     case GMSG_HIT:
-        GadgetHandler3(gadget, GMSG_HIT, arg1, arg2);
+        RadioButtonGadgetHandler(gadget, GMSG_HIT, arg1, arg2);
         return;
     case GMSG_ACTIVATE:
         gadget->flags ^= GADF_ON;
@@ -622,15 +622,15 @@ void GadgetHandler4(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
 }
 
 /*
- * GadgetHandler5   [$584a0]
- * An area of height x width virtual units.  With GADF_HORIZONTAL the owner
+ * AreaGadgetHandler   [$584a0]
+ * Class 5 (G_AREA): an area of height x width virtual units.  With GADF_HORIZONTAL the owner
  * decides: the callback receives (-2, y, x) (the mouse, in pixels) and
  * returns the item there (or 0 for none), (-3, item, highlighted) to show
  * the item under the mouse while it is tracked, (-4, item) when the
  * button is released on it; otherwise (index, y, x) when the area is
  * chosen.
  */
-int16_t GadgetHandler5(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
+int16_t AreaGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
 {
     int16_t y, x;
     int16_t item, here;
@@ -661,7 +661,7 @@ int16_t GadgetHandler5(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
                     item = here;
                 now = here == item;
             } else {
-                now = GadgetHandler5(gadget, GMSG_HIT, y, x) != 0;
+                now = AreaGadgetHandler(gadget, GMSG_HIT, y, x) != 0;
             }
             if (inside != now) {
                 if (gadget->callback)
@@ -681,10 +681,10 @@ int16_t GadgetHandler5(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
 }
 
 /*
- * GadgetHandler6   [$58642]
- * Label: its text in its colour (`height' is passed to the format).
+ * LabelGadgetHandler   [$58642]
+ * Class 6 (G_LABEL): label: its text in its colour (`height' is passed to the format).
  */
-int32_t GadgetHandler6(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
+int32_t LabelGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
 {
     if (message == GMSG_DRAW) {
         gadget->flags |= GADF_DRAWN;
@@ -698,11 +698,11 @@ int32_t GadgetHandler6(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
 }
 
 /*
- * GadgetHandler7   [$586be]
- * Hotkey only (nothing on screen): the callback receives (index, key) for
+ * HotkeyGadgetHandler   [$586be]
+ * Class 7 (G_KEY_HANDLER): hotkey only (nothing on screen): the callback receives (index, key) for
  * every key it is asked about.
  */
-void GadgetHandler7(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
+void HotkeyGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
 {
     if (message == GMSG_HOTKEY && gadget->callback
         && !(gadget->flags & (GADF_DISABLED | GADF_HIDDEN))) {

@@ -5,14 +5,14 @@
 	include	"pod.i"
 
 	xdef	_MsgExit
-	xref	_InitSpellHandlersPart1
+	xref	_InitLowSpellHandlers
 	xref	_InitSpellHandlers
 	xref	_CanUseSpellClass
 	xref	_SpellListMenu
 
 	section	text,code
 
-; _InitSpellHandlersPart1 [$44b98-$44d32] is implemented in C (src/)
+; _InitLowSpellHandlers [$44b98-$44d32] is implemented in C (src/)
 
 ; _InitSpellHandlers [$44d32-$44fde] is implemented in C (src/)
 

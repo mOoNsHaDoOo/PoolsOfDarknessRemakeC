@@ -17,7 +17,7 @@ void WaitTicks(int16_t units);
 void Beep(void);
 int32_t DirectionFromDelta(int16_t x1, int16_t y1, int16_t x2, int16_t y2);
 void SeedRandom(void);
-void ShutdownHookNop1(void);
+void ShutdownRandom(void);
 int16_t RandomBelow(int16_t n);
 void FillScreenColour(int16_t colour);
 void SetPrintColours(int16_t ink, int16_t paper);

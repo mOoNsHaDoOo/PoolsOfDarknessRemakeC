@@ -38,10 +38,11 @@ extern __far char MsgExit[];             /* $452E8 */
 #define LIST_SCRIBE_OK       9
 
 /*
- * InitSpellHandlersPart1   [$44b98]
- * Handlers of spells 1..44 and of the breath and gaze attacks.
+ * InitLowSpellHandlers   [$44b98]
+ * Handlers of spells 1..44 (the lowest ids) and of the breath and gaze
+ * attacks; called at the end of InitSpellHandlers.
  */
-void InitSpellHandlersPart1(void)
+void InitLowSpellHandlers(void)
 {
     SpellHandlers[SP_BLESS] = SpellBless;
     SpellHandlers[SP_CURSE] = SpellCurse;
@@ -161,9 +162,9 @@ void InitSpellHandlers(void)
     SpellHandlers[SP_SCROLL_OF_PROTECTION] = ScrollOfProtection;
     SpellHandlers[SP_CHARM_PERSON_OR_MAMMAL] = SpellCharmPersonOrMammal;
     SpellHandlers[SP_POTION_OF_INVISIBILITY] = PotionOfInvisibility;
-    SpellHandlers[SP_CURE_LIGHT_WOUNDS_DRUID] = SpellCureLightWoundsAlt;
+    SpellHandlers[SP_CURE_LIGHT_WOUNDS_DRUID] = SpellCureLightWoundsDruid;
     SpellHandlers[SP_POTION_OF_EXTRA_HEALING] = PotionOfExtraHealing;
-    SpellHandlers[SP_BESTOW_CURSE_MAGE] = SpellBestowCurseAlt;
+    SpellHandlers[SP_BESTOW_CURSE_MAGE] = SpellBestowCurseMage;
     SpellHandlers[SP_BLADE_BARRIER] = SpellCreateCloud;
     SpellHandlers[SP_RESTORATION] = SpellRestoration;
     SpellHandlers[SP_ENERGY_DRAIN] = SpellEnergyDrain;
@@ -190,7 +191,7 @@ void InitSpellHandlers(void)
     SpellHandlers[SP_METEOR_SWARM] = SpellMeteorSwarm;
     SpellHandlers[SP_POWER_WORD_KILL] = SpellPowerWordKill;
     SpellHandlers[SP_MONSTER_SUMMONING] = SpellSummon;
-    InitSpellHandlersPart1();
+    InitLowSpellHandlers();
 }
 
 /*

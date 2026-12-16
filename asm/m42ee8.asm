@@ -6,7 +6,7 @@
 
 	xdef	_NoMsgPotionInvisibility
 	xref	_PotionOfInvisibility
-	xref	_SpellCureLightWoundsAlt
+	xref	_SpellCureLightWoundsDruid
 
 	section	text,code
 
@@ -14,7 +14,7 @@
 _NoMsgPotionInvisibility:
 	dc.b	$00,$00
 
-; _SpellCureLightWoundsAlt [$42f08-$42f3c] is implemented in C (src/)
+; _SpellCureLightWoundsDruid [$42f08-$42f3c] is implemented in C (src/)
 _LAB_42f3c:
 	dc.b	'Bg?<',0
 	dc.b	$04

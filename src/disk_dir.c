@@ -140,10 +140,11 @@ void InitTileLibrary(void)
 }
 
 /*
- * ShutdownHookNop2   [$4fd9a]
- * Empty.
+ * CloseTileLibrary   [$4fd9a]
+ * Empty: the counterpart of InitTileLibrary (just before it), called
+ * first by ShutdownSystem as InitTileLibrary is called last by InitSystem.
  */
-void ShutdownHookNop2(void)
+void CloseTileLibrary(void)
 {
 }
 

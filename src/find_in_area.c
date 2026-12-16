@@ -27,10 +27,10 @@ extern __far char MsgPressReturn[];      /* $38374 */
 extern __far char LabelReturn[];         /* $3838E */
 
 /*
- * EmptyFunction   [$374d8]
- * Nothing calls it.
+ * FindInAreaStub   [$374d8]
+ * An empty function at the start of the module; nothing calls it.
  */
-void EmptyFunction(void)
+void FindInAreaStub(void)
 {
 }
 

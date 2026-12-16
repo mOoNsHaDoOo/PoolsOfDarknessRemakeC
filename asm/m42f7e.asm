@@ -7,14 +7,14 @@
 	xdef	_NoMsgBestowCurse
 	xdef	_MsgIsDestroyed2
 	xdef	_MsgDestroyUnaffected
-	xref	_SpellBestowCurseAlt
+	xref	_SpellBestowCurseMage
 	xref	_SpellRestoration
 	xref	_SpellEnergyDrain
 	xref	_SpellDestruction
 
 	section	text,code
 
-; _SpellBestowCurseAlt [$42f7e-$42f9c] is implemented in C (src/)
+; _SpellBestowCurseMage [$42f7e-$42f9c] is implemented in C (src/)
 _NoMsgBestowCurse:
 	dc.b	$00,$00
 
