@@ -15,7 +15,7 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern struct PaletteColumn IconPaletteColours[4];  /* $70E28 the colour grid */
+extern struct PaletteRow IconPaletteColours[4];  /* $70E28 the colour grid */
 
 extern __far char EditorNameFmt[];      /* $1D554 */
 extern __far char EditorNpcText[];      /* $1D557 */
@@ -31,9 +31,9 @@ extern __far char EditorSlotsLabel[];   /* $1D59F */
 #define HEAD_LAST        13
 #define BODY_LAST        31
 
-/* the colour grid: 4 x 4 squares of 7 units from this corner */
-#define PALETTE_X        0x1f4c
-#define PALETTE_Y        0x1fb0
+/* the colour grid: 4 x 4 squares of 7 units from this corner (row, column) */
+#define PALETTE_TOP      0x1f4c
+#define PALETTE_LEFT     0x1fb0
 #define PALETTE_SQUARE   7
 
 /* redraw the icon after a change */
@@ -138,17 +138,17 @@ void IconEditorUndoClick(void)
  * PickIconColour   [$1d06e]
  * A click in the colour grid sets the chosen colour of the chosen part.
  */
-void PickIconColour(int16_t gadget, int16_t x, int16_t y)
+void PickIconColour(int16_t gadget, int16_t y, int16_t x)
 {
-    int16_t rel_x, rel_y;          /* output of VirtualDistance */
-    int16_t col, row;
+    int16_t rel_y, rel_x;          /* output of VirtualDistance */
+    int16_t row, col;
     int16_t colour;
     uint8_t *part;
 
-    VirtualDistance(PALETTE_X, PALETTE_Y, x, y, &rel_x, &rel_y);
-    col = rel_x / PALETTE_SQUARE;
+    VirtualDistance(PALETTE_TOP, PALETTE_LEFT, y, x, &rel_y, &rel_x);
     row = rel_y / PALETTE_SQUARE;
-    colour = FindByteIndex(IconColourMap, 15, IconPaletteColours[col].colour[row]);
+    col = rel_x / PALETTE_SQUARE;
+    colour = FindByteIndex(IconColourMap, 15, IconPaletteColours[row].colour[col]);
     part = &CurrentPlayer->icon_colour[IconColourSlot];
     if (IconColourNibble != 0)
         *part = (uint8_t)((*part & 0xf0) | colour);
@@ -234,7 +234,7 @@ void DrawIconEditor(void)
 
     DrawPlainFrame();
     SetCurrentPicture(NULL);
-    DrawResourcePicture(PALETTE_X, PALETTE_Y, 1, 0x17);
+    DrawResourcePicture(PALETTE_TOP, PALETTE_LEFT, 1, 0x17);
     PrintAt(1, 1, COLOUR_NORMAL, 0, EditorNameFmt, CurrentPlayer->name);
     if (CurrentPlayer->control & CONTROL_NPC)
         PrintAt((int16_t)strlen(CurrentPlayer->name) + 3, 1, COLOUR_NORMAL, 0, EditorNpcText);
@@ -275,8 +275,8 @@ void DrawIconEditor(void)
 
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++)
-            FillRect(i * PALETTE_SQUARE + PALETTE_X, j * PALETTE_SQUARE + PALETTE_Y,
-                     i * PALETTE_SQUARE + PALETTE_X + PALETTE_SQUARE,
-                     j * PALETTE_SQUARE + PALETTE_Y + PALETTE_SQUARE, IconPaletteColours[i].colour[j]);
+            FillRect(i * PALETTE_SQUARE + PALETTE_TOP, j * PALETTE_SQUARE + PALETTE_LEFT,
+                     i * PALETTE_SQUARE + PALETTE_TOP + PALETTE_SQUARE,
+                     j * PALETTE_SQUARE + PALETTE_LEFT + PALETTE_SQUARE, IconPaletteColours[i].colour[j]);
     }
 }

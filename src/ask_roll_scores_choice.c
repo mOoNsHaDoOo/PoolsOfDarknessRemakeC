@@ -22,14 +22,14 @@ int16_t AskRollScoresChoice(void)
 {
     InvalidateMenuBar();
     BeginGadgets();
-    AddUiGadget(G_BUTTON, BUTTON_X, 0x1f94, RollDoneText, G_SET_FLAG(4),
-                    G_HOTKEY, 'D', G_HEIGHT, 4, G_SET_FLAG(5),
-                G_BUTTON, BUTTON_X, 0x1f44, RerollText, G_SET_FLAG(4),
-                    G_HOTKEY, 'R', G_HEIGHT, 12, G_SET_FLAG(5),
-                G_BUTTON, BUTTON_X, 0x1f78, RollModifyText, G_SET_FLAG(4),
-                    G_HOTKEY, 'M', G_HEIGHT, 6, G_SET_FLAG(5),
-                G_BUTTON, BUTTON_X, 0x1fa8, RollExitText, G_SET_FLAG(4),
-                    G_HOTKEY, 'E', G_HOTKEY2, '#', G_HEIGHT, 4, G_SET_FLAG(5),
+    AddUiGadget(G_BUTTON, BUTTON_ROW, 0x1f94, RollDoneText, G_SET_FLAG(4),
+                    G_HOTKEY, 'D', G_WIDTH, 4, G_SET_FLAG(5),
+                G_BUTTON, BUTTON_ROW, 0x1f44, RerollText, G_SET_FLAG(4),
+                    G_HOTKEY, 'R', G_WIDTH, 12, G_SET_FLAG(5),
+                G_BUTTON, BUTTON_ROW, 0x1f78, RollModifyText, G_SET_FLAG(4),
+                    G_HOTKEY, 'M', G_WIDTH, 6, G_SET_FLAG(5),
+                G_BUTTON, BUTTON_ROW, 0x1fa8, RollExitText, G_SET_FLAG(4),
+                    G_HOTKEY, 'E', G_HOTKEY2, '#', G_WIDTH, 4, G_SET_FLAG(5),
                 0);
     RollScoresChoice = RunGadgets(NULL);
     EndGadgets();

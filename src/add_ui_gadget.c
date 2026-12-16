@@ -82,15 +82,15 @@ void AddUiGadget(int16_t kind, ...)
             }
             g->handler = GadgetClasses[kind - 1];
             if (kind == G_RADIO_GROUP) {
-                g->width = va_arg(ap, int16_t);
+                g->height = va_arg(ap, int16_t);
             } else if (kind == G_KEY_HANDLER) {
                 g->callback = va_arg(ap, GadgetCallback *);
             } else {
-                g->x = va_arg(ap, int16_t);
-                g->y = va_arg(ap, int16_t);
+                g->top = va_arg(ap, int16_t);
+                g->left = va_arg(ap, int16_t);
                 if (kind == G_AREA) {
-                    g->width = va_arg(ap, int16_t);
                     g->height = va_arg(ap, int16_t);
+                    g->width = va_arg(ap, int16_t);
                 } else {
                     g->text = va_arg(ap, char *);
                 }
@@ -116,8 +116,8 @@ void AddUiGadget(int16_t kind, ...)
         case GMSG_VALUE:
             g->value = va_arg(ap, int16_t *);
             break;
-        case GMSG_HEIGHT:
-            g->height = va_arg(ap, int16_t);
+        case GMSG_WIDTH:
+            g->width = va_arg(ap, int16_t);
             break;
         case GMSG_IMAGE:
             g->image = va_arg(ap, int16_t);
@@ -129,14 +129,14 @@ void AddUiGadget(int16_t kind, ...)
             g->text = va_arg(ap, char *);
             break;
         case GMSG_POSITION:
-            g->x = va_arg(ap, int16_t);
-            g->y = va_arg(ap, int16_t);
+            g->top = va_arg(ap, int16_t);
+            g->left = va_arg(ap, int16_t);
             break;
         case GMSG_POINTER:
             g->pointer_image = va_arg(ap, int16_t);
             break;
-        case GMSG_WIDTH:
-            g->width = va_arg(ap, int16_t);
+        case GMSG_HEIGHT:
+            g->height = va_arg(ap, int16_t);
             break;
         }
     }

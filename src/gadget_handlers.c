@@ -4,7 +4,9 @@
  * user interface gadgets of the dialogs: each gadget (GadgetTable, struct
  * Gadget) has a handler that receives messages (GMSG_ in
  * gadget_handlers.h) with up to two word arguments, read as one long by
- * the default handler.  The standard classes:
+ * the default handler.  Positions are (row, column): the gadget's top and
+ * left in virtual coordinates, the mouse (y, x) in pixels.  The standard
+ * classes:
  *   1 push button        GadgetHandler1
  *   2 radio group head   GadgetHandler2 (followed by its buttons)
  *   3 radio button       GadgetHandler3
@@ -214,7 +216,7 @@ void DrawGadgetFrame(Gadget *gadget, int16_t picture)
 {
     int16_t state;
     int16_t colour;
-    int16_t x, y;
+    int16_t y, x;
 
     gadget->flags |= GADF_DRAWN;
     if (gadget->flags & GADF_HIDDEN)
@@ -227,7 +229,7 @@ void DrawGadgetFrame(Gadget *gadget, int16_t picture)
             state++;
     }
     if ((int16_t)gadget->image >= 0)
-        DrawResourcePicture(gadget->x, gadget->y, IMAGE_LIB(gadget),
+        DrawResourcePicture(gadget->top, gadget->left, IMAGE_LIB(gadget),
                             IMAGE_PIC(gadget, picture) + state);
     if (gadget->text == NULL)
         return;
@@ -241,14 +243,14 @@ void DrawGadgetFrame(Gadget *gadget, int16_t picture)
     } else {
         colour = gadget->colour ? gadget->colour : COLOUR_BLACK_ON_WHITE;
     }
-    VirtualOffsetToPixel(gadget->x, gadget->y, 0, VIRTUAL_ORIGIN + LABEL_OFFSET, &x, &y);
+    VirtualOffsetToPixel(gadget->top, gadget->left, 0, VIRTUAL_ORIGIN + LABEL_OFFSET, &y, &x);
     /* the original pushes the arguments of PrintAtColour over those of
      * VirtualOffsetToPixel, still on the stack: a '%' in the label would print them.
      * VirtualOffsetToPixel has turned its first two into the pixel position of the
-     * gadget (x, y - 2 * LABEL_OFFSET); they are passed again so that the
+     * gadget (y, x - 2 * LABEL_OFFSET); they are passed again so that the
      * stack is the same. */
-    PrintAtColour(x, y, colour, gadget->text,
-                  x, y - 2 * LABEL_OFFSET, 0, VIRTUAL_ORIGIN + LABEL_OFFSET, &x, &y);
+    PrintAtColour(y, x, colour, gadget->text,
+                  y, x - 2 * LABEL_OFFSET, 0, VIRTUAL_ORIGIN + LABEL_OFFSET, &y, &x);
 }
 
 /*
@@ -263,7 +265,7 @@ int32_t GadgetDefaultHandler(Gadget *gadget, int16_t message, int32_t arg)
     int16_t arg2 = (int16_t)arg;
     uint8_t old_flags;
     int8_t inside, now, released;
-    int16_t x, y;
+    int16_t y, x;
 
     switch (message) {
     case GMSG_DRAW:
@@ -276,8 +278,8 @@ int32_t GadgetDefaultHandler(Gadget *gadget, int16_t message, int32_t arg)
         gadget->handler(gadget, GMSG_DRAW);
         gadget->handler(gadget, GMSG_TICK);
         do {
-            released = InputMouseRelease(&x, &y);
-            now = (int16_t)gadget->handler(gadget, GMSG_HIT, x, y) != 0;
+            released = InputMouseRelease(&y, &x);
+            now = (int16_t)gadget->handler(gadget, GMSG_HIT, y, x) != 0;
             if (inside != now) {
                 inside = now;
                 gadget->handler(gadget, inside ? GMSG_SET_FLAG + 3 : GMSG_CLEAR_FLAG + 3);
@@ -325,8 +327,8 @@ int32_t GadgetDefaultHandler(Gadget *gadget, int16_t message, int32_t arg)
     case GMSG_VALUE:
         gadget->value = (int16_t *)arg;
         break;
-    case GMSG_HEIGHT:
-        gadget->height = arg1;
+    case GMSG_WIDTH:
+        gadget->width = arg1;
         break;
     case GMSG_IMAGE:
         if (gadget->image != arg1) {
@@ -347,17 +349,17 @@ int32_t GadgetDefaultHandler(Gadget *gadget, int16_t message, int32_t arg)
         }
         break;
     case GMSG_POSITION:
-        if (gadget->x != arg1 || gadget->y != arg2) {
-            gadget->x = arg1;
-            gadget->y = arg2;
+        if (gadget->top != arg1 || gadget->left != arg2) {
+            gadget->top = arg1;
+            gadget->left = arg2;
             gadget->flags &= ~GADF_DRAWN;
         }
         break;
     case GMSG_POINTER:
         gadget->pointer_image = arg1;
         break;
-    case GMSG_WIDTH:
-        gadget->width = arg1;
+    case GMSG_HEIGHT:
+        gadget->height = arg1;
         break;
     case GMSG_CLASS:
         gadget->handler = GadgetClasses[arg1 - 1];
@@ -372,15 +374,17 @@ int32_t GadgetDefaultHandler(Gadget *gadget, int16_t message, int32_t arg)
 /*
  * GadgetHandler1   [$57bc6]
  * Push button.  Gadget.image: >= 0 a picture (library << 10 | number, 0:
- * the default button) with the label centred on it; < -1 a vertical bar
- * of `height' pieces (-image gives library and first picture); -1 only
- * the label.  With GADF_ON it repeats while held (GMSG_TICK every 12
- * ticks).
+ * the default button) with the label centred on it; < -1 a horizontal
+ * bar of `width' pieces (-image gives library and first picture); -1 only
+ * the label.  With GADF_HORIZONTAL (or no picture) the label starts at the
+ * left of the gadget.  With GADF_ON it repeats while held (GMSG_TICK
+ * every 12 ticks).  The colour of the label is kept in `right', as in the
+ * original.
  */
 int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
 {
     int16_t state;
-    int16_t left, top, right, bottom;
+    int16_t top, left, bottom, right;
     int16_t lib, first, piece;             /* the bar */
     int16_t length;
     int32_t result;
@@ -392,59 +396,59 @@ int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
             return 0;
         state = (gadget->flags & (GADF_DISABLED | GADF_PRESSED)) ? 1 : 0;
         if ((int16_t)gadget->image >= 0) {
-            DrawResourcePicture(gadget->x, gadget->y, IMAGE_LIB(gadget),
+            DrawResourcePicture(gadget->top, gadget->left, IMAGE_LIB(gadget),
                                 IMAGE_PIC(gadget, DEFAULT_PICTURE) + state);
         } else if ((int16_t)gadget->image < -1) {
-            /* a vertical bar: top, `height' middle pieces, bottom */
+            /* a horizontal bar: left end, `width' middle pieces, right end */
             first = -gadget->image;
             lib = first >> 10;
             first &= 0x3ff;
             if (state)
                 state = 4;
-            DrawResourcePicture(gadget->x, gadget->y, lib, first + state);
-            for (piece = 0; piece < gadget->height; piece++)
-                DrawResourcePicture(gadget->x, (piece << 2) + gadget->y, lib,
+            DrawResourcePicture(gadget->top, gadget->left, lib, first + state);
+            for (piece = 0; piece < gadget->width; piece++)
+                DrawResourcePicture(gadget->top, (piece << 2) + gadget->left, lib,
                                     first + state + (piece & 1) + 1);
-            DrawResourcePicture(gadget->x, ((piece - 1) << 2) + gadget->y, lib,
+            DrawResourcePicture(gadget->top, ((piece - 1) << 2) + gadget->left, lib,
                                 first + state + 3);
             if (state)
                 state = 1;
         }
         if (gadget->text == NULL)
             return 0;
-        if ((gadget->flags & GADF_VERTICAL) || (int16_t)gadget->image < 0) {
-            top = gadget->y;
+        if ((gadget->flags & GADF_HORIZONTAL) || (int16_t)gadget->image < 0) {
+            left = gadget->left;
         } else {
             /* centre the label on the picture */
-            ImageScreenRect(gadget->x, gadget->y, IMAGE_LIB(gadget),
-                            IMAGE_PIC(gadget, DEFAULT_PICTURE), &left,
-                            &top, &right, &bottom);
-            VirtualDistance(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, left, top, &left, &top);
-            VirtualDistance(left + VIRTUAL_ORIGIN, top + VIRTUAL_ORIGIN, right, bottom,
-                      &right, &bottom);
+            ImageScreenRect(gadget->top, gadget->left, IMAGE_LIB(gadget),
+                            IMAGE_PIC(gadget, DEFAULT_PICTURE), &top,
+                            &left, &bottom, &right);
+            VirtualDistance(VIRTUAL_ORIGIN, VIRTUAL_ORIGIN, top, left, &top, &left);
+            VirtualDistance(top + VIRTUAL_ORIGIN, left + VIRTUAL_ORIGIN, bottom, right,
+                      &bottom, &right);
             length = strlen(gadget->text);
-            VirtualOffsetToPixel(0, top + VIRTUAL_ORIGIN, 0, (bottom >> 1) + VIRTUAL_ORIGIN - length * 2,
-                      &left, &top);
+            VirtualOffsetToPixel(0, left + VIRTUAL_ORIGIN, 0, (right >> 1) + VIRTUAL_ORIGIN - length * 2,
+                      &top, &left);
         }
-        VirtualToPixel(gadget->x, top, &left, &top);
+        VirtualToPixel(gadget->top, left, &top, &left);
         if (gadget->flags & GADF_DISABLED) {
             if (gadget->colour == 0)
-                bottom = COLOUR_GADGET_DISABLED;
-            else if (gadget->width != 0)
-                bottom = gadget->width;
+                right = COLOUR_GADGET_DISABLED;
+            else if (gadget->height != 0)
+                right = gadget->height;
             else if ((gadget->colour & 0xf0) == COLOUR_YELLOW << 4)
-                bottom = COLOUR_PAIR(COLOUR_DARK_CYAN, COLOUR_YELLOW);
+                right = COLOUR_PAIR(COLOUR_DARK_CYAN, COLOUR_YELLOW);
             else
-                bottom = (gadget->colour & 0xf0) | COLOUR_DISABLED;
+                right = (gadget->colour & 0xf0) | COLOUR_DISABLED;
         } else {
-            bottom = gadget->colour ? gadget->colour : COLOUR_BLACK_ON_WHITE;
+            right = gadget->colour ? gadget->colour : COLOUR_BLACK_ON_WHITE;
         }
-        /* pressed: the label moves right (2 pixels on a tall screen) */
+        /* pressed: the label moves down (2 pixels on a tall screen) */
         if (state && ScreenHeight() >= 300)
             state = 2;
-        PrintAtColour(left + state, top, bottom, gadget->text);
+        PrintAtColour(top + state, left, right, gadget->text);
         if ((gadget->flags & GADF_UNDERLINE) && !(gadget->flags & GADF_DISABLED))
-            PrintAtColour(left + state, top, (gadget->colour & 0xf0) | COLOUR_WARNING, StrCharFormat,
+            PrintAtColour(top + state, left, (gadget->colour & 0xf0) | COLOUR_WARNING, StrCharFormat,
                           (int16_t)gadget->text[0]);
         return 0;
 
@@ -452,20 +456,20 @@ int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
         if (gadget->flags & (GADF_DISABLED | GADF_HIDDEN))
             return 0;
         if ((int16_t)gadget->image >= 0) {
-            ImageScreenRect(gadget->x, gadget->y, IMAGE_LIB(gadget),
-                            IMAGE_PIC(gadget, DEFAULT_PICTURE), &left,
-                            &top, &right, &bottom);
+            ImageScreenRect(gadget->top, gadget->left, IMAGE_LIB(gadget),
+                            IMAGE_PIC(gadget, DEFAULT_PICTURE), &top,
+                            &left, &bottom, &right);
         } else if ((int16_t)gadget->image == -1) {
-            VirtualToPixel(gadget->x, gadget->y, &left, &top);
-            VirtualOffsetToPixel(left, top, VIRTUAL_ORIGIN + 4,
+            VirtualToPixel(gadget->top, gadget->left, &top, &left);
+            VirtualOffsetToPixel(top, left, VIRTUAL_ORIGIN + 4,
                       strlen(gadget->text) * 4 + VIRTUAL_ORIGIN,
-                      &right, &bottom);
+                      &bottom, &right);
         } else {
-            VirtualToPixel(gadget->x - 1, gadget->y - 2, &left, &top);
-            VirtualToPixel(gadget->x + 5, (gadget->height << 2) + gadget->y + 2,
-                           &right, &bottom);
+            VirtualToPixel(gadget->top - 1, gadget->left - 2, &top, &left);
+            VirtualToPixel(gadget->top + 5, (gadget->width << 2) + gadget->left + 2,
+                           &bottom, &right);
         }
-        return left <= arg1 && arg1 < right && top <= arg2 && arg2 < bottom;
+        return top <= arg1 && arg1 < bottom && left <= arg2 && arg2 < right;
 
     case GMSG_TRACK:
         if (gadget->flags & GADF_ON)
@@ -496,8 +500,8 @@ int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
 
 /*
  * GadgetHandler2   [$580aa]
- * Head of a group of radio buttons: the `width' gadgets after it are its
- * buttons, `height' is the one selected (1..width, 0 none), also kept in
+ * Head of a group of radio buttons: the `height' gadgets after it are its
+ * buttons, `width' is the one selected (1..height, 0 none), also kept in
  * *value.  Flag messages go to all the buttons.
  */
 void GadgetHandler2(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
@@ -509,10 +513,10 @@ void GadgetHandler2(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
         GadgetHandler2(gadget, GMSG_ACTIVATE, gadget->value ? *gadget->value : 1, 0);
         return;
     case GMSG_ACTIVATE:                 /* select button arg1 */
-        if (arg1 != gadget->height) {
-            if (gadget->height != 0)
-                GadgetHandler3(gadget + gadget->height, GMSG_CLEAR_FLAG + 2, 0, 0);
-            gadget->height = arg1;
+        if (arg1 != gadget->width) {
+            if (gadget->width != 0)
+                GadgetHandler3(gadget + gadget->width, GMSG_CLEAR_FLAG + 2, 0, 0);
+            gadget->width = arg1;
             if (gadget->value)
                 *gadget->value = arg1;
         }
@@ -523,7 +527,7 @@ void GadgetHandler2(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
         return;
     case 0x10: case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16:
     case 0x18: case 0x19: case 0x1a: case 0x1b: case 0x1c: case 0x1d: case 0x1e:
-        for (i = 1; i <= gadget->width; i++)
+        for (i = 1; i <= gadget->height; i++)
             GadgetHandler3(gadget + i, message, 0, 0);
         break;
     }
@@ -537,7 +541,7 @@ void GadgetHandler2(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
  */
 int32_t GadgetHandler3(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
 {
-    int16_t left, top, right, bottom;
+    int16_t top, left, bottom, right;
     int16_t length;
     int16_t number;
     Gadget *head;
@@ -550,20 +554,20 @@ int32_t GadgetHandler3(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
         if (gadget->flags & (GADF_DISABLED | GADF_HIDDEN))
             return 0;
         if (gadget->image != 0) {
-            ImageScreenRect(gadget->x, gadget->y, (int16_t)gadget->image >> 10,
-                            gadget->image & 0x3ff, &left, &top,
-                            &right, &bottom);
-            if (left <= arg1 && arg1 < right && top <= arg2 && arg2 < bottom)
+            ImageScreenRect(gadget->top, gadget->left, (int16_t)gadget->image >> 10,
+                            gadget->image & 0x3ff, &top, &left,
+                            &bottom, &right);
+            if (top <= arg1 && arg1 < bottom && left <= arg2 && arg2 < right)
                 return 1;
         }
         /* the picture and the label */
-        VirtualToPixel(gadget->x, gadget->y, &left, &top);
-        if (arg1 < left || arg2 < top)
+        VirtualToPixel(gadget->top, gadget->left, &top, &left);
+        if (arg1 < top || arg2 < left)
             return 0;
         length = gadget->text ? strlen(gadget->text) : 0;
-        VirtualOffsetToPixel(left, top, VIRTUAL_ORIGIN + 4,
-                  ((length + gadget->width) << 2) + VIRTUAL_ORIGIN + 8, &left, &top);
-        return arg1 < left && arg2 < top;
+        VirtualOffsetToPixel(top, left, VIRTUAL_ORIGIN + 4,
+                  ((length + gadget->height) << 2) + VIRTUAL_ORIGIN + 8, &top, &left);
+        return arg1 < top && arg2 < left;
     case GMSG_ACTIVATE:
         number = 0;
         for (head = gadget; head->handler != GadgetClasses[1]; head--)
@@ -619,15 +623,16 @@ void GadgetHandler4(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
 
 /*
  * GadgetHandler5   [$584a0]
- * An area of width x height cells.  With GADF_VERTICAL the owner decides:
- * the callback receives (-2, x, y) and returns the item there (or 0 for
- * none), (-3, item, highlighted) to show the item under the mouse while
- * it is tracked, (-4, item) when the button is released on it; otherwise
- * (index, x, y) when the area is chosen.
+ * An area of height x width virtual units.  With GADF_HORIZONTAL the owner
+ * decides: the callback receives (-2, y, x) (the mouse, in pixels) and
+ * returns the item there (or 0 for none), (-3, item, highlighted) to show
+ * the item under the mouse while it is tracked, (-4, item) when the
+ * button is released on it; otherwise (index, y, x) when the area is
+ * chosen.
  */
 int16_t GadgetHandler5(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
 {
-    int16_t x, y;
+    int16_t y, x;
     int16_t item, here;
     int8_t inside, now;
 
@@ -635,35 +640,35 @@ int16_t GadgetHandler5(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
     case GMSG_HIT:
         if (gadget->flags & (GADF_DISABLED | GADF_HIDDEN))
             return 0;
-        VirtualDistance(gadget->x, gadget->y, arg1, arg2, &x, &y);
-        if (x >= 0 && x < gadget->width && y >= 0 && y < gadget->height) {
-            if (!(gadget->flags & GADF_VERTICAL) || !gadget->callback
+        VirtualDistance(gadget->top, gadget->left, arg1, arg2, &y, &x);
+        if (y >= 0 && y < gadget->height && x >= 0 && x < gadget->width) {
+            if (!(gadget->flags & GADF_HORIZONTAL) || !gadget->callback
                 || (int16_t)gadget->callback(-2, arg1, arg2) != 0)
                 return 1;
         }
         return 0;
     case GMSG_TRACK:
-        if (!(gadget->flags & GADF_VERTICAL))
+        if (!(gadget->flags & GADF_HORIZONTAL))
             return 1;
         inside = 0;
-        x = arg1;
-        y = arg2;
+        y = arg1;
+        x = arg2;
         item = -1;
         do {
             if (gadget->callback) {
-                here = (int16_t)gadget->callback(-2, x, y);
+                here = (int16_t)gadget->callback(-2, y, x);
                 if (item < 0)
                     item = here;
                 now = here == item;
             } else {
-                now = GadgetHandler5(gadget, GMSG_HIT, x, y) != 0;
+                now = GadgetHandler5(gadget, GMSG_HIT, y, x) != 0;
             }
             if (inside != now) {
                 if (gadget->callback)
                     gadget->callback(-3, item, (int16_t)inside);
                 inside = now;
             }
-        } while (!InputMouseRelease(&x, &y));
+        } while (!InputMouseRelease(&y, &x));
         if (inside && gadget->callback)
             gadget->callback(-4, item);
         return inside;
@@ -677,7 +682,7 @@ int16_t GadgetHandler5(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
 
 /*
  * GadgetHandler6   [$58642]
- * Label: its text in its colour (`width' is passed to the format).
+ * Label: its text in its colour (`height' is passed to the format).
  */
 int32_t GadgetHandler6(Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2)
 {
@@ -685,8 +690,8 @@ int32_t GadgetHandler6(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
         gadget->flags |= GADF_DRAWN;
         if (gadget->flags & GADF_HIDDEN)
             return 0;
-        PrintAtColour(gadget->x, gadget->y, gadget->colour ? gadget->colour : COLOUR_BLACK_ON_WHITE,
-                      gadget->text, gadget->width);
+        PrintAtColour(gadget->top, gadget->left, gadget->colour ? gadget->colour : COLOUR_BLACK_ON_WHITE,
+                      gadget->text, gadget->height);
         return 0;
     }
     return GadgetDefaultHandler(gadget, message, ARG(arg1, arg2));

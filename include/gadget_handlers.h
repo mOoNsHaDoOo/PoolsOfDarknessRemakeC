@@ -14,8 +14,8 @@ struct Sample {
 /* messages sent to the handler of a gadget: handler(gadget, message, ...) */
 #define GMSG_INIT          0    /* the dialog starts */
 #define GMSG_DRAW          1    /* draw it */
-#define GMSG_HIT           2    /* (x, y) inside it? */
-#define GMSG_TRACK         3    /* clicked at (x, y): follow the mouse until released */
+#define GMSG_HIT           2    /* (y, x) inside it? (pixels, row first) */
+#define GMSG_TRACK         3    /* clicked at (y, x): follow the mouse until released */
 #define GMSG_ACTIVATE      4    /* chosen: tell the owner (callback) */
 #define GMSG_HOTKEY        5    /* (key) is its hotkey? */
 #define GMSG_END           6    /* the dialog ends */
@@ -28,13 +28,13 @@ struct Sample {
 #define GMSG_HOTKEY2    0x21
 #define GMSG_CALLBACK   0x22    /* (function) */
 #define GMSG_VALUE      0x23    /* (pointer) */
-#define GMSG_HEIGHT     0x24
+#define GMSG_WIDTH      0x24    /* Gadget.width */
 #define GMSG_IMAGE      0x25
 #define GMSG_COLOUR     0x26
 #define GMSG_TEXT       0x27    /* (string) */
-#define GMSG_POSITION   0x28    /* (x, y) */
+#define GMSG_POSITION   0x28    /* (top, left): virtual coordinates, row first */
 #define GMSG_POINTER    0x29    /* mouse pointer image */
-#define GMSG_WIDTH      0x2A
+#define GMSG_HEIGHT     0x2A    /* Gadget.height */
 #define GMSG_CLASS      0x2B    /* (class number): handler of a standard class */
 #define GMSG_HANDLER    0x2C    /* (function) */
 
@@ -45,7 +45,8 @@ struct Sample {
 #define GADF_PRESSED    0x08    /* drawn pressed while the mouse tracks it */
 #define GADF_EXIT       0x10    /* activating it ends the dialog */
 #define GADF_UNDERLINE  0x20    /* first letter of the label in the hotkey colour */
-#define GADF_VERTICAL   0x40    /* vertical slider; label/hit test by the owner */
+#define GADF_HORIZONTAL 0x40    /* slider: horizontal (along the row); button: label
+                                   not centred; area: the owner tests the hits */
 #define GADF_DRAWN      0x80    /* up to date on screen (cleared: redraw) */
 
 /* index of a gadget in GadgetTable, the argument of the owner callbacks */

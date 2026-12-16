@@ -30,7 +30,7 @@ int8_t InFrontArc(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, in
 void FindInArea(int16_t x, int16_t y, int16_t range, int16_t facing, int16_t shape);
 int32_t MenuAddEntry(int16_t entry, uint8_t *count);
 void MenuInitEntries(int16_t last);
-int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mouse_y);
+int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_y, int16_t mouse_x);
 extern __far char FmtButtonKey[];      /* $3815C: data ("%c"), listed as a function */
 void InstallButtonClass(void);
 int8_t PartyListReclicked(void);

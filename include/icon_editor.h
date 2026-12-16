@@ -15,8 +15,8 @@
 #define ICON_EDITED      0x0f   /* the icon being edited (LoadCharacterIcon) */
 
 /* IconPaletteColours (DATA $70E28): the 4 x 4 colour grid of the editor,
- * by column */
-struct PaletteColumn {
+ * by row (IconPaletteColours[row].colour[column]) */
+struct PaletteRow {
     uint16_t colour[4];
 };
 
@@ -27,7 +27,7 @@ void SetIconSize(int16_t gadget, int16_t size);
 void IconEditorDoneClick(void);
 void IconEditorExitClick(void);
 void IconEditorUndoClick(void);
-void PickIconColour(int16_t gadget, int16_t x, int16_t y);
+void PickIconColour(int16_t gadget, int16_t y, int16_t x);
 void StepIconHead(int16_t gadget, int16_t step);
 void StepIconBody(int16_t gadget, int16_t step);
 void IconHeadPickClick(void);

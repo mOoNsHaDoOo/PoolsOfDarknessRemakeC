@@ -71,7 +71,7 @@ int8_t InputString(char *prompt, char *buffer, int16_t max_len, int16_t x_offset
     int16_t length;            /* characters typed (-1: preset shown) */
     uint8_t ink, paper, cursor_colour;
     int16_t char_width, text_x, key;
-    int16_t bottom, right, mouse_x;
+    int16_t bottom, right, mouse_y;
     int32_t now;
     int8_t editing;
     int8_t accepted;
@@ -111,8 +111,8 @@ int8_t InputString(char *prompt, char *buffer, int16_t max_len, int16_t x_offset
             FillRect(WIN_Y, length * char_width + text_x, bottom,
                      length * char_width + text_x + char_width, (int8_t)cursor_colour);
         }
-        /* a click only beeps (the original reuses 'right' for it) */
-        if (GetMouseClick(MOUSE_ANY, &mouse_x, &right) != 0)
+        /* a click only beeps (the original reuses 'right' for its column) */
+        if (GetMouseClick(MOUSE_ANY, &mouse_y, &right) != 0)
             Beep();
         if (!KeyPressed())
             continue;

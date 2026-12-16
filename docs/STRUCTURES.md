@@ -703,11 +703,11 @@ User interface gadget (GadgetTable, $20 bytes each): the handler of its class re
 | `$04` | `GadgetCallback *` | `callback` | callback of the owner (function) |
 | `$08` | `WORD *` | `value` | pointer to the value it edits |
 | `$0C` | `char *` | `text` | pointer to the label text (message $27 sets it and marks the gadget to redraw) |
-| `$10` | `WORD` | `x` | left (virtual coordinates) |
-| `$12` | `WORD` | `y` | top |
+| `$10` | `WORD` | `top` | row of the top left corner, virtual coordinates (rows first, as in all the gadget code) |
+| `$12` | `WORD` | `left` | column of the top left corner, virtual coordinates |
 | `$14` | `WORD` | `pointer_image` | mouse pointer shown over the gadget (0: default; UpdateGadgetPointer, WaitGadgetEvent) |
-| `$16` | `WORD` | `width` | width |
-| `$18` | `WORD` | `height` | height |
+| `$16` | `WORD` | `height` | area: rows covered (virtual units); radio group: number of buttons; radio button / check box: cells added to the label in the hit test (horizontal); slider: length of the bar; button: label colour when disabled; label: argument of the format |
+| `$18` | `WORD` | `width` | area: columns covered (virtual units); button drawn as a bar: middle pieces (cells); radio group: button selected; slider: number of values |
 | `$1A` | `UWORD` | `image` | image / text attribute |
 | `$1C` | `UBYTE` | `flags` | $80 to be redrawn, $40 vertical, bits 0..3 state |
 | `$1D` | `UBYTE` | `hotkey` | hotkey of the gadget (HotkeyMatches) |

@@ -11,7 +11,7 @@
 #include "pod_amiga.h"
 #include "pod_keys.h"
 
-/* the mouse state (LeftClickTaken, LeftDownX, ...) is declared in
+/* the mouse state (LeftClickTaken, LeftDownY, ...) is declared in
  * pod_vars.h and kept by MouseButtonEvent (see slider.c) */
 
 /* the pointer */
@@ -124,38 +124,38 @@ void ClearMouseClicks(void)
  * none.  The release of that click is made available to GetMouseRelease
  * now, or by the input handler when it comes.
  */
-int16_t GetMouseClick(int16_t buttons, int16_t *x, int16_t *y)
+int16_t GetMouseClick(int16_t buttons, int16_t *y, int16_t *x)
 {
     InputPollNop();
     if ((buttons & MOUSE_LEFT) && !LeftClickTaken) {
         if (LeftButtonUp) {
-            LeftReleaseX = LeftUpX;
             LeftReleaseY = LeftUpY;
+            LeftReleaseX = LeftUpX;
             LeftReleaseTaken = 0;
         } else {
             LeftReleaseTaken = 1;
         }
-        *x = LeftDownX;
         *y = LeftDownY;
+        *x = LeftDownX;
         LeftClickTaken = 1;
         LastClickRight = 0;
         return 1;
     }
     if ((buttons & MOUSE_RIGHT) && !RightClickTaken) {
         if (RightButtonUp) {
-            RightReleaseX = RightUpX;
             RightReleaseY = RightUpY;
+            RightReleaseX = RightUpX;
             RightReleaseTaken = 0;
         } else {
             RightReleaseTaken = 1;
         }
-        *x = RightDownX;
         *y = RightDownY;
+        *x = RightDownX;
         RightClickTaken = 1;
         LastClickRight = 1;
         return 2;
     }
-    GetMousePos(x, y);
+    GetMousePos(y, x);
     return 0;
 }
 
@@ -164,34 +164,35 @@ int16_t GetMouseClick(int16_t buttons, int16_t *x, int16_t *y)
  * Has the button of the last click been released?  Then where (and 1),
  * else the pointer position (and 0).
  */
-int8_t GetMouseRelease(int16_t *x, int16_t *y)
+int8_t GetMouseRelease(int16_t *y, int16_t *x)
 {
     InputPollNop();
     if (!LastClickRight && !LeftReleaseTaken) {
-        *x = LeftReleaseX;
         *y = LeftReleaseY;
+        *x = LeftReleaseX;
         LeftReleaseTaken = 1;
         return 1;
     }
     if (LastClickRight && !RightReleaseTaken) {
-        *x = RightReleaseX;
         *y = RightReleaseY;
+        *x = RightReleaseX;
         RightReleaseTaken = 1;
         return 1;
     }
-    GetMousePos(x, y);
+    GetMousePos(y, x);
     return 0;
 }
 
 /*
  * GetMousePos   [$59d74]
- * The pointer position, as last recorded by the input handler.
+ * The pointer position (y, x: pixel row and column), as last recorded by
+ * the input handler.
  */
-void GetMousePos(int16_t *x, int16_t *y)
+void GetMousePos(int16_t *y, int16_t *x)
 {
     InputPollNop();
-    *y = MouseY;
     *x = MouseX;
+    *y = MouseY;
 }
 
 /*

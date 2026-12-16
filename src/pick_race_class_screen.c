@@ -53,7 +53,7 @@ extern __far char CreationExitText[];         /* $1FC95 */
 
 
 /* one radio button with the text colour of the editor */
-#define RADIO(x, y, label)  G_RADIO, (x), (y), (label), G_COLOUR, EditorTextColour
+#define RADIO(y, x, label)  G_RADIO, (y), (x), (label), G_COLOUR, EditorTextColour
 
 /*
  * PickRaceClassScreen   [$1f6ca]
@@ -122,10 +122,10 @@ int8_t PickRaceClassScreen(void)
                 RADIO(0x1f80, LEFT_COLUMN, MoralNeutralText),
                 RADIO(0x1f84, LEFT_COLUMN, EvilText),
                 0);
-    AddUiGadget(G_BUTTON, BUTTON_X, 0x1f44, CreationDoneText, G_SET_FLAG(4),
-                    G_HOTKEY, 'D', G_HEIGHT, 4, G_CALLBACK, InitNewCharacterClass, G_SET_FLAG(5),
-                G_BUTTON, BUTTON_X, 0x1f58, CreationExitText, G_SET_FLAG(4),
-                    G_HOTKEY, 'E', G_HOTKEY2, '#', G_HEIGHT, 4,
+    AddUiGadget(G_BUTTON, BUTTON_ROW, 0x1f44, CreationDoneText, G_SET_FLAG(4),
+                    G_HOTKEY, 'D', G_WIDTH, 4, G_CALLBACK, InitNewCharacterClass, G_SET_FLAG(5),
+                G_BUTTON, BUTTON_ROW, 0x1f58, CreationExitText, G_SET_FLAG(4),
+                    G_HOTKEY, 'E', G_HOTKEY2, '#', G_WIDTH, 4,
                     G_CALLBACK, IconEditorCancel, G_SET_FLAG(5),
                 0);
     DrawGadgets(1);

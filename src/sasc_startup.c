@@ -7,7 +7,7 @@
  *
  * Virtual coordinates: a value up to 6000 is already a pixel position; a
  * value above it counts from 8000 in units of two pixels (8000 is the
- * origin, 8001 is pixel 2, ...).
+ * origin, 8001 is pixel 2, ...).  Positions are (y, x): the row first.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  * CursorOff2Tail (not code), CallSavingA4, ReturnRestoringA4 and CStartup

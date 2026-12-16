@@ -45,13 +45,13 @@ void CancelIconBodyPick(void)
  * of cell n is the n-th after the old one); a second click on the same
  * cell, near the first and quick enough, accepts it.
  */
-void BodyGridClick(int16_t gadget, int16_t x, int16_t y)
+void BodyGridClick(int16_t gadget, int16_t y, int16_t x)
 {
     int16_t grid_row, grid_col;    /* output of VirtualDistance */
     int16_t cell;
 
     DrawOnFrontScreen(1);
-    VirtualDistance(G_CENTRE, G_CENTRE, x, y, &grid_row, &grid_col);
+    VirtualDistance(G_INSET, G_INSET, y, x, &grid_row, &grid_col);
     BodyGridRow = grid_row / CELL_SIZE;
     BodyGridCol = grid_col / CELL_SIZE;
     cell = BodyGridRow * GRID_LINE + BodyGridCol;
@@ -63,11 +63,11 @@ void BodyGridClick(int16_t gadget, int16_t x, int16_t y)
         CurrentPlayer->icon_body = (uint8_t)((int16_t)(SavedIconBody + cell) % BODY_COUNT);
         LoadCharacterIcon(1);
         DrawCombatIcon(BodyGridCol, BodyGridRow, 0, 0, ICON_EDITED);
-    } else if (Abs(x - IconGridClickX) < 5 && Abs(y - IconGridClickY) < 5 && IsDoubleClick()) {
+    } else if (Abs(y - IconGridClickY) < 5 && Abs(x - IconGridClickX) < 5 && IsDoubleClick()) {
         GadgetMessage(gadget, GMSG_SET_FLAG + 4);
     }
-    IconGridClickX = x;
     IconGridClickY = y;
+    IconGridClickX = x;
     BodyGridLastCell = cell;
     UpdateScreen();
 }
@@ -110,21 +110,21 @@ void ChooseIconBody(void)
     DrawBodyChoices();
     BodyGridRow = 0;
     BodyGridCol = 0;
-    IconGridClickX = 0;
     IconGridClickY = 0;
+    IconGridClickX = 0;
     IconGridCleared = 0;
     BodyGridLastCell = 0;
     InvalidateMenuBar();
     BeginGadgets();
-    AddUiGadget(G_AREA, G_CENTRE, G_CENTRE, 0x30, 0x54,
+    AddUiGadget(G_AREA, G_INSET, G_INSET, 0x30, 0x54,
                     G_CALLBACK, BodyGridClick,
-                G_AREA, 0x1f74, G_CENTRE, 0x0c, 0x30,
+                G_AREA, 0x1f74, G_INSET, 0x0c, 0x30,
                     G_CALLBACK, BodyGridClick,
-                G_BUTTON, BUTTON_X, G_CENTRE, BodyDoneText,
-                    G_SET_FLAG(4), G_HOTKEY, 'D', G_HEIGHT, 4,
+                G_BUTTON, BUTTON_ROW, G_INSET, BodyDoneText,
+                    G_SET_FLAG(4), G_HOTKEY, 'D', G_WIDTH, 4,
                     G_CALLBACK, IconBodyDoneClick, G_SET_FLAG(5),
-                G_BUTTON, BUTTON_X, 0x1f58, BodyExitText,
-                    G_SET_FLAG(4), G_HOTKEY, 'E', G_HOTKEY2, '#', G_HEIGHT, 4,
+                G_BUTTON, BUTTON_ROW, 0x1f58, BodyExitText,
+                    G_SET_FLAG(4), G_HOTKEY, 'E', G_HOTKEY2, '#', G_WIDTH, 4,
                     G_CALLBACK, CancelIconBodyPick, G_SET_FLAG(5),
                 0);
     DrawGadgets(1);

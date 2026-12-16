@@ -34,7 +34,7 @@ static void ShowGadgetPointer(Gadget *g, int16_t found)
 }
 
 /* In WaitGadgetEvent and UpdateGadgetPointer the message and the
- * addresses of x, y are kept in register variables: the handlers are
+ * addresses of y, x are kept in register variables: the handlers are
  * called with D0, D1 and A1 as the original leaves them (D0: the result
  * of the previous call), which tools/difftest.py compares when a handler
  * pointer is not a function of the game. */
@@ -46,8 +46,8 @@ static void ShowGadgetPointer(Gadget *g, int16_t found)
  */
 int16_t WaitGadgetEvent(void)
 {
-    int16_t x, y;
-    register int16_t *px = &x, *py = &y;
+    int16_t y, x;
+    register int16_t *py = &y, *px = &x;
     register int16_t message, arg;
     register int16_t i;
     int16_t clicked, key;
@@ -55,18 +55,18 @@ int16_t WaitGadgetEvent(void)
 
     SelectDrawBuffer(1);
     DrawGadgets(0);
-    clicked = InputMouseClick(MOUSE_ANY, px, py);
+    clicked = InputMouseClick(MOUSE_ANY, py, px);
     message = GMSG_HIT;
     for (i = 0, g = GadgetTable; i < GadgetCount; i++, g++) {
-        if ((int16_t)g->handler(g, message, x, y))
+        if ((int16_t)g->handler(g, message, y, x))
             break;
     }
     if (clicked) {
         if (i < GadgetCount) {
             message = GMSG_TRACK;
-            if ((int16_t)g->handler(g, message, x, y)) {
+            if ((int16_t)g->handler(g, message, y, x)) {
                 message = GMSG_ACTIVATE;
-                g->handler(g, message, x, y);
+                g->handler(g, message, y, x);
                 if (g->flags & GADF_EXIT)
                     return i;
                 g->flags &= ~GADF_DRAWN;
@@ -110,15 +110,15 @@ int16_t WaitGadgetEvent(void)
  */
 int16_t UpdateGadgetPointer(void)
 {
-    int16_t x, y;
-    register int16_t *px = &x, *py = &y;
+    int16_t y, x;
+    register int16_t *py = &y, *px = &x;
     register int16_t message = GMSG_HIT;
     register int16_t i;
     Gadget *g;
 
-    InputMousePos(px, py);
+    InputMousePos(py, px);
     for (i = 0, g = GadgetTable; i < GadgetCount; i++, g++) {
-        if ((int16_t)g->handler(g, message, x, y))
+        if ((int16_t)g->handler(g, message, y, x))
             break;
     }
     if (i < GadgetCount) {

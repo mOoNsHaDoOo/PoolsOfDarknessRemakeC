@@ -79,20 +79,20 @@
 	xdef	_RightClickTaken
 	xdef	_LeftClickTaken
 	xdef	_LastClickRight
-	xdef	_RightReleaseX
 	xdef	_RightReleaseY
-	xdef	_RightUpX
+	xdef	_RightReleaseX
 	xdef	_RightUpY
-	xdef	_LeftReleaseX
+	xdef	_RightUpX
 	xdef	_LeftReleaseY
-	xdef	_LeftUpX
+	xdef	_LeftReleaseX
 	xdef	_LeftUpY
-	xdef	_RightDownX
+	xdef	_LeftUpX
 	xdef	_RightDownY
-	xdef	_LeftDownX
+	xdef	_RightDownX
 	xdef	_LeftDownY
-	xdef	_MouseY
+	xdef	_LeftDownX
 	xdef	_MouseX
+	xdef	_MouseY
 	xdef	_LoopCounter
 	xdef	_PartyList
 	xdef	_CurrentPlayer
@@ -291,33 +291,33 @@ _LeftClickTaken:
 	ds.b	1
 _LastClickRight:
 	ds.b	1
-_RightReleaseX:
-	ds.b	2
 _RightReleaseY:
 	ds.b	2
-_RightUpX:
+_RightReleaseX:
 	ds.b	2
 _RightUpY:
 	ds.b	2
-_LeftReleaseX:
+_RightUpX:
 	ds.b	2
 _LeftReleaseY:
 	ds.b	2
-_LeftUpX:
+_LeftReleaseX:
 	ds.b	2
 _LeftUpY:
 	ds.b	2
-_RightDownX:
+_LeftUpX:
 	ds.b	2
 _RightDownY:
 	ds.b	2
-_LeftDownX:
+_RightDownX:
 	ds.b	2
 _LeftDownY:
 	ds.b	2
-_MouseY:
+_LeftDownX:
 	ds.b	2
 _MouseX:
+	ds.b	2
+_MouseY:
 	ds.b	2
 _LoopCounter:
 	ds.b	2

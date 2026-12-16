@@ -67,7 +67,7 @@ void TranslatePictureColours(uint8_t *table, int16_t frame, struct PictureSlot *
 void CopyGlibEntry(struct PictureSlot *src, int16_t frame, int16_t by_id, struct PictureSlot *dst,
                    int16_t dst_frame);
 void ClearPictureSlots(void);
-void FillHalfCellRect(int16_t row, int16_t column, int16_t height, int16_t width, int16_t colour);
+void FillHalfCellRect(int16_t column, int16_t row, int16_t width, int16_t height, int16_t colour);
 void SaveScreenArea(int16_t y, int16_t x, int16_t height, int16_t width);
 void RestoreScreenArea(int16_t y, int16_t x, int16_t height, int16_t width);
 void BackdropHookNop(void);

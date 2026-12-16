@@ -74,18 +74,18 @@ int8_t IconEditorMain(void)
                 G_RADIO, 0x1f8c, 0x1f82, SizeTallText, G_COLOUR, EditorTextColour,
                 0);
     /* the picker pages */
-    AddUiGadget(G_BUTTON, BUTTON_X, 0x1f44, BodyPickText, G_HOTKEY, 'B', G_HEIGHT, 9,
+    AddUiGadget(G_BUTTON, BUTTON_ROW, 0x1f44, BodyPickText, G_HOTKEY, 'B', G_WIDTH, 9,
                     G_CALLBACK, IconBodyPickClick, G_SET_FLAG(5), G_SET_FLAG(4),
-                G_BUTTON, BUTTON_X, 0x1f6c, HeadPickText, G_HOTKEY, 'H', G_HEIGHT, 9,
+                G_BUTTON, BUTTON_ROW, 0x1f6c, HeadPickText, G_HOTKEY, 'H', G_WIDTH, 9,
                     G_CALLBACK, IconHeadPickClick, G_SET_FLAG(5), G_SET_FLAG(4),
                 0);
     /* undo, done, exit */
-    AddUiGadget(G_BUTTON, BUTTON_X, 0x1f94, UndoText, G_HOTKEY, 'U', G_HEIGHT, 4,
+    AddUiGadget(G_BUTTON, BUTTON_ROW, 0x1f94, UndoText, G_HOTKEY, 'U', G_WIDTH, 4,
                     G_CALLBACK, IconEditorUndoClick, G_SET_FLAG(5),
-                G_BUTTON, BUTTON_X, 0x1fa8, EditorDoneText, G_SET_FLAG(4),
-                    G_HOTKEY, 'D', G_HEIGHT, 4, G_CALLBACK, IconEditorDoneClick, G_SET_FLAG(5),
-                G_BUTTON, BUTTON_X, 0x1fbc, EditorExitText, G_SET_FLAG(4),
-                    G_HOTKEY, 'E', G_HOTKEY2, '#', G_HEIGHT, 4,
+                G_BUTTON, BUTTON_ROW, 0x1fa8, EditorDoneText, G_SET_FLAG(4),
+                    G_HOTKEY, 'D', G_WIDTH, 4, G_CALLBACK, IconEditorDoneClick, G_SET_FLAG(5),
+                G_BUTTON, BUTTON_ROW, 0x1fbc, EditorExitText, G_SET_FLAG(4),
+                    G_HOTKEY, 'E', G_HOTKEY2, '#', G_WIDTH, 4,
                     G_CALLBACK, IconEditorExitClick, G_SET_FLAG(5),
                 0);
     /* the colour grid and the 12 colour radio buttons (two per part) */
@@ -106,11 +106,11 @@ int8_t IconEditorMain(void)
                 G_RADIO, 0x1f90, PART_LABEL_X, PartWeaponText, G_COLOUR, EditorTextColour,
                 0);
     /* the body (0..31) and head (0..13) sliders */
-    AddUiGadget(G_CUSTOM, SliderHandler, G_POSITION, 0x1f7e, 0x1f50, G_WIDTH, 0x10,
-                    G_HEIGHT, 0x20, G_VALUE, &EditIconBody, G_IMAGE, SLIDER_IMAGE,
+    AddUiGadget(G_CUSTOM, SliderHandler, G_POSITION, 0x1f7e, 0x1f50, G_HEIGHT, 0x10,
+                    G_WIDTH, 0x20, G_VALUE, &EditIconBody, G_IMAGE, SLIDER_IMAGE,
                     G_CALLBACK, StepIconBody,
-                G_CUSTOM, SliderHandler, G_POSITION, 0x1f7e, 0x1f70, G_WIDTH, 0x10,
-                    G_HEIGHT, 0x0e, G_VALUE, &EditIconHead, G_IMAGE, SLIDER_IMAGE,
+                G_CUSTOM, SliderHandler, G_POSITION, 0x1f7e, 0x1f70, G_HEIGHT, 0x10,
+                    G_WIDTH, 0x0e, G_VALUE, &EditIconHead, G_IMAGE, SLIDER_IMAGE,
                     G_CALLBACK, StepIconHead,
                 0);
     DrawGadgets(1);

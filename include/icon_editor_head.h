@@ -12,7 +12,7 @@ int8_t IsModifyingNewCharacter(void);
 void DrawIconPreview(int16_t col, int16_t row);
 void IconHeadDoneClick(void);
 void CancelIconHeadPick(void);
-void HeadGridClick(int16_t gadget, int16_t x, int16_t y);
+void HeadGridClick(int16_t gadget, int16_t y, int16_t x);
 void DrawHeadChoices(void);
 void ChooseIconHead(void);
 

@@ -16,17 +16,18 @@
 #define TICKS_PER_UNIT   7        /* WaitTicks / WaitInputOrTicks units */
 #define KEY_ERROR_QUIT   'q'      /* in the error box: quit the game */
 
-/* the error box: a line at the top of the screen (virtual coordinates) */
-#define ERROR_X0         0x1fa0
-#define ERROR_Y0         0x1f40
-#define ERROR_X1         0x1fa4
-#define ERROR_Y1         0x1fe0
+/* the error box: the last text line of the screen, pixels 192-199, the
+ * whole width (virtual coordinates) */
+#define ERROR_TOP        0x1fa0
+#define ERROR_LEFT       0x1f40
+#define ERROR_BOTTOM     0x1fa4
+#define ERROR_RIGHT      0x1fe0
 
 /* the text cursor of the pixel print */
 extern int16_t  PrintColour;               /* $75034 ink | paper << 4, flags in the high byte */
 extern uint8_t PrintFlags;                 /* $75032 high byte of PrintColour */
-extern int16_t  PrintX;                    /* $75036 */
-extern int16_t  PrintY;                    /* $75038 */
+extern int16_t  PrintX;                    /* $75036 pixel column */
+extern int16_t  PrintY;                    /* $75038 pixel row */
 
 extern __far char PrintFmtCommands[];   /* $4E588 the format commands: row, column, colour */
 extern __far char FmtNested2[];          /* $4E5B4 "%r": a format and its arguments */
@@ -257,30 +258,33 @@ void SetTextColour(int16_t colour)
 
 /*
  * SetTextPos   [$4e4e0]
- * Moves the pixel print to a position in virtual coordinates.
+ * Moves the pixel print to a position in virtual coordinates (y, x: the
+ * row first).
  */
-void SetTextPos(int16_t x, int16_t y)
+void SetTextPos(int16_t y, int16_t x)
 {
-    VirtualToPixel(x, y, &PrintY, &PrintX);
+    VirtualToPixel(y, x, &PrintY, &PrintX);
 }
 
 /*
  * PrintFmtSetRow   [$4e4fa]
- * Format command of PrintFormatted: sets only the row (the other result
- * is written over the first argument).
+ * Format command of PrintFormatted: sets only the row, given by the number
+ * of the command (the second argument, see FormatCore); the first, the
+ * argument word, is only scratch for the column VirtualToPixel returns.
  */
-void PrintFmtSetRow(int16_t row, int16_t column)
+void PrintFmtSetRow(int16_t scratch, int16_t row)
 {
-    VirtualToPixel(column, row, &PrintY, &row);
+    VirtualToPixel(row, scratch, &PrintY, &scratch);
 }
 
 /*
  * PrintFmtSetColumn   [$4e514]
- * Format command of PrintFormatted: sets only the column.
+ * Format command of PrintFormatted: sets only the column, given by the
+ * number of the command (the second argument); the first is scratch.
  */
-void PrintFmtSetColumn(int16_t column, int16_t row)
+void PrintFmtSetColumn(int16_t scratch, int16_t column)
 {
-    VirtualToPixel(column, row, &column, &PrintX);
+    VirtualToPixel(scratch, column, &scratch, &PrintX);
 }
 
 /*
@@ -318,21 +322,22 @@ void PrintFormatted(char *format, ...)
 
 /*
  * PrintAtColour   [$4e58c]
- * Formatted print in a colour at a position (virtual coordinates).
+ * Formatted print in a colour at a position (virtual coordinates, the row
+ * y first).
  */
-void PrintAtColour(int16_t x, int16_t y, int16_t colour, char *format, ...)
+void PrintAtColour(int16_t y, int16_t x, int16_t colour, char *format, ...)
 {
     va_list args;
 
     va_start(args, format);
     SetTextColour(colour);
-    SetTextPos(x, y);
+    SetTextPos(y, x);
     PrintFormatted(FmtNested2, format, args);
 }
 
 /*
  * ShowError   [$4e5b8]
- * Shows an error message on a line at the top of the screen and waits for
+ * Shows an error message on the last line of the screen and waits for
  * input; the key q (lower case only) quits the game.
  */
 void ShowError(char *format, ...)
@@ -344,9 +349,9 @@ void ShowError(char *format, ...)
 
     hidden = DrawingHidden();
     SelectDrawBuffer(1);
-    FillRect(ERROR_X0, ERROR_Y0, ERROR_X1, ERROR_Y1, COLOUR_WHITE);
+    FillRect(ERROR_TOP, ERROR_LEFT, ERROR_BOTTOM, ERROR_RIGHT, COLOUR_WHITE);
     SetTextColour(COLOUR_BLACK_ON_WHITE);
-    SetTextPos(ERROR_X0, ERROR_Y0);
+    SetTextPos(ERROR_TOP, ERROR_LEFT);
     PrintFormatted(FmtError, format, args);
     ErrorBuzz();
     FlushInput();
@@ -358,6 +363,6 @@ void ShowError(char *format, ...)
     }
     FlushInput();
     SetTextColour(COLOUR_WHITE);
-    FillRect(ERROR_X0, ERROR_Y0, ERROR_X1, ERROR_Y1, 0);
+    FillRect(ERROR_TOP, ERROR_LEFT, ERROR_BOTTOM, ERROR_RIGHT, 0);
     SelectDrawBuffer(hidden);
 }

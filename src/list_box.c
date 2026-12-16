@@ -430,19 +430,19 @@ void ListBoxPageScroll(int16_t gadget)
  * A click selects the entry under the mouse; a second click on the
  * selected entry chooses it; dragging moves the selection.
  */
-void ListBoxClick(int16_t gadget, int16_t x, int16_t y)
+void ListBoxClick(int16_t gadget, int16_t y, int16_t x)
 {
     struct ListBox *box = CurrentListBox;
     int16_t row, column;
 
-    VirtualDistance(box->top + VIRTUAL_ORIGIN, box->left + VIRTUAL_ORIGIN, x, y, &row, &column);
+    VirtualDistance(box->top + VIRTUAL_ORIGIN, box->left + VIRTUAL_ORIGIN, y, x, &row, &column);
     if (ListBoxSelect((row >> 2) + box->first, 1, box) == 1 && box->activate != NULL) {
         if ((int8_t)box->activate())        /* the original tests the low byte */
             GadgetMessage(gadget, GMSG_SET_FLAG + 4);
         return;
     }
-    while (!GetMouseRelease(&x, &y)) {
-        VirtualDistance(box->top + VIRTUAL_ORIGIN, box->left + VIRTUAL_ORIGIN, x, y, &row, &column);
+    while (!GetMouseRelease(&y, &x)) {
+        VirtualDistance(box->top + VIRTUAL_ORIGIN, box->left + VIRTUAL_ORIGIN, y, x, &row, &column);
         ListBoxSelect((row >> 2) + box->first, 0, box);
     }
 }
@@ -558,16 +558,16 @@ void ListBoxInit(struct ListBox *box, int16_t keep_selection)
     case BAR_SLIDER:
         /* three sizes of slider */
         if (lines < 7)
-            AddUiGadget(G_CUSTOM, (int32_t)SliderHandler, G_POSITION, top + 5, left, G_WIDTH, 0x10,
-                        G_HEIGHT, count - (lines - 1), G_VALUE, (int32_t)&box->first,
+            AddUiGadget(G_CUSTOM, (int32_t)SliderHandler, G_POSITION, top + 5, left, G_HEIGHT, 0x10,
+                        G_WIDTH, count - (lines - 1), G_VALUE, (int32_t)&box->first,
                         G_IMAGE, 0x416, G_CALLBACK, (int32_t)ListBoxScrollBar, 0);
         else if (lines >= 7 && lines <= 12)
-            AddUiGadget(G_CUSTOM, (int32_t)SliderHandler, G_POSITION, top + 5, left, G_WIDTH, 0x1a,
-                        G_HEIGHT, count - (lines - 1), G_VALUE, (int32_t)&box->first,
+            AddUiGadget(G_CUSTOM, (int32_t)SliderHandler, G_POSITION, top + 5, left, G_HEIGHT, 0x1a,
+                        G_WIDTH, count - (lines - 1), G_VALUE, (int32_t)&box->first,
                         G_IMAGE, 0x415, G_CALLBACK, (int32_t)ListBoxScrollBar, 0);
         else if (lines > 12)
-            AddUiGadget(G_CUSTOM, (int32_t)SliderHandler, G_POSITION, top + 5, left, G_WIDTH, 0x37,
-                        G_HEIGHT, count - (lines - 1), G_VALUE, (int32_t)&box->first,
+            AddUiGadget(G_CUSTOM, (int32_t)SliderHandler, G_POSITION, top + 5, left, G_HEIGHT, 0x37,
+                        G_WIDTH, count - (lines - 1), G_VALUE, (int32_t)&box->first,
                         G_IMAGE, 0x414, G_CALLBACK, (int32_t)ListBoxScrollBar, 0);
         break;
     }

@@ -26,10 +26,10 @@ extern __far char MenuExitFromGame[];           /* $27C30 */
 
 #define CHOICE_VIEW         5       /* the party list clicked twice: view */
 
-/* the arguments of one button: position, label, hotkey, height and the
- * flags 4 and 5 (style and colours) */
-#define BUTTON(x, y, label, key) \
-    G_BUTTON, x, y, label, G_HOTKEY, key, G_HEIGHT, 0x12, G_SET_FLAG(4), G_SET_FLAG(5)
+/* the arguments of one button: position (row, column), label, hotkey,
+ * width (cells) and the flags 4 and 5 (style and colours) */
+#define BUTTON(y, x, label, key) \
+    G_BUTTON, y, x, label, G_HOTKEY, key, G_WIDTH, 0x12, G_SET_FLAG(4), G_SET_FLAG(5)
 
 /*
  * PartyMenuGadgets   [$278cc]
@@ -56,10 +56,10 @@ int16_t PartyMenuGadgets(void)
                 BUTTON(0x1f97, 0x1f94, MenuBeginAdventuring, 'B'),
                 BUTTON(0x1f9e, 0x1f94, MenuExitFromGame, 'E'), 0);
     AddUiGadget(G_KEY_HANDLER, PartyMenuKeyHandler, G_SET_FLAG(4), 0);
-    PartyListX = 0x1f50;
-    PartyListY = 0x1f44;
+    PartyListY = 0x1f50;
+    PartyListX = 0x1f44;
     SetMenuMode(MENU_MODE_PARTY);
-    AddPartyListGadget(PartyListX, PartyListY);
+    AddPartyListGadget(PartyListY, PartyListX);
     for (i = 0; i < PM_BUTTONS; i++) {
         if (PartyMenuEnabled[i])
             GadgetMessage(i, GMSG_ENABLE);

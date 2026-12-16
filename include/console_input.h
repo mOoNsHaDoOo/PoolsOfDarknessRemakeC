@@ -28,7 +28,8 @@ struct PointerSprite {
 };
 #define POINTER_SPRITE_SIZE 0x4c        /* bytes of a pointer sprite (chip memory) */
 
-/* GetMouseClick / InputMouseClick: the buttons looked at */
+/* GetMouseClick / InputMouseClick: the buttons looked at.  The mouse
+ * positions are screen pixels, the row (y) first, then the column (x). */
 #define MOUSE_LEFT       1
 #define MOUSE_RIGHT      2
 #define MOUSE_ANY        7
@@ -40,9 +41,9 @@ void HidePointer(void);
 void HidePointerAlias(void);
 void ShowPointer(void);
 void ClearMouseClicks(void);
-int16_t GetMouseClick(int16_t buttons, int16_t *x, int16_t *y);
-int8_t GetMouseRelease(int16_t *x, int16_t *y);
-void GetMousePos(int16_t *x, int16_t *y);
+int16_t GetMouseClick(int16_t buttons, int16_t *y, int16_t *x);
+int8_t GetMouseRelease(int16_t *y, int16_t *x);
+void GetMousePos(int16_t *y, int16_t *x);
 int16_t MouseButtonHeld(void);
 int8_t MouseClickPending(void);
 void SetPointerImage(struct PointerPicture *image);

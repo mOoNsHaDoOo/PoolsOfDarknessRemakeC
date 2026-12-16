@@ -668,11 +668,11 @@ struct Gadget {
     GadgetCallback * callback;        /* +$04: callback of the owner (function) */
     WORD * value;                     /* +$08: pointer to the value it edits */
     char * text;                      /* +$0C: pointer to the label text (message $27 sets it and marks the gadget to redraw) */
-    WORD x;                           /* +$10: left (virtual coordinates) */
-    WORD y;                           /* +$12: top */
+    WORD top;                         /* +$10: row of the top left corner, virtual coordinates (rows first, as in all the gadget code) */
+    WORD left;                        /* +$12: column of the top left corner, virtual coordinates */
     WORD pointer_image;               /* +$14: mouse pointer shown over the gadget (0: default; UpdateGadgetPointer, WaitGadgetEvent) */
-    WORD width;                       /* +$16: width */
-    WORD height;                      /* +$18: height */
+    WORD height;                      /* +$16: area: rows covered (virtual units); radio group: number of buttons; radio button / check box: cells added to the label in the hit test (horizontal); slider: length of the bar; button: label colour when disabled; label: argument of the format */
+    WORD width;                       /* +$18: area: columns covered (virtual units); button drawn as a bar: middle pieces (cells); radio group: button selected; slider: number of values */
     UWORD image;                      /* +$1A: image / text attribute */
     UBYTE flags;                      /* +$1C: $80 to be redrawn, $40 vertical, bits 0..3 state */
     UBYTE hotkey;                     /* +$1D: hotkey of the gadget (HotkeyMatches) */

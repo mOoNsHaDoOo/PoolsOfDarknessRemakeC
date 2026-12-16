@@ -7,7 +7,7 @@
 void IconEditorBodyTextEnd(void);       /* assembler: the end of a text, not code */
 void IconBodyDoneClick(void);
 void CancelIconBodyPick(void);
-void BodyGridClick(int16_t gadget, int16_t x, int16_t y);
+void BodyGridClick(int16_t gadget, int16_t y, int16_t x);
 void DrawBodyChoices(void);
 void ChooseIconBody(void);
 

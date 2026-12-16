@@ -304,13 +304,13 @@ void ClearPictureSlots(void)
 
 /*
  * FillHalfCellRect   [$2c900]
- * Fills a rectangle of the map: rows in thirds of cell, columns in
- * halves.
+ * Fills a rectangle of the map: the column first, columns in thirds of
+ * a cell (VIRTUAL_MAP), rows in pixels from 8 (halves of a virtual unit).
  */
-void FillHalfCellRect(int16_t row, int16_t column, int16_t height, int16_t width, int16_t colour)
+void FillHalfCellRect(int16_t column, int16_t row, int16_t width, int16_t height, int16_t colour)
 {
-    FillRect(((column + 8) >> 1) + VIRTUAL_ORIGIN, VIRTUAL_MAP(row),
-             ((uint16_t)(width + column + 8) >> 1) + VIRTUAL_ORIGIN, VIRTUAL_MAP(height + row),
+    FillRect(((row + 8) >> 1) + VIRTUAL_ORIGIN, VIRTUAL_MAP(column),
+             ((uint16_t)(height + row + 8) >> 1) + VIRTUAL_ORIGIN, VIRTUAL_MAP(width + column),
              (uint8_t)colour);
 }
 

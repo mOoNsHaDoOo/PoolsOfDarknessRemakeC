@@ -13,8 +13,8 @@
 	xdef	_SavedIconSlot
 	xdef	_HeadGridLastCell
 	xdef	_IconGridCleared
-	xdef	_IconGridClickY
 	xdef	_IconGridClickX
+	xdef	_IconGridClickY
 	xdef	_IconSizeChoice
 	xdef	_IconColourChoice
 	xdef	_IconColourSlot
@@ -62,8 +62,8 @@
 	xdef	_ImportPath
 	xdef	_ListMenuCurrentEntry
 	xdef	_ListMenuFirst
-	xdef	_CombatMenuY
 	xdef	_CombatMenuX
+	xdef	_CombatMenuY
 	xdef	_PrevMenuPrompt
 	xdef	_PrevMenuBarText
 	xdef	_MenuWordBuffer
@@ -73,8 +73,8 @@
 	xdef	_PrevButtonClassProc
 	xdef	_MenuBarText
 	xdef	_MarkedMenuWord
-	xdef	_TargetMapClickY
 	xdef	_TargetMapClickX
+	xdef	_TargetMapClickY
 	xdef	_ChosenPlayer
 	xdef	_MenuWordCountVar
 	xdef	_ModifyClicked
@@ -136,9 +136,9 @@ _HeadGridLastCell:
 	ds.b	2
 _IconGridCleared:
 	ds.b	2
-_IconGridClickY:
-	ds.b	2
 _IconGridClickX:
+	ds.b	2
+_IconGridClickY:
 	ds.b	2
 _IconSizeChoice:
 	ds.b	2
@@ -236,9 +236,9 @@ _ListMenuCurrentEntry:
 	ds.b	4
 _ListMenuFirst:
 	ds.b	4
-_CombatMenuY:
-	ds.b	1
 _CombatMenuX:
+	ds.b	1
+_CombatMenuY:
 	ds.b	1
 _PrevMenuPrompt:
 	ds.b	80
@@ -260,9 +260,9 @@ _MenuBarText:
 	ds.b	81
 _MarkedMenuWord:
 	ds.b	1
-_TargetMapClickY:
-	ds.b	2
 _TargetMapClickX:
+	ds.b	2
+_TargetMapClickY:
 	ds.b	2
 _ChosenPlayer:
 	ds.b	4

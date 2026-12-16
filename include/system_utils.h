@@ -1,6 +1,7 @@
 /* system_utils.h - module m4e220 ($4E220-$4E67C): start and end of the
  * program, waiting for input and time, random numbers, pixel print.
  * Hand-written interface of src/system_utils.c.
+ * Pixel print positions are virtual coordinates, the row (y) first.
  * Argument types follow the original ABI: byte and word arguments are
  * passed as 16-bit words (int16_t), pointers as 32-bit longs. */
 #ifndef POD_SYSTEM_UTILS_H
@@ -21,13 +22,13 @@ int16_t RandomBelow(int16_t n);
 void FillScreenColour(int16_t colour);
 void SetPrintColours(int16_t ink, int16_t paper);
 void SetTextColour(int16_t colour);
-void SetTextPos(int16_t x, int16_t y);
-void PrintFmtSetRow(int16_t row, int16_t column);
-void PrintFmtSetColumn(int16_t column, int16_t row);
+void SetTextPos(int16_t y, int16_t x);
+void PrintFmtSetRow(int16_t scratch, int16_t row);
+void PrintFmtSetColumn(int16_t scratch, int16_t column);
 void PrintFmtSetColour(int16_t unused, int16_t colour);
 void PrintFmtPutChar(int16_t c);
 void PrintFormatted(char *format, ...);
-void PrintAtColour(int16_t x, int16_t y, int16_t colour, char *format, ...);
+void PrintAtColour(int16_t y, int16_t x, int16_t colour, char *format, ...);
 void ShowError(char *format, ...);
 
 #endif

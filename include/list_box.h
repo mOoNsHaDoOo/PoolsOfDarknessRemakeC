@@ -17,7 +17,7 @@ int8_t ConHpAdjustment(struct Player *pl, int16_t cls);
 int16_t ListBoxCount(struct ListBox *box);
 int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct ListBox *box);
 void ListBoxPageScroll(int16_t gadget);
-void ListBoxClick(int16_t gadget, int16_t x, int16_t y);
+void ListBoxClick(int16_t gadget, int16_t y, int16_t x);
 int32_t ListBoxKeys(int16_t gadget, int16_t key);
 void ListBoxScrollBar(int16_t gadget, int16_t part);
 void ListBoxInit(struct ListBox *box, int16_t keep_selection);

@@ -392,31 +392,32 @@ void MenuInitEntries(int16_t last)
  * the handler it replaced.  Message 1 draws the button (pressed with
  * flags 1 or 8; flag 2 hidden; flag 1 or $40 change the colour of the
  * label, flag 1 or $40 leaves out the hot key, the first letter drawn
- * again in another colour); message 2 tells whether the pointer (mouse_x,
- * mouse_y) is on it.  The button is `height` cells of 4 units long.
+ * again in another colour); message 2 tells whether the pointer (mouse_y,
+ * mouse_x: pixel row and column) is on it.  The button is a horizontal
+ * bar of `width` cells of 4 units.
  */
-int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mouse_y)
+int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_y, int16_t mouse_x)
 {
-    int16_t bottom, right, top, left;
+    int16_t right, bottom, left, top;
     int16_t style, colour;
     int16_t cell;
 
     if (!(g->flags & GADF_UNDERLINE))
-        return (*PrevButtonClassProc)(g, message, mouse_x, mouse_y);
+        return (*PrevButtonClassProc)(g, message, mouse_y, mouse_x);
 
     if (message == GMSG_DRAW) {
         g->flags |= GADF_DRAWN;
         if (g->flags & GADF_HIDDEN)
             return 0;
         style = (g->flags & (GADF_DISABLED | GADF_PRESSED)) ? 3 : 0;
-        DrawResourcePicture(g->x, g->y, 1, style + 0x0d);         /* left end */
-        for (cell = 0; cell < g->height; cell++)
-            DrawResourcePicture(g->x, g->y + cell * 4, 1, style + 0x0e);
-        DrawResourcePicture(g->x, g->y + (cell - 1) * 4, 1, style + 0x0f);  /* right end */
+        DrawResourcePicture(g->top, g->left, 1, style + 0x0d);         /* left end */
+        for (cell = 0; cell < g->width; cell++)
+            DrawResourcePicture(g->top, g->left + cell * 4, 1, style + 0x0e);
+        DrawResourcePicture(g->top, g->left + (cell - 1) * 4, 1, style + 0x0f);  /* right end */
         if (style)
             style = 1;                                           /* pressed */
-        top = g->y;
-        VirtualToPixel(g->x, top, &left, &top);
+        left = g->left;
+        VirtualToPixel(g->top, left, &top, &left);
         if (g->flags & GADF_DISABLED)
             colour = COLOUR_PAIR(COLOUR_DISABLED, BACKGROUND_LOW);
         else if (g->flags & 0x40)
@@ -427,9 +428,9 @@ int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mou
                            : COLOUR_PAIR(COLOUR_NORMAL, BACKGROUND_LOW);
         if (style && ScreenHeight() >= 300)
             style = 2;
-        PrintAtColour(left + 1, top, colour, g->text);
+        PrintAtColour(top + 1, left, colour, g->text);
         if (!(g->flags & 0x41))
-            PrintAtColour(left + 1, top, (style ? COLOUR_NORMAL : COLOUR_WHITE) + (BACKGROUND_LOW << 4),
+            PrintAtColour(top + 1, left, (style ? COLOUR_NORMAL : COLOUR_WHITE) + (BACKGROUND_LOW << 4),
                           FmtButtonKey, (int16_t)g->text[0]);
         return 0;
     }
@@ -437,12 +438,12 @@ int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mou
     if (message == GMSG_HIT) {
         if (g->flags & (GADF_DISABLED | GADF_HIDDEN))
             return 0;
-        VirtualToPixel(g->x - 1, g->y - 2, &left, &top);
-        VirtualToPixel(g->x + 5, g->y + g->height * 4 + 2, &right, &bottom);
-        return left <= mouse_x && mouse_x < right && top <= mouse_y && mouse_y < bottom;
+        VirtualToPixel(g->top - 1, g->left - 2, &top, &left);
+        VirtualToPixel(g->top + 5, g->left + g->width * 4 + 2, &bottom, &right);
+        return top <= mouse_y && mouse_y < bottom && left <= mouse_x && mouse_x < right;
     }
 
-    return (*PrevButtonClassProc)(g, message, mouse_x, mouse_y);
+    return (*PrevButtonClassProc)(g, message, mouse_y, mouse_x);
 }
 
 /*
@@ -618,7 +619,7 @@ void ShowPressReturn(void)
     PrintAt(7, STATUS_ROW, COLOUR_NORMAL, BACKGROUND_LOW, MsgPressReturn);
     InvalidateMenuBar();
     BeginGadgets();
-    AddUiGadget(G_BUTTON, BUTTON_X, 0x1f78, LabelReturn, G_HEIGHT, 6, G_HOTKEY, 0x40,
+    AddUiGadget(G_BUTTON, BUTTON_ROW, 0x1f78, LabelReturn, G_WIDTH, 6, G_HOTKEY, 0x40,
                 G_SET_FLAG(4), G_SET_FLAG(6), G_SET_FLAG(5), 0);
     DrawGadgets(1);
     UpdateScreen();

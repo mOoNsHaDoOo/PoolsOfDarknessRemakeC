@@ -245,8 +245,8 @@ extern struct SndDeviceBase *SndAudioDevice;     /* $74886 NULL: not open */
 extern uint8_t IconEditorDone;                   /* $74994 leave the editor */
 extern struct Player *IconSpareCopy;             /* $74996 spare copy of the character (undo) */
 extern struct Player *IconUndoBuffer;            /* $7499A the character when the editor started */
-extern int16_t  IconGridClickY;                  /* $749A6 */
-extern int16_t  IconGridClickX;                  /* $749A8 where the grid was clicked last */
+extern int16_t  IconGridClickX;                  /* $749A6 where the grid was clicked last (column) */
+extern int16_t  IconGridClickY;                  /* $749A8 where the grid was clicked last (row) */
 extern int16_t  IconColourChoice;                /* $749AC colour gadget chosen (1..12) */
 extern uint16_t IconColourSlot;                  /* $749AE part of the icon (index of icon_colour) */
 extern uint16_t IconColourNibble;                /* $749B0 0: first colour (high nibble), 1: second */
@@ -270,8 +270,8 @@ extern uint8_t EclNewProgram;                    /* $74E19 a NEW ECL replaced th
 extern uint8_t EclStop;                          /* $74E1A the program stops */
 extern uint8_t MenuBarDrawn;                     /* $74F2C the last PrepareMenuBar drew the bar */
 extern int16_t  MenuBarKey;                      /* $74F2E key accepted by the filters */
-extern int16_t TargetMapClickY;                  /* $74F86 */
-extern int16_t TargetMapClickX;                  /* $74F88 cell clicked on the combat map */
+extern int16_t TargetMapClickX;                  /* $74F86 cell clicked on the combat map: column */
+extern int16_t TargetMapClickY;                  /* $74F88 and row (of the view) */
 extern uint8_t NameCursor;                       /* $74F91 cursor in the name editor */
 extern uint8_t ModifyDone;                       /* $74F92 the editor is left */
 extern char   TextScratchBuffer[];               /* $74F9E output of FormatText */
@@ -325,20 +325,20 @@ extern uint8_t LeftButtonUp;                     /* $75782 */
 extern uint8_t RightClickTaken;                  /* $75783 */
 extern uint8_t LeftClickTaken;                   /* $75784 no left click pending */
 extern uint8_t LastClickRight;                   /* $75785 the click being read is a right one */
-extern int16_t RightReleaseX;                    /* $75786 release of the right click (x) */
-extern int16_t RightReleaseY;                    /* $75788 release of the right click (y) */
-extern int16_t RightUpX;                         /* $7578A where the right button came up (x) */
-extern int16_t RightUpY;                         /* $7578C where the right button came up (y) */
-extern int16_t LeftReleaseX;                     /* $7578E release of the click being read (x) */
-extern int16_t LeftReleaseY;                     /* $75790 release of the click being read (y) */
-extern int16_t LeftUpX;                          /* $75792 where the left button came up (x) */
-extern int16_t LeftUpY;                          /* $75794 where the left button came up (y) */
-extern int16_t RightDownX;                       /* $75796 where the right button went down (x) */
-extern int16_t RightDownY;                       /* $75798 where the right button went down (y) */
-extern int16_t LeftDownX;                        /* $7579A where the left button went down (x) */
-extern int16_t LeftDownY;                        /* $7579C where the left button went down (y) */
-extern int16_t MouseY;                           /* $7579E */
-extern int16_t MouseX;                           /* $757A0 */
+extern int16_t RightReleaseY;                    /* $75786 release of the right click (y) */
+extern int16_t RightReleaseX;                    /* $75788 release of the right click (x) */
+extern int16_t RightUpY;                         /* $7578A where the right button came up (y) */
+extern int16_t RightUpX;                         /* $7578C where the right button came up (x) */
+extern int16_t LeftReleaseY;                     /* $7578E release of the click being read (y) */
+extern int16_t LeftReleaseX;                     /* $75790 release of the click being read (x) */
+extern int16_t LeftUpY;                          /* $75792 where the left button came up (y) */
+extern int16_t LeftUpX;                          /* $75794 where the left button came up (x) */
+extern int16_t RightDownY;                       /* $75796 where the right button went down (y) */
+extern int16_t RightDownX;                       /* $75798 where the right button went down (x) */
+extern int16_t LeftDownY;                        /* $7579A where the left button went down (y) */
+extern int16_t LeftDownX;                        /* $7579C where the left button went down (x) */
+extern int16_t MouseX;                           /* $7579E pointer position, horizontal (ie_X) */
+extern int16_t MouseY;                           /* $757A0 pointer position, vertical (ie_Y) */
 extern struct Player *SpellTargets[];            /* $757EE [1..]: targets of the spell being cast */
 extern uint8_t FixingInCamp;                     /* $75B11 AskStopResting: the rest comes from the fix command */
 extern uint16_t RestSteps;                       /* $75B14 rest steps since the last natural healing */
@@ -449,8 +449,8 @@ extern uint8_t HorizonColour;                    /* $7792A */
 extern uint8_t SkyLowColour;                     /* $7792B second sky colour (set, never drawn here) */
 extern uint8_t SkyColour;                        /* $7792C colours of the 3D view (SetSkyGround) */
 extern uint8_t  RebuildPartyMenu;                /* $7792E the party menu must be rebuilt */
-extern int16_t  PartyListX;                      /* $77930 position of the party list gadget */
-extern int16_t  PartyListY;                      /* $77932 */
+extern int16_t  PartyListY;                      /* $77930 position of the party list gadget: row */
+extern int16_t  PartyListX;                      /* $77932 and column (virtual coordinates) */
 extern uint8_t PartyListHidden;                  /* $77936 non zero: the party list is not shown */
 extern int8_t CombatantViewX[];                  /* $77945 view column of each combatant (index 0 unused) */
 extern int8_t CombatantViewY[];                  /* $77981 row of each combatant in the view */

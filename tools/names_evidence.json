@@ -4392,12 +4392,12 @@
   "set by UseItemInCombat; SpellCasterLevel/SpellRange/CastSpell behave differently for item-cast spells (dkk g_spell_from_item)"
  ],
  "0x77930": [
-  "PartyListX",
-  "x of the party-list gadget (0x1f50), passed to AddPartyListGadget and used for clicks"
+  "PartyListY",
+  "y (row) of the party-list gadget (0x1f50), passed to AddPartyListGadget first and used for clicks"
  ],
  "0x77932": [
-  "PartyListY",
-  "y of the party-list gadget (0x1f44/0x1f84), passed to AddPartyListGadget and used for clicks"
+  "PartyListX",
+  "x (column) of the party-list gadget (0x1f44/0x1f84), passed to AddPartyListGadget second and used for clicks"
  ],
  "0x77af5": [
   "SavedHpMax",
@@ -4540,12 +4540,12 @@
   "returned by PartyListReclicked, set by SetPartyListReclicked/PartyListClickCurrent when the current member is clicked again"
  ],
  "0x757a0": [
-  "MouseX",
-  "mouse x from the input event (ie_X) stored in MouseButtonEvent, returned by GetMousePos"
+  "MouseY",
+  "mouse y from the input event (ie_Y, its second word) stored in MouseButtonEvent, returned by GetMousePos (first)"
  ],
  "0x7579e": [
-  "MouseY",
-  "mouse y from the input event (ie_Y) stored in MouseButtonEvent, returned by GetMousePos"
+  "MouseX",
+  "mouse x from the input event (ie_X, its first word) stored in MouseButtonEvent, returned by GetMousePos (second)"
  ],
  "0x76e84": [
   "EditIconHead",
@@ -4696,12 +4696,12 @@
   "HeadGridClick: cell (col+row*7) of previous click, redrawn/compared for double click"
  ],
  "0x749a8": [
-  "IconGridClickX",
-  "Head/BodyGridClick: previous click x, Abs(p2-it)<5 test for double click"
+  "IconGridClickY",
+  "Head/BodyGridClick: previous click y (row, first coordinate), Abs(p2-it)<5 test for double click"
  ],
  "0x749a6": [
-  "IconGridClickY",
-  "Head/BodyGridClick: previous click y, Abs(p3-it) test for double click"
+  "IconGridClickX",
+  "Head/BodyGridClick: previous click x (column), Abs(p3-it) test for double click"
  ],
  "0x76e78": [
   "HeadGridRow",
@@ -5260,20 +5260,20 @@
   "InputHandler sets from qualifier bits 0/1 (LSHIFT/RSHIFT); returned by FUN_5a10c"
  ],
  "0x75786": [
-  "RightReleaseX",
-  "MouseButtonEvent 0xe9 (right up) stores X; returned by GetMouseRelease"
+  "RightReleaseY",
+  "MouseButtonEvent 0xe9 (right up) stores MouseY; returned by GetMouseRelease"
  ],
  "0x75788": [
-  "RightReleaseY",
-  "MouseButtonEvent 0xe9 (right up) stores Y; returned by GetMouseRelease"
+  "RightReleaseX",
+  "MouseButtonEvent 0xe9 (right up) stores MouseX; returned by GetMouseRelease"
  ],
  "0x7578e": [
-  "LeftReleaseX",
-  "MouseButtonEvent 0xe8 (left up) stores X; returned by GetMouseRelease"
+  "LeftReleaseY",
+  "MouseButtonEvent 0xe8 (left up) stores MouseY; returned by GetMouseRelease"
  ],
  "0x75790": [
-  "LeftReleaseY",
-  "MouseButtonEvent 0xe8 (left up) stores Y; returned by GetMouseRelease"
+  "LeftReleaseX",
+  "MouseButtonEvent 0xe8 (left up) stores MouseX; returned by GetMouseRelease"
  ],
  "0x757c9": [
   "MenuHotkeys",

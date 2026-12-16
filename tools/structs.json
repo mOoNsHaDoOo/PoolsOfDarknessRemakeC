@@ -4364,15 +4364,15 @@
      16,
      "WORD",
      1,
-     "x",
-     "left (virtual coordinates)"
+     "top",
+     "row of the top left corner, virtual coordinates (rows first, as in all the gadget code)"
     ],
     [
      18,
      "WORD",
      1,
-     "y",
-     "top"
+     "left",
+     "column of the top left corner, virtual coordinates"
     ],
     [
      20,
@@ -4385,15 +4385,15 @@
      22,
      "WORD",
      1,
-     "width",
-     "width"
+     "height",
+     "area: rows covered (virtual units); radio group: number of buttons; radio button / check box: cells added to the label in the hit test (horizontal); slider: length of the bar; button: label colour when disabled; label: argument of the format"
     ],
     [
      24,
      "WORD",
      1,
-     "height",
-     "height"
+     "width",
+     "area: columns covered (virtual units); button drawn as a bar: middle pieces (cells); radio group: button selected; slider: number of values"
     ],
     [
      26,

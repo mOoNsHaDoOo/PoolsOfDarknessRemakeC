@@ -13,14 +13,13 @@
 #include "pod_keys.h"
 
 #define MAX_LIST_ROWS    9         /* rows of the party list */
-#define BAR_LEFT         0x1f44    /* virtual x of the menu bar */
-#define BAR_ROW          0x1f9e    /* virtual y of the menu words */
+#define BAR_LEFT         0x1f44    /* virtual x (column) of the menu bar */
+#define BAR_ROW          0x1f9e    /* virtual y (row) of the menu words */
 #define BAR_ROW_HIGH     0x1f99    /* the words up to the one marked '@' */
 #define BAR_ROW_LOW      0x1f9f    /* the words after it */
 
 /* gadget messages */
 #define GM_SELECT        0x14
-#define GM_SET_HEIGHT    0x2a
 
 extern uint8_t MenuBarDirty;               /* $72365 the bar must be drawn again */
 extern char  MenuBarText[];              /* $74F34 the words of the bar */
@@ -234,7 +233,7 @@ void AddMenuWordGadgets(int16_t x, int16_t count, char **words)
             row = BAR_ROW;
         lower = ToLowerCase((int8_t)words[n][0]);
         upper = ToUpperCase((int8_t)words[n][0]);
-        AddUiGadget(G_BUTTON, row, x, words[n], G_HEIGHT, length, G_HOTKEY, upper, G_HOTKEY2, lower,
+        AddUiGadget(G_BUTTON, row, x, words[n], G_WIDTH, length, G_HOTKEY, upper, G_HOTKEY2, lower,
                     G_SET_FLAG(4), G_SET_FLAG(5), 0);
         if (MenuWordMarked && MarkedMenuWord == n)
             x = start_x;
@@ -284,15 +283,16 @@ void AddMenuBarGadgets(int16_t count, char **words, char *prompt, int16_t all_ke
 /*
  * TargetMapClickHandler   [$38796]
  * A click on the combat map: the cell (12 virtual units, 24 pixels
- * each) into TargetMapClickX/Y.
+ * each) into TargetMapClickY (row) and TargetMapClickX (column), counted
+ * from the corner of the map, 8 pixels in (G_INSET).
  */
-void TargetMapClickHandler(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
+void TargetMapClickHandler(int16_t gadget, int16_t mouse_y, int16_t mouse_x)
 {
-    int16_t y, x;
+    int16_t x, y;
 
-    VirtualDistance(BAR_LEFT, BAR_LEFT, mouse_x, mouse_y, &x, &y);
-    TargetMapClickX = x / 12;
+    VirtualDistance(G_INSET, G_INSET, mouse_y, mouse_x, &y, &x);
     TargetMapClickY = y / 12;
+    TargetMapClickX = x / 12;
 }
 
 /*
@@ -302,16 +302,16 @@ void TargetMapClickHandler(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
  * the current member again selects the gadget in the party and party
  * order menus.
  */
-void PartyListClickCurrent(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
+void PartyListClickCurrent(int16_t gadget, int16_t mouse_y, int16_t mouse_x)
 {
-    int16_t y, x;                      /* outputs of VirtualDistance */
+    int16_t x, y;                      /* outputs of VirtualDistance */
     int16_t row, index;
     int8_t found;
     Player *pl;
 
     PartyListReclick = 0;
-    VirtualDistance(PartyListX, PartyListY, mouse_x, mouse_y, &x, &y);
-    row = x / 4;
+    VirtualDistance(PartyListY, PartyListX, mouse_y, mouse_x, &y, &x);
+    row = y / 4;
     index = 0;
     pl = PartyList;
     found = 0;
@@ -345,15 +345,15 @@ void PartyListClickCurrent(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
  * PartyListClickChosen   [$388ac]
  * The same while choosing a member: moves ChosenPlayer instead.
  */
-void PartyListClickChosen(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
+void PartyListClickChosen(int16_t gadget, int16_t mouse_y, int16_t mouse_x)
 {
-    int16_t y, x;
+    int16_t x, y;
     int16_t row, index;
     int8_t found;
     Player *pl;
 
-    VirtualDistance(PartyListX, PartyListY, mouse_x, mouse_y, &x, &y);
-    row = x / 4;
+    VirtualDistance(PartyListY, PartyListX, mouse_y, mouse_x, &y, &x);
+    row = y / 4;
     index = 0;
     pl = PartyList;
     found = 0;
@@ -383,7 +383,7 @@ void PartyListClickChosen(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
  * The party list gadget (4 units per member, at most 9).  When the bar
  * was not drawn again only its height is updated, if the party changed.
  */
-void AddPartyListGadget(int16_t x, int16_t y)
+void AddPartyListGadget(int16_t y, int16_t x)
 {
     Player *pl = PartyList;
 
@@ -392,15 +392,15 @@ void AddPartyListGadget(int16_t x, int16_t y)
 
     if (!MenuBarDrawn) {
         if (PrevPartyListCount != PartyListCount)
-            GadgetMessage(MenuWordCountVar, GM_SET_HEIGHT, PartyListCount * 4);
+            GadgetMessage(MenuWordCountVar, GMSG_HEIGHT, PartyListCount * 4);
     } else if (MenuMode == MENU_MODE_CHOOSE_CHAR) {
-        AddUiGadget(5, x, y, PartyListCount * 4, 0x1fe0 - (0xa0 - y), 0x22,
+        AddUiGadget(5, y, x, PartyListCount * 4, 0x1fe0 - (0xa0 - x), 0x22,
                     PartyListClickChosen, 0);
     } else if (MenuMode == MENU_MODE_PARTY || MenuMode == MENU_MODE_TREASURE) {
-        AddUiGadget(5, x, y, PartyListCount * 4, 0x1fe0 - (0xa0 - y), 0x22,
+        AddUiGadget(5, y, x, PartyListCount * 4, 0x1fe0 - (0xa0 - x), 0x22,
                     PartyListClickCurrent, 0x14, 0);
     } else {
-        AddUiGadget(5, x, y, PartyListCount * 4, 0x1fe0 - (0xa0 - y), 0x22,
+        AddUiGadget(5, y, x, PartyListCount * 4, 0x1fe0 - (0xa0 - x), 0x22,
                     PartyListClickCurrent, 0);
     }
     PrevPartyListCount = PartyListCount;

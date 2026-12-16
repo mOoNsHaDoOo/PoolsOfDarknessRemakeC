@@ -166,13 +166,13 @@ void CancelIconHeadPick(void)
  * of cell n is the n-th after the old one); a second click on the same
  * cell, near the first and quick enough, accepts it.
  */
-void HeadGridClick(int16_t gadget, int16_t x, int16_t y)
+void HeadGridClick(int16_t gadget, int16_t y, int16_t x)
 {
     int16_t grid_row, grid_col;    /* output of VirtualDistance */
     int16_t cell;
 
     DrawOnFrontScreen(1);
-    VirtualDistance(G_CENTRE, G_CENTRE, x, y, &grid_row, &grid_col);
+    VirtualDistance(G_INSET, G_INSET, y, x, &grid_row, &grid_col);
     HeadGridRow = grid_row / CELL_SIZE;
     HeadGridCol = grid_col / CELL_SIZE;
     cell = HeadGridRow * GRID_LINE + HeadGridCol;
@@ -185,11 +185,11 @@ void HeadGridClick(int16_t gadget, int16_t x, int16_t y)
         CurrentPlayer->icon_head = (uint8_t)((int16_t)(SavedIconHead + cell) % HEAD_COUNT);
         LoadCharacterIcon(1);
         DrawCombatIcon(HeadGridCol, HeadGridRow, 0, 0, ICON_EDITED);
-    } else if (Abs(x - IconGridClickX) < 5 && Abs(y - IconGridClickY) < 5 && IsDoubleClick()) {
+    } else if (Abs(y - IconGridClickY) < 5 && Abs(x - IconGridClickX) < 5 && IsDoubleClick()) {
         GadgetMessage(gadget, GMSG_SET_FLAG + 4);
     }
-    IconGridClickX = x;
     IconGridClickY = y;
+    IconGridClickX = x;
     HeadGridLastCell = cell;
     UpdateScreen();
 }
@@ -238,17 +238,17 @@ void ChooseIconHead(void)
     DrawHeadChoices();
     HeadGridRow = 0;
     HeadGridCol = 0;
-    IconGridClickX = 0;
     IconGridClickY = 0;
+    IconGridClickX = 0;
     InvalidateMenuBar();
     BeginGadgets();
-    AddUiGadget(G_AREA, G_CENTRE, G_CENTRE, 0x18, 0x54,
+    AddUiGadget(G_AREA, G_INSET, G_INSET, 0x18, 0x54,
                     G_CALLBACK, HeadGridClick,
-                G_BUTTON, BUTTON_X, G_CENTRE, HeadDoneText,
-                    G_SET_FLAG(4), G_HOTKEY, 'D', G_HEIGHT, 4,
+                G_BUTTON, BUTTON_ROW, G_INSET, HeadDoneText,
+                    G_SET_FLAG(4), G_HOTKEY, 'D', G_WIDTH, 4,
                     G_CALLBACK, IconHeadDoneClick, G_SET_FLAG(5),
-                G_BUTTON, BUTTON_X, 0x1f58, HeadExitText,
-                    G_SET_FLAG(4), G_HOTKEY, 'E', G_HOTKEY2, '#', G_HEIGHT, 4,
+                G_BUTTON, BUTTON_ROW, 0x1f58, HeadExitText,
+                    G_SET_FLAG(4), G_HOTKEY, 'E', G_HOTKEY2, '#', G_WIDTH, 4,
                     G_CALLBACK, CancelIconHeadPick, G_SET_FLAG(5),
                 0);
     DrawGadgets(1);

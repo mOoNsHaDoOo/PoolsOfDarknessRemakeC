@@ -7,7 +7,12 @@
 
 /* virtual coordinates: VIRTUAL_ORIGIN + n is n units of two pixels from the
  * screen corner (VirtualToPixel), or from a position (VirtualOffsetToPixel);
- * smaller values are pixels */
+ * smaller values are pixels.  The screen is 200 pixels high (100 units,
+ * up to $1FA4) and 320 wide (160 units, up to $1FE0).
+ * Convention of the whole interface code: a position is given as the row
+ * (y, vertical) first and then the column (x, horizontal), as the engine
+ * does (PlotPixel, FillRect, DrawResourcePicture, the mouse positions,
+ * Gadget.top/.left); a rectangle as top, left, bottom, right. */
 #define VIRTUAL_ORIGIN   8000
 
 /* CursorOff2Tail [$5A2DA] (in assembler): not code.  These four bytes are

@@ -22,8 +22,8 @@
 	xdef	_SkyColour
 	xdef	_CouldChangeClass
 	xdef	_RebuildPartyMenu
-	xdef	_PartyListX
 	xdef	_PartyListY
+	xdef	_PartyListX
 	xdef	_CharacterSource
 	xdef	_ExploreFrameFlag
 	xdef	_PartyListHidden
@@ -178,9 +178,9 @@ _CouldChangeClass:
 	ds.b	1
 _RebuildPartyMenu:
 	ds.b	2
-_PartyListX:
-	ds.b	2
 _PartyListY:
+	ds.b	2
+_PartyListX:
 	ds.b	2
 _CharacterSource:
 	ds.b	1
