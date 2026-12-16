@@ -596,12 +596,13 @@ int16_t MissileCellToColumn(int16_t third)
 
 /*
  * DrawMissileFrame   [$29e4a]
- * Draws a frame of the missile picture on the visible screen at a third of
- * cell of the view; mode is passed on but not used.
+ * Draws a frame of the missile picture on the hidden screen (shown by the
+ * next UpdateScreen) at a third of cell of the view; mode is passed on but
+ * not used.
  */
 void DrawMissileFrame(int16_t x, int16_t y, int16_t frame, int16_t mode, struct PictureSlot *picture)
 {
-    DrawFrameFrontAtCell(x, y, (uint8_t)frame, (uint8_t)mode, picture);
+    DrawFrameHiddenAtCell(x, y, (uint8_t)frame, (uint8_t)mode, picture);
 }
 
 /* draws a missile frame at a third of cell, waits and restores the screen */

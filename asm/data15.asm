@@ -20,7 +20,7 @@
 	xdef	_CurrentPlane
 	xdef	_DrawBufferIndex
 	xdef	_VisibleScreen
-	xdef	_DrawHiddenFlag
+	xdef	_DrawOnVisibleFlag
 	xdef	_SavedClipBottom
 	xdef	_SavedClipRight
 	xdef	_SavedClipTop
@@ -161,7 +161,7 @@ _DrawBufferIndex:
 	ds.b	1
 _VisibleScreen:
 	ds.b	1
-_DrawHiddenFlag:
+_DrawOnVisibleFlag:
 	ds.b	2
 _SavedClipBottom:
 	ds.b	2

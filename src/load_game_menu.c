@@ -93,7 +93,7 @@ void LoadGameMenu(int16_t in_game)
         if (choice < PM_BUTTONS)
             ShowGenFrame();
         else
-            DrawOnFrontScreen(1);
+            DrawOnHiddenScreen(1);
 
         if (CurrentPlayer != NULL) {
             ShowPartyList(CurrentPlayer);

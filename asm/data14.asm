@@ -104,7 +104,7 @@
 	xdef	_SongOffsets
 	xdef	_SongLibrary
 	xdef	_MusicBuffer
-	xdef	_SavedDrawBuffer
+	xdef	_SavedDrawOnVisible
 	xdef	_ScanDirPattern
 	xdef	_ScanWantFiles
 	xdef	_ScanWantDirs
@@ -324,7 +324,7 @@ _SongCount:
 	ds.b	2
 _MusicBuffer:
 	ds.b	4
-_SavedDrawBuffer:
+_SavedDrawOnVisible:
 	ds.b	2
 _ScanDirPattern:
 	ds.b	4

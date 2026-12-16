@@ -290,7 +290,7 @@ void DrawPicFrame(int16_t x, int16_t y, int16_t draw, int16_t frame)
     if (PicFilePicture == NULL)
         return;
     if ((int8_t)draw) {
-        DrawOnFrontScreen(1);
+        DrawOnHiddenScreen(1);
         if ((uint8_t)frame > 0)
             DrawPictureFrameAtCell(x, y, 1, PicFilePicture);
         DrawPictureFrameAtCell(x, y, (uint8_t)frame + 1, PicFilePicture);

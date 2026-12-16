@@ -56,7 +56,7 @@
 	xref	_SetColourMode
 	xref	_SwapScreens
 	xref	_ShowFrontScreen
-	xref	_CopyHiddenScreen
+	xref	_CopyVisibleToHidden
 	xref	_SelectDrawBuffer
 	xref	_LoadFontFile
 	xref	_FillRect
@@ -171,7 +171,7 @@ _ALV_7099c:
 _ALV_709a2:
 	jmp	_ShowFrontScreen
 _ALV_709a8:
-	jmp	_CopyHiddenScreen
+	jmp	_CopyVisibleToHidden
 _ALV_709ae:
 	jmp	_SelectDrawBuffer
 _ALV_709b4:

@@ -1,9 +1,15 @@
 /* screen_blit.c - module m52f3e ($52F3E-$54416) of the original program.
  *
  * The double buffered display: two screens of 320x200, 4 bitplanes (5 in
- * 32 colour mode), 40 bytes a row.  DrawBufferIndex is the screen the game
- * draws into, VisibleScreen the one in front; with DrawHiddenFlag set the
- * drawing goes to the hidden screen, otherwise to the visible one.
+ * 32 colour mode), 40 bytes a row.  VisibleScreen is the screen in front,
+ * the other one is the hidden screen; DrawBufferIndex is the screen the
+ * game draws into.  SelectDrawBuffer chooses between them: with
+ * DrawOnVisibleFlag set the drawing goes to the visible screen
+ * (DrawBufferIndex == VisibleScreen), otherwise to the hidden one, which
+ * SwapScreens then brings to the front.  SwapScreens changes both indexes,
+ * so the drawing stays on the visible or on the hidden screen; the game
+ * normally draws on the visible screen (OpenDisplay, UpdateScreen) and
+ * goes to the hidden one only to build a whole picture (DrawOnHiddenScreen).
  * Here: closing and reopening the display, swapping and copying screens,
  * the 8x8 font, rectangles and scrolling (through the graphics library),
  * the palette, the drawing position used by the blitter routines
@@ -116,8 +122,9 @@ void SwapScreensEntry2(void)
 
 /*
  * SwapScreens   [$52f9c]
- * Brings the other screen to the front (the drawing buffer changes with
- * it) and waits for the next timer tick.
+ * Brings the hidden screen to the front and waits for the next timer
+ * tick.  The drawing buffer changes with it: the drawing stays on the
+ * visible (or on the hidden) screen.
  */
 void SwapScreens(void)
 {
@@ -142,16 +149,16 @@ void ShowFrontScreen(void)
 }
 
 /*
- * CopyHiddenScreen   [$53000]
- * Makes both screens equal: drawing hidden, the drawing buffer is copied
- * to the visible screen; otherwise the hidden screen to the drawing
- * buffer.
+ * CopyVisibleToHidden   [$53000]
+ * Makes both screens equal: copies the visible screen to the hidden one
+ * (the drawing buffer when drawing on the hidden screen, the other buffer
+ * when drawing on the visible one).
  */
-void CopyHiddenScreen(void)
+void CopyVisibleToHidden(void)
 {
     int16_t plane;
 
-    if (DrawHiddenFlag) {
+    if (DrawOnVisibleFlag) {
         for (plane = 0; plane < 4; plane++)
             MoveMem(DRAW_PLANES[plane], OTHER_PLANES[plane], PLANE_BYTES);
         if (Colours32)
@@ -166,25 +173,25 @@ void CopyHiddenScreen(void)
 
 /*
  * SwapAndCopyScreen   [$5320a]
- * Swaps the screens, then makes them equal.
+ * Swaps the screens, then copies the new visible screen to the hidden one.
  */
 void SwapAndCopyScreen(void)
 {
     SwapScreens();
-    CopyHiddenScreen();
+    CopyVisibleToHidden();
 }
 
 /*
  * MergeScreenPlanes   [$53214]
- * Dissolves (MergePlanes4/5) screen `from` onto the other one: `from` is
- * the screen that is not the drawing buffer when DrawHiddenFlag is set,
- * otherwise the drawing buffer itself.
+ * Dissolves (MergePlanes4/5) the hidden screen `from` onto the visible
+ * one: the screen that is not the drawing buffer when drawing on the
+ * visible screen (DrawOnVisibleFlag), otherwise the drawing buffer itself.
  */
 void MergeScreenPlanes(void)
 {
     int16_t from;
 
-    if (DrawHiddenFlag)
+    if (DrawOnVisibleFlag)
         from = 1 - DrawBufferIndex;
     else
         from = DrawBufferIndex;
@@ -203,27 +210,28 @@ void MergeScreenPlanes(void)
 
 /*
  * SelectDrawBuffer   [$53362]
- * hidden != 0: draw to the hidden screen, 0: to the visible one.
+ * on_visible != 0: draw on the visible screen, 0: on the hidden one.  The
+ * drawing buffer changes only when the choice does.
  */
-void SelectDrawBuffer(int16_t hidden)
+void SelectDrawBuffer(int16_t on_visible)
 {
-    uint8_t flag = (uint8_t)hidden;
+    uint8_t flag = (uint8_t)on_visible;
 
     if (flag)
         flag = 1;
-    if (flag != DrawHiddenFlag) {
-        DrawHiddenFlag = flag;
+    if (flag != DrawOnVisibleFlag) {
+        DrawOnVisibleFlag = flag;
         DrawBufferIndex = 1 - DrawBufferIndex;
     }
 }
 
 /*
- * DrawingHidden   [$5338a]
- * True when the drawing goes to the hidden screen (SelectDrawBuffer).
+ * DrawingOnVisible   [$5338a]
+ * True when the drawing goes to the visible screen (SelectDrawBuffer).
  */
-int8_t DrawingHidden(void)
+int8_t DrawingOnVisible(void)
 {
-    return (int8_t)DrawHiddenFlag;
+    return (int8_t)DrawOnVisibleFlag;
 }
 
 /*

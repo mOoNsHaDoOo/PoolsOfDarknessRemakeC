@@ -539,7 +539,7 @@ int8_t ListMenu(char *prompt, char *hotkeys, int16_t left, int16_t top, int16_t 
 
     InvalidateMenuBar();
     BeginGadgets();
-    DrawOnFrontScreen(1);
+    DrawOnHiddenScreen(1);
     SetDrawMode(1);
     ClearStatusLine();
     AddMenuBarGadgets(count, words, prompt, 0, 1);

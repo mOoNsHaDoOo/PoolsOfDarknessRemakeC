@@ -162,7 +162,7 @@ void DrawOverheadMap(int16_t x, int16_t y, int16_t facing)
     int8_t col, row, map_x, map_y;
     int16_t icon;
 
-    DrawOnFrontScreen(1);
+    DrawOnHiddenScreen(1);
     left = (int8_t)MinWord(5, (int8_t)((int8_t)x - 5));
     left = (int8_t)MaxWord(0, left);
     party_col = (int8_t)x - left;
@@ -229,7 +229,7 @@ void DrawSkyGround(void)
     if (SquareFlagsHere & SQUARE_INDOORS) {
         if (BackdropPicture == NULL)
             LoadBackdrop(CurrentWallSet);
-        DrawFrameFrontAtCell(cell_x, cell_y, 1, 0, BackdropPicture);
+        DrawFrameHiddenAtCell(cell_x, cell_y, 1, 0, BackdropPicture);
         if (!BackdropShown) {
             BackdropChanged = 1;
             BackdropShown = 1;
@@ -258,5 +258,5 @@ void DrawSkyGround(void)
         BackdropChanged = 1;
         BackdropShown = 0;
     }
-    DrawFrameFrontAtCell(cell_x, cell_y, 1, 0, SkyGroundPicture);
+    DrawFrameHiddenAtCell(cell_x, cell_y, 1, 0, SkyGroundPicture);
 }

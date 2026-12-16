@@ -20,7 +20,7 @@ extern struct PictureSlot *CurrentPicture;   /* $74D78 picture whose palette is 
 extern int32_t CurrentPictureSize;                   /* $721B4 size of its resource when chosen */
 extern uint8_t PicturePalette[0x60];       /* $74D18 32 colours, R G B */
 extern uint8_t PaletteChanged;             /* $721B3 */
-extern uint8_t DrawingOnFront;             /* $721B1 drawing on the visible screen */
+extern uint8_t DrawingOnHidden;            /* $721B1 drawing on the hidden screen until UpdateScreen */
 extern uint8_t DrawMode;                   /* $721B2 2: drawing animations (no updates) */
 extern struct SavedPlane SavedScreenArea[];  /* $74A48 saved screen area, one block per plane */
 
@@ -52,24 +52,26 @@ int8_t PictureFrameCount(struct PictureSlot *pic)
 }
 
 /*
- * DrawFrameFrontAtCell   [$2c42e]
- * Draws frame of the picture on the visible screen, at a third of cell
- * of the combat or overland map.
+ * DrawFrameHiddenAtCell   [$2c42e]
+ * Draws frame of the picture on the hidden screen (DrawOnHiddenScreen,
+ * the visible one copied to it first), at a third of cell of the combat
+ * or overland map; the next UpdateScreen shows it.
  */
-void DrawFrameFrontAtCell(int16_t x, int16_t y, int16_t frame, int16_t unused, struct PictureSlot *pic)
+void DrawFrameHiddenAtCell(int16_t x, int16_t y, int16_t frame, int16_t unused, struct PictureSlot *pic)
 {
-    DrawOnFrontScreen(1);
+    DrawOnHiddenScreen(1);
     DrawResourcePicture(VIRTUAL_MAP(y), VIRTUAL_MAP(x), pic->resource, frame);
 }
 
 /*
- * DrawFrameFrontAt   [$2c462]
- * Draws frame of the picture on the visible screen at x, y (virtual
- * coordinates).
+ * DrawFrameHiddenAt   [$2c462]
+ * Draws frame of the picture on the hidden screen (DrawOnHiddenScreen,
+ * the visible one copied to it first) at x, y (virtual coordinates); the
+ * next UpdateScreen shows it.
  */
-void DrawFrameFrontAt(int16_t x, int16_t y, int16_t frame, int16_t unused, struct PictureSlot *pic)
+void DrawFrameHiddenAt(int16_t x, int16_t y, int16_t frame, int16_t unused, struct PictureSlot *pic)
 {
-    DrawOnFrontScreen(1);
+    DrawOnHiddenScreen(1);
     DrawResourcePicture(y, x, pic->resource, (uint8_t)frame);
 }
 
@@ -121,18 +123,19 @@ void FindPictureFrameId(struct PictureSlot *pic, int16_t id)
 }
 
 /*
- * DrawOnFrontScreen   [$2c53c]
- * Further drawing goes to the visible screen (copying the hidden one to
- * it first when asked), except while animating.
+ * DrawOnHiddenScreen   [$2c53c]
+ * Further drawing goes to the hidden screen (copying the visible one to
+ * it first when asked), until UpdateScreen brings it to the front;
+ * nothing changes when already there or while animating.
  */
-void DrawOnFrontScreen(int16_t copy_hidden)
+void DrawOnHiddenScreen(int16_t copy_visible)
 {
-    if (DrawingOnFront || DrawMode == DRAW_ANIMATION)
+    if (DrawingOnHidden || DrawMode == DRAW_ANIMATION)
         return;
-    if ((int8_t)copy_hidden)
-        CopyHiddenScreen();
+    if ((int8_t)copy_visible)
+        CopyVisibleToHidden();
     SelectDrawBuffer(0);
-    DrawingOnFront = 1;
+    DrawingOnHidden = 1;
 }
 
 /*
@@ -170,8 +173,10 @@ void SetCurrentPicture(struct PictureSlot *pic)
  * UpdateScreen   [$2c5e8]
  * Shows what was drawn, unless animating: with a changed palette, the
  * palette of the game (resource 0) with colours 1-3 and 19-31 of the
- * current picture; when drawing on the visible screen, the screens are
- * swapped back.  (The original passes SetPaletteSwap a second word, 0,
+ * current picture; after DrawOnHiddenScreen, the hidden screen is brought
+ * to the front (SwapScreens, or SetPaletteSwap / LoadResourcePalette with
+ * swap for a changed palette) and the drawing goes back to the visible
+ * screen.  (The original passes SetPaletteSwap a second word, 0,
  * that it does not read.)
  */
 void UpdateScreen(void)
@@ -190,7 +195,7 @@ void UpdateScreen(void)
                 colour = 18;
         }
     }
-    if (DrawingOnFront) {
+    if (DrawingOnHidden) {
         if (!PaletteChanged)
             SwapScreens();
         else if (CurrentPicture != NULL)
@@ -198,7 +203,7 @@ void UpdateScreen(void)
         else
             LoadResourcePalette(0, 0, 1, 1);
         SelectDrawBuffer(1);
-        DrawingOnFront = 0;
+        DrawingOnHidden = 0;
     } else if (PaletteChanged) {
         if (CurrentPicture != NULL)
             SetPalette(palette);

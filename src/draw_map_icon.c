@@ -16,11 +16,12 @@ extern uint16_t MapIconSetLast[];           /* $71C24 last icon number of set n 
 
 /*
  * DrawMapIcon   [$47150]
- * Draws map icon number icon at cell (x, y): over the background when
- * in_front (animation frame frame), else as a plain picture.  Icon 0 is
+ * Draws map icon number icon at cell (x, y): with to_hidden on the hidden
+ * screen, the visible one copied to it first (DrawFrameHiddenAtCell; frame
+ * is passed on but not used), else on the drawing buffer.  Icon 0 is
  * nothing; a set not loaded and without a picture block is skipped.
  */
-void DrawMapIcon(int16_t x, int16_t y, int16_t icon, int16_t in_front, int16_t frame)
+void DrawMapIcon(int16_t x, int16_t y, int16_t icon, int16_t to_hidden, int16_t frame)
 {
     uint8_t set;
     uint8_t saved;
@@ -39,8 +40,8 @@ void DrawMapIcon(int16_t x, int16_t y, int16_t icon, int16_t in_front, int16_t f
         PicFileNumber = saved;
     }
     entry = icon - MapIconSetBase[set] + 1;
-    if ((int8_t)in_front)
-        DrawFrameFrontAtCell((int8_t)x, (int8_t)y, entry, (uint8_t)frame, MapIconSets[set]);
+    if ((int8_t)to_hidden)
+        DrawFrameHiddenAtCell((int8_t)x, (int8_t)y, entry, (uint8_t)frame, MapIconSets[set]);
     else
         DrawPictureFrameAtCell((int8_t)x, (int8_t)y, entry, MapIconSets[set]);
 }

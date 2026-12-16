@@ -11,11 +11,11 @@
 	xref	_SwapScreensEntry2
 	xref	_SwapScreens
 	xref	_ShowFrontScreen
-	xref	_CopyHiddenScreen
+	xref	_CopyVisibleToHidden
 	xref	_SwapAndCopyScreen
 	xref	_MergeScreenPlanes
 	xref	_SelectDrawBuffer
-	xref	_DrawingHidden
+	xref	_DrawingOnVisible
 	xref	_ReadFontFile
 	xref	_LoadFontFile
 	xref	_ColourPlaneMasks
@@ -63,7 +63,7 @@
 
 ; _ShowFrontScreen [$52fe0-$53000] is implemented in C (src/)
 
-; _CopyHiddenScreen [$53000-$5320a] is implemented in C (src/)
+; _CopyVisibleToHidden [$53000-$5320a] is implemented in C (src/)
 
 ; _SwapAndCopyScreen [$5320a-$53214] is implemented in C (src/)
 
@@ -71,7 +71,7 @@
 
 ; _SelectDrawBuffer [$53362-$5338a] is implemented in C (src/)
 
-; _DrawingHidden [$5338a-$53392] is implemented in C (src/)
+; _DrawingOnVisible [$5338a-$53392] is implemented in C (src/)
 
 ; _ReadFontFile [$53392-$533d8] is implemented in C (src/)
 

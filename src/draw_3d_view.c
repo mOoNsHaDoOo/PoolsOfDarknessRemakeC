@@ -191,7 +191,7 @@ void Draw3DView(int16_t x, int16_t y, int16_t facing)
         return;
     }
 
-    DrawOnFrontScreen(1);
+    DrawOnHiddenScreen(1);
     SetClipRect(0x1f4c, 0x1f4c, 0x1f78, 0x1f78);
     ViewRedrawFlag = 0;
     DrawSkyGround();
