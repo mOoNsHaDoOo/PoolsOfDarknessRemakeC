@@ -41,7 +41,7 @@ void ConvertImportCharacter(struct ImportRecord *rec, Player *pl)
     CopyBytes(rec->ability, pl->ability, sizeof(rec->ability));
     pl->exc_strength      = rec->exc_strength;
     pl->exc_strength_base = rec->exc_strength_base;
-    pl->rest_flag         = rec->rest_flag;
+    pl->study_prep_hours  = rec->study_prep_hours;
     pl->thac0_base        = rec->thac0_base;
     pl->race              = rec->race;
     pl->char_class        = rec->char_class;

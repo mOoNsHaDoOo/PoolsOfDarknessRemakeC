@@ -8,7 +8,7 @@
  * picture (BigPicture, $77A4A) */
 struct LoadedPicture {
     uint8_t id;                     /* $FF: none */
-    uint8_t loaded;
+    uint8_t loaded;                 /* set to 1 for slot 0 only; never read */
     struct PictureSlot *picture;
 };
 

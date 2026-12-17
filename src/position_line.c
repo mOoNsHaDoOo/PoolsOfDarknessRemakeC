@@ -162,7 +162,7 @@ void ShowPositionLine(void)
     if (GameMode == GM_CAMP)
         PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, COLOUR_NORMAL, 0,
                 FormatText(FmtCamping, line, MsgCamping));
-    else if (GameVars->flags & FLAG_SEARCH)
+    else if (GameVars->search_flags & FLAG_SEARCH)
         PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, COLOUR_NORMAL, 0,
                 FormatText(FmtSearching, line, MsgSearching));
     else

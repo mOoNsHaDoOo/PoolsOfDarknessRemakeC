@@ -193,9 +193,9 @@ static uint8_t explore_menu(uint8_t *highlight)
  * AdventureLoop   [$301e4]
  * Loads the program of the current area (the first area of a new game or
  * the demo) and plays: the explore menu, then a step forward with the
- * scripts before and after it.  Camping opens the camp menu, and search
- * mode (GameVars->flags above 1) runs the after-step script, both
- * without moving.  When a game is
+ * scripts before and after it.  Camping opens the camp menu, and the look
+ * command (FLAG_LOOKING: GameVars->search_flags above 1) runs the
+ * after-step script in search mode, both without moving.  When a game is
  * loaded (LeaveAdventure) the loop starts again; when the party is dead its
  * members are removed and the load menu may follow.  In the demo the
  * start script plays everything and the party is removed at once.
@@ -256,20 +256,20 @@ void AdventureLoop(void)
             for (;;) {
                 if (!EclNewProgram)
                     GameVars->current_area = EclArea;
-                if (!((GameVars->flags > 1 || choice == EXPLORE_ENCAMP) && PLAYING()))
+                if (!((GameVars->search_flags > 1 || choice == EXPLORE_ENCAMP) && PLAYING()))
                     break;
                 if (choice == EXPLORE_ENCAMP) {
                     EclCampMenu();
                 } else {
                     /* search: the after-step script runs in search mode */
-                    SavedGameFlags = GameVars->flags & FLAG_SEARCH;
-                    GameVars->flags = FLAG_SEARCH;
+                    SavedGameFlags = GameVars->search_flags & FLAG_SEARCH;
+                    GameVars->search_flags = FLAG_SEARCH;
                     ScreenRedrawn = 1;
                     RedrawView();
                     RunEcl(EclEntryAfterStep);
                     if (EclNewProgram)
                         EnterArea();
-                    GameVars->flags = SavedGameFlags;
+                    GameVars->search_flags = SavedGameFlags;
                 }
                 if (PLAYING())
                     choice = explore_menu(&highlight);

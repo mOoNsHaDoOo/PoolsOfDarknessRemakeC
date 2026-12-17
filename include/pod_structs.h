@@ -36,13 +36,13 @@ struct SpellInfo {
     UBYTE duration_per_level;         /* +$05: duration: added per caster level */
     UBYTE targeting;                  /* +$06: targets: low nibble kind, high nibble size */
     UBYTE target_choice;              /* +$07: choice of the target outside combat (0 combat only) */
-    UBYTE save_kind;                  /* +$08: kind of saving throw and damage (0 no saving throw) */
-    UBYTE save_type;                  /* +$09: saving throw (index of Player.saving_throw) */
+    UBYTE save_kind;                  /* +$08: what a successful saving throw does (SAVE_NEGATES, SAVE_HALVES; 0: no saving throw) */
+    UBYTE save_type;                  /* +$09: which saving throw (SAVE_VS_*, index of Player.saving_throw) */
     UBYTE effect;                     /* +$0A: effect added to the targets (0 none; ApplySpellEffect) */
     UBYTE combat_usable;              /* +$0B: can be cast in combat (0 camp only) */
     UBYTE casting_time;               /* +$0C: casting time (segments, /3 = delay) */
     UBYTE ai_level;                   /* +$0D: AI casts it only from this level */
-    UBYTE ai_needs_target;            /* +$0E: 0: no target needed by the AI */
+    UBYTE hits_enemies;               /* +$0E: non zero: aimed at the caster's enemies; 0: at the caster's own side (the AI picks its targets there; a mirror image is not lost to it) */
     UBYTE area;                       /* +$0F: area size around the target (0 single target) */
 };
 
@@ -50,7 +50,7 @@ struct SpellInfo {
 struct Effect {
     UBYTE type;                       /* +$00: type of the effect (code of the handler) */
     UBYTE pad_01;                     /* +$01: alignment byte before the word duration (as the DKK Effect) */
-    UWORD duration;                   /* +$02: remaining duration; 0 = permanent */
+    UWORD duration;                   /* +$02: remaining duration in minutes (a combat round is one minute: ExpireEffects); 0 = permanent */
     UBYTE param;                      /* +$04: parameter/level of the effect */
     UBYTE call_on_remove;             /* +$05: flag: on removal it first calls the handler */
     Effect * next;                    /* +$06: next effect */
@@ -58,7 +58,7 @@ struct Effect {
 
 /* Item type (ItemTypes, 128 x 16 bytes read from a file into the block pointed by DATA $76968): the DKK ItemType with byte damage fields. ($10 bytes) */
 struct ItemType {
-    UBYTE slot;                       /* +$00: kind / readied slot */
+    UBYTE slot;                       /* +$00: slot where it is readied (RD_*, index of Player.readied; wands and staves share $0C) */
     UBYTE hands;                      /* +$01: hands needed (summed into Player.hands_used) */
     UBYTE large_dice_count;           /* +$02: damage dice against large targets: number */
     UBYTE large_dice_sides;           /* +$03: damage dice against large targets: sides */
@@ -127,7 +127,7 @@ struct Player {
     Player * next;                    /* +$00: next party member / combatant */
     Effect * effects;                 /* +$04: effects on the character (added by AddEffect) */
     Item * items;                     /* +$08: items carried */
-    Item * readied[13];               /* +$0C: readied items per slot (0 weapon: sheet row $15, 2: row $16) */
+    Item * readied[13];               /* +$0C: readied items, by slot (RD_*: ItemType.slot) */
     CombatTurn * turn;                /* +$40: combat turn block */
     ULONG experience;                 /* +$44: experience points (sheet: Experience) */
     ULONG experience_max;             /* +$48: experience before a level drain (restored into experience) */
@@ -149,7 +149,7 @@ struct Player {
     AbilityScore ability[6];          /* +$70: STR INT WIS DEX CON CHA (AB_*): base, current */
     UBYTE exc_strength;               /* +$7C: exceptional strength 18/xx (with ability[AB_STR] == 18) */
     UBYTE exc_strength_base;          /* +$7D: base exceptional strength */
-    UBYTE rest_flag;                  /* +$7E: 0, 4 or 6: what resting will do */
+    UBYTE study_prep_hours;           /* +$7E: hours of preparation left before the selected spells are studied while resting: 4, or 6 for a spell above level 2 (PlayerMemorizeMinutes); one less every rest hour (RestHourlyStudyTick); 0: studying */
     UBYTE thac0_base;                 /* +$7F: encoded base THAC0 (60 - THAC0), copied into thac0 */
     UBYTE cure_disease_uses;          /* +$80: paladin: Cure Disease uses left (CanCureDisease, PaladinCureDisease) */
     UBYTE hp_max;                     /* +$81: maximum hit points (healing stops here) */
@@ -182,8 +182,8 @@ struct Player {
     UBYTE icon_slot;                  /* +$BD: slot of the combat icons (0..7) */
     UBYTE icon_size;                  /* +$BE: icon size (1 small, 2 large) */
     UBYTE icon_colour[6];             /* +$BF: icon colours */
-    UBYTE creature_flags;             /* +$C5: creature type flags (bits used by effects and spells) */
-    UBYTE creature_flags2;            /* +$C6: more creature flags (bit 3, bit 1) */
+    UBYTE creature_flags;             /* +$C5: creature type bits CREATURE_* (evil, mammal, ...), tested by effects and spells */
+    UBYTE creature_flags2;            /* +$C6: more creature type bits CREATURE2_* (person, immune to death magic, immune to poison, ...) */
     UBYTE item_count;                 /* +$C7: number of items owned (max 16) */
     UBYTE hands_used;                 /* +$C8: hands used by the readied items (item type table +1) */
     BYTE save_bonus;                  /* +$C9: saving throw bonus: sum of Item.save_bonus of the readied items */
@@ -219,8 +219,8 @@ struct GameVars {
     UBYTE hours;                      /* +$08: clock: hours */
     UBYTE days;                       /* +$09: clock: days (carry at 30) */
     UBYTE months;                     /* +$0A: clock: months (carry at 12) */
-    UBYTE years;                      /* +$0B: clock: last unit (carry at 100: the party ages one year, CarryTimeUnits) */
-    UBYTE years_high;                 /* +$0C: clock: high byte of the year (SetGameTime) */
+    UBYTE years;                      /* +$0B: clock: years, low byte (carry at 100: the party ages one year, CarryTimeUnits) */
+    UBYTE years_high;                 /* +$0C: clock: years, high byte (SetGameTime) */
     UBYTE selected_character;         /* +$0D: index of a party member picked by a script (LOAD CHARACTER, GETTABLE index after the player chose who does it) */
     UBYTE area_entry_point;           /* +$0E: written before NEW ECL / setting the overland position: which entrance of the next area is used */
     UBYTE turn_undead_penalty;        /* +$0F: subtracted from the cleric level in TurnUndead */
@@ -233,7 +233,7 @@ struct GameVars {
     UBYTE current_area;               /* +$16: number of the area (ECL program) being run: area N sets it to N; copied by AdventureLoop */
     UBYTE overland_prev_x;            /* +$17: overland map: previous column */
     UBYTE overland_prev_y;            /* +$18: overland map: previous row */
-    UBYTE flags;                      /* +$19: bit 0: search mode (status line) */
+    UBYTE search_flags;               /* +$19: FLAG_SEARCH (bit 0): search mode, shown on the status line; FLAG_LOOKING (bit 1): a look command (one step of searching) is under way */
     UBYTE hide_coords;                /* +$1A: non zero: the status line does not show x,y */
     UBYTE monster_morale;             /* +$1B: morale of the monsters of the encounter set by the scripts (40..100): a monster flees when its morale falls below 100 - monster_morale (ForceFlee) */
     BYTE party_movement_bonus;        /* +$1C: added to the movement of the party members in combat (ComputeMovement; minimum 1) */
@@ -673,8 +673,8 @@ struct Gadget {
     WORD pointer_image;               /* +$14: mouse pointer shown over the gadget (0: default; UpdateGadgetPointer, WaitGadgetEvent) */
     WORD height;                      /* +$16: area: rows covered (virtual units); radio group: number of buttons; radio button / check box: cells added to the label in the hit test (horizontal); slider: length of the bar; button: label colour when disabled; label: argument of the format */
     WORD width;                       /* +$18: area: columns covered (virtual units); button drawn as a bar: middle pieces (cells); radio group: button selected; slider: number of values */
-    UWORD image;                      /* +$1A: image / text attribute */
-    UBYTE flags;                      /* +$1C: $80 to be redrawn, $40 vertical, bits 0..3 state */
+    UWORD picture;                    /* +$1A: picture: resource library << 10 | number of the first picture (0: the default of the class); button: -1 label only, < -1 a bar of width pieces (-picture gives library and first piece) */
+    UBYTE flags;                      /* +$1C: GADF_*: $01 disabled, $02 hidden, $04 on, $08 pressed, $10 exit, $20 underlined hotkey, $40 horizontal, $80 drawn (cleared: to be redrawn) */
     UBYTE hotkey;                     /* +$1D: hotkey of the gadget (HotkeyMatches) */
     UBYTE hotkey2;                    /* +$1E: second hotkey (HotkeyMatches) */
     UBYTE colour;                     /* +$1F: colour (0: $F0 default) */

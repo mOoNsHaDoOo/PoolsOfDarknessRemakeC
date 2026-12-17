@@ -5,7 +5,7 @@
  ],
  "0x10158": [
   "CancelPendingMemorize",
-  "from MemorizeMenu: clears memorized[] entries with bit $80 (not yet learned) and rest_flag"
+  "from MemorizeMenu: clears memorized[] entries with bit $80 (not yet learned) and study_prep_hours"
  ],
  "0x10250": [
   "SpellsLeftToMemorize",
@@ -2929,7 +2929,7 @@
  ],
  "0x13234": [
   "RestHourlyStudyTick",
-  "every 12th 5-minute rest step decrements rest_flag of each member and runs ScribeNextScroll/MemorizeNextSpell (after RestStudyTick in 132b2)"
+  "every 12th 5-minute rest step decrements study_prep_hours of each member and runs ScribeNextScroll/MemorizeNextSpell (after RestStudyTick in 132b2)"
  ],
  "0x14994": [
   "CombatWallBetween",

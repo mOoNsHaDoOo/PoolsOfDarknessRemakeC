@@ -233,7 +233,7 @@ struct StudyState {
     uint8_t  year_passed;               /* +$00 a party member has aged a year
                                          *      (CarryTimeUnits, haste) */
     uint8_t  delay[8];                  /* +$01 per party member (from 1): rest
-                                         *      steps before his next spell is learned */
+                                         *      steps before their next spell is learned */
 };
 
 /* ------------------------------------------------------------------ */
@@ -271,10 +271,11 @@ extern struct PictureSlot *CombatIconPic;       /* $77942 icons of the combatant
 
 /* a scrolling list of entries (list_box.c) */
 struct ListBox {
-    int16_t  top;                       /* +$00 first row, in quarters of a row */
-    int16_t  left;                      /* +$02 first column, in quarters */
+    int16_t  top;                       /* +$00 top row, virtual units from VIRTUAL_ORIGIN
+                                         *      (4 per text row) */
+    int16_t  left;                      /* +$02 left column, virtual units (4 per text column) */
     int16_t  lines;                     /* +$04 lines shown */
-    int16_t  width;                     /* +$06 columns */
+    int16_t  width;                     /* +$06 text columns */
     int16_t  scroll_bar;                /* +$08 1 page buttons, 2 slider */
     int16_t  first;                     /* +$0A entry on the first line */
     int16_t  selected;                  /* +$0C entry highlighted */
@@ -361,7 +362,7 @@ struct ClassAlignments {
 
 /* ClassThac0Table[class] ($71DE0) */
 struct ClassThac0 {
-    uint8_t  level[22];
+    uint8_t  by_level[22];              /* encoded THAC0 (60 - THAC0) at each level */
 };
 
 /* the three coin counts starting at Player.platinum */
@@ -442,7 +443,8 @@ struct SndVoice {
     struct SndChannel *channel;         /* +$00 NULL: free */
     struct SndInstrument *instrument;   /* +$04 */
     struct SndEnvPoint *env;            /* +$08 current envelope point */
-    int32_t  owner;                     /* +$0C */
+    int32_t  sample_handle;             /* +$0C sample played: handle | audio channel |
+                                         *      $80000000 (SC_STOP_SAMPLE, SC_CHECK_SAMPLE); 0 none */
     int32_t  elapsed;                   /* +$10 time in the current state */
     int32_t  seg_left;                  /* +$14 time left in the segment (x256) */
     int32_t  glide_elapsed;             /* +$18 portamento time (x256) */

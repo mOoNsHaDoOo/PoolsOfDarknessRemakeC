@@ -286,7 +286,7 @@ int8_t AiSpellTargetScore(Player *caster, int16_t spell_w)
     uint8_t range, size, count, i;
     int8_t x, y;
 
-    if (SpellTable[spell].ai_needs_target == 0)
+    if (SpellTable[spell].hits_enemies == 0)
         side = caster->combat_side;
     else
         side = IsPartySide(caster);
@@ -336,7 +336,7 @@ int8_t CombatSpellTargets(int16_t spell_w, struct TargetSel *aim)
     int16_t from_x, from_y, best_dx, best_dy;
     uint16_t range;
 
-    if (SpellTable[spell].ai_needs_target == 0)
+    if (SpellTable[spell].hits_enemies == 0)
         side = CurrentPlayer->combat_side;
     else
         side = IsPartySide(CurrentPlayer);

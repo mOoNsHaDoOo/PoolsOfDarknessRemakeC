@@ -132,8 +132,8 @@ void SliderDrawKnob(Gadget *slider, int16_t old_pos, int16_t new_pos)
             y = old_pos;
             VirtualOffsetToPixel(old_pos, VIRTUAL_ORIGIN, VIRTUAL_ORIGIN + 4, 0, &y, &x);
             SetClipRect(old_pos, VIRTUAL_ORIGIN, y, VIRTUAL_ORIGIN + 0xa0);
-            DrawResourcePicture(slider->top, slider->left, (int16_t)slider->image >> 10,
-                                slider->image & 0x3ff);
+            DrawResourcePicture(slider->top, slider->left, (int16_t)slider->picture >> 10,
+                                slider->picture & 0x3ff);
             ResetClipRect();
         }
     }
@@ -141,7 +141,7 @@ void SliderDrawKnob(Gadget *slider, int16_t old_pos, int16_t new_pos)
         DrawHorizontalSlider(slider->top, new_pos, 0, 0x23, 2);
     else
         DrawResourcePicture(new_pos, slider->left,
-                            slider->image ? (int16_t)slider->image >> 10 : 0, KNOB_PICTURE);
+                            slider->picture ? (int16_t)slider->picture >> 10 : 0, KNOB_PICTURE);
 }
 
 /*
@@ -320,8 +320,8 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
 
     case GMSG_DRAW:
         slider->flags |= GADF_DRAWN;
-        DrawResourcePicture(slider->top, slider->left, (int16_t)slider->image >> 10,
-                            slider->image & 0x3ff);
+        DrawResourcePicture(slider->top, slider->left, (int16_t)slider->picture >> 10,
+                            slider->picture & 0x3ff);
         if (horizontal) {
             DrawResourcePicture(slider->top, slider->left - 6, 0, 0x17);
             DrawResourcePicture(slider->top, slider->left + slider->height + 2, 0, 0x15);

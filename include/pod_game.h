@@ -418,7 +418,7 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
 #define START_XP_DOUBLE      750000L
 #define START_XP_TRIPLE      500000L
 
-/* GameVars->flags */
+/* GameVars->search_flags */
 #define FLAG_SEARCH          0x01   /* search mode */
 #define FLAG_LOOKING         0x02   /* the look command: one step of searching */
 

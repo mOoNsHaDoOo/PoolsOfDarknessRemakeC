@@ -88,7 +88,7 @@ void ShopMenu(void)
 
         switch (choice) {
         case SHOP_BUY:      ShopBuyItem(); break;
-        case SHOP_VIEW:     CharacterViewMenu(&f.view_flag); break;
+        case SHOP_VIEW:     CharacterViewMenu(&f.view_done); break;
         case SHOP_TAKE:     TakeMoney(); break;
         case SHOP_POOL:     PoolPartyMoney(); break;
         case SHOP_SHARE:    SharePooledMoney(); break;

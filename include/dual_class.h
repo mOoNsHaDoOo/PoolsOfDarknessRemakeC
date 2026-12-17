@@ -10,7 +10,7 @@
 
 /* saving throws per level, 5 kinds (DATA $7189E, $6E bytes per class) */
 struct ClassSaves {
-    uint8_t level[22][5];
+    uint8_t by_level[22][5];            /* [level][SAVE_VS_*]: the value to roll */
 };
 
 

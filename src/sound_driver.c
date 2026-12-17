@@ -356,7 +356,7 @@ failed:
     voice->state = SVS_FREE;
     voice->flags = 0;
     voice->priority = 0;
-    voice->owner = 0;
+    voice->sample_handle = 0;
 }
 
 /*
@@ -956,7 +956,7 @@ int32_t __saveds __asm SndCheckSample(register __a0 struct SndVoice *voice)
     } else {
         voice->flags &= ~SVF_SAMPLE;
         voice->priority = 0;
-        voice->owner = 0;
+        voice->sample_handle = 0;
         if (voice->link != voice->hw_channel)
             SndCheckSample(&SndVoices[voice->link]);
     }
@@ -994,7 +994,7 @@ static void stop_sample_voice(struct SndVoice *voice)
     voice->state = SVS_FREE;
     voice->flags = 0;
     voice->priority = 0;
-    voice->owner = 0;
+    voice->sample_handle = 0;
 }
 
 /* SC_PLAY_NOTE: the note is stopped by SndTick after its duration */
@@ -1094,8 +1094,8 @@ static void command_play_sample(struct SndSampleCmd *cmd)
     voice->link = voice->hw_channel;
     if (request2 != NULL)
         voice->link = voice2->hw_channel;
-    voice->owner = (SndNextSampleHandle | voice->hw_channel) | 0x80000000;
-    SndCommandArg = voice->owner;
+    voice->sample_handle = (SndNextSampleHandle | voice->hw_channel) | 0x80000000;
+    SndCommandArg = voice->sample_handle;
     SndNextSampleHandle = (SndNextSampleHandle + 4) & ~3;
 }
 
@@ -1125,7 +1125,7 @@ void __saveds SndCommandHandler(void)
     } else if (command == SC_STOP_SAMPLE) {
         handle = SndCommandArg;
         voice = &SndVoices[handle & 3];
-        if (voice->owner == handle) {
+        if (voice->sample_handle == handle) {
             if (voice->flags & SVF_SAMPLE)
                 stop_sample_voice(voice);
             if (voice->link != voice->hw_channel) {
@@ -1138,7 +1138,7 @@ void __saveds SndCommandHandler(void)
     } else if (command == SC_CHECK_SAMPLE) {
         handle = SndCommandArg;
         voice = &SndVoices[handle & 3];
-        if (voice->owner == handle && SndCheckSample(voice) != 0)
+        if (voice->sample_handle == handle && SndCheckSample(voice) != 0)
             SndCommandArg = 1;
         else
             SndCommandArg = 0;

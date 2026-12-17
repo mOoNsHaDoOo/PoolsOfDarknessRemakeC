@@ -59,9 +59,9 @@ int8_t IsPartyOrderMoving(void)
  * PlayerMemorizeMinutes   [$10018]
  * Minutes this character needs to memorize the selected spells and to
  * scribe the selected scroll spells: 15 minutes per spell level, plus
- * rest_flag hours: 4 hours for any work, 6 when a spell is above level 2
+ * study_prep_hours: 4 hours for any work, 6 when a spell is above level 2
  * (the spells of the book count only while the character is active).
- * Also sets pl->rest_flag: 0 nothing to do, 4 something to learn, 6 a
+ * Also sets pl->study_prep_hours: 0 nothing to do, 4 something to learn, 6 a
  * spell above level 2.
  */
 int16_t PlayerMemorizeMinutes(struct Player *pl)
@@ -105,7 +105,7 @@ int16_t PlayerMemorizeMinutes(struct Player *pl)
         flag = 4;
     if (book_max > 2 || scroll_max > 2)
         flag = 6;
-    pl->rest_flag = flag;
+    pl->study_prep_hours = flag;
 
     return (int16_t)(flag * 60 + book_sum * 15 + scroll_sum * 15);
 }
@@ -122,7 +122,7 @@ void CancelPendingMemorize(struct Player *pl)
         if (pl->memorized[i] & SPELL_SELECTED)
             pl->memorized[i] = 0;
     }
-    pl->rest_flag = 0;
+    pl->study_prep_hours = 0;
 }
 
 /* clears the "to be scribed" mark of the three spells of a scroll */

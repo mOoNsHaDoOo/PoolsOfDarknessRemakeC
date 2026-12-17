@@ -120,7 +120,7 @@ void AddUiGadget(int16_t kind, ...)
             g->width = va_arg(ap, int16_t);
             break;
         case GMSG_IMAGE:
-            g->image = va_arg(ap, int16_t);
+            g->picture = va_arg(ap, int16_t);
             break;
         case GMSG_COLOUR:
             g->colour = (uint8_t)va_arg(ap, int16_t);
