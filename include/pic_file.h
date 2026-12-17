@@ -27,7 +27,7 @@ int8_t StringLess(char *a, char *b);
 int8_t StringStartsWith(char *text, char *start);
 int8_t StringIsPrefix(char *start, char *text);
 void WaitMillis(int16_t ms);
-void DrawPicFrame(int16_t x, int16_t y, int16_t draw, int16_t frame);
+void DrawPicFrame(int16_t column, int16_t row, int16_t draw, int16_t frame);
 void LoadPicFile(char *name, int16_t id, int16_t unused, struct PicInfo *info);
 
 #endif

@@ -124,18 +124,18 @@ int16_t ClassLevel(struct Player *pl, int16_t cls)
  * level 11, then a fixed amount per level; $7FFFFFFF (never) from level
  * 41.  The character is not used.
  */
-int32_t ExperienceForLevel(struct Player *pl, int16_t level, int16_t cls)
+int32_t ExperienceForLevel(struct Player *pl, int16_t level, int16_t cls_word)
 {
     uint8_t lvl = (uint8_t)level;
-    int8_t c = (int8_t)cls;
+    int8_t cls = (int8_t)cls_word;
     int32_t needed = INT32_MAX;
 
     if (lvl <= MAX_LEVEL) {
         if (lvl < MAX_TABLE_LEVEL)
-            needed = XpTable[c].for_level[lvl];
+            needed = XpTable[cls].for_level[lvl];
         else
-            needed = XpTable[c].for_level[MAX_TABLE_LEVEL - 1]
-                   + (int32_t)(int16_t)(lvl - (MAX_TABLE_LEVEL - 1)) * ExperiencePerHighLevel[c];
+            needed = XpTable[cls].for_level[MAX_TABLE_LEVEL - 1]
+                   + (int32_t)(int16_t)(lvl - (MAX_TABLE_LEVEL - 1)) * ExperiencePerHighLevel[cls];
     }
     return needed;
 }

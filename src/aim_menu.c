@@ -57,7 +57,7 @@ int8_t IsBackstab(struct Player *attacker, struct Player *defender)
 void ShowMissileAttack(struct Player *attacker, struct Player *defender, struct Item *missile)
 {
     uint8_t dir, frames, delay;
-    int8_t ax, ay, dx, dy;
+    int8_t attacker_x, attacker_y, defender_x, defender_y;
 
     dir = DirectionToward(attacker, defender);
     frames = 1;
@@ -90,11 +90,11 @@ void ShowMissileAttack(struct Player *attacker, struct Player *defender, struct 
         PlaySound(SOUND_MISS);
         break;
     }
-    dy = CombatantY(defender);
-    dx = CombatantX(defender);
-    ay = CombatantY(attacker);
-    ax = CombatantX(attacker);
-    AnimateMissile(ax, ay, dx, dy, frames, delay);
+    defender_y = CombatantY(defender);
+    defender_x = CombatantX(defender);
+    attacker_y = CombatantY(attacker);
+    attacker_x = CombatantX(attacker);
+    AnimateMissile(attacker_x, attacker_y, defender_x, defender_y, frames, delay);
 }
 
 /*
@@ -126,11 +126,11 @@ void ComputeEnemyStrength(void)
 int8_t SideMaxMovement(struct Player *pl)
 {
     uint8_t best = 0, speed;
-    struct Player *c;
+    struct Player *combatant;
 
-    for (c = PartyList; c != NULL; c = c->next) {
-        if ((uint8_t)IsPartySide(pl) == c->combat_side && c->active) {
-            speed = (uint8_t)ComputeMovement(c) / 2;
+    for (combatant = PartyList; combatant != NULL; combatant = combatant->next) {
+        if ((uint8_t)IsPartySide(pl) == combatant->combat_side && combatant->active) {
+            speed = (uint8_t)ComputeMovement(combatant) / 2;
             if (speed > best)
                 best = speed;
         }
@@ -176,18 +176,18 @@ int8_t AimMenu(struct Player *aimer, struct Player *target, int16_t range, int16
              int16_t square_ok, int16_t combatant_ok, int16_t can_target, int16_t x, int16_t y)
 {
     uint16_t distance = 0xff;
-    uint8_t saved_flag, entry;
+    uint8_t saved_sight_through, entry;
     uint8_t count;
     int8_t to_x = (int8_t)x, to_y = (int8_t)y;   /* LineOfSight outputs, not used */
     int8_t from_x, from_y;
     struct Item *ammo;
 
-    saved_flag = Combatants.map->sight_through;
+    saved_sight_through = Combatants.map->sight_through;
     Combatants.map->sight_through = 1;
     from_y = CombatantY(aimer);
     from_x = CombatantX(aimer);
     LineOfSight(from_x, from_y, &to_x, &to_y, &distance);
-    Combatants.map->sight_through = saved_flag;
+    Combatants.map->sight_through = saved_sight_through;
     distance >>= 1;
     if ((int8_t)attacking)
         PrintAt(0, MESSAGE_ROW, COLOUR_NORMAL, 0, FormatText(FmtRangeValue, AimRangeLabel, distance));

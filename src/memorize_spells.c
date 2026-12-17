@@ -70,7 +70,7 @@ int16_t PlayerMemorizeMinutes(struct Player *pl)
     uint8_t lvl;
     uint8_t book_max = 0, book_sum = 0;       /* spells being memorized */
     uint8_t scroll_max = 0, scroll_sum = 0;   /* spells being scribed */
-    uint8_t flag;
+    uint8_t rest_hours;
     struct Item *it, *holder;
 
     for (i = 0; i <= MEMORIZED_SIZE - 1; i++) {
@@ -100,14 +100,14 @@ int16_t PlayerMemorizeMinutes(struct Player *pl)
         } while (it->type == IT_BUNDLE && holder != NULL);
     }
 
-    flag = 0;
+    rest_hours = 0;
     if (book_sum > 0 || scroll_sum > 0)
-        flag = 4;
+        rest_hours = 4;
     if (book_max > 2 || scroll_max > 2)
-        flag = 6;
-    pl->rest_flag = flag;
+        rest_hours = 6;
+    pl->rest_flag = rest_hours;
 
-    return (int16_t)(flag * 60 + book_sum * 15 + scroll_sum * 15);
+    return (int16_t)(rest_hours * 60 + book_sum * 15 + scroll_sum * 15);
 }
 
 /*

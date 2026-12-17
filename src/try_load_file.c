@@ -26,31 +26,31 @@ extern __far char TextDriveDF1[];       /* $4FA69 */
  */
 int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, FileCallback callback)
 {
-    uint8_t d = (uint8_t)disk;
+    uint8_t disk_char = (uint8_t)disk;
     int8_t fixed;
     int16_t slot, tries, file;
     char path[FILE_NAME_SIZE];
 
-    if (d & DISK_FIXED_DRIVE) {
+    if (disk_char & DISK_FIXED_DRIVE) {
         fixed = 1;
-        d &= (uint8_t)~DISK_FIXED_DRIVE;
-    } else if (IsLowerCase((int8_t)d)) {
+        disk_char &= (uint8_t)~DISK_FIXED_DRIVE;
+    } else if (IsLowerCase((int8_t)disk_char)) {
         fixed = 1;
-        d = (uint8_t)ToUpperCase((int8_t)d);
+        disk_char = (uint8_t)ToUpperCase((int8_t)disk_char);
     } else {
         fixed = 0;
     }
-    if (d == DISK_SAVE)
+    if (disk_char == DISK_SAVE)
         slot = SAVE_DISK_SLOT;
-    else if (IsUpperCase((int8_t)d))
-        slot = (int8_t)d - 'A';
-    else if (IsDigitChar((int8_t)d))
-        slot = (int8_t)d - '0';
+    else if (IsUpperCase((int8_t)disk_char))
+        slot = (int8_t)disk_char - 'A';
+    else if (IsDigitChar((int8_t)disk_char))
+        slot = (int8_t)disk_char - '0';
     else
         slot = 0;
 
     for (tries = 3; --tries >= 0; ) {
-        BuildDiskPath(path, (int8_t)d, d != 0 ? DriveOfDisk[slot] : 0, name);
+        BuildDiskPath(path, (int8_t)disk_char, disk_char != 0 ? DriveOfDisk[slot] : 0, name);
         /* the original also passes the mode (0 for FILE_DELETE) to the
          * open functions, which do not read it */
         if (mode == FILE_CREATE || (file = FileOpenExisting(path)) >= 0) {
@@ -77,7 +77,7 @@ int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, FileCallback callback
             WaitForInput();
             AskForDisk(DISK_PROMPT_RESTORE, 0, 0);
         }
-        if (d == 0 || fixed)
+        if (disk_char == 0 || fixed)
             return 0;
         /* the next drive */
         if (++DriveOfDisk[slot] > MAX_DRIVE) {

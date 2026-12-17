@@ -27,7 +27,7 @@ extern __far char MsgSurrenders[];      /* $175E2 */
 int8_t ForceFlee(struct Player *mon)
 {
     int8_t result = 0;
-    uint8_t side_movement;
+    uint8_t enemy_movement;
 
     mon->turn->fleeing = 0;
     if (mon->turn->forced_flee) {
@@ -52,8 +52,8 @@ int8_t ForceFlee(struct Player *mon)
         MoraleValue != 0 && mon->combat_side != SIDE_PARTY)
         return result;
 
-    side_movement = SideMaxMovement(mon);
-    if ((uint8_t)ComputeMovement(mon) / 2 >= side_movement) {
+    enemy_movement = SideMaxMovement(mon);
+    if ((uint8_t)ComputeMovement(mon) / 2 >= enemy_movement) {
         mon->turn->fleeing = 1;
     } else if (mon->ability[AB_INT].current >= MIN_INT_SURRENDER) {
         LeaveCombat(mon, LEAVE_SURRENDER, MsgSurrenders);

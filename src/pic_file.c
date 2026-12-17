@@ -285,15 +285,15 @@ void WaitMillis(int16_t ms)
  * the given cell, over the backdrop (frame 1) when frame is not 0; then
  * it becomes the current picture and the screen is updated.
  */
-void DrawPicFrame(int16_t x, int16_t y, int16_t draw, int16_t frame)
+void DrawPicFrame(int16_t column, int16_t row, int16_t draw, int16_t frame)
 {
     if (PicFilePicture == NULL)
         return;
     if ((int8_t)draw) {
         DrawOnHiddenScreen(1);
         if ((uint8_t)frame > 0)
-            DrawPictureFrameAtCell(x, y, 1, PicFilePicture);
-        DrawPictureFrameAtCell(x, y, (uint8_t)frame + 1, PicFilePicture);
+            DrawPictureFrameAtCell(column, row, 1, PicFilePicture);
+        DrawPictureFrameAtCell(column, row, (uint8_t)frame + 1, PicFilePicture);
     }
     SetCurrentPicture(PicFilePicture);
     UpdateScreen();

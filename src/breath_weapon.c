@@ -30,15 +30,15 @@ extern __far char MsgBreathes[];         /* $445DD format: breathes <kind> */
  */
 void BreathWeapon(struct Player *monster, struct Effect *breath)
 {
-    uint8_t cone_a = (uint8_t)__builtin_getreg(REG_D3);
-    uint8_t cone_b = (uint8_t)__builtin_getreg(REG_D4);
+    uint8_t cone_spread = (uint8_t)__builtin_getreg(REG_D3);
+    uint8_t cone_length = (uint8_t)__builtin_getreg(REG_D4);
     struct Player *target;
     int16_t damage;
     int8_t x, y;
     int8_t saved;
     uint8_t dir;
     uint8_t i;
-    char kind[21];
+    char breath_name[21];
     char *text;
     int8_t tx, ty;
 
@@ -55,23 +55,23 @@ void BreathWeapon(struct Player *monster, struct Effect *breath)
     case EF_BREATH_GREAT_FIRE:
     case EF_BREATH_FIRE:
         DamageType = DMG_BREATH_FIRE;
-        cone_a = 3;
-        cone_b = 9;
-        strcpy(kind, MsgFire);
+        cone_spread = 3;
+        cone_length = 9;
+        strcpy(breath_name, MsgFire);
         if (breath->type == EF_BREATH_GREAT_FIRE)
             damage = RollDamageDice(24, 10) + 12;
         break;
     case EF_BREATH_COLD:
         DamageType = DMG_BREATH_COLD;
-        cone_a = 3;
-        cone_b = 7;
-        strcpy(kind, MsgCold);
+        cone_spread = 3;
+        cone_length = 7;
+        strcpy(breath_name, MsgCold);
         break;
     case EF_BREATH_ACID:
         DamageType = DMG_BREATH;
-        cone_a = 1;
-        cone_b = 6;
-        strcpy(kind, MsgAcid);
+        cone_spread = 1;
+        cone_length = 6;
+        strcpy(breath_name, MsgAcid);
         break;
     }
 
@@ -79,13 +79,13 @@ void BreathWeapon(struct Player *monster, struct Effect *breath)
     y = CombatantY(monster);
     (*ChooseSpellTargetsHook)(SP_HOLD_PERSON, 1, &TargetsChosen);
     if (TargetsChosen) {
-        FindConeTargets(x, y, TargetX, TargetY, cone_a, cone_b);
+        FindConeTargets(x, y, TargetX, TargetY, cone_spread, cone_length);
         for (i = 1; i <= SpellTargetCount; i++) {
             if ((uint8_t)IsPartySide(monster) != SpellTargets[i]->combat_side)
                 TargetsChosen = 0;
         }
         if (SpellTargetCount != 0 && TargetsChosen) {
-            text = FormatText(MsgBreathes, kind);
+            text = FormatText(MsgBreathes, breath_name);
             PlayerMessage(monster, text, PANEL_MESSAGE_ROW, 1);
             dir = DirectionToward(monster, FirstSpellTarget);
             ShowCombatantPanel(monster);

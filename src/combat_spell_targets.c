@@ -155,9 +155,9 @@ void MoveAimCursorTo(int16_t mode, int16_t row, int16_t column)
  * (spells below level 5), a minor globe (below level 4) or more than 100%
  * magic resistance makes it worthless.
  */
-int8_t AiSpellWorth(Player *pl, int16_t spell_w, int16_t side)
+int8_t AiSpellWorth(Player *pl, int16_t spell_word, int16_t side)
 {
-    uint8_t spell = (uint8_t)spell_w;
+    uint8_t spell = (uint8_t)spell_word;
     uint8_t effect, level;
     int8_t worth = 0;
     struct Effect *found;
@@ -278,9 +278,9 @@ int8_t AiSpellWorth(Player *pl, int16_t spell_w, int16_t side)
  * spell with targets on anyone within its range (the first one found
  * where it is worth something).
  */
-int8_t AiSpellTargetScore(Player *caster, int16_t spell_w)
+int8_t AiSpellTargetScore(Player *caster, int16_t spell_word)
 {
-    uint8_t spell = (uint8_t)spell_w;
+    uint8_t spell = (uint8_t)spell_word;
     int8_t side;
     int8_t worth;
     uint8_t range, size, count, i;
@@ -319,9 +319,9 @@ int8_t AiSpellTargetScore(Player *caster, int16_t spell_w)
  * barrier, not cloudkill (sic).  Returns 1 with the square in *aim, 0
  * when no centre is worth anything.
  */
-int8_t CombatSpellTargets(int16_t spell_w, struct TargetSel *aim)
+int8_t CombatSpellTargets(int16_t spell_word, struct TargetSel *aim)
 {
-    uint8_t spell = (uint8_t)spell_w;
+    uint8_t spell = (uint8_t)spell_word;
     int8_t side;
     int8_t found = 0;
     int16_t radius, reach, span;

@@ -245,7 +245,7 @@ void ComputeHealTime(uint16_t *cure4, uint16_t *cure3, uint16_t *cure2, uint16_t
 {
     struct Player *pl;
     uint16_t t_light = 0, t_druid = 0, t_serious = 0, t_critical = 0, t_heal = 0;
-    uint16_t longest = 0, t;
+    uint16_t longest = 0, member_time;
     uint8_t n;
 
     *cure1 = 0;
@@ -267,9 +267,9 @@ void ComputeHealTime(uint16_t *cure4, uint16_t *cure3, uint16_t *cure2, uint16_t
             *cure4 += pl->spells_per_level[SLOTS(SPELLS_CLERIC, 6)];
             t_heal = pl->spells_per_level[SLOTS(SPELLS_CLERIC, 6)] * 90;
         }
-        t = t_light + t_druid + t_serious + t_critical + t_heal;
-        if (longest < t)
-            longest = t;
+        member_time = t_light + t_druid + t_serious + t_critical + t_heal;
+        if (longest < member_time)
+            longest = member_time;
     }
     if ((uint16_t)PartyHitPointsLost() < *hit_points)
         longest /= (uint16_t)(*hit_points / (uint16_t)PartyHitPointsLost());

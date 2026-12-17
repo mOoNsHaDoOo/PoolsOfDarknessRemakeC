@@ -9,7 +9,7 @@ void UnusedReturn1c70c(void);
 void DefaultCombatIcon(void);
 void SetModifyingNewCharacter(int16_t is_new);
 int8_t IsModifyingNewCharacter(void);
-void DrawIconPreview(int16_t col, int16_t row);
+void DrawIconPreview(int16_t column, int16_t row);
 void IconHeadDoneClick(void);
 void CancelIconHeadPick(void);
 void HeadGridClick(int16_t gadget, int16_t y, int16_t x);

@@ -126,20 +126,20 @@ int8_t IsModifyingNewCharacter(void)
 
 /*
  * DrawIconPreview   [$1c7f4]
- * Draws the edited icon at (col, row) in its ready pose, in a cleared
+ * Draws the edited icon at (column, row) in its ready pose, in a cleared
  * frame, and three columns to the right in its attack pose, in the
  * selection frame.  The rows are passed less 1000, which DrawCombatIcon
  * adds back.
  */
-void DrawIconPreview(int16_t col_w, int16_t row_w)
+void DrawIconPreview(int16_t column_word, int16_t row_word)
 {
-    uint8_t col = (uint8_t)col_w;
-    uint8_t row = (uint8_t)row_w;
+    uint8_t column = (uint8_t)column_word;
+    uint8_t row = (uint8_t)row_word;
 
-    DrawCombatIcon(col, row - 1000, 0, 0, ICON_FRAME_CLEAR);
-    DrawCombatIcon(col + 3, row - 1000, 0, 0, ICON_FRAME_SEL);
-    DrawCombatIcon(col, row - 1000, 0, 0, ICON_EDITED);
-    DrawCombatIcon(col + 3, row - 1000, 0, 1, ICON_EDITED);
+    DrawCombatIcon(column, row - 1000, 0, 0, ICON_FRAME_CLEAR);
+    DrawCombatIcon(column + 3, row - 1000, 0, 0, ICON_FRAME_SEL);
+    DrawCombatIcon(column, row - 1000, 0, 0, ICON_EDITED);
+    DrawCombatIcon(column + 3, row - 1000, 0, 1, ICON_EDITED);
     UpdateScreen();
 }
 

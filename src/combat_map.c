@@ -435,37 +435,37 @@ int8_t CombatantVisible(Player *pl, int16_t whole)
  */
 int8_t ScrollViewTo(int16_t x, int16_t y, int16_t margin)
 {
-    int8_t tx = (int8_t)x, ty = (int8_t)y;
+    int8_t target_x = (int8_t)x, target_y = (int8_t)y;
     int8_t centre_x, centre_y;
     int8_t left, right, top, bottom;
     int8_t col, row, map_x, map_y;
-    uint8_t m;
+    uint8_t cell_margin;
 
     centre_x = (int8_t)(MAP->view_x + 3);
     centre_y = (int8_t)(MAP->view_y + 3);
-    m = (uint8_t)margin;
+    cell_margin = (uint8_t)margin;
     if ((uint8_t)margin == 0xff)
-        m = 0;
-    left = (int8_t)(centre_x - m);
-    right = (int8_t)(centre_x + m);
-    top = (int8_t)(centre_y - m);
-    bottom = (int8_t)(centre_y + m);
-    if ((uint8_t)margin != 0xff && tx >= left && tx <= right && ty >= top && ty <= bottom)
+        cell_margin = 0;
+    left = (int8_t)(centre_x - cell_margin);
+    right = (int8_t)(centre_x + cell_margin);
+    top = (int8_t)(centre_y - cell_margin);
+    bottom = (int8_t)(centre_y + cell_margin);
+    if ((uint8_t)margin != 0xff && target_x >= left && target_x <= right && target_y >= top && target_y <= bottom)
         return 0;
 
     /* move the centre towards the cell, keeping the view on the map */
-    if (tx < left) {
-        while (tx < centre_x && centre_x > 3)
+    if (target_x < left) {
+        while (target_x < centre_x && centre_x > 3)
             centre_x--;
-    } else if (tx > right) {
-        while (tx > centre_x && centre_x < MAP_WIDTH - 4)
+    } else if (target_x > right) {
+        while (target_x > centre_x && centre_x < MAP_WIDTH - 4)
             centre_x++;
     }
-    if (ty < top) {
-        while (ty < centre_y && centre_y > 3)
+    if (target_y < top) {
+        while (target_y < centre_y && centre_y > 3)
             centre_y--;
-    } else if (ty > bottom) {
-        while (ty > centre_y && centre_y < MAP_HEIGHT - 4)
+    } else if (target_y > bottom) {
+        while (target_y > centre_y && centre_y < MAP_HEIGHT - 4)
             centre_y++;
     }
     MAP->view_x = centre_x - 3;
@@ -619,7 +619,7 @@ struct ProbeLocals {
  */
 void ProbeCombatStep(Player *pl, int16_t dir, uint8_t *occupant, uint8_t *terrain, uint8_t *special)
 {
-    struct ProbeLocals l;
+    struct ProbeLocals locals;
     uint8_t index, part, worst_cost;
     int8_t x, cell_x, cell_y;
 
@@ -629,25 +629,25 @@ void ProbeCombatStep(Player *pl, int16_t dir, uint8_t *occupant, uint8_t *terrai
     *special = 0;
     index = (uint8_t)CombatantIndex(pl);
     x = (int8_t)CombatantPos[index].x;
-    l.y = (int8_t)CombatantPos[index].y;
+    locals.y = (int8_t)CombatantPos[index].y;
     for (part = 0; part < SHAPE_PARTS; part++) {
-        if (!ShapeCell(CombatantPos[index].shape, part, &l.dx, &l.dy))
+        if (!ShapeCell(CombatantPos[index].shape, part, &locals.dx, &locals.dy))
             continue;
-        cell_x = (int8_t)(x + l.dx + DirDX[(uint8_t)dir]);
-        cell_y = (int8_t)(l.y + l.dy + DirDY[(uint8_t)dir]);
-        CombatMapCell(cell_x, cell_y, &l.who, &l.terrain);
-        if (l.who == index)
-            l.who = 0;
-        if (l.who != 0)
-            *occupant = l.who;
-        if (l.terrain == CLOUD_BLADE_BARRIER || l.terrain == CLOUD_CLOUDKILL ||
-            l.terrain == CLOUD_STINKING || l.terrain == CLOUD_1D6)
-            *special = l.terrain;
-        if (l.terrain == 0 || *terrain == 0) {
+        cell_x = (int8_t)(x + locals.dx + DirDX[(uint8_t)dir]);
+        cell_y = (int8_t)(locals.y + locals.dy + DirDY[(uint8_t)dir]);
+        CombatMapCell(cell_x, cell_y, &locals.who, &locals.terrain);
+        if (locals.who == index)
+            locals.who = 0;
+        if (locals.who != 0)
+            *occupant = locals.who;
+        if (locals.terrain == CLOUD_BLADE_BARRIER || locals.terrain == CLOUD_CLOUDKILL ||
+            locals.terrain == CLOUD_STINKING || locals.terrain == CLOUD_1D6)
+            *special = locals.terrain;
+        if (locals.terrain == 0 || *terrain == 0) {
             *terrain = 0;
-        } else if (CombatTileInfo[l.terrain].move_cost >= worst_cost) {
-            worst_cost = CombatTileInfo[l.terrain].move_cost;
-            *terrain = l.terrain;
+        } else if (CombatTileInfo[locals.terrain].move_cost >= worst_cost) {
+            worst_cost = CombatTileInfo[locals.terrain].move_cost;
+            *terrain = locals.terrain;
         }
     }
 }
@@ -738,7 +738,7 @@ struct PlaceLocals {
  */
 int8_t PlaceCombatant(Player *pl, int16_t x, int16_t y, int16_t revive)
 {
-    struct PlaceLocals l;
+    struct PlaceLocals locals;
     uint8_t index, i;
     int8_t placed, body_left;
 
@@ -749,8 +749,8 @@ int8_t PlaceCombatant(Player *pl, int16_t x, int16_t y, int16_t revive)
     CombatantPos[index].shape = pl->combat_size & 0x7f;
     CombatantPos[index].x = (uint8_t)x;
     CombatantPos[index].y = (uint8_t)y;
-    ProbeCombatStep(pl, DIR_NONE, &l.who, &l.terrain, &l.special);
-    if (l.who != 0 || l.terrain == 0 || CombatTileInfo[l.terrain].move_cost == IMPASSABLE) {
+    ProbeCombatStep(pl, DIR_NONE, &locals.who, &locals.terrain, &locals.special);
+    if (locals.who != 0 || locals.terrain == 0 || CombatTileInfo[locals.terrain].move_cost == IMPASSABLE) {
         CombatantPos[index].shape = 0;
         return placed;
     }
@@ -759,7 +759,7 @@ int8_t PlaceCombatant(Player *pl, int16_t x, int16_t y, int16_t revive)
         for (i = 1; i <= BodyCount; i++) {
             if (Bodies[i].pl == pl) {
                 if (Bodies[i].cell != CELL_BODY)
-                    l.terrain = Bodies[i].cell;
+                    locals.terrain = Bodies[i].cell;
                 SetMem(&Bodies[i], sizeof(struct Body), 0);
             }
         }
@@ -769,7 +769,7 @@ int8_t PlaceCombatant(Player *pl, int16_t x, int16_t y, int16_t revive)
                 body_left = 1;
         }
         if (!body_left)
-            MAP->cell[(uint8_t)y][(uint8_t)x] = l.terrain;
+            MAP->cell[(uint8_t)y][(uint8_t)x] = locals.terrain;
     }
     RebuildOccupancy();
     return placed;
@@ -843,42 +843,42 @@ int8_t CombatCellWithOverlays(int16_t x, int16_t y)
 
 /*
  * DirectionBetween   [$49e56]
- * Direction (0 north .. 7, clockwise) from x1, y1 towards x2, y2: the
- * first direction whose 45-degree sector holds the target.
+ * Direction (0 north .. 7, clockwise) from from_x, from_y towards to_x,
+ * to_y: the first direction whose 45-degree sector holds the target.
  */
-int8_t DirectionBetween(int16_t x1, int16_t y1, int16_t x2, int16_t y2)
+int8_t DirectionBetween(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y)
 {
     int16_t dx, dy;
     uint8_t dir = 0;
     int8_t found = 0;
 
-    dx = AbsByte(x2 - x1);
-    dy = AbsByte(y2 - y1);
+    dx = AbsByte(to_x - from_x);
+    dy = AbsByte(to_y - from_y);
     while (!found) {
         switch (dir) {
         case DIR_NORTH:
-            found = !(y1 < y2 || dy < STEEP(dx));
+            found = !(from_y < to_y || dy < STEEP(dx));
             break;
         case DIR_NORTHEAST:
-            found = y2 < y1 && x1 < x2 && dy <= STEEP(dx) && SHALLOW(dx) <= dy;
+            found = to_y < from_y && from_x < to_x && dy <= STEEP(dx) && SHALLOW(dx) <= dy;
             break;
         case DIR_EAST:
-            found = !(x2 < x1 || SHALLOW(dx) < dy);
+            found = !(to_x < from_x || SHALLOW(dx) < dy);
             break;
         case DIR_SOUTHEAST:
-            found = y1 < y2 && x1 < x2 && dy <= STEEP(dx) && SHALLOW(dx) <= dy;
+            found = from_y < to_y && from_x < to_x && dy <= STEEP(dx) && SHALLOW(dx) <= dy;
             break;
         case DIR_SOUTH:
-            found = !(y2 < y1 || dy < STEEP(dx));
+            found = !(to_y < from_y || dy < STEEP(dx));
             break;
         case DIR_SOUTHWEST:
-            found = y1 < y2 && x2 < x1 && dy <= STEEP(dx) && SHALLOW(dx) <= dy;
+            found = from_y < to_y && to_x < from_x && dy <= STEEP(dx) && SHALLOW(dx) <= dy;
             break;
         case DIR_WEST:
-            found = !(x1 < x2 || SHALLOW(dx) < dy);
+            found = !(from_x < to_x || SHALLOW(dx) < dy);
             break;
         case DIR_NORTHWEST:
-            found = y2 < y1 && x2 < x1 && dy <= STEEP(dx) && SHALLOW(dx) <= dy;
+            found = to_y < from_y && to_x < from_x && dy <= STEEP(dx) && SHALLOW(dx) <= dy;
             break;
         }
         if (!found)
