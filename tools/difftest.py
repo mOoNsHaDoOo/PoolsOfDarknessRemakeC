@@ -4,8 +4,8 @@
 Both executables are loaded into two emulated 68000s (Musashi through the
 machine68k module of amitools):
 
-  A = orig/pod.exe   code at $010000, data at $070000, A4 = $077FFE
-  B = build/pod      code at $100000, data placed so that every original
+  A = orig/pod.exe   code at $600000 (ACODE), data at $070000, A4 = $077FFE
+  B = build/pod      code at $700000 (BCODE), data placed so that every original
                      global sits at the same address as in A
                      (A4 = B's _LinkerDB)
 
