@@ -128,9 +128,13 @@ class Image:
         self.sym = {}
         bases = [code_base]
         if align_data:
-            # place DATA so that _DAT_xxxxx lands on xxxxx
+            # place DATA so that every named global (tools/names.json, and
+            # any _DAT_xxxxx left) lands on its address in the original
             d = hs[1].symbols
+            names = json.load(open(os.path.join(ROOT, 'tools/names.json')))
+            addr = {'_' + v: int(k, 16) for k, v in names.items()}
             shifts = {int(n[5:], 16) - off for n, off in d.items() if n.startswith('_DAT_')}
+            shifts |= {addr[n] - off for n, off in d.items() if n in addr and addr[n] >= 0x70000}
             assert len(shifts) == 1, 'data layout differs from the original: %s' % sorted(shifts)[:4]
             bases.append(shifts.pop())
         else:
