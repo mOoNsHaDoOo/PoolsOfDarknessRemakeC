@@ -180,8 +180,8 @@ void UpdateClassAbilities(Player *pl)
     for (cls = 0; cls < CLASS_COUNT; cls++) {
         level = (uint8_t)ClassLevel(pl, cls);
         capped = (level > MAX_THAC0_LEVEL) ? MAX_THAC0_LEVEL : level;
-        if (ClassThac0Table[cls].level[capped] > pl->thac0_base)
-            pl->thac0_base = ClassThac0Table[cls].level[capped];
+        if (ClassThac0Table[cls].by_level[capped] > pl->thac0_base)
+            pl->thac0_base = ClassThac0Table[cls].by_level[capped];
         if (pl->highest_level < level)
             pl->highest_level = level;
         switch (cls) {
@@ -318,8 +318,8 @@ void ComputeSavingThrows(Player *pl)
             if (level == 0)
                 continue;
             capped = (level > MAX_SAVE_LEVEL) ? MAX_SAVE_LEVEL : level;
-            if (ClassSaveTable[cls].level[capped][kind] < *save)
-                *save = ClassSaveTable[cls].level[capped][kind];
+            if (ClassSaveTable[cls].by_level[capped][kind] < *save)
+                *save = ClassSaveTable[cls].by_level[capped][kind];
             if (kind == 0 && con_item) {
                 switch (pl->ability[AB_CON].current) {
                 case 4: case 5: case 6:

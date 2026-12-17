@@ -265,9 +265,9 @@ void InitNewCharacterClass(void)
     for (cls = 0; cls <= CL_THIEF; cls++) {
         if (NewCharacter->level[cls] == 0)
             continue;
-        thac0 = ClassThac0Table[cls].level[NewCharacter->level[cls]];
+        thac0 = ClassThac0Table[cls].by_level[NewCharacter->level[cls]];
         if (thac0 > NewCharacter->thac0_base)
-            NewCharacter->thac0_base = ClassThac0Table[cls].level[NewCharacter->level[cls]];
+            NewCharacter->thac0_base = ClassThac0Table[cls].by_level[NewCharacter->level[cls]];
         NewCharacter->weapon_mask += ClassWeaponMasks[cls];
     }
     ComputeSavingThrows(NewCharacter);

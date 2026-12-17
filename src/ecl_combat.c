@@ -109,7 +109,7 @@ void EclCombat(void)
             LoadBigPic(AreaStyleBigPics[GameVars->area_style]);
     }
     GameMode = GameVars->dungeon_area ? GM_EXPLORE : GM_OVERLAND;
-    GameVars->flags &= FLAG_SEARCH;     /* only the search mode is kept */
+    GameVars->search_flags &= FLAG_SEARCH;     /* only the search mode is kept */
     SetMem(EncounterPicShown, sizeof(EncounterPicShown), 0);
     YesNoKeys = 0;
     if (redraw) {

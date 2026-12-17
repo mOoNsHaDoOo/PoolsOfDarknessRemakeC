@@ -50,13 +50,13 @@ Spell descriptor (SpellTable, DATA $72726): 16 bytes per spell id, same layout a
 | `$05` | `UBYTE` | `duration_per_level` | duration: added per caster level |
 | `$06` | `UBYTE` | `targeting` | targets: low nibble kind, high nibble size |
 | `$07` | `UBYTE` | `target_choice` | choice of the target outside combat (0 combat only) |
-| `$08` | `UBYTE` | `save_kind` | kind of saving throw and damage (0 no saving throw) |
-| `$09` | `UBYTE` | `save_type` | saving throw (index of Player.saving_throw) |
+| `$08` | `UBYTE` | `save_kind` | what a successful saving throw does (SAVE_NEGATES, SAVE_HALVES; 0: no saving throw) |
+| `$09` | `UBYTE` | `save_type` | which saving throw (SAVE_VS_*, index of Player.saving_throw) |
 | `$0A` | `UBYTE` | `effect` | effect added to the targets (0 none; ApplySpellEffect) |
 | `$0B` | `UBYTE` | `combat_usable` | can be cast in combat (0 camp only) |
 | `$0C` | `UBYTE` | `casting_time` | casting time (segments, /3 = delay) |
 | `$0D` | `UBYTE` | `ai_level` | AI casts it only from this level |
-| `$0E` | `UBYTE` | `ai_needs_target` | 0: no target needed by the AI |
+| `$0E` | `UBYTE` | `hits_enemies` | non zero: aimed at the caster's enemies; 0: at the caster's own side (the AI picks its targets there; a mirror image is not lost to it) |
 | `$0F` | `UBYTE` | `area` | area size around the target (0 single target) |
 
 ## `Effect` ($A byte)
@@ -67,7 +67,7 @@ Effect/ability on a character ($0A bytes, pool DATA $775A2; list from Player.eff
 |---|---|---|---|
 | `$00` | `UBYTE` | `type` | type of the effect (code of the handler) |
 | `$01` | `UBYTE` | `pad_01` | alignment byte before the word duration (as the DKK Effect) |
-| `$02` | `UWORD` | `duration` | remaining duration; 0 = permanent |
+| `$02` | `UWORD` | `duration` | remaining duration in minutes (a combat round is one minute: ExpireEffects); 0 = permanent |
 | `$04` | `UBYTE` | `param` | parameter/level of the effect |
 | `$05` | `UBYTE` | `call_on_remove` | flag: on removal it first calls the handler |
 | `$06` | `Effect *` | `next` | next effect |
@@ -78,7 +78,7 @@ Item type (ItemTypes, 128 x 16 bytes read from a file into the block pointed by 
 
 | Offset | Tipo | Campo | Significato |
 |---|---|---|---|
-| `$00` | `UBYTE` | `slot` | kind / readied slot |
+| `$00` | `UBYTE` | `slot` | slot where it is readied (RD_*, index of Player.readied; wands and staves share $0C) |
 | `$01` | `UBYTE` | `hands` | hands needed (summed into Player.hands_used) |
 | `$02` | `UBYTE` | `large_dice_count` | damage dice against large targets: number |
 | `$03` | `UBYTE` | `large_dice_sides` | damage dice against large targets: sides |
@@ -156,7 +156,7 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$00` | `Player *` | `next` | next party member / combatant |
 | `$04` | `Effect *` | `effects` | effects on the character (added by AddEffect) |
 | `$08` | `Item *` | `items` | items carried |
-| `$0C` | `Item *[13]` | `readied` | readied items per slot (0 weapon: sheet row $15, 2: row $16) |
+| `$0C` | `Item *[13]` | `readied` | readied items, by slot (RD_*: ItemType.slot) |
 | `$40` | `CombatTurn *` | `turn` | combat turn block |
 | `$44` | `ULONG` | `experience` | experience points (sheet: Experience) |
 | `$48` | `ULONG` | `experience_max` | experience before a level drain (restored into experience) |
@@ -178,7 +178,7 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$70` | `AbilityScore[6]` | `ability` | STR INT WIS DEX CON CHA (AB_*): base, current |
 | `$7C` | `UBYTE` | `exc_strength` | exceptional strength 18/xx (with ability[AB_STR] == 18) |
 | `$7D` | `UBYTE` | `exc_strength_base` | base exceptional strength |
-| `$7E` | `UBYTE` | `rest_flag` | 0, 4 or 6: what resting will do |
+| `$7E` | `UBYTE` | `study_prep_hours` | hours of preparation left before the selected spells are studied while resting: 4, or 6 for a spell above level 2 (PlayerMemorizeMinutes); one less every rest hour (RestHourlyStudyTick); 0: studying |
 | `$7F` | `UBYTE` | `thac0_base` | encoded base THAC0 (60 - THAC0), copied into thac0 |
 | `$80` | `UBYTE` | `cure_disease_uses` | paladin: Cure Disease uses left (CanCureDisease, PaladinCureDisease) |
 | `$81` | `UBYTE` | `hp_max` | maximum hit points (healing stops here) |
@@ -211,8 +211,8 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$BD` | `UBYTE` | `icon_slot` | slot of the combat icons (0..7) |
 | `$BE` | `UBYTE` | `icon_size` | icon size (1 small, 2 large) |
 | `$BF` | `UBYTE[6]` | `icon_colour` | icon colours |
-| `$C5` | `UBYTE` | `creature_flags` | creature type flags (bits used by effects and spells) |
-| `$C6` | `UBYTE` | `creature_flags2` | more creature flags (bit 3, bit 1) |
+| `$C5` | `UBYTE` | `creature_flags` | creature type bits CREATURE_* (evil, mammal, ...), tested by effects and spells |
+| `$C6` | `UBYTE` | `creature_flags2` | more creature type bits CREATURE2_* (person, immune to death magic, immune to poison, ...) |
 | `$C7` | `UBYTE` | `item_count` | number of items owned (max 16) |
 | `$C8` | `UBYTE` | `hands_used` | hands used by the readied items (item type table +1) |
 | `$C9` | `BYTE` | `save_bonus` | saving throw bonus: sum of Item.save_bonus of the readied items |
@@ -251,8 +251,8 @@ Game state block saved with the game ($400 bytes from GameVars + 1: GameVars poi
 | `$08` | `UBYTE` | `hours` | clock: hours |
 | `$09` | `UBYTE` | `days` | clock: days (carry at 30) |
 | `$0A` | `UBYTE` | `months` | clock: months (carry at 12) |
-| `$0B` | `UBYTE` | `years` | clock: last unit (carry at 100: the party ages one year, CarryTimeUnits) |
-| `$0C` | `UBYTE` | `years_high` | clock: high byte of the year (SetGameTime) |
+| `$0B` | `UBYTE` | `years` | clock: years, low byte (carry at 100: the party ages one year, CarryTimeUnits) |
+| `$0C` | `UBYTE` | `years_high` | clock: years, high byte (SetGameTime) |
 | `$0D` | `UBYTE` | `selected_character` | index of a party member picked by a script (LOAD CHARACTER, GETTABLE index after the player chose who does it) |
 | `$0E` | `UBYTE` | `area_entry_point` | written before NEW ECL / setting the overland position: which entrance of the next area is used |
 | `$0F` | `UBYTE` | `turn_undead_penalty` | subtracted from the cleric level in TurnUndead |
@@ -265,7 +265,7 @@ Game state block saved with the game ($400 bytes from GameVars + 1: GameVars poi
 | `$16` | `UBYTE` | `current_area` | number of the area (ECL program) being run: area N sets it to N; copied by AdventureLoop |
 | `$17` | `UBYTE` | `overland_prev_x` | overland map: previous column |
 | `$18` | `UBYTE` | `overland_prev_y` | overland map: previous row |
-| `$19` | `UBYTE` | `flags` | bit 0: search mode (status line) |
+| `$19` | `UBYTE` | `search_flags` | FLAG_SEARCH (bit 0): search mode, shown on the status line; FLAG_LOOKING (bit 1): a look command (one step of searching) is under way |
 | `$1A` | `UBYTE` | `hide_coords` | non zero: the status line does not show x,y |
 | `$1B` | `UBYTE` | `monster_morale` | morale of the monsters of the encounter set by the scripts (40..100): a monster flees when its morale falls below 100 - monster_morale (ForceFlee) |
 | `$1C` | `BYTE` | `party_movement_bonus` | added to the movement of the party members in combat (ComputeMovement; minimum 1) |
@@ -708,8 +708,8 @@ User interface gadget (GadgetTable, $20 bytes each): the handler of its class re
 | `$14` | `WORD` | `pointer_image` | mouse pointer shown over the gadget (0: default; UpdateGadgetPointer, WaitGadgetEvent) |
 | `$16` | `WORD` | `height` | area: rows covered (virtual units); radio group: number of buttons; radio button / check box: cells added to the label in the hit test (horizontal); slider: length of the bar; button: label colour when disabled; label: argument of the format |
 | `$18` | `WORD` | `width` | area: columns covered (virtual units); button drawn as a bar: middle pieces (cells); radio group: button selected; slider: number of values |
-| `$1A` | `UWORD` | `image` | image / text attribute |
-| `$1C` | `UBYTE` | `flags` | $80 to be redrawn, $40 vertical, bits 0..3 state |
+| `$1A` | `UWORD` | `picture` | picture: resource library << 10 \| number of the first picture (0: the default of the class); button: -1 label only, < -1 a bar of width pieces (-picture gives library and first piece) |
+| `$1C` | `UBYTE` | `flags` | GADF_*: $01 disabled, $02 hidden, $04 on, $08 pressed, $10 exit, $20 underlined hotkey, $40 horizontal, $80 drawn (cleared: to be redrawn) |
 | `$1D` | `UBYTE` | `hotkey` | hotkey of the gadget (HotkeyMatches) |
 | `$1E` | `UBYTE` | `hotkey2` | second hotkey (HotkeyMatches) |
 | `$1F` | `UBYTE` | `colour` | colour (0: $F0 default) |

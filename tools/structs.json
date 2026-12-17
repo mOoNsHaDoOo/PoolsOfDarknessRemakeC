@@ -88,14 +88,14 @@
      "UBYTE",
      1,
      "save_kind",
-     "kind of saving throw and damage (0 no saving throw)"
+     "what a successful saving throw does (SAVE_NEGATES, SAVE_HALVES; 0: no saving throw)"
     ],
     [
      9,
      "UBYTE",
      1,
      "save_type",
-     "saving throw (index of Player.saving_throw)"
+     "which saving throw (SAVE_VS_*, index of Player.saving_throw)"
     ],
     [
      10,
@@ -129,8 +129,8 @@
      14,
      "UBYTE",
      1,
-     "ai_needs_target",
-     "0: no target needed by the AI"
+     "hits_enemies",
+     "non zero: aimed at the caster's enemies; 0: at the caster's own side (the AI picks its targets there; a mirror image is not lost to it)"
     ],
     [
      15,
@@ -165,7 +165,7 @@
      "UWORD",
      1,
      "duration",
-     "remaining duration; 0 = permanent"
+     "remaining duration in minutes (a combat round is one minute: ExpireEffects); 0 = permanent"
     ],
     [
      4,
@@ -200,7 +200,7 @@
      "UBYTE",
      1,
      "slot",
-     "kind / readied slot"
+     "slot where it is readied (RD_*, index of Player.readied; wands and staves share $0C)"
     ],
     [
      1,
@@ -620,7 +620,7 @@
      "Item *",
      13,
      "readied",
-     "readied items per slot (0 weapon: sheet row $15, 2: row $16)"
+     "readied items, by slot (RD_*: ItemType.slot)"
     ],
     [
      64,
@@ -773,8 +773,8 @@
      126,
      "UBYTE",
      1,
-     "rest_flag",
-     "0, 4 or 6: what resting will do"
+     "study_prep_hours",
+     "hours of preparation left before the selected spells are studied while resting: 4, or 6 for a spell above level 2 (PlayerMemorizeMinutes); one less every rest hour (RestHourlyStudyTick); 0: studying"
     ],
     [
      127,
@@ -1005,14 +1005,14 @@
      "UBYTE",
      1,
      "creature_flags",
-     "creature type flags (bits used by effects and spells)"
+     "creature type bits CREATURE_* (evil, mammal, ...), tested by effects and spells"
     ],
     [
      198,
      "UBYTE",
      1,
      "creature_flags2",
-     "more creature flags (bit 3, bit 1)"
+     "more creature type bits CREATURE2_* (person, immune to death magic, immune to poison, ...)"
     ],
     [
      199,
@@ -1243,14 +1243,14 @@
      "UBYTE",
      1,
      "years",
-     "clock: last unit (carry at 100: the party ages one year, CarryTimeUnits)"
+     "clock: years, low byte (carry at 100: the party ages one year, CarryTimeUnits)"
     ],
     [
      12,
      "UBYTE",
      1,
      "years_high",
-     "clock: high byte of the year (SetGameTime)"
+     "clock: years, high byte (SetGameTime)"
     ],
     [
      13,
@@ -1340,8 +1340,8 @@
      25,
      "UBYTE",
      1,
-     "flags",
-     "bit 0: search mode (status line)"
+     "search_flags",
+     "FLAG_SEARCH (bit 0): search mode, shown on the status line; FLAG_LOOKING (bit 1): a look command (one step of searching) is under way"
     ],
     [
      26,
@@ -4399,15 +4399,15 @@
      26,
      "UWORD",
      1,
-     "image",
-     "image / text attribute"
+     "picture",
+     "picture: resource library << 10 | number of the first picture (0: the default of the class); button: -1 label only, < -1 a bar of width pieces (-picture gives library and first piece)"
     ],
     [
      28,
      "UBYTE",
      1,
      "flags",
-     "$80 to be redrawn, $40 vertical, bits 0..3 state"
+     "GADF_*: $01 disabled, $02 hidden, $04 on, $08 pressed, $10 exit, $20 underlined hotkey, $40 horizontal, $80 drawn (cleared: to be redrawn)"
     ],
     [
      29,

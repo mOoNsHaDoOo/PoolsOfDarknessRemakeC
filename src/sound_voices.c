@@ -424,7 +424,7 @@ void __saveds __asm SndReleaseVoice(register __a0 struct SndVoice *voice)
     voice->state = SVS_FREE;
     voice->flags = 0;
     voice->priority = 0;
-    voice->owner = 0;
+    voice->sample_handle = 0;
     SndStopChannel(voice->hw_channel);
 }
 

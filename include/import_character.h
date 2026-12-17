@@ -15,7 +15,7 @@ struct ImportRecord {
     uint8_t exc_strength;             /* +$1C */
     uint8_t exc_strength_base;        /* +$1D */
     uint8_t unused_1e[0x4b];          /* +$1E */
-    uint8_t rest_flag;                /* +$69 */
+    uint8_t study_prep_hours;         /* +$69 */
     uint8_t thac0_base;               /* +$6A */
     uint8_t race;                     /* +$6B 1-based */
     uint8_t char_class;               /* +$6C */

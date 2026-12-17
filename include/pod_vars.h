@@ -470,7 +470,7 @@ extern uint8_t Unused77A04;                      /* $77A04 only cleared at the s
 extern uint8_t TextAreaClear;                    /* $77A05 the text area is clear */
 extern uint8_t PrintReturnPending;               /* $77A07 cleared by PRINT RETURN */
 extern uint8_t TextBoxCleared;                   /* $77A08 set by CLEAR BOX, cleared by EXIT */
-extern uint8_t SavedGameFlags;                   /* $77A09 GameVars->flags kept during a search */
+extern uint8_t SavedGameFlags;                   /* $77A09 GameVars->search_flags kept during a search */
 extern uint8_t EclArea;                          /* $77A0A area whose program is loaded */
 extern int32_t   CombatExperience;               /* $77A0C experience of each member */
 extern uint8_t EncounterPic;                     /* $77A1C */

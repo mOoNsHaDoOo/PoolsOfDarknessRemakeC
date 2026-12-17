@@ -60,7 +60,7 @@ void MirrorImageEffect(struct Player *pl, struct Effect *ef, int16_t removing)
         return;
     if (RollDice(1, ef->param / (1 << IMAGE_SHIFT) + 1) <= 1)
         return;
-    if (AreaSpell && !(CastingSpell != 0 && SpellTable[CastingSpell].ai_needs_target == 0))
+    if (AreaSpell && !(CastingSpell != 0 && SpellTable[CastingSpell].hits_enemies == 0))
         return;
     CancelIncomingEffect(0);
     PlayerMessage(pl, MsgLostAnImage, PANEL_MESSAGE_ROW, 1);

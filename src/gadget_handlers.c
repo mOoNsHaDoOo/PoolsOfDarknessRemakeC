@@ -45,9 +45,9 @@ extern __far char MsgGadgetNoMemory[];  /* $58756 */
 /* the two word arguments of a message as the long the default handler reads */
 #define ARG(a1, a2)     (((int32_t)(a1) << 16) | (uint16_t)(a2))
 
-/* picture library and number of Gadget.image (0: library 0, default) */
-#define IMAGE_LIB(g)    ((g)->image ? (int16_t)(g)->image >> 10 : 0)
-#define IMAGE_PIC(g, d) ((g)->image ? (g)->image & 0x3ff : (d))
+/* picture library and number of Gadget.picture (0: library 0, default) */
+#define IMAGE_LIB(g)    ((g)->picture ? (int16_t)(g)->picture >> 10 : 0)
+#define IMAGE_PIC(g, d) ((g)->picture ? (g)->picture & 0x3ff : (d))
 
 /*
  * AllocSampleBuffer   [$574f8]
@@ -209,7 +209,7 @@ int8_t HotkeyMatches(int16_t hotkey, int16_t key)
 /*
  * DrawGadgetFrame   [$577aa]
  * Draws a gadget made of a picture (picture + state: 0 normal, 1 on,
- * 2 disabled, 3 pressed, 4 pressed and on; Gadget.image, if set, gives the
+ * 2 disabled, 3 pressed, 4 pressed and on; Gadget.picture, if set, gives the
  * library and the first picture) with its label to the right.
  */
 void DrawGadgetFrame(Gadget *gadget, int16_t picture)
@@ -228,7 +228,7 @@ void DrawGadgetFrame(Gadget *gadget, int16_t picture)
         if (gadget->flags & GADF_ON)
             state++;
     }
-    if ((int16_t)gadget->image >= 0)
+    if ((int16_t)gadget->picture >= 0)
         DrawResourcePicture(gadget->top, gadget->left, IMAGE_LIB(gadget),
                             IMAGE_PIC(gadget, picture) + state);
     if (gadget->text == NULL)
@@ -331,8 +331,8 @@ int32_t GadgetDefaultHandler(Gadget *gadget, int16_t message, int32_t arg)
         gadget->width = arg1;
         break;
     case GMSG_IMAGE:
-        if (gadget->image != arg1) {
-            gadget->image = arg1;
+        if (gadget->picture != arg1) {
+            gadget->picture = arg1;
             gadget->flags &= ~GADF_DRAWN;
         }
         break;
@@ -373,7 +373,7 @@ int32_t GadgetDefaultHandler(Gadget *gadget, int16_t message, int32_t arg)
 
 /*
  * ButtonGadgetHandler   [$57bc6]
- * Class 1 (G_BUTTON): push button.  Gadget.image: >= 0 a picture (library << 10 | number, 0:
+ * Class 1 (G_BUTTON): push button.  Gadget.picture: >= 0 a picture (library << 10 | number, 0:
  * the default button) with the label centred on it; < -1 a horizontal
  * bar of `width' pieces (-image gives library and first picture); -1 only
  * the label.  With GADF_HORIZONTAL (or no picture) the label starts at the
@@ -395,12 +395,12 @@ int32_t ButtonGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16
         if (gadget->flags & GADF_HIDDEN)
             return 0;
         state = (gadget->flags & (GADF_DISABLED | GADF_PRESSED)) ? 1 : 0;
-        if ((int16_t)gadget->image >= 0) {
+        if ((int16_t)gadget->picture >= 0) {
             DrawResourcePicture(gadget->top, gadget->left, IMAGE_LIB(gadget),
                                 IMAGE_PIC(gadget, DEFAULT_PICTURE) + state);
-        } else if ((int16_t)gadget->image < -1) {
+        } else if ((int16_t)gadget->picture < -1) {
             /* a horizontal bar: left end, `width' middle pieces, right end */
-            first = -gadget->image;
+            first = -gadget->picture;
             lib = first >> 10;
             first &= 0x3ff;
             if (state)
@@ -416,7 +416,7 @@ int32_t ButtonGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16
         }
         if (gadget->text == NULL)
             return 0;
-        if ((gadget->flags & GADF_HORIZONTAL) || (int16_t)gadget->image < 0) {
+        if ((gadget->flags & GADF_HORIZONTAL) || (int16_t)gadget->picture < 0) {
             left = gadget->left;
         } else {
             /* centre the label on the picture */
@@ -455,11 +455,11 @@ int32_t ButtonGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16
     case GMSG_HIT:
         if (gadget->flags & (GADF_DISABLED | GADF_HIDDEN))
             return 0;
-        if ((int16_t)gadget->image >= 0) {
+        if ((int16_t)gadget->picture >= 0) {
             ImageScreenRect(gadget->top, gadget->left, IMAGE_LIB(gadget),
                             IMAGE_PIC(gadget, DEFAULT_PICTURE), &top,
                             &left, &bottom, &right);
-        } else if ((int16_t)gadget->image == -1) {
+        } else if ((int16_t)gadget->picture == -1) {
             VirtualToPixel(gadget->top, gadget->left, &top, &left);
             VirtualOffsetToPixel(top, left, VIRTUAL_ORIGIN + 4,
                       strlen(gadget->text) * 4 + VIRTUAL_ORIGIN,
@@ -553,9 +553,9 @@ int32_t RadioButtonGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, 
     case GMSG_HIT:
         if (gadget->flags & (GADF_DISABLED | GADF_HIDDEN))
             return 0;
-        if (gadget->image != 0) {
-            ImageScreenRect(gadget->top, gadget->left, (int16_t)gadget->image >> 10,
-                            gadget->image & 0x3ff, &top, &left,
+        if (gadget->picture != 0) {
+            ImageScreenRect(gadget->top, gadget->left, (int16_t)gadget->picture >> 10,
+                            gadget->picture & 0x3ff, &top, &left,
                             &bottom, &right);
             if (top <= arg1 && arg1 < bottom && left <= arg2 && arg2 < right)
                 return 1;

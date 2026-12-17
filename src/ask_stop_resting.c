@@ -4,7 +4,7 @@
  * Resting in camp.  Time passes in steps of 5 minutes until the rest time
  * runs out, the player presses a key and stops, or an encounter interrupts
  * the rest.  Every step heals (RestNaturalHealing) and lets the
- * characters study: after the hours of preparation (Player.rest_flag) each
+ * characters study: after the hours of preparation (Player.study_prep_hours) each
  * selected spell takes 15 minutes per spell level to memorize or scribe.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
@@ -50,7 +50,7 @@ void RestStudyTick(void)
     for (pl = PartyList; pl != NULL; pl = pl->next, member++) {
         if (StudyDelay(member) > 0)
             StudyDelay(member)--;
-        if (StudyDelay(member) == 0 && pl->rest_flag == 0) {
+        if (StudyDelay(member) == 0 && pl->study_prep_hours == 0) {
             learned = 0;
             level = study(pl, &learned);
             StudyDelay(member) = level * STEPS_PER_LEVEL;
@@ -77,7 +77,7 @@ void RestHourlyStudyTick(uint8_t *steps)
     *steps = 0;
     member = 1;
     for (pl = PartyList; pl != NULL; pl = pl->next, member++) {
-        if ((int8_t)pl->rest_flag > 0 && --pl->rest_flag == 0) {
+        if ((int8_t)pl->study_prep_hours > 0 && --pl->study_prep_hours == 0) {
             learned = 1;
             level = study(pl, &learned);
             StudyDelay(member) = level * STEPS_PER_LEVEL;

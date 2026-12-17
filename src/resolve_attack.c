@@ -307,7 +307,7 @@ int8_t AiSelectSpellTarget(struct TargetSel *sel, int8_t *side, struct Player **
     uint8_t range;
 
     *worth = 1;
-    own_side = SpellTable[*spell].ai_needs_target == 0;
+    own_side = SpellTable[*spell].hits_enemies == 0;
     range = SpellRange(*spell);
     if (AiPickTarget(CurrentPlayer, range, 0, 1, own_side)) {
         *target = CurrentPlayer->turn->target;

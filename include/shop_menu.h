@@ -13,7 +13,7 @@ struct ShopFrame {
     uint8_t entry_count;          /* -4: MenuAddEntry */
     uint8_t has_items;            /* -3: TreasureAvailable: items left (the goods of the shop) */
     uint8_t has_money;            /* -2: TreasureAvailable: money left in the pool */
-    uint8_t view_done;            /* -1: CharacterViewMenu: set by the items menu (not used) */
+    uint8_t view_done;            /* -1: *done of CharacterViewMenu (not read) */
 };
 
 void ShopMenu(void);

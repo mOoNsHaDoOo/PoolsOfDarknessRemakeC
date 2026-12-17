@@ -82,7 +82,7 @@ void WalkForward(void)
         PartyY = 0;
     WallAhead = WallType(PartyX, PartyY, PartyFacing);
     SquareFlagsHere = SquareFlags(PartyX, PartyY);
-    if (GameVars->flags & FLAG_SEARCH)
+    if (GameVars->search_flags & FLAG_SEARCH)
         AdvanceTime(1, 2);
     else
         AdvanceTime(1, 1);
@@ -223,11 +223,11 @@ static uint8_t area_menu(uint8_t *highlight)
                 done = 1;
                 break;
             case EXPLORE_SEARCH:
-                GameVars->flags ^= FLAG_SEARCH;
+                GameVars->search_flags ^= FLAG_SEARCH;
                 ShowPositionLine();
                 break;
             case EXPLORE_LOOK:
-                GameVars->flags |= FLAG_LOOKING;
+                GameVars->search_flags |= FLAG_LOOKING;
                 ShowPositionLine();
                 AdvanceTime(1, 2);
                 EclPC = EclEntryAfterStep;
