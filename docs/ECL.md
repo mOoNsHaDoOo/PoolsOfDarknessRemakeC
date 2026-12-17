@@ -19,8 +19,10 @@ python3 tools/ecldis.py /percorso/DISK3/ECL.GLB
 blocco 0 è una tabella, il blocco n è il programma dell'area n.
 `LoadEclProgram` carica il blocco a `EclCode + $8000`, quindi gli indirizzi
 nel codice valgono `$8000 + offset`. Il programma comincia con 5 salti
-(`GOTO`) che `EclStartArea` legge come punti d'ingresso (avvio dell'area,
-passi, ...). Dopo un `RETURN` possono esserci tabelle lette da `GETTABLE`:
+(`GOTO`) che `EclStartArea` legge come punti d'ingresso, nell'ordine:
+a ogni passo, dopo il passo, accampamento, dopo il riposo, ingresso
+nell'area (`EclEntryStep`, `EclEntryAfterStep`, `EclEntryCamp`,
+`EclEntryAfterCamp`, `EclEntryStart`). Dopo un `RETURN` possono esserci tabelle lette da `GETTABLE`:
 il disassemblatore segue il flusso (salti, chiamate, `ON GOTO`, i due rami
 degli `IF`) e non decodifica come istruzioni i byte mai raggiunti.
 

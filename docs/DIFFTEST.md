@@ -4,13 +4,29 @@
 come la funzione originale, eseguendo entrambe in un 68000 emulato (Musashi,
 modulo `machine68k` di amitools).
 
+```bash
+python3 tools/difftest.py [-n CASI] [-j PROCESSI] [-o FILE] [INDIRIZZO ...]
+```
+
+Senza indirizzi (esadecimali, come `37bd4`) prova tutte le funzioni di
+`c_funcs.txt`; `-n` è il numero di casi per funzione (24 per difetto;
+`tools/agentcheck.sh` e `tools/handcheck.sh` ne usano 48), `-j` il numero
+di processi (4), `-o` il file dei risultati (`build/difftest.json`).
+`POD_B` sceglie un altro eseguibile ricostruito al posto di `build/pod`.
+Ogni funzione dà `ok`, `FAIL` (con il primo punto di differenza),
+`nosym` (nessun simbolo con quel nome nell'eseguibile ricostruito) o
+`ERROR` (eccezione nel test stesso). Ultimo giro completo: 1558 `ok`, 27 `nosym`, 9 `FAIL`
+(`FindInArea`, `QuitGame`, `DumpResourceGroups`, `GlibInsertItem`,
+`GlibDeleteItem`, `GlibResizeItem`, `CreateStdIO`, `DeleteStdIO`,
+`DeleteExtIO`: il perché è nel `README.md`).
+
 ## Come funziona
 
 * **A** = `orig/pod.exe` (codice a `$600000`), **B** = `build/pod` (codice a
   `$700000`). Il DATA di B è caricato in modo che ogni globale originale stia
   allo **stesso indirizzo** che in A (`$7xxxx`); le stringhe dei moduli C
   stanno subito prima.
-* Per ogni caso (24 per funzione) entrambe le macchine ricevono la stessa
+* Per ogni caso entrambe le macchine ricevono la stessa
   memoria casuale:
   * l'hunk DATA iniziale dell'originale, con il BSS riempito di valori piccoli
     e di puntatori validi;
@@ -48,14 +64,23 @@ Normalizzazioni necessarie perché le due versioni sono compilate diversamente:
 ## Limiti noti
 
 * Le attese attive su variabili cambiate dagli interrupt non sono
-  osservabili (entrambe le versioni vanno in timeout): per questo il C
-  generato dichiara `volatile` tutti i globali.
+  osservabili (entrambe le versioni vanno in timeout); per questo il C
+  generato da Ghidra, quando c'era, dichiarava `volatile` tutti i globali.
 * Il consumo di stack non è confrontato: il codice SAS/C non ottimizzato usa
   più stack del Lattice originale; il test in emulatore usa `stack 200000`.
 * Il comportamento temporale (vblank, blitter) non è modellato: l'ultima
   verifica è l'avvio in FS-UAE (`tools/uae_check.py`, `tools/bisect_uae.py`).
 
-## Errori trovati solo in emulatore (e regole aggiunte al convertitore)
+## Storia: problemi trovati e regole aggiunte
+
+Le sezioni che seguono sono la cronaca dei giri di correzione, in ordine:
+prima della conversione automatica del C generato da Ghidra (le regole
+"del convertitore" riguardano `tools/ghidra2c.py`), poi della riscrittura
+a mano. Le regole del test descritte qui sono in genere ancora attive in
+`tools/difftest.py`; i nomi dei file e lo stato delle funzioni sono quelli
+di allora.
+
+### Errori trovati solo in emulatore (e regole aggiunte al convertitore)
 
 La bisezione in FS-UAE (`tools/bisect_uae.py`, `tools/bisect_loop.sh`) ha
 trovato classi di errori che il test differenziale per costruzione non vede.
@@ -74,7 +99,7 @@ Il test differenziale allinea il DATA agli indirizzi originali, perciò non può
 accorgersi di indirizzi assoluti cablati: per questo il convertitore li
 elimina tutti in modo sistematico.
 
-## Correzioni dal giro sui "chiamate diverse"
+### Correzioni dal giro sui "chiamate diverse"
 
 | Problema | Rimedio |
 |---|---|
@@ -82,7 +107,7 @@ elimina tutti in modo sistematico.
 | Indirizzo di una stringa nell'hunk CODE senza etichetta (anche a indirizzo dispari) scritto come costante | anche queste costanti diventano simboli (`LAB_xxxxx`, `__far`) |
 | Tester: puntatori al codice originale nel run B, thunk ALV passati come puntatori a funzione, frame SAS/C più profondi, puntatori dentro gli argomenti variadici | normalizzati come gli argomenti fissi |
 
-## Gruppi residui (giro successivo)
+### Gruppi residui (giro successivo)
 
 | Problema | Rimedio |
 |---|---|
@@ -96,7 +121,7 @@ Restano casi singoli o dovuti a input casuali fuori dominio (es. indice di una
 tabella locale da 32 byte preso da un byte casuale fino a 255): la differenza
 riguarda solo letture oltre la fine della tabella.
 
-## Giro delle strutture (tipi dei parametri e dei globali)
+### Giro delle strutture (tipi dei parametri e dei globali)
 
 | Problema | Rimedio |
 |---|---|
@@ -110,7 +135,7 @@ riguarda solo letture oltre la fine della tabella.
 | Funzione passata come callback (`ReadFontFile`): una volta rinominata era dichiarata come variabile | le funzioni si riconoscono per indirizzo, non dal prefisso `FUN_` |
 | Altri nomi di funzioni dell'NDK (`AddGadget`, `DrawImage` di intuition) | rifiutati dal controllo dei nomi, rinominati (`AddUiGadget`, `DrawPicture`) |
 
-## Giro "funzioni rimanenti"
+### Giro "funzioni rimanenti"
 
 | Problema | Rimedio |
 |---|---|
@@ -118,7 +143,7 @@ riguarda solo letture oltre la fine della tabella.
 | Funzioni chiamate con un numero diverso di argomenti (`GadgetMessage` con 2, 3 o 4 word, `LoadResourcePalette`): Ghidra riempiva quelli mancanti con `unaff_D2` | `sigs.py`: se i chiamanti tolgono dallo stack quantità diverse, la funzione è variadica e la parte fissa è quella comune |
 | Accessi parziali di Ghidra `x._O_S_` (es. `p1._1_1_ = 0`: il byte basso di un parametro word) | `ghidra2c.py`: `(*(UBYTE *)((UBYTE *)&p1 + 1))`; l'offset è in memoria (big-endian), verificato sull'assembler |
 
-## Giro "slot degli argomenti, aritmetica della runtime"
+### Giro "slot degli argomenti, aritmetica della runtime"
 
 * **Slot degli argomenti non confrontati.** Il codice originale (C
   compilato da Lattice) scrive a volte nei propri parametri, per esempio
@@ -131,7 +156,7 @@ riguarda solo letture oltre la fine della tabella.
   resti e le moltiplicazioni a 32 bit passano da `LongDivS`, `LongModS`,
   `LongDivU`, `LongModU`, `LongMul` (argomenti in D0/D1). `tools/sigs.py` le
   dichiara a Ghidra con gli argomenti nei registri (righe `LIBFN` di
-  `ghidra_apply.txt`) e `tools/ghidra2c.py` trasforma le chiamate in
+  `build/ghidra_apply.txt`) e `tools/ghidra2c.py` trasforma le chiamate in
   operatori C (`/`, `%`, `*`), che SAS/C compila con le proprie routine.
   Prima Ghidra mostrava le chiamate senza operandi.
 * **Errori di compilazione risolti nel convertitore:** chiamate attraverso
@@ -150,7 +175,7 @@ riguarda solo letture oltre la fine della tabella.
   auto-open di scs.lib, con il codice di avvio della libreria, e i dati si
   spostano di 44 byte.
 
-## Argomenti variabili contati dal formato
+### Argomenti variabili contati dal formato
 
 Le parole che il test leggeva come argomenti variabili di `PrintAt` & co.
 venivano dal numero di byte che il chiamante toglie dallo stack dopo la
@@ -165,7 +190,7 @@ quelli (`VAF` nel log). Sono entrate 16 funzioni (`ShowFunds`,
 stack riempito da una funzione intercettata il contenuto non è noto e resta
 il vecchio criterio.
 
-## Salti attraverso puntatori casuali, budget di passi
+### Salti attraverso puntatori casuali, budget di passi
 
 * **Salti in memoria bassa o nello heap.** Alcune funzioni chiamano un
   puntatore a funzione letto da una struttura (callback delle liste, dei
@@ -183,7 +208,7 @@ il vecchio criterio.
   `RollAbilityScores`, `CampFix`, `UnpackBits`, `SetMem`, `LzwDecode`,
   `FadePalette`, `GetKey`, `ResizeResourceGroup`.
 
-## Parte bassa delle variabili globali, puntatori spezzati
+### Parte bassa delle variabili globali, puntatori spezzati
 
 * **`(byte)X` di una variabile più larga.** Ghidra scrive `(byte)X` per il
   byte basso di una variabile di 2 o 4 byte (SUBPIECE), cioè l'ultimo byte
@@ -207,7 +232,7 @@ il vecchio criterio.
   carica codice), esclusa l'area DATA con i thunk ALV, chiude la parte
   confrontabile come un errore di accesso.
 
-## Registri custom, puntatori a funzione nelle tabelle
+### Registri custom, puntatori a funzione nelle tabelle
 
 * **Registri custom (`$DFFxxx`).** La dimensione di ogni accesso viene
   dalle istruzioni della funzione che indirizzano il registro in modo
@@ -222,7 +247,7 @@ il vecchio criterio.
   la versione C i suoi: il test li considera uguali quando indicano la
   stessa funzione.
 
-## Immagini di codice in entrambe le memorie, thunk, timeout
+### Immagini di codice in entrambe le memorie, thunk, timeout
 
 * **Puntatori casuali che cadono in un'immagine di codice.** Con gli
   indirizzi a 24 bit, un puntatore casuale (per esempio `GameVars =
@@ -238,7 +263,7 @@ il vecchio criterio.
   disposizione, arriva a un errore di accesso, il confronto si ferma al
   punto raggiunto dall'originale.
 
-## Registri non inizializzati (`unaff_`)
+### Registri non inizializzati (`unaff_`)
 
 Ghidra chiama `unaff_D2b` (e simili) un registro callee-saved letto prima di
 essere scritto su qualche percorso: quasi sempre è una variabile locale
@@ -249,7 +274,7 @@ passato in un registro di lavoro) e di A4-A7; il test differenziale, con i
 registri iniziali casuali, scopre le funzioni che dipendono davvero dal
 valore del chiamante.
 
-## Giro dell'unione dei moduli scritti a mano
+### Giro dell'unione dei moduli scritti a mano
 
 Unendo i rami della riscrittura a mano, il test è stato esteso con altre
 regole, tutte simmetriche (valgono allo stesso modo per l'originale e per
@@ -303,10 +328,11 @@ Altre regole aggiunte nello stesso giro:
   (`INPUT_ONLY`: `PutScreenBlock`). I puntatori fino a 64 KB sopra la cima
   dello stack valgono come puntatori allo stack.
 
-## Driver musicale: argomenti nei registri, audio.device
+### Driver musicale: argomenti nei registri, audio.device
 
 Le funzioni del driver musicale (`src/sound_voices.c`, `src/sound_driver_init.c`)
-sono assembler scritto a mano con gli argomenti nei registri. Regole
+erano allora assembler scritto a mano con gli argomenti nei registri (oggi
+sono in C, con `__asm` e `register __dN/__aN`). Regole
 aggiunte, tutte simmetriche (stessi valori nelle due esecuzioni):
 
 * **Dominio degli argomenti nei registri (`REG_ARGS`).** I registri
@@ -336,7 +362,7 @@ aggiunte, tutte simmetriche (stessi valori nelle due esecuzioni):
   (la routine di divisione di SAS/C usa `divu`): il caso finisce con un
   errore di accesso nello stesso punto della sequenza di eventi.
 
-## Driver musicale: stato iniziale, puntatori allo stack in memoria
+### Driver musicale: stato iniziale, puntatori allo stack in memoria
 
 Regole aggiunte con `src/sound_driver.c` (modulo m5bcb0), simmetriche:
 
@@ -362,7 +388,7 @@ Regole aggiunte con `src/sound_driver.c` (modulo m5bcb0), simmetriche:
   due longword che in A e in B sono entrambe indirizzi dello stack valgono
   uguali (come `STK` negli argomenti), anche a un indirizzo dispari.
 
-## Giro della runtime Lattice
+### Giro della runtime Lattice
 
 * **Funzioni di supporto di exec prese da `amiga.lib`.** `CreatePort`,
   `DeletePort`, `CreateStdIO`, `DeleteStdIO`, `CreateExtIO`, `DeleteExtIO`
@@ -378,7 +404,7 @@ Regole aggiunte con `src/sound_driver.c` (modulo m5bcb0), simmetriche:
   finisce la parte confrontabile come un accesso fuori RAM: il codice che
   si troverebbe lì dipende dalla disposizione della memoria.
 
-## Giro delle ultime funzioni rimaste in assembler
+### Giro delle ultime funzioni rimaste in assembler
 
 Regole aggiunte (tutte simmetriche: valgono allo stesso modo per le due
 esecuzioni):
@@ -432,7 +458,7 @@ Tre regole hanno spiegato le ultime differenze "da analizzare":
   originale, e quindi il suo codice di avvio. `FullyRestoreParty`: la
   chiamata attraverso `SpellHandlers` con la tabella casuale.
 
-## Unione dei rami rt, s1, s2, gm
+### Unione dei rami rt, s1, s2, gm
 
 * Il controllo `jsr d16(a6)` legge l'istruzione all'indirizzo precedente
   solo se è dentro la RAM emulata: con i salti a 24 bit (`pc & 0xffffff`)
@@ -443,7 +469,7 @@ Tre regole hanno spiegato le ultime differenze "da analizzare":
   anche per i numeri di canale casuali del test: `LSL.L` conta modulo 64,
   quindi i canali 32..63 non danno nessun bit.
 
-## Salto alla base di una libreria
+### Salto alla base di una libreria
 
 Un puntatore a funzione casuale può essere uguale alla base di una delle
 librerie finte (offset 0): lì non c'è nessuna funzione della libreria, e i

@@ -13,10 +13,10 @@ convertiti), leggibile e commentato.
 
 | Parte | Stato |
 |---|---|
-| Disassemblato Capstone (ricorsivo) | 1638 funzioni, 94.8k istruzioni, 0 decode errati |
-| Cross-check con Ghidra | 90.660 istruzioni in comune, **0 disaccordi di lunghezza**, 2 soli conflitti di confine, entrambi analizzati (`docs/CROSSCHECK.md`) |
+| Disassemblato Capstone (ricorsivo) | 1620 funzioni, 94.774 istruzioni, 0 decode errati |
+| Cross-check con Ghidra | 94.692 istruzioni in comune, **0 disaccordi di lunghezza**, un solo conflitto di confine, analizzato (`docs/CROSSCHECK.md`) |
 | Round trip ASM | il file unico rigenera con vasm un eseguibile **identico** (codice, dati, rilocazioni) — `make verify` |
-| Build modulare SAS/C | 353 moduli `asm/m*.asm` + `asm/data*.asm`, assemblati con SAS/C `asm`, linkati con `slink`; gira in FS-UAE |
+| Build modulare SAS/C | 352 moduli `asm/m*.asm` + 24 `asm/data*.asm`, assemblati con SAS/C `asm`, linkati con `slink`; gira in FS-UAE |
 | C leggibile | 1537 funzioni riscritte a mano con nomi, strutture e commenti (`src/<nome>.c`), verificate per equivalenza con l'originale dal test differenziale (`tools/difftest.py`); strutture in `include/pod_structs.h` e `include/pod_shared.h`, nomi in `tools/names.json` |
 
 ### Stato della conversione (ultimo giro)
@@ -31,19 +31,25 @@ convertiti), leggibile e commentato.
 * il test differenziale (`tools/difftest.py`, 48 casi per funzione) trova
   **1531 delle 1537 funzioni scritte a mano equivalenti** all'originale
   (tutte quelle della runtime e del driver audio); le 6 rimanenti sono
-  elencate sotto
+  elencate sotto. Ultimo giro completo su tutte le 1594 funzioni di
+  `c_funcs.txt`: 1558 `ok`, 27 `nosym` (funzioni prese dalle librerie che
+  non hanno un simbolo in `build/pod`: il test non le può provare), 9 `FAIL`
+  (le 6 sotto più `CreateStdIO`, `DeleteStdIO`, `DeleteExtIO`)
 * in assembler restano solo le parti che il C non può esprimere:
   `StartupCode` (`$10000`, il punto d'ingresso: primo byte dell'hunk di
   codice, salta all'avvio con i registri e lo stack dati da AmigaDOS), lo
   startup e la fine della runtime Lattice (`CallSavingA4`, `CStartup`,
-  `GetA4`, `RuntimeMain`, `RuntimeExit`: A4, stack pointer salvato e
+  `GetA4`, `RuntimeMain`, `RuntimeExit`, più `ReturnRestoringA4` e
+  `RuntimeExitTail`, mai chiamati: A4, stack pointer salvato e
   ripreso, codice in supervisore), gli helper aritmetici a registri
-  (`LongMul`, `LongDivS`, `LongModS`, `LongDivU`, `LongDivModU`) e
-  `SndLongDivModU` del driver audio (quoziente e resto in due registri);
-  il resto sono dati presi per funzioni (`$1CBA4`, `$1CEF4`, `$2BFF2`,
-  `$2CDBC`, `$2E61C`, `$3815C`, `$5A7E4`, `$5A8D4`: testi) o etichette dentro
-  altre funzioni (`$55406`, il corpo di `MergePlanes4` dopo il suo `LINK`;
-  `$55618`, il corpo di una routine mai chiamata che comincia a `$55614`)
+  (`LongMul`, `LongDivS`, `LongModS`, `LongModU`, `LongDivU`,
+  `LongDivModU`) e `SndLongDivModU` del driver audio (quoziente e resto in
+  due registri); il resto sono dati presi per funzioni (`$1CBA4`, `$1CEF4`,
+  `$2BFF2`, `$2CDBC`, `$2E61C`, `$3815C`, `$5A7E4`, `$5A8D4`: testi;
+  `$5A2DA`, `CursorOff2Tail`: la fine di una stringa del modulo precedente)
+  o etichette dentro altre funzioni (`$55406`, il corpo di `MergePlanes4`
+  dopo il suo `LINK`; `$55618`, il corpo di una routine mai chiamata che
+  comincia a `$55614`)
 * la build ibrida arriva all'intro e al titolo in FS-UAE; `make verify`
   rigenera ancora l'eseguibile identico dall'assembler
 
@@ -86,7 +92,8 @@ SAS/C compila tutti i moduli senza nessun avviso. Le regole sono in
 `docs/HANDWRITING.md`.
 
 `tools/ghidra2c.py` riconosce le funzioni scritte a mano dal commento
-`Nome   [$indirizzo]` e le toglie dall'assembler. La riscrittura è stata
+`Nome   [$indirizzo]` e le scrive in `c_funcs.txt`; `tools/modules.py`
+le toglie dall'assembler. La riscrittura è stata
 fatta in parallelo da 16 gruppi (rami `hand/w00`...`hand/w15`, uniti con
 `tools/merge_workers.py`, che riconcilia anche i nomi in `tools/names.json`).
 Verifica: `tools/handcheck.sh <indirizzi>` (build, test differenziale,
@@ -100,14 +107,18 @@ come il gioco); `CreatePort`, `DeletePort`, `CreateExtIO`, `DeleteExtIO`,
 librerie OS sono chiamate dirette con le pragma dell'NDK 1.3. Il resto della
 runtime è scritto a mano (`src/sasc_startup.c`, `src/sasc_strings.c`,
 `src/runtime_lib.c`: `StrCat`, `StrNCat`, `StrNCpy`, la lettura della riga
-di comando, il `WINDOW` dell'icona, `exit`, `close`). Restano in assembler
+di comando `ParseCommandLine`, il `WINDOW` dell'icona `OpenToolWindow`,
+`DoBeginIO`, i gestori d'uscita `RunExitHandlers`, `CloseFileDesc`). Restano in assembler
 lo startup e la fine del programma (A4, stack pointer salvato e ripreso,
 codice in supervisore), gli helper aritmetici a registri (usati ancora
 dalle funzioni in assembler, che si aspettano registri e flag conservati;
 nel C sono operatori). I "punti
 d'ingresso alternativi" di `strcat`/`strncat` erano in realtà le stringhe
-`"*"` e `" "` dello startup. Unica differenza nota: `DeleteExtIO`/`DeleteStdIO` di SAS/C
-scrivono -1 anche nel reply port prima di `FreeMem` (memoria subito liberata).
+`"*"` e `" "` dello startup. Le funzioni di `amiga.lib` non sono identiche a
+quelle della runtime originale: il test differenziale trova diverse
+`CreateStdIO`, `DeleteStdIO` e `DeleteExtIO` (`DeleteExtIO`/`DeleteStdIO`
+scrivono -1 in altri campi della richiesta prima di `FreeMem`, su memoria
+subito liberata).
 
 ### Driver audio
 
@@ -121,9 +132,12 @@ punta ai dati); quelle con gli argomenti nei registri usano `__asm` con
 `SndInstrument`, `SndSample`, `SndScore`, ...) sono in
 `include/pod_shared.h`. Resta in assembler solo `SndLongDivModU`.
 
-### Leggibilità del C generato
+### Leggibilità del C generato (storia)
 
-Il C generato usa le strutture di `include/pod_structs.h` invece degli
+Questa sezione descrive la fase in cui il C era generato da Ghidra (oggi
+tutto il C è scritto a mano; i tipi di `tools/structs.json` e la catena
+sotto servono ancora per `include/pod_structs.h`, `docs/STRUCTURES.md` e per
+il decompilato di riferimento in `build/ghidra_full/`). Il C generato usava le strutture di `include/pod_structs.h` invece degli
 accessi a puntatore con offset (`p->armor_class`, `p->turn->initiative`,
 `CurrentPlayer->ability[AB_INT].current` al posto di `*(byte *)(p + 0x187)`).
 Le strutture sono descritte una volta sola in `tools/structs.json` (campi
@@ -136,18 +150,24 @@ strutture di CoK/DKK) e da lì vanno sia nell'header sia in Ghidra:
 3. `tools/infer_types.py` propaga i tipi puntatore-a-struct ai parametri
    delle funzioni chiamate (voto sugli argomenti delle chiamate; stringhe,
    buffer e costanti votano contro; le funzioni variadiche non votano);
-4. `tools/ghidra2c.py` + `tools/tidy_c.py` ripuliscono il C (locali non
+4. `tools/ghidra2c.py` + `tools/tidy_c.py` ripulivano il C (locali non
    usati, costanti carattere → numeri, `+=`/`++`, testo delle stringhe
    dell'originale in commento: `PrintAt(1,0x11,0xf,0,(LONG)LAB_31290 /* "..." */)`; nel codice scritto a mano questi commenti descrivono il testo con parole nostre).
 
+### Nomi
+
 Stato dei nomi: tutti i byte di `Player`, `Item`, `SpellInfo`, `CombatTurn`,
-`Effect`, `ItemType` (la tabella dei tipi di oggetto) e `Gadget` hanno un nome
-(i pochi byte che il gioco non usa sono `pad_XX`/`import_XX`/`unused_XX`, con la spiegazione) (layout uguali a quelli di DKK); nuove `GameVars` (stato
-di gioco salvato: orologio, velocità, party, posizione sulla mappa esterna) e
-`Gadget` (elementi dell'interfaccia). 1438 delle 1494 funzioni del gioco hanno un
-nome (le altre sono inizi spuri o funzioni vuote; nella runtime sono
-nominate anche le routine aritmetiche e di stringa e il driver audio `Snd*`) (la motivazione dei nomi dati in blocco è in `tools/names_evidence.json`): l'interprete degli script ECL (`RunEcl`, `EclDispatch` e
-i 60 handler degli opcode, da `EclGoto` a `EclAddExperience`), le regole
+`Effect` e `ItemType` (la tabella dei tipi di oggetto), con layout uguali a
+quelli di DKK, e delle strutture nuove rispetto a DKK, `GameVars` (stato di
+gioco salvato: orologio, velocità, party, posizione sulla mappa esterna) e
+`Gadget` (elementi dell'interfaccia), hanno un nome (i pochi byte che il
+gioco non usa sono `pad_XX`/`import_XX`/`unused_XX`, con la spiegazione). Tutte le 1620
+funzioni hanno un nome, anche le funzioni vuote, i dati presi per funzioni
+e, nella runtime, le routine aritmetiche e di stringa e il driver audio
+`Snd*` (la motivazione dei nomi dati in blocco è in
+`tools/names_evidence.json`): l'interprete degli script ECL (`RunEcl`,
+`EclDispatch` e i 53 handler degli opcode `$00-$41`, da `EclExit` a
+`EclAddExperience`), le regole
 (`RollDice`, `SavingThrow`, `ApplySpellEffect`, `DamagePlayer`, `DrainLevels`,
 `TrainCharacter`, `CastSpell`, ...), l'interfaccia (`PrintAt`, `ChooseMenu`,
 `AskYesNo`, ...), la grafica (blitter, bitplane, palette, clipping, immagini
@@ -168,7 +188,7 @@ degli incantesimi dalla tabella `SpellHandlers`, uno per incantesimo:
 console, audio). Gli effetti (benedizione, veleno,
 cecità, ...) sono costanti `EF_*` ricavate dalla tabella dei nomi degli
 effetti del gioco stesso (DATA $71FA8): `FindEffect(p1, EF_POISONED, ...)`.
-Le variabili globali con un nome sono 968 (`tools/names.json`); nei file
+Gli indirizzi dell'hunk DATA con un nome sono 978 (`tools/names.json`); nei file
 `asm/data*.asm` non resta nessuna etichetta `DAT_`: quelle che nessuno usa non
 sono emesse da `tools/modules.py`, e le stringhe nell'hunk di codice puntate
 dai dati prendono il nome del puntatore (`TextSheStr`) o della tabella con
@@ -203,8 +223,13 @@ include/        pod.h e header: tipi, strutture, chiamate AmigaOS 1.3 e un
                 header di prototipi per modulo (<nome>.h)
 tools/          tutta la catena di analisi e build (Python + script Ghidra)
 docs/           documentazione tecnica
-c_funcs.txt     funzioni prese dal C invece che dall'assembler
-c_skip.txt      funzioni lasciate in assembler (e perché)
+c_funcs.txt     funzioni prese dal C invece che dall'assembler (generato da
+                tools/ghidra2c.py)
+c_manual.txt    funzioni non generate: BlitStart, gli stub delle librerie OS
+                e la runtime presa dalle librerie SAS/C
+c_skip.txt      storico della conversione automatica: funzioni che il C
+                generato non poteva sostituire (e perché); le funzioni
+                scritte a mano non ne tengono conto
 ```
 
 ## Nomi dei file
@@ -212,7 +237,13 @@ c_skip.txt      funzioni lasciate in assembler (e perché)
 Il programma originale era composto da moduli oggetto separati (il
 linker li ha messi uno dopo l'altro); la ricostruzione li conserva: ogni
 modulo è `asm/mNNNNN.asm` (NNNNN = indirizzo d'inizio) e la sua parte in C è
-`src/<nome>.c`, con i prototipi in `include/<nome>.h`. Il nome dice che cosa
+`src/<nome>.c`, con i prototipi in `include/<nome>.h`. I moduli originali
+sono 353 (`build/modmap.json`); in `asm/` sono 352 (`build/modmap_c.json`,
+scritto da `tools/modules.py`), perché le stringhe all'inizio di alcuni
+moduli appartengono al modulo precedente: per questi il file assembler
+comincia qualche byte dopo (per esempio il modulo `m1120a` è
+`asm/m1120c.asm`), e il nome del modulo originale resta nell'intestazione
+del file C. Il nome dice che cosa
 c'è nel modulo: è quello della sua funzione più grande (per esempio
 `check_combat_outcome`), o un nome scelto a mano quando il modulo contiene
 più argomenti (`combat_outcome`, `ecl_menus`, `sound_driver`, ...); la
@@ -238,14 +269,23 @@ diviso in `<nome>.c`, `<nome>_1.c`, ...
 6. `tools/frames.py`, `tools/sigs.py` — layout dei parametri sullo stack,
    dimensione del valore di ritorno, chiamate AmigaOS.
 7. `tools/modules.py` — divide in moduli per il build SAS/C.
-8. `tools/ghidra2c.py` — decompilato Ghidra → C89 per SAS/C.
+8. `tools/ghidra2c.py` — decompilato Ghidra → C89 per SAS/C (oggi tutto il
+   C è scritto a mano: riconosce le funzioni scritte a mano, scrive
+   `c_funcs.txt` e traduce nei sorgenti i nomi `FUN_` dati dopo).
 9. `tools/difftest.py` — **test differenziale**: esegue la funzione originale
    e quella compilata da SAS/C in un 68000 emulato (Musashi/machine68k) con la
    stessa memoria casuale, intercettando chiamate a funzioni e librerie;
    confronta valore di ritorno, sequenza di chiamate e memoria finale.
-10. `tools/iterate.sh` — un giro completo: converti, compila, linka, testa;
-    le funzioni non equivalenti tornano in assembler.
+10. `tools/iterate.sh` — un giro completo della conversione automatica
+    (storia): converti, compila, linka, testa; le funzioni non equivalenti
+    tornavano in assembler. Per il C scritto a mano: `tools/agentcheck.sh`
+    e `tools/handcheck.sh` (`docs/HANDWRITING.md`).
 11. `tools/uae_hd.sh`, `tools/uae_check.py` — avvio headless in FS-UAE.
+12. Controlli e generatori: `tools/globals.py` e `tools/macros.py` (una sola
+    dichiarazione per variabile e per costante), `tools/gen_structs.py`
+    (strutture), `tools/gen_file_names.py` (nomi dei file),
+    `tools/gen_smakefile.py` (`smakefile` e `pod.lnk`), `tools/unused.py`
+    (`docs/UNUSED.md`), `tools/ecldis.py` (script ECL).
 
 ## Build
 
@@ -265,7 +305,8 @@ make verify
 ```
 
 Dettagli in `docs/BUILD.md`, `docs/CROSSCHECK.md`, `docs/DIFFTEST.md`,
-`docs/STRUCTURES.md`, `docs/RESOURCES.md`, `docs/ECL.md`.
+`docs/HANDWRITING.md`, `docs/STRUCTURES.md`, `docs/RESOURCES.md`,
+`docs/ECL.md`, `docs/UNUSED.md`.
 
 ## Test in emulatore
 
