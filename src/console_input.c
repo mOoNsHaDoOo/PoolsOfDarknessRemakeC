@@ -89,6 +89,7 @@ void HidePointer(void)
 /*
  * HidePointerAlias   [$59c0a]
  * Another entry of HidePointer.
+ * Never called by the game (docs/UNUSED.md).
  */
 void HidePointerAlias(void)
 {
@@ -111,6 +112,7 @@ void ShowPointer(void)
 /*
  * ClearMouseClicks   [$59c64]
  * Marks the last clicks of both buttons as read.
+ * Never called by the game (docs/UNUSED.md).
  */
 void ClearMouseClicks(void)
 {
@@ -199,6 +201,7 @@ void GetMousePos(int16_t *y, int16_t *x)
 /*
  * MouseButtonHeld   [$59d8a]
  * True while one of the mouse buttons is down.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t MouseButtonHeld(void)
 {
@@ -375,6 +378,7 @@ int16_t GetKey(void)
 /*
  * IsShiftHeld   [$5a10c]
  * True while a shift key is held (as seen by the input handler).
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t IsShiftHeld(void)
 {

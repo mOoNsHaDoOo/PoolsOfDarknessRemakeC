@@ -471,6 +471,7 @@ void __saveds __asm SndGetInstrument(register __a0 struct SndChannel *channel, r
 /*
  * MusicSetTempo   [$5c266]
  * C entry of SndSetTempo (tempo: beats per minute << 4).
+ * Never called by the game (docs/UNUSED.md).
  */
 void MusicSetTempo(int32_t tempo)
 {
@@ -493,6 +494,7 @@ void __saveds __asm SndSetTempo(register __d0 uint16_t tempo)
 /*
  * SndGetTempo   [$5c290]
  * The current tempo (beats per minute << 4).
+ * Never called by the game (docs/UNUSED.md).
  */
 int32_t SndGetTempo(void)
 {
@@ -502,6 +504,7 @@ int32_t SndGetTempo(void)
 /*
  * MusicSyncSong   [$5c29e]
  * The task to signal (with signals) at the sync events of the score.
+ * Never called by the game (docs/UNUSED.md).
  */
 void MusicSyncSong(void *task, int32_t signals)
 {
@@ -512,6 +515,7 @@ void MusicSyncSong(void *task, int32_t signals)
 /*
  * MusicSetFilter   [$5c2b6]
  * C entry of SetAudioFilter.
+ * Never called by the game (docs/UNUSED.md).
  */
 void MusicSetFilter(int32_t on)
 {
@@ -762,6 +766,7 @@ static int32_t send_command(int16_t command, int32_t argument)
 /*
  * MusicAdvanceSong   [$5c75e]
  * Returns 1 when the score is playing (and was moved).
+ * Never called by the game (docs/UNUSED.md).
  */
 int32_t MusicAdvanceSong(int32_t marks)
 {
@@ -810,6 +815,7 @@ int32_t __asm SndPlaySong(register __d0 int16_t song)
 /*
  * MusicLoopSong   [$5c83a]
  * Like MusicPlaySong, the score restarting at its end.
+ * Never called by the game (docs/UNUSED.md).
  */
 int32_t MusicLoopSong(int32_t song)
 {
@@ -844,6 +850,7 @@ void MusicStopSong(void)
 /*
  * MusicContinueSong   [$5c882]
  * Lets the score stopped by MusicStopSong play on.
+ * Never called by the game (docs/UNUSED.md).
  */
 void MusicContinueSong(void)
 {
@@ -869,6 +876,7 @@ int8_t MusicSelectScore(int32_t score)
 /*
  * MusicPlayNote   [$5c8cc]
  * C entry of SndPlayNote.
+ * Never called by the game (docs/UNUSED.md).
  */
 int32_t MusicPlayNote(int32_t note, int32_t patch, int32_t duration, int32_t volume, int32_t pan)
 {
@@ -878,6 +886,7 @@ int32_t MusicPlayNote(int32_t note, int32_t patch, int32_t duration, int32_t vol
 /*
  * SndPlayNote   [$5c8e6]
  * Plays a note on the game's channel.  1: started.
+ * Never called by the game (docs/UNUSED.md).
  */
 int32_t __asm SndPlayNote(register __d0 int16_t note, register __d1 int16_t patch,
                           register __d2 int16_t duration, register __d3 int16_t volume,
@@ -896,6 +905,7 @@ int32_t __asm SndPlayNote(register __d0 int16_t note, register __d1 int16_t patc
 /*
  * MusicPlaySample   [$5c936]
  * C entry of SndPlaySample.
+ * Never called by the game (docs/UNUSED.md).
  */
 int32_t MusicPlaySample(int8_t *data, int32_t length, int32_t volume, int32_t period, int32_t flags)
 {
@@ -905,6 +915,7 @@ int32_t MusicPlaySample(int8_t *data, int32_t length, int32_t volume, int32_t pe
 /*
  * SndPlaySample   [$5c950]
  * Plays a sample once.  Returns its handle (0: not played).
+ * Never called by the game (docs/UNUSED.md).
  */
 int32_t __asm SndPlaySample(register __a0 int8_t *data, register __d0 uint32_t length,
                             register __d1 int16_t volume, register __d2 int16_t period,
@@ -924,6 +935,7 @@ int32_t __asm SndPlaySample(register __a0 int8_t *data, register __d0 uint32_t l
  * MusicStopSample   [$5c9a0]
  * Stops the sample with that handle (from SndPlaySample), through the
  * command interrupt.
+ * Never called by the game (docs/UNUSED.md).
  */
 void MusicStopSample(int32_t handle)
 {
@@ -966,6 +978,7 @@ int32_t __saveds __asm SndCheckSample(register __a0 struct SndVoice *voice)
 /*
  * MusicCheckSample   [$5ca60]
  * 1: the sample is still playing.
+ * Never called by the game (docs/UNUSED.md).
  */
 int32_t MusicCheckSample(int32_t handle)
 {
@@ -1226,6 +1239,7 @@ void __asm SndFreeInstrument(register __d0 int16_t patch)
  * MusicUnloadPerf   [$5cf52]
  * C entry of SndFreeAllSamples (what: 0 all, 1 the scores, 2 the
  * instruments).
+ * Never called by the game (docs/UNUSED.md).
  */
 void MusicUnloadPerf(int32_t what)
 {

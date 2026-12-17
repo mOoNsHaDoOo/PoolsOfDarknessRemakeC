@@ -73,6 +73,7 @@ int8_t GetAmmunition(struct Player *pl, struct Item **ammo)
  * MakeItem   [$2b1aa]
  * A new item from the item pool with the given fields, everything else
  * zero.  Returns the item.
+ * Never called by the game (docs/UNUSED.md).
  */
 struct Item *MakeItem(int16_t type, int16_t word1, int16_t word2, int16_t word3, int16_t bonus, int16_t save_bonus,
               int16_t readied, int16_t ident_flags, int16_t cursed, int16_t weight, int16_t quantity,

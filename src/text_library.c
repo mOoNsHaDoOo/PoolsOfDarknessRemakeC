@@ -26,6 +26,7 @@ extern int16_t GlibItemSize;                   /* $75590 bytes read, or <= 0 */
 /*
  * LoadTextLibrary   [$51f66]
  * Loads name.BTX (a GLIB archive) into a resource group.
+ * Never called by the game (docs/UNUSED.md).
  */
 void LoadTextLibrary(int16_t disk, char *name, int16_t group)
 {
@@ -40,6 +41,7 @@ void LoadTextLibrary(int16_t disk, char *name, int16_t group)
  * GlibReadText   [$51fa4]
  * Copies text number entry of the text library in resource group to
  * dest, unpacking it if it is Huffman-coded, and ends it with a 0.
+ * Never called by the game (docs/UNUSED.md).
  */
 void GlibReadText(int16_t group, int16_t entry, uint8_t *dest)
 {
@@ -75,6 +77,7 @@ int16_t ReadGlibItemCallback(int16_t file)
  * LoadGlibItem   [$52066]
  * Reads one entry of the GLIB file name.GLB on disk to dest; returns its
  * size (<= 0 if it could not be read).
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t LoadGlibItem(int16_t disk, char *name, int16_t entry, uint8_t *dest)
 {

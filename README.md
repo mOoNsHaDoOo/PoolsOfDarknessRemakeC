@@ -181,7 +181,7 @@ della storia (`thorne_defeated`, `kalistes_slain`, `council_mission`, ...);
 i byte mai usati sono array `unused_XXX` (non resta nessun byte `unk_`).
 Le variabili del personaggio lette dagli script
 (`$401-$800`) sono in `docs/ECL.md`.
-Quello che il gioco originale non usa mai (125 funzioni mai chiamate e 75
+Quello che il gioco originale non usa mai (124 funzioni mai chiamate e 75
 testi a cui nessuno arriva, resti di altri giochi della serie) è elencato in
 `docs/UNUSED.md`, generato da `tools/unused.py` sul solo eseguibile originale.
 I valori di `GameMode` sono

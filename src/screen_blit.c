@@ -174,6 +174,7 @@ void CopyVisibleToHidden(void)
 /*
  * SwapAndCopyScreen   [$5320a]
  * Swaps the screens, then copies the new visible screen to the hidden one.
+ * Never called by the game (docs/UNUSED.md).
  */
 void SwapAndCopyScreen(void)
 {
@@ -186,6 +187,7 @@ void SwapAndCopyScreen(void)
  * Dissolves (MergePlanes4/5) the hidden screen `from` onto the visible
  * one: the screen that is not the drawing buffer when drawing on the
  * visible screen (DrawOnVisibleFlag), otherwise the drawing buffer itself.
+ * Never called by the game (docs/UNUSED.md).
  */
 void MergeScreenPlanes(void)
 {
@@ -385,6 +387,7 @@ void FillRect(int16_t top, int16_t left, int16_t bottom, int16_t right, int16_t 
  * SetPen   [$53760]
  * Pen of DrawRect: a colour (bits 0-4), or with bit 8 the complement of
  * the planes set in the colour.
+ * Never called by the game (docs/UNUSED.md).
  */
 void SetPen(int16_t pen)
 {
@@ -395,6 +398,7 @@ void SetPen(int16_t pen)
 /*
  * DrawRect   [$537ce]
  * Fills a rectangle in pixels with the pen of SetPen (no clipping).
+ * Never called by the game (docs/UNUSED.md).
  */
 void DrawRect(int16_t top, int16_t left, int16_t bottom, int16_t right)
 {
@@ -404,6 +408,7 @@ void DrawRect(int16_t top, int16_t left, int16_t bottom, int16_t right)
 /*
  * SetWriteMaskAll   [$537f8]
  * After a complementing pen: all planes written again.
+ * Never called by the game (docs/UNUSED.md).
  */
 void SetWriteMaskAll(void)
 {
@@ -485,6 +490,7 @@ void ScrollArea(int16_t top, int16_t left, int16_t bottom, int16_t right, int16_
  * Copies the rectangle (virtual coordinates, whole bytes) from the other
  * screen to the drawing buffer: with the blitter when it is made of whole
  * words, byte by byte otherwise.
+ * Never called by the game (docs/UNUSED.md).
  */
 void BlitScreenBox(int16_t top, int16_t left, int16_t bottom, int16_t right)
 {
@@ -543,6 +549,7 @@ void LoadPalette(int16_t extra)
 /*
  * SetPaletteColour   [$53dee]
  * Sets one colour (RGB4) and reloads the palette.
+ * Never called by the game (docs/UNUSED.md).
  */
 void SetPaletteColour(int16_t index, int16_t rgb)
 {

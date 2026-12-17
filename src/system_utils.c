@@ -113,6 +113,7 @@ void WaitForInput(void)
 /*
  * WaitInputOrTicks   [$4e304]
  * Waits for input or for units * 7 timer ticks (0: no time limit).
+ * Never called by the game (docs/UNUSED.md).
  */
 void WaitInputOrTicks(int16_t units)
 {
@@ -165,6 +166,7 @@ void Beep(void)
  * DirectionFromDelta   [$4e3da]
  * Direction (1..8) of the point (x2, y2) seen from (x1, y1); -1 when they
  * are the same point.
+ * Never called by the game (docs/UNUSED.md).
  */
 int32_t DirectionFromDelta(int16_t x1, int16_t y1, int16_t x2, int16_t y2)
 {
@@ -239,6 +241,7 @@ void FillScreenColour(int16_t colour)
 /*
  * SetPrintColours   [$4e4b2]
  * Ink and paper of the pixel print.
+ * Never called by the game (docs/UNUSED.md).
  */
 void SetPrintColours(int16_t ink, int16_t paper)
 {

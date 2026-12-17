@@ -29,6 +29,7 @@ extern uint16_t TimeUnitSizes[7];          /* $71DD2 how many of each unit make 
 /*
  * SetGameTime   [$12792]
  * Sets the game clock; the year is a word split into two bytes.
+ * Never called by the game (docs/UNUSED.md).
  */
 void SetGameTime(int16_t fraction, int16_t minutes, int16_t minutes_tens, int16_t hours, int16_t days,
                  int16_t months, int16_t years)

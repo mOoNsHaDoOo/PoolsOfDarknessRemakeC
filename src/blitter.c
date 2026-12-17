@@ -144,6 +144,7 @@ void BlitMasked(uint8_t *image, uint8_t *mask, int16_t rows, int16_t bytes, int1
  * BlitMaskedShifted   [$54626]
  * BlitMasked with image and mask shifted right by shift pixels: one more
  * word a row, the last one masked out.
+ * Never called by the game (docs/UNUSED.md).
  */
 void BlitMaskedShifted(uint8_t *image, uint8_t *mask, int16_t rows, int16_t bytes, int16_t skip, int16_t shift)
 {
@@ -167,6 +168,7 @@ void BlitMaskedShifted(uint8_t *image, uint8_t *mask, int16_t rows, int16_t byte
  * Fills rows x bytes at the drawing position with the word pattern.  One
  * row is done by the processor, and the drawing position moves on (sic:
  * by half a row).
+ * Never called by the game (docs/UNUSED.md).
  */
 void FillPlaneWords(int16_t rows, int16_t bytes, int16_t pattern)
 {
@@ -196,6 +198,7 @@ void FillPlaneWords(int16_t rows, int16_t bytes, int16_t pattern)
  * MaskPlaneWords   [$54740]
  * screen = (screen & and_mask) ^ xor_mask for rows x bytes at the drawing
  * position (one row by the processor, as in FillPlaneWords).
+ * Never called by the game (docs/UNUSED.md).
  */
 void MaskPlaneWords(int16_t xor_mask, int16_t and_mask, int16_t rows, int16_t bytes)
 {
@@ -228,6 +231,7 @@ void MaskPlaneWords(int16_t xor_mask, int16_t and_mask, int16_t rows, int16_t by
  * BlitPatternRows   [$547e6]
  * Fills rows rows of bytes at the drawing position, one blit per row,
  * each with the next word of a 16-word pattern table (from index first).
+ * Never called by the game (docs/UNUSED.md).
  */
 void BlitPatternRows(int16_t rows, int16_t bytes, uint16_t *patterns, int16_t first)
 {
@@ -260,6 +264,7 @@ void BlitPatternRows(int16_t rows, int16_t bytes, uint16_t *patterns, int16_t fi
  * drawing position?  Only the blitter zero flag is used.  A shifted image
  * needs one more word a row: with last_mask $FFFF the blit is just made
  * wider, otherwise the last column is tested by a second call.
+ * Never called by the game (docs/UNUSED.md).
  */
 int8_t BlitTestOverlap(uint8_t *image, int16_t rows, int16_t bytes, int16_t skip, int16_t first_mask,
                      int16_t last_mask, int16_t shift)
@@ -307,6 +312,7 @@ int8_t BlitTestOverlap(uint8_t *image, int16_t rows, int16_t bytes, int16_t skip
  * ORs the image (rows x bytes, skip, word masks, shifted right by shift
  * pixels) into the drawing position; for the extra word see
  * BlitTestOverlap.
+ * Never called by the game (docs/UNUSED.md).
  */
 void BlitShifted(uint8_t *image, int16_t rows, int16_t bytes, int16_t skip, int16_t first_mask,
                  int16_t last_mask, int16_t shift)
@@ -343,6 +349,7 @@ void BlitShifted(uint8_t *image, int16_t rows, int16_t bytes, int16_t skip, int1
 /*
  * BlitMaskedPlanes   [$54a9a]
  * BlitMasked with word masks and a shift (see BlitTestOverlap).
+ * Never called by the game (docs/UNUSED.md).
  */
 void BlitMaskedPlanes(uint8_t *image, uint8_t *mask, int16_t rows, int16_t bytes, int16_t skip,
                       int16_t first_mask, int16_t last_mask, int16_t shift)

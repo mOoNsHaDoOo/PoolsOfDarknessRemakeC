@@ -265,6 +265,7 @@ void EclSkipCommand(void)
  * PartySpeedRange   [$2181e]
  * Highest and lowest combat movement (halved) of the party members,
  * starting from the first member's current movement.
+ * Never called by the game (docs/UNUSED.md).
  */
 void PartySpeedRange(uint8_t *fastest, uint8_t *slowest)
 {

@@ -10,6 +10,7 @@ extern __far char DecodeTableFileName[];    /* $5213A */
 /*
  * LoadDecodeTable   [$52122]
  * Reads the decode table file from the game disk (ReadDecodeTable).
+ * Never called by the game (docs/UNUSED.md).
  */
 void LoadDecodeTable(void)
 {

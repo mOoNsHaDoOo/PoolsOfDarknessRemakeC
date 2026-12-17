@@ -113,6 +113,7 @@ int16_t StrLength(char *text)
  * FindStringNoCase   [$3d116]
  * Position (0-based) of the first occurrence of word in text, ignoring
  * case; 0 also when it is not there.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t FindStringNoCase(char *word, char *text)
 {
@@ -180,6 +181,7 @@ void ParseTrailingNumber(char *text, int32_t *value, uint16_t *digits_at)
 /*
  * InsertString   [$3d262]
  * Inserts insert into text before position pos (1-based).
+ * Never called by the game (docs/UNUSED.md).
  */
 void InsertString(char *insert, char *text, int16_t pos)
 {

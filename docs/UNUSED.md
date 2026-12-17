@@ -6,7 +6,7 @@ fa riferimento. Sono resti di altre versioni o di altri giochi della serie
 (lo stesso motore), oppure codice e dati preparati e mai collegati. Il C li
 ricostruisce lo stesso, perché il programma deve restare identico.
 
-## Funzioni mai chiamate (125)
+## Funzioni mai chiamate (124)
 
 Nessuna chiamata, salto o puntatore le raggiunge (le funzioni vuote
 `*Stub`/`*Nop` sono quasi tutte qui).
@@ -86,7 +86,6 @@ Nessuna chiamata, salto o puntatore le raggiunge (le funzioni vuote
 * `SaveClipRect` ($551CC)
 * `RestoreClipRect` ($551E6)
 * `DoubleBits` ($55200)
-* `MergePlanes4Body` ($55406)
 * `UnusedPlaneRoutineBody` ($55618)
 * `ConsoleAskYesNo` ($55AEA)
 * `DebugPrintf` ($55C38)

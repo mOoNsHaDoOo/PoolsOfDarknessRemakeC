@@ -23,6 +23,7 @@ extern __far char FmtSongOutOfRange[];  /* $4F39C */
 /*
  * PlayMusic   [$4f248]
  * Plays a song (-1: none); a song already playing goes on.
+ * Never called by the game (docs/UNUSED.md).
  */
 void PlayMusic(int16_t song)
 {

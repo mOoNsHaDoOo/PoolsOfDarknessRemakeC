@@ -67,6 +67,7 @@ void GadgetBroadcast(int16_t first, int16_t last, int16_t message, int16_t arg1,
  * A flag (message GMSG_SET_FLAG + bit) or the width of a gadget (message
  * GMSG_WIDTH; a slider: its number of values).  For the width only the
  * low word is set: the high word is that of index * 32 (sic).
+ * Never called by the game (docs/UNUSED.md).
  */
 int32_t GadgetQueryHandler(int16_t index, int16_t message)
 {

@@ -201,6 +201,7 @@ int32_t GetTimeoutClock(void)
 /*
  * FillScreenBlack   [$2d53c]
  * Fills the whole screen with colour 0.
+ * Never called by the game (docs/UNUSED.md).
  */
 void FillScreenBlack(void)
 {
@@ -243,6 +244,7 @@ void ClearTextWindow(void)
  * SetTextWindow   [$2d614]
  * Sets the text window (text cells left, top to right, bottom) and its
  * background colour, and clears it.
+ * Never called by the game (docs/UNUSED.md).
  */
 void SetTextWindow(int16_t left, int16_t top, int16_t right, int16_t bottom, int16_t colour)
 {
@@ -261,6 +263,7 @@ void SetTextWindow(int16_t left, int16_t top, int16_t right, int16_t bottom, int
  * looks for the space backwards from index Right - 1 (the absolute column,
  * not the width of the window).  When the window is full, the player is asked to press
  * a button and the window is cleared.
+ * Never called by the game (docs/UNUSED.md).
  */
 void PrintWrapped(int16_t colour, char *text)
 {
@@ -303,6 +306,7 @@ void PressButtonToContinue(void)
 /*
  * ShowLoadingMessage   [$2d746]
  * The loading message on the status line.
+ * Never called by the game (docs/UNUSED.md).
  */
 void ShowLoadingMessage(void)
 {

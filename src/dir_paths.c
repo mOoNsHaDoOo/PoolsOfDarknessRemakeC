@@ -42,6 +42,7 @@ static struct PodDosListEntry *FirstDosEntry(void)
  * ClosePrinter   [$56aee]
  * Closes the printer (the handle is not checked) and brings the game
  * screen back.
+ * Never called by the game (docs/UNUSED.md).
  */
 void ClosePrinter(void)
 {
@@ -52,6 +53,7 @@ void ClosePrinter(void)
 /*
  * PrinterPutChar   [$56afe]
  * Sends one character (the low byte of the argument) to the printer; on failure brings the game screen back.
+ * Never called by the game (docs/UNUSED.md).
  */
 void PrinterPutChar(int16_t ch)
 {
@@ -68,6 +70,7 @@ void PrinterPutChar(int16_t ch)
 /*
  * PrinterOk   [$56b2e]
  * True when the last character reached the printer.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t PrinterOk(void)
 {
@@ -193,6 +196,7 @@ char *VolumeDeviceName(char *name, int16_t type)
  * device of the SYS: assign.
  * ParentDir is declared as returning a word in the original, so the lock
  * is cut to 16 bits and sign extended (sic).
+ * Never called by the game (docs/UNUSED.md).
  */
 void GetCurrentDirPath(char *path)
 {

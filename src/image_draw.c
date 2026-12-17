@@ -372,6 +372,7 @@ void DrawResourcePicture(int16_t y, int16_t x, int16_t res, int16_t entry)
 /*
  * DrawPictureById   [$50608]
  * The same as DrawResourcePicture.
+ * Never called by the game (docs/UNUSED.md).
  */
 void DrawPictureById(int16_t y, int16_t x, int16_t res, int16_t entry)
 {

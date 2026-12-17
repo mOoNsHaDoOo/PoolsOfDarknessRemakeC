@@ -75,6 +75,7 @@ void FreeSampleBuffer(void)
 /*
  * SetSampleLibrary   [$57534]
  * From now on sample numbers are entries of this resource library.
+ * Never called by the game (docs/UNUSED.md).
  */
 void SetSampleLibrary(int16_t library)
 {
@@ -94,6 +95,7 @@ static struct Sample *FindSample(int16_t sample)
  * PlaySampleAtRate   [$57542]
  * Plays a sample `times' times (stopping at a key or click) at another
  * rate: the rate stored in the sample is changed for the time being.
+ * Never called by the game (docs/UNUSED.md).
  */
 void PlaySampleAtRate(int16_t sample, int16_t rate, int16_t times)
 {

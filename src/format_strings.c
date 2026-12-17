@@ -121,6 +121,7 @@ void FormatTo(char *dest, char *fmt, ...)
  * Formats a line and writes it to the standard output.  Sic: the length
  * is pushed as a word where Write takes a long, so it gets the length in
  * the high word and the high word of the buffer address below it.
+ * Never called by the game (docs/UNUSED.md).
  */
 void DebugPrintf(char *fmt, ...)
 {
@@ -153,6 +154,7 @@ int8_t IsUpperCase(int16_t c)
 /*
  * IsLetter   [$55cb8]
  * True for an ASCII letter.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t IsLetter(int16_t c)
 {
@@ -262,6 +264,7 @@ int16_t FileWrite(int16_t slot, void *buffer, int16_t length)
 /*
  * FileSeekRecord   [$55e06]
  * To the start of record number record (128 bytes each).
+ * Never called by the game (docs/UNUSED.md).
  */
 void FileSeekRecord(int16_t slot, int16_t record)
 {
@@ -342,6 +345,7 @@ int16_t ParseInt(char *s)
  * ConsoleReadLine   [$55f74]
  * Reads a line from the keyboard with echo and backspace, at most size - 1
  * characters, ended by return.
+ * Never called by the game (docs/UNUSED.md).
  */
 void ConsoleReadLine(char *buffer, int16_t size)
 {
@@ -400,6 +404,7 @@ int16_t Abs(int16_t a)
 /*
  * MinUWord   [$56034]
  * The smaller of two unsigned words.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t MinUWord(uint16_t a, uint16_t b)
 {
@@ -409,6 +414,7 @@ int16_t MinUWord(uint16_t a, uint16_t b)
 /*
  * MaxUWord   [$56050]
  * The larger of two unsigned words.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t MaxUWord(uint16_t a, uint16_t b)
 {
@@ -465,6 +471,7 @@ int32_t FileClose(int16_t slot)
 /*
  * ConsolePutString   [$56120]
  * Writes the text to the console, a character at a time.
+ * Never called by the game (docs/UNUSED.md).
  */
 void ConsolePutString(char *s)
 {
@@ -845,6 +852,7 @@ void ExtensionOf(char *path, char *dest)
 /*
  * BaseNameOf   [$5685a]
  * The file name of path without the extension.
+ * Never called by the game (docs/UNUSED.md).
  */
 void BaseNameOf(char *path, char *dest)
 {
@@ -859,6 +867,7 @@ void BaseNameOf(char *path, char *dest)
 /*
  * DirPartOf   [$56886]
  * The directory part of path (the device keeps its colon).
+ * Never called by the game (docs/UNUSED.md).
  */
 void DirPartOf(char *path, char *dest)
 {
@@ -893,6 +902,7 @@ void AppendPathPart(char *path, char *part)
 /*
  * MakeDir   [$56926]
  * Creates a directory.
+ * Never called by the game (docs/UNUSED.md).
  */
 void MakeDir(char *name)
 {
@@ -933,6 +943,7 @@ int16_t FindByteIndex(void *p, int16_t count, int16_t c)
 /*
  * FindByteBackward   [$56990]
  * The same going down from p; returns minus the distance.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t FindByteBackward(uint8_t *p, int16_t count, int16_t c)
 {
@@ -948,6 +959,7 @@ int16_t FindByteBackward(uint8_t *p, int16_t count, int16_t c)
 /*
  * FindEitherByte   [$569ba]
  * Index of the first byte equal to c1 or c2.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t FindEitherByte(uint8_t *p, int16_t count, int16_t c1, int16_t c2)
 {
@@ -965,6 +977,7 @@ int16_t FindEitherByte(uint8_t *p, int16_t count, int16_t c1, int16_t c2)
 /*
  * FindWordIndex   [$569e6]
  * Index of the first word w in the count words at p.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t FindWordIndex(int16_t *p, int16_t count, int16_t w)
 {
@@ -993,6 +1006,7 @@ int16_t StringsEqualNoCase(char *a, char *b)
 /*
  * StringAfterNoCase   [$56a60]
  * a sorts after b, ignoring case (1), otherwise 0.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t StringAfterNoCase(char *a, char *b)
 {
@@ -1016,6 +1030,7 @@ int16_t StringAfterNoCase(char *a, char *b)
  * OpenPrinter   [$56ace]
  * Opens the printer device for writing and sets PrinterReady (the result
  * of Open is not checked).
+ * Never called by the game (docs/UNUSED.md).
  */
 void OpenPrinter(void)
 {

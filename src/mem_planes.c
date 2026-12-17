@@ -48,6 +48,7 @@ int8_t JoystickButton(void)
 /*
  * JoystickDelta   [$55018]
  * Step of the joystick direction in *dx, *dy; returns the button state.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t JoystickDelta(int16_t *dx, int16_t *dy)
 {
@@ -66,6 +67,7 @@ int16_t JoystickDelta(int16_t *dx, int16_t *dy)
  * JoystickDirection   [$55064]
  * Direction of the joystick (0 centre, 1-8), polling the game port; 0 when
  * it is not open.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t JoystickDirection(void)
 {
@@ -121,6 +123,7 @@ void ResetClipRect(void)
 /*
  * IntersectClipRect   [$5512e]
  * Narrows the clipping rectangle to (top, left)-(bottom, right).
+ * Never called by the game (docs/UNUSED.md).
  */
 void IntersectClipRect(int16_t top, int16_t left, int16_t bottom, int16_t right)
 {
@@ -136,6 +139,7 @@ void IntersectClipRect(int16_t top, int16_t left, int16_t bottom, int16_t right)
 /*
  * SaveClipRect   [$551cc]
  * Saves the clipping rectangle (RestoreClipRect brings it back).
+ * Never called by the game (docs/UNUSED.md).
  */
 void SaveClipRect(void)
 {
@@ -148,6 +152,7 @@ void SaveClipRect(void)
 /*
  * RestoreClipRect   [$551e6]
  * The clipping rectangle saved by SaveClipRect.
+ * Never called by the game (docs/UNUSED.md).
  */
 void RestoreClipRect(void)
 {
@@ -162,6 +167,7 @@ void RestoreClipRect(void)
  * Doubles the bits of byte 2 of value (bits 16-23): bit n becomes bits
  * 2n and 2n+1 of the result (a pixel row drawn twice as wide).  The
  * original shifts the long and its low word alternately.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t DoubleBits(int32_t value)
 {
@@ -811,6 +817,7 @@ int32_t FileDelete(char *name)
  * ConsoleAskYesNo   [$55aea]
  * Prints the question (format and arguments) on the console and waits
  * for y/Y/space (1) or n/N/backspace/delete (0).
+ * Never called by the game (docs/UNUSED.md).
  */
 int32_t ConsoleAskYesNo(char *format, ...)
 {

@@ -16,6 +16,7 @@ extern __far char MsgNoMemoryMLoadNl[]; /* $4F22A */
  * LoadSongLibrary   [$4f1bc]
  * Loads the song library 'name' (extension .slb) from a disk of the game
  * and starts the music player on the timer.
+ * Never called by the game (docs/UNUSED.md).
  */
 void LoadSongLibrary(int16_t disk, char *name)
 {
@@ -30,6 +31,7 @@ void LoadSongLibrary(int16_t disk, char *name)
 /*
  * AllocMusicBuffer   [$4f206]
  * Allocates the music buffer; ends the program when there is no memory.
+ * Never called by the game (docs/UNUSED.md).
  */
 void AllocMusicBuffer(int16_t size)
 {

@@ -82,6 +82,7 @@ int8_t EclVarRegion(int16_t var)
  * PartyIndex   [$20794]
  * Position (0-based) of pl in the party list; the number of members when
  * it is not there.
+ * Never called by the game (docs/UNUSED.md).
  */
 int32_t PartyIndex(Player *pl)
 {

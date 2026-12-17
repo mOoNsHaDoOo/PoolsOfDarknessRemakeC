@@ -111,6 +111,7 @@ void EclProtection(void)
 /*
  * DoNothing   [$307ca]
  * An empty function.
+ * Never called by the game (docs/UNUSED.md).
  */
 void DoNothing(void)
 {

@@ -27,6 +27,7 @@ extern __far char FmtInvalidPalette2[]; /* $50C04 */
  * Copies the colours (all those of the screen unless a range is given)
  * and the cycling ranges of entry 'entry' of resource 'res' and passes
  * them on; the routine they are passed to ($53F10) does nothing.
+ * Never called by the game (docs/UNUSED.md).
  */
 void LoadImagePalette(int16_t res, int16_t entry)
 {

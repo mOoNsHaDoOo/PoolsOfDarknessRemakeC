@@ -534,6 +534,7 @@ struct TextLine *MenuEntryAt(int16_t index, struct TextLine *line)
 /*
  * MenuLength   [$381d0]
  * Number of lines of a menu list (TextLine).
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t MenuLength(struct TextLine *line)
 {

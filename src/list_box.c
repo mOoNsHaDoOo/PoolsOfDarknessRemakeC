@@ -49,6 +49,7 @@ extern __far char SaveDiskMenuText[];    /* $351E2 */
  * PickCharacterMenu   [$33fc6]
  * The menu keys move the highlight in the party list; Esc gives 1.  Only
  * answers above 1 end the menu, so the result is always 0.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t PickCharacterMenu(void)
 {

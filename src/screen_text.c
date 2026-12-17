@@ -116,6 +116,7 @@ void DrawPictureFrameAtCell(int16_t column, int16_t row, int16_t frame, struct P
  * FindPictureFrameId   [$2c522]
  * Looks up id in the picture's glib (GlibFindId).  (The original leaves
  * the index found in d0; it is declared void.)
+ * Never called by the game (docs/UNUSED.md).
  */
 void FindPictureFrameId(struct PictureSlot *pic, int16_t id)
 {

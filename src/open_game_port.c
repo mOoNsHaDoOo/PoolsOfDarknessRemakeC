@@ -98,6 +98,7 @@ void CloseGamePort(void)
  * Opens the joystick (if not open yet) and waits for the fire button or a
  * key.  Returns 1 for the button; 0 for a key (which is read, and the
  * port closed again) or if the device could not be opened.
+ * Never called by the game (docs/UNUSED.md).
  */
 int32_t OpenGamePort(void)
 {

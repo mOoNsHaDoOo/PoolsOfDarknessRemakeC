@@ -50,6 +50,7 @@ static int8_t disk_number(int8_t disk)
 /*
  * DisplayHookNop   [$27030]
  * Empty hook; nothing in the C sources calls it.
+ * Never called by the game (docs/UNUSED.md).
  */
 void DisplayHookNop(void)
 {

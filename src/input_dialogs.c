@@ -208,6 +208,7 @@ int16_t InputNumber(int16_t min, int16_t max, char *prompt, int16_t first_arg)
 /*
  * SetAltRandomSeed   [$4eb44]
  * Seeds the second generator: the 15 bits of 'seed' twice.
+ * Never called by the game (docs/UNUSED.md).
  */
 void SetAltRandomSeed(int16_t seed)
 {
@@ -218,6 +219,7 @@ void SetAltRandomSeed(int16_t seed)
 /*
  * AltRandomBelow   [$4eb62]
  * RandomBelow with the second generator.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t AltRandomBelow(int16_t n)
 {
@@ -235,6 +237,7 @@ int16_t AltRandomBelow(int16_t n)
  * SetWaitPointer   [$4eb8e]
  * Mouse pointer shown while a message waits (frame + 1 outside the
  * window, for MessageAskYesNo).
+ * Never called by the game (docs/UNUSED.md).
  */
 void SetWaitPointer(int16_t image, int16_t frame)
 {
@@ -312,6 +315,7 @@ void PrintMessageV(char *format, uint8_t *args)
  * PrintMessage   [$4ed0c]
  * printf-like: prints the formatted message in the current message
  * window (PrintMessageV).
+ * Never called by the game (docs/UNUSED.md).
  */
 void PrintMessage(char *format, ...)
 {
@@ -338,6 +342,7 @@ void PrintMessageNoWait(char *format, ...)
  * PrintMessageWait   [$4ed36]
  * The message on the visible screen, then waits for a key or a click
  * (with the wait pointer, and a beep if SetMessageBeep asked for it).
+ * Never called by the game (docs/UNUSED.md).
  */
 void PrintMessageWait(char *format, ...)
 {
@@ -360,6 +365,7 @@ void PrintMessageWait(char *format, ...)
  * Prints the question (if any) and waits for Y (1), N or Esc (0), or a
  * click: 1 inside the message window, 0 outside.  The wait pointer shows
  * which answer a click gives.
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t MessageAskYesNo(char *format, ...)
 {

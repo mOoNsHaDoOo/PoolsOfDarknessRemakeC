@@ -107,6 +107,7 @@ int16_t WaitGadgetEvent(void)
  * UpdateGadgetPointer   [$58c28]
  * Sets the pointer of the gadget under the mouse; returns its index (-1:
  * none).
+ * Never called by the game (docs/UNUSED.md).
  */
 int16_t UpdateGadgetPointer(void)
 {

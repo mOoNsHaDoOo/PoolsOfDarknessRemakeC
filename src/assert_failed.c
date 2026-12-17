@@ -12,6 +12,7 @@ extern __far char FmtAssertFailed[];    /* $4E698 condition, file, line */
 /*
  * AssertFailed   [$4e67c]
  * Shows the negated condition, the file and the line; returns 1.
+ * Never called by the game (docs/UNUSED.md).
  */
 int32_t AssertFailed(char *condition, char *file, int16_t line)
 {

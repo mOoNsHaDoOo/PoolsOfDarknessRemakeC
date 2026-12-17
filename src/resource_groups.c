@@ -127,6 +127,7 @@ int8_t ReadFileIntoGroup(int16_t file, int32_t size)
  * LoadResourceFile   [$513ea]
  * Resource 'id' becomes file 'name' of disk 'disk', loaded unless it
  * already is.
+ * Never called by the game (docs/UNUSED.md).
  */
 void LoadResourceFile(int16_t disk, char *name, int16_t id)
 {

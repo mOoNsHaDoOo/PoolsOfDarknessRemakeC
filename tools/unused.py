@@ -55,8 +55,12 @@ def main():
     # functions
     funcs = sorted(f for f in p.funcs if f in p.insn)
     unused_funcs = []
+    ends = {a + ins.size: ins for a, ins in p.insn.items()}
     for f in funcs:
         if any(fn(x) != f for x in refs.get(f, ())):
+            continue
+        before = ends.get(f)             # reached by falling into it
+        if before is not None and not before.mnemonic.startswith(('rts', 'jmp', 'bra', 'rte', 'rtr')):
             continue
         unused_funcs.append(f)
 
