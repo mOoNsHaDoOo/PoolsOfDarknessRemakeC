@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_CreateDirectory
+	xdef	_PathSeparator
 	xdef	_PrinterDeviceName
 	xref	_MakeDir
 	xref	_FindCharPtr
@@ -17,7 +17,7 @@
 	xref	_OpenPrinter
 
 	section	text,code
-_CreateDirectory:
+_PathSeparator:
 	dc.b	$2f,$00
 
 ; _MakeDir [$56926-$56946] is implemented in C (src/)

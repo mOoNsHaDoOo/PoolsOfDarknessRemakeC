@@ -114,9 +114,9 @@ void CyclePartyMember(int16_t key)
  * *cursor is the position in the list, -1 the first time: the frame is
  * drawn then, or always with mode 1 (outside combat never with mode 2;
  * in combat the plain frame is drawn whatever the mode).
- * *listed: the list is not empty.
+ * *has_spells: the list is not empty.
  */
-int8_t ChooseSpell(int16_t list, int16_t mode, int16_t *cursor, int8_t *listed)
+int8_t ChooseSpell(int16_t list, int16_t mode, int16_t *cursor, int8_t *has_spells)
 {
     uint8_t kind = (uint8_t)list;
     uint8_t how = (uint8_t)mode;
@@ -135,8 +135,8 @@ int8_t ChooseSpell(int16_t list, int16_t mode, int16_t *cursor, int8_t *listed)
     case 7:  title = TitleInBundle;   break;
     default: title = TitleNone;       break;
     }
-    *listed = BuildSpellList(kind);
-    if (!*listed)
+    *has_spells = BuildSpellList(kind);
+    if (!*has_spells)
         return 0;
     if (*cursor < 0 || how == 1) {
         if (GameMode == GM_COMBAT)

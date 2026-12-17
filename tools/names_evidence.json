@@ -3844,8 +3844,8 @@
   "seeks glib item table, scans 4-byte ids for p2, restores file position; -1 on read error"
  ],
  "0x51fa0": [
-  "ReadTextEntry",
-  "copies text library entry p2 of p1 (GlibEntryAddr/Size), Huffman-decodes if high bit set, NUL-terminates"
+  "TextLibExtension",
+  "the 4 bytes \"BTX\\0\" between LoadTextLibrary and GlibReadText: the extension LoadTextLibrary gives to SetFileExtension"
  ],
  "0x5320a": [
   "SwapAndCopyScreen",
@@ -3892,8 +3892,8 @@
   "writes NUL-terminated string via ConsolePrintfPutChar"
  ],
  "0x56924": [
-  "CreateDirectory",
-  "CreateDir(name) then UnLock the returned lock"
+  "PathSeparator",
+  "the 2 bytes \"/\\0\" at the start of module m56924, before MakeDir: appended by the path builder in format_strings.c"
  ],
  "0x56eb6": [
   "InputMouseClick",

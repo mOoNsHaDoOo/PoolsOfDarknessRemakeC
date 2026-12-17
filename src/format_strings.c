@@ -22,9 +22,8 @@
 extern struct AllocHeader *AllocBlockList;      /* $73E4E */
 extern char *FormatToPtr;                       /* $75706 */
 
-/* $56924: "/" (the label was taken for a function, CreateDirectory) */
-extern __far char CreateDirectory[];
-#define PathSeparator CreateDirectory
+/* $56924: "/", the path separator (data in the code hunk) */
+extern __far char PathSeparator[];
 extern __far char FmtRecursive2[];              /* $55C70 "%r" */
 extern __far char PrinterDeviceName[];          /* $56AE8 */
 

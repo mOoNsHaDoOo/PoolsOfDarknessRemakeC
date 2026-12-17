@@ -13,10 +13,8 @@
 
 #define TEXT_PACKED      0x80   /* bit 7 of the first byte of a text entry */
 
-/* $51FA0: "BTX", the extension of the text libraries (the name is a
- * leftover: the label was taken for a function) */
-extern __far char ReadTextEntry[];
-#define TextLibExtension ReadTextEntry
+/* $51FA0: "BTX", the extension of the text libraries (data in the code hunk) */
+extern __far char TextLibExtension[];
 extern __far char GlbExtension2[];          /* $520B2 */
 extern __far char MsgDecodeOutOfMemory[];   /* $52108 */
 

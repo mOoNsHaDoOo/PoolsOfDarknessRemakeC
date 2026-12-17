@@ -1,7 +1,7 @@
 /* format_strings.h - module m55b50 ($55B50-$56AE8): memory blocks,
  * characters, console, file slots, the formatter, file names, searches.
  * Hand-written interface of src/format_strings.c ($56924 is not a
- * function: the string "/", labelled CreateDirectory). */
+ * function: the string "/", PathSeparator). */
 #ifndef POD_FORMAT_STRINGS_H
 #define POD_FORMAT_STRINGS_H
 

@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_ReadTextEntry
+	xdef	_TextLibExtension
 	xdef	_GlbExtension2
 	xdef	_MsgDecodeOutOfMemory
 	xref	_LoadTextLibrary
@@ -16,7 +16,7 @@
 	section	text,code
 
 ; _LoadTextLibrary [$51f66-$51fa0] is implemented in C (src/)
-_ReadTextEntry:
+_TextLibExtension:
 	dc.b	$42,$54,$58,$00
 
 ; _GlibReadText [$51fa4-$52024] is implemented in C (src/)
