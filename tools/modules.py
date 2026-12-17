@@ -30,6 +30,59 @@ class ModEmitter(emit.Emitter):
         self.pending = []
         self.cur_range = None
         self.extra_exports = set()
+        self.name_pointed_strings()
+
+    def name_pointed_strings(self):
+        """data in the code hunk (strings) that only one named pointer of the
+        data hunk points to takes that pointer's name + Str (TextShe ->
+        TextSheStr) instead of LAB_xxxxx"""
+        p = self.p
+        owners = {}
+        for r in p.reloc:
+            if not p.in_data(r):
+                continue
+            t = p.l(r)
+            if not p.in_code(t) or t in self.names or t in p.insn or t in p.funcs:
+                continue
+            owners.setdefault(t, set()).add(self.names.get(r))
+        taken = set(self.names.values())
+        for t, o in owners.items():
+            if len(o) == 1 and None not in o:
+                n = next(iter(o)) + 'Str'
+                if n not in taken:
+                    self.names[t] = n
+                    taken.add(n)
+        # pointers inside a named table: TableStr<index> (4-byte entries)
+        import bisect, glob, re
+        arrays = set()                  # names the C code declares as arrays
+        root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+        for f in glob.glob(os.path.join(root, 'src', '*.c')) + glob.glob(os.path.join(root, 'include', '*.h')):
+            for m in re.finditer(r'^extern\b[^;(]*?\b(\w+)\s*\[[^\]]*\]\s*;', open(f, encoding='latin-1').read(), re.M):
+                arrays.add(m.group(1))
+        bases = sorted(a for a in self.names if p.in_data(a) and self.names[a] in arrays)
+        slot = {}
+        for r in p.reloc:
+            if not p.in_data(r):
+                continue
+            t = p.l(r)
+            if t in self.names or not p.in_code(t) or t in p.insn or t in p.funcs:
+                continue
+            i = bisect.bisect_right(bases, r) - 1
+            if i < 0 or (r - bases[i]) % 4 or bases[i] not in p.reloc:
+                continue
+            # a table of pointers only: every name between its start and r
+            # must be a pointer slot of it too
+            if any(a not in p.reloc for a in self.names if bases[i] < a <= r and p.in_data(a)):
+                continue
+            slot.setdefault(t, set()).add((bases[i], (r - bases[i]) // 4))
+        for t, o in sorted(slot.items()):
+            if len(o) != 1:
+                continue
+            b, k = next(iter(o))
+            n = '%sStr%d' % (self.names[b], k)
+            if n not in taken:
+                self.names[t] = n
+                taken.add(n)
 
     def name(self, a):
         """symbol text without recording a reference (for comments)"""
@@ -214,8 +267,20 @@ class ModEmitter(emit.Emitter):
         for path, title, defined, refs, db, body in self.pending:
             used |= refs
         for path, title, defined, refs, db, body in self.pending:
-            self.write(path, title, {a for a in defined if a in used or a in self.p.funcs},
-                       refs, db, body)
+            xdefs = {a for a in defined if a in used or a in self.p.funcs}
+            self.write(path, title, xdefs, refs, db, self.drop_dead_labels(body, defined - xdefs))
+
+    def drop_dead_labels(self, body, local):
+        """leave out the unnamed data labels (DAT_xxxxx) that nothing refers
+        to: the original code that used them is in C now, and they would only
+        split the tables they fall in"""
+        text = '\n'.join(body)
+        dead = set()
+        for a in local:
+            s = self.sym(a)
+            if s.startswith('_DAT_') and text.count(s) == 1:
+                dead.add(s + ':')
+        return [l for l in body if l not in dead]
 
     def write(self, path, title, xdefs, refs, db, body):
         H = []

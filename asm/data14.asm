@@ -130,7 +130,6 @@ _EditorTextColour:
 	ds.b	2
 _SavedIconSlot:
 	ds.b	1
-_DAT_749a1:
 	ds.b	1
 _HeadGridLastCell:
 	ds.b	2
@@ -210,7 +209,6 @@ _InputAccepted:
 	ds.b	2
 _InputLineBuffer:
 	ds.b	1
-_DAT_74deb:
 	ds.b	39
 _LoadGameRequested:
 	ds.b	2
@@ -252,7 +250,6 @@ _MenuBarDrawn:
 	ds.b	2
 _MenuBarKey:
 	ds.b	1
-_DAT_74f2f:
 	ds.b	1
 _PrevButtonClassProc:
 	ds.b	4
@@ -336,15 +333,10 @@ _DiskPromptHook:
 	ds.b	4
 _CustomPointerImage:
 	ds.b	1
-_DAT_750a3:
 	ds.b	1
-_DAT_750a4:
 	ds.b	1
-_DAT_750a5:
 	ds.b	1
-_DAT_750a6:
 	ds.b	256
-_DAT_751a6:
 	ds.b	256
 _DBBufferSize:
 	ds.b	4

@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_52d1c
+	xdef	_ScreenTextAttrStr
 	xdef	_LAB_52d28
 	xdef	_LAB_52d2e
 	xref	_GlibReadItem
@@ -18,7 +18,7 @@
 ; _LzwOutputCode [$52bf8-$52c4e] is implemented in C (src/)
 
 ; _LzwDecode [$52c4e-$52d1c] is implemented in C (src/)
-_LAB_52d1c:
+_ScreenTextAttrStr:
 	dc.b	'topaz.font',0
 	dc.b	$00
 _LAB_52d28:

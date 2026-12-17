@@ -19,8 +19,8 @@
 	xref	_StartupStackPtr
 	xref	_SysBase
 	xref	_UfbTable
-	xref	_DAT_77f9c
-	xref	_DAT_77fa0
+	xref	_StackBottom
+	xref	_StartedFromCli
 	xref	_WBenchMsg
 	xref	_StartupArgv
 	xref	_StartupArgc
@@ -76,8 +76,8 @@ _LAB_5a51c:
 	move.l	_StartupStackPtr(a4),d0
 	sub.l	4(a0),d0
 	addq.l	#8,d0
-	move.l	d0,_DAT_77f9c(a4)
-	movea.l	_DAT_77f9c(a4),a0
+	move.l	d0,_StackBottom(a4)
+	movea.l	_StackBottom(a4),a0
 	move.l	#$4d414e58,(a0)
 	suba.l	a1,a1
 	movea.l	_SysBase(a4),a6
@@ -89,7 +89,7 @@ _LAB_5a51c:
 	move.l	20(sp),-(sp)
 	move.l	a2,-(sp)
 	jsr	_ParseCommandLine
-	move.w	#1,_DAT_77fa0(a4)
+	move.w	#1,_StartedFromCli(a4)
 	movea.l	_UfbTable(a4),a0
 	addq.l	#4,a0
 	bset	#7,(a0)

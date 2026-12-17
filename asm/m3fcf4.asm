@@ -4,143 +4,143 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3fd66
-	xdef	_LAB_3fd6c
-	xdef	_LAB_3fd72
-	xdef	_LAB_3fd84
-	xdef	_LAB_3fd97
-	xdef	_LAB_3fda4
-	xdef	_LAB_3fdb9
-	xdef	_LAB_3fdce
-	xdef	_LAB_3fdda
-	xdef	_LAB_3fde8
-	xdef	_LAB_3fdf5
-	xdef	_LAB_3fe02
-	xdef	_LAB_3fe0a
-	xdef	_LAB_3fe11
-	xdef	_LAB_3fe19
-	xdef	_LAB_3fe27
-	xdef	_LAB_3fe3c
-	xdef	_LAB_3fe51
-	xdef	_LAB_3fe5c
-	xdef	_LAB_3fe63
-	xdef	_LAB_3fe72
-	xdef	_LAB_3fe78
-	xdef	_LAB_3fe83
-	xdef	_LAB_3fe8f
-	xdef	_LAB_3fe9b
-	xdef	_LAB_3feaf
-	xdef	_LAB_3febb
-	xdef	_LAB_3fec7
-	xdef	_LAB_3fed8
-	xdef	_LAB_3feec
-	xdef	_LAB_3fef9
-	xdef	_LAB_3feff
-	xdef	_LAB_3ff0c
-	xdef	_LAB_3ff20
-	xdef	_LAB_3ff2f
-	xdef	_LAB_3ff38
-	xdef	_LAB_3ff3d
-	xdef	_LAB_3ff4c
-	xdef	_LAB_3ff5c
-	xdef	_LAB_3ff69
-	xdef	_LAB_3ff77
-	xdef	_LAB_3ff84
-	xdef	_LAB_3ff8b
-	xdef	_LAB_3ff98
-	xdef	_LAB_3ffa5
-	xdef	_LAB_3ffab
-	xdef	_LAB_3ffb8
-	xdef	_LAB_3ffc1
-	xdef	_LAB_3ffc7
-	xdef	_LAB_3ffd3
-	xdef	_LAB_3ffec
-	xdef	_LAB_3fffb
-	xdef	_LAB_40017
-	xdef	_LAB_40033
-	xdef	_LAB_4004e
-	xdef	_LAB_40053
-	xdef	_LAB_40058
-	xdef	_LAB_40074
-	xdef	_LAB_40088
-	xdef	_LAB_4009b
-	xdef	_LAB_400a8
-	xdef	_LAB_400b5
-	xdef	_LAB_400bb
-	xdef	_LAB_400c8
-	xdef	_LAB_400d6
-	xdef	_LAB_400d7
-	xdef	_LAB_400ec
-	xdef	_LAB_400fe
-	xdef	_LAB_40105
-	xdef	_LAB_40121
-	xdef	_LAB_40132
-	xdef	_LAB_40147
-	xdef	_LAB_4015d
-	xdef	_LAB_40169
-	xdef	_LAB_40176
-	xdef	_LAB_40181
-	xdef	_LAB_4018d
-	xdef	_LAB_4019a
-	xdef	_LAB_401a3
-	xdef	_LAB_401af
-	xdef	_LAB_401c7
-	xdef	_LAB_401d6
-	xdef	_LAB_401e0
-	xdef	_LAB_401ef
-	xdef	_LAB_401f4
-	xdef	_LAB_40200
-	xdef	_LAB_40207
-	xdef	_LAB_40211
-	xdef	_LAB_40230
-	xdef	_LAB_4023d
-	xdef	_LAB_40246
-	xdef	_LAB_40251
-	xdef	_LAB_4025e
-	xdef	_LAB_40269
-	xdef	_LAB_40277
-	xdef	_LAB_4028c
-	xdef	_LAB_402a3
-	xdef	_LAB_402a4
-	xdef	_LAB_402b6
-	xdef	_LAB_402b7
-	xdef	_LAB_402c4
-	xdef	_LAB_402d2
-	xdef	_LAB_402de
-	xdef	_LAB_402eb
-	xdef	_LAB_402f7
-	xdef	_LAB_40304
-	xdef	_LAB_40311
-	xdef	_LAB_40323
-	xdef	_LAB_4032f
-	xdef	_LAB_4033f
-	xdef	_LAB_4034b
-	xdef	_LAB_40358
-	xdef	_LAB_40371
-	xdef	_LAB_40380
-	xdef	_LAB_4038f
-	xdef	_LAB_403a6
-	xdef	_LAB_403b8
-	xdef	_LAB_403c8
-	xdef	_LAB_403d3
-	xdef	_LAB_403dd
-	xdef	_LAB_403e8
-	xdef	_LAB_403fa
-	xdef	_LAB_40405
-	xdef	_LAB_40416
-	xdef	_LAB_40423
-	xdef	_LAB_40433
-	xdef	_LAB_40445
-	xdef	_LAB_40455
-	xdef	_LAB_40465
-	xdef	_LAB_4047a
-	xdef	_LAB_4048f
-	xdef	_LAB_404a1
-	xdef	_LAB_404b1
-	xdef	_LAB_404c6
-	xdef	_LAB_404dd
-	xdef	_LAB_404f2
-	xdef	_LAB_40509
+	xdef	_SpellNamesStr1
+	xdef	_SpellNamesStr2
+	xdef	_SpellNamesStr3
+	xdef	_SpellNamesStr4
+	xdef	_SpellNamesStr5
+	xdef	_SpellNamesStr6
+	xdef	_SpellNamesStr7
+	xdef	_SpellNamesStr8
+	xdef	_SpellNamesStr9
+	xdef	_SpellNamesStr10
+	xdef	_SpellNamesStr11
+	xdef	_SpellNamesStr12
+	xdef	_SpellNamesStr13
+	xdef	_SpellNamesStr14
+	xdef	_SpellNamesStr15
+	xdef	_SpellNamesStr16
+	xdef	_SpellNamesStr17
+	xdef	_SpellNamesStr18
+	xdef	_SpellNamesStr19
+	xdef	_SpellNamesStr20
+	xdef	_SpellNamesStr21
+	xdef	_SpellNamesStr22
+	xdef	_SpellNamesStr23
+	xdef	_SpellNamesStr24
+	xdef	_SpellNamesStr25
+	xdef	_SpellNamesStr26
+	xdef	_SpellNamesStr27
+	xdef	_SpellNamesStr28
+	xdef	_SpellNamesStr29
+	xdef	_SpellNamesStr30
+	xdef	_SpellNamesStr31
+	xdef	_SpellNamesStr32
+	xdef	_SpellNamesStr33
+	xdef	_SpellNamesStr34
+	xdef	_SpellNamesStr35
+	xdef	_SpellNamesStr36
+	xdef	_SpellNamesStr37
+	xdef	_SpellNamesStr38
+	xdef	_SpellNamesStr39
+	xdef	_SpellNamesStr40
+	xdef	_SpellNamesStr41
+	xdef	_SpellNamesStr42
+	xdef	_SpellNamesStr43
+	xdef	_SpellNamesStr44
+	xdef	_SpellNamesStr45
+	xdef	_SpellNamesStr46
+	xdef	_SpellNamesStr47
+	xdef	_SpellNamesStr48
+	xdef	_SpellNamesStr49
+	xdef	_SpellNamesStr50
+	xdef	_SpellNamesStr51
+	xdef	_SpellNamesStr52
+	xdef	_SpellNamesStr53
+	xdef	_SpellNamesStr54
+	xdef	_SpellNamesStr55
+	xdef	_SpellNamesStr56
+	xdef	_SpellNamesStr57
+	xdef	_SpellNamesStr58
+	xdef	_SpellNamesStr59
+	xdef	_SpellNamesStr60
+	xdef	_SpellNamesStr61
+	xdef	_SpellNamesStr62
+	xdef	_SpellNamesStr63
+	xdef	_SpellNamesStr64
+	xdef	_SpellNamesStr65
+	xdef	_SpellNamesStr66
+	xdef	_SpellNamesStr67
+	xdef	_SpellNamesStr68
+	xdef	_SpellNamesStr69
+	xdef	_SpellNamesStr70
+	xdef	_SpellNamesStr71
+	xdef	_SpellNamesStr72
+	xdef	_SpellNamesStr73
+	xdef	_SpellNamesStr74
+	xdef	_SpellNamesStr75
+	xdef	_SpellNamesStr76
+	xdef	_SpellNamesStr77
+	xdef	_SpellNamesStr78
+	xdef	_SpellNamesStr79
+	xdef	_SpellNamesStr80
+	xdef	_SpellNamesStr81
+	xdef	_SpellNamesStr82
+	xdef	_SpellNamesStr83
+	xdef	_SpellNamesStr84
+	xdef	_SpellNamesStr85
+	xdef	_SpellNamesStr86
+	xdef	_SpellNamesStr87
+	xdef	_SpellNamesStr88
+	xdef	_SpellNamesStr89
+	xdef	_SpellNamesStr90
+	xdef	_SpellNamesStr91
+	xdef	_SpellNamesStr92
+	xdef	_SpellNamesStr93
+	xdef	_SpellNamesStr94
+	xdef	_SpellNamesStr95
+	xdef	_SpellNamesStr96
+	xdef	_SpellNamesStr97
+	xdef	_SpellNamesStr98
+	xdef	_SpellNamesStr99
+	xdef	_SpellNamesStr100
+	xdef	_SpellNamesStr101
+	xdef	_SpellNamesStr102
+	xdef	_SpellNamesStr103
+	xdef	_SpellNamesStr104
+	xdef	_SpellNamesStr105
+	xdef	_SpellNamesStr106
+	xdef	_SpellNamesStr107
+	xdef	_SpellNamesStr108
+	xdef	_SpellNamesStr109
+	xdef	_SpellNamesStr110
+	xdef	_SpellNamesStr111
+	xdef	_SpellNamesStr112
+	xdef	_SpellNamesStr113
+	xdef	_SpellNamesStr114
+	xdef	_SpellNamesStr115
+	xdef	_SpellNamesStr116
+	xdef	_SpellNamesStr117
+	xdef	_SpellNamesStr118
+	xdef	_SpellNamesStr119
+	xdef	_SpellNamesStr120
+	xdef	_SpellNamesStr121
+	xdef	_SpellNamesStr122
+	xdef	_SpellNamesStr123
+	xdef	_SpellNamesStr124
+	xdef	_SpellNamesStr125
+	xdef	_SpellNamesStr126
+	xdef	_SpellNamesStr127
+	xdef	_SpellNamesStr128
+	xdef	_SpellNamesStr129
+	xdef	_SpellNamesStr130
+	xdef	_SpellNamesStr131
+	xdef	_SpellNamesStr132
+	xdef	_SpellNamesStr133
+	xdef	_SpellNamesStr134
+	xdef	_SpellTableStr
+	xdef	_SpellTableStr1
+	xdef	_SpellTableStr2
 	xref	_UnloadMusicModule
 	xref	_ToggleSound
 	xref	_ToggleMusic
@@ -152,295 +152,295 @@
 ; _ToggleSound [$3fd10-$3fd28] is implemented in C (src/)
 
 ; _ToggleMusic [$3fd28-$3fd66] is implemented in C (src/)
-_LAB_3fd66:
+_SpellNamesStr1:
 	dc.b	'Bless',0
-_LAB_3fd6c:
+_SpellNamesStr2:
 	dc.b	'Curse',0
-_LAB_3fd72:
+_SpellNamesStr3:
 	dc.b	'Cure Light Wounds',0
-_LAB_3fd84:
+_SpellNamesStr4:
 	dc.b	'Cause Light Wounds',0
-_LAB_3fd97:
+_SpellNamesStr5:
 	dc.b	'Detect Magic',0
-_LAB_3fda4:
+_SpellNamesStr6:
 	dc.b	'Protection From Evil',0
-_LAB_3fdb9:
+_SpellNamesStr7:
 	dc.b	'Protection from Good',0
-_LAB_3fdce:
+_SpellNamesStr8:
 	dc.b	'Resist Cold',0
-_LAB_3fdda:
+_SpellNamesStr9:
 	dc.b	'Burning Hands',0
-_LAB_3fde8:
+_SpellNamesStr10:
 	dc.b	'Charm Person',0
-_LAB_3fdf5:
+_SpellNamesStr11:
 	dc.b	'Detect Magic',0
-_LAB_3fe02:
+_SpellNamesStr12:
 	dc.b	'Enlarge',0
-_LAB_3fe0a:
+_SpellNamesStr13:
 	dc.b	'Reduce',0
-_LAB_3fe11:
+_SpellNamesStr14:
 	dc.b	'Friends',0
-_LAB_3fe19:
+_SpellNamesStr15:
 	dc.b	'Magic Missile',0
-_LAB_3fe27:
+_SpellNamesStr16:
 	dc.b	'Protection From Evil',0
-_LAB_3fe3c:
+_SpellNamesStr17:
 	dc.b	'Protection From Good',0
-_LAB_3fe51:
+_SpellNamesStr18:
 	dc.b	'Read Magic',0
-_LAB_3fe5c:
+_SpellNamesStr19:
 	dc.b	'Shield',0
-_LAB_3fe63:
+_SpellNamesStr20:
 	dc.b	'Shocking Grasp',0
-_LAB_3fe72:
+_SpellNamesStr21:
 	dc.b	'Sleep',0
-_LAB_3fe78:
+_SpellNamesStr22:
 	dc.b	'Find Traps',0
-_LAB_3fe83:
+_SpellNamesStr23:
 	dc.b	'Hold Person',0
-_LAB_3fe8f:
+_SpellNamesStr24:
 	dc.b	'Resist Fire',0
-_LAB_3fe9b:
+_SpellNamesStr25:
 	dc.b	'Silence, 15'
 	dc.b	$27
 	dc.b	' Radius',0
-_LAB_3feaf:
+_SpellNamesStr26:
 	dc.b	'Slow Poison',0
-_LAB_3febb:
+_SpellNamesStr27:
 	dc.b	'Snake Charm',0
-_LAB_3fec7:
+_SpellNamesStr28:
 	dc.b	'Spiritual Hammer',0
-_LAB_3fed8:
+_SpellNamesStr29:
 	dc.b	'Detect Invisibility',0
-_LAB_3feec:
+_SpellNamesStr30:
 	dc.b	'Invisibility',0
-_LAB_3fef9:
+_SpellNamesStr31:
 	dc.b	'Knock',0
-_LAB_3feff:
+_SpellNamesStr32:
 	dc.b	'Mirror Image',0
-_LAB_3ff0c:
+_SpellNamesStr33:
 	dc.b	'Ray of Enfeeblement',0
-_LAB_3ff20:
+_SpellNamesStr34:
 	dc.b	'Stinking Cloud',0
-_LAB_3ff2f:
+_SpellNamesStr35:
 	dc.b	'Strength',0
-_LAB_3ff38:
+_SpellNamesStr36:
 	dc.b	'Heal',0
-_LAB_3ff3d:
+_SpellNamesStr37:
 	dc.b	'Cure Blindness',0
-_LAB_3ff4c:
+_SpellNamesStr38:
 	dc.b	'Cause Blindness',0
-_LAB_3ff5c:
+_SpellNamesStr39:
 	dc.b	'Cure Disease',0
-_LAB_3ff69:
+_SpellNamesStr40:
 	dc.b	'Cause Disease',0
-_LAB_3ff77:
+_SpellNamesStr41:
 	dc.b	'Dispel Magic',0
-_LAB_3ff84:
+_SpellNamesStr42:
 	dc.b	'Prayer',0
-_LAB_3ff8b:
+_SpellNamesStr43:
 	dc.b	'Remove Curse',0
-_LAB_3ff98:
+_SpellNamesStr44:
 	dc.b	'Bestow Curse',0
-_LAB_3ffa5:
+_SpellNamesStr45:
 	dc.b	'Blink',0
-_LAB_3ffab:
+_SpellNamesStr46:
 	dc.b	'Dispel Magic',0
-_LAB_3ffb8:
+_SpellNamesStr47:
 	dc.b	'Fireball',0
-_LAB_3ffc1:
+_SpellNamesStr48:
 	dc.b	'Haste',0
-_LAB_3ffc7:
+_SpellNamesStr49:
 	dc.b	'Hold Person',0
-_LAB_3ffd3:
+_SpellNamesStr50:
 	dc.b	'Invisibility, 10'
 	dc.b	$27
 	dc.b	' Radius',0
-_LAB_3ffec:
+_SpellNamesStr51:
 	dc.b	'Lightning Bolt',0
-_LAB_3fffb:
+_SpellNamesStr52:
 	dc.b	'Prot. From Evil, 10'
 	dc.b	$27
 	dc.b	' Radius',0
-_LAB_40017:
+_SpellNamesStr53:
 	dc.b	'Prot. From Good, 10'
 	dc.b	$27
 	dc.b	' Radius',0
-_LAB_40033:
+_SpellNamesStr54:
 	dc.b	'Prot. From Normal Missiles',0
-_LAB_4004e:
+_SpellNamesStr55:
 	dc.b	'Slow',0
-_LAB_40053:
+_SpellNamesStr56:
 	dc.b	'Harm',0
-_LAB_40058:
+_SpellNamesStr57:
 	dc.b	'Prot. From Evil, 10'
 	dc.b	$27
 	dc.b	' Radius',0
-_LAB_40074:
+_SpellNamesStr58:
 	dc.b	'Cure Serious Wounds',0
-_LAB_40088:
+_SpellNamesStr59:
 	dc.b	'Silence 15'
 	dc.b	$27
 	dc.b	' radius',0
-_LAB_4009b:
+_SpellNamesStr60:
 	dc.b	'Detect Magic',0
-_LAB_400a8:
+_SpellNamesStr61:
 	dc.b	'Remove Curse',0
-_LAB_400b5:
+_SpellNamesStr62:
 	dc.b	'Bless',0
-_LAB_400bb:
+_SpellNamesStr63:
 	dc.b	'Charm Person',0
-_LAB_400c8:
+_SpellNamesStr64:
 	dc.b	'Burning Hands',0
-_LAB_400d6:
+_SpellNamesStr65:
 	dc.b	$00
-_LAB_400d7:
+_SpellNamesStr66:
 	dc.b	'Cause Serious Wounds',0
-_LAB_400ec:
+_SpellNamesStr67:
 	dc.b	'Neutralize Poison',0
-_LAB_400fe:
+_SpellNamesStr68:
 	dc.b	'Poison',0
-_LAB_40105:
+_SpellNamesStr69:
 	dc.b	'Prot. From Evil, 10'
 	dc.b	$27
 	dc.b	' Radius',0
-_LAB_40121:
+_SpellNamesStr70:
 	dc.b	'Sticks to Snakes',0
-_LAB_40132:
+_SpellNamesStr71:
 	dc.b	'Cure Critical Wounds',0
-_LAB_40147:
+_SpellNamesStr72:
 	dc.b	'Cause Critical Wounds',0
-_LAB_4015d:
+_SpellNamesStr73:
 	dc.b	'Dispel Evil',0
-_LAB_40169:
+_SpellNamesStr74:
 	dc.b	'Flame Strike',0
-_LAB_40176:
+_SpellNamesStr75:
 	dc.b	'Raise Dead',0
-_LAB_40181:
+_SpellNamesStr76:
 	dc.b	'Slay Living',0
-_LAB_4018d:
+_SpellNamesStr77:
 	dc.b	'Detect Magic',0
-_LAB_4019a:
+_SpellNamesStr78:
 	dc.b	'Entangle',0
-_LAB_401a3:
+_SpellNamesStr79:
 	dc.b	'Faerie Fire',0
-_LAB_401af:
+_SpellNamesStr80:
 	dc.b	'Invisibility to Animals',0
-_LAB_401c7:
+_SpellNamesStr81:
 	dc.b	'Charm Monsters',0
-_LAB_401d6:
+_SpellNamesStr82:
 	dc.b	'Confusion',0
-_LAB_401e0:
+_SpellNamesStr83:
 	dc.b	'Dimension Door',0
-_LAB_401ef:
+_SpellNamesStr84:
 	dc.b	'Fear',0
-_LAB_401f4:
+_SpellNamesStr85:
 	dc.b	'Fire Shield',0
-_LAB_40200:
+_SpellNamesStr86:
 	dc.b	'Fumble',0
-_LAB_40207:
+_SpellNamesStr87:
 	dc.b	'Ice Storm',0
-_LAB_40211:
+_SpellNamesStr88:
 	dc.b	'Minor Globe Of Invulnerability',0
-_LAB_40230:
+_SpellNamesStr89:
 	dc.b	'Remove Curse',0
-_LAB_4023d:
+_SpellNamesStr90:
 	dc.b	'Barkskin',0
-_LAB_40246:
+_SpellNamesStr91:
 	dc.b	'Cloud Kill',0
-_LAB_40251:
+_SpellNamesStr92:
 	dc.b	'Cone of Cold',0
-_LAB_4025e:
+_SpellNamesStr93:
 	dc.b	'Feeblemind',0
-_LAB_40269:
+_SpellNamesStr94:
 	dc.b	'Hold Monsters',0
-_LAB_40277:
+_SpellNamesStr95:
 	dc.b	'Scroll of Protection',0
-_LAB_4028c:
+_SpellNamesStr96:
 	dc.b	'Charm Person Or Mammal',0
-_LAB_402a3:
+_SpellNamesStr97:
 	dc.b	$00
-_LAB_402a4:
+_SpellNamesStr98:
 	dc.b	'Cure Light Wounds',0
-_LAB_402b6:
+_SpellNamesStr99:
 	dc.b	$00
-_LAB_402b7:
+_SpellNamesStr100:
 	dc.b	'Bestow Curse',0
-_LAB_402c4:
+_SpellNamesStr101:
 	dc.b	'Blade Barrier',0
-_LAB_402d2:
+_SpellNamesStr102:
 	dc.b	'Restoration',0
-_LAB_402de:
+_SpellNamesStr103:
 	dc.b	'Energy Drain',0
-_LAB_402eb:
+_SpellNamesStr104:
 	dc.b	'Destruction',0
-_LAB_402f7:
+_SpellNamesStr105:
 	dc.b	'Resurrection',0
-_LAB_40304:
+_SpellNamesStr106:
 	dc.b	'Cure Disease',0
-_LAB_40311:
+_SpellNamesStr107:
 	dc.b	'Neutralize Poison',0
-_LAB_40323:
+_SpellNamesStr108:
 	dc.b	'Hold Animal',0
-_LAB_4032f:
+_SpellNamesStr109:
 	dc.b	'Prot. from Fire',0
-_LAB_4033f:
+_SpellNamesStr110:
 	dc.b	'Death Spell',0
-_LAB_4034b:
+_SpellNamesStr111:
 	dc.b	'Disintegrate',0
-_LAB_40358:
+_SpellNamesStr112:
 	dc.b	'Globe of Invulnerability',0
-_LAB_40371:
+_SpellNamesStr113:
 	dc.b	'Stone to Flesh',0
-_LAB_40380:
+_SpellNamesStr114:
 	dc.b	'Flesh to Stone',0
-_LAB_4038f:
+_SpellNamesStr115:
 	dc.b	'Delayed Blast Fireball',0
-_LAB_403a6:
+_SpellNamesStr116:
 	dc.b	'Mass Invisibility',0
-_LAB_403b8:
+_SpellNamesStr117:
 	dc.b	'Power Word Stun',0
-_LAB_403c8:
+_SpellNamesStr118:
 	dc.b	'Fire Touch',0
-_LAB_403d3:
+_SpellNamesStr119:
 	dc.b	'Iron Skin',0
-_LAB_403dd:
+_SpellNamesStr120:
 	dc.b	'Mass Charm',0
-_LAB_403e8:
+_SpellNamesStr121:
 	dc.b	'Otto'
 	dc.b	$27
 	dc.b	's Irr. Dance',0
-_LAB_403fa:
+_SpellNamesStr122:
 	dc.b	'Mind Blank',0
-_LAB_40405:
+_SpellNamesStr123:
 	dc.b	'Power Word Blind',0
-_LAB_40416:
+_SpellNamesStr124:
 	dc.b	'Meteor Swarm',0
-_LAB_40423:
+_SpellNamesStr125:
 	dc.b	'Power Word Kill',0
-_LAB_40433:
+_SpellNamesStr126:
 	dc.b	'Monster Summoning',0
-_LAB_40445:
+_SpellNamesStr127:
 	dc.b	'Potion Of Speed',0
-_LAB_40455:
+_SpellNamesStr128:
 	dc.b	'Potion Of Frost',0
-_LAB_40465:
+_SpellNamesStr129:
 	dc.b	'Javelin Of Lightning',0
-_LAB_4047a:
+_SpellNamesStr130:
 	dc.b	'Wand Of Paralyzation',0
-_LAB_4048f:
+_SpellNamesStr131:
 	dc.b	'Potion Of Healing',0
-_LAB_404a1:
+_SpellNamesStr132:
 	dc.b	'Elixir Of Youth',0
-_LAB_404b1:
+_SpellNamesStr133:
 	dc.b	'Necklace Of Missiles',0
-_LAB_404c6:
+_SpellNamesStr134:
 	dc.b	'Wand Of Magic Missiles',0
-_LAB_404dd:
+_SpellTableStr:
 	dc.b	'Scroll of Protection',0
-_LAB_404f2:
+_SpellTableStr1:
 	dc.b	'Potion Of Invisibility',0
-_LAB_40509:
+_SpellTableStr2:
 	dc.b	'Potion Of Extra Healing',0
 	dc.b	$00
 

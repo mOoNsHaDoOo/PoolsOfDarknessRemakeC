@@ -5,90 +5,90 @@
 	include	"pod.i"
 
 	xdef	_MsgMonstersRejoice
-	xdef	_LAB_3ec48
-	xdef	_LAB_3ec55
-	xdef	_LAB_3ec59
-	xdef	_LAB_3ec5f
-	xdef	_LAB_3ec64
-	xdef	_LAB_3ec7b
-	xdef	_LAB_3ec7f
-	xdef	_LAB_3ec84
-	xdef	_LAB_3ec8a
-	xdef	_LAB_3ec97
-	xdef	_LAB_3ec9d
-	xdef	_LAB_3eca1
-	xdef	_LAB_3eca7
-	xdef	_LAB_3ecb6
-	xdef	_LAB_3ecba
-	xdef	_LAB_3ecc3
-	xdef	_LAB_3ecc4
-	xdef	_LAB_3ecd6
-	xdef	_LAB_3ecda
-	xdef	_LAB_3ece6
-	xdef	_LAB_3ece7
-	xdef	_LAB_3ecf1
-	xdef	_LAB_3ecf7
-	xdef	_LAB_3ecfa
-	xdef	_LAB_3ecfc
-	xdef	_LAB_3ed0d
-	xdef	_LAB_3ed13
-	xdef	_LAB_3ed1a
-	xdef	_LAB_3ed21
-	xdef	_LAB_3ed3d
-	xdef	_LAB_3ed45
-	xdef	_LAB_3ed49
-	xdef	_LAB_3ed4a
-	xdef	_LAB_3ed51
-	xdef	_LAB_3ed56
-	xdef	_LAB_3ed5d
-	xdef	_LAB_3ed61
-	xdef	_LAB_3ed6c
-	xdef	_LAB_3ed75
-	xdef	_LAB_3ed7a
-	xdef	_LAB_3ed7b
-	xdef	_LAB_3ed86
-	xdef	_LAB_3ed8c
-	xdef	_LAB_3ed8f
-	xdef	_LAB_3ed98
-	xdef	_LAB_3eda7
-	xdef	_LAB_3edaf
-	xdef	_LAB_3edb0
-	xdef	_LAB_3edb1
-	xdef	_LAB_3edbb
-	xdef	_LAB_3edbf
-	xdef	_LAB_3edc5
-	xdef	_LAB_3edcb
-	xdef	_LAB_3eddb
-	xdef	_LAB_3ede2
-	xdef	_LAB_3edea
-	xdef	_LAB_3edee
-	xdef	_LAB_3ee00
-	xdef	_LAB_3ee08
-	xdef	_LAB_3ee10
-	xdef	_LAB_3ee18
-	xdef	_LAB_3ee25
-	xdef	_LAB_3ee2d
-	xdef	_LAB_3ee39
-	xdef	_LAB_3ee3a
-	xdef	_LAB_3ee40
-	xdef	_LAB_3ee4a
-	xdef	_LAB_3ee53
-	xdef	_LAB_3ee57
-	xdef	_LAB_3ee63
-	xdef	_LAB_3ee6a
-	xdef	_LAB_3ee6e
-	xdef	_LAB_3ee74
-	xdef	_LAB_3ee7c
-	xdef	_LAB_3ee85
-	xdef	_LAB_3ee8b
-	xdef	_LAB_3ee8c
-	xdef	_LAB_3ee9a
-	xdef	_LAB_3ee9f
-	xdef	_LAB_3eea4
-	xdef	_LAB_3eeaa
-	xdef	_LAB_3eebc
-	xdef	_LAB_3eec3
-	xdef	_LAB_3eecc
+	xdef	_JournalQuestionsStr
+	xdef	_JournalQuestionsStr2
+	xdef	_JournalQuestionsStr3
+	xdef	_JournalQuestionsStr4
+	xdef	_JournalQuestionsStr5
+	xdef	_JournalQuestionsStr7
+	xdef	_JournalQuestionsStr8
+	xdef	_JournalQuestionsStr9
+	xdef	_JournalQuestionsStr10
+	xdef	_JournalQuestionsStr12
+	xdef	_JournalQuestionsStr13
+	xdef	_JournalQuestionsStr14
+	xdef	_JournalQuestionsStr15
+	xdef	_JournalQuestionsStr17
+	xdef	_JournalQuestionsStr18
+	xdef	_JournalQuestionsStr19
+	xdef	_JournalQuestionsStr20
+	xdef	_JournalQuestionsStr22
+	xdef	_JournalQuestionsStr23
+	xdef	_JournalQuestionsStr24
+	xdef	_JournalQuestionsStr25
+	xdef	_JournalQuestionsStr27
+	xdef	_JournalQuestionsStr28
+	xdef	_JournalQuestionsStr29
+	xdef	_JournalQuestionsStr30
+	xdef	_JournalQuestionsStr32
+	xdef	_JournalQuestionsStr33
+	xdef	_JournalQuestionsStr34
+	xdef	_JournalQuestionsStr35
+	xdef	_JournalQuestionsStr37
+	xdef	_JournalQuestionsStr38
+	xdef	_JournalQuestionsStr39
+	xdef	_JournalQuestionsStr40
+	xdef	_JournalQuestionsStr42
+	xdef	_JournalQuestionsStr43
+	xdef	_JournalQuestionsStr44
+	xdef	_JournalQuestionsStr45
+	xdef	_JournalQuestionsStr47
+	xdef	_JournalQuestionsStr48
+	xdef	_JournalQuestionsStr49
+	xdef	_JournalQuestionsStr50
+	xdef	_JournalQuestionsStr52
+	xdef	_JournalQuestionsStr53
+	xdef	_JournalQuestionsStr54
+	xdef	_JournalQuestionsStr55
+	xdef	_JournalQuestionsStr57
+	xdef	_JournalQuestionsStr58
+	xdef	_JournalQuestionsStr59
+	xdef	_JournalQuestionsStr60
+	xdef	_JournalQuestionsStr62
+	xdef	_JournalQuestionsStr63
+	xdef	_JournalQuestionsStr64
+	xdef	_JournalQuestionsStr65
+	xdef	_JournalQuestionsStr67
+	xdef	_JournalQuestionsStr68
+	xdef	_JournalQuestionsStr69
+	xdef	_JournalQuestionsStr70
+	xdef	_JournalQuestionsStr72
+	xdef	_JournalQuestionsStr73
+	xdef	_JournalQuestionsStr74
+	xdef	_JournalQuestionsStr75
+	xdef	_JournalQuestionsStr77
+	xdef	_JournalQuestionsStr78
+	xdef	_JournalQuestionsStr79
+	xdef	_JournalQuestionsStr80
+	xdef	_JournalQuestionsStr82
+	xdef	_JournalQuestionsStr83
+	xdef	_JournalQuestionsStr84
+	xdef	_JournalQuestionsStr85
+	xdef	_JournalQuestionsStr87
+	xdef	_JournalQuestionsStr88
+	xdef	_JournalQuestionsStr89
+	xdef	_JournalQuestionsStr90
+	xdef	_JournalQuestionsStr92
+	xdef	_JournalQuestionsStr93
+	xdef	_JournalQuestionsStr94
+	xdef	_JournalQuestionsStr95
+	xdef	_JournalQuestionsStr97
+	xdef	_JournalQuestionsStr98
+	xdef	_JournalQuestionsStr99
+	xdef	_JournalQuestionsStr100
+	xdef	_JournalQuestionsStr102
+	xdef	_JournalQuestionsStr103
+	xdef	_SpellNamesStr
 	xref	_TreasureMenu
 	xref	_RemoveCombatMonsters
 	xref	_EndCombat
@@ -102,173 +102,173 @@
 ; _EndCombat [$3ead2-$3ec10] is implemented in C (src/)
 _MsgMonstersRejoice:
 	dc.b	'The monsters rejoice, for the party has been destroyed!',0
-_LAB_3ec48:
+_JournalQuestionsStr:
 	dc.b	'Z[U`OaP[^`ZU',0
-_LAB_3ec55:
+_JournalQuestionsStr2:
 	dc.b	$51,$48,$57,$00
-_LAB_3ec59:
+_JournalQuestionsStr3:
 	dc.b	'XWFJ^',0
-_LAB_3ec5f:
+_JournalQuestionsStr4:
 	dc.b	'HREF',0
-_LAB_3ec64:
+_JournalQuestionsStr5:
 	dc.b	'i[_jhWf6ZdW6ih[jYWhW^Y',0
-_LAB_3ec7b:
+_JournalQuestionsStr7:
 	dc.b	$58,$52,$5c,$00
-_LAB_3ec7f:
+_JournalQuestionsStr8:
 	dc.b	'HIIR',0
-_LAB_3ec84:
+_JournalQuestionsStr9:
 	dc.b	'^YWFU',0
-_LAB_3ec8a:
+_JournalQuestionsStr10:
 	dc.b	'_QOM^,^QeMX\',0
-_LAB_3ec97:
+_JournalQuestionsStr12:
 	dc.b	'JWJMY',0
-_LAB_3ec9d:
+_JournalQuestionsStr13:
 	dc.b	$5b,$4c,$56,$00
-_LAB_3eca1:
+_JournalQuestionsStr14:
 	dc.b	'MHNM\',0
-_LAB_3eca7:
+_JournalQuestionsStr15:
 	dc.b	'aS`]Qa.gbWZWPO',0
-_LAB_3ecb6:
+_JournalQuestionsStr17:
 	dc.b	$56,$44,$4b,$00
-_LAB_3ecba:
+_JournalQuestionsStr18:
 	dc.b	'aTUWLVIZ',0
-_LAB_3ecc3:
+_JournalQuestionsStr19:
 	dc.b	$00
-_LAB_3ecc4:
+_JournalQuestionsStr20:
 	dc.b	'dVddR]T1cVeTRcRYT',0
-_LAB_3ecd6:
+_JournalQuestionsStr22:
 	dc.b	$48,$55,$44,$00
-_LAB_3ecda:
+_JournalQuestionsStr23:
 	dc.b	'^YZT^^PQZ][',0
-_LAB_3ece6:
+_JournalQuestionsStr24:
 	dc.b	$00
-_LAB_3ece7:
+_JournalQuestionsStr25:
 	dc.b	']WNVWPRUJ',0
-_LAB_3ecf1:
+_JournalQuestionsStr27:
 	dc.b	'XJ[NQ',0
-_LAB_3ecf7:
+_JournalQuestionsStr28:
 	dc.b	$5b,$44,$00
-_LAB_3ecfa:
+_JournalQuestionsStr29:
 	dc.b	$42,$00
-_LAB_3ecfc:
+_JournalQuestionsStr30:
 	dc.b	'cUdeRYbddQ0bUXd_',0
-_LAB_3ed0d:
+_JournalQuestionsStr32:
 	dc.b	'JJWMY',0
-_LAB_3ed13:
+_JournalQuestionsStr33:
 	dc.b	'YK[RG\',0
-_LAB_3ed1a:
+_JournalQuestionsStr34:
 	dc.b	'KMTGNI',0
-_LAB_3ed21:
+_JournalQuestionsStr35:
 	dc.b	'tom\k;gpann`^^pn;\;bid_gdp]',0
-_LAB_3ed3d:
+_JournalQuestionsStr37:
 	dc.b	'NUPTYVM',0
-_LAB_3ed45:
+_JournalQuestionsStr38:
 	dc.b	$5c,$48,$4e,$00
-_LAB_3ed49:
+_JournalQuestionsStr39:
 	dc.b	$00
-_LAB_3ed4a:
+_JournalQuestionsStr40:
 	dc.b	'ZGHSUI',0
-_LAB_3ed51:
+_JournalQuestionsStr42:
 	dc.b	'XWYQ',0
-_LAB_3ed56:
+_JournalQuestionsStr43:
 	dc.b	'KRZZGH',0
-_LAB_3ed5d:
+_JournalQuestionsStr44:
 	dc.b	$5c,$44,$5a,$00
-_LAB_3ed61:
+_JournalQuestionsStr45:
 	dc.b	'ZKW*^KLWYM',0
-_LAB_3ed6c:
+_JournalQuestionsStr47:
 	dc.b	'TIKQ\KI\',0
-_LAB_3ed75:
+_JournalQuestionsStr48:
 	dc.b	'XELX',0
-_LAB_3ed7a:
+_JournalQuestionsStr49:
 	dc.b	$00
-_LAB_3ed7b:
+_JournalQuestionsStr50:
 	dc.b	'O`S^KS^SXS',0
-_LAB_3ed86:
+_JournalQuestionsStr52:
 	dc.b	'ISZTW',0
-_LAB_3ed8c:
+_JournalQuestionsStr53:
 	dc.b	$55,$4b,$00
-_LAB_3ed8f:
+_JournalQuestionsStr54:
 	dc.b	'[\VMUOM[',0
-_LAB_3ed98:
+_JournalQuestionsStr55:
 	dc.b	'gbWZWPO.bOP[]Q',0
-_LAB_3eda7:
+_JournalQuestionsStr57:
 	dc.b	'KLUPMLK',0
-_LAB_3edaf:
+_JournalQuestionsStr58:
 	dc.b	$00
-_LAB_3edb0:
+_JournalQuestionsStr59:
 	dc.b	$00
-_LAB_3edb1:
+_JournalQuestionsStr60:
 	dc.b	'PWRTLJ]]J',0
-_LAB_3edbb:
+_JournalQuestionsStr62:
 	dc.b	$52,$5a,$57,$00
-_LAB_3edbf:
+_JournalQuestionsStr63:
 	dc.b	'XJU^Y',0
-_LAB_3edc5:
+_JournalQuestionsStr64:
 	dc.b	'JJQJR',0
-_LAB_3edcb:
+_JournalQuestionsStr65:
 	dc.b	'c]T\Te^\/cPQ\^R',0
-_LAB_3eddb:
+_JournalQuestionsStr67:
 	dc.b	'XKHS[T',0
-_LAB_3ede2:
+_JournalQuestionsStr68:
 	dc.b	'ZLYH\XZ',0
-_LAB_3edea:
+_JournalQuestionsStr69:
 	dc.b	$51,$44,$46,$00
-_LAB_3edee:
+_JournalQuestionsStr70:
 	dc.b	'dVZXVeRced1eRS^`T',0
-_LAB_3ee00:
+_JournalQuestionsStr72:
 	dc.b	'KLLJJ\Z',0
-_LAB_3ee08:
+_JournalQuestionsStr73:
 	dc.b	'KLSSPRZ',0
-_LAB_3ee10:
+_JournalQuestionsStr74:
 	dc.b	'Z`VSWLK',0
-_LAB_3ee18:
+_JournalQuestionsStr75:
 	dc.b	'`MNY[O,^Q`RM',0
-_LAB_3ee25:
+_JournalQuestionsStr77:
 	dc.b	'L]P]Y\Z',0
-_LAB_3ee2d:
+_JournalQuestionsStr78:
 	dc.b	'OWPTQPW__LM',0
-_LAB_3ee39:
+_JournalQuestionsStr79:
 	dc.b	$00
-_LAB_3ee3a:
+_JournalQuestionsStr80:
 	dc.b	'HNLFR',0
-_LAB_3ee40:
+_JournalQuestionsStr82:
 	dc.b	'UJR]WN\\N',0
-_LAB_3ee4a:
+_JournalQuestionsStr83:
 	dc.b	'TI^Q^Z][',0
-_LAB_3ee53:
+_JournalQuestionsStr84:
 	dc.b	$48,$4b,$57,$00
-_LAB_3ee57:
+_JournalQuestionsStr85:
 	dc.b	'^]P^`8NTRLX',0
-_LAB_3ee63:
+_JournalQuestionsStr87:
 	dc.b	'YTOGXZ',0
-_LAB_3ee6a:
+_JournalQuestionsStr88:
 	dc.b	$5a,$48,$51,$00
-_LAB_3ee6e:
+_JournalQuestionsStr89:
 	dc.b	'QJ[JQ',0
-_LAB_3ee74:
+_JournalQuestionsStr90:
 	dc.b	'ZJPYLSJ',0
-_LAB_3ee7c:
+_JournalQuestionsStr92:
 	dc.b	'[MZQ]YMZ',0
-_LAB_3ee85:
+_JournalQuestionsStr93:
 	dc.b	'XPTTG',0
-_LAB_3ee8b:
+_JournalQuestionsStr94:
 	dc.b	$00
-_LAB_3ee8c:
+_JournalQuestionsStr95:
 	dc.b	'PVTNZ-[\-`]Va',0
-_LAB_3ee9a:
+_JournalQuestionsStr97:
 	dc.b	'LXSF',0
-_LAB_3ee9f:
+_JournalQuestionsStr98:
 	dc.b	'XWEG',0
-_LAB_3eea4:
+_JournalQuestionsStr99:
 	dc.b	'MHNM\',0
-_LAB_3eeaa:
+_JournalQuestionsStr100:
 	dc.b	'dVcfdRVce1]RTZXR^',0
-_LAB_3eebc:
+_JournalQuestionsStr102:
 	dc.b	'RK\GXZ',0
-_LAB_3eec3:
+_JournalQuestionsStr103:
 	dc.b	'[ZM\[VWU',0
-_LAB_3eecc:
+_SpellNamesStr:
 	dc.b	$00,$00
 
 	end

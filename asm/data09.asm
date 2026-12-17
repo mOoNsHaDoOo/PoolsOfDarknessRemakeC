@@ -55,61 +55,61 @@
 	xdef	_DexThiefAdjust
 	xdef	_AreaStyleBigPics
 	xdef	_EffectNames
-	xref	_LAB_2bb82
-	xref	_LAB_2bb83
-	xref	_LAB_2bb8b
-	xref	_LAB_2bb92
-	xref	_LAB_2bba6
-	xref	_LAB_2bbb6
-	xref	_LAB_2bbc6
-	xref	_LAB_2bbdc
-	xref	_LAB_2bbdd
-	xref	_LAB_2bbf1
-	xref	_LAB_2bc05
-	xref	_LAB_2bc17
-	xref	_LAB_2bc1f
-	xref	_LAB_2bc28
-	xref	_LAB_2bc31
-	xref	_LAB_2bc3a
-	xref	_LAB_2bc46
-	xref	_LAB_2bc54
-	xref	_LAB_2bc5d
-	xref	_LAB_2bc5e
-	xref	_LAB_2bc71
-	xref	_LAB_2bc88
-	xref	_LAB_2bc91
-	xref	_LAB_2bc92
-	xref	_LAB_2bcab
-	xref	_LAB_2bcba
-	xref	_LAB_2bccc
-	xref	_LAB_2bccd
-	xref	_LAB_2bcd7
-	xref	_LAB_2bce2
-	xref	_LAB_2bceb
-	xref	_LAB_2bcf5
-	xref	_LAB_2bcfe
-	xref	_LAB_2bcff
-	xref	_LAB_2bd05
-	xref	_LAB_2bd0e
-	xref	_LAB_2bd17
-	xref	_LAB_2bd20
-	xref	_LAB_2bd29
-	xref	_LAB_2bd36
-	xref	_LAB_2bd3f
-	xref	_LAB_2bd40
-	xref	_LAB_2bd5f
-	xref	_LAB_2bd66
-	xref	_LAB_2bd67
-	xref	_LAB_2bd68
-	xref	_LAB_2bd88
-	xref	_LAB_2bda8
-	xref	_LAB_2bda9
-	xref	_LAB_2bdaa
-	xref	_LAB_2bdbd
-	xref	_LAB_2bdd5
-	xref	_LAB_2bdd6
-	xref	_LAB_2bddb
-	xref	_LAB_2bde2
+	xref	_EffectNamesStr
+	xref	_EffectNamesStr1
+	xref	_EffectNamesStr2
+	xref	_EffectNamesStr3
+	xref	_EffectNamesStr4
+	xref	_EffectNamesStr5
+	xref	_EffectNamesStr6
+	xref	_EffectNamesStr7
+	xref	_EffectNamesStr8
+	xref	_EffectNamesStr9
+	xref	_EffectNamesStr10
+	xref	_EffectNamesStr11
+	xref	_EffectNamesStr12
+	xref	_EffectNamesStr13
+	xref	_EffectNamesStr14
+	xref	_EffectNamesStr15
+	xref	_EffectNamesStr16
+	xref	_EffectNamesStr17
+	xref	_EffectNamesStr18
+	xref	_EffectNamesStr19
+	xref	_EffectNamesStr20
+	xref	_EffectNamesStr21
+	xref	_EffectNamesStr22
+	xref	_EffectNamesStr23
+	xref	_EffectNamesStr24
+	xref	_EffectNamesStr25
+	xref	_EffectNamesStr26
+	xref	_EffectNamesStr27
+	xref	_EffectNamesStr28
+	xref	_EffectNamesStr29
+	xref	_EffectNamesStr30
+	xref	_EffectNamesStr31
+	xref	_EffectNamesStr32
+	xref	_EffectNamesStr33
+	xref	_EffectNamesStr34
+	xref	_EffectNamesStr35
+	xref	_EffectNamesStr36
+	xref	_EffectNamesStr37
+	xref	_EffectNamesStr38
+	xref	_EffectNamesStr39
+	xref	_EffectNamesStr40
+	xref	_EffectNamesStr41
+	xref	_EffectNamesStr42
+	xref	_EffectNamesStr43
+	xref	_EffectNamesStr44
+	xref	_EffectNamesStr45
+	xref	_EffectNamesStr46
+	xref	_EffectNamesStr47
+	xref	_EffectNamesStr48
+	xref	_EffectNamesStr49
+	xref	_EffectNamesStr50
+	xref	_EffectNamesStr51
+	xref	_EffectNamesStr52
+	xref	_EffectNamesStr53
+	xref	_EffectNamesStr54
 
 	section	__MERGED,data
 _AreaShapeHalfWidth:
@@ -249,11 +249,8 @@ _ConHitPointsTable:
 	dc.b	$02,$02,$02,$02,$02,$02,$02,$02,$02,$02
 _ClassSpellTable:
 	dc.b	$00,$ff,$ff
-_DAT_71327:
 	dc.b	$01
-_DAT_71328:
 	dc.b	$02
-_DAT_71329:
 	dc.b	$03,$ff,$00
 _XpTable:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$05,$dd,$00,$00,$0b,$b9
@@ -415,21 +412,15 @@ _MapIconSetLast:
 	dc.b	$00,$ff,$00,$ff,$00,$ff,$01,$13
 _DirDX:
 	dc.b	$00,$01
-_DAT_71c2e:
 	dc.b	$01,$01
-_DAT_71c30:
 	dc.b	$00,$ff
-_DAT_71c32:
 	dc.b	$ff,$ff,$00
 _DirDY:
 	dc.b	$ff,$ff
-_DAT_71c37:
 	dc.b	$00,$01
-_DAT_71c39:
 	dc.b	$01
 _CombatTileInfo:
 	dc.b	$01
-_DAT_71c3b:
 	dc.b	$00,$ff,$00,$ff,$01,$02,$00,$ff,$01,$02,$01,$ff,$01,$02,$02,$ff
 	dc.b	$01,$02,$03,$01,$01,$00,$04,$ff,$01,$02,$05,$ff,$01,$02,$06,$ff
 	dc.b	$01,$02,$07,$01,$01,$00,$08,$ff,$01,$02,$09,$01,$01,$00,$0a,$ff
@@ -468,9 +459,7 @@ _CloudPartDir:
 	dc.b	$81,$08,$02,$03,$04,$05,$06,$07,$00,$01,$00
 _TimeUnitSizes:
 	dc.b	$00,$0a,$00,$0a,$00,$06,$00,$18
-_DAT_71dda:
 	dc.b	$00,$1e,$00,$0c
-_DAT_71dde:
 	dc.b	$00,$64
 _ClassThac0Table:
 	dc.b	'((((***,,,...000222333((((()))),,,,....00002'
@@ -523,67 +512,60 @@ _DexThiefAdjust:
 _AreaStyleBigPics:
 	dc.b	$f0,$f1,$f2,$f2,$f5
 _EffectNames:
-	dc.l	_LAB_2bb82
-_DAT_71fac:
-	dc.l	_LAB_2bb83
-_DAT_71fb0:
-	dc.l	_LAB_2bb8b
-	dc.l	_LAB_2bb92
-	dc.l	_LAB_2bba6
-	dc.l	_LAB_2bbb6
-	dc.l	_LAB_2bbc6
-	dc.l	_LAB_2bbdc
-	dc.l	_LAB_2bbdd
-	dc.l	_LAB_2bbf1
-	dc.l	_LAB_2bc05
-_DAT_71fd4:
-	dc.l	_LAB_2bc17
-	dc.l	_LAB_2bc1f
-	dc.l	_LAB_2bc28
-	dc.l	_LAB_2bc31
-	dc.l	_LAB_2bc3a
-	dc.l	_LAB_2bc46
-	dc.l	_LAB_2bc54
-	dc.l	_LAB_2bc5d
-	dc.l	_LAB_2bc5e
-	dc.l	_LAB_2bc71
-_DAT_71ffc:
-	dc.l	_LAB_2bc88
-	dc.l	_LAB_2bc91
-	dc.l	_LAB_2bc92
-	dc.l	_LAB_2bcab
-_DAT_7200c:
-	dc.l	_LAB_2bcba
-	dc.l	_LAB_2bccc
-	dc.l	_LAB_2bccd
-	dc.l	_LAB_2bcd7
-	dc.l	_LAB_2bce2
-	dc.l	_LAB_2bceb
-	dc.l	_LAB_2bcf5
-	dc.l	_LAB_2bcfe
-	dc.l	_LAB_2bcff
-_DAT_72030:
-	dc.l	_LAB_2bd05
-	dc.l	_LAB_2bd0e
-	dc.l	_LAB_2bd17
-	dc.l	_LAB_2bd20
-	dc.l	_LAB_2bd29
-	dc.l	_LAB_2bd36
-	dc.l	_LAB_2bd3f
-	dc.l	_LAB_2bd40
-_DAT_72050:
-	dc.l	_LAB_2bd5f
-	dc.l	_LAB_2bd66
-	dc.l	_LAB_2bd67
-	dc.l	_LAB_2bd68
-	dc.l	_LAB_2bd88
-	dc.l	_LAB_2bda8
-	dc.l	_LAB_2bda9
-	dc.l	_LAB_2bdaa
-	dc.l	_LAB_2bdbd
-	dc.l	_LAB_2bdd5
-	dc.l	_LAB_2bdd6
-	dc.l	_LAB_2bddb
-	dc.l	_LAB_2bde2
+	dc.l	_EffectNamesStr
+	dc.l	_EffectNamesStr1
+	dc.l	_EffectNamesStr2
+	dc.l	_EffectNamesStr3
+	dc.l	_EffectNamesStr4
+	dc.l	_EffectNamesStr5
+	dc.l	_EffectNamesStr6
+	dc.l	_EffectNamesStr7
+	dc.l	_EffectNamesStr8
+	dc.l	_EffectNamesStr9
+	dc.l	_EffectNamesStr10
+	dc.l	_EffectNamesStr11
+	dc.l	_EffectNamesStr12
+	dc.l	_EffectNamesStr13
+	dc.l	_EffectNamesStr14
+	dc.l	_EffectNamesStr15
+	dc.l	_EffectNamesStr16
+	dc.l	_EffectNamesStr17
+	dc.l	_EffectNamesStr18
+	dc.l	_EffectNamesStr19
+	dc.l	_EffectNamesStr20
+	dc.l	_EffectNamesStr21
+	dc.l	_EffectNamesStr22
+	dc.l	_EffectNamesStr23
+	dc.l	_EffectNamesStr24
+	dc.l	_EffectNamesStr25
+	dc.l	_EffectNamesStr26
+	dc.l	_EffectNamesStr27
+	dc.l	_EffectNamesStr28
+	dc.l	_EffectNamesStr29
+	dc.l	_EffectNamesStr30
+	dc.l	_EffectNamesStr31
+	dc.l	_EffectNamesStr32
+	dc.l	_EffectNamesStr33
+	dc.l	_EffectNamesStr34
+	dc.l	_EffectNamesStr35
+	dc.l	_EffectNamesStr36
+	dc.l	_EffectNamesStr37
+	dc.l	_EffectNamesStr38
+	dc.l	_EffectNamesStr39
+	dc.l	_EffectNamesStr40
+	dc.l	_EffectNamesStr41
+	dc.l	_EffectNamesStr42
+	dc.l	_EffectNamesStr43
+	dc.l	_EffectNamesStr44
+	dc.l	_EffectNamesStr45
+	dc.l	_EffectNamesStr46
+	dc.l	_EffectNamesStr47
+	dc.l	_EffectNamesStr48
+	dc.l	_EffectNamesStr49
+	dc.l	_EffectNamesStr50
+	dc.l	_EffectNamesStr51
+	dc.l	_EffectNamesStr52
+	dc.l	_EffectNamesStr53
+	dc.l	_EffectNamesStr54
 
 	end

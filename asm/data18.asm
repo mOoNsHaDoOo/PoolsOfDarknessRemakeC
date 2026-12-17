@@ -98,19 +98,14 @@ _BlowsTried:
 	ds.b	1
 _WeaponShape:
 	ds.b	1
-_DAT_76adf:
 	ds.b	1
 _ItemPool:
 	ds.b	2
-_DAT_76ae2:
 	ds.b	2
-_DAT_76ae4:
 	ds.b	348
 _PooledMoney:
 	ds.b	4
-_DAT_76c44:
 	ds.b	4
-_DAT_76c48:
 	ds.b	4
 _TreasureItems:
 	ds.b	4
@@ -132,11 +127,9 @@ _AttackedAlly:
 	ds.b	1
 _TargetCursorX:
 	ds.b	1
-_DAT_76d47:
 	ds.b	1
 _TargetCursorY:
 	ds.b	1
-_DAT_76d49:
 	ds.b	1
 _MouseMovedCursor:
 	ds.b	1
@@ -144,7 +137,6 @@ _MouseChoseTarget:
 	ds.b	1
 _AimPendingKey:
 	ds.b	1
-_DAT_76d4d:
 	ds.b	1
 _AimTargetIndex:
 	ds.b	2
@@ -188,11 +180,9 @@ _EditorCancelled:
 	ds.b	2
 _EditIconHead:
 	ds.b	1
-_DAT_76e85:
 	ds.b	1
 _EditIconBody:
 	ds.b	1
-_DAT_76e87:
 	ds.b	1
 _RollScoresChoice:
 	ds.b	2
@@ -224,45 +214,29 @@ _EclCode:
 	ds.b	4
 _EclOperandType:
 	ds.b	1
-_DAT_76eab:
 	ds.b	1
-_DAT_76eac:
 	ds.b	1
-_DAT_76ead:
 	ds.b	62
 _EclOperandLo:
 	ds.b	1
-_DAT_76eec:
 	ds.b	1
-_DAT_76eed:
 	ds.b	1
-_DAT_76eee:
 	ds.b	1
-_DAT_76eef:
 	ds.b	1
-_DAT_76ef0:
 	ds.b	1
-_DAT_76ef1:
 	ds.b	59
 _EclOperandHi:
 	ds.b	1
-_DAT_76f2d:
 	ds.b	1
-_DAT_76f2e:
 	ds.b	1
-_DAT_76f2f:
 	ds.b	1
-_DAT_76f30:
 	ds.b	1
-_DAT_76f31:
 	ds.b	1
-_DAT_76f32:
 	ds.b	60
 _EclStrings:
 	ds.b	40
 _EclStringBuffer:
 	ds.b	40
-_DAT_76fbe:
 	ds.b	760
 _YesNoKeys:
 	ds.b	1
@@ -276,19 +250,13 @@ _NextMonsterIconSlot:
 	ds.b	2
 _EclReturnStack:
 	ds.b	3
-_DAT_772bf:
 	ds.b	1
 _EclCompareFlags:
 	ds.b	1
-_DAT_772c1:
 	ds.b	1
-_DAT_772c2:
 	ds.b	1
-_DAT_772c3:
 	ds.b	1
-_DAT_772c4:
 	ds.b	1
-_DAT_772c5:
 	ds.b	1
 _EclEntryStep:
 	ds.b	2
@@ -306,9 +274,7 @@ _ReadingRecord:
 	ds.b	1
 _PlayerPool:
 	ds.b	2
-_DAT_772d4:
 	ds.b	2
-_DAT_772d6:
 	ds.b	348
 _AreaViewMode:
 	ds.b	1
@@ -328,9 +294,7 @@ _PrevGameMode:
 	ds.b	2
 _EclStackPool:
 	ds.b	2
-_DAT_77440:
 	ds.b	2
-_DAT_77442:
 	ds.b	348
 _EclOpcode:
 	ds.b	1

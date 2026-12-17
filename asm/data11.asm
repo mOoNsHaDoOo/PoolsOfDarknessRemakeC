@@ -160,83 +160,83 @@
 	xdef	_TextMournersSearch
 	xdef	_TextMournersBody
 	xdef	_HealMenuSpells
-	xref	_LAB_47276
-	xref	_LAB_47298
-	xref	_LAB_472bc
-	xref	_LAB_472c3
-	xref	_LAB_472ca
-	xref	_LAB_472d2
-	xref	_LAB_472da
-	xref	_LAB_472e1
-	xref	_LAB_472ec
-	xref	_LAB_472f2
-	xref	_LAB_472f7
-	xref	_LAB_47306
-	xref	_LAB_47320
-	xref	_LAB_4732e
-	xref	_LAB_47340
-	xref	_LAB_4734d
-	xref	_LAB_47360
-	xref	_LAB_4736e
-	xref	_LAB_47387
-	xref	_LAB_47398
-	xref	_LAB_473a6
-	xref	_LAB_473aa
-	xref	_LAB_473b3
-	xref	_LAB_473b9
-	xref	_LAB_473bf
-	xref	_LAB_473c8
-	xref	_LAB_473ce
-	xref	_LAB_473d6
-	xref	_LAB_473e2
-	xref	_LAB_473f1
-	xref	_LAB_473fd
-	xref	_LAB_4740a
-	xref	_LAB_47417
-	xref	_LAB_47424
-	xref	_LAB_47431
-	xref	_LAB_47441
-	xref	_LAB_4744e
-	xref	_LAB_47453
-	xref	_LAB_4745a
-	xref	_LAB_47463
-	xref	_LAB_47468
-	xref	_LAB_47470
-	xref	_LAB_47475
-	xref	_LAB_4747e
-	xref	_LAB_47487
-	xref	_LAB_4748f
-	xref	_LAB_4749b
-	xref	_LAB_474a1
-	xref	_LAB_474a6
-	xref	_LAB_474b0
-	xref	_LAB_474b6
-	xref	_LAB_474be
-	xref	_LAB_474c8
-	xref	_LAB_474de
-	xref	_LAB_474e8
-	xref	_LAB_47502
-	xref	_LAB_4750c
-	xref	_LAB_47512
-	xref	_LAB_4751e
-	xref	_LAB_4752c
-	xref	_LAB_47536
-	xref	_LAB_47546
-	xref	_LAB_47550
-	xref	_LAB_47558
-	xref	_LAB_47564
-	xref	_LAB_47584
-	xref	_LAB_4759a
-	xref	_LAB_475b2
-	xref	_LAB_475c8
-	xref	_LAB_475d2
+	xref	_TextPressToContinueStr
+	xref	_ContinueChoiceTextStr
+	xref	_ClassNamesStr
+	xref	_ClassNamesStr1
+	xref	_ClassNamesStr2
+	xref	_ClassNamesStr3
+	xref	_ClassNamesStr4
+	xref	_ClassNamesStr5
+	xref	_ClassNamesStr6
+	xref	_ClassNamesStr7
+	xref	_ClassNamesStr8
+	xref	_ClassNamesStr9
+	xref	_ClassNamesStr10
+	xref	_ClassNamesStr11
+	xref	_ClassNamesStr12
+	xref	_ClassNamesStr13
+	xref	_ClassNamesStr14
+	xref	_ClassNamesStr15
+	xref	_ClassNamesStr16
+	xref	_ClassNamesStr17
+	xref	_RaceNamesStr
+	xref	_RaceNamesStr1
+	xref	_RaceNamesStr2
+	xref	_RaceNamesStr3
+	xref	_RaceNamesStr4
+	xref	_RaceNamesStr5
+	xref	_RaceNamesStr6
+	xref	_AlignmentNamesStr
+	xref	_AlignmentNamesStr1
+	xref	_AlignmentNamesStr2
+	xref	_AlignmentNamesStr3
+	xref	_AlignmentNamesStr4
+	xref	_AlignmentNamesStr5
+	xref	_AlignmentNamesStr6
+	xref	_AlignmentNamesStr7
+	xref	_AlignmentNamesStr8
+	xref	_SexNamesStr
+	xref	_SexNamesStr1
+	xref	_CoinNamesStr
+	xref	_CoinNamesStr1
+	xref	_CoinNamesStr2
+	xref	_StatusNamesStr
+	xref	_StatusNamesStr1
+	xref	_StatusNamesStr2
+	xref	_StatusNamesStr3
+	xref	_StatusNamesStr4
+	xref	_StatusNamesStr5
+	xref	_StatusNamesStr6
+	xref	_StatusNamesStr7
+	xref	_StatusNamesStr8
+	xref	_TextGainsStr
+	xref	_TextLoseItStr
+	xref	_MsgCantPtrStr
+	xref	_MsgThatItemPtrStr
+	xref	_MsgCombatOnlyPtrStr
+	xref	_MsgUseItPtrStr
+	xref	_MsgCastsPtrStr
+	xref	_FireShieldQuitTextStr
+	xref	_MsgSpellAbortedPtrStr
+	xref	_TextHowManyStr
+	xref	_TextWillYouTakeStr
+	xref	_TextHowMuchStr
+	xref	_TextGemsLabelStr
+	xref	_TextJewelryLabelStr
+	xref	_TextFineCollectionStr
+	xref	_TextGemValuedStr
+	xref	_TextJewelValuedStr
+	xref	_TextSelectCoinStr
+	xref	_TextTradeToStr
+	xref	_TextWillYouTradeStr
 	xref	_LAB_475e4
 	xref	_LAB_475f4
-	xref	_LAB_4761a
-	xref	_LAB_47620
-	xref	_LAB_4762c
-	xref	_LAB_47632
-	xref	_LAB_47648
+	xref	_TextItemsStr
+	xref	_TextReadyItemStr
+	xref	_TextYourStr
+	xref	_TextGoneForeverStr
+	xref	_TextMustBeReadiedStr
 	xref	_LAB_47658
 	xref	_LAB_47668
 	xref	_LAB_47684
@@ -247,8 +247,8 @@
 	xref	_LAB_47716
 	xref	_LAB_47732
 	xref	_LAB_47742
-	xref	_LAB_47756
-	xref	_LAB_47762
+	xref	_TextQuitGameStr
+	xref	_AskQuitNotSavedStr
 	xref	_LAB_47780
 	xref	_LAB_4778a
 	xref	_LAB_47796
@@ -263,10 +263,10 @@
 	xref	_LAB_47812
 	xref	_LAB_47828
 	xref	_LAB_4783c
-	xref	_LAB_47858
-	xref	_LAB_4786c
-	xref	_LAB_4787e
-	xref	_LAB_47890
+	xref	_MsgCannotBeModifiedStr
+	xref	_AskSourceTextStr
+	xref	_AddTitleTextStr
+	xref	_DeleteTitleTextStr
 	xref	_LAB_478a6
 	xref	_LAB_478b8
 	xref	_LAB_478c8
@@ -294,264 +294,263 @@
 	xref	_LAB_47a58
 	xref	_LAB_47a64
 	xref	_LAB_47a68
-	xref	_LAB_47a7a
-	xref	_LAB_47a8c
-	xref	_LAB_47ab0
-	xref	_LAB_47ac8
-	xref	_LAB_47ad2
-	xref	_LAB_47ae0
-	xref	_LAB_47aee
-	xref	_LAB_47af8
-	xref	_LAB_47b02
-	xref	_LAB_47b0a
+	xref	_MsgHasBeenSelectedStr
+	xref	_GameSpeedLabelStr
+	xref	_TextCampTitleStr
+	xref	_MsgNotHereStr
+	xref	_AttackAllyQuestionStr
+	xref	_AimRangeLabelStr
+	xref	_TextMagicOnStr
+	xref	_TextMagicOffStr
+	xref	_TextLeaveCombatStr
+	xref	_TextNoMovementLeftStr
 	xref	_LAB_47b1a
 	xref	_LAB_47b22
-	xref	_LAB_47b2c
-	xref	_LAB_47b3e
-	xref	_LAB_47b92
-	xref	_LAB_47bbe
-	xref	_LAB_47bd2
+	xref	_NotEnoughMoneyTextStr
+	xref	_ShopkeeperSaysTextStr
+	xref	_GoBackForItemsTextStr
+	xref	_MsgPartyFledStr
+	xref	_MsgLostTheFightStr
 	xref	_LAB_47bec
 	xref	_LAB_47c00
 	xref	_LAB_47c26
-	xref	_LAB_47c4a
-	xref	_LAB_47c68
-	xref	_LAB_47c88
-	xref	_LAB_47ca2
-	xref	_LAB_47cb6
-	xref	_LAB_47cd6
-	xref	_LAB_47cfc
+	xref	_MsgFoundTreasureStr
+	xref	_MsgNoTreasureStr
+	xref	_MsgEachReceivesStr
+	xref	_MsgExperiencePtsStr
+	xref	_MsgTreasureLeftStr
+	xref	_MsgGoBackForItStr
+	xref	_TempleYesNoTextStr
 	xref	_LAB_47d10
 	xref	_LAB_47d20
-	xref	_LAB_47d2a
+	xref	_TempleNotBlindTextStr
 	xref	_LAB_47d38
-	xref	_LAB_47d4a
-	xref	_LAB_47d5c
-	xref	_LAB_47d70
+	xref	_TempleCannotRaiseTextStr
+	xref	_TempleGoneTextStr
+	xref	_TempleNotDeadTextStr
 	xref	_LAB_47d7e
-	xref	_LAB_47d90
-	xref	_LAB_47da0
-	xref	_LAB_47db0
-	xref	_LAB_47dc4
-	xref	_LAB_47ddc
-	xref	_LAB_47dde
-	xref	_LAB_47df0
-	xref	_LAB_47e12
-	xref	_LAB_47e20
-	xref	_LAB_47e2e
-	xref	_LAB_47e3a
+	xref	_TempleNotCursedTextStr
+	xref	_TempleNotStoneTextStr
+	xref	_TempleNoDrainTextStr
+	xref	_TempleHealTitleTextStr
+	xref	_EmptyTextPtrStr
+	xref	_TitleTextStr
+	xref	_CreditsTextStr
+	xref	_TitleChooseSpellStr
+	xref	_FireShieldTitleStr
+	xref	_AppraiseTitleStr
+	xref	_PickMenuTitleStr
 	xref	_LAB_47e4a
 	xref	_LAB_47e54
 	xref	_LAB_47e6a
-	xref	_LAB_47e7c
-	xref	_LAB_47e8e
-	xref	_LAB_47ea0
-	xref	_LAB_47eb2
-	xref	_LAB_47ebe
-	xref	_LAB_47ed4
-	xref	_LAB_47ee2
-	xref	_LAB_47ef0
+	xref	_LoadFromWhereTitleStr
+	xref	_LoadWhichGameTitleStr
+	xref	_SaveWhichGameTitleStr
+	xref	_TitleSpellsOkStr
+	xref	_TitleScribeTheseStr
+	xref	_PartyOrderTitleStr
+	xref	_GameSpeedTitleStr
+	xref	_AimMenuTitleStr
 	xref	_LAB_47ef2
-	xref	_LAB_47f06
+	xref	_TextGoOnFightingStr
 	xref	_LAB_47f18
-	xref	_LAB_47f32
+	xref	_ShopListTitleStr
 	xref	_LAB_47f3c
 	xref	_LAB_47f44
-	xref	_LAB_47f46
-	xref	_LAB_47f56
-	xref	_LAB_47f5e
-	xref	_LAB_47f66
-	xref	_LAB_47f72
-	xref	_LAB_47f7c
-	xref	_LAB_47f8a
-	xref	_LAB_47f94
-	xref	_LAB_47fa0
-	xref	_LAB_47fac
-	xref	_LAB_47fb6
-	xref	_LAB_47fc8
-	xref	_LAB_47fd2
-	xref	_LAB_47ffa
-	xref	_LAB_48028
+	xref	_TitleMenuTextStr
+	xref	_YesNoMenuStr
+	xref	_SelectTitlePtrStr
+	xref	_ChoiceMenuTextStr
+	xref	_PromptCastStr
+	xref	_PromptMemorizeStr
+	xref	_PromptKeepStr
+	xref	_PromptScribeStr
+	xref	_PromptLearnStr
+	xref	_FireShieldMenuTextStr
+	xref	_AppraiseMenuTextStr
+	xref	_SellKeepMenuTextStr
+	xref	_RestTimeMenuTextStr
+	xref	_ViewMenuTextStr
+	xref	_ItemMenuTextStr
 	xref	_LAB_4805c
-	xref	_LAB_48074
+	xref	_SourceMenuTextStr
 	xref	_LAB_48086
-	xref	_LAB_48094
-	xref	_LAB_4809e
+	xref	_AddMenuTextStr
+	xref	_DeleteMenuTextStr
 	xref	_LAB_480aa
 	xref	_LAB_480b6
-	xref	_LAB_480ca
-	xref	_LAB_480de
-	xref	_LAB_480f0
-	xref	_LAB_48104
-	xref	_LAB_48130
-	xref	_LAB_48136
-	xref	_LAB_48176
-	xref	_LAB_48180
-	xref	_LAB_481a4
-	xref	_LAB_481b8
-	xref	_LAB_481c2
-	xref	_LAB_481ea
+	xref	_SaveSlotMenuStr
+	xref	_PartyOrderMenuTextStr
+	xref	_GameSpeedMenuTextStr
+	xref	_ExploreMenuTextStr
+	xref	_ExitTextPtrStr
+	xref	_CombatMenuTextStr
+	xref	_MoveMenuTextStr
+	xref	_AimMenuTextStr
+	xref	_TargetMenuTextStr
+	xref	_ShopListMenuTextStr
+	xref	_ShopMenuTextStr
+	xref	_TakeExitMenuStr
 	xref	_LAB_481f4
-	xref	_LAB_48206
-	xref	_LAB_48228
-	xref	_LAB_48232
-	xref	_LAB_48248
-	xref	_LAB_48268
-	xref	_LAB_4828f
-	xref	_LAB_482b6
-	xref	_LAB_482d7
+	xref	_TreasureMenuTextStr
+	xref	_HealMenuTextStr
+	xref	_TempleMenuTextStr
+	xref	_VaultMenuTextStr
+	xref	_CampMenuTextStr
+	xref	_CampMagicMenuTextStr
+	xref	_AltMenuTextStr
+	xref	_DifficultyMenuTextStr
 	xref	_LAB_482fc
-	xref	_LAB_48304
-	xref	_LAB_48305
-	xref	_LAB_48310
-	xref	_LAB_48319
-	xref	_LAB_4831e
-	xref	_LAB_48325
-	xref	_LAB_4832a
-	xref	_LAB_48331
-	xref	_LAB_48339
-	xref	_LAB_4833e
-	xref	_LAB_4834b
-	xref	_LAB_48359
-	xref	_LAB_48362
-	xref	_LAB_48367
-	xref	_LAB_48370
-	xref	_LAB_48376
-	xref	_LAB_48384
-	xref	_LAB_48392
-	xref	_LAB_4839e
-	xref	_LAB_483a9
-	xref	_LAB_483b5
-	xref	_LAB_483c6
-	xref	_LAB_483ce
-	xref	_LAB_483e1
-	xref	_LAB_483f5
-	xref	_LAB_483fe
-	xref	_LAB_48408
-	xref	_LAB_4840d
-	xref	_LAB_4841c
-	xref	_LAB_48422
-	xref	_LAB_48428
-	xref	_LAB_4842e
-	xref	_LAB_48436
-	xref	_LAB_4843b
-	xref	_LAB_48441
-	xref	_LAB_48447
-	xref	_LAB_4844e
-	xref	_LAB_48454
-	xref	_LAB_4845b
-	xref	_LAB_48462
-	xref	_LAB_48469
-	xref	_LAB_4846e
-	xref	_LAB_48473
-	xref	_LAB_48478
-	xref	_LAB_4847d
-	xref	_LAB_48483
-	xref	_LAB_48489
-	xref	_LAB_4848e
-	xref	_LAB_48493
-	xref	_LAB_48499
-	xref	_LAB_484a1
-	xref	_LAB_484a9
-	xref	_LAB_484ae
-	xref	_LAB_484b5
-	xref	_LAB_484bc
-	xref	_LAB_484c2
-	xref	_LAB_484c7
-	xref	_LAB_484cf
-	xref	_LAB_484dd
-	xref	_LAB_484ea
-	xref	_LAB_484ef
-	xref	_LAB_484f4
-	xref	_LAB_48500
-	xref	_LAB_4850a
-	xref	_LAB_48512
-	xref	_LAB_4851a
-	xref	_LAB_48523
-	xref	_LAB_48531
-	xref	_LAB_48541
-	xref	_LAB_48547
-	xref	_LAB_48551
-	xref	_LAB_48557
-	xref	_LAB_4855f
-	xref	_LAB_48569
-	xref	_LAB_48571
-	xref	_LAB_48578
-	xref	_LAB_4857f
-	xref	_LAB_48587
-	xref	_LAB_48591
-	xref	_LAB_4859c
-	xref	_LAB_485a3
-	xref	_LAB_485b2
-	xref	_LAB_485b9
-	xref	_LAB_485c2
-	xref	_LAB_485c9
-	xref	_LAB_485d3
-	xref	_LAB_485da
-	xref	_LAB_485ea
-	xref	_LAB_485f2
-	xref	_LAB_485fc
-	xref	_LAB_48606
-	xref	_LAB_48609
-	xref	_LAB_48617
-	xref	_LAB_4861d
-	xref	_LAB_48624
-	xref	_LAB_4862a
-	xref	_LAB_48632
-	xref	_LAB_4863b
-	xref	_LAB_48640
-	xref	_LAB_4864f
-	xref	_LAB_48658
-	xref	_LAB_48660
-	xref	_LAB_48669
-	xref	_LAB_48672
-	xref	_LAB_4867f
-	xref	_LAB_4868c
-	xref	_LAB_4869f
-	xref	_LAB_486a5
-	xref	_LAB_486aa
-	xref	_LAB_486af
-	xref	_LAB_486b4
-	xref	_LAB_486b9
-	xref	_LAB_486bc
-	xref	_LAB_486bf
-	xref	_LAB_486c2
-	xref	_LAB_486c5
-	xref	_LAB_486c8
-	xref	_LAB_486cb
-	xref	_LAB_486ce
-	xref	_LAB_486d1
-	xref	_LAB_486e5
-	xref	_LAB_486f5
-	xref	_LAB_486ff
-	xref	_LAB_48703
-	xref	_LAB_4870b
-	xref	_LAB_48714
-	xref	_LAB_4871e
-	xref	_LAB_48725
-	xref	_LAB_48731
-	xref	_LAB_4873a
-	xref	_LAB_48745
-	xref	_LAB_48753
-	xref	_LAB_4875e
-	xref	_LAB_48767
-	xref	_LAB_48775
-	xref	_LAB_48781
-	xref	_LAB_4878b
-	xref	_LAB_48794
-	xref	_LAB_487a0
-	xref	_LAB_487b8
-	xref	_LAB_487ec
-	xref	_LAB_48826
-	xref	_LAB_4882a
-	xref	_LAB_4882e
-	xref	_LAB_4883c
-	xref	_LAB_4887a
-	xref	_LAB_488ac
-	xref	_LAB_488f2
+	xref	_ItemNameWordsStr
+	xref	_ItemNameWordsStr1
+	xref	_ItemNameWordsStr2
+	xref	_ItemNameWordsStr3
+	xref	_TextDaggerStr
+	xref	_ItemNameWordsStr5
+	xref	_ItemNameWordsStr6
+	xref	_ItemNameWordsStr7
+	xref	_ItemNameWordsStr8
+	xref	_ItemNameWordsStr9
+	xref	_ItemNameWordsStr10
+	xref	_ItemNameWordsStr11
+	xref	_ItemNameWordsStr12
+	xref	_TextScimitarStr
+	xref	_TextSpearStr
+	xref	_ItemNameWordsStr15
+	xref	_TextBastardSwordStr
+	xref	_ItemNameWordsStr17
+	xref	_TextLongSwordStr
+	xref	_ItemNameWordsStr19
+	xref	_TextTwoHandedSwordStr
+	xref	_ItemNameWordsStr21
+	xref	_ItemNameWordsStr22
+	xref	_ItemNameWordsStr23
+	xref	_ItemNameWordsStr24
+	xref	_ItemNameWordsStr25
+	xref	_ItemNameWordsStr26
+	xref	_ItemNameWordsStr27
+	xref	_ItemNameWordsStr28
+	xref	_ItemNameWordsStr29
+	xref	_ItemNameWordsStr30
+	xref	_ItemNameWordsStr31
+	xref	_ItemNameWordsStr32
+	xref	_ItemNameWordsStr33
+	xref	_ItemNameWordsStr34
+	xref	_ItemNameWordsStr35
+	xref	_ItemNameWordsStr36
+	xref	_ItemNameWordsStr37
+	xref	_ItemNameWordsStr38
+	xref	_ItemNameWordsStr39
+	xref	_ItemNameWordsStr40
+	xref	_ItemNameWordsStr41
+	xref	_ItemNameWordsStr42
+	xref	_ItemNameWordsStr43
+	xref	_ItemNameWordsStr44
+	xref	_ItemNameWordsStr45
+	xref	_ItemNameWordsStr46
+	xref	_ItemNameWordsStr47
+	xref	_ItemNameWordsStr48
+	xref	_ItemNameWordsStr49
+	xref	_ItemNameWordsStr50
+	xref	_ItemNameWordsStr51
+	xref	_ItemNameWordsStr52
+	xref	_ItemNameWordsStr53
+	xref	_ItemNameWordsStr54
+	xref	_ItemNameWordsStr55
+	xref	_ItemNameWordsStr56
+	xref	_ItemNameWordsStr57
+	xref	_ItemNameWordsStr58
+	xref	_ItemNameWordsStr59
+	xref	_ItemNameWordsStr60
+	xref	_ItemNameWordsStr61
+	xref	_ItemNameWordsStr62
+	xref	_ItemNameWordsStr63
+	xref	_ItemNameWordsStr64
+	xref	_ItemNameWordsStr65
+	xref	_ItemNameWordsStr66
+	xref	_ItemNameWordsStr67
+	xref	_ItemNameWordsStr68
+	xref	_ItemNameWordsStr69
+	xref	_ItemNameWordsStr70
+	xref	_ItemNameWordsStr71
+	xref	_ItemNameWordsStr72
+	xref	_ItemNameWordsStr73
+	xref	_ItemNameWordsStr74
+	xref	_ItemNameWordsStr75
+	xref	_ItemNameWordsStr76
+	xref	_ItemNameWordsStr77
+	xref	_ItemNameWordsStr78
+	xref	_ItemNameWordsStr79
+	xref	_ItemNameWordsStr80
+	xref	_ItemNameWordsStr81
+	xref	_ItemNameWordsStr82
+	xref	_ItemNameWordsStr83
+	xref	_ItemNameWordsStr84
+	xref	_ItemNameWordsStr85
+	xref	_ItemNameWordsStr86
+	xref	_ItemNameWordsStr87
+	xref	_ItemNameWordsStr88
+	xref	_ItemNameWordsStr89
+	xref	_ItemNameWordsStr90
+	xref	_ItemNameWordsStr91
+	xref	_ItemNameWordsStr92
+	xref	_ItemNameWordsStr93
+	xref	_ItemNameWordsStr94
+	xref	_ItemNameWordsStr95
+	xref	_ItemNameWordsStr96
+	xref	_ItemNameWordsStr97
+	xref	_ItemNameWordsStr98
+	xref	_ItemNameWordsStr99
+	xref	_ItemNameWordsStr100
+	xref	_ItemNameWordsStr101
+	xref	_ItemNameWordsStr102
+	xref	_ItemNameWordsStr103
+	xref	_ItemNameWordsStr104
+	xref	_ItemNameWordsStr105
+	xref	_ItemNameWordsStr106
+	xref	_ItemNameWordsStr107
+	xref	_ItemNameWordsStr108
+	xref	_ItemNameWordsStr109
+	xref	_ItemNameWordsStr110
+	xref	_ItemNameWordsStr111
+	xref	_ItemNameWordsStr112
+	xref	_ItemNameWordsStr113
+	xref	_TextPlus4Str
+	xref	_ItemNameWordsStr115
+	xref	_ItemNameWordsStr116
+	xref	_ItemNameWordsStr117
+	xref	_ItemNameWordsStr118
+	xref	_ItemNameWordsStr119
+	xref	_ItemNameWordsStr120
+	xref	_ItemNameWordsStr121
+	xref	_DefaultCheatCodeStr
+	xref	_ItemNameWordsStr123
+	xref	_ItemNameWordsStr124
+	xref	_ItemNameWordsStr125
+	xref	_ItemNameWordsStr126
+	xref	_ItemNameWordsStr127
+	xref	_ItemNameWordsStr128
+	xref	_ItemNameWordsStr129
+	xref	_ItemNameWordsStr130
+	xref	_ItemNameWordsStr131
+	xref	_ItemNameWordsStr132
+	xref	_ItemNameWordsStr133
+	xref	_ItemNameWordsStr134
+	xref	_ItemNameWordsStr135
+	xref	_ItemNameWordsStr136
+	xref	_ItemNameWordsStr137
+	xref	_TextLookingVeryOldStr
+	xref	_TextStrainOfBattleStr
+	xref	_TextLastBreathStr
+	xref	_TextHeStr
+	xref	_TextSheStr
+	xref	_TextDiesFromAgeStr
+	xref	_TextNoWitnessStr
+	xref	_TextWitnessWeepsStr
+	xref	_TextMournersSearchStr
+	xref	_TextMournersBodyStr
 
 	section	__MERGED,data
-_DAT_72e80:
 	dc.b	$6a,$01,$01,$03,$01,$00,$02,$05,$00,$00,$00,$01,$04,$02,$00,$04
 	dc.b	$79,$02,$06,$04,$00,$00,$02,$05,$00,$00,$00,$01,$00,$01,$00,$04
 	dc.b	$7a,$02,$05,$03,$00,$00,$02,$08,$00,$01,$00,$00,$09,$00,$01,$04
@@ -624,74 +623,72 @@ _CombatTileset:
 _MapIconSetIds:
 	dc.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
 _TextPressToContinue:
-	dc.l	_LAB_47276
+	dc.l	_TextPressToContinueStr
 _ContinueChoiceText:
-	dc.l	_LAB_47298
+	dc.l	_ContinueChoiceTextStr
 _ClassNames:
-	dc.l	_LAB_472bc
-	dc.l	_LAB_472c3
-	dc.l	_LAB_472ca
-	dc.l	_LAB_472d2
-	dc.l	_LAB_472da
-	dc.l	_LAB_472e1
-	dc.l	_LAB_472ec
-	dc.l	_LAB_472f2
-	dc.l	_LAB_472f7
-	dc.l	_LAB_47306
-	dc.l	_LAB_47320
-	dc.l	_LAB_4732e
-	dc.l	_LAB_47340
-	dc.l	_LAB_4734d
-	dc.l	_LAB_47360
-	dc.l	_LAB_4736e
-	dc.l	_LAB_47387
-	dc.l	_LAB_47398
+	dc.l	_ClassNamesStr
+	dc.l	_ClassNamesStr1
+	dc.l	_ClassNamesStr2
+	dc.l	_ClassNamesStr3
+	dc.l	_ClassNamesStr4
+	dc.l	_ClassNamesStr5
+	dc.l	_ClassNamesStr6
+	dc.l	_ClassNamesStr7
+	dc.l	_ClassNamesStr8
+	dc.l	_ClassNamesStr9
+	dc.l	_ClassNamesStr10
+	dc.l	_ClassNamesStr11
+	dc.l	_ClassNamesStr12
+	dc.l	_ClassNamesStr13
+	dc.l	_ClassNamesStr14
+	dc.l	_ClassNamesStr15
+	dc.l	_ClassNamesStr16
+	dc.l	_ClassNamesStr17
 _RaceNames:
-	dc.l	_LAB_473a6
-	dc.l	_LAB_473aa
-	dc.l	_LAB_473b3
-	dc.l	_LAB_473b9
-	dc.l	_LAB_473bf
-	dc.l	_LAB_473c8
-	dc.l	_LAB_473ce
+	dc.l	_RaceNamesStr
+	dc.l	_RaceNamesStr1
+	dc.l	_RaceNamesStr2
+	dc.l	_RaceNamesStr3
+	dc.l	_RaceNamesStr4
+	dc.l	_RaceNamesStr5
+	dc.l	_RaceNamesStr6
 _AlignmentNames:
-	dc.l	_LAB_473d6
-	dc.l	_LAB_473e2
-	dc.l	_LAB_473f1
-	dc.l	_LAB_473fd
-	dc.l	_LAB_4740a
-	dc.l	_LAB_47417
-	dc.l	_LAB_47424
-	dc.l	_LAB_47431
-	dc.l	_LAB_47441
+	dc.l	_AlignmentNamesStr
+	dc.l	_AlignmentNamesStr1
+	dc.l	_AlignmentNamesStr2
+	dc.l	_AlignmentNamesStr3
+	dc.l	_AlignmentNamesStr4
+	dc.l	_AlignmentNamesStr5
+	dc.l	_AlignmentNamesStr6
+	dc.l	_AlignmentNamesStr7
+	dc.l	_AlignmentNamesStr8
 _SexNames:
-	dc.l	_LAB_4744e
-	dc.l	_LAB_47453
+	dc.l	_SexNamesStr
+	dc.l	_SexNamesStr1
 _CoinNames:
-	dc.l	_LAB_4745a
-	dc.l	_LAB_47463
-	dc.l	_LAB_47468
+	dc.l	_CoinNamesStr
+	dc.l	_CoinNamesStr1
+	dc.l	_CoinNamesStr2
 _StatusNames:
-	dc.l	_LAB_47470
-	dc.l	_LAB_47475
-	dc.l	_LAB_4747e
-	dc.l	_LAB_47487
-	dc.l	_LAB_4748f
-	dc.l	_LAB_4749b
-	dc.l	_LAB_474a1
-	dc.l	_LAB_474a6
-	dc.l	_LAB_474b0
+	dc.l	_StatusNamesStr
+	dc.l	_StatusNamesStr1
+	dc.l	_StatusNamesStr2
+	dc.l	_StatusNamesStr3
+	dc.l	_StatusNamesStr4
+	dc.l	_StatusNamesStr5
+	dc.l	_StatusNamesStr6
+	dc.l	_StatusNamesStr7
+	dc.l	_StatusNamesStr8
 _TextGains:
-	dc.l	_LAB_474b6
+	dc.l	_TextGainsStr
 _PartyMenuEnabled:
 	dc.b	$01
-_DAT_73287:
 	dc.b	$00
 _MenuModifyEnabled:
 	dc.b	$00
 _MenuTrainEnabled:
 	dc.b	$00
-_DAT_7328a:
 	dc.b	$00
 _MenuViewEnabled:
 	dc.b	$00
@@ -699,64 +696,62 @@ _MenuAddEnabled:
 	dc.b	$01
 _MenuRemoveEnabled:
 	dc.b	$00
-_DAT_7328e:
 	dc.b	$01
 _MenuSaveEnabled:
 	dc.b	$00
 _MenuBeginEnabled:
 	dc.b	$00
-_DAT_73291:
 	dc.b	$01
 _TextLoseIt:
-	dc.l	_LAB_474be
+	dc.l	_TextLoseItStr
 _MsgCantPtr:
-	dc.l	_LAB_474c8
+	dc.l	_MsgCantPtrStr
 _MsgThatItemPtr:
-	dc.l	_LAB_474de
+	dc.l	_MsgThatItemPtrStr
 _MsgCombatOnlyPtr:
-	dc.l	_LAB_474e8
+	dc.l	_MsgCombatOnlyPtrStr
 _MsgUseItPtr:
-	dc.l	_LAB_47502
+	dc.l	_MsgUseItPtrStr
 _MsgCastsPtr:
-	dc.l	_LAB_4750c
+	dc.l	_MsgCastsPtrStr
 _FireShieldQuitText:
-	dc.l	_LAB_47512
+	dc.l	_FireShieldQuitTextStr
 _MsgSpellAbortedPtr:
-	dc.l	_LAB_4751e
+	dc.l	_MsgSpellAbortedPtrStr
 _TextHowMany:
-	dc.l	_LAB_4752c
+	dc.l	_TextHowManyStr
 _TextWillYouTake:
-	dc.l	_LAB_47536
+	dc.l	_TextWillYouTakeStr
 _TextHowMuch:
-	dc.l	_LAB_47546
+	dc.l	_TextHowMuchStr
 _TextGemsLabel:
-	dc.l	_LAB_47550
+	dc.l	_TextGemsLabelStr
 _TextJewelryLabel:
-	dc.l	_LAB_47558
+	dc.l	_TextJewelryLabelStr
 _TextFineCollection:
-	dc.l	_LAB_47564
+	dc.l	_TextFineCollectionStr
 _TextGemValued:
-	dc.l	_LAB_47584
+	dc.l	_TextGemValuedStr
 _TextJewelValued:
-	dc.l	_LAB_4759a
+	dc.l	_TextJewelValuedStr
 _TextSelectCoin:
-	dc.l	_LAB_475b2
+	dc.l	_TextSelectCoinStr
 _TextTradeTo:
-	dc.l	_LAB_475c8
+	dc.l	_TextTradeToStr
 _TextWillYouTrade:
-	dc.l	_LAB_475d2
+	dc.l	_TextWillYouTradeStr
 	dc.l	_LAB_475e4
 	dc.l	_LAB_475f4
 _TextItems:
-	dc.l	_LAB_4761a
+	dc.l	_TextItemsStr
 _TextReadyItem:
-	dc.l	_LAB_47620
+	dc.l	_TextReadyItemStr
 _TextYour:
-	dc.l	_LAB_4762c
+	dc.l	_TextYourStr
 _TextGoneForever:
-	dc.l	_LAB_47632
+	dc.l	_TextGoneForeverStr
 _TextMustBeReadied:
-	dc.l	_LAB_47648
+	dc.l	_TextMustBeReadiedStr
 	dc.l	_LAB_47658
 	dc.l	_LAB_47668
 	dc.l	_LAB_47684
@@ -768,9 +763,9 @@ _TextMustBeReadied:
 	dc.l	_LAB_47732
 	dc.l	_LAB_47742
 _TextQuitGame:
-	dc.l	_LAB_47756
+	dc.l	_TextQuitGameStr
 _AskQuitNotSaved:
-	dc.l	_LAB_47762
+	dc.l	_AskQuitNotSavedStr
 	dc.l	_LAB_47780
 	dc.l	_LAB_4778a
 	dc.l	_LAB_47796
@@ -786,13 +781,13 @@ _AskQuitNotSaved:
 	dc.l	_LAB_47828
 	dc.l	_LAB_4783c
 _MsgCannotBeModified:
-	dc.l	_LAB_47858
+	dc.l	_MsgCannotBeModifiedStr
 _AskSourceText:
-	dc.l	_LAB_4786c
+	dc.l	_AskSourceTextStr
 _AddTitleText:
-	dc.l	_LAB_4787e
+	dc.l	_AddTitleTextStr
 _DeleteTitleText:
-	dc.l	_LAB_47890
+	dc.l	_DeleteTitleTextStr
 	dc.l	_LAB_478a6
 	dc.l	_LAB_478b8
 	dc.l	_LAB_478c8
@@ -821,368 +816,368 @@ _DeleteTitleText:
 	dc.l	_LAB_47a64
 	dc.l	_LAB_47a68
 _MsgHasBeenSelected:
-	dc.l	_LAB_47a7a
+	dc.l	_MsgHasBeenSelectedStr
 _GameSpeedLabel:
-	dc.l	_LAB_47a8c
+	dc.l	_GameSpeedLabelStr
 _TextCampTitle:
-	dc.l	_LAB_47ab0
+	dc.l	_TextCampTitleStr
 _MsgNotHere:
-	dc.l	_LAB_47ac8
+	dc.l	_MsgNotHereStr
 _AttackAllyQuestion:
-	dc.l	_LAB_47ad2
+	dc.l	_AttackAllyQuestionStr
 _AimRangeLabel:
-	dc.l	_LAB_47ae0
+	dc.l	_AimRangeLabelStr
 _TextMagicOn:
-	dc.l	_LAB_47aee
+	dc.l	_TextMagicOnStr
 _TextMagicOff:
-	dc.l	_LAB_47af8
+	dc.l	_TextMagicOffStr
 _TextLeaveCombat:
-	dc.l	_LAB_47b02
+	dc.l	_TextLeaveCombatStr
 _TextNoMovementLeft:
-	dc.l	_LAB_47b0a
+	dc.l	_TextNoMovementLeftStr
 	dc.l	_LAB_47b1a
 	dc.l	_LAB_47b22
 _NotEnoughMoneyText:
-	dc.l	_LAB_47b2c
+	dc.l	_NotEnoughMoneyTextStr
 _ShopkeeperSaysText:
-	dc.l	_LAB_47b3e
+	dc.l	_ShopkeeperSaysTextStr
 _GoBackForItemsText:
-	dc.l	_LAB_47b92
+	dc.l	_GoBackForItemsTextStr
 _MsgPartyFled:
-	dc.l	_LAB_47bbe
+	dc.l	_MsgPartyFledStr
 _MsgLostTheFight:
-	dc.l	_LAB_47bd2
+	dc.l	_MsgLostTheFightStr
 	dc.l	_LAB_47bec
 	dc.l	_LAB_47c00
 	dc.l	_LAB_47c26
 _MsgFoundTreasure:
-	dc.l	_LAB_47c4a
+	dc.l	_MsgFoundTreasureStr
 _MsgNoTreasure:
-	dc.l	_LAB_47c68
+	dc.l	_MsgNoTreasureStr
 _MsgEachReceives:
-	dc.l	_LAB_47c88
+	dc.l	_MsgEachReceivesStr
 _MsgExperiencePts:
-	dc.l	_LAB_47ca2
+	dc.l	_MsgExperiencePtsStr
 _MsgTreasureLeft:
-	dc.l	_LAB_47cb6
+	dc.l	_MsgTreasureLeftStr
 _MsgGoBackForIt:
-	dc.l	_LAB_47cd6
+	dc.l	_MsgGoBackForItStr
 _TempleYesNoText:
-	dc.l	_LAB_47cfc
+	dc.l	_TempleYesNoTextStr
 	dc.l	_LAB_47d10
 	dc.l	_LAB_47d20
 _TempleNotBlindText:
-	dc.l	_LAB_47d2a
+	dc.l	_TempleNotBlindTextStr
 	dc.l	_LAB_47d38
 _TempleCannotRaiseText:
-	dc.l	_LAB_47d4a
+	dc.l	_TempleCannotRaiseTextStr
 _TempleGoneText:
-	dc.l	_LAB_47d5c
+	dc.l	_TempleGoneTextStr
 _TempleNotDeadText:
-	dc.l	_LAB_47d70
+	dc.l	_TempleNotDeadTextStr
 	dc.l	_LAB_47d7e
 _TempleNotCursedText:
-	dc.l	_LAB_47d90
+	dc.l	_TempleNotCursedTextStr
 _TempleNotStoneText:
-	dc.l	_LAB_47da0
+	dc.l	_TempleNotStoneTextStr
 _TempleNoDrainText:
-	dc.l	_LAB_47db0
+	dc.l	_TempleNoDrainTextStr
 _TempleHealTitleText:
-	dc.l	_LAB_47dc4
+	dc.l	_TempleHealTitleTextStr
 _EmptyTextPtr:
-	dc.l	_LAB_47ddc
+	dc.l	_EmptyTextPtrStr
 _TitleText:
-	dc.l	_LAB_47dde
+	dc.l	_TitleTextStr
 _CreditsText:
-	dc.l	_LAB_47df0
+	dc.l	_CreditsTextStr
 _TitleChooseSpell:
-	dc.l	_LAB_47e12
+	dc.l	_TitleChooseSpellStr
 _FireShieldTitle:
-	dc.l	_LAB_47e20
+	dc.l	_FireShieldTitleStr
 _AppraiseTitle:
-	dc.l	_LAB_47e2e
+	dc.l	_AppraiseTitleStr
 _PickMenuTitle:
-	dc.l	_LAB_47e3a
+	dc.l	_PickMenuTitleStr
 	dc.l	_LAB_47e4a
 	dc.l	_LAB_47e54
 	dc.l	_LAB_47e6a
 _LoadFromWhereTitle:
-	dc.l	_LAB_47e7c
+	dc.l	_LoadFromWhereTitleStr
 _LoadWhichGameTitle:
-	dc.l	_LAB_47e8e
+	dc.l	_LoadWhichGameTitleStr
 _SaveWhichGameTitle:
-	dc.l	_LAB_47ea0
+	dc.l	_SaveWhichGameTitleStr
 _TitleSpellsOk:
-	dc.l	_LAB_47eb2
+	dc.l	_TitleSpellsOkStr
 _TitleScribeThese:
-	dc.l	_LAB_47ebe
+	dc.l	_TitleScribeTheseStr
 _PartyOrderTitle:
-	dc.l	_LAB_47ed4
+	dc.l	_PartyOrderTitleStr
 _GameSpeedTitle:
-	dc.l	_LAB_47ee2
+	dc.l	_GameSpeedTitleStr
 _AimMenuTitle:
-	dc.l	_LAB_47ef0
+	dc.l	_AimMenuTitleStr
 	dc.l	_LAB_47ef2
 _TextGoOnFighting:
-	dc.l	_LAB_47f06
+	dc.l	_TextGoOnFightingStr
 	dc.l	_LAB_47f18
 _ShopListTitle:
-	dc.l	_LAB_47f32
+	dc.l	_ShopListTitleStr
 	dc.l	_LAB_47f3c
 	dc.l	_LAB_47f44
 _TitleMenuText:
-	dc.l	_LAB_47f46
+	dc.l	_TitleMenuTextStr
 _YesNoMenu:
-	dc.l	_LAB_47f56
+	dc.l	_YesNoMenuStr
 _SelectTitlePtr:
-	dc.l	_LAB_47f5e
+	dc.l	_SelectTitlePtrStr
 _ChoiceMenuText:
-	dc.l	_LAB_47f66
+	dc.l	_ChoiceMenuTextStr
 _PromptCast:
-	dc.l	_LAB_47f72
+	dc.l	_PromptCastStr
 _PromptMemorize:
-	dc.l	_LAB_47f7c
+	dc.l	_PromptMemorizeStr
 _PromptKeep:
-	dc.l	_LAB_47f8a
+	dc.l	_PromptKeepStr
 _PromptScribe:
-	dc.l	_LAB_47f94
+	dc.l	_PromptScribeStr
 _PromptLearn:
-	dc.l	_LAB_47fa0
+	dc.l	_PromptLearnStr
 _FireShieldMenuText:
-	dc.l	_LAB_47fac
+	dc.l	_FireShieldMenuTextStr
 _AppraiseMenuText:
-	dc.l	_LAB_47fb6
+	dc.l	_AppraiseMenuTextStr
 _SellKeepMenuText:
-	dc.l	_LAB_47fc8
+	dc.l	_SellKeepMenuTextStr
 _RestTimeMenuText:
-	dc.l	_LAB_47fd2
+	dc.l	_RestTimeMenuTextStr
 _ViewMenuText:
-	dc.l	_LAB_47ffa
+	dc.l	_ViewMenuTextStr
 _ItemMenuText:
-	dc.l	_LAB_48028
+	dc.l	_ItemMenuTextStr
 	dc.l	_LAB_4805c
 _SourceMenuText:
-	dc.l	_LAB_48074
+	dc.l	_SourceMenuTextStr
 	dc.l	_LAB_48086
 _AddMenuText:
-	dc.l	_LAB_48094
+	dc.l	_AddMenuTextStr
 _DeleteMenuText:
-	dc.l	_LAB_4809e
+	dc.l	_DeleteMenuTextStr
 	dc.l	_LAB_480aa
 	dc.l	_LAB_480b6
 _SaveSlotMenu:
-	dc.l	_LAB_480ca
+	dc.l	_SaveSlotMenuStr
 _PartyOrderMenuText:
-	dc.l	_LAB_480de
+	dc.l	_PartyOrderMenuTextStr
 _GameSpeedMenuText:
-	dc.l	_LAB_480f0
+	dc.l	_GameSpeedMenuTextStr
 _ExploreMenuText:
-	dc.l	_LAB_48104
+	dc.l	_ExploreMenuTextStr
 _ExitTextPtr:
-	dc.l	_LAB_48130
+	dc.l	_ExitTextPtrStr
 _CombatMenuText:
-	dc.l	_LAB_48136
+	dc.l	_CombatMenuTextStr
 _MoveMenuText:
-	dc.l	_LAB_48176
+	dc.l	_MoveMenuTextStr
 _AimMenuText:
-	dc.l	_LAB_48180
+	dc.l	_AimMenuTextStr
 _TargetMenuText:
-	dc.l	_LAB_481a4
+	dc.l	_TargetMenuTextStr
 _ShopListMenuText:
-	dc.l	_LAB_481b8
+	dc.l	_ShopListMenuTextStr
 _ShopMenuText:
-	dc.l	_LAB_481c2
+	dc.l	_ShopMenuTextStr
 _ShopBlankLine:
 	dc.b	'                              ',0
 	dc.b	$00
 _TakeExitMenu:
-	dc.l	_LAB_481ea
+	dc.l	_TakeExitMenuStr
 	dc.l	_LAB_481f4
 _TreasureMenuText:
-	dc.l	_LAB_48206
+	dc.l	_TreasureMenuTextStr
 _HealMenuText:
-	dc.l	_LAB_48228
+	dc.l	_HealMenuTextStr
 _TempleMenuText:
-	dc.l	_LAB_48232
+	dc.l	_TempleMenuTextStr
 _VaultMenuText:
-	dc.l	_LAB_48248
+	dc.l	_VaultMenuTextStr
 	dc.b	$00,$00,$00,$00
 _CampMenuText:
-	dc.l	_LAB_48268
+	dc.l	_CampMenuTextStr
 _CampMagicMenuText:
-	dc.l	_LAB_4828f
+	dc.l	_CampMagicMenuTextStr
 _AltMenuText:
-	dc.l	_LAB_482b6
+	dc.l	_AltMenuTextStr
 _DifficultyMenuText:
-	dc.l	_LAB_482d7
+	dc.l	_DifficultyMenuTextStr
 	dc.l	_LAB_482fc
 _ItemNameWords:
-	dc.l	_LAB_48304
-	dc.l	_LAB_48305
-	dc.l	_LAB_48310
-	dc.l	_LAB_48319
+	dc.l	_ItemNameWordsStr
+	dc.l	_ItemNameWordsStr1
+	dc.l	_ItemNameWordsStr2
+	dc.l	_ItemNameWordsStr3
 _TextDagger:
-	dc.l	_LAB_4831e
-	dc.l	_LAB_48325
-	dc.l	_LAB_4832a
-	dc.l	_LAB_48331
-	dc.l	_LAB_48339
-	dc.l	_LAB_4833e
-	dc.l	_LAB_4834b
-	dc.l	_LAB_48359
-	dc.l	_LAB_48362
+	dc.l	_TextDaggerStr
+	dc.l	_ItemNameWordsStr5
+	dc.l	_ItemNameWordsStr6
+	dc.l	_ItemNameWordsStr7
+	dc.l	_ItemNameWordsStr8
+	dc.l	_ItemNameWordsStr9
+	dc.l	_ItemNameWordsStr10
+	dc.l	_ItemNameWordsStr11
+	dc.l	_ItemNameWordsStr12
 _TextScimitar:
-	dc.l	_LAB_48367
+	dc.l	_TextScimitarStr
 _TextSpear:
-	dc.l	_LAB_48370
-	dc.l	_LAB_48376
+	dc.l	_TextSpearStr
+	dc.l	_ItemNameWordsStr15
 _TextBastardSword:
-	dc.l	_LAB_48384
-	dc.l	_LAB_48392
+	dc.l	_TextBastardSwordStr
+	dc.l	_ItemNameWordsStr17
 _TextLongSword:
-	dc.l	_LAB_4839e
-	dc.l	_LAB_483a9
+	dc.l	_TextLongSwordStr
+	dc.l	_ItemNameWordsStr19
 _TextTwoHandedSword:
-	dc.l	_LAB_483b5
-	dc.l	_LAB_483c6
-	dc.l	_LAB_483ce
-	dc.l	_LAB_483e1
-	dc.l	_LAB_483f5
-	dc.l	_LAB_483fe
-	dc.l	_LAB_48408
-	dc.l	_LAB_4840d
-	dc.l	_LAB_4841c
-	dc.l	_LAB_48422
-	dc.l	_LAB_48428
-	dc.l	_LAB_4842e
-	dc.l	_LAB_48436
-	dc.l	_LAB_4843b
-	dc.l	_LAB_48441
-	dc.l	_LAB_48447
-	dc.l	_LAB_4844e
-	dc.l	_LAB_48454
-	dc.l	_LAB_4845b
-	dc.l	_LAB_48462
-	dc.l	_LAB_48469
-	dc.l	_LAB_4846e
-	dc.l	_LAB_48473
-	dc.l	_LAB_48478
-	dc.l	_LAB_4847d
-	dc.l	_LAB_48483
-	dc.l	_LAB_48489
-	dc.l	_LAB_4848e
-	dc.l	_LAB_48493
-	dc.l	_LAB_48499
-	dc.l	_LAB_484a1
-	dc.l	_LAB_484a9
-	dc.l	_LAB_484ae
-	dc.l	_LAB_484b5
-	dc.l	_LAB_484bc
-	dc.l	_LAB_484c2
-	dc.l	_LAB_484c7
-	dc.l	_LAB_484cf
-	dc.l	_LAB_484dd
-	dc.l	_LAB_484ea
-	dc.l	_LAB_484ef
-	dc.l	_LAB_484f4
-	dc.l	_LAB_48500
-	dc.l	_LAB_4850a
-	dc.l	_LAB_48512
-	dc.l	_LAB_4851a
-	dc.l	_LAB_48523
-	dc.l	_LAB_48531
-	dc.l	_LAB_48541
-	dc.l	_LAB_48547
-	dc.l	_LAB_48551
-	dc.l	_LAB_48557
-	dc.l	_LAB_4855f
-	dc.l	_LAB_48569
-	dc.l	_LAB_48571
-	dc.l	_LAB_48578
-	dc.l	_LAB_4857f
-	dc.l	_LAB_48587
-	dc.l	_LAB_48591
-	dc.l	_LAB_4859c
-	dc.l	_LAB_485a3
-	dc.l	_LAB_485b2
-	dc.l	_LAB_485b9
-	dc.l	_LAB_485c2
-	dc.l	_LAB_485c9
-	dc.l	_LAB_485d3
-	dc.l	_LAB_485da
-	dc.l	_LAB_485ea
-	dc.l	_LAB_485f2
-	dc.l	_LAB_485fc
-	dc.l	_LAB_48606
-	dc.l	_LAB_48609
-	dc.l	_LAB_48617
-	dc.l	_LAB_4861d
-	dc.l	_LAB_48624
-	dc.l	_LAB_4862a
-	dc.l	_LAB_48632
-	dc.l	_LAB_4863b
-	dc.l	_LAB_48640
-	dc.l	_LAB_4864f
-	dc.l	_LAB_48658
-	dc.l	_LAB_48660
-	dc.l	_LAB_48669
-	dc.l	_LAB_48672
-	dc.l	_LAB_4867f
-	dc.l	_LAB_4868c
-	dc.l	_LAB_4869f
-	dc.l	_LAB_486a5
-	dc.l	_LAB_486aa
-	dc.l	_LAB_486af
-	dc.l	_LAB_486b4
-	dc.l	_LAB_486b9
-	dc.l	_LAB_486bc
-	dc.l	_LAB_486bf
+	dc.l	_TextTwoHandedSwordStr
+	dc.l	_ItemNameWordsStr21
+	dc.l	_ItemNameWordsStr22
+	dc.l	_ItemNameWordsStr23
+	dc.l	_ItemNameWordsStr24
+	dc.l	_ItemNameWordsStr25
+	dc.l	_ItemNameWordsStr26
+	dc.l	_ItemNameWordsStr27
+	dc.l	_ItemNameWordsStr28
+	dc.l	_ItemNameWordsStr29
+	dc.l	_ItemNameWordsStr30
+	dc.l	_ItemNameWordsStr31
+	dc.l	_ItemNameWordsStr32
+	dc.l	_ItemNameWordsStr33
+	dc.l	_ItemNameWordsStr34
+	dc.l	_ItemNameWordsStr35
+	dc.l	_ItemNameWordsStr36
+	dc.l	_ItemNameWordsStr37
+	dc.l	_ItemNameWordsStr38
+	dc.l	_ItemNameWordsStr39
+	dc.l	_ItemNameWordsStr40
+	dc.l	_ItemNameWordsStr41
+	dc.l	_ItemNameWordsStr42
+	dc.l	_ItemNameWordsStr43
+	dc.l	_ItemNameWordsStr44
+	dc.l	_ItemNameWordsStr45
+	dc.l	_ItemNameWordsStr46
+	dc.l	_ItemNameWordsStr47
+	dc.l	_ItemNameWordsStr48
+	dc.l	_ItemNameWordsStr49
+	dc.l	_ItemNameWordsStr50
+	dc.l	_ItemNameWordsStr51
+	dc.l	_ItemNameWordsStr52
+	dc.l	_ItemNameWordsStr53
+	dc.l	_ItemNameWordsStr54
+	dc.l	_ItemNameWordsStr55
+	dc.l	_ItemNameWordsStr56
+	dc.l	_ItemNameWordsStr57
+	dc.l	_ItemNameWordsStr58
+	dc.l	_ItemNameWordsStr59
+	dc.l	_ItemNameWordsStr60
+	dc.l	_ItemNameWordsStr61
+	dc.l	_ItemNameWordsStr62
+	dc.l	_ItemNameWordsStr63
+	dc.l	_ItemNameWordsStr64
+	dc.l	_ItemNameWordsStr65
+	dc.l	_ItemNameWordsStr66
+	dc.l	_ItemNameWordsStr67
+	dc.l	_ItemNameWordsStr68
+	dc.l	_ItemNameWordsStr69
+	dc.l	_ItemNameWordsStr70
+	dc.l	_ItemNameWordsStr71
+	dc.l	_ItemNameWordsStr72
+	dc.l	_ItemNameWordsStr73
+	dc.l	_ItemNameWordsStr74
+	dc.l	_ItemNameWordsStr75
+	dc.l	_ItemNameWordsStr76
+	dc.l	_ItemNameWordsStr77
+	dc.l	_ItemNameWordsStr78
+	dc.l	_ItemNameWordsStr79
+	dc.l	_ItemNameWordsStr80
+	dc.l	_ItemNameWordsStr81
+	dc.l	_ItemNameWordsStr82
+	dc.l	_ItemNameWordsStr83
+	dc.l	_ItemNameWordsStr84
+	dc.l	_ItemNameWordsStr85
+	dc.l	_ItemNameWordsStr86
+	dc.l	_ItemNameWordsStr87
+	dc.l	_ItemNameWordsStr88
+	dc.l	_ItemNameWordsStr89
+	dc.l	_ItemNameWordsStr90
+	dc.l	_ItemNameWordsStr91
+	dc.l	_ItemNameWordsStr92
+	dc.l	_ItemNameWordsStr93
+	dc.l	_ItemNameWordsStr94
+	dc.l	_ItemNameWordsStr95
+	dc.l	_ItemNameWordsStr96
+	dc.l	_ItemNameWordsStr97
+	dc.l	_ItemNameWordsStr98
+	dc.l	_ItemNameWordsStr99
+	dc.l	_ItemNameWordsStr100
+	dc.l	_ItemNameWordsStr101
+	dc.l	_ItemNameWordsStr102
+	dc.l	_ItemNameWordsStr103
+	dc.l	_ItemNameWordsStr104
+	dc.l	_ItemNameWordsStr105
+	dc.l	_ItemNameWordsStr106
+	dc.l	_ItemNameWordsStr107
+	dc.l	_ItemNameWordsStr108
+	dc.l	_ItemNameWordsStr109
+	dc.l	_ItemNameWordsStr110
+	dc.l	_ItemNameWordsStr111
+	dc.l	_ItemNameWordsStr112
+	dc.l	_ItemNameWordsStr113
 _TextPlus4:
-	dc.l	_LAB_486c2
-	dc.l	_LAB_486c5
-	dc.l	_LAB_486c8
-	dc.l	_LAB_486cb
-	dc.l	_LAB_486ce
-	dc.l	_LAB_486d1
-	dc.l	_LAB_486e5
-	dc.l	_LAB_486f5
+	dc.l	_TextPlus4Str
+	dc.l	_ItemNameWordsStr115
+	dc.l	_ItemNameWordsStr116
+	dc.l	_ItemNameWordsStr117
+	dc.l	_ItemNameWordsStr118
+	dc.l	_ItemNameWordsStr119
+	dc.l	_ItemNameWordsStr120
+	dc.l	_ItemNameWordsStr121
 _DefaultCheatCode:
-	dc.l	_LAB_486ff
-	dc.l	_LAB_48703
-	dc.l	_LAB_4870b
-	dc.l	_LAB_48714
-	dc.l	_LAB_4871e
-	dc.l	_LAB_48725
-	dc.l	_LAB_48731
-	dc.l	_LAB_4873a
-	dc.l	_LAB_48745
-	dc.l	_LAB_48753
-	dc.l	_LAB_4875e
-	dc.l	_LAB_48767
-	dc.l	_LAB_48775
-	dc.l	_LAB_48781
-	dc.l	_LAB_4878b
-	dc.l	_LAB_48794
+	dc.l	_DefaultCheatCodeStr
+	dc.l	_ItemNameWordsStr123
+	dc.l	_ItemNameWordsStr124
+	dc.l	_ItemNameWordsStr125
+	dc.l	_ItemNameWordsStr126
+	dc.l	_ItemNameWordsStr127
+	dc.l	_ItemNameWordsStr128
+	dc.l	_ItemNameWordsStr129
+	dc.l	_ItemNameWordsStr130
+	dc.l	_ItemNameWordsStr131
+	dc.l	_ItemNameWordsStr132
+	dc.l	_ItemNameWordsStr133
+	dc.l	_ItemNameWordsStr134
+	dc.l	_ItemNameWordsStr135
+	dc.l	_ItemNameWordsStr136
+	dc.l	_ItemNameWordsStr137
 _TextLookingVeryOld:
-	dc.l	_LAB_487a0
+	dc.l	_TextLookingVeryOldStr
 _TextStrainOfBattle:
-	dc.l	_LAB_487b8
+	dc.l	_TextStrainOfBattleStr
 _TextLastBreath:
-	dc.l	_LAB_487ec
+	dc.l	_TextLastBreathStr
 _TextHe:
-	dc.l	_LAB_48826
+	dc.l	_TextHeStr
 _TextShe:
-	dc.l	_LAB_4882a
+	dc.l	_TextSheStr
 _TextDiesFromAge:
-	dc.l	_LAB_4882e
+	dc.l	_TextDiesFromAgeStr
 _TextNoWitness:
-	dc.l	_LAB_4883c
+	dc.l	_TextNoWitnessStr
 _TextWitnessWeeps:
-	dc.l	_LAB_4887a
+	dc.l	_TextWitnessWeepsStr
 _TextMournersSearch:
-	dc.l	_LAB_488ac
+	dc.l	_TextMournersSearchStr
 _TextMournersBody:
-	dc.l	_LAB_488f2
+	dc.l	_TextMournersBodyStr
 _HealMenuSpells:
 	dc.b	$00,$25,$00,$27,$00,$03,$00,$3a,$00,$47,$00,$24,$00,$43,$00,$4b
 	dc.b	$00,$2b,$00,$71,$00,$66

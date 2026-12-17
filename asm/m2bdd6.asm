@@ -4,226 +4,226 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2bdd6
-	xdef	_LAB_2bddb
-	xdef	_LAB_2bde2
-	xdef	_LAB_2bdfb
-	xdef	_LAB_2be04
-	xdef	_LAB_2be15
-	xdef	_LAB_2be35
-	xdef	_LAB_2be36
-	xdef	_LAB_2be37
-	xdef	_LAB_2be38
-	xdef	_LAB_2be4e
-	xdef	_LAB_2be4f
-	xdef	_LAB_2be71
-	xdef	_LAB_2be72
-	xdef	_LAB_2be73
-	xdef	_LAB_2be74
-	xdef	_LAB_2be75
-	xdef	_LAB_2be88
-	xdef	_LAB_2be9d
-	xdef	_LAB_2be9e
-	xdef	_LAB_2beb4
-	xdef	_LAB_2beb5
-	xdef	_LAB_2becd
-	xdef	_LAB_2bee3
-	xdef	_LAB_2bee4
-	xdef	_LAB_2bef6
-	xdef	_LAB_2beff
-	xdef	_LAB_2bf16
-	xdef	_LAB_2bf17
-	xdef	_LAB_2bf18
-	xdef	_LAB_2bf19
-	xdef	_LAB_2bf1a
-	xdef	_LAB_2bf1b
-	xdef	_LAB_2bf1c
-	xdef	_LAB_2bf1d
-	xdef	_LAB_2bf1e
-	xdef	_LAB_2bf1f
-	xdef	_LAB_2bf20
-	xdef	_LAB_2bf36
-	xdef	_LAB_2bf37
-	xdef	_LAB_2bf38
-	xdef	_LAB_2bf47
-	xdef	_LAB_2bf56
-	xdef	_LAB_2bf57
-	xdef	_LAB_2bf58
-	xdef	_LAB_2bf59
-	xdef	_LAB_2bf5a
-	xdef	_LAB_2bf69
-	xdef	_LAB_2bf6a
-	xdef	_LAB_2bf6b
-	xdef	_LAB_2bf6c
-	xdef	_LAB_2bf6d
-	xdef	_LAB_2bf6e
-	xdef	_LAB_2bf6f
-	xdef	_LAB_2bf70
-	xdef	_LAB_2bf78
-	xdef	_LAB_2bf80
-	xdef	_LAB_2bf81
-	xdef	_LAB_2bf82
-	xdef	_LAB_2bf83
-	xdef	_LAB_2bf8e
-	xdef	_LAB_2bf8f
-	xdef	_LAB_2bf9e
-	xdef	_LAB_2bf9f
-	xdef	_LAB_2bfad
-	xdef	_LAB_2bfae
-	xdef	_LAB_2bfaf
-	xdef	_LAB_2bfb0
-	xdef	_LAB_2bfc4
-	xdef	_LAB_2bfc5
-	xdef	_LAB_2bfd0
-	xdef	_LAB_2bfda
-	xdef	_LAB_2bff1
+	xdef	_EffectNamesStr52
+	xdef	_EffectNamesStr53
+	xdef	_EffectNamesStr54
+	xdef	_EffectNamesStr55
+	xdef	_EffectNamesStr56
+	xdef	_EffectNamesStr57
+	xdef	_EffectNamesStr58
+	xdef	_EffectNamesStr59
+	xdef	_EffectNamesStr60
+	xdef	_EffectNamesStr61
+	xdef	_EffectNamesStr62
+	xdef	_EffectNamesStr63
+	xdef	_EffectNamesStr64
+	xdef	_EffectNamesStr65
+	xdef	_EffectNamesStr66
+	xdef	_EffectNamesStr67
+	xdef	_EffectNamesStr68
+	xdef	_EffectNamesStr69
+	xdef	_EffectNamesStr70
+	xdef	_EffectNamesStr71
+	xdef	_EffectNamesStr72
+	xdef	_EffectNamesStr73
+	xdef	_EffectNamesStr74
+	xdef	_EffectNamesStr75
+	xdef	_EffectNamesStr76
+	xdef	_EffectNamesStr77
+	xdef	_EffectNamesStr78
+	xdef	_EffectNamesStr79
+	xdef	_EffectNamesStr80
+	xdef	_EffectNamesStr81
+	xdef	_EffectNamesStr82
+	xdef	_EffectNamesStr83
+	xdef	_EffectNamesStr84
+	xdef	_EffectNamesStr85
+	xdef	_EffectNamesStr86
+	xdef	_EffectNamesStr87
+	xdef	_EffectNamesStr88
+	xdef	_EffectNamesStr89
+	xdef	_EffectNamesStr90
+	xdef	_EffectNamesStr91
+	xdef	_EffectNamesStr92
+	xdef	_EffectNamesStr93
+	xdef	_EffectNamesStr94
+	xdef	_EffectNamesStr95
+	xdef	_EffectNamesStr96
+	xdef	_EffectNamesStr97
+	xdef	_EffectNamesStr98
+	xdef	_EffectNamesStr99
+	xdef	_EffectNamesStr100
+	xdef	_EffectNamesStr101
+	xdef	_EffectNamesStr102
+	xdef	_EffectNamesStr103
+	xdef	_EffectNamesStr104
+	xdef	_EffectNamesStr105
+	xdef	_EffectNamesStr106
+	xdef	_EffectNamesStr107
+	xdef	_EffectNamesStr108
+	xdef	_EffectNamesStr109
+	xdef	_EffectNamesStr110
+	xdef	_EffectNamesStr111
+	xdef	_EffectNamesStr112
+	xdef	_EffectNamesStr113
+	xdef	_EffectNamesStr114
+	xdef	_EffectNamesStr115
+	xdef	_EffectNamesStr116
+	xdef	_EffectNamesStr117
+	xdef	_EffectNamesStr118
+	xdef	_EffectNamesStr119
+	xdef	_EffectNamesStr120
+	xdef	_EffectNamesStr121
+	xdef	_EffectNamesStr122
+	xdef	_EffectNamesStr123
+	xdef	_EffectNamesStr124
 
 	section	text,code
-_LAB_2bdd6:
+_EffectNamesStr52:
 	dc.b	'Held',0
-_LAB_2bddb:
+_EffectNamesStr53:
 	dc.b	'Asleep',0
-_LAB_2bde2:
+_EffectNamesStr54:
 	dc.b	'Fire Shield, Cold flames',0
-_LAB_2bdfb:
+_EffectNamesStr55:
 	dc.b	'POISONED',0
-_LAB_2be04:
+_EffectNamesStr56:
 	dc.b	'Invisible (ring)',0
-_LAB_2be15:
+_EffectNamesStr57:
 	dc.b	'Within Globe of Invulnerability',0
-_LAB_2be35:
+_EffectNamesStr58:
 	dc.b	$00
-_LAB_2be36:
+_EffectNamesStr59:
 	dc.b	$00
-_LAB_2be37:
+_EffectNamesStr60:
 	dc.b	$00
-_LAB_2be38:
+_EffectNamesStr61:
 	dc.b	'Fire Resistant (ring)',0
-_LAB_2be4e:
+_EffectNamesStr62:
 	dc.b	$00
-_LAB_2be4f:
+_EffectNamesStr63:
 	dc.b	'In Minor Globe of Invulnerability',0
-_LAB_2be71:
+_EffectNamesStr64:
 	dc.b	$00
-_LAB_2be72:
+_EffectNamesStr65:
 	dc.b	$00
-_LAB_2be73:
+_EffectNamesStr66:
 	dc.b	$00
-_LAB_2be74:
+_EffectNamesStr67:
 	dc.b	$00
-_LAB_2be75:
+_EffectNamesStr68:
 	dc.b	'Mentally Enfeebled',0
-_LAB_2be88:
+_EffectNamesStr69:
 	dc.b	'Invisible to Animals',0
-_LAB_2be9d:
+_EffectNamesStr70:
 	dc.b	$00
-_LAB_2be9e:
+_EffectNamesStr71:
 	dc.b	'Magically Highlighted',0
-_LAB_2beb4:
+_EffectNamesStr72:
 	dc.b	$00
-_LAB_2beb5:
+_EffectNamesStr73:
 	dc.b	'Immune to Dragon Breath',0
-_LAB_2becd:
+_EffectNamesStr74:
 	dc.b	'Wearing Magical Boots',0
-_LAB_2bee3:
+_EffectNamesStr75:
 	dc.b	$00
-_LAB_2bee4:
+_EffectNamesStr76:
 	dc.b	'Immune to Disease',0
-_LAB_2bef6:
+_EffectNamesStr77:
 	dc.b	'Confused',0
-_LAB_2beff:
+_EffectNamesStr78:
 	dc.b	'Carrying Magical Stone',0
-_LAB_2bf16:
+_EffectNamesStr79:
 	dc.b	$00
-_LAB_2bf17:
+_EffectNamesStr80:
 	dc.b	$00
-_LAB_2bf18:
+_EffectNamesStr81:
 	dc.b	$00
-_LAB_2bf19:
+_EffectNamesStr82:
 	dc.b	$00
-_LAB_2bf1a:
+_EffectNamesStr83:
 	dc.b	$00
-_LAB_2bf1b:
+_EffectNamesStr84:
 	dc.b	$00
-_LAB_2bf1c:
+_EffectNamesStr85:
 	dc.b	$00
-_LAB_2bf1d:
+_EffectNamesStr86:
 	dc.b	$00
-_LAB_2bf1e:
+_EffectNamesStr87:
 	dc.b	$00
-_LAB_2bf1f:
+_EffectNamesStr88:
 	dc.b	$00
-_LAB_2bf20:
+_EffectNamesStr89:
 	dc.b	'Wearing Magical Cloak',0
-_LAB_2bf36:
+_EffectNamesStr90:
 	dc.b	$00
-_LAB_2bf37:
+_EffectNamesStr91:
 	dc.b	$00
-_LAB_2bf38:
+_EffectNamesStr92:
 	dc.b	'Immune to Fear',0
-_LAB_2bf47:
+_EffectNamesStr93:
 	dc.b	'Immune to Fire',0
-_LAB_2bf56:
+_EffectNamesStr94:
 	dc.b	$00
-_LAB_2bf57:
+_EffectNamesStr95:
 	dc.b	$00
-_LAB_2bf58:
+_EffectNamesStr96:
 	dc.b	$00
-_LAB_2bf59:
+_EffectNamesStr97:
 	dc.b	$00
-_LAB_2bf5a:
+_EffectNamesStr98:
 	dc.b	'Immune To Cold',0
-_LAB_2bf69:
+_EffectNamesStr99:
 	dc.b	$00
-_LAB_2bf6a:
+_EffectNamesStr100:
 	dc.b	$00
-_LAB_2bf6b:
+_EffectNamesStr101:
 	dc.b	$00
-_LAB_2bf6c:
+_EffectNamesStr102:
 	dc.b	$00
-_LAB_2bf6d:
+_EffectNamesStr103:
 	dc.b	$00
-_LAB_2bf6e:
+_EffectNamesStr104:
 	dc.b	$00
-_LAB_2bf6f:
+_EffectNamesStr105:
 	dc.b	$00
-_LAB_2bf70:
+_EffectNamesStr106:
 	dc.b	'STUNNED',0
-_LAB_2bf78:
+_EffectNamesStr107:
 	dc.b	'Berserk',0
-_LAB_2bf80:
+_EffectNamesStr108:
 	dc.b	$00
-_LAB_2bf81:
+_EffectNamesStr109:
 	dc.b	$00
-_LAB_2bf82:
+_EffectNamesStr110:
 	dc.b	$00
-_LAB_2bf83:
+_EffectNamesStr111:
 	dc.b	'FRIGHTENED',0
-_LAB_2bf8e:
+_EffectNamesStr112:
 	dc.b	$00
-_LAB_2bf8f:
+_EffectNamesStr113:
 	dc.b	'Giant Strength',0
-_LAB_2bf9e:
+_EffectNamesStr114:
 	dc.b	$00
-_LAB_2bf9f:
+_EffectNamesStr115:
 	dc.b	'vorpal weapon',0
-_LAB_2bfad:
+_EffectNamesStr116:
 	dc.b	$00
-_LAB_2bfae:
+_EffectNamesStr117:
 	dc.b	$00
-_LAB_2bfaf:
+_EffectNamesStr118:
 	dc.b	$00
-_LAB_2bfb0:
+_EffectNamesStr119:
 	dc.b	'Resist Fire (Druid)',0
-_LAB_2bfc4:
+_EffectNamesStr120:
 	dc.b	$00
-_LAB_2bfc5:
+_EffectNamesStr121:
 	dc.b	'Fire Touch',0
-_LAB_2bfd0:
+_EffectNamesStr122:
 	dc.b	'Iron Skin',0
-_LAB_2bfda:
+_EffectNamesStr123:
 	dc.b	'Shielded by Mind Blank',0
-_LAB_2bff1:
+_EffectNamesStr124:
 	dc.b	$00
 
 	end

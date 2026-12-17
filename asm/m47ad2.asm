@@ -4,170 +4,170 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_47ad2
-	xdef	_LAB_47ae0
-	xdef	_LAB_47aee
-	xdef	_LAB_47af8
-	xdef	_LAB_47b02
-	xdef	_LAB_47b0a
+	xdef	_AttackAllyQuestionStr
+	xdef	_AimRangeLabelStr
+	xdef	_TextMagicOnStr
+	xdef	_TextMagicOffStr
+	xdef	_TextLeaveCombatStr
+	xdef	_TextNoMovementLeftStr
 	xdef	_LAB_47b1a
 	xdef	_LAB_47b22
-	xdef	_LAB_47b2c
-	xdef	_LAB_47b3e
-	xdef	_LAB_47b92
-	xdef	_LAB_47bbe
-	xdef	_LAB_47bd2
+	xdef	_NotEnoughMoneyTextStr
+	xdef	_ShopkeeperSaysTextStr
+	xdef	_GoBackForItemsTextStr
+	xdef	_MsgPartyFledStr
+	xdef	_MsgLostTheFightStr
 	xdef	_LAB_47bec
 	xdef	_LAB_47c00
 	xdef	_LAB_47c26
-	xdef	_LAB_47c4a
-	xdef	_LAB_47c68
-	xdef	_LAB_47c88
-	xdef	_LAB_47ca2
-	xdef	_LAB_47cb6
-	xdef	_LAB_47cd6
-	xdef	_LAB_47cfc
+	xdef	_MsgFoundTreasureStr
+	xdef	_MsgNoTreasureStr
+	xdef	_MsgEachReceivesStr
+	xdef	_MsgExperiencePtsStr
+	xdef	_MsgTreasureLeftStr
+	xdef	_MsgGoBackForItStr
+	xdef	_TempleYesNoTextStr
 	xdef	_LAB_47d10
 	xdef	_LAB_47d20
-	xdef	_LAB_47d2a
+	xdef	_TempleNotBlindTextStr
 	xdef	_LAB_47d38
-	xdef	_LAB_47d4a
-	xdef	_LAB_47d5c
-	xdef	_LAB_47d70
+	xdef	_TempleCannotRaiseTextStr
+	xdef	_TempleGoneTextStr
+	xdef	_TempleNotDeadTextStr
 	xdef	_LAB_47d7e
-	xdef	_LAB_47d90
-	xdef	_LAB_47da0
-	xdef	_LAB_47db0
-	xdef	_LAB_47dc4
-	xdef	_LAB_47ddc
-	xdef	_LAB_47dde
-	xdef	_LAB_47df0
-	xdef	_LAB_47e12
-	xdef	_LAB_47e20
-	xdef	_LAB_47e2e
-	xdef	_LAB_47e3a
+	xdef	_TempleNotCursedTextStr
+	xdef	_TempleNotStoneTextStr
+	xdef	_TempleNoDrainTextStr
+	xdef	_TempleHealTitleTextStr
+	xdef	_EmptyTextPtrStr
+	xdef	_TitleTextStr
+	xdef	_CreditsTextStr
+	xdef	_TitleChooseSpellStr
+	xdef	_FireShieldTitleStr
+	xdef	_AppraiseTitleStr
+	xdef	_PickMenuTitleStr
 	xdef	_LAB_47e4a
 	xdef	_LAB_47e54
 	xdef	_LAB_47e6a
-	xdef	_LAB_47e7c
-	xdef	_LAB_47e8e
-	xdef	_LAB_47ea0
-	xdef	_LAB_47eb2
-	xdef	_LAB_47ebe
-	xdef	_LAB_47ed4
-	xdef	_LAB_47ee2
-	xdef	_LAB_47ef0
+	xdef	_LoadFromWhereTitleStr
+	xdef	_LoadWhichGameTitleStr
+	xdef	_SaveWhichGameTitleStr
+	xdef	_TitleSpellsOkStr
+	xdef	_TitleScribeTheseStr
+	xdef	_PartyOrderTitleStr
+	xdef	_GameSpeedTitleStr
+	xdef	_AimMenuTitleStr
 	xdef	_LAB_47ef2
-	xdef	_LAB_47f06
+	xdef	_TextGoOnFightingStr
 	xdef	_LAB_47f18
-	xdef	_LAB_47f32
+	xdef	_ShopListTitleStr
 	xdef	_LAB_47f3c
 	xdef	_LAB_47f44
-	xdef	_LAB_47f46
-	xdef	_LAB_47f56
-	xdef	_LAB_47f5e
-	xdef	_LAB_47f66
-	xdef	_LAB_47f72
-	xdef	_LAB_47f7c
-	xdef	_LAB_47f8a
-	xdef	_LAB_47f94
-	xdef	_LAB_47fa0
-	xdef	_LAB_47fac
-	xdef	_LAB_47fb6
-	xdef	_LAB_47fc8
-	xdef	_LAB_47fd2
-	xdef	_LAB_47ffa
-	xdef	_LAB_48028
+	xdef	_TitleMenuTextStr
+	xdef	_YesNoMenuStr
+	xdef	_SelectTitlePtrStr
+	xdef	_ChoiceMenuTextStr
+	xdef	_PromptCastStr
+	xdef	_PromptMemorizeStr
+	xdef	_PromptKeepStr
+	xdef	_PromptScribeStr
+	xdef	_PromptLearnStr
+	xdef	_FireShieldMenuTextStr
+	xdef	_AppraiseMenuTextStr
+	xdef	_SellKeepMenuTextStr
+	xdef	_RestTimeMenuTextStr
+	xdef	_ViewMenuTextStr
+	xdef	_ItemMenuTextStr
 	xdef	_LAB_4805c
-	xdef	_LAB_48074
+	xdef	_SourceMenuTextStr
 	xdef	_LAB_48086
-	xdef	_LAB_48094
-	xdef	_LAB_4809e
+	xdef	_AddMenuTextStr
+	xdef	_DeleteMenuTextStr
 	xdef	_LAB_480aa
 	xdef	_LAB_480b6
-	xdef	_LAB_480ca
-	xdef	_LAB_480de
-	xdef	_LAB_480f0
-	xdef	_LAB_48104
-	xdef	_LAB_48130
-	xdef	_LAB_48136
-	xdef	_LAB_48176
-	xdef	_LAB_48180
-	xdef	_LAB_481a4
-	xdef	_LAB_481b8
-	xdef	_LAB_481c2
-	xdef	_LAB_481ea
+	xdef	_SaveSlotMenuStr
+	xdef	_PartyOrderMenuTextStr
+	xdef	_GameSpeedMenuTextStr
+	xdef	_ExploreMenuTextStr
+	xdef	_ExitTextPtrStr
+	xdef	_CombatMenuTextStr
+	xdef	_MoveMenuTextStr
+	xdef	_AimMenuTextStr
+	xdef	_TargetMenuTextStr
+	xdef	_ShopListMenuTextStr
+	xdef	_ShopMenuTextStr
+	xdef	_TakeExitMenuStr
 	xdef	_LAB_481f4
-	xdef	_LAB_48206
-	xdef	_LAB_48228
-	xdef	_LAB_48232
-	xdef	_LAB_48248
-	xdef	_LAB_48268
-	xdef	_LAB_4828f
-	xdef	_LAB_482b6
-	xdef	_LAB_482d7
+	xdef	_TreasureMenuTextStr
+	xdef	_HealMenuTextStr
+	xdef	_TempleMenuTextStr
+	xdef	_VaultMenuTextStr
+	xdef	_CampMenuTextStr
+	xdef	_CampMagicMenuTextStr
+	xdef	_AltMenuTextStr
+	xdef	_DifficultyMenuTextStr
 	xdef	_LAB_482fc
-	xdef	_LAB_48304
-	xdef	_LAB_48305
-	xdef	_LAB_48310
-	xdef	_LAB_48319
-	xdef	_LAB_4831e
-	xdef	_LAB_48325
-	xdef	_LAB_4832a
-	xdef	_LAB_48331
-	xdef	_LAB_48339
-	xdef	_LAB_4833e
-	xdef	_LAB_4834b
-	xdef	_LAB_48359
-	xdef	_LAB_48362
-	xdef	_LAB_48367
-	xdef	_LAB_48370
-	xdef	_LAB_48376
-	xdef	_LAB_48384
-	xdef	_LAB_48392
-	xdef	_LAB_4839e
-	xdef	_LAB_483a9
-	xdef	_LAB_483b5
-	xdef	_LAB_483c6
-	xdef	_LAB_483ce
-	xdef	_LAB_483e1
-	xdef	_LAB_483f5
-	xdef	_LAB_483fe
-	xdef	_LAB_48408
-	xdef	_LAB_4840d
-	xdef	_LAB_4841c
-	xdef	_LAB_48422
-	xdef	_LAB_48428
-	xdef	_LAB_4842e
-	xdef	_LAB_48436
-	xdef	_LAB_4843b
-	xdef	_LAB_48441
-	xdef	_LAB_48447
-	xdef	_LAB_4844e
-	xdef	_LAB_48454
-	xdef	_LAB_4845b
-	xdef	_LAB_48462
-	xdef	_LAB_48469
-	xdef	_LAB_4846e
-	xdef	_LAB_48473
-	xdef	_LAB_48478
-	xdef	_LAB_4847d
-	xdef	_LAB_48483
-	xdef	_LAB_48489
+	xdef	_ItemNameWordsStr
+	xdef	_ItemNameWordsStr1
+	xdef	_ItemNameWordsStr2
+	xdef	_ItemNameWordsStr3
+	xdef	_TextDaggerStr
+	xdef	_ItemNameWordsStr5
+	xdef	_ItemNameWordsStr6
+	xdef	_ItemNameWordsStr7
+	xdef	_ItemNameWordsStr8
+	xdef	_ItemNameWordsStr9
+	xdef	_ItemNameWordsStr10
+	xdef	_ItemNameWordsStr11
+	xdef	_ItemNameWordsStr12
+	xdef	_TextScimitarStr
+	xdef	_TextSpearStr
+	xdef	_ItemNameWordsStr15
+	xdef	_TextBastardSwordStr
+	xdef	_ItemNameWordsStr17
+	xdef	_TextLongSwordStr
+	xdef	_ItemNameWordsStr19
+	xdef	_TextTwoHandedSwordStr
+	xdef	_ItemNameWordsStr21
+	xdef	_ItemNameWordsStr22
+	xdef	_ItemNameWordsStr23
+	xdef	_ItemNameWordsStr24
+	xdef	_ItemNameWordsStr25
+	xdef	_ItemNameWordsStr26
+	xdef	_ItemNameWordsStr27
+	xdef	_ItemNameWordsStr28
+	xdef	_ItemNameWordsStr29
+	xdef	_ItemNameWordsStr30
+	xdef	_ItemNameWordsStr31
+	xdef	_ItemNameWordsStr32
+	xdef	_ItemNameWordsStr33
+	xdef	_ItemNameWordsStr34
+	xdef	_ItemNameWordsStr35
+	xdef	_ItemNameWordsStr36
+	xdef	_ItemNameWordsStr37
+	xdef	_ItemNameWordsStr38
+	xdef	_ItemNameWordsStr39
+	xdef	_ItemNameWordsStr40
+	xdef	_ItemNameWordsStr41
+	xdef	_ItemNameWordsStr42
+	xdef	_ItemNameWordsStr43
+	xdef	_ItemNameWordsStr44
+	xdef	_ItemNameWordsStr45
+	xdef	_ItemNameWordsStr46
 
 	section	text,code
-_LAB_47ad2:
+_AttackAllyQuestionStr:
 	dc.b	'attack ally? ',0
-_LAB_47ae0:
+_AimRangeLabelStr:
 	dc.b	'Aim: range = ',0
-_LAB_47aee:
+_TextMagicOnStr:
 	dc.b	'magic on',0
 	dc.b	$00
-_LAB_47af8:
+_TextMagicOffStr:
 	dc.b	'magic off',0
-_LAB_47b02:
+_TextLeaveCombatStr:
 	dc.b	'flee ? ',0
-_LAB_47b0a:
+_TextNoMovementLeftStr:
 	dc.b	'cant'
 	dc.b	$27
 	dc.b	't go there',0
@@ -177,19 +177,19 @@ _LAB_47b1a:
 _LAB_47b22:
 	dc.b	' buys a ',0
 	dc.b	$00
-_LAB_47b2c:
+_NotEnoughMoneyTextStr:
 	dc.b	'not enough money.',0
-_LAB_47b3e:
+_ShopkeeperSaysTextStr:
 	dc.b	'as you leave, the shopkeeper says, '
 	dc.b	$27
 	dc.b	'excuse me but you have left some money here.'
 	dc.b	$27,$20,$00,$00
-_LAB_47b92:
+_GoBackForItemsTextStr:
 	dc.b	'do you want to go back and get your money?',0
 	dc.b	$00
-_LAB_47bbe:
+_MsgPartyFledStr:
 	dc.b	'the party has fled.',0
-_LAB_47bd2:
+_MsgLostTheFightStr:
 	dc.b	'you have lost the fight.',0
 	dc.b	$00
 _LAB_47bec:
@@ -201,24 +201,24 @@ _LAB_47c00:
 _LAB_47c26:
 	dc.b	'fee has been assessed by the bank.',0
 	dc.b	$00
-_LAB_47c4a:
+_MsgFoundTreasureStr:
 	dc.b	'the party has found treasure',0
 	dc.b	$00
-_LAB_47c68:
+_MsgNoTreasureStr:
 	dc.b	'the party has found no treasure',0
-_LAB_47c88:
+_MsgEachReceivesStr:
 	dc.b	'each character receives ',0
 	dc.b	$00
-_LAB_47ca2:
+_MsgExperiencePtsStr:
 	dc.b	'experience points.',0
 	dc.b	$00
-_LAB_47cb6:
+_MsgTreasureLeftStr:
 	dc.b	'there is still treasure left. ',0
 	dc.b	$00
-_LAB_47cd6:
+_MsgGoBackForItStr:
 	dc.b	'do you want to go back and claim it?',0
 	dc.b	$00
-_LAB_47cfc:
+_TempleYesNoTextStr:
 	dc.b	'cast cure anyway? ',0
 	dc.b	$00
 _LAB_47d10:
@@ -226,48 +226,48 @@ _LAB_47d10:
 	dc.b	$00
 _LAB_47d20:
 	dc.b	'is cured.',0
-_LAB_47d2a:
+_TempleNotBlindTextStr:
 	dc.b	'is not blind.',0
 _LAB_47d38:
 	dc.b	'is not diseased.',0
 	dc.b	$00
-_LAB_47d4a:
+_TempleCannotRaiseTextStr:
 	dc.b	'cannot be raised.',0
-_LAB_47d5c:
+_TempleGoneTextStr:
 	dc.b	'is beyond our help',0
 	dc.b	$00
-_LAB_47d70:
+_TempleNotDeadTextStr:
 	dc.b	'is not dead.',0
 	dc.b	$00
 _LAB_47d7e:
 	dc.b	'is not poisoned.',0
 	dc.b	$00
-_LAB_47d90:
+_TempleNotCursedTextStr:
 	dc.b	'is not cursed.',0
 	dc.b	$00
-_LAB_47da0:
+_TempleNotStoneTextStr:
 	dc.b	'is not stoned.',0
 	dc.b	$00
-_LAB_47db0:
+_TempleNoDrainTextStr:
 	dc.b	'has no lost levels.',0
-_LAB_47dc4:
+_TempleHealTitleTextStr:
 	dc.b	', how can we help you?',0
 	dc.b	$00
-_LAB_47ddc:
+_EmptyTextPtrStr:
 	dc.b	$00,$00
-_LAB_47dde:
+_TitleTextStr:
 	dc.b	'Pools Of Darkness',0
-_LAB_47df0:
+_CreditsTextStr:
 	dc.b	'SKID ROW            March 9,1992',0
 	dc.b	$00
-_LAB_47e12:
+_TitleChooseSpellStr:
 	dc.b	'Choose Spell:',0
-_LAB_47e20:
+_FireShieldTitleStr:
 	dc.b	'Flame type: ',0
 	dc.b	$00
-_LAB_47e2e:
+_AppraiseTitleStr:
 	dc.b	'Appraise : ',0
-_LAB_47e3a:
+_PickMenuTitleStr:
 	dc.b	'Pick Character ',0
 _LAB_47e4a:
 	dc.b	'Modify : ',0
@@ -276,32 +276,32 @@ _LAB_47e54:
 _LAB_47e6a:
 	dc.b	'lose character? ',0
 	dc.b	$00
-_LAB_47e7c:
+_LoadFromWhereTitleStr:
 	dc.b	'load from where? ',0
-_LAB_47e8e:
+_LoadWhichGameTitleStr:
 	dc.b	'load which game: ',0
-_LAB_47ea0:
+_SaveWhichGameTitleStr:
 	dc.b	'save which game: ',0
-_LAB_47eb2:
+_TitleSpellsOkStr:
 	dc.b	'spells OK? ',0
-_LAB_47ebe:
+_TitleScribeTheseStr:
 	dc.b	'scribe these spells? ',0
-_LAB_47ed4:
+_PartyOrderTitleStr:
 	dc.b	'party order ',0
 	dc.b	$00
-_LAB_47ee2:
+_GameSpeedTitleStr:
 	dc.b	'game speed: ',0
 	dc.b	$00
-_LAB_47ef0:
+_AimMenuTitleStr:
 	dc.b	$00,$00
 _LAB_47ef2:
 	dc.b	'(use cursor keys) ',0
 	dc.b	$00
-_LAB_47f06:
+_TextGoOnFightingStr:
 	dc.b	'continue battle? ',0
 _LAB_47f18:
 	dc.b	'move/attack, move left = ',0
-_LAB_47f32:
+_ShopListTitleStr:
 	dc.b	'items : ',0
 	dc.b	$00
 _LAB_47f3c:
@@ -309,205 +309,205 @@ _LAB_47f3c:
 	dc.b	$00
 _LAB_47f44:
 	dc.b	$00,$00
-_LAB_47f46:
+_TitleMenuTextStr:
 	dc.b	'Play Demo Quit',0
 	dc.b	$00
-_LAB_47f56:
+_YesNoMenuStr:
 	dc.b	'Yes No',0
 	dc.b	$00
-_LAB_47f5e:
+_SelectTitlePtrStr:
 	dc.b	'Select',0
 	dc.b	$00
-_LAB_47f66:
+_ChoiceMenuTextStr:
 	dc.b	'Select Exit',0
-_LAB_47f72:
+_PromptCastStr:
 	dc.b	'Cast Exit',0
-_LAB_47f7c:
+_PromptMemorizeStr:
 	dc.b	'Memorize Exit',0
-_LAB_47f8a:
+_PromptKeepStr:
 	dc.b	'Keep Exit',0
-_LAB_47f94:
+_PromptScribeStr:
 	dc.b	'Scribe Exit',0
-_LAB_47fa0:
+_PromptLearnStr:
 	dc.b	'Learn Exit',0
 	dc.b	$00
-_LAB_47fac:
+_FireShieldMenuTextStr:
 	dc.b	'Hot Cold',0
 	dc.b	$00
-_LAB_47fb6:
+_AppraiseMenuTextStr:
 	dc.b	'Gems Jewelry Exit',0
-_LAB_47fc8:
+_SellKeepMenuTextStr:
 	dc.b	'Sell Keep',0
-_LAB_47fd2:
+_RestTimeMenuTextStr:
 	dc.b	'Rest Days Hours Mins Add Subtract Exit',0
 	dc.b	$00
-_LAB_47ffa:
+_ViewMenuTextStr:
 	dc.b	'Items Spells Trade Deposit Drop Lay Cure Exit',0
-_LAB_48028:
+_ItemMenuTextStr:
 	dc.b	'Rdy Use Trade Deposit Drop Halve Join Sell Id Exit',0
 	dc.b	$00
 _LAB_4805c:
 	dc.b	'Add Subtract Keep Exit',0
 	dc.b	$00
-_LAB_48074:
+_SourceMenuTextStr:
 	dc.b	'Pools Secret Exit',0
 _LAB_48086:
 	dc.b	'Tdqk Dkk Exit',0
-_LAB_48094:
+_AddMenuTextStr:
 	dc.b	'Add Exit',0
 	dc.b	$00
-_LAB_4809e:
+_DeleteMenuTextStr:
 	dc.b	'Delete Exit',0
 _LAB_480aa:
 	dc.b	'Change Exit',0
 _LAB_480b6:
 	dc.b	'Ok Try another disk',0
-_LAB_480ca:
+_SaveSlotMenuStr:
 	dc.b	'A B C D E F G H I J',0
-_LAB_480de:
+_PartyOrderMenuTextStr:
 	dc.b	'Select Place Exit',0
-_LAB_480f0:
+_GameSpeedMenuTextStr:
 	dc.b	'Faster Slower Exit',0
 	dc.b	$00
-_LAB_48104:
+_ExploreMenuTextStr:
 	dc.b	'Move Area Cast View Encamp Search Look Inv',0
 	dc.b	$00
-_LAB_48130:
+_ExitTextPtrStr:
 	dc.b	'Exit',0
 	dc.b	$00
-_LAB_48136:
+_CombatMenuTextStr:
 	dc.b	'Move Aim Use Cast Turn Guard Quick@Delay Bandage View Speed End',0
-_LAB_48176:
+_MoveMenuTextStr:
 	dc.b	'Undo Done',0
-_LAB_48180:
+_AimMenuTextStr:
 	dc.b	'Next Prev Manual Target Center Exit',0
-_LAB_481a4:
+_TargetMenuTextStr:
 	dc.b	'Target Center Exit',0
 	dc.b	$00
-_LAB_481b8:
+_ShopListMenuTextStr:
 	dc.b	'Buy Exit',0
 	dc.b	$00
-_LAB_481c2:
+_ShopMenuTextStr:
 	dc.b	'Buy View Take Pool Share Appraise Exit',0
 	dc.b	$00
-_LAB_481ea:
+_TakeExitMenuStr:
 	dc.b	'Take Exit',0
 _LAB_481f4:
 	dc.b	'Money Items Exit',0
 	dc.b	$00
-_LAB_48206:
+_TreasureMenuTextStr:
 	dc.b	'View Take Pool Share Detect Exit',0
 	dc.b	$00
-_LAB_48228:
+_HealMenuTextStr:
 	dc.b	'Heal Exit',0
-_LAB_48232:
+_TempleMenuTextStr:
 	dc.b	'Heal View Repair Exit',0
-_LAB_48248:
+_VaultMenuTextStr:
 	dc.b	'View Take Pool Money Items Exit',0
-_LAB_48268:
+_CampMenuTextStr:
 	dc.b	'View Magic Rest Alt Fix Load Save Exit',0
-_LAB_4828f:
+_CampMagicMenuTextStr:
 	dc.b	'Cast Memorize Scribe Display Rest Exit',0
-_LAB_482b6:
+_AltMenuTextStr:
 	dc.b	'Order Drop Speed Icon Level Exit',0
-_LAB_482d7:
+_DifficultyMenuTextStr:
 	dc.b	'Novice Squire Veteran Adept Champion',0
 _LAB_482fc:
 	dc.b	' Level',0
 	dc.b	$00
-_LAB_48304:
+_ItemNameWordsStr:
 	dc.b	$00
-_LAB_48305:
+_ItemNameWordsStr1:
 	dc.b	'Battle Axe',0
-_LAB_48310:
+_ItemNameWordsStr2:
 	dc.b	'Hand Axe',0
-_LAB_48319:
+_ItemNameWordsStr3:
 	dc.b	'Club',0
-_LAB_4831e:
+_TextDaggerStr:
 	dc.b	'Dagger',0
-_LAB_48325:
+_ItemNameWordsStr5:
 	dc.b	'Dart',0
-_LAB_4832a:
+_ItemNameWordsStr6:
 	dc.b	'Hammer',0
-_LAB_48331:
+_ItemNameWordsStr7:
 	dc.b	'Javelin',0
-_LAB_48339:
+_ItemNameWordsStr8:
 	dc.b	'Mace',0
-_LAB_4833e:
+_ItemNameWordsStr9:
 	dc.b	'Morning Star',0
-_LAB_4834b:
+_ItemNameWordsStr10:
 	dc.b	'Military Pick',0
-_LAB_48359:
+_ItemNameWordsStr11:
 	dc.b	'Awl Pike',0
-_LAB_48362:
+_ItemNameWordsStr12:
 	dc.b	'Bolt',0
-_LAB_48367:
+_TextScimitarStr:
 	dc.b	'Scimitar',0
-_LAB_48370:
+_TextSpearStr:
 	dc.b	'Spear',0
-_LAB_48376:
+_ItemNameWordsStr15:
 	dc.b	'Quarter Staff',0
-_LAB_48384:
+_TextBastardSwordStr:
 	dc.b	'Bastard Sword',0
-_LAB_48392:
+_ItemNameWordsStr17:
 	dc.b	'Broad Sword',0
-_LAB_4839e:
+_TextLongSwordStr:
 	dc.b	'Long Sword',0
-_LAB_483a9:
+_ItemNameWordsStr19:
 	dc.b	'Short Sword',0
-_LAB_483b5:
+_TextTwoHandedSwordStr:
 	dc.b	'Two-Handed Sword',0
-_LAB_483c6:
+_ItemNameWordsStr21:
 	dc.b	'Trident',0
-_LAB_483ce:
+_ItemNameWordsStr22:
 	dc.b	'Composite Long Bow',0
-_LAB_483e1:
+_ItemNameWordsStr23:
 	dc.b	'Composite Short Bow',0
-_LAB_483f5:
+_ItemNameWordsStr24:
 	dc.b	'Long Bow',0
-_LAB_483fe:
+_ItemNameWordsStr25:
 	dc.b	'Short Bow',0
-_LAB_48408:
+_ItemNameWordsStr26:
 	dc.b	'Fine',0
-_LAB_4840d:
+_ItemNameWordsStr27:
 	dc.b	'Light Crossbow',0
-_LAB_4841c:
+_ItemNameWordsStr28:
 	dc.b	'Sling',0
-_LAB_48422:
+_ItemNameWordsStr29:
 	dc.b	'Staff',0
-_LAB_48428:
+_ItemNameWordsStr30:
 	dc.b	'Arrow',0
-_LAB_4842e:
+_ItemNameWordsStr31:
 	dc.b	'Leather',0
-_LAB_48436:
+_ItemNameWordsStr32:
 	dc.b	'Ring',0
-_LAB_4843b:
+_ItemNameWordsStr33:
 	dc.b	'Scale',0
-_LAB_48441:
+_ItemNameWordsStr34:
 	dc.b	'Chain',0
-_LAB_48447:
+_ItemNameWordsStr35:
 	dc.b	'Banded',0
-_LAB_4844e:
+_ItemNameWordsStr36:
 	dc.b	'Plate',0
-_LAB_48454:
+_ItemNameWordsStr37:
 	dc.b	'Shield',0
-_LAB_4845b:
+_ItemNameWordsStr38:
 	dc.b	'Cleric',0
-_LAB_48462:
+_ItemNameWordsStr39:
 	dc.b	'Scroll',0
-_LAB_48469:
+_ItemNameWordsStr40:
 	dc.b	'Mage',0
-_LAB_4846e:
+_ItemNameWordsStr41:
 	dc.b	'Helm',0
-_LAB_48473:
+_ItemNameWordsStr42:
 	dc.b	'Belt',0
-_LAB_48478:
+_ItemNameWordsStr43:
 	dc.b	'Robe',0
-_LAB_4847d:
+_ItemNameWordsStr44:
 	dc.b	'Cloak',0
-_LAB_48483:
+_ItemNameWordsStr45:
 	dc.b	'Boots',0
-_LAB_48489:
+_ItemNameWordsStr46:
 	dc.b	'Ring',0
 
 	end

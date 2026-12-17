@@ -168,15 +168,18 @@ degli incantesimi dalla tabella `SpellHandlers`, uno per incantesimo:
 console, audio). Gli effetti (benedizione, veleno,
 cecità, ...) sono costanti `EF_*` ricavate dalla tabella dei nomi degli
 effetti del gioco stesso (DATA $71FA8): `FindEffect(p1, EF_POISONED, ...)`.
-Le variabili globali con un nome sono 473 (i riferimenti `DAT_` nel C generato
-sono scesi da 4288 a 1692): orologio e tempo di riposo, tabelle per razza e
+Le variabili globali con un nome sono 968 (`tools/names.json`); nei file
+`asm/data*.asm` non resta nessuna etichetta `DAT_`: quelle che nessuno usa non
+sono emesse da `tools/modules.py`, e le stringhe nell'hunk di codice puntate
+dai dati prendono il nome del puntatore (`TextSheStr`) o della tabella con
+l'indice (`SpellNamesStr12`): orologio e tempo di riposo, tabelle per razza e
 classe (dadi vita, punteggi minimi, soglie di età), registri ombra del blitter,
 stato dei menu, del mouse e della musica, ... Gli script delle aree si leggono con
 `tools/ecldis.py` (disassemblatore ECL, `docs/ECL.md`): da lì vengono i nomi
 delle variabili di `GameVars` usate dagli script, compresi circa 260 flag
 della storia (`thorne_defeated`, `kalistes_slain`, `council_mission`, ...);
-i byte mai usati sono array `unused_XXX`; resta un solo byte `unk_`
-(`+$2EF`). Le variabili del personaggio lette dagli script
+i byte mai usati sono array `unused_XXX` (non resta nessun byte `unk_`).
+Le variabili del personaggio lette dagli script
 (`$401-$800`) sono in `docs/ECL.md`.
 I valori di `GameMode` sono
 costanti `GM_*` (`GM_COMBAT`, `GM_EXPLORE`, `GM_CAMP`, ...).

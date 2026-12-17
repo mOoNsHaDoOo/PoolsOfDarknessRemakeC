@@ -18,237 +18,121 @@ _CastingSpell:
 	ds.b	2
 _SpellHandlers:
 	ds.b	4
-_DAT_758e8:
 	ds.b	4
-_DAT_758ec:
 	ds.b	4
-_DAT_758f0:
 	ds.b	4
-_DAT_758f4:
 	ds.b	4
-_DAT_758f8:
 	ds.b	4
-_DAT_758fc:
 	ds.b	4
-_DAT_75900:
 	ds.b	4
-_DAT_75904:
 	ds.b	4
-_DAT_75908:
 	ds.b	4
-_DAT_7590c:
 	ds.b	4
-_DAT_75910:
 	ds.b	4
-_DAT_75914:
 	ds.b	4
-_DAT_75918:
 	ds.b	4
-_DAT_7591c:
 	ds.b	4
-_DAT_75920:
 	ds.b	4
-_DAT_75924:
 	ds.b	4
-_DAT_75928:
 	ds.b	4
-_DAT_7592c:
 	ds.b	4
-_DAT_75930:
 	ds.b	4
-_DAT_75934:
 	ds.b	4
-_DAT_75938:
 	ds.b	4
-_DAT_7593c:
 	ds.b	4
-_DAT_75940:
 	ds.b	4
-_DAT_75944:
 	ds.b	4
-_DAT_75948:
 	ds.b	4
-_DAT_7594c:
 	ds.b	4
-_DAT_75950:
 	ds.b	4
-_DAT_75954:
 	ds.b	4
-_DAT_75958:
 	ds.b	4
-_DAT_7595c:
 	ds.b	4
-_DAT_75960:
 	ds.b	4
-_DAT_75964:
 	ds.b	4
-_DAT_75968:
 	ds.b	4
-_DAT_7596c:
 	ds.b	4
-_DAT_75970:
 	ds.b	4
-_DAT_75974:
 	ds.b	4
-_DAT_75978:
 	ds.b	4
-_DAT_7597c:
 	ds.b	4
-_DAT_75980:
 	ds.b	4
-_DAT_75984:
 	ds.b	4
-_DAT_75988:
 	ds.b	4
-_DAT_7598c:
 	ds.b	4
-_DAT_75990:
 	ds.b	4
-_DAT_75994:
 	ds.b	4
-_DAT_75998:
 	ds.b	4
-_DAT_7599c:
 	ds.b	4
-_DAT_759a0:
 	ds.b	4
-_DAT_759a4:
 	ds.b	4
-_DAT_759a8:
 	ds.b	4
-_DAT_759ac:
 	ds.b	4
-_DAT_759b0:
 	ds.b	4
-_DAT_759b4:
 	ds.b	4
-_DAT_759b8:
 	ds.b	4
-_DAT_759bc:
 	ds.b	4
-_DAT_759c0:
 	ds.b	4
-_DAT_759c4:
 	ds.b	8
-_DAT_759cc:
 	ds.b	32
-_DAT_759ec:
 	ds.b	4
-_DAT_759f0:
 	ds.b	4
-_DAT_759f4:
 	ds.b	4
-_DAT_759f8:
 	ds.b	4
-_DAT_759fc:
 	ds.b	4
-_DAT_75a00:
 	ds.b	4
-_DAT_75a04:
 	ds.b	4
-_DAT_75a08:
 	ds.b	4
-_DAT_75a0c:
 	ds.b	4
-_DAT_75a10:
 	ds.b	4
-_DAT_75a14:
 	ds.b	4
-_DAT_75a18:
 	ds.b	4
-_DAT_75a1c:
 	ds.b	4
-_DAT_75a20:
 	ds.b	4
-_DAT_75a24:
 	ds.b	4
-_DAT_75a28:
 	ds.b	4
-_DAT_75a2c:
 	ds.b	4
-_DAT_75a30:
 	ds.b	4
-_DAT_75a34:
 	ds.b	4
-_DAT_75a38:
 	ds.b	4
-_DAT_75a3c:
 	ds.b	4
-_DAT_75a40:
 	ds.b	4
-_DAT_75a44:
 	ds.b	4
-_DAT_75a48:
 	ds.b	4
-_DAT_75a4c:
 	ds.b	4
-_DAT_75a50:
 	ds.b	4
-_DAT_75a54:
 	ds.b	4
-_DAT_75a58:
 	ds.b	4
-_DAT_75a5c:
 	ds.b	8
-_DAT_75a64:
 	ds.b	8
-_DAT_75a6c:
 	ds.b	8
-_DAT_75a74:
 	ds.b	4
-_DAT_75a78:
 	ds.b	4
-_DAT_75a7c:
 	ds.b	4
-_DAT_75a80:
 	ds.b	4
-_DAT_75a84:
 	ds.b	4
-_DAT_75a88:
 	ds.b	4
-_DAT_75a8c:
 	ds.b	4
-_DAT_75a90:
 	ds.b	4
-_DAT_75a94:
 	ds.b	4
-_DAT_75a98:
 	ds.b	4
-_DAT_75a9c:
 	ds.b	4
-_DAT_75aa0:
 	ds.b	4
-_DAT_75aa4:
 	ds.b	4
-_DAT_75aa8:
 	ds.b	4
-_DAT_75aac:
 	ds.b	4
-_DAT_75ab0:
 	ds.b	4
-_DAT_75ab4:
 	ds.b	4
-_DAT_75ab8:
 	ds.b	4
-_DAT_75abc:
 	ds.b	4
-_DAT_75ac0:
 	ds.b	4
-_DAT_75ac4:
 	ds.b	4
-_DAT_75ac8:
 	ds.b	4
-_DAT_75acc:
 	ds.b	4
-_DAT_75ad0:
 	ds.b	4
-_DAT_75ad4:
 	ds.b	4
-_DAT_75ad8:
 	ds.b	4
-_DAT_75adc:
 	ds.b	4
-_DAT_75ae0:
 	ds.b	4
 
 	end

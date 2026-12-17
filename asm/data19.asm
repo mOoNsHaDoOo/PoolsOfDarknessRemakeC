@@ -19,9 +19,7 @@ _LoadedMonsterCount:
 	ds.b	1
 _EffectPool:
 	ds.b	2
-_DAT_775a4:
 	ds.b	2
-_DAT_775a6:
 	ds.b	346
 _EffectHandlers:
 	ds.b	2
@@ -29,229 +27,118 @@ _IncomingEffect:
 	ds.b	1
 _EffectHandlersDisabled:
 	ds.b	1
-_DAT_77704:
 	ds.b	4
-_DAT_77708:
 	ds.b	4
-_DAT_7770c:
 	ds.b	4
-_DAT_77710:
 	ds.b	4
-_DAT_77714:
 	ds.b	4
-_DAT_77718:
 	ds.b	4
-_DAT_7771c:
 	ds.b	4
-_DAT_77720:
 	ds.b	4
-_DAT_77724:
 	ds.b	4
-_DAT_77728:
 	ds.b	4
-_DAT_7772c:
 	ds.b	4
-_DAT_77730:
 	ds.b	4
-_DAT_77734:
 	ds.b	4
-_DAT_77738:
 	ds.b	4
-_DAT_7773c:
 	ds.b	4
-_DAT_77740:
 	ds.b	4
-_DAT_77744:
 	ds.b	4
-_DAT_77748:
 	ds.b	4
-_DAT_7774c:
 	ds.b	4
-_DAT_77750:
 	ds.b	4
-_DAT_77754:
 	ds.b	4
-_DAT_77758:
 	ds.b	4
-_DAT_7775c:
 	ds.b	4
-_DAT_77760:
 	ds.b	4
-_DAT_77764:
 	ds.b	4
-_DAT_77768:
 	ds.b	4
-_DAT_7776c:
 	ds.b	4
-_DAT_77770:
 	ds.b	4
-_DAT_77774:
 	ds.b	4
-_DAT_77778:
 	ds.b	4
-_DAT_7777c:
 	ds.b	4
-_DAT_77780:
 	ds.b	4
-_DAT_77784:
 	ds.b	4
-_DAT_77788:
 	ds.b	4
-_DAT_7778c:
 	ds.b	4
-_DAT_77790:
 	ds.b	4
-_DAT_77794:
 	ds.b	4
-_DAT_77798:
 	ds.b	4
-_DAT_7779c:
 	ds.b	4
-_DAT_777a0:
 	ds.b	4
-_DAT_777a4:
 	ds.b	4
-_DAT_777a8:
 	ds.b	4
-_DAT_777ac:
 	ds.b	4
-_DAT_777b0:
 	ds.b	4
-_DAT_777b4:
 	ds.b	4
-_DAT_777b8:
 	ds.b	4
-_DAT_777bc:
 	ds.b	4
-_DAT_777c0:
 	ds.b	4
-_DAT_777c4:
 	ds.b	4
-_DAT_777c8:
 	ds.b	4
-_DAT_777cc:
 	ds.b	4
-_DAT_777d0:
 	ds.b	4
-_DAT_777d4:
 	ds.b	4
-_DAT_777d8:
 	ds.b	4
-_DAT_777dc:
 	ds.b	4
-_DAT_777e0:
 	ds.b	4
-_DAT_777e4:
 	ds.b	4
-_DAT_777e8:
 	ds.b	4
-_DAT_777ec:
 	ds.b	4
-_DAT_777f0:
 	ds.b	4
-_DAT_777f4:
 	ds.b	4
-_DAT_777f8:
 	ds.b	4
-_DAT_777fc:
 	ds.b	4
-_DAT_77800:
 	ds.b	4
-_DAT_77804:
 	ds.b	4
-_DAT_77808:
 	ds.b	4
-_DAT_7780c:
 	ds.b	4
-_DAT_77810:
 	ds.b	4
-_DAT_77814:
 	ds.b	4
-_DAT_77818:
 	ds.b	4
-_DAT_7781c:
 	ds.b	4
-_DAT_77820:
 	ds.b	4
-_DAT_77824:
 	ds.b	4
-_DAT_77828:
 	ds.b	4
-_DAT_7782c:
 	ds.b	4
-_DAT_77830:
 	ds.b	4
-_DAT_77834:
 	ds.b	4
-_DAT_77838:
 	ds.b	4
-_DAT_7783c:
 	ds.b	4
-_DAT_77840:
 	ds.b	4
-_DAT_77844:
 	ds.b	4
-_DAT_77848:
 	ds.b	4
-_DAT_7784c:
 	ds.b	4
-_DAT_77850:
 	ds.b	4
-_DAT_77854:
 	ds.b	4
-_DAT_77858:
 	ds.b	4
-_DAT_7785c:
 	ds.b	4
-_DAT_77860:
 	ds.b	4
-_DAT_77864:
 	ds.b	4
-_DAT_77868:
 	ds.b	4
-_DAT_7786c:
 	ds.b	4
-_DAT_77870:
 	ds.b	4
-_DAT_77874:
 	ds.b	4
-_DAT_77878:
 	ds.b	4
-_DAT_7787c:
 	ds.b	4
-_DAT_77880:
 	ds.b	4
-_DAT_77884:
 	ds.b	4
-_DAT_77888:
 	ds.b	4
-_DAT_7788c:
 	ds.b	4
-_DAT_77890:
 	ds.b	4
 _AttackHandler:
 	ds.b	4
-_DAT_77898:
 	ds.b	4
-_DAT_7789c:
 	ds.b	4
-_DAT_778a0:
 	ds.b	4
-_DAT_778a4:
 	ds.b	4
-_DAT_778a8:
 	ds.b	4
-_DAT_778ac:
 	ds.b	4
-_DAT_778b0:
 	ds.b	4
-_DAT_778b4:
 	ds.b	4
-_DAT_778b8:
 	ds.b	4
-_DAT_778bc:
 	ds.b	4
-_DAT_778c0:
 	ds.b	4
 
 	end

@@ -4,83 +4,83 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_47276
-	xdef	_LAB_47298
-	xdef	_LAB_472bc
-	xdef	_LAB_472c3
-	xdef	_LAB_472ca
-	xdef	_LAB_472d2
-	xdef	_LAB_472da
-	xdef	_LAB_472e1
-	xdef	_LAB_472ec
-	xdef	_LAB_472f2
-	xdef	_LAB_472f7
-	xdef	_LAB_47306
-	xdef	_LAB_47320
-	xdef	_LAB_4732e
-	xdef	_LAB_47340
-	xdef	_LAB_4734d
-	xdef	_LAB_47360
-	xdef	_LAB_4736e
-	xdef	_LAB_47387
-	xdef	_LAB_47398
-	xdef	_LAB_473a6
-	xdef	_LAB_473aa
-	xdef	_LAB_473b3
-	xdef	_LAB_473b9
-	xdef	_LAB_473bf
-	xdef	_LAB_473c8
-	xdef	_LAB_473ce
-	xdef	_LAB_473d6
-	xdef	_LAB_473e2
-	xdef	_LAB_473f1
-	xdef	_LAB_473fd
-	xdef	_LAB_4740a
-	xdef	_LAB_47417
-	xdef	_LAB_47424
-	xdef	_LAB_47431
-	xdef	_LAB_47441
-	xdef	_LAB_4744e
-	xdef	_LAB_47453
-	xdef	_LAB_4745a
-	xdef	_LAB_47463
-	xdef	_LAB_47468
-	xdef	_LAB_47470
-	xdef	_LAB_47475
-	xdef	_LAB_4747e
-	xdef	_LAB_47487
-	xdef	_LAB_4748f
-	xdef	_LAB_4749b
-	xdef	_LAB_474a1
-	xdef	_LAB_474a6
-	xdef	_LAB_474b0
-	xdef	_LAB_474b6
-	xdef	_LAB_474be
-	xdef	_LAB_474c8
-	xdef	_LAB_474de
-	xdef	_LAB_474e8
-	xdef	_LAB_47502
-	xdef	_LAB_4750c
-	xdef	_LAB_47512
-	xdef	_LAB_4751e
-	xdef	_LAB_4752c
-	xdef	_LAB_47536
-	xdef	_LAB_47546
-	xdef	_LAB_47550
-	xdef	_LAB_47558
-	xdef	_LAB_47564
-	xdef	_LAB_47584
-	xdef	_LAB_4759a
-	xdef	_LAB_475b2
-	xdef	_LAB_475c8
-	xdef	_LAB_475d2
+	xdef	_TextPressToContinueStr
+	xdef	_ContinueChoiceTextStr
+	xdef	_ClassNamesStr
+	xdef	_ClassNamesStr1
+	xdef	_ClassNamesStr2
+	xdef	_ClassNamesStr3
+	xdef	_ClassNamesStr4
+	xdef	_ClassNamesStr5
+	xdef	_ClassNamesStr6
+	xdef	_ClassNamesStr7
+	xdef	_ClassNamesStr8
+	xdef	_ClassNamesStr9
+	xdef	_ClassNamesStr10
+	xdef	_ClassNamesStr11
+	xdef	_ClassNamesStr12
+	xdef	_ClassNamesStr13
+	xdef	_ClassNamesStr14
+	xdef	_ClassNamesStr15
+	xdef	_ClassNamesStr16
+	xdef	_ClassNamesStr17
+	xdef	_RaceNamesStr
+	xdef	_RaceNamesStr1
+	xdef	_RaceNamesStr2
+	xdef	_RaceNamesStr3
+	xdef	_RaceNamesStr4
+	xdef	_RaceNamesStr5
+	xdef	_RaceNamesStr6
+	xdef	_AlignmentNamesStr
+	xdef	_AlignmentNamesStr1
+	xdef	_AlignmentNamesStr2
+	xdef	_AlignmentNamesStr3
+	xdef	_AlignmentNamesStr4
+	xdef	_AlignmentNamesStr5
+	xdef	_AlignmentNamesStr6
+	xdef	_AlignmentNamesStr7
+	xdef	_AlignmentNamesStr8
+	xdef	_SexNamesStr
+	xdef	_SexNamesStr1
+	xdef	_CoinNamesStr
+	xdef	_CoinNamesStr1
+	xdef	_CoinNamesStr2
+	xdef	_StatusNamesStr
+	xdef	_StatusNamesStr1
+	xdef	_StatusNamesStr2
+	xdef	_StatusNamesStr3
+	xdef	_StatusNamesStr4
+	xdef	_StatusNamesStr5
+	xdef	_StatusNamesStr6
+	xdef	_StatusNamesStr7
+	xdef	_StatusNamesStr8
+	xdef	_TextGainsStr
+	xdef	_TextLoseItStr
+	xdef	_MsgCantPtrStr
+	xdef	_MsgThatItemPtrStr
+	xdef	_MsgCombatOnlyPtrStr
+	xdef	_MsgUseItPtrStr
+	xdef	_MsgCastsPtrStr
+	xdef	_FireShieldQuitTextStr
+	xdef	_MsgSpellAbortedPtrStr
+	xdef	_TextHowManyStr
+	xdef	_TextWillYouTakeStr
+	xdef	_TextHowMuchStr
+	xdef	_TextGemsLabelStr
+	xdef	_TextJewelryLabelStr
+	xdef	_TextFineCollectionStr
+	xdef	_TextGemValuedStr
+	xdef	_TextJewelValuedStr
+	xdef	_TextSelectCoinStr
+	xdef	_TextTradeToStr
+	xdef	_TextWillYouTradeStr
 	xdef	_LAB_475e4
 	xdef	_LAB_475f4
-	xdef	_LAB_4761a
-	xdef	_LAB_47620
-	xdef	_LAB_4762c
-	xdef	_LAB_47632
-	xdef	_LAB_47648
+	xdef	_TextItemsStr
+	xdef	_TextReadyItemStr
+	xdef	_TextYourStr
+	xdef	_TextGoneForeverStr
+	xdef	_TextMustBeReadiedStr
 	xdef	_LAB_47658
 	xdef	_LAB_47668
 	xdef	_LAB_47684
@@ -91,8 +91,8 @@
 	xdef	_LAB_47716
 	xdef	_LAB_47732
 	xdef	_LAB_47742
-	xdef	_LAB_47756
-	xdef	_LAB_47762
+	xdef	_TextQuitGameStr
+	xdef	_AskQuitNotSavedStr
 	xdef	_LAB_47780
 	xdef	_LAB_4778a
 	xdef	_LAB_47796
@@ -107,10 +107,10 @@
 	xdef	_LAB_47812
 	xdef	_LAB_47828
 	xdef	_LAB_4783c
-	xdef	_LAB_47858
-	xdef	_LAB_4786c
-	xdef	_LAB_4787e
-	xdef	_LAB_47890
+	xdef	_MsgCannotBeModifiedStr
+	xdef	_AskSourceTextStr
+	xdef	_AddTitleTextStr
+	xdef	_DeleteTitleTextStr
 	xdef	_LAB_478a6
 	xdef	_LAB_478b8
 	xdef	_LAB_478c8
@@ -138,10 +138,10 @@
 	xdef	_LAB_47a58
 	xdef	_LAB_47a64
 	xdef	_LAB_47a68
-	xdef	_LAB_47a7a
-	xdef	_LAB_47a8c
-	xdef	_LAB_47ab0
-	xdef	_LAB_47ac8
+	xdef	_MsgHasBeenSelectedStr
+	xdef	_GameSpeedLabelStr
+	xdef	_TextCampTitleStr
+	xdef	_MsgNotHereStr
 	xref	_DrawMapIcon
 	xref	_FreeMapIconSets
 
@@ -150,155 +150,155 @@
 ; _DrawMapIcon [$47150-$4724e] is implemented in C (src/)
 
 ; _FreeMapIconSets [$4724e-$47276] is implemented in C (src/)
-_LAB_47276:
+_TextPressToContinueStr:
 	dc.b	'Press button or enter to continue',0
-_LAB_47298:
+_ContinueChoiceTextStr:
 	dc.b	'~Press button or enter to continue',0
 	dc.b	$00
-_LAB_472bc:
+_ClassNamesStr:
 	dc.b	'Cleric',0
-_LAB_472c3:
+_ClassNamesStr1:
 	dc.b	'Knight',0
-_LAB_472ca:
+_ClassNamesStr2:
 	dc.b	'Fighter',0
-_LAB_472d2:
+_ClassNamesStr3:
 	dc.b	'Paladin',0
-_LAB_472da:
+_ClassNamesStr4:
 	dc.b	'Ranger',0
-_LAB_472e1:
+_ClassNamesStr5:
 	dc.b	'Magic-User',0
-_LAB_472ec:
+_ClassNamesStr6:
 	dc.b	'Thief',0
-_LAB_472f2:
+_ClassNamesStr7:
 	dc.b	'Monk',0
-_LAB_472f7:
+_ClassNamesStr8:
 	dc.b	'Cleric/Fighter',0
-_LAB_47306:
+_ClassNamesStr9:
 	dc.b	'Cleric/Fighter/Magic-User',0
-_LAB_47320:
+_ClassNamesStr10:
 	dc.b	'Cleric/Ranger',0
-_LAB_4732e:
+_ClassNamesStr11:
 	dc.b	'Cleric/Magic-User',0
-_LAB_47340:
+_ClassNamesStr12:
 	dc.b	'Cleric/Thief',0
-_LAB_4734d:
+_ClassNamesStr13:
 	dc.b	'Fighter/Magic-User',0
-_LAB_47360:
+_ClassNamesStr14:
 	dc.b	'Fighter/Thief',0
-_LAB_4736e:
+_ClassNamesStr15:
 	dc.b	'Fighter/Magic-User/Thief',0
-_LAB_47387:
+_ClassNamesStr16:
 	dc.b	'Magic-User/Thief',0
-_LAB_47398:
+_ClassNamesStr17:
 	dc.b	'Illegal type',0
 	dc.b	$00
-_LAB_473a6:
+_RaceNamesStr:
 	dc.b	$45,$6c,$66,$00
-_LAB_473aa:
+_RaceNamesStr1:
 	dc.b	'Half-Elf',0
-_LAB_473b3:
+_RaceNamesStr2:
 	dc.b	'Dwarf',0
-_LAB_473b9:
+_RaceNamesStr3:
 	dc.b	'Gnome',0
-_LAB_473bf:
+_RaceNamesStr4:
 	dc.b	'Halfling',0
-_LAB_473c8:
+_RaceNamesStr5:
 	dc.b	'Human',0
-_LAB_473ce:
+_RaceNamesStr6:
 	dc.b	'Monster',0
-_LAB_473d6:
+_AlignmentNamesStr:
 	dc.b	'Lawful Good',0
-_LAB_473e2:
+_AlignmentNamesStr1:
 	dc.b	'Lawful Neutral',0
-_LAB_473f1:
+_AlignmentNamesStr2:
 	dc.b	'Lawful Evil',0
-_LAB_473fd:
+_AlignmentNamesStr3:
 	dc.b	'Neutral Good',0
-_LAB_4740a:
+_AlignmentNamesStr4:
 	dc.b	'True Neutral',0
-_LAB_47417:
+_AlignmentNamesStr5:
 	dc.b	'Neutral Evil',0
-_LAB_47424:
+_AlignmentNamesStr6:
 	dc.b	'Chaotic Good',0
-_LAB_47431:
+_AlignmentNamesStr7:
 	dc.b	'Chaotic Neutral',0
-_LAB_47441:
+_AlignmentNamesStr8:
 	dc.b	'Chaotic Evil',0
-_LAB_4744e:
+_SexNamesStr:
 	dc.b	'Male',0
-_LAB_47453:
+_SexNamesStr1:
 	dc.b	'Female',0
-_LAB_4745a:
+_CoinNamesStr:
 	dc.b	'Platinum',0
-_LAB_47463:
+_CoinNamesStr1:
 	dc.b	'Gems',0
-_LAB_47468:
+_CoinNamesStr2:
 	dc.b	'Jewelry',0
-_LAB_47470:
+_StatusNamesStr:
 	dc.b	'Okay',0
-_LAB_47475:
+_StatusNamesStr1:
 	dc.b	'Animated',0
-_LAB_4747e:
+_StatusNamesStr2:
 	dc.b	'tempgone',0
-_LAB_47487:
+_StatusNamesStr3:
 	dc.b	'Running',0
-_LAB_4748f:
+_StatusNamesStr4:
 	dc.b	'Unconscious',0
-_LAB_4749b:
+_StatusNamesStr5:
 	dc.b	'Dying',0
-_LAB_474a1:
+_StatusNamesStr6:
 	dc.b	'Dead',0
-_LAB_474a6:
+_StatusNamesStr7:
 	dc.b	'Petrified',0
-_LAB_474b0:
+_StatusNamesStr8:
 	dc.b	'Gone',0
 	dc.b	$00
-_LAB_474b6:
+_TextGainsStr:
 	dc.b	'gains ',0
 	dc.b	$00
-_LAB_474be:
+_TextLoseItStr:
 	dc.b	'Lose it? ',0
-_LAB_474c8:
+_MsgCantPtrStr:
 	dc.b	$43,$61,$6e,$27
 	dc.b	't be cast here...',0
-_LAB_474de:
+_MsgThatItemPtrStr:
 	dc.b	'That item',0
-_LAB_474e8:
+_MsgCombatOnlyPtrStr:
 	dc.b	'Is a combat-only item...',0
 	dc.b	$00
-_LAB_47502:
+_MsgUseItPtrStr:
 	dc.b	'Use it? ',0
 	dc.b	$00
-_LAB_4750c:
+_MsgCastsPtrStr:
 	dc.b	'casts',0
-_LAB_47512:
+_FireShieldQuitTextStr:
 	dc.b	'Abort Spell',0
-_LAB_4751e:
+_MsgSpellAbortedPtrStr:
 	dc.b	'Spell Aborted',0
-_LAB_4752c:
+_TextHowManyStr:
 	dc.b	'How many ',0
-_LAB_47536:
+_TextWillYouTakeStr:
 	dc.b	'will you take? ',0
-_LAB_47546:
+_TextHowMuchStr:
 	dc.b	'How much ',0
-_LAB_47550:
+_TextGemsLabelStr:
 	dc.b	'gems : ',0
-_LAB_47558:
+_TextJewelryLabelStr:
 	dc.b	'jewelry : ',0
 	dc.b	$00
-_LAB_47564:
+_TextFineCollectionStr:
 	dc.b	'You have a fine collection of:',0
 	dc.b	$00
-_LAB_47584:
+_TextGemValuedStr:
 	dc.b	'The gem is valued at ',0
-_LAB_4759a:
+_TextJewelValuedStr:
 	dc.b	'The jewel is valued at ',0
-_LAB_475b2:
+_TextSelectCoinStr:
 	dc.b	'select type of coin ',0
 	dc.b	$00
-_LAB_475c8:
+_TextTradeToStr:
 	dc.b	'trade to?',0
-_LAB_475d2:
+_TextWillYouTradeStr:
 	dc.b	'will you trade? ',0
 	dc.b	$00
 _LAB_475e4:
@@ -306,17 +306,17 @@ _LAB_475e4:
 	dc.b	$00
 _LAB_475f4:
 	dc.b	' was going to scribe from that scroll',0
-_LAB_4761a:
+_TextItemsStr:
 	dc.b	'Items',0
-_LAB_47620:
+_TextReadyItemStr:
 	dc.b	'Ready Item',0
 	dc.b	$00
-_LAB_4762c:
+_TextYourStr:
 	dc.b	'Your ',0
-_LAB_47632:
+_TextGoneForeverStr:
 	dc.b	'will be gone forever',0
 	dc.b	$00
-_LAB_47648:
+_TextMustBeReadiedStr:
 	dc.b	'Must be readied',0
 _LAB_47658:
 	dc.b	$49,$27
@@ -347,9 +347,9 @@ _LAB_47732:
 _LAB_47742:
 	dc.b	'will you deposit? ',0
 	dc.b	$00
-_LAB_47756:
+_TextQuitGameStr:
 	dc.b	'Quit Game? ',0
-_LAB_47762:
+_AskQuitNotSavedStr:
 	dc.b	'Game not saved. Quit anyway? ',0
 _LAB_47780:
 	dc.b	'Pick Race',0
@@ -388,16 +388,16 @@ _LAB_47828:
 _LAB_4783c:
 	dc.b	' breathe a sigh of relief.',0
 	dc.b	$00
-_LAB_47858:
+_MsgCannotBeModifiedStr:
 	dc.b	' can'
 	dc.b	$27
 	dc.b	't be modified.',0
-_LAB_4786c:
+_AskSourceTextStr:
 	dc.b	'add from where? ',0
 	dc.b	$00
-_LAB_4787e:
+_AddTitleTextStr:
 	dc.b	'add a character: ',0
-_LAB_47890:
+_DeleteTitleTextStr:
 	dc.b	'delete a character: ',0
 	dc.b	$00
 _LAB_478a6:
@@ -471,13 +471,13 @@ _LAB_47a64:
 _LAB_47a68:
 	dc.b	'new file name : ',0
 	dc.b	$00
-_LAB_47a7a:
+_MsgHasBeenSelectedStr:
 	dc.b	'has been selected',0
-_LAB_47a8c:
+_GameSpeedLabelStr:
 	dc.b	'Game Speed (0=fastest 9=slowest) = ',0
-_LAB_47ab0:
+_TextCampTitleStr:
 	dc.b	'the party makes camp...',0
-_LAB_47ac8:
+_MsgNotHereStr:
 	dc.b	'not here',0
 	dc.b	$00
 

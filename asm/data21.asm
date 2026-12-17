@@ -68,8 +68,8 @@
 	xdef	_StartupStackPtr
 	xdef	_SysBase
 	xdef	_UfbTable
-	xdef	_DAT_77f9c
-	xdef	_DAT_77fa0
+	xdef	_StackBottom
+	xdef	_StartedFromCli
 	xdef	_WBenchMsg
 	xdef	_StartupArgv
 	xdef	_StartupArgc
@@ -78,13 +78,13 @@
 	xdef	_IconBase
 	xdef	_ExitHandlerList
 	xdef	_ExitCleanupHook
-	xdef	_DAT_77fbe
-	xdef	_DAT_77fc2
-	xdef	_DAT_77fc6
-	xdef	_DAT_77fca
-	xdef	_DAT_77fce
-	xdef	_DAT_77fd2
-	xdef	_DAT_77fd6
+	xdef	_RuntimeExitFunc
+	xdef	_RuntimeRestoreAddr
+	xdef	_RuntimeRestoreValue
+	xdef	_RuntimeLibBase1
+	xdef	_RuntimeLibBase2
+	xdef	_RuntimeLibBase3
+	xdef	_RuntimeLibBase4
 	xdef	_RuntimeErrno
 
 	section	__MERGED,bss
@@ -188,27 +188,17 @@ _LibConverters:
 	ds.b	16
 _GameScreen:
 	ds.b	4
-_DAT_77f0a:
 	ds.b	4
 _ScreenPlanes:
 	ds.b	4
-_DAT_77f12:
 	ds.b	4
-_DAT_77f16:
 	ds.b	4
-_DAT_77f1a:
 	ds.b	4
-_DAT_77f1e:
 	ds.b	4
-_DAT_77f22:
 	ds.b	4
-_DAT_77f26:
 	ds.b	4
-_DAT_77f2a:
 	ds.b	4
-_DAT_77f2e:
 	ds.b	4
-_DAT_77f32:
 	ds.b	4
 _ScreenWindow0:
 	ds.b	4
@@ -244,7 +234,6 @@ _BlitAMod:
 	ds.b	2
 _BlitDMod:
 	ds.b	4
-_DAT_77f7c:
 	ds.b	2
 _BlitAData:
 	ds.b	2
@@ -264,9 +253,9 @@ _SysBase:
 	ds.b	4
 _UfbTable:
 	ds.b	4
-_DAT_77f9c:
+_StackBottom:
 	ds.b	4
-_DAT_77fa0:
+_StartedFromCli:
 	ds.b	2
 _WBenchMsg:
 	ds.b	4
@@ -284,19 +273,19 @@ _ExitHandlerList:
 	ds.b	4
 _ExitCleanupHook:
 	ds.b	4
-_DAT_77fbe:
+_RuntimeExitFunc:
 	ds.b	4
-_DAT_77fc2:
+_RuntimeRestoreAddr:
 	ds.b	4
-_DAT_77fc6:
+_RuntimeRestoreValue:
 	ds.b	4
-_DAT_77fca:
+_RuntimeLibBase1:
 	ds.b	4
-_DAT_77fce:
+_RuntimeLibBase2:
 	ds.b	4
-_DAT_77fd2:
+_RuntimeLibBase3:
 	ds.b	4
-_DAT_77fd6:
+_RuntimeLibBase4:
 	ds.b	4
 _RuntimeErrno:
 	ds.b	2

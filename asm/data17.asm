@@ -104,25 +104,15 @@
 	xdef	_BlowsHit
 
 	section	__MERGED,bss
-_DAT_75ae4:
 	ds.b	4
-_DAT_75ae8:
 	ds.b	4
-_DAT_75aec:
 	ds.b	4
-_DAT_75af0:
 	ds.b	4
-_DAT_75af4:
 	ds.b	4
-_DAT_75af8:
 	ds.b	4
-_DAT_75afc:
 	ds.b	4
-_DAT_75b00:
 	ds.b	4
-_DAT_75b04:
 	ds.b	4
-_DAT_75b08:
 	ds.b	8
 _EffectAddSuppressed:
 	ds.b	1
@@ -156,9 +146,7 @@ _CloudList:
 	ds.b	4
 _CloudPool:
 	ds.b	2
-_DAT_75b94:
 	ds.b	2
-_DAT_75b96:
 	ds.b	348
 _SideCounts:
 	ds.b	1
@@ -170,7 +158,6 @@ _ChooseSpellTargetsHook:
 	ds.b	4
 _TurnOrder:
 	ds.b	4
-_DAT_75d00:
 	ds.b	288
 _TurnOrderIndex:
 	ds.b	1
@@ -224,9 +211,7 @@ _CurrentWallSlot:
 	ds.b	2
 _CombatTurnPool:
 	ds.b	2
-_DAT_75f32:
 	ds.b	2
-_DAT_75f34:
 	ds.b	348
 _PlacingSide:
 	ds.b	2
@@ -234,23 +219,18 @@ _DeployMasks:
 	ds.b	522
 _CombatantPos:
 	ds.b	6
-_DAT_762a2:
 	ds.b	360
 _DeployGroupX:
 	ds.b	1
-_DAT_7640b:
 	ds.b	1
 _DeployGroupY:
 	ds.b	1
-_DAT_7640d:
 	ds.b	1
 _DeployGroupDir:
 	ds.b	1
-_DAT_7640f:
 	ds.b	1
 _DeployFirstRing:
 	ds.b	1
-_DAT_76411:
 	ds.b	1
 _SavedPartyFacing:
 	ds.b	1
@@ -276,7 +256,6 @@ _CombatantCount:
 	ds.b	1
 _BodyCount:
 	ds.b	2
-_DAT_76900:
 	ds.b	80
 _ViewRedrawFlag:
 	ds.b	1
@@ -306,7 +285,6 @@ _MonsterTurnScratch:
 	ds.b	2
 _ItemTypes:
 	ds.b	3
-_DAT_7696b:
 	ds.b	1
 _NearCombatants:
 	ds.b	60
@@ -334,7 +312,6 @@ _DamageAmount:
 	ds.b	2
 _DamageType:
 	ds.b	1
-_DAT_76ad3:
 	ds.b	1
 _TextRow:
 	ds.b	1

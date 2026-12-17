@@ -4,316 +4,316 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4848e
-	xdef	_LAB_48493
-	xdef	_LAB_48499
-	xdef	_LAB_484a1
-	xdef	_LAB_484a9
-	xdef	_LAB_484ae
-	xdef	_LAB_484b5
-	xdef	_LAB_484bc
-	xdef	_LAB_484c2
-	xdef	_LAB_484c7
-	xdef	_LAB_484cf
-	xdef	_LAB_484dd
-	xdef	_LAB_484ea
-	xdef	_LAB_484ef
-	xdef	_LAB_484f4
-	xdef	_LAB_48500
-	xdef	_LAB_4850a
-	xdef	_LAB_48512
-	xdef	_LAB_4851a
-	xdef	_LAB_48523
-	xdef	_LAB_48531
-	xdef	_LAB_48541
-	xdef	_LAB_48547
-	xdef	_LAB_48551
-	xdef	_LAB_48557
-	xdef	_LAB_4855f
-	xdef	_LAB_48569
-	xdef	_LAB_48571
-	xdef	_LAB_48578
-	xdef	_LAB_4857f
-	xdef	_LAB_48587
-	xdef	_LAB_48591
-	xdef	_LAB_4859c
-	xdef	_LAB_485a3
-	xdef	_LAB_485b2
-	xdef	_LAB_485b9
-	xdef	_LAB_485c2
-	xdef	_LAB_485c9
-	xdef	_LAB_485d3
-	xdef	_LAB_485da
-	xdef	_LAB_485ea
-	xdef	_LAB_485f2
-	xdef	_LAB_485fc
-	xdef	_LAB_48606
-	xdef	_LAB_48609
-	xdef	_LAB_48617
-	xdef	_LAB_4861d
-	xdef	_LAB_48624
-	xdef	_LAB_4862a
-	xdef	_LAB_48632
-	xdef	_LAB_4863b
-	xdef	_LAB_48640
-	xdef	_LAB_4864f
-	xdef	_LAB_48658
-	xdef	_LAB_48660
-	xdef	_LAB_48669
-	xdef	_LAB_48672
-	xdef	_LAB_4867f
-	xdef	_LAB_4868c
-	xdef	_LAB_4869f
-	xdef	_LAB_486a5
-	xdef	_LAB_486aa
-	xdef	_LAB_486af
-	xdef	_LAB_486b4
-	xdef	_LAB_486b9
-	xdef	_LAB_486bc
-	xdef	_LAB_486bf
-	xdef	_LAB_486c2
-	xdef	_LAB_486c5
-	xdef	_LAB_486c8
-	xdef	_LAB_486cb
-	xdef	_LAB_486ce
-	xdef	_LAB_486d1
-	xdef	_LAB_486e5
-	xdef	_LAB_486f5
-	xdef	_LAB_486ff
-	xdef	_LAB_48703
-	xdef	_LAB_4870b
-	xdef	_LAB_48714
-	xdef	_LAB_4871e
-	xdef	_LAB_48725
-	xdef	_LAB_48731
-	xdef	_LAB_4873a
-	xdef	_LAB_48745
-	xdef	_LAB_48753
-	xdef	_LAB_4875e
-	xdef	_LAB_48767
-	xdef	_LAB_48775
-	xdef	_LAB_48781
-	xdef	_LAB_4878b
-	xdef	_LAB_48794
-	xdef	_LAB_487a0
-	xdef	_LAB_487b8
-	xdef	_LAB_487ec
-	xdef	_LAB_48826
-	xdef	_LAB_4882a
-	xdef	_LAB_4882e
-	xdef	_LAB_4883c
-	xdef	_LAB_4887a
-	xdef	_LAB_488ac
-	xdef	_LAB_488f2
+	xdef	_ItemNameWordsStr47
+	xdef	_ItemNameWordsStr48
+	xdef	_ItemNameWordsStr49
+	xdef	_ItemNameWordsStr50
+	xdef	_ItemNameWordsStr51
+	xdef	_ItemNameWordsStr52
+	xdef	_ItemNameWordsStr53
+	xdef	_ItemNameWordsStr54
+	xdef	_ItemNameWordsStr55
+	xdef	_ItemNameWordsStr56
+	xdef	_ItemNameWordsStr57
+	xdef	_ItemNameWordsStr58
+	xdef	_ItemNameWordsStr59
+	xdef	_ItemNameWordsStr60
+	xdef	_ItemNameWordsStr61
+	xdef	_ItemNameWordsStr62
+	xdef	_ItemNameWordsStr63
+	xdef	_ItemNameWordsStr64
+	xdef	_ItemNameWordsStr65
+	xdef	_ItemNameWordsStr66
+	xdef	_ItemNameWordsStr67
+	xdef	_ItemNameWordsStr68
+	xdef	_ItemNameWordsStr69
+	xdef	_ItemNameWordsStr70
+	xdef	_ItemNameWordsStr71
+	xdef	_ItemNameWordsStr72
+	xdef	_ItemNameWordsStr73
+	xdef	_ItemNameWordsStr74
+	xdef	_ItemNameWordsStr75
+	xdef	_ItemNameWordsStr76
+	xdef	_ItemNameWordsStr77
+	xdef	_ItemNameWordsStr78
+	xdef	_ItemNameWordsStr79
+	xdef	_ItemNameWordsStr80
+	xdef	_ItemNameWordsStr81
+	xdef	_ItemNameWordsStr82
+	xdef	_ItemNameWordsStr83
+	xdef	_ItemNameWordsStr84
+	xdef	_ItemNameWordsStr85
+	xdef	_ItemNameWordsStr86
+	xdef	_ItemNameWordsStr87
+	xdef	_ItemNameWordsStr88
+	xdef	_ItemNameWordsStr89
+	xdef	_ItemNameWordsStr90
+	xdef	_ItemNameWordsStr91
+	xdef	_ItemNameWordsStr92
+	xdef	_ItemNameWordsStr93
+	xdef	_ItemNameWordsStr94
+	xdef	_ItemNameWordsStr95
+	xdef	_ItemNameWordsStr96
+	xdef	_ItemNameWordsStr97
+	xdef	_ItemNameWordsStr98
+	xdef	_ItemNameWordsStr99
+	xdef	_ItemNameWordsStr100
+	xdef	_ItemNameWordsStr101
+	xdef	_ItemNameWordsStr102
+	xdef	_ItemNameWordsStr103
+	xdef	_ItemNameWordsStr104
+	xdef	_ItemNameWordsStr105
+	xdef	_ItemNameWordsStr106
+	xdef	_ItemNameWordsStr107
+	xdef	_ItemNameWordsStr108
+	xdef	_ItemNameWordsStr109
+	xdef	_ItemNameWordsStr110
+	xdef	_ItemNameWordsStr111
+	xdef	_ItemNameWordsStr112
+	xdef	_ItemNameWordsStr113
+	xdef	_TextPlus4Str
+	xdef	_ItemNameWordsStr115
+	xdef	_ItemNameWordsStr116
+	xdef	_ItemNameWordsStr117
+	xdef	_ItemNameWordsStr118
+	xdef	_ItemNameWordsStr119
+	xdef	_ItemNameWordsStr120
+	xdef	_ItemNameWordsStr121
+	xdef	_DefaultCheatCodeStr
+	xdef	_ItemNameWordsStr123
+	xdef	_ItemNameWordsStr124
+	xdef	_ItemNameWordsStr125
+	xdef	_ItemNameWordsStr126
+	xdef	_ItemNameWordsStr127
+	xdef	_ItemNameWordsStr128
+	xdef	_ItemNameWordsStr129
+	xdef	_ItemNameWordsStr130
+	xdef	_ItemNameWordsStr131
+	xdef	_ItemNameWordsStr132
+	xdef	_ItemNameWordsStr133
+	xdef	_ItemNameWordsStr134
+	xdef	_ItemNameWordsStr135
+	xdef	_ItemNameWordsStr136
+	xdef	_ItemNameWordsStr137
+	xdef	_TextLookingVeryOldStr
+	xdef	_TextStrainOfBattleStr
+	xdef	_TextLastBreathStr
+	xdef	_TextHeStr
+	xdef	_TextSheStr
+	xdef	_TextDiesFromAgeStr
+	xdef	_TextNoWitnessStr
+	xdef	_TextWitnessWeepsStr
+	xdef	_TextMournersSearchStr
+	xdef	_TextMournersBodyStr
 
 	section	text,code
-_LAB_4848e:
+_ItemNameWordsStr47:
 	dc.b	'Mail',0
-_LAB_48493:
+_ItemNameWordsStr48:
 	dc.b	'Armor',0
-_LAB_48499:
+_ItemNameWordsStr49:
 	dc.b	'Of Prot',0
-_LAB_484a1:
+_ItemNameWordsStr50:
 	dc.b	'Bracers',0
-_LAB_484a9:
+_ItemNameWordsStr51:
 	dc.b	'Wand',0
-_LAB_484ae:
+_ItemNameWordsStr52:
 	dc.b	'Elixir',0
-_LAB_484b5:
+_ItemNameWordsStr53:
 	dc.b	'Potion',0
-_LAB_484bc:
+_ItemNameWordsStr54:
 	dc.b	'Youth',0
-_LAB_484c2:
+_ItemNameWordsStr55:
 	dc.b	'Ruby',0
-_LAB_484c7:
+_ItemNameWordsStr56:
 	dc.b	'Boulder',0
-_LAB_484cf:
+_ItemNameWordsStr57:
 	dc.b	'Dragon Breath',0
-_LAB_484dd:
+_ItemNameWordsStr58:
 	dc.b	'Displacement',0
-_LAB_484ea:
+_ItemNameWordsStr59:
 	dc.b	'Eyes',0
-_LAB_484ef:
+_ItemNameWordsStr60:
 	dc.b	'Drow',0
-_LAB_484f4:
+_ItemNameWordsStr61:
 	dc.b	'Elfin Chain',0
-_LAB_48500:
+_ItemNameWordsStr62:
 	dc.b	'Ice Storm',0
-_LAB_4850a:
+_ItemNameWordsStr63:
 	dc.b	'Saphire',0
-_LAB_48512:
+_ItemNameWordsStr64:
 	dc.b	'Emerald',0
-_LAB_4851a:
+_ItemNameWordsStr65:
 	dc.b	'Wizardry',0
-_LAB_48523:
+_ItemNameWordsStr66:
 	dc.b	'Hornet'
 	dc.b	$27
 	dc.b	's Nest',0
-_LAB_48531:
+_ItemNameWordsStr67:
 	dc.b	'Fire Resistance',0
-_LAB_48541:
+_ItemNameWordsStr68:
 	dc.b	'Stone',0
-_LAB_48547:
+_ItemNameWordsStr69:
 	dc.b	'Good Luck',0
-_LAB_48551:
+_ItemNameWordsStr70:
 	dc.b	'Flail',0
-_LAB_48557:
+_ItemNameWordsStr71:
 	dc.b	'Halberd',0
-_LAB_4855f:
+_ItemNameWordsStr72:
 	dc.b	'Gauntlets',0
-_LAB_48569:
+_ItemNameWordsStr73:
 	dc.b	'Periapt',0
-_LAB_48571:
+_ItemNameWordsStr74:
 	dc.b	'Health',0
-_LAB_48578:
+_ItemNameWordsStr75:
 	dc.b	'Cursed',0
-_LAB_4857f:
+_ItemNameWordsStr76:
 	dc.b	'Blessed',0
-_LAB_48587:
+_ItemNameWordsStr77:
 	dc.b	'Bundle of',0
-_LAB_48591:
+_ItemNameWordsStr78:
 	dc.b	'Ogre Power',0
-_LAB_4859c:
+_ItemNameWordsStr79:
 	dc.b	'Girdle',0
-_LAB_485a3:
+_ItemNameWordsStr80:
 	dc.b	'Giant Strength',0
-_LAB_485b2:
+_ItemNameWordsStr81:
 	dc.b	'Mirror',0
-_LAB_485b9:
+_ItemNameWordsStr82:
 	dc.b	'Necklace',0
-_LAB_485c2:
+_ItemNameWordsStr83:
 	dc.b	'Dragon',0
-_LAB_485c9:
+_ItemNameWordsStr84:
 	dc.b	'vs Giants',0
-_LAB_485d3:
+_ItemNameWordsStr85:
 	dc.b	'vorpal',0
-_LAB_485da:
+_ItemNameWordsStr86:
 	dc.b	'cold resistance',0
-_LAB_485ea:
+_ItemNameWordsStr87:
 	dc.b	'Diamond',0
-_LAB_485f2:
+_ItemNameWordsStr88:
 	dc.b	'Lightning',0
-_LAB_485fc:
+_ItemNameWordsStr89:
 	dc.b	'Fireballs',0
-_LAB_48606:
+_ItemNameWordsStr90:
 	dc.b	$6f,$66,$00
-_LAB_48609:
+_ItemNameWordsStr91:
 	dc.b	'Vulnerability',0
-_LAB_48617:
+_ItemNameWordsStr92:
 	dc.b	'Speed',0
-_LAB_4861d:
+_ItemNameWordsStr93:
 	dc.b	'Silver',0
-_LAB_48624:
+_ItemNameWordsStr94:
 	dc.b	'Extra',0
-_LAB_4862a:
+_ItemNameWordsStr95:
 	dc.b	'Healing',0
-_LAB_48632:
+_ItemNameWordsStr96:
 	dc.b	'Charming',0
-_LAB_4863b:
+_ItemNameWordsStr97:
 	dc.b	'Fear',0
-_LAB_48640:
+_ItemNameWordsStr98:
 	dc.b	'Magic Missiles',0
-_LAB_4864f:
+_ItemNameWordsStr99:
 	dc.b	'Missiles',0
-_LAB_48658:
+_ItemNameWordsStr100:
 	dc.b	'1 Spell',0
-_LAB_48660:
+_ItemNameWordsStr101:
 	dc.b	'2 Spells',0
-_LAB_48669:
+_ItemNameWordsStr102:
 	dc.b	'3 Spells',0
-_LAB_48672:
+_ItemNameWordsStr103:
 	dc.b	'Paralyzation',0
-_LAB_4867f:
+_ItemNameWordsStr104:
 	dc.b	'Invisibility',0
-_LAB_4868c:
+_ItemNameWordsStr105:
 	dc.b	'Cute Yellow Canary',0
-_LAB_4869f:
+_ItemNameWordsStr106:
 	dc.b	'AC 10',0
-_LAB_486a5:
+_ItemNameWordsStr107:
 	dc.b	'AC 6',0
-_LAB_486aa:
+_ItemNameWordsStr108:
 	dc.b	'AC 4',0
-_LAB_486af:
+_ItemNameWordsStr109:
 	dc.b	'AC 3',0
-_LAB_486b4:
+_ItemNameWordsStr110:
 	dc.b	'AC 2',0
-_LAB_486b9:
+_ItemNameWordsStr111:
 	dc.b	$2b,$31,$00
-_LAB_486bc:
+_ItemNameWordsStr112:
 	dc.b	$2b,$32,$00
-_LAB_486bf:
+_ItemNameWordsStr113:
 	dc.b	$2b,$33,$00
-_LAB_486c2:
+_TextPlus4Str:
 	dc.b	$2b,$34,$00
-_LAB_486c5:
+_ItemNameWordsStr115:
 	dc.b	$2b,$35,$00
-_LAB_486c8:
+_ItemNameWordsStr116:
 	dc.b	$2d,$31,$00
-_LAB_486cb:
+_ItemNameWordsStr117:
 	dc.b	$2d,$32,$00
-_LAB_486ce:
+_ItemNameWordsStr118:
 	dc.b	$2d,$33,$00
-_LAB_486d1:
+_ItemNameWordsStr119:
 	dc.b	'Electrical Immunity',0
-_LAB_486e5:
+_ItemNameWordsStr120:
 	dc.b	'Gaze Resistance',0
-_LAB_486f5:
+_ItemNameWordsStr121:
 	dc.b	'Spiritual',0
-_LAB_486ff:
+_DefaultCheatCodeStr:
 	dc.b	$47,$65,$6d,$00
-_LAB_48703:
+_ItemNameWordsStr123:
 	dc.b	'Jewelry',0
-_LAB_4870b:
+_ItemNameWordsStr124:
 	dc.b	'blinking',0
-_LAB_48714:
+_ItemNameWordsStr125:
 	dc.b	'from evil',0
-_LAB_4871e:
+_ItemNameWordsStr126:
 	dc.b	'Hoopak',0
-_LAB_48725:
+_ItemNameWordsStr127:
 	dc.b	'Dragonlance',0
-_LAB_48731:
+_ItemNameWordsStr128:
 	dc.b	'Striking',0
-_LAB_4873a:
+_ItemNameWordsStr129:
 	dc.b	'Disruption',0
-_LAB_48745:
+_ItemNameWordsStr130:
 	dc.b	'Dragon Slayer',0
-_LAB_48753:
+_ItemNameWordsStr131:
 	dc.b	'Foethumper',0
-_LAB_4875e:
+_ItemNameWordsStr132:
 	dc.b	'Solamnic',0
-_LAB_48767:
+_ItemNameWordsStr133:
 	dc.b	'Petrification',0
-_LAB_48775:
+_ItemNameWordsStr134:
 	dc.b	'Free Action',0
-_LAB_48781:
+_ItemNameWordsStr135:
 	dc.b	'Footman'
 	dc.b	$27,$73,$00
-_LAB_4878b:
+_ItemNameWordsStr136:
 	dc.b	'Red Mage',0
-_LAB_48794:
+_ItemNameWordsStr137:
 	dc.b	'White Mage',0
 	dc.b	$00
-_LAB_487a0:
+_TextLookingVeryOldStr:
 	dc.b	'who is looking very old',0
-_LAB_487b8:
+_TextStrainOfBattleStr:
 	dc.b	'the strain of the last battle has worn heavily on ',0
 	dc.b	$00
-_LAB_487ec:
+_TextLastBreathStr:
 	dc.b	'breathes deeply one last time and crumples to the ground.',0
-_LAB_48826:
+_TextHeStr:
 	dc.b	$68,$65,$00,$00
-_LAB_4882a:
+_TextSheStr:
 	dc.b	$73,$68,$65,$00
-_LAB_4882e:
+_TextDiesFromAgeStr:
 	dc.b	'dies from age',0
-_LAB_4883c:
+_TextNoWitnessStr:
 	dc.b	'Sadly, no party member witnesses the passing of the champion.',0
-_LAB_4887a:
+_TextWitnessWeepsStr:
 	dc.b	' weeps at the loss of such a venerable companion.',0
-_LAB_488ac:
+_TextMournersSearchStr:
 	dc.b	' The remaining party members are overcome with grief as they search ',0
 	dc.b	$00
-_LAB_488f2:
+_TextMournersBodyStr:
 	dc.b	$27
 	dc.b	's body for valuables.',0
 	dc.b	$00

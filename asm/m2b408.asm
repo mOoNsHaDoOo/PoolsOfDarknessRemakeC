@@ -4,58 +4,58 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2bb82
-	xdef	_LAB_2bb83
-	xdef	_LAB_2bb8b
-	xdef	_LAB_2bb92
-	xdef	_LAB_2bba6
-	xdef	_LAB_2bbb6
-	xdef	_LAB_2bbc6
-	xdef	_LAB_2bbdc
-	xdef	_LAB_2bbdd
-	xdef	_LAB_2bbf1
-	xdef	_LAB_2bc05
-	xdef	_LAB_2bc17
-	xdef	_LAB_2bc1f
-	xdef	_LAB_2bc28
-	xdef	_LAB_2bc31
-	xdef	_LAB_2bc3a
-	xdef	_LAB_2bc46
-	xdef	_LAB_2bc54
-	xdef	_LAB_2bc5d
-	xdef	_LAB_2bc5e
-	xdef	_LAB_2bc71
-	xdef	_LAB_2bc88
-	xdef	_LAB_2bc91
-	xdef	_LAB_2bc92
-	xdef	_LAB_2bcab
-	xdef	_LAB_2bcba
-	xdef	_LAB_2bccc
-	xdef	_LAB_2bccd
-	xdef	_LAB_2bcd7
-	xdef	_LAB_2bce2
-	xdef	_LAB_2bceb
-	xdef	_LAB_2bcf5
-	xdef	_LAB_2bcfe
-	xdef	_LAB_2bcff
-	xdef	_LAB_2bd05
-	xdef	_LAB_2bd0e
-	xdef	_LAB_2bd17
-	xdef	_LAB_2bd20
-	xdef	_LAB_2bd29
-	xdef	_LAB_2bd36
-	xdef	_LAB_2bd3f
-	xdef	_LAB_2bd40
-	xdef	_LAB_2bd5f
-	xdef	_LAB_2bd66
-	xdef	_LAB_2bd67
-	xdef	_LAB_2bd68
-	xdef	_LAB_2bd88
-	xdef	_LAB_2bda8
-	xdef	_LAB_2bda9
-	xdef	_LAB_2bdaa
-	xdef	_LAB_2bdbd
-	xdef	_LAB_2bdd5
+	xdef	_EffectNamesStr
+	xdef	_EffectNamesStr1
+	xdef	_EffectNamesStr2
+	xdef	_EffectNamesStr3
+	xdef	_EffectNamesStr4
+	xdef	_EffectNamesStr5
+	xdef	_EffectNamesStr6
+	xdef	_EffectNamesStr7
+	xdef	_EffectNamesStr8
+	xdef	_EffectNamesStr9
+	xdef	_EffectNamesStr10
+	xdef	_EffectNamesStr11
+	xdef	_EffectNamesStr12
+	xdef	_EffectNamesStr13
+	xdef	_EffectNamesStr14
+	xdef	_EffectNamesStr15
+	xdef	_EffectNamesStr16
+	xdef	_EffectNamesStr17
+	xdef	_EffectNamesStr18
+	xdef	_EffectNamesStr19
+	xdef	_EffectNamesStr20
+	xdef	_EffectNamesStr21
+	xdef	_EffectNamesStr22
+	xdef	_EffectNamesStr23
+	xdef	_EffectNamesStr24
+	xdef	_EffectNamesStr25
+	xdef	_EffectNamesStr26
+	xdef	_EffectNamesStr27
+	xdef	_EffectNamesStr28
+	xdef	_EffectNamesStr29
+	xdef	_EffectNamesStr30
+	xdef	_EffectNamesStr31
+	xdef	_EffectNamesStr32
+	xdef	_EffectNamesStr33
+	xdef	_EffectNamesStr34
+	xdef	_EffectNamesStr35
+	xdef	_EffectNamesStr36
+	xdef	_EffectNamesStr37
+	xdef	_EffectNamesStr38
+	xdef	_EffectNamesStr39
+	xdef	_EffectNamesStr40
+	xdef	_EffectNamesStr41
+	xdef	_EffectNamesStr42
+	xdef	_EffectNamesStr43
+	xdef	_EffectNamesStr44
+	xdef	_EffectNamesStr45
+	xdef	_EffectNamesStr46
+	xdef	_EffectNamesStr47
+	xdef	_EffectNamesStr48
+	xdef	_EffectNamesStr49
+	xdef	_EffectNamesStr50
+	xdef	_EffectNamesStr51
 	xref	_RemoveCurrentMember
 	xref	_CanAdvanceLevel
 	xref	_AnimateSpellBurst
@@ -103,113 +103,113 @@
 ; _InitEclStackPool [$2bb42-$2bb72] is implemented in C (src/)
 
 ; _InitCheatCode [$2bb72-$2bb82] is implemented in C (src/)
-_LAB_2bb82:
+_EffectNamesStr:
 	dc.b	$00
-_LAB_2bb83:
+_EffectNamesStr1:
 	dc.b	'Blessed',0
-_LAB_2bb8b:
+_EffectNamesStr2:
 	dc.b	'Cursed',0
-_LAB_2bb92:
+_EffectNamesStr3:
 	dc.b	'Harrassed by Snakes',0
-_LAB_2bba6:
+_EffectNamesStr4:
 	dc.b	'Dispelling Evil',0
-_LAB_2bbb6:
+_EffectNamesStr5:
 	dc.b	'Detecting Magic',0
-_LAB_2bbc6:
+_EffectNamesStr6:
 	dc.b	'Immune to Electricity',0
-_LAB_2bbdc:
+_EffectNamesStr7:
 	dc.b	$00
-_LAB_2bbdd:
+_EffectNamesStr8:
 	dc.b	'Protected from Evil',0
-_LAB_2bbf1:
+_EffectNamesStr9:
 	dc.b	'Protected from Good',0
-_LAB_2bc05:
+_EffectNamesStr10:
 	dc.b	'Resistant to Cold',0
-_LAB_2bc17:
+_EffectNamesStr11:
 	dc.b	'Charmed',0
-_LAB_2bc1f:
+_EffectNamesStr12:
 	dc.b	'Enlarged',0
-_LAB_2bc28:
+_EffectNamesStr13:
 	dc.b	'Barkskin',0
-_LAB_2bc31:
+_EffectNamesStr14:
 	dc.b	'Friendly',0
-_LAB_2bc3a:
+_EffectNamesStr15:
 	dc.b	'Slow Poison',0
-_LAB_2bc46:
+_EffectNamesStr16:
 	dc.b	'Reading Magic',0
-_LAB_2bc54:
+_EffectNamesStr17:
 	dc.b	'Shielded',0
-_LAB_2bc5d:
+_EffectNamesStr18:
 	dc.b	$00
-_LAB_2bc5e:
+_EffectNamesStr19:
 	dc.b	'Able to Find Traps',0
-_LAB_2bc71:
+_EffectNamesStr20:
 	dc.b	'Fire Resistant (spell)',0
-_LAB_2bc88:
+_EffectNamesStr21:
 	dc.b	'Silenced',0
-_LAB_2bc91:
+_EffectNamesStr22:
 	dc.b	$00
-_LAB_2bc92:
+_EffectNamesStr23:
 	dc.b	'Carries Spiritual Hammer',0
-_LAB_2bcab:
+_EffectNamesStr24:
 	dc.b	'Sees Invisible',0
-_LAB_2bcba:
+_EffectNamesStr25:
 	dc.b	'Invisible (spell)',0
-_LAB_2bccc:
+_EffectNamesStr26:
 	dc.b	$00
-_LAB_2bccd:
+_EffectNamesStr27:
 	dc.b	'Befuddled',0
-_LAB_2bcd7:
+_EffectNamesStr28:
 	dc.b	'Duplicated',0
-_LAB_2bce2:
+_EffectNamesStr29:
 	dc.b	'Weakened',0
-_LAB_2bceb:
+_EffectNamesStr30:
 	dc.b	'Nauseated',0
-_LAB_2bcf5:
+_EffectNamesStr31:
 	dc.b	'Helpless',0
-_LAB_2bcfe:
+_EffectNamesStr32:
 	dc.b	$00
-_LAB_2bcff:
+_EffectNamesStr33:
 	dc.b	'Blind',0
-_LAB_2bd05:
+_EffectNamesStr34:
 	dc.b	'Diseased',0
-_LAB_2bd0e:
+_EffectNamesStr35:
 	dc.b	'Confused',0
-_LAB_2bd17:
+_EffectNamesStr36:
 	dc.b	'Accursed',0
-_LAB_2bd20:
+_EffectNamesStr37:
 	dc.b	'Blinking',0
-_LAB_2bd29:
+_EffectNamesStr38:
 	dc.b	'Strengthened',0
-_LAB_2bd36:
+_EffectNamesStr39:
 	dc.b	'Hastened',0
-_LAB_2bd3f:
+_EffectNamesStr40:
 	dc.b	$00
-_LAB_2bd40:
+_EffectNamesStr41:
 	dc.b	'Protected from Normal Missiles',0
-_LAB_2bd5f:
+_EffectNamesStr42:
 	dc.b	'Slowed',0
-_LAB_2bd66:
+_EffectNamesStr43:
 	dc.b	$00
-_LAB_2bd67:
+_EffectNamesStr44:
 	dc.b	$00
-_LAB_2bd68:
+_EffectNamesStr45:
 	dc.b	'Protected from Evil, 10'
 	dc.b	$27
 	dc.b	' Radius',0
-_LAB_2bd88:
+_EffectNamesStr46:
 	dc.b	'Protected from Good, 10'
 	dc.b	$27
 	dc.b	' Radius',0
-_LAB_2bda8:
+_EffectNamesStr47:
 	dc.b	$00
-_LAB_2bda9:
+_EffectNamesStr48:
 	dc.b	$00
-_LAB_2bdaa:
+_EffectNamesStr49:
 	dc.b	'Affected by Prayer',0
-_LAB_2bdbd:
+_EffectNamesStr50:
 	dc.b	'Fire Shield, Hot flames',0
-_LAB_2bdd5:
+_EffectNamesStr51:
 	dc.b	$00
 
 	end

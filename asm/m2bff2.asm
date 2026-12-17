@@ -5,8 +5,8 @@
 	include	"pod.i"
 
 	xdef	_LoadPictureEmptyStrings
-	xdef	_LAB_2bff3
-	xdef	_LAB_2bff4
+	xdef	_EffectNamesStr126
+	xdef	_EffectNamesStr127
 	xdef	_FmtLibraryName
 	xdef	_FmtPictureName
 	xref	_FreePicture
@@ -23,8 +23,8 @@
 ;----------------------------------------------------------------------
 _LoadPictureEmptyStrings:
 	ori.b	#0,d0
-_LAB_2bff3	equ	_LoadPictureEmptyStrings+1
-_LAB_2bff4	equ	_LoadPictureEmptyStrings+2
+_EffectNamesStr126	equ	_LoadPictureEmptyStrings+1
+_EffectNamesStr127	equ	_LoadPictureEmptyStrings+2
 
 ; _FreePicture [$2bff6-$2c020] is implemented in C (src/)
 

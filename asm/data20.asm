@@ -104,35 +104,20 @@
 	xdef	_UnusedPartyCheckClear
 
 	section	__MERGED,bss
-_DAT_778c4:
 	ds.b	4
-_DAT_778c8:
 	ds.b	4
-_DAT_778cc:
 	ds.b	4
-_DAT_778d0:
 	ds.b	4
-_DAT_778d4:
 	ds.b	4
-_DAT_778d8:
 	ds.b	4
-_DAT_778dc:
 	ds.b	4
-_DAT_778e0:
 	ds.b	4
-_DAT_778e4:
 	ds.b	4
-_DAT_778e8:
 	ds.b	4
-_DAT_778ec:
 	ds.b	4
-_DAT_778f0:
 	ds.b	4
-_DAT_778f4:
 	ds.b	4
-_DAT_778f8:
 	ds.b	4
-_DAT_778fc:
 	ds.b	4
 _CriticalHit:
 	ds.b	1
@@ -158,13 +143,9 @@ _SkipLoadMenu:
 	ds.b	1
 _JournalAnswers:
 	ds.b	1
-_DAT_77925:
 	ds.b	1
-_DAT_77926:
 	ds.b	1
-_DAT_77927:
 	ds.b	1
-_DAT_77928:
 	ds.b	1
 _GroundColour:
 	ds.b	1
@@ -230,13 +211,9 @@ _PartyListCount:
 	ds.b	2
 _VaultSlot:
 	ds.b	7
-_DAT_779e7:
 	ds.b	1
-_DAT_779e8:
 	ds.b	2
-_DAT_779ea:
 	ds.b	1
-_DAT_779eb:
 	ds.b	1
 _BackdropPicture:
 	ds.b	4

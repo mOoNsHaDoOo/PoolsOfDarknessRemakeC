@@ -119,11 +119,9 @@ _ResourceMemEnd:
 	ds.b	4
 _ResourceGroupCount:
 	ds.b	1
-_DAT_752bb:
 	ds.b	1
 _ResourceGroupOrder:
 	ds.b	1
-_DAT_752bd:
 	ds.b	47
 _ResourceGroupNames:
 	ds.b	672
@@ -141,19 +139,12 @@ _DrawRastPort:
 	ds.b	4
 _GlyphMasks:
 	ds.b	2
-_DAT_755a0:
 	ds.b	2
-_DAT_755a2:
 	ds.b	2
-_DAT_755a4:
 	ds.b	2
-_DAT_755a6:
 	ds.b	2
-_DAT_755a8:
 	ds.b	2
-_DAT_755aa:
 	ds.b	2
-_DAT_755ac:
 	ds.b	2
 _CurrentPlane:
 	ds.b	2
@@ -179,11 +170,8 @@ _JoystickDir:
 	ds.b	2
 _JoyEvent:
 	ds.b	6
-_DAT_755c6:
 	ds.b	4
-_DAT_755ca:
 	ds.b	2
-_DAT_755cc:
 	ds.b	10
 _GamePortRequest:
 	ds.b	4
@@ -259,11 +247,8 @@ _ConsoleRequestWin1:
 	ds.b	4
 _InputInterrupt:
 	ds.b	9
-_DAT_75757:
 	ds.b	5
-_DAT_7575c:
 	ds.b	4
-_DAT_75760:
 	ds.b	4
 _InputRequest:
 	ds.b	14
@@ -351,7 +336,6 @@ _SpecialChoiceFlag:
 	ds.b	2
 _MenuEntries:
 	ds.b	2
-_DAT_757ca:
 	ds.b	36
 _SpellTargets:
 	ds.b	2

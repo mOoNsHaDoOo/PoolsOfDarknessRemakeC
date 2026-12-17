@@ -95,7 +95,7 @@
 	xref	_SndLongMul
 	xref	_SndPitchToPeriod
 	xref	_UfbCount
-	xref	_DAT_73fb4
+	xref	_RuntimeExitDirLock
 	xref	_DOSBase
 	xref	_StartupStackPtr
 	xref	_SysBase
@@ -105,13 +105,13 @@
 	xref	_StartupArgc
 	xref	_CmdLineSize
 	xref	_CmdLineBuffer
-	xref	_DAT_77fbe
-	xref	_DAT_77fc2
-	xref	_DAT_77fc6
-	xref	_DAT_77fca
-	xref	_DAT_77fce
-	xref	_DAT_77fd2
-	xref	_DAT_77fd6
+	xref	_RuntimeExitFunc
+	xref	_RuntimeRestoreAddr
+	xref	_RuntimeRestoreValue
+	xref	_RuntimeLibBase1
+	xref	_RuntimeLibBase2
+	xref	_RuntimeLibBase3
+	xref	_RuntimeLibBase4
 
 	section	text,code
 
@@ -324,43 +324,43 @@ _LAB_5abd8:
 	movea.l	_SysBase(a4),a6
 	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 _LAB_5abf8:
-	tst.l	_DAT_77fbe(a4)
+	tst.l	_RuntimeExitFunc(a4)
 	beq.w	_LAB_5ac04
-	movea.l	_DAT_77fbe(a4),a0
+	movea.l	_RuntimeExitFunc(a4),a0
 	jsr	(a0)
 _LAB_5ac04:
-	tst.l	_DAT_73fb4(a4)
+	tst.l	_RuntimeExitDirLock(a4)
 	beq.w	_LAB_5ac16
-	move.l	_DAT_73fb4(a4),d1
+	move.l	_RuntimeExitDirLock(a4),d1
 	movea.l	_DOSBase(a4),a6
 	jsr	-90(a6)                            ; dos.library UnLock(lock:D1)
 _LAB_5ac16:
-	tst.l	_DAT_77fc2(a4)
+	tst.l	_RuntimeRestoreAddr(a4)
 	beq.w	_LAB_5ac24
-	movea.l	_DAT_77fc2(a4),a0
-	move.l	_DAT_77fc6(a4),(a0)
+	movea.l	_RuntimeRestoreAddr(a4),a0
+	move.l	_RuntimeRestoreValue(a4),(a0)
 _LAB_5ac24:
-	tst.l	_DAT_77fca(a4)
+	tst.l	_RuntimeLibBase1(a4)
 	beq.w	_LAB_5ac36
-	movea.l	_DAT_77fca(a4),a1
+	movea.l	_RuntimeLibBase1(a4),a1
 	movea.l	_SysBase(a4),a6
 	jsr	-414(a6)                           ; exec.library CloseLibrary(library:A1)
 _LAB_5ac36:
-	tst.l	_DAT_77fce(a4)
+	tst.l	_RuntimeLibBase2(a4)
 	beq.w	_LAB_5ac48
-	movea.l	_DAT_77fce(a4),a1
+	movea.l	_RuntimeLibBase2(a4),a1
 	movea.l	_SysBase(a4),a6
 	jsr	-414(a6)                           ; exec.library CloseLibrary(library:A1)
 _LAB_5ac48:
-	tst.l	_DAT_77fd2(a4)
+	tst.l	_RuntimeLibBase3(a4)
 	beq.w	_LAB_5ac5a
-	movea.l	_DAT_77fd2(a4),a1
+	movea.l	_RuntimeLibBase3(a4),a1
 	movea.l	_SysBase(a4),a6
 	jsr	-414(a6)                           ; exec.library CloseLibrary(library:A1)
 _LAB_5ac5a:
-	tst.l	_DAT_77fd6(a4)
+	tst.l	_RuntimeLibBase4(a4)
 	beq.w	_LAB_5ac6c
-	movea.l	_DAT_77fd6(a4),a1
+	movea.l	_RuntimeLibBase4(a4),a1
 	movea.l	_SysBase(a4),a6
 	jsr	-414(a6)                           ; exec.library CloseLibrary(library:A1)
 _LAB_5ac6c:

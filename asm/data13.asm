@@ -36,11 +36,8 @@
 	xref	_SndCommandServer
 
 	section	__MERGED,data
-_DAT_747e8:
 	dc.b	$00,$00,$00,$00,$00,$00
-_DAT_747ee:
 	dc.b	$00,$00,$00,$00,$00,$00
-_DAT_747f4:
 	dc.b	$00,$00,$00,$00,$00,$00
 _SndVblankRate:
 	dc.b	$00,$00
@@ -74,12 +71,12 @@ _SndCommand:
 	dc.b	$00,$00
 _SndCommandArg:
 	dc.b	$00,$00,$00,$00
-_DAT_7481a:
+_SndInterruptName:
 	dc.b	'MaxTrax_VBlank',0
 	dc.b	$00
 _SndVblankInterrupt:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$05,$02
-	dc.l	_DAT_7481a
+	dc.l	_SndInterruptName
 	dc.b	$00,$00,$00,$00
 	dc.l	_SndVblankServer
 _SndTickInterrupt:
