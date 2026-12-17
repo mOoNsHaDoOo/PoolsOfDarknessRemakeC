@@ -285,7 +285,8 @@ diviso in `<nome>.c`, `<nome>_1.c`, ...
     dichiarazione per variabile e per costante), `tools/gen_structs.py`
     (strutture), `tools/gen_file_names.py` (nomi dei file),
     `tools/gen_smakefile.py` (`smakefile` e `pod.lnk`), `tools/unused.py`
-    (`docs/UNUSED.md`), `tools/ecldis.py` (script ECL).
+    (`docs/UNUSED.md`), `tools/ecldis.py` (script ECL), `tools/gcc_lint.sh`
+    (GCC come secondo compilatore, solo controllo: nessun avviso).
 
 ## Build
 
