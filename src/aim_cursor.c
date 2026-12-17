@@ -290,12 +290,12 @@ int8_t AiPickTarget(struct Player *pl, int16_t range, int16_t retry_any, int16_t
     int8_t allies = (int8_t)same_side_ok;
     uint8_t second_pass = 0, found = 0, last_pass = 0;
     uint8_t count, left, pick;
-    struct Player *t;
+    struct Player *target;
 
-    t = pl->turn->target;
+    target = pl->turn->target;
     if ((int8_t)force_new ||
-        (t != NULL && (t->combat_side == pl->combat_side || !t->active ||
-                       !CanAttack(pl, t, allies))))
+        (target != NULL && (target->combat_side == pl->combat_side || !target->active ||
+                       !CanAttack(pl, target, allies))))
         pl->turn->target = NULL;
     if (pl->turn->target != NULL)
         found = 1;
@@ -311,10 +311,10 @@ int8_t AiPickTarget(struct Player *pl, int16_t range, int16_t retry_any, int16_t
         while (left != 0 && !found && count != 0) {
             left--;
             if (NEAR_INDEX(pick) != 0) {
-                t = COMBATANT(NEAR_INDEX(pick));
-                if (((int8_t)retry_any && Combatants.map->sight_through) || CanAttack(pl, t, allies)) {
+                target = COMBATANT(NEAR_INDEX(pick));
+                if (((int8_t)retry_any && Combatants.map->sight_through) || CanAttack(pl, target, allies)) {
                     found = 1;
-                    pl->turn->target = t;
+                    pl->turn->target = target;
                 } else {
                     /* drop it; give up when nobody is left */
                     NEAR_INDEX(pick) = 0;

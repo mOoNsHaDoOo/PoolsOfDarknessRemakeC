@@ -215,12 +215,12 @@ void MergeScreenPlanes(void)
  */
 void SelectDrawBuffer(int16_t on_visible)
 {
-    uint8_t flag = (uint8_t)on_visible;
+    uint8_t visible = (uint8_t)on_visible;
 
-    if (flag)
-        flag = 1;
-    if (flag != DrawOnVisibleFlag) {
-        DrawOnVisibleFlag = flag;
+    if (visible)
+        visible = 1;
+    if (visible != DrawOnVisibleFlag) {
+        DrawOnVisibleFlag = visible;
         DrawBufferIndex = 1 - DrawBufferIndex;
     }
 }
@@ -721,15 +721,15 @@ void PutScreenBlock(void *src, int16_t rows, int16_t bytes, int16_t skip)
  * Draws a packed image at the drawing position with DrawPacked4Planes or
  * DrawPacked5Planes.
  */
-void DrawPackedImage(uint8_t *image, int16_t p2, int16_t p3, int16_t bytes, int16_t p5, int16_t planes)
+void DrawPackedImage(uint8_t *image, int16_t plane_size, int16_t rows, int16_t bytes, int16_t skip, int16_t planes)
 {
     if (planes == 4)
-        DrawPacked4Planes(image, p2, DRAW_PLANES,
-                          (int16_t)(DrawAddress - DRAW_PLANES[CurrentPlane]), p3, bytes, p5,
+        DrawPacked4Planes(image, plane_size, DRAW_PLANES,
+                          (int16_t)(DrawAddress - DRAW_PLANES[CurrentPlane]), rows, bytes, skip,
                           ScreenRowWords + ScreenRowWords - bytes);
     else
-        DrawPacked5Planes(image, p2, DRAW_PLANES,
-                          (int16_t)(DrawAddress - DRAW_PLANES[CurrentPlane]), p3, bytes, p5,
+        DrawPacked5Planes(image, plane_size, DRAW_PLANES,
+                          (int16_t)(DrawAddress - DRAW_PLANES[CurrentPlane]), rows, bytes, skip,
                           ScreenRowWords + ScreenRowWords - bytes);
 }
 

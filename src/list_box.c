@@ -112,7 +112,7 @@ int8_t MaxPossibleHitPoints(struct Player *pl)
     int8_t cls;
     int8_t con;
     uint8_t level;
-    int8_t counts;                /* these levels give hit points */
+    int8_t gives_hp;                /* these levels give hit points */
     uint8_t extra = 0;            /* levels beyond the hit dice */
     int16_t dice_hp = 0;           /* hit points of the hit dice */
     uint8_t result;
@@ -124,25 +124,25 @@ int8_t MaxPossibleHitPoints(struct Player *pl)
         con = ConHitPointBonus(pl, cls);
         if (pl->level_former[cls] != 0) {
             level = pl->level_former[cls];
-            counts = 1;
+            gives_hp = 1;
         } else {
             classes++;
             level = pl->level[cls];
-            counts = pl->dual_class_level == 0;
+            gives_hp = pl->dual_class_level == 0;
         }
         if (level < MaxHitDiceLevels[cls]) {
-            if (!counts && level > pl->dual_class_level) {
+            if (!gives_hp && level > pl->dual_class_level) {
                 level -= pl->dual_class_level;
-                counts = 1;
+                gives_hp = 1;
             } else if (cls == CL_RANGER) {
                 level++;                    /* rangers start with two dice */
             }
-            if (counts)
+            if (gives_hp)
                 total += (ClassHitDice[cls] + con) * level;
             continue;
         }
-        if (!counts && level > pl->dual_class_level) {
-            counts = 1;
+        if (!gives_hp && level > pl->dual_class_level) {
+            gives_hp = 1;
             if ((int16_t)pl->dual_class_level >= (int16_t)(MaxHitDiceLevels[cls] - 1)) {
                 extra = level - pl->dual_class_level;
                 dice_hp = 0;
@@ -157,7 +157,7 @@ int8_t MaxPossibleHitPoints(struct Player *pl)
         }
         if (cls == CL_RANGER)
             dice_hp += con + ClassHitDice[cls];
-        if (!counts)
+        if (!gives_hp)
             continue;
         switch (cls) {
         case CL_CLERIC:

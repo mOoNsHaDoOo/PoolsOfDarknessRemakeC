@@ -72,7 +72,7 @@ void ResolveAttack(struct Player *attacker, struct Player *defender, int16_t fro
 {
     struct ItemType weapon;
     uint8_t behind = (uint8_t)from_behind;
-    uint8_t any_hit, defender_down, kind, a;
+    uint8_t any_hit, defender_down, kind, attack;
     int8_t rear;                /* 1: use the armour class from behind */
     uint8_t target_ac;
 
@@ -128,25 +128,25 @@ void ResolveAttack(struct Player *attacker, struct Player *defender, int16_t fro
         if (IsBackstab(attacker, defender))
             kind = ATTACK_BACKSTAB;
 
-        for (a = attacker->turn->attack_index; a >= 1; a--) {
-            while (attacker->attacks[a - 1] != 0 && !defender_down) {
-                attacker->attacks[a - 1]--;
-                attacker->turn->attack_index = a;
-                BLOWS_TRIED(a)++;
+        for (attack = attacker->turn->attack_index; attack >= 1; attack--) {
+            while (attacker->attacks[attack - 1] != 0 && !defender_down) {
+                attacker->attacks[attack - 1]--;
+                attacker->turn->attack_index = attack;
+                BLOWS_TRIED(attack)++;
                 if (!AttackRoll(attacker, defender, target_ac) && !IsHelpless(defender))
                     continue;
-                BLOWS_HIT(a)++;
+                BLOWS_HIT(attack)++;
                 PlaySound(SOUND_HIT);
                 any_hit = 1;
-                AttackDamage(attacker, defender, a);
+                AttackDamage(attacker, defender, attack);
                 if (defender->active)
                     DealDamage(attacker, defender, kind, DamageAmount, DamageAmount, 1);
                 if (defender->active && DamageAmount > 0)
-                    TriggerEvent(EVENT_HIT_1 - 1 + a, &attacker);
+                    TriggerEvent(EVENT_HIT_1 - 1 + attack, &attacker);
                 if (!defender->active)
                     defender_down = 1;
                 if (!attacker->active)
-                    attacker->attacks[a - 1] = 0;
+                    attacker->attacks[attack - 1] = 0;
             }
         }
 
@@ -156,8 +156,8 @@ void ResolveAttack(struct Player *attacker, struct Player *defender, int16_t fro
             DealDamage(attacker, defender, kind, 0, 0, 0);
         }
         *done = 1;
-        for (a = 1; a <= 2; a++) {
-            if (attacker->attacks[a - 1] != 0)
+        for (attack = 1; attack <= 2; attack++) {
+            if (attacker->attacks[attack - 1] != 0)
                 *done = 0;
         }
     }

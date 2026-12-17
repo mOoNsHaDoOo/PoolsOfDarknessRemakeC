@@ -28,10 +28,10 @@ extern __far char FmtMemberGainsXp[];   /* $2FDD4 the same for one member (%s: n
  */
 void EclProgram(void)
 {
-    uint8_t saved_7695a;
+    uint8_t saved_menu_has_keys;
     uint16_t saved_pc;
 
-    saved_7695a = MenuHasKeys;
+    saved_menu_has_keys = MenuHasKeys;
     MenuHasKeys = 0;
     if (EclPlayerChanged) {
         CurrentPlayer = SavedCurrentPlayer;
@@ -61,7 +61,7 @@ void EclProgram(void)
             EclExit();
         break;
     }
-    MenuHasKeys = saved_7695a;
+    MenuHasKeys = saved_menu_has_keys;
 }
 
 /*

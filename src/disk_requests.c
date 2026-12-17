@@ -17,9 +17,9 @@ extern char *CreditsText;  /* $73482 credits line */
 extern char  SaveDiskPath[];    /* $749D0 path of the save disk */
 
 /* ChooseMenu is called here with more arguments than its prototype
- * declares (the original pushes eight) */
-typedef int8_t (*ChooseMenu8Fn)(char *prompt, char *choices, int16_t x, int16_t y, int16_t colour,
-                              int16_t a, int16_t b, int16_t c);
+ * declares (the original pushes eight; the last four are ignored) */
+typedef int8_t (*ChooseMenu8Fn)(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id,
+                              int16_t unused_5, int16_t unused_6, int16_t unused_7, int16_t unused_8);
 
 extern __far char FileWriteMe[];        /* $272EC "write.me" */
 extern __far char MsgWriteProtect1[];   /* $272F5 the warning, eight lines */

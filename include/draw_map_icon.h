@@ -3,7 +3,7 @@
 #ifndef POD_DRAW_MAP_ICON_H
 #define POD_DRAW_MAP_ICON_H
 
-void DrawMapIcon(int16_t x, int16_t y, int16_t icon, int16_t to_hidden, int16_t frame);
+void DrawMapIcon(int16_t column, int16_t row, int16_t icon, int16_t to_hidden, int16_t frame);
 void FreeMapIconSets(void);
 
 #endif

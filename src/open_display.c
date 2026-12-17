@@ -28,20 +28,20 @@ void SetColourMode(int16_t mode)
         Colours32 = 1;
 }
 
-/* opens screen n of the double buffer, keeps its planes and shows the
+/* opens the screen `screen' of the double buffer, keeps its planes and shows the
  * title bar no more; black colours while it is drawn */
-static void open_game_screen(int16_t n)
+static void open_game_screen(int16_t screen)
 {
-    GameScreen[n] = OpenScreen(&ScreenSetups[n].new_screen);
-    ScreenPlanes[n][0] = GameScreen[n]->bitmap.planes[0];
-    ScreenPlanes[n][1] = GameScreen[n]->bitmap.planes[1];
-    ScreenPlanes[n][2] = GameScreen[n]->bitmap.planes[2];
-    ScreenPlanes[n][3] = GameScreen[n]->bitmap.planes[3];
+    GameScreen[screen] = OpenScreen(&ScreenSetups[screen].new_screen);
+    ScreenPlanes[screen][0] = GameScreen[screen]->bitmap.planes[0];
+    ScreenPlanes[screen][1] = GameScreen[screen]->bitmap.planes[1];
+    ScreenPlanes[screen][2] = GameScreen[screen]->bitmap.planes[2];
+    ScreenPlanes[screen][3] = GameScreen[screen]->bitmap.planes[3];
     if (Colours32)
-        ScreenPlanes[n][4] = GameScreen[n]->bitmap.planes[4];
-    ShowTitle(GameScreen[n], 0);
-    LoadRGB4(&GameScreen[n]->viewport, BlackPalette, COLOUR_COUNT);
-    ScreenSetups[n].new_window.screen = GameScreen[n];
+        ScreenPlanes[screen][4] = GameScreen[screen]->bitmap.planes[4];
+    ShowTitle(GameScreen[screen], 0);
+    LoadRGB4(&GameScreen[screen]->viewport, BlackPalette, COLOUR_COUNT);
+    ScreenSetups[screen].new_window.screen = GameScreen[screen];
 }
 
 /*

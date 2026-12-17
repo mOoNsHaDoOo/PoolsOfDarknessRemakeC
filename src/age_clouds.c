@@ -113,7 +113,7 @@ void AgeClouds(int16_t dispel)
     uint8_t i, b;
     uint8_t dir;
     int8_t x, y;
-    int8_t body;
+    int8_t on_body;
 
     while (c != NULL) {
         next = c->next;
@@ -134,12 +134,12 @@ void AgeClouds(int16_t dispel)
             dir = CLOUD_CELL_DIR[i];
             x = c->x + DirDX[dir];
             y = c->y + DirDY[dir];
-            body = 0;
+            on_body = 0;
             for (b = 1; b <= BodyCount; b++) {
                 if (Bodies[b].pl != NULL && Bodies[b].x == x && Bodies[b].y == y)
-                    body = 1;
+                    on_body = 1;
             }
-            if (body)
+            if (on_body)
                 Combatants.map->cell[y][x] = CELL_BODY;
             else
                 Combatants.map->cell[y][x] = c->cell[i];

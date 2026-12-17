@@ -75,12 +75,12 @@ void EclCheckParty(void)
  */
 void EclCombat(void)
 {
-    uint8_t saved_7695a;
+    uint8_t saved_menu_has_keys;
     int8_t redraw;
     uint16_t free_steps;
 
     PartyListHidden = 0;
-    saved_7695a = MenuHasKeys;
+    saved_menu_has_keys = MenuHasKeys;
     MenuHasKeys = 0;
     EclPC++;
     redraw = 1;
@@ -117,7 +117,7 @@ void EclCombat(void)
         if (!GameVars->dungeon_area && !PartyGone && GameVars->full_frame == 1)
             DrawOverlandParty();
     }
-    MenuHasKeys = saved_7695a;
+    MenuHasKeys = saved_menu_has_keys;
 }
 
 /*
