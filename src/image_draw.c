@@ -198,6 +198,7 @@ void DrawPackedPlanesImage(int16_t y, int16_t x, int16_t rows, int16_t width, in
         SelectPlane(p);
         BlitHookNop();
         data = (uint8_t *)__builtin_getreg(REG_D0);  /* whatever is left in D0 */
+        (void)data;     /* (stored as the original does; never read) */
     }
 }
 

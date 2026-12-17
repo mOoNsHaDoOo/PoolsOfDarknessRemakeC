@@ -77,7 +77,7 @@ void LoadImportParty(char *file_name)
     VaultSlot = VAULT_NONE;
     strcpy(path, ImportPath);
     AppendPathPart(path, file_name);
-    LoadFromDisk(0, path, FILE_READ, (FileCallback)ReadImportParty);
+    LoadFromDisk(0, path, FILE_READ, FUNCTION_AS(FileCallback, ReadImportParty));
 
     for (; CurrentPlayer != NULL; CurrentPlayer = CurrentPlayer->next) {
         if (CurrentPlayer->control < CONTROL_NPC)

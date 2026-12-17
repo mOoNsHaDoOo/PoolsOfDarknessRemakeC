@@ -1304,7 +1304,7 @@ union SndLoadBuffer {
     uint16_t count;
     struct {
         uint32_t events;
-        uint32_t size;          /* (not read: computed) */
+        int32_t size;           /* (not read: computed) */
     } score;
     struct SndPatchRecord patch;
     uint8_t raw[0x1c];
@@ -1324,7 +1324,7 @@ int8_t MusicLoadPerf(char *name, int32_t what, int32_t file)
     struct SndPatch *patch;
     struct SndSample **slot;
     struct SndSample *sample;
-    uint32_t size;
+    int32_t size;
     int32_t fh, result;
     void *mem;
     uint16_t header_flags;      /* (not set when what == 2: see below) */

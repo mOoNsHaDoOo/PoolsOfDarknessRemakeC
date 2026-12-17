@@ -21,3 +21,11 @@
 #define __d5
 #define __d6
 #define __d7
+
+/* FUNCTION_AS (pod_types.h): the original calls some functions through a
+ * prototype that is not theirs.  GCC flags any call through a cast
+ * function (it would compile it as a trap) and no option silences that,
+ * so for the check the function goes through a function it cannot see
+ * into; SAS/C compiles the plain cast. */
+extern void (*gcc_lint_function(void (*fn)(void)))(void);
+#define FUNCTION_AS(type, fn)  ((type)gcc_lint_function((void (*)(void))(fn)))

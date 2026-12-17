@@ -114,6 +114,14 @@ ha un solo tag; quando l'originale legge un record attraverso un altro
 la sovrapposizione è descritta una volta sola, vicino alla funzione che la
 usa.
 
+Dove l'originale usa davvero una funzione con un altro prototipo (un
+callback che restituisce una word o un long passato come `FileCallback`,
+un gestore che legge meno argomenti di quelli che riceve, una chiamata che
+spinge più argomenti o tiene tutto D0) si scrive `FUNCTION_AS(tipo,
+funzione)` (`pod_types.h`), con il typedef del tipo con cui la si chiama
+e un commento.  `tools/gcc_lint.sh` (GCC come secondo compilatore, solo
+controllo della sintassi) deve stampare `gcc_lint: no warnings`.
+
 ## Costanti
 
 Anche ogni costante `#define` ha una sola definizione e un solo significato

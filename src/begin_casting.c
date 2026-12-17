@@ -24,7 +24,7 @@ void BeginCasting(int16_t spell, int16_t ai, uint8_t *done)
     struct Player *caster = CurrentPlayer;
     struct Player *next;
     uint8_t spell_id, delay, order_pos;
-    uint8_t has_spells = 1;    /* ChooseSpell in/out */
+    int8_t has_spells = 1;     /* ChooseSpell in/out */
     int16_t cursor = -1;   /* ChooseSpell in/out */
 
     *done = 0;

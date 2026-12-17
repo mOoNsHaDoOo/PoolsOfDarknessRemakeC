@@ -69,7 +69,7 @@ void ShowPartySpellEffects(void)
     struct Effect *ef;
     char name[41];
     uint8_t count;
-    int8_t redraw;
+    uint8_t redraw;
     int16_t cursor;
 
     PoolAlloc(&first, sizeof(TextLine), TextListPool);

@@ -69,6 +69,7 @@ int16_t WaitMenuEvent(int16_t pic_id)
     if (CLOCKED_MODE()) {
         for (LoopCounter = 1; LoopCounter <= 4; LoopCounter++)
             stamps[LoopCounter] = GetTimeoutClock();
+        (void)stamps;   /* (stored as the original does; never read) */
         anim_start = GetTimeoutClock();
         clock_a = GetTimeoutClock() + 30;
         clock_b = clock_a + 50;

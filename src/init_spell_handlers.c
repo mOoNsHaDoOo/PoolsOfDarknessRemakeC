@@ -88,13 +88,15 @@ void InitLowSpellHandlers(void)
     SpellHandlers[SP_PRAYER] = SpellPrayer;
     SpellHandlers[SP_REMOVE_CURSE] = RemoveCurse;
     SpellHandlers[SP_BESTOW_CURSE] = SpellBestowCurse;
-    EffectHandlers[EF_BREATH_LIGHTNING] = (EffectHandler)BreathLightning;
-    EffectHandlers[EF_BREATH_FIRE] = (EffectHandler)BreathWeapon;
-    EffectHandlers[EF_BREATH_GREAT_FIRE] = (EffectHandler)BreathWeapon;
-    EffectHandlers[EF_BREATH_COLD] = (EffectHandler)BreathWeapon;
-    EffectHandlers[EF_BREATH_POISON] = (EffectHandler)BreathPoison;
-    EffectHandlers[EF_BREATH_ACID] = (EffectHandler)BreathWeapon;
-    EffectHandlers[EF_CHARMING_GAZE] = (EffectHandler)GazeAttack;
+    /* the attacks read only the player and the effect (GazeAttack only
+     * the player) of the three arguments of an EffectHandler */
+    EffectHandlers[EF_BREATH_LIGHTNING] = FUNCTION_AS(EffectHandler, BreathLightning);
+    EffectHandlers[EF_BREATH_FIRE] = FUNCTION_AS(EffectHandler, BreathWeapon);
+    EffectHandlers[EF_BREATH_GREAT_FIRE] = FUNCTION_AS(EffectHandler, BreathWeapon);
+    EffectHandlers[EF_BREATH_COLD] = FUNCTION_AS(EffectHandler, BreathWeapon);
+    EffectHandlers[EF_BREATH_POISON] = FUNCTION_AS(EffectHandler, BreathPoison);
+    EffectHandlers[EF_BREATH_ACID] = FUNCTION_AS(EffectHandler, BreathWeapon);
+    EffectHandlers[EF_CHARMING_GAZE] = FUNCTION_AS(EffectHandler, GazeAttack);
 }
 
 /*

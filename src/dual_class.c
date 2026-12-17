@@ -473,12 +473,15 @@ int8_t DualClassMenu(Player *pl)
     DualClassLine = DualClassMenuList;
     DualClassEntries = 0;
     DualClassFirst = 1;
+    /* both bytes int8_t: SAS/C sets them from one register only when
+     * they have the same type, as the original does; ListMenu takes the
+     * flag as a uint8_t (and reads it as signed) */
     DualClassRedraw = 1;
     for (;;) {
         MenuInitEntries(1);
         DualClassChoice = ListMenu(TextDualClassTitle, TextDualClassExit, 1, 2, BOX_RIGHT,
                                    0x16, DualClassMenuList, DualClassFirst, 0,
-                                   &DualClassRedraw, &DualClassEntries,
+                                   (uint8_t *)&DualClassRedraw, &DualClassEntries,
                                    &DualClassLine);
         if ((SpecialChoiceFlag && DualClassChoice == KEY_ESC) || DualClassChoice == 1)
             return NO_CLASS;

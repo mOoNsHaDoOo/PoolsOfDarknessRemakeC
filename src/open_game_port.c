@@ -59,7 +59,7 @@ void GamePortQueueRead(void)
  */
 void GamePortPoll(void)
 {
-    while ((int16_t)GetMsg(GamePortRequest->reply_port)) {
+    while ((int16_t)(uint32_t)GetMsg(GamePortRequest->reply_port)) {
         if (JoyEvent.code == IECODE_LBUTTON) {
             JoyButtonPressed = 1;
             JoyButtonDown = 1;

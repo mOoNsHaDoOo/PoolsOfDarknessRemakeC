@@ -230,5 +230,5 @@ void SaveCharacter(Player *pl, char *file_name)
         SetFileExtension(path, ExtPc, 1);
     }
     LoadTarget = pl;
-    RetryFileAccess(path, (FileCallback)WriteCharacterFile);
+    RetryFileAccess(path, FUNCTION_AS(FileCallback, WriteCharacterFile));
 }

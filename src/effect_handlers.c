@@ -27,8 +27,9 @@ extern __far char FmtGlbName[];         /* $27010 "%s.glb" */
 extern __far char FmtEntryNumber[];     /* $27017 "%d" */
 extern __far char MsgLoadingAsData[];   /* $2701A */
 
-/* EffectHandlers: see pod_vars.h */
-#define SET_HANDLER(type, fn)  (EffectHandlers[type] = (EffectHandler)(fn))
+/* EffectHandlers: see pod_vars.h.  The handlers are declared with the
+ * arguments they read (none for many): all are installed as EffectHandler */
+#define SET_HANDLER(type, fn)  (EffectHandlers[type] = FUNCTION_AS(EffectHandler, fn))
 extern void CharmedEffectTail(void);     /* $24270 an "rts" alone (assembler) */
 extern void HighlightedEffectTail(void); /* $256B2 an "rts" alone (assembler) */
 
@@ -415,7 +416,7 @@ void LoadDataFile(char *name, int16_t unused1, int16_t unused2, int16_t entry, u
         DataFileNumber = number;
         DataFileBuffer = buffer;
         DataFileName = glb_name;
-        LoadFromDisk(LoadGroup, glb_name, FILE_READ, (FileCallback)ReadDataFileBlock);
+        LoadFromDisk(LoadGroup, glb_name, FILE_READ, FUNCTION_AS(FileCallback, ReadDataFileBlock));
         AppendToLastGroup(buffer, DataBlockSize);
     }
     FreeResource(RESOURCE_DATA);

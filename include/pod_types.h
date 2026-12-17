@@ -36,6 +36,18 @@ struct Gadget;
 typedef int32_t GadgetHandler(struct Gadget *gadget, int16_t message, ...);
 typedef int32_t GadgetCallback(int16_t index, ...);
 
+/* A function used as one of another type, where the original really does
+ * so: a FileCallback that returns a word or a long, an EffectHandler that
+ * reads fewer arguments than it is passed, a call that pushes more
+ * arguments than the callee reads or keeps the whole D0 of a function
+ * returning a byte.  FUNCTION_AS(type, fn) is fn as a `type': the cast
+ * goes through AnyFunction, from which C converts to any function type
+ * (and GCC does not flag it).  tools/gcc_lint.h has its own definition. */
+typedef void (*AnyFunction)(void);
+#ifndef FUNCTION_AS
+#define FUNCTION_AS(type, fn)  ((type)(AnyFunction)(fn))
+#endif
+
 /* Helpers that Ghidra's decompiler uses for partial-register operations */
 #define CONCAT11(h,l)  ((UWORD)(((UWORD)(UBYTE)(h) << 8) | (UBYTE)(l)))
 #define CONCAT22(h,l)  ((ULONG)(((ULONG)(UWORD)(h) << 16) | (UWORD)(l)))

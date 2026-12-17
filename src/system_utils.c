@@ -320,7 +320,7 @@ void PrintFormatted(char *format, ...)
     va_list args;
 
     va_start(args, format);
-    FormatCore(format, args, PrintFmtPutChar,
+    FormatCore(format, (uint8_t *)args, PrintFmtPutChar,
                PrintFmtCommands, PrintFmtSetRow, PrintFmtSetColumn, PrintFmtSetColour);
 }
 

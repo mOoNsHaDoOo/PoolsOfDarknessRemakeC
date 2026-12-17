@@ -132,7 +132,7 @@ int8_t ReadFileIntoGroup(int16_t file, int32_t size)
 void LoadResourceFile(int16_t disk, char *name, int16_t id)
 {
     if (!SetupResourceGroup(name, id))
-        LoadFromDisk((int8_t)disk, name, FILE_READ, (FileCallback)ReadRestIntoGroup);
+        LoadFromDisk((int8_t)disk, name, FILE_READ, FUNCTION_AS(FileCallback, ReadRestIntoGroup));
 }
 
 /*

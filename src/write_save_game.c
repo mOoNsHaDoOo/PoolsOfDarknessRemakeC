@@ -85,7 +85,7 @@ void ChooseSaveSlot(void)
     FormatTo(path, FmtSaveSlotName, SaveNameBase2, (int16_t)slot);
     SetFileExtension(path, ExtParty2, 1);
     CharacterSource = SOURCE_SAVE_DISK;
-    if (!RetryFileAccess(path, (FileCallback)WriteSaveGame)) {
+    if (!RetryFileAccess(path, FUNCTION_AS(FileCallback, WriteSaveGame))) {
         ClearStatusLine();
         return;
     }

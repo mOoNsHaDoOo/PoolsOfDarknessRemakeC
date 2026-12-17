@@ -12,8 +12,8 @@
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
-#include <dos.h>
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
 
 /* strings of this module (code hunk) */

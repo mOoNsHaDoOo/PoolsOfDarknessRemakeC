@@ -65,7 +65,8 @@ int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, FileCallback callback
                 if (mode == FILE_DELETE)
                     FileDelete(path);
                 if (mode != FILE_READ)
-                    LoadFromDisk(DISK_SAVE, SpinDiskFile, FILE_READ, (FileCallback)ReadFileToEnd);
+                    LoadFromDisk(DISK_SAVE, SpinDiskFile, FILE_READ,
+                                 FUNCTION_AS(FileCallback, ReadFileToEnd));
                 ShowFrontScreen();
                 return 1;
             }

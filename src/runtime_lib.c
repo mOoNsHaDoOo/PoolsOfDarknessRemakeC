@@ -84,6 +84,7 @@ void DoBeginIO(void *request)
     void *DeviceBase = req->device;
 
     DevBeginIO(req);
+    (void)DeviceBase;   /* read by the #pragma libcall (GCC ignores it) */
 }
 
 /*

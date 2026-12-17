@@ -32,7 +32,7 @@ extern char *DifficultyMenuText;       /* $735A6 */
 extern char *GameSpeedLabel;            /* $733E2 */
 extern char *GameSpeedTitle;            /* $734BA */
 extern char *GameSpeedMenuText;        /* $7353A */
-extern uint8_t *AltMenuText;              /* $735A2 */
+extern char *AltMenuText;                 /* $735A2 */
 
 /* spells */
 extern int8_t ExtraMageSpells;            /* $757B1 magic-user spells allowed beyond the table */
@@ -210,7 +210,7 @@ extern uint8_t PartyMenuEnabled[PM_BUTTONS];     /* $73286 the buttons enabled (
 extern char *AimRangeLabel;                      /* $733F2 label of the range */
 extern char *AimMenuTitle;                       /* $734BE title of the aiming menu */
 extern char *SourceMenuText;                  /* $7351A its entries: this game, secret disk, exit */
-extern uint8_t *SaveSlotMenu;                    /* $73532 entries A .. J */
+extern char *SaveSlotMenu;                       /* $73532 entries A .. J */
 extern int16_t WaitPointerImage;                 /* $7385E pointer library (< 0: the default pointers) */
 extern uint8_t UseDiskVolumes;                   /* $73882 the disks have volume names */
 extern uint8_t SaveDiskLetter;                   /* $73888 letter of the save disk */

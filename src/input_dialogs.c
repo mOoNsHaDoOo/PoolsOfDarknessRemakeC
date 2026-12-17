@@ -184,8 +184,8 @@ int8_t InputString(char *prompt, char *buffer, int16_t max_len, int16_t x_offset
  */
 int16_t InputNumber(int16_t min, int16_t max, char *prompt, int16_t first_arg)
 {
-    uint8_t typed[8];
-    uint8_t prompt_text[80];
+    char typed[8];
+    char prompt_text[80];
     int16_t digits, rest, value;
 
     /* room for the digits of max, and a sign */
@@ -295,11 +295,12 @@ void PopMessageWindow(void)
  * PrintMessageV   [$4ec0c]
  * Clears the message window and prints the formatted message centred in
  * it, cut to the width of the window.  (The text is passed on as a
- * format: a '%' in it is read as a command.)
+ * format: a '%' in it is read as a command.)  'args': the arguments on
+ * the stack, as the bytes FormatCore reads (the callers pass a va_list).
  */
 void PrintMessageV(char *format, uint8_t *args)
 {
-    uint8_t text[80];
+    char text[80];
     int16_t bottom, right;
 
     VirtualOffsetToPixel(WIN_Y, MESSAGE_RIGHT - WIN_X, MESSAGE_HEIGHT, 0,
@@ -322,7 +323,7 @@ void PrintMessage(char *format, ...)
     va_list args;
 
     va_start(args, format);
-    PrintMessageV(format, args);
+    PrintMessageV(format, (uint8_t *)args);
 }
 
 /*
@@ -335,7 +336,7 @@ void PrintMessageNoWait(char *format, ...)
 
     va_start(args, format);
     SelectDrawBuffer(1);
-    PrintMessageV(format, args);
+    PrintMessageV(format, (uint8_t *)args);
 }
 
 /*
@@ -350,7 +351,7 @@ void PrintMessageWait(char *format, ...)
 
     va_start(args, format);
     SelectDrawBuffer(1);
-    PrintMessageV(format, args);
+    PrintMessageV(format, (uint8_t *)args);
     if (MessageBeepFlag)
         Beep();
     if (WaitPointerImage >= 0)
@@ -379,7 +380,7 @@ int16_t MessageAskYesNo(char *format, ...)
 
     SelectDrawBuffer(1);
     if (format != NULL)
-        PrintMessageV(format, args);
+        PrintMessageV(format, (uint8_t *)args);
     Beep();
     FlushInput();
     for (;;) {

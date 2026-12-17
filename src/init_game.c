@@ -191,7 +191,7 @@ void InitGame(void)
     }
     FreePicture(&ComSprPicture);
 
-    LoadFromDisk(DISK_1, NameItemsDat, FILE_READ, (FileCallback)ReadItemTypes);
+    LoadFromDisk(DISK_1, NameItemsDat, FILE_READ, FUNCTION_AS(FileCallback, ReadItemTypes));
     BackdropShown = 0;
     BackdropChanged = 0;
     InitSpellHandlers();

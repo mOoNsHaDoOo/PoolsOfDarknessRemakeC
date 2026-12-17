@@ -12,8 +12,8 @@
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
-#include <dos.h>
 #include "pod.h"
+#include "pod_regs.h"
 #include "pod_vars.h"
 #include "pod_game.h"
 
@@ -293,7 +293,7 @@ void EclLoadMonster(void)
     last = PartyList;
     LoadCombatSprites(NameCPic, icons, NextMonsterIconSlot);
     monster->icon_slot = NextMonsterIconSlot;
-    while (last->next != NULL)
+    while (last->next)     /* a test of the pointer: with != NULL SAS/C reads it twice */
         last = last->next;
     last->next = monster;
     last = last->next;

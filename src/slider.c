@@ -35,8 +35,9 @@ extern __far char StrInputDevice[];     /* $59B48 */
 
 /* a horizontal slider is drawn by a function that does nothing (the
  * original passes it the position and a picture) */
+typedef void (*SliderPictureFn)(int16_t y, int16_t x, int16_t lib, int16_t picture, int16_t n);
 #define DrawHorizontalSlider(y, x, lib, pic, n) \
-    ((void (*)(int16_t, int16_t, int16_t, int16_t, int16_t))SliderHookNop)(y, x, lib, pic, n)
+    FUNCTION_AS(SliderPictureFn, SliderHookNop)(y, x, lib, pic, n)
 
 /* the original sign-extends the byte result to a word and returns the
  * whole register: the high word is whatever the callee left there (sic) */
@@ -47,8 +48,8 @@ extern __far char StrInputDevice[];     /* $59B48 */
 typedef int32_t (*ArrowRepeatD0)(Gadget *slider, int16_t y, int16_t x, int16_t picture,
                                  int16_t step);
 typedef int32_t (*DragKnobD0)(Gadget *slider, int16_t grab_offset);
-#define ARROW_REPEAT_D0  ((ArrowRepeatD0)SliderArrowRepeat)
-#define DRAG_KNOB_D0     ((DragKnobD0)SliderDragKnob)
+#define ARROW_REPEAT_D0  FUNCTION_AS(ArrowRepeatD0, SliderArrowRepeat)
+#define DRAG_KNOB_D0     FUNCTION_AS(DragKnobD0, SliderDragKnob)
 
 /*
  * GadgetBroadcast   [$58d6a]

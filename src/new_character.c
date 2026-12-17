@@ -35,6 +35,7 @@ int8_t EditCombatIcon(void)
     struct Player spare_copy;
 
     frame_link = 0;
+    (void)frame_link;   /* only its place on the stack matters */
     LoadCharacterIcon(1);
     SavedIconSlot = CurrentPlayer->icon_slot;
     CurrentPlayer->icon_slot = ICON_EDITED;

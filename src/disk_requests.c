@@ -154,7 +154,7 @@ void CheckSaveDisk(void)
     int8_t protected;
     int8_t key;
 
-    LoadFromDisk(DISK_SAVE, FileWriteMe, FILE_READ, (FileCallback)StoreSaveDiskPath);
+    LoadFromDisk(DISK_SAVE, FileWriteMe, FILE_READ, FUNCTION_AS(FileCallback, StoreSaveDiskPath));
     protected = 1;
     lock = Lock(SaveDiskPath, ACCESS_READ);
     if (lock != 0) {
@@ -179,8 +179,8 @@ void CheckSaveDisk(void)
     PrintAt(6, 18, COLOUR_WHITE, 0, MsgWriteProtect8);
     SetDrawMode(0);
     UpdateScreen();
-    key = ((ChooseMenu8Fn)ChooseMenu)(MsgContinueAnyway, MenuYesNo,
-                                      10, 10, 15, 0, 0, (int8_t)caller_d5);
+    key = FUNCTION_AS(ChooseMenu8Fn, ChooseMenu)(MsgContinueAnyway, MenuYesNo,
+                                                 10, 10, 15, 0, 0, (int8_t)caller_d5);
     if (key == 'N')
         QuitGame();
 }

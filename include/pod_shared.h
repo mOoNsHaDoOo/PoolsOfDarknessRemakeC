@@ -262,7 +262,8 @@ typedef int32_t (*GlibConverter)(int16_t group, int32_t offset, int32_t size);
 
 /* what TryLoadFile and LoadFromDisk do with the open file: (file handle,
  * full path), non zero when done.  The callbacks return a byte, a word or
- * a long: only the low byte is tested */
+ * a long: only the low byte is tested (FUNCTION_AS turns those into a
+ * FileCallback) */
 typedef int8_t (*FileCallback)(int16_t file, char *path);
 
 /* pictures of the combat map */

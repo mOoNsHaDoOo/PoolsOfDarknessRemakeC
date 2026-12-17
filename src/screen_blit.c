@@ -261,7 +261,7 @@ void LoadFontFile(int16_t disk, char *name)
     strcpy(file_name, name);
     FontExtraGlyphsLoaded = 0;
     SetFileExtension(file_name, FontExtension, 1);
-    LoadFromDisk((int8_t)disk, file_name, FILE_READ, (FileCallback)ReadFontFile);
+    LoadFromDisk((int8_t)disk, file_name, FILE_READ, FUNCTION_AS(FileCallback, ReadFontFile));
 }
 
 /*

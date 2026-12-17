@@ -61,4 +61,5 @@ void LoadImagePalette(int16_t res, int16_t entry)
     MoveMem(data, cycles, info.cycles << 2);
     /* the original passes (first, count, rgb, info.cycles, cycles) */
     PaletteHookNop();
+    (void)first;        /* computed for that call only */
 }

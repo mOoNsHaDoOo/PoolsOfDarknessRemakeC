@@ -71,5 +71,5 @@ void LoadVaultFile(void)
     if (VaultSlot == VAULT_NONE)
         return;
     FormatTo(path, FmtVaultFile, (int16_t)(int8_t)VaultSlot);
-    LoadFromDisk(DISK_SAVE, path, FILE_READ, (FileCallback)ReadVault);
+    LoadFromDisk(DISK_SAVE, path, FILE_READ, FUNCTION_AS(FileCallback, ReadVault));
 }
