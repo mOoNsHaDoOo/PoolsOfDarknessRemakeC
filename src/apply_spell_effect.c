@@ -22,10 +22,10 @@ extern __far char MsgIsUnaffected[];    /* $23B90 */
 void ApplySpellEffect(Player *pl, int16_t type, int16_t duration, int16_t param, int16_t call_on_remove,
                       int16_t save_kind, int16_t saved, char *message)
 {
-    uint8_t t = (uint8_t)type;
+    uint8_t effect_type = (uint8_t)type;
     struct Effect *eff;
 
-    IncomingEffect = t;
+    IncomingEffect = effect_type;
     TriggerEvent(EVENT_SPELL_REACHES, &pl);
     if (!IncomingEffect || ((int8_t)saved && (int8_t)save_kind == SAVE_NEGATES)) {
         PlayerMessage(pl, MsgIsUnaffected, PANEL_MESSAGE_ROW, 1);
@@ -34,8 +34,8 @@ void ApplySpellEffect(Player *pl, int16_t type, int16_t duration, int16_t param,
     /* the effect already there is replaced, unless it is permanent */
     if (FindEffect(pl, IncomingEffect, &eff) &&
         eff->duration != 0)
-        RemoveEffect(pl, t, eff);
-    AddEffect(pl, t, duration, (uint8_t)param, (int8_t)call_on_remove);
+        RemoveEffect(pl, effect_type, eff);
+    AddEffect(pl, effect_type, duration, (uint8_t)param, (int8_t)call_on_remove);
     if (message != NULL && *message != '\0') {
         ShowCombatHit(pl, 1, message);
         ClearMessageArea();

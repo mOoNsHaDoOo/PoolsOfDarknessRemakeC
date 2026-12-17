@@ -544,7 +544,7 @@ int32_t RadioButtonGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, 
     int16_t top, left, bottom, right;
     int16_t length;
     int16_t number;
-    Gadget *head;
+    Gadget *group;
 
     switch (message) {
     case GMSG_DRAW:
@@ -570,9 +570,9 @@ int32_t RadioButtonGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, 
         return arg1 < top && arg2 < left;
     case GMSG_ACTIVATE:
         number = 0;
-        for (head = gadget; head->handler != GadgetClasses[1]; head--)
+        for (group = gadget; group->handler != GadgetClasses[1]; group--)
             number++;
-        RadioGroupGadgetHandler(head, GMSG_ACTIVATE, number, 0);
+        RadioGroupGadgetHandler(group, GMSG_ACTIVATE, number, 0);
         if (gadget->callback)
             gadget->callback(GADGET_INDEX(gadget));
         return 0;

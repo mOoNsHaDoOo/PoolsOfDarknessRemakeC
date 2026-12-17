@@ -23,17 +23,17 @@ void BeginCasting(int16_t spell, int16_t ai, uint8_t *done)
 {
     struct Player *caster = CurrentPlayer;
     struct Player *next;
-    uint8_t id, delay, pos;
-    uint8_t choose_flag = 1;    /* ChooseSpell in/out */
-    int16_t choose_index = -1;   /* ChooseSpell in/out */
+    uint8_t spell_id, delay, order_pos;
+    uint8_t has_spells = 1;    /* ChooseSpell in/out */
+    int16_t cursor = -1;   /* ChooseSpell in/out */
 
     *done = 0;
-    id = (uint8_t)spell;
-    if (id == 0)
-        id = ChooseSpell(0, 1, &choose_index, &choose_flag);
-    if (id != 0 && !SpellTable[id].combat_usable) {
+    spell_id = (uint8_t)spell;
+    if (spell_id == 0)
+        spell_id = ChooseSpell(0, 1, &cursor, &has_spells);
+    if (spell_id != 0 && !SpellTable[spell_id].combat_usable) {
         ShowStatus(MsgCampOnlySpell);
-        id = 0;
+        spell_id = 0;
     }
     if (!(int8_t)ai) {
         CenterViewOnCursor();
@@ -42,19 +42,19 @@ void BeginCasting(int16_t spell, int16_t ai, uint8_t *done)
         SetCombatantFrame(caster, VIEW_MARGIN, 1);
         ShowCombatantPanel(caster);
     }
-    if (id == 0)
+    if (spell_id == 0)
         return;
 
-    delay = SpellTable[id].casting_time / 3;
+    delay = SpellTable[spell_id].casting_time / 3;
     if (delay == 0) {
-        CastSpell(id, (int8_t)ai, 1, done);
+        CastSpell(spell_id, (int8_t)ai, 1, done);
         *done = ResetCombatTurn(caster);
         return;
     }
 
     *done = 1;
     PlayerMessage(caster, MsgBeginsCasting, PANEL_MESSAGE_ROW, 1);
-    caster->turn->spell = id;
+    caster->turn->spell = spell_id;
     if (delay < caster->turn->initiative)
         caster->turn->initiative -= delay;
     else
@@ -62,18 +62,18 @@ void BeginCasting(int16_t spell, int16_t ai, uint8_t *done)
 
     /* move back in the turn order behind those with more initiative
      * (equal: one chance in two) */
-    pos = TurnOrderIndex;
-    next = TurnOrder[pos + 1];
+    order_pos = TurnOrderIndex;
+    next = TurnOrder[order_pos + 1];
     while (next != NULL) {
         if (next->turn->initiative <= caster->turn->initiative) {
             if (next->turn->initiative != caster->turn->initiative || RollDice(1, 2) != 1)
                 break;
         }
-        TurnOrder[pos] = next;
-        pos++;
-        next = TurnOrder[pos + 1];
+        TurnOrder[order_pos] = next;
+        order_pos++;
+        next = TurnOrder[order_pos + 1];
     }
-    TurnOrder[pos] = caster;
+    TurnOrder[order_pos] = caster;
     TurnOrderIndex--;
     *done = 1;
 }

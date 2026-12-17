@@ -45,9 +45,9 @@ static void clear_box(void)
     ClearTextArea(PANEL_LEFT, AGE_BOX_TOP, BOX_RIGHT, AGE_BOX_BOTTOM);
 }
 
-static void show_box(int16_t color, char *text)
+static void show_box(int16_t colour, char *text)
 {
-    PrintTextBox(PANEL_LEFT, AGE_BOX_TOP, BOX_RIGHT, AGE_BOX_BOTTOM, color, 0, 1, text);
+    PrintTextBox(PANEL_LEFT, AGE_BOX_TOP, BOX_RIGHT, AGE_BOX_BOTTOM, colour, 0, 1, text);
     ShowMessageAndWait(COLOUR_NORMAL, 0, TextPressToContinue);
 }
 

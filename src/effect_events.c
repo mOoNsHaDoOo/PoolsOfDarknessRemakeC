@@ -55,13 +55,13 @@ void MakeRandomScroll(struct ItemRecord *scroll)
  */
 void EclWriteCharVar(int16_t var, int16_t value)
 {
-    uint16_t v = var;
+    uint16_t char_var = var;
 
-    if (v >= CV_MEMORIZED && v <= CV_MEMORIZED + MEMORIZED_SIZE - 1) {
-        CurrentPlayer->memorized[v - CV_MEMORIZED] = (uint8_t)value;
+    if (char_var >= CV_MEMORIZED && char_var <= CV_MEMORIZED + MEMORIZED_SIZE - 1) {
+        CurrentPlayer->memorized[char_var - CV_MEMORIZED] = (uint8_t)value;
         return;
     }
-    switch (v) {
+    switch (char_var) {
     case CV_AGE:
         CurrentPlayer->age = value;
         break;
@@ -70,7 +70,7 @@ void EclWriteCharVar(int16_t var, int16_t value)
         break;
     case CV_MONEY + 0: case CV_MONEY + 1: case CV_MONEY + 2:
     case CV_MONEY + 3: case CV_MONEY + 4: case CV_MONEY + 5:
-        switch ((int8_t)((v - CV_MONEY) >> 1)) {
+        switch ((int8_t)((char_var - CV_MONEY) >> 1)) {
         case 0:  CurrentPlayer->platinum = value; break;
         case 1:  CurrentPlayer->gems = value; break;
         default: CurrentPlayer->jewelry = value; break;
@@ -136,16 +136,16 @@ void RemoveEffect(Player *pl, int16_t type, struct Effect *effect)
 {
     struct Effect *eff = effect;
     struct Effect *prev;
-    uint8_t t = (uint8_t)type;
+    uint8_t effect_type = (uint8_t)type;
 
     if (eff == NULL) {
-        for (eff = pl->effects; eff != NULL && eff->type != t; eff = eff->next)
+        for (eff = pl->effects; eff != NULL && eff->type != effect_type; eff = eff->next)
             ;
     }
     if (eff == NULL)
         return;
     if (eff->call_on_remove)
-        CallEffectHandler(t, pl, eff, 1);
+        CallEffectHandler(effect_type, pl, eff, 1);
     if (pl->effects == eff) {
         pl->effects = eff->next;
     } else {
@@ -154,11 +154,11 @@ void RemoveEffect(Player *pl, int16_t type, struct Effect *effect)
         prev->next = eff->next;
     }
     PoolFree(eff, sizeof(struct Effect), &EffectPool);
-    if (t == EF_FRIENDLY)
+    if (effect_type == EF_FRIENDLY)
         RecomputeStat(pl, AB_CHA);
-    if (t == EF_ENLARGED || t == EF_STRENGTHENED)
+    if (effect_type == EF_ENLARGED || effect_type == EF_STRENGTHENED)
         RecomputeStat(pl, AB_STR);
-    if (t == EF_MENTALLY_ENFEEBLED) {
+    if (effect_type == EF_MENTALLY_ENFEEBLED) {
         RecomputeStat(pl, AB_INT);
         RecomputeStat(pl, AB_WIS);
     }
@@ -203,26 +203,26 @@ void EffectEventCheck(Player **who, int16_t type)
     struct Effect *eff;
     struct AreaHit saved_area[60];
     struct Player *pl = PartyList;
-    uint8_t t = (uint8_t)type;
+    uint8_t effect_type = (uint8_t)type;
     uint8_t found = 0;
     uint8_t radius;
     uint8_t i;
     uint8_t size;
     int8_t y, x;
 
-    if (FindEffect(*who, t, &eff)) {
+    if (FindEffect(*who, effect_type, &eff)) {
         found = 1;
-    } else if (t == EF_SILENCED || t == EF_PROTECTED_FROM_EVIL_10FT ||
-               t == EF_PROTECTED_FROM_GOOD_10FT || t == EF_AFFECTED_BY_PRAYER) {
+    } else if (effect_type == EF_SILENCED || effect_type == EF_PROTECTED_FROM_EVIL_10FT ||
+               effect_type == EF_PROTECTED_FROM_GOOD_10FT || effect_type == EF_AFFECTED_BY_PRAYER) {
         CopyBytes(AreaFound, saved_area, sizeof(saved_area));
         for (; pl != NULL && !found; pl = pl->next) {
-            if (!FindEffect(pl, t, &eff))
+            if (!FindEffect(pl, effect_type, &eff))
                 continue;
             if (GameMode != GM_COMBAT) {
                 found = 1;
                 continue;
             }
-            radius = t == EF_AFFECTED_BY_PRAYER ? PRAYER_RADIUS : SEARCH_RADIUS;
+            radius = effect_type == EF_AFFECTED_BY_PRAYER ? PRAYER_RADIUS : SEARCH_RADIUS;
             size = CombatantSize(pl);
             y = CombatantY(pl);
             x = CombatantX(pl);
@@ -235,7 +235,7 @@ void EffectEventCheck(Player **who, int16_t type)
         CopyBytes(saved_area, AreaFound, sizeof(saved_area));
     }
     if (found)
-        CallEffectHandler(t, *who, eff, 0);
+        CallEffectHandler(effect_type, *who, eff, 0);
 }
 
 /*

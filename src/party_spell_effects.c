@@ -69,7 +69,7 @@ void ShowPartySpellEffects(void)
     struct Effect *ef;
     char name[41];
     uint8_t count;
-    int8_t redraw_flag;
+    int8_t redraw;
     int16_t cursor;
 
     PoolAlloc(&first, sizeof(TextLine), TextListPool);
@@ -94,12 +94,12 @@ void ShowPartySpellEffects(void)
         AddTextListLine(0, TextBlankLine, &last);
     }
 
-    redraw_flag = 1;
+    redraw = 1;
     cursor = 0;
     DrawPlainFrame();
     MenuInitEntries(1);
     ListMenu(EmptyTextPtr, ExitTextPtr, 1, 4, 0x26, 0x16, first, 1, -1,
-             &redraw_flag, &cursor, &last);
+             &redraw, &cursor, &last);
     MenuFree(&first);
     RedrawScreen();
 }

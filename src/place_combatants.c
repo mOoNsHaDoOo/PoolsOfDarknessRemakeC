@@ -142,7 +142,7 @@ int8_t PlaceCombatantInSpiral(int16_t index_word)
     uint8_t stage = 1;            /* 1 start of a ring, 2 and 3 its two sides */
     uint8_t ring = 0;
     uint8_t alt = 0;              /* how many times the group moved */
-    uint8_t dir, d, k, wall_dir;
+    uint8_t dir, step_dir, k, wall_dir;
     int8_t dx, dy;
     int8_t gx, gy;                /* the group, in dungeon squares */
     int8_t ring_x, ring_y;        /* corner of the ring */
@@ -155,9 +155,9 @@ int8_t PlaceCombatantInSpiral(int16_t index_word)
         dir = DeployRingDirs[DeployGroupDir[PlacingSide]][alt] / 2;
         switch (stage) {
         case 1:
-            d = CombatFacingOfDir[(dir + 2) % 4];
-            dx = DirDX[d];
-            dy = DirDY[d];
+            step_dir = CombatFacingOfDir[(dir + 2) % 4];
+            dx = DirDX[step_dir];
+            dy = DirDY[step_dir];
             ring_x = dx * ring + DeployRingStartX[alt > 0][dir];
             ring_y = dy * ring + DeployRingStartY[alt > 0][dir];
             x = ring_x;
@@ -167,18 +167,18 @@ int8_t PlaceCombatantInSpiral(int16_t index_word)
             steps = 1;
             break;
         case 2:
-            d = CombatFacingOfDir[(dir + 1) % 4];
-            dx = DirDX[d];
-            dy = DirDY[d];
+            step_dir = CombatFacingOfDir[(dir + 1) % 4];
+            dx = DirDX[step_dir];
+            dy = DirDY[step_dir];
             x = dx * side_len + ring_x;
             y = dy * side_len + ring_y;
             stage = 3;
             steps++;
             break;
         case 3:
-            d = CombatFacingOfDir[(dir + 3) % 4];
-            dx = DirDX[d];
-            dy = DirDY[d];
+            step_dir = CombatFacingOfDir[(dir + 3) % 4];
+            dx = DirDX[step_dir];
+            dy = DirDY[step_dir];
             x = dx * side_len + ring_x;
             y = dy * side_len + ring_y;
             stage = 2;

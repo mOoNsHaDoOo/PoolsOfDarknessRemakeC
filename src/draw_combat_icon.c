@@ -67,24 +67,24 @@ void DrawCombatIconStub(void)
 void LoadMapIconSet(int16_t set, int16_t index)
 {
     char file[14];
-    uint8_t n = (uint8_t)set;
-    uint8_t i = (uint8_t)index;
+    uint8_t set_id = (uint8_t)set;
+    uint8_t slot = (uint8_t)index;
     int16_t dungeon;
 
-    if (n >= 200) {
+    if (set_id >= 200) {
         dungeon = 0;
         FormatTo(file, FmtIconFileOutdoor, dungeon);
     } else {
         dungeon = 1;
         FormatTo(file, FmtIconFileDungeon, dungeon);
     }
-    MapIconSetIds[i] = n;
-    MapIconSetIsDungeon[i] = dungeon;
+    MapIconSetIds[slot] = set_id;
+    MapIconSetIsDungeon[slot] = dungeon;
     if (!dungeon)
         SetPictureGroup(DISK_1);
     else
         SetPictureGroup(DISK_2);
-    LoadPicture(file, n, 1, 7, &MapIconSets[i]);
+    LoadPicture(file, set_id, 1, 7, &MapIconSets[slot]);
     if (!dungeon)
         SetPictureGroup(DISK_2);
     FlushKeys();

@@ -68,7 +68,7 @@ int8_t PlaceCombatant(Player *pl, int16_t x, int16_t y, int16_t revive);
 void SetCombatantFrame(Player *pl, int16_t margin, int16_t mark);
 void ClipCombatView(void);
 int8_t CombatCellWithOverlays(int16_t x, int16_t y);
-int8_t DirectionBetween(int16_t x1, int16_t y1, int16_t x2, int16_t y2);
+int8_t DirectionBetween(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y);
 int8_t DirectionToward(Player *from, Player *to);
 void DrawCombatCell(int16_t view_x, int16_t view_y, int16_t map_x, int16_t map_y);
 int8_t TempleRefuse(char *message);

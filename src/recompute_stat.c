@@ -98,16 +98,16 @@ void KeepBestStrength(uint8_t *best_exc, uint8_t *cand_exc, uint8_t *best, uint8
  * +5 per level for constitution 15..19, then 5, 6, 7; the others +1 for
  * 15 and +2 above.
  */
-void AddConHitPointBonus(int16_t cls, int16_t levels, uint8_t *bonus, uint8_t *con)
+void AddConHitPointBonus(int16_t cls_word, int16_t levels, uint8_t *bonus, uint8_t *con)
 {
-    int8_t c = (int8_t)cls;
+    int8_t cls = (int8_t)cls_word;
     uint8_t lv = (uint8_t)levels;
 
-    if (lv >= MaxHitDiceLevels[c])
-        lv = MaxHitDiceLevels[c] - 1;
-    if (c == CL_RANGER)
+    if (lv >= MaxHitDiceLevels[cls])
+        lv = MaxHitDiceLevels[cls] - 1;
+    if (cls == CL_RANGER)
         lv++;
-    if (c == CL_FIGHTER || c == CL_PALADIN || c == CL_RANGER || c == CL_KNIGHT) {
+    if (cls == CL_FIGHTER || cls == CL_PALADIN || cls == CL_RANGER || cls == CL_KNIGHT) {
         switch (*con) {
         case 15: case 16: case 17: case 18: case 19:
             *bonus += (*con - 14) * lv;
@@ -148,7 +148,7 @@ void RecomputeStat(Player *pl, int16_t stat)
     int8_t st = (int8_t)stat;
     struct RecomputeStatFrame f;
     struct Item *item;
-    uint8_t kind;
+    uint8_t power;
     uint8_t old_max;
     uint8_t classes;
     uint8_t lv;
@@ -164,10 +164,10 @@ void RecomputeStat(Player *pl, int16_t stat)
     for (; item != NULL; item = item->next) {
         if (item->spell_slot[3] <= EFFECT_PASSIVE || !item->readied)
             continue;
-        kind = item->spell_slot[3] & EFFECT_MASK;
+        power = item->spell_slot[3] & EFFECT_MASK;
         if (st != AB_STR)
             continue;
-        switch (kind) {
+        switch (power) {
         case POWER_STR_18_100:
             f.cand = STR_18;
             f.cand_exc = EXC_MAX;

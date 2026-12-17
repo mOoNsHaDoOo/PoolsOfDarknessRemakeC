@@ -76,7 +76,7 @@ int16_t FreeResource(int16_t id)
 void ResetResources(char *name)
 {
     char base[FILE_NAME_SIZE];
-    int16_t g;
+    int16_t group;
 
     if (name == NULL) {
         ResourceGroupCount = 0;
@@ -85,9 +85,9 @@ void ResetResources(char *name)
     }
     FilePartOf(name, base);
     base[GROUP_NAME_SIZE - 1] = 0;
-    for (g = 0; g < ResourceGroupCount; g++) {
-        if (StringsEqualNoCase(ResourceGroupNames[g], base))
-            DeleteResourceGroup(g--);
+    for (group = 0; group < ResourceGroupCount; group++) {
+        if (StringsEqualNoCase(ResourceGroupNames[group], base))
+            DeleteResourceGroup(group--);
     }
 }
 
@@ -152,14 +152,14 @@ uint8_t *ResourceAddr(int16_t id)
 int32_t ResourceSize(int16_t id)
 {
     int32_t size;
-    int16_t g;
+    int16_t group;
 
     if (id < 0) {
         size = ResourceMemEnd - ResourceTable[0];
         if (id != RES_AREA_SIZE) {
-            for (g = 0; g < ResourceGroupCount; g++) {
-                if (FindByteIndex(ResourceIndex, RESOURCE_IDS, g) < RESOURCE_IDS)
-                    size -= ResourceTable[g + 1] - ResourceTable[g];
+            for (group = 0; group < ResourceGroupCount; group++) {
+                if (FindByteIndex(ResourceIndex, RESOURCE_IDS, group) < RESOURCE_IDS)
+                    size -= ResourceTable[group + 1] - ResourceTable[group];
             }
         }
         return size;
@@ -176,19 +176,19 @@ int32_t ResourceSize(int16_t id)
  */
 int32_t ResizeResourceGroup(int16_t id, int32_t delta)
 {
-    int16_t g;
+    int16_t group;
 
     if (ResourceSize(id) < -delta)
         delta = -ResourceSize(id);
     if (delta != 0) {
         if (delta > 0 && !EnsureFarMemory(delta))
             return 0;
-        g = ResourceIndex[id] + 1;
-        if (g < ResourceGroupCount)
-            ResourceMoveBytes(ResourceTable[g], (ResourceTable[g] + delta),
-                              ResourceTable[ResourceGroupCount] - ResourceTable[g]);
-        for (; g <= ResourceGroupCount; g++)
-            ResourceTable[g] += delta;
+        group = ResourceIndex[id] + 1;
+        if (group < ResourceGroupCount)
+            ResourceMoveBytes(ResourceTable[group], (ResourceTable[group] + delta),
+                              ResourceTable[ResourceGroupCount] - ResourceTable[group]);
+        for (; group <= ResourceGroupCount; group++)
+            ResourceTable[group] += delta;
     }
     note_min_free();
     return 1;

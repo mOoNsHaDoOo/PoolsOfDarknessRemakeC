@@ -182,7 +182,7 @@ void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_
     int8_t magic_seen, plural;
     struct Player *pl;
     struct Effect *effect;
-    char count[41];
+    char count_text[41];
     uint8_t n, known;
 
     it->name[0] = '\0';
@@ -219,8 +219,8 @@ void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_
         if (!((known >> (n - 1)) & 1))
             continue;
         if (it->type == IT_BUNDLE && n == 2) {
-            strcpy(count, FormatText(FmtItemCount, (uint16_t)it->quantity));
-            strcpy(it->name, FormatText(FmtItemWord1, it->name, count));
+            strcpy(count_text, FormatText(FmtItemCount, (uint16_t)it->quantity));
+            strcpy(it->name, FormatText(FmtItemWord1, it->name, count_text));
         } else {
             strcpy(it->name, FormatText(FmtItemWord2, it->name,
                                                 ItemNameWords[it->name_word[n - 1]]));
