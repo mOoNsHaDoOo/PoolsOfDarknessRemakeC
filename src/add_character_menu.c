@@ -66,7 +66,7 @@ void AddCharacterMenu(void)
         struct TextLine *line;  /* ListMenu: the line chosen */
         struct TextLine *files; /* file names, one per line */
         struct TextLine *names; /* the list shown */
-    } v;
+    } f;
 
     ClearTextArea(1, 1, BOX_RIGHT, 0x16);
     MenuInitEntries(2);
@@ -87,60 +87,60 @@ void AddCharacterMenu(void)
         break;
     }
 
-    ListCharacterFiles(&v.names, &v.files, 0);
-    if (v.names == NULL)
+    ListCharacterFiles(&f.names, &f.files, 0);
+    if (f.names == NULL)
         return;
-    v.line = v.names;
-    v.selected = 0;
+    f.line = f.names;
+    f.selected = 0;
     do {
-        for (v.line = v.names; v.line != NULL; v.line = v.line->next) {
-            if (IsNameInParty(v.line->text))
-                strcpy(v.line->text, FormatText(FmtInParty, v.line));
+        for (f.line = f.names; f.line != NULL; f.line = f.line->next) {
+            if (IsNameInParty(f.line->text))
+                strcpy(f.line->text, FormatText(FmtInParty, f.line));
         }
-        v.redraw = 1;
+        f.redraw = 1;
         MenuInitEntries(1);
         choice = ListMenu(AddTitleText, AddMenuText, 1, 2, BOX_RIGHT, 0x16,
-                          v.names, 1, 0,
-                          &v.redraw, &v.selected, &v.line);
+                          f.names, 1, 0,
+                          &f.redraw, &f.selected, &f.line);
         if (SpecialChoiceFlag && choice == KEY_ESC)
             choice = ADD_EXIT;
-        if (choice != ADD_CHOSEN || v.line->text[0] == MARK_IN_PARTY)
+        if (choice != ADD_CHOSEN || f.line->text[0] == MARK_IN_PARTY)
             continue;
 
-        PoolAlloc(&v.pl, PLAYER_SIZE, &PlayerPool);
-        file = MenuEntryAt(v.selected, v.files)->text;
+        PoolAlloc(&f.pl, PLAYER_SIZE, &PlayerPool);
+        file = MenuEntryAt(f.selected, f.files)->text;
         /* (the original pushes two more words, 0 and 1, that LoadCharacter
          * ignores) */
-        LoadCharacter(file, v.pl);
-        strcpy(v.line->text, FormatText(FmtAdded, v.line));
+        LoadCharacter(file, f.pl);
+        strcpy(f.line->text, FormatText(FmtAdded, f.line));
         players = 0;
         if (PartyList == NULL) {
             GameVars->party_count = 0;
-            AddToParty(v.pl);
+            AddToParty(f.pl);
             LoadCharacterIcon(1);
             continue;
         }
         rangers = 0;
-        for (member = PartyList; member != NULL && member != v.pl; member = member->next) {
+        for (member = PartyList; member != NULL && member != f.pl; member = member->next) {
             if (member->control < CONTROL_NPC)
                 players++;
             if (member->level[CL_RANGER] > 0)
                 rangers++;
         }
         if (member == NULL &&
-            ((!(v.pl->control & CONTROL_NPC) && players < MAX_PLAYER_CHARACTERS) ||
-             ((v.pl->control & CONTROL_NPC) && GameVars->party_count < MAX_PARTY)) &&
-            (v.pl->level[CL_RANGER] == 0 || rangers < MAX_RANGERS)) {
-            AddToParty(v.pl);
+            ((!(f.pl->control & CONTROL_NPC) && players < MAX_PLAYER_CHARACTERS) ||
+             ((f.pl->control & CONTROL_NPC) && GameVars->party_count < MAX_PARTY)) &&
+            (f.pl->level[CL_RANGER] == 0 || rangers < MAX_RANGERS)) {
+            AddToParty(f.pl);
             LoadCharacterIcon(1);
-            if (!(v.pl->control & CONTROL_NPC))
+            if (!(f.pl->control & CONTROL_NPC))
                 players++;
             continue;
         }
-        if (v.pl->level[CL_RANGER] > 0 && rangers >= MAX_RANGERS)
+        if (f.pl->level[CL_RANGER] > 0 && rangers >= MAX_RANGERS)
             ShowStatus(MsgTooManyRangers);
-        PoolFree(v.pl, PLAYER_SIZE, &PlayerPool);
+        PoolFree(f.pl, PLAYER_SIZE, &PlayerPool);
     } while (choice != ADD_EXIT && players < MAX_PLAYER_CHARACTERS &&
              GameVars->party_count < MAX_PARTY);
-    FreeMenuPair(v.names, v.files);
+    FreeMenuPair(f.names, f.files);
 }

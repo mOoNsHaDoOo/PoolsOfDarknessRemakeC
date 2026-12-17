@@ -113,8 +113,8 @@ void __asm SndResetVoice(register __a0 struct SndChannel *channel);
 void __asm SndControlChange(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *msg,
                             register __a2 struct SndChannel *caller_a2);
 void __asm SndPitchBend(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *msg);
-int32_t __asm SndLongDivS(register __d0 int32_t a, register __d1 int32_t b);
-uint32_t __asm SndLongDivU(register __d0 uint32_t a, register __d1 uint32_t b);
+int32_t __asm SndLongDivS(register __d0 int32_t dividend, register __d1 int32_t divisor);
+uint32_t __asm SndLongDivU(register __d0 uint32_t dividend, register __d1 uint32_t divisor);
 int32_t __asm SndLongMul(register __d0 int32_t a, register __d1 int32_t b);
 
 /* this module */

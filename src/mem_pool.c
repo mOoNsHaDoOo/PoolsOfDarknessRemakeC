@@ -58,11 +58,11 @@ int8_t UpcaseChar(int16_t c)
  */
 int8_t AbsByte(int16_t value)
 {
-    int8_t v = (int8_t)value;
+    int8_t byte = (int8_t)value;
 
-    if (v <= 0)
-        v = -v;
-    return v;
+    if (byte <= 0)
+        byte = -byte;
+    return byte;
 }
 
 /*

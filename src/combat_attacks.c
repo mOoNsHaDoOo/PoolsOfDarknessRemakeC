@@ -102,7 +102,7 @@ void CombatStep(struct Player *mover, int16_t dir)
  */
 void CombatAttacks(struct Player *mover, int16_t dir)
 {
-    uint8_t idx, count, count_after, i, j, k, attack;
+    uint8_t idx, count, count_after, i, j, slot, attack;
     uint8_t facing;
     uint8_t left_behind[MAX_NEAR];   /* indexes into Combatants, 0 = none */
     struct Effect *found;
@@ -116,15 +116,15 @@ void CombatAttacks(struct Player *mover, int16_t dir)
         return;
 
     ClearMem(left_behind, MAX_NEAR);
-    k = 1;
+    slot = 1;
     for (i = 1; i <= count; i++) {
         if (!IsHelpless(NEAR_COMBATANT(i)) && !NEAR_COMBATANT(i)->turn->forced_flee &&
             !FindEffect(NEAR_COMBATANT(i), EF_BEFUDDLED, &found)) {
-            left_behind[k - 1] = NEAR_INDEX(i);
-            k++;
+            left_behind[slot - 1] = NEAR_INDEX(i);
+            slot++;
         }
     }
-    count = k - 1;
+    count = slot - 1;
 
     /* who is still next to it after the step */
     CombatantPos[idx].x += DirDX[(uint8_t)dir];

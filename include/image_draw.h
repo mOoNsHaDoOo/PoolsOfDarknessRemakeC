@@ -28,9 +28,9 @@ struct ImageInfo {
 void *TextHuffmanTable(void);         /* Huffman tables or struct LzwTable */
 uint8_t *ImageHeader(uint8_t *glib, int16_t entry, struct ImageInfo *info);  /* returns the data */
 uint8_t *ReadImageSize(uint8_t *data, uint16_t *packed_size, uint16_t *plane_size);
-int32_t InvertTileMaskCb(int16_t id, int32_t offset, int32_t result);
+int32_t InvertTileMaskCb(int16_t group, int32_t offset, int32_t size);
 void InvertBytes(uint8_t *end, uint8_t *data, int16_t count);
-void InvertImageMask(int16_t id, int32_t offset);
+void InvertImageMask(int16_t group, int32_t offset);
 void DrawImageBits(uint8_t *data, int16_t y, int16_t x, int16_t plane_size, int16_t rows, int16_t width,
                    int16_t planes, int16_t skip, int16_t mode);
 void DrawPackedPlanesImage(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t planes, int16_t skip_top,

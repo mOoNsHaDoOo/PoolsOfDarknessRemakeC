@@ -52,11 +52,12 @@ void TreasureAvailable(uint8_t *money, uint8_t *items)
         *items = 1;
 }
 
-/* value in platinum of a gem: 1d100 on the table */
-static int16_t gem_value(uint8_t roll, int16_t value)
+/* value in platinum of a gem: 1d100 on the table; previous is returned
+ * for a roll not on it */
+static int16_t gem_value(uint8_t roll, int16_t previous)
 {
     if (roll == 0 || roll > 100)
-        return value;               /* not on the table: unchanged */
+        return previous;            /* not on the table: unchanged */
     if (roll <= 25) return 5;
     if (roll <= 50) return 25;
     if (roll <= 70) return 50;
@@ -66,10 +67,10 @@ static int16_t gem_value(uint8_t roll, int16_t value)
 }
 
 /* value of a piece of jewelry: 1d100 picks a range */
-static int16_t jewel_value(uint8_t roll, int16_t value)
+static int16_t jewel_value(uint8_t roll, int16_t previous)
 {
     if (roll == 0 || roll > 100)
-        return value;               /* not on the table: unchanged */
+        return previous;            /* not on the table: unchanged */
     if (roll <= 10) return Random(450) + 50;
     if (roll <= 20) return Random(500) + 100;
     if (roll <= 40) return Random(750) + 150;

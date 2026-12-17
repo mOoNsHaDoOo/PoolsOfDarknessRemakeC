@@ -17,7 +17,7 @@ extern __far char FmtMoveLeft2[];       /* $16F67 */
 
 extern uint8_t StepTurns[][6];           /* $70D42 [deviation][try] turn of the try-th step */
 
-extern void CheckCombatantInCloud(struct Player *pl, int16_t p2, int16_t p3);  /* assembler */
+extern void CheckCombatantInCloud(struct Player *pl, int16_t save_allowed, int16_t no_stinking);  /* effect_events.c */
 
 #define AllyBoldness     MoraleValue
 #define BlockedSteps     MonsterMoveCount
@@ -33,14 +33,14 @@ int8_t AiTryTurnUndead(struct Player *pl)
 {
     int8_t turned = 0;
     struct Player *found;         /* output of FindUndead */
-    int8_t range;
+    int8_t max_type;
 
     if (pl->turn->fleeing)
         return 0;
-    range = ANY_UNDEAD;
+    max_type = ANY_UNDEAD;
     if (pl->turn->turned_undead < UndeadMonsterCount &&
         ((uint8_t)ClassLevel(pl, CL_CLERIC) > 0 || (uint8_t)ClassLevel(pl, CL_PALADIN) > 2) &&
-        FindUndead(pl, &found, &range)) {
+        FindUndead(pl, &found, &max_type)) {
         turned = 1;
         TurnUndead(pl);
     }
@@ -63,32 +63,32 @@ int8_t AiTryUseItem(struct Player *pl)
  * Where magic works, a monster (or a party member with the MagicOn cheat)
  * that can cast picks a spell; the more levels it has in the warrior
  * classes (fighter, paladin, ranger, knight: CL_KNIGHT .. CL_RANGER), the
- * less often it casts (roll 1d100 above 4 x levels, the product cut to a
+ * less often it casts (roll 1d100 above limit = 4 x levels, cut to a
  * byte), and only spells whose AI level passes 1d5.  Returns what
  * BeginCasting reports (the turn is over).
  */
 int8_t AiTryCast(struct Player *pl)
 {
     int8_t cast = 0;
-    uint8_t result;               /* address passed to BeginCasting */
+    uint8_t done;                 /* address passed to BeginCasting */
     uint8_t spell;
-    uint8_t levels;
+    uint8_t limit;
     int16_t sum;
 
     if (pl->turn->fleeing)
         return cast;
     if (GameVars->no_magic || !pl->turn->can_cast || (pl->control < 0x7f && !MagicOn))
         return cast;
-    result = 0;
+    done = 0;
     spell = AiChooseSpell(pl);      /* the original also passes a pointer it ignores */
     sum = (uint8_t)ClassLevel(pl, CL_FIGHTER);   /* the warrior classes */
     sum += (uint8_t)ClassLevel(pl, CL_PALADIN);
     sum += (uint8_t)ClassLevel(pl, CL_RANGER);
     sum += (uint8_t)ClassLevel(pl, CL_KNIGHT);
-    levels = (uint8_t)sum << 2;
-    if (spell && RollDice(1, 100) > levels && RollDice(1, 5) <= SpellTable[spell].ai_level)
-        BeginCasting(spell, 1, &result);
-    cast = result;
+    limit = (uint8_t)sum << 2;
+    if (spell && RollDice(1, 100) > limit && RollDice(1, 5) <= SpellTable[spell].ai_level)
+        BeginCasting(spell, 1, &done);
+    cast = done;
     return cast;
 }
 

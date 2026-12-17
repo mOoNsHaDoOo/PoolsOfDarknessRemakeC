@@ -77,12 +77,13 @@ uint8_t *ReadImageSize(uint8_t *data, uint16_t *packed_size, uint16_t *plane_siz
 
 /*
  * InvertTileMaskCb   [$4fe9e]
- * Load callback of the tile libraries ('TILE' signature).
+ * Load callback of the tile libraries ('TILE' signature): inverts the mask
+ * of the entry, whose size stays the same.
  */
-int32_t InvertTileMaskCb(int16_t id, int32_t offset, int32_t result)
+int32_t InvertTileMaskCb(int16_t group, int32_t offset, int32_t size)
 {
-    InvertImageMask(id, offset);
-    return result;
+    InvertImageMask(group, offset);
+    return size;
 }
 
 /*
@@ -99,16 +100,16 @@ void InvertBytes(uint8_t *end, uint8_t *data, int16_t count)
 
 /*
  * InvertImageMask   [$4fed6]
- * Inverts the mask of an image at 'offset' in resource 'id': the first
+ * Inverts the mask of an image at 'offset' in resource 'group': the first
  * plane of IMG_MASKED, the masked rows of IMG_TILE_SPLIT.
  */
-void InvertImageMask(int16_t id, int32_t offset)
+void InvertImageMask(int16_t group, int32_t offset)
 {
     struct ImageInfo info;
     uint8_t *data, *mask;
     int16_t size;
 
-    data = ImageHeader(ResourceAddr(id) + offset, -1, &info);
+    data = ImageHeader(ResourceAddr(group) + offset, -1, &info);
     if (data == NULL)
         return;
     switch (KIND(info.format)) {

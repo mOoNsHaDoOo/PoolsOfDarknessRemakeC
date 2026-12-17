@@ -17,12 +17,12 @@ extern __far char MsgIsShielded[];      /* $40AA8 */
  */
 void SpellMagicMissile(void)
 {
-    uint8_t missiles2;        /* caster level + 1 */
+    uint8_t level_plus_one;   /* caster level + 1: twice the missiles, rounded up */
     int16_t damage;
 
-    missiles2 = (uint8_t)SpellCasterLevel(CastingSpell, 0) + 1;
-    damage = RollDamageDice(missiles2 / 2, 4);
-    ApplySpellToTargets(CastingSpell, 0, 0, damage + missiles2 / 2, 8, NoMsgMagicMissile);
+    level_plus_one = (uint8_t)SpellCasterLevel(CastingSpell, 0) + 1;
+    damage = RollDamageDice(level_plus_one / 2, 4);
+    ApplySpellToTargets(CastingSpell, 0, 0, damage + level_plus_one / 2, 8, NoMsgMagicMissile);
 }
 
 /*

@@ -27,7 +27,7 @@ extern __far char FmtNumber[];           /* $107A1 "%d" */
 int8_t ShowSpellsLeftTable(void)
 {
     int8_t uses_class[SPELL_CLASSES];
-    int8_t left[LEVELS][SPELL_CLASSES];     /* -1: no slots at that level */
+    int8_t slots_left[LEVELS][SPELL_CLASSES]; /* -1: no slots at that level */
     uint16_t selected;             /* a byte output (not used), given a word so that
                                     * nothing shares it: the differential test
                                     * writes a word at &selected, hence the cast */
@@ -35,15 +35,15 @@ int8_t ShowSpellsLeftTable(void)
     int8_t any = 0;
     int8_t cls;
     uint8_t lvl, row, column;
-    int8_t n;
+    int8_t slots;
 
     ExtraMageSpells = 0;
     for (cls = 0; cls < SPELL_CLASSES; cls++) {
         uses_class[cls] = 0;
         for (lvl = 1; lvl <= LEVELS; lvl++) {
-            left[lvl - 1][cls] = SpellsLeftToMemorize(lvl, cls, (uint8_t *)&selected);
+            slots_left[lvl - 1][cls] = SpellsLeftToMemorize(lvl, cls, (uint8_t *)&selected);
             if (CurrentPlayer->spells_per_level[SLOTS(cls, lvl)] == 0) {
-                left[lvl - 1][cls] = -1;
+                slots_left[lvl - 1][cls] = -1;
             } else {
                 uses_class[cls] = 1;
                 any = 1;
@@ -66,9 +66,9 @@ int8_t ShowSpellsLeftTable(void)
         PrintAt(1, row + 0x11, COLOUR_NORMAL, 0, label);
         column = 13;
         for (lvl = 1; lvl <= LEVELS; lvl++) {
-            n = left[lvl - 1][cls];
-            if (n >= 0)
-                PrintAt(column + 1, row + 0x11, COLOUR_NORMAL, 0, FmtNumber, (int16_t)n);
+            slots = slots_left[lvl - 1][cls];
+            if (slots >= 0)
+                PrintAt(column + 1, row + 0x11, COLOUR_NORMAL, 0, FmtNumber, (int16_t)slots);
             column += 3;
         }
         row++;

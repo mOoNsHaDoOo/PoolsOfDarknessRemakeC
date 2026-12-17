@@ -46,11 +46,11 @@ void SpellConeOfCold(void)
 void SpellFeeblemind(void)
 {
     Player *target = FirstSpellTarget;
-    uint8_t saved_throw;
+    uint8_t old_save_vs_spell;
     Effect *found;
     uint8_t i;
 
-    saved_throw = target->saving_throw[SAVE_VS_SPELL];
+    old_save_vs_spell = target->saving_throw[SAVE_VS_SPELL];
     switch ((int8_t)target->char_class) {
     case CC_CLERIC:     target->saving_throw[SAVE_VS_SPELL]--;    break;
     case CC_MAGE:       target->saving_throw[SAVE_VS_SPELL] += 4; break;
@@ -64,7 +64,7 @@ void SpellFeeblemind(void)
         }
         CallEffectHandler(EF_MENTALLY_ENFEEBLED, target, NULL, 0);
     }
-    target->saving_throw[SAVE_VS_SPELL] = saved_throw;
+    target->saving_throw[SAVE_VS_SPELL] = old_save_vs_spell;
 }
 
 /*

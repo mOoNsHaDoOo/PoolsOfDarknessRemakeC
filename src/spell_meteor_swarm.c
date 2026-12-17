@@ -31,19 +31,19 @@ int8_t MeteorLineOfSight(int16_t attempt, int16_t meteor, int8_t *from_y, int8_t
                        uint16_t *distance)
 {
     int8_t seen;
-    int16_t n = (uint8_t)meteor - 1;
+    int16_t index = (uint8_t)meteor - 1;
 
     *distance = 0xff;
     switch ((uint8_t)attempt) {
     case 1:
-        *end_x = *target_x + MeteorDX[n];
-        *end_y = *target_y + MeteorDY[n];
+        *end_x = *target_x + MeteorDX[index];
+        *end_y = *target_y + MeteorDY[index];
         break;
     case 2:
         *end_x = *target_x;
         break;
     case 3:
-        *end_x = *target_x + MeteorDX[n];
+        *end_x = *target_x + MeteorDX[index];
         *end_y = *target_y;
         break;
     case 4:

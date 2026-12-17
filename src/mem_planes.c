@@ -158,12 +158,12 @@ void RestoreClipRect(void)
 }
 
 /*
- * ReverseBits   [$55200]
+ * DoubleBits   [$55200]
  * Doubles the bits of byte 2 of value (bits 16-23): bit n becomes bits
  * 2n and 2n+1 of the result (a pixel row drawn twice as wide).  The
  * original shifts the long and its low word alternately.
  */
-int16_t ReverseBits(int32_t value)
+int16_t DoubleBits(int32_t value)
 {
     uint8_t bits = (uint8_t)(value >> 16);
     uint16_t wide = 0;
@@ -269,19 +269,19 @@ uint8_t *UnpackBits(uint8_t *src, uint8_t *dest, int16_t count)
 {
     int16_t left = count;
     uint16_t n, k;
-    uint8_t c, value;
+    uint8_t control, value;
 
     do {
-        c = *src++;
-        if (c & 0x80) {
-            n = (uint8_t)-c;
+        control = *src++;
+        if (control & 0x80) {
+            n = (uint8_t)-control;
             value = *src++;
             k = n;
             do
                 *dest++ = value;
             while (k-- != 0);
         } else {
-            n = c;
+            n = control;
             k = n;
             do
                 *dest++ = *src++;

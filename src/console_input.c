@@ -225,7 +225,7 @@ int8_t MouseClickPending(void)
 void SetPointerImage(struct PointerPicture *image)
 {
     uint16_t buffer[16][2];
-    uint16_t *data, *a, *b;
+    uint16_t *lines, *new_word, *old_word;
     int16_t x_offset, y_offset;
     int16_t i;
 
@@ -236,23 +236,23 @@ void SetPointerImage(struct PointerPicture *image)
             buffer[i][0] = image->planes[0][i];
             buffer[i][1] = image->planes[1][i];
         }
-        data = &buffer[0][0];
+        lines = &buffer[0][0];
     } else {
-        data = DefaultPointer;
+        lines = DefaultPointer;
         x_offset = y_offset = 0;
     }
     if (y_offset == PointerYOffset && x_offset == PointerXOffset) {
-        a = data;
-        b = &PointerImage->lines[0][0];
+        new_word = lines;
+        old_word = &PointerImage->lines[0][0];
         i = 16;
-        while (--i >= 0 && *a++ == *b++)
+        while (--i >= 0 && *new_word++ == *old_word++)
             ;
         if (i == 0)
             return;
     }
     PointerYOffset = y_offset;
     PointerXOffset = x_offset;
-    MoveMem(data, PointerImage->lines, sizeof(PointerImage->lines));
+    MoveMem(lines, PointerImage->lines, sizeof(PointerImage->lines));
     if (PointerShowCount > 0) {
         SET_POINTER(ScreenWindow0, PointerImage, 16, 16);
         SET_POINTER(ScreenWindow1, PointerImage, 16, 16);

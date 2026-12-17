@@ -36,10 +36,10 @@ extern __far char TextWrite[];          /* $4F778 */
 extern __far char TextRead[];           /* $4F77E */
 
 /* silences a voice that is sounding */
-static void voice_off(int8_t v, struct MusicVoice *voice)
+static void voice_off(int8_t voice_no, struct MusicVoice *voice)
 {
     if (MusicEnabled && voice->state < VOICE_OFF)
-        SoundNote(v, 0, NOTE_OFF);
+        SoundNote(voice_no, 0, NOTE_OFF);
     voice->state = VOICE_OFF;
 }
 
@@ -51,7 +51,7 @@ static void voice_off(int8_t v, struct MusicVoice *voice)
  */
 void MusicTick(int32_t now)
 {
-    int8_t ended, v;
+    int8_t ended, voice_no;
     struct MusicVoice *voice;
     uint8_t *ev;
     uint16_t length;
@@ -61,13 +61,13 @@ void MusicTick(int32_t now)
         return;
     }
     ended = 0;
-    for (v = 0, voice = MusicVoices; v < MUSIC_VOICES; v++, voice++) {
+    for (voice_no = 0, voice = MusicVoices; voice_no < MUSIC_VOICES; voice_no++, voice++) {
         if (voice->next_time == 0 || voice->next_time > now)
             continue;
         if (voice->state == VOICE_REST) {
             /* the tick of silence is over: the repeated note follows */
             if (MusicEnabled)
-                SoundNote(v, 0, NOTE_OFF);
+                SoundNote(voice_no, 0, NOTE_OFF);
             voice->state = VOICE_OFF;
             voice->next_time++;
             continue;
@@ -78,8 +78,8 @@ void MusicTick(int32_t now)
              ev += 2) {
             switch (ev[0]) {
             case MUSIC_EV_KEY_OFF:
-                voice_off(v, voice);
-                SetVoiceInstrument(v, ev[1]);
+                voice_off(voice_no, voice);
+                SetVoiceInstrument(voice_no, ev[1]);
                 break;
             case MUSIC_EV_INSTRUMENT:
                 voice->instrument = ev[1];
@@ -89,7 +89,7 @@ void MusicTick(int32_t now)
         }
         if (ev[0] == MUSIC_EV_END) {
             voice->next_time = 0;
-            voice_off(v, voice);
+            voice_off(voice_no, voice);
             ended = 1;
             continue;
         }
@@ -103,12 +103,12 @@ void MusicTick(int32_t now)
             voice->remainder -= voice->tick_length;
         }
         if (ev[0] == MUSIC_EV_REST) {
-            voice_off(v, voice);
+            voice_off(voice_no, voice);
         } else {
             if (voice->state != VOICE_TIED && MusicEnabled) {
                 if (voice->state < VOICE_OFF)
-                    SoundNote(v, 0, NOTE_OFF);
-                SoundNote(v, ev[0], voice->instrument);
+                    SoundNote(voice_no, 0, NOTE_OFF);
+                SoundNote(voice_no, ev[0], voice->instrument);
             }
             if (ev[1] & LEN_TIED) {
                 voice->state = VOICE_TIED;

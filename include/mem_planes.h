@@ -22,7 +22,7 @@ void ResetClipRect(void);
 void IntersectClipRect(int16_t top, int16_t left, int16_t bottom, int16_t right);
 void SaveClipRect(void);
 void RestoreClipRect(void);
-int16_t ReverseBits(int32_t value);
+int16_t DoubleBits(int32_t value);
 void ChunkyToPlanar4(uint8_t *src, uint8_t *dest, uint16_t plane_size, uint16_t count);
 uint8_t *HuffmanDecode(uint8_t *src, uint8_t *dest, int16_t count, uint8_t *table);
 uint8_t *UnpackBits(uint8_t *src, uint8_t *dest, int16_t count);

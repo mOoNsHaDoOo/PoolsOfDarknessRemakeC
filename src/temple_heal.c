@@ -96,10 +96,11 @@ void TempleRestoration(void)
 
 /* state of the list menu, in the order of the original frame */
 struct HealMenuState {
-    int16_t cursor;                        /* entry chosen */
+    int16_t cursor;                        /* ListMenu: line chosen */
     uint8_t pad;
     uint8_t redraw;
-    TextLine *top;                      /* list handed to ListMenu */
+    TextLine *chosen;                   /* ListMenu: the line chosen (first the
+                                         * head of the list while it is filled) */
     TextLine *first;                    /* the list */
 };
 
@@ -118,14 +119,14 @@ void TempleHealMenu(void)
 
     done = 0;
     m.first = NULL;
-    m.top = NULL;
+    m.chosen = NULL;
     MenuAlloc(HEAL_MENU_ENTRIES, &m.first);
-    m.top = m.first;
+    m.chosen = m.first;
     for (i = 1; m.first != NULL; m.first = m.first->next, i++) {
         strcpy(m.first->text, SpellNames[HealMenuSpells[i - 1]]);
         m.first->header = 0;
     }
-    m.first = m.top;
+    m.first = m.chosen;
     ClearStatusLine();
     m.redraw = 1;
     DrawPictureFrame();
@@ -145,7 +146,7 @@ void TempleHealMenu(void)
         MenuInitEntries(1);
         choice = ListMenu(EmptyTextPtr, HealMenuText, 2, 3, BOX_RIGHT, 0xf,
                           m.first, 1, 0, &m.redraw, &m.cursor,
-                          &m.top);
+                          &m.chosen);
         if (SpecialChoiceFlag) {
             if (choice == KEY_ESC)
                 done = 1;

@@ -38,7 +38,7 @@ void ChooseCoinType(int16_t from_sheet)
     int16_t lines;
     int16_t top;                   /* first line shown, kept by ListMenu */
     uint8_t redraw;
-    int8_t n;
+    int8_t kind;
     uint8_t pad, i;
     uint8_t left, top_row, right, bottom;
     int8_t coin;
@@ -54,8 +54,8 @@ void ChooseCoinType(int16_t from_sheet)
         line = NULL;
         head = NULL;
         lines = 0;
-        for (n = COIN_KINDS - 1; n >= 0; n--) {
-            if (COINS(CurrentPlayer, n) == 0)
+        for (kind = COIN_KINDS - 1; kind >= 0; kind--) {
+            if (COINS(CurrentPlayer, kind) == 0)
                 continue;
             lines++;
             if (list == NULL) {
@@ -66,13 +66,13 @@ void ChooseCoinType(int16_t from_sheet)
                 PoolAlloc(&list, sizeof(struct TextLine), TextListPool);
                 list->next = line;
             }
-            strcpy(number, WordToText(COINS(CurrentPlayer, n)));
-            pad = COIN_COLUMN - StrLength(CoinNames[n]);
+            strcpy(number, WordToText(COINS(CurrentPlayer, kind)));
+            pad = COIN_COLUMN - StrLength(CoinNames[kind]);
             pad -= StrLength(number);
             strcpy(spaces, EmptyCoinText3);
             for (i = 1; i <= pad; i++)
                 strcpy(spaces, FormatText(FmtAddSpace2, spaces));
-            strcpy(list->text, FormatText(FmtCoinLine2, CoinNames[n], spaces,
+            strcpy(list->text, FormatText(FmtCoinLine2, CoinNames[kind], spaces,
                                                   number));
             list->header = 0;
         }
@@ -106,8 +106,8 @@ void ChooseCoinType(int16_t from_sheet)
             amount = InputAmount((uint32_t)COINS(CurrentPlayer, coin), prompt, COLOUR_NORMAL);
             DropMoney(CurrentPlayer, (uint32_t)amount, coin);
             done = 1;
-            for (n = 0; n < COIN_KINDS; n++) {
-                if (COINS(CurrentPlayer, n) > 0)
+            for (kind = 0; kind < COIN_KINDS; kind++) {
+                if (COINS(CurrentPlayer, kind) > 0)
                     done = 0;
             }
         }

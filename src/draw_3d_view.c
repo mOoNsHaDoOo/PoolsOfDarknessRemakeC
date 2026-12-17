@@ -76,13 +76,13 @@ int8_t InsideArea(int16_t x, int16_t y)
 #define NO_WRAP()   (EclArea == ECL_AREA_NONE || EclArea == ECL_AREA_P)
 
 /* a coordinate past an edge comes back from the other side */
-static int8_t wrap(int8_t c)
+static int8_t wrap(int8_t coord)
 {
-    if (c > AREA_SIZE - 1)
+    if (coord > AREA_SIZE - 1)
         return 0;
-    if (c < 0)
+    if (coord < 0)
         return AREA_SIZE - 1;
-    return c;
+    return coord;
 }
 
 /*

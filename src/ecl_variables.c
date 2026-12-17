@@ -67,13 +67,13 @@ int8_t DecodeEclChar(int16_t code)
  */
 int8_t EclVarRegion(int16_t var)
 {
-    uint16_t v = var;
+    uint16_t addr = var;
 
-    if (v >= 1 && v <= 0x400)
+    if (addr >= 1 && addr <= 0x400)
         return REGION_GAME;
-    if (v >= 0x401 && v <= 0x800)
+    if (addr >= 0x401 && addr <= 0x800)
         return REGION_CHAR;
-    if ((int32_t)v >= ECL_BASE && (int32_t)v <= ECL_BASE + ECL_MEMORY_SIZE - 1)
+    if ((int32_t)addr >= ECL_BASE && (int32_t)addr <= ECL_BASE + ECL_MEMORY_SIZE - 1)
         return REGION_MEMORY;
     return REGION_NONE;
 }
@@ -108,21 +108,21 @@ int32_t PartyIndex(Player *pl)
 int16_t EclReadCharVar(int16_t var, int16_t size)
 {
     struct Player *pl;
-    uint16_t v = var;
+    uint16_t addr = var;
 
-    if (v >= CV_MEMORIZED && v <= CV_MEMORIZED + MEMORIZED_SIZE - 1)
-        return CurrentPlayer->memorized[v - CV_MEMORIZED];
+    if (addr >= CV_MEMORIZED && addr <= CV_MEMORIZED + MEMORIZED_SIZE - 1)
+        return CurrentPlayer->memorized[addr - CV_MEMORIZED];
 
     pl = CurrentPlayer;
-    switch (v) {
+    switch (addr) {
     case CV_ABILITY + 0: case CV_ABILITY + 1: case CV_ABILITY + 2:
     case CV_ABILITY + 3: case CV_ABILITY + 4: case CV_ABILITY + 5:
     case CV_ABILITY + 6: case CV_ABILITY + 7: case CV_ABILITY + 8:
     case CV_ABILITY + 9: case CV_ABILITY + 10: case CV_ABILITY + 11:
         /* base and current value of each ability in turn */
-        if ((v - CV_ABILITY) & 1)
-            return pl->ability[(v - CV_ABILITY) >> 1].current;
-        return pl->ability[(v - CV_ABILITY) >> 1].base;
+        if ((addr - CV_ABILITY) & 1)
+            return pl->ability[(addr - CV_ABILITY) >> 1].current;
+        return pl->ability[(addr - CV_ABILITY) >> 1].base;
     case CV_EXC_STR:
         return pl->exc_strength;
     case CV_EXC_STR_BASE:
@@ -140,21 +140,21 @@ int16_t EclReadCharVar(int16_t var, int16_t size)
     case CV_THIEF_SKILL + 0: case CV_THIEF_SKILL + 1: case CV_THIEF_SKILL + 2:
     case CV_THIEF_SKILL + 3: case CV_THIEF_SKILL + 4: case CV_THIEF_SKILL + 5:
     case CV_THIEF_SKILL + 6: case CV_THIEF_SKILL + 7:
-        return pl->thief_skill[v - CV_THIEF_SKILL];
+        return pl->thief_skill[addr - CV_THIEF_SKILL];
     case CV_MONEY + 0: case CV_MONEY + 1: case CV_MONEY + 2:
     case CV_MONEY + 3: case CV_MONEY + 4: case CV_MONEY + 5:
-        switch ((v - CV_MONEY) >> 1) {
+        switch ((addr - CV_MONEY) >> 1) {
         case 0:  return (int16_t)pl->platinum;
         case 1:  return (int16_t)pl->gems;
         default: return (int16_t)pl->jewelry;
         }
     case CV_LEVEL + 0: case CV_LEVEL + 1: case CV_LEVEL + 2: case CV_LEVEL + 3:
     case CV_LEVEL + 4: case CV_LEVEL + 5: case CV_LEVEL + 6:
-        return pl->level[v - CV_LEVEL];
+        return pl->level[addr - CV_LEVEL];
     case CV_LEVEL_FORMER + 0: case CV_LEVEL_FORMER + 1: case CV_LEVEL_FORMER + 2:
     case CV_LEVEL_FORMER + 3: case CV_LEVEL_FORMER + 4: case CV_LEVEL_FORMER + 5:
     case CV_LEVEL_FORMER + 6:
-        return pl->level_former[v - CV_LEVEL_FORMER];
+        return pl->level_former[addr - CV_LEVEL_FORMER];
     case CV_SEX:
         return (int8_t)pl->sex;
     case CV_ALIGNMENT:
@@ -183,41 +183,41 @@ int16_t EclReadCharVar(int16_t var, int16_t size)
  */
 void EclWriteVar(int16_t var, int16_t value, int16_t size)
 {
-    uint16_t v = var;
-    uint16_t val = value;
+    uint16_t addr = var;
+    uint16_t uvalue = value;
     int8_t bytes = (uint8_t)size > 1 ? 2 : 1;
     int8_t done;
 
-    switch (EclVarRegion(v)) {
+    switch (EclVarRegion(addr)) {
     case REGION_GAME:
-        switch (v) {
+        switch (addr) {
         case VAR_FACING:
             do {
                 done = 1;
-                switch (val) {
+                switch (uvalue) {
                 case 0: PartyFacing = DIR_NORTH; break;
                 case 1: PartyFacing = DIR_EAST; break;
                 case 2: PartyFacing = DIR_SOUTH; break;
                 case 3: PartyFacing = DIR_WEST; break;
                 default:
                     done = 0;
-                    val -= 4;
+                    uvalue -= 4;
                     break;
                 }
             } while (done != 1);
             PartyMovedFlag = 1;
             break;
         case VAR_HIDE_COORDS:
-            if (AreaViewMode && val != 0) {
+            if (AreaViewMode && uvalue != 0) {
                 AreaViewMode = 0;
                 RedrawView();
             }
             break;
         case VAR_DUNGEON:
-            if (GameVars->dungeon_area != val) {
+            if (GameVars->dungeon_area != uvalue) {
                 AreaViewMode = 0;
                 PrevGameMode = GameMode;
-                if (val == 0) {
+                if (uvalue == 0) {
                     GameMode = GM_OVERLAND;
                     CurrentWallSet = 0;
                 } else {
@@ -226,40 +226,40 @@ void EclWriteVar(int16_t var, int16_t value, int16_t size)
             }
             break;
         case VAR_PARTY_X:
-            PartyX = (int8_t)val;
+            PartyX = (int8_t)uvalue;
             PartyMovedFlag = 1;
             break;
         case VAR_PARTY_Y:
-            PartyY = (int8_t)val;
+            PartyY = (int8_t)uvalue;
             PartyMovedFlag = 1;
             break;
         case VAR_AREA_STYLE:
-            if (GameVars->area_style != val && val < 5) {
-                if (val == AREA_STYLE_OUTDOOR2)
+            if (GameVars->area_style != uvalue && uvalue < 5) {
+                if (uvalue == AREA_STYLE_OUTDOOR2)
                     LoadFrame(0);
                 else
-                    LoadFrame(val);
-                GameVars->area_style = (uint8_t)val;
+                    LoadFrame(uvalue);
+                GameVars->area_style = (uint8_t)uvalue;
                 RedrawScreen();
             }
             break;
         }
         if (bytes == 1) {
-            ECL_VARS->var[v] = (uint8_t)val;
+            ECL_VARS->var[addr] = (uint8_t)uvalue;
         } else {
-            ECL_VARS->var[v] = (uint8_t)val;
-            ECL_VARS->var[(uint16_t)(v + 1)] = (uint8_t)(val >> 8);
+            ECL_VARS->var[addr] = (uint8_t)uvalue;
+            ECL_VARS->var[(uint16_t)(addr + 1)] = (uint8_t)(uvalue >> 8);
         }
         break;
     case REGION_CHAR:
-        EclWriteCharVar(v, val);
+        EclWriteCharVar(addr, uvalue);
         break;
     case REGION_MEMORY:
         if (bytes == 1) {
-            EclCode[v] = (uint8_t)val;
+            EclCode[addr] = (uint8_t)uvalue;
         } else {
-            EclCode[v] = (uint8_t)val;
-            EclCode[(uint16_t)(v + 1)] = (uint8_t)(val >> 8);
+            EclCode[addr] = (uint8_t)uvalue;
+            EclCode[(uint16_t)(addr + 1)] = (uint8_t)(uvalue >> 8);
         }
         break;
     }
@@ -273,15 +273,15 @@ void EclWriteVar(int16_t var, int16_t value, int16_t size)
  */
 int16_t EclReadVar(int16_t var, int16_t size)
 {
-    uint16_t v = var;
+    uint16_t addr = var;
     uint8_t bytes = (uint8_t)size > 1 ? 2 : 1;
     uint16_t result = 0;
     struct Player *pl;
     struct Effect *found;
 
-    switch (EclVarRegion(v)) {
+    switch (EclVarRegion(addr)) {
     case REGION_GAME:
-        switch (v) {
+        switch (addr) {
         case VAR_DETECTS_MAGIC:
             for (pl = PartyList; pl != NULL; pl = pl->next) {
                 if (FindEffect(pl, EF_DETECTING_MAGIC, &found))
@@ -312,20 +312,20 @@ int16_t EclReadVar(int16_t var, int16_t size)
             break;
         default:
             if (bytes == 1)
-                result = ECL_VARS->var[v];
+                result = ECL_VARS->var[addr];
             else
-                result = ECL_VARS->var[v] + (ECL_VARS->var[(uint16_t)(v + 1)] << 8);
+                result = ECL_VARS->var[addr] + (ECL_VARS->var[(uint16_t)(addr + 1)] << 8);
             break;
         }
         break;
     case REGION_CHAR:
-        result = EclReadCharVar(v, bytes);
+        result = EclReadCharVar(addr, bytes);
         break;
     case REGION_MEMORY:
         if (bytes == 1)
-            result = EclCode[v];
+            result = EclCode[addr];
         else
-            result = EclCode[v] + (EclCode[(uint16_t)(v + 1)] << 8);
+            result = EclCode[addr] + (EclCode[(uint16_t)(addr + 1)] << 8);
         break;
     }
     return (int16_t)result;
@@ -338,19 +338,19 @@ int16_t EclReadVar(int16_t var, int16_t size)
  */
 void EclWriteStringVar(int16_t var, char *text)
 {
-    uint16_t v = var;
+    uint16_t addr = var;
     int8_t region;
     uint8_t length;
 
-    region = EclVarRegion(v);
+    region = EclVarRegion(addr);
     length = (uint8_t)StrLength(text);
     switch (region) {
     case REGION_GAME:
-        CopyBytes(text, &ECL_VARS->var[v], length);
-        ECL_VARS->var[(uint16_t)(v + length)] = '\0';
+        CopyBytes(text, &ECL_VARS->var[addr], length);
+        ECL_VARS->var[(uint16_t)(addr + length)] = '\0';
         break;
     case REGION_CHAR:
-        if (v == CV_NAME)
+        if (addr == CV_NAME)
             strcpy(CurrentPlayer->name, text);
         break;
     }
@@ -364,14 +364,14 @@ void EclWriteStringVar(int16_t var, char *text)
  */
 void EclReadStringOperand(int16_t length, int16_t string_no)
 {
-    uint8_t n = (uint8_t)string_no;
+    uint8_t slot = (uint8_t)string_no;
     uint8_t bytes_read = 0;
     uint8_t phase = 1;            /* which of the 4 characters of a group */
     uint8_t cur = 0, prev;
     uint8_t code;
     char one[2];
 
-    EclStrings[n][0] = '\0';
+    EclStrings[slot][0] = '\0';
     one[1] = '\0';
     while (bytes_read < (uint8_t)length) {
         if (phase < 4) {
@@ -392,7 +392,7 @@ void EclReadStringOperand(int16_t length, int16_t string_no)
             phase = 1;
         if (code != 0) {
             one[0] = DecodeEclChar(code);
-            StrCat(EclStrings[n], one);
+            StrCat(EclStrings[slot], one);
         }
     }
     /* the last character of a complete group of 3 bytes */
@@ -400,7 +400,7 @@ void EclReadStringOperand(int16_t length, int16_t string_no)
         code = cur & 0x3f;
         if (code != 0) {
             one[0] = DecodeEclChar(code);
-            StrCat(EclStrings[n], one);
+            StrCat(EclStrings[slot], one);
         }
     }
 }
@@ -412,31 +412,31 @@ void EclReadStringOperand(int16_t length, int16_t string_no)
  */
 void EclReadStringVar(int16_t string_no, int16_t var)
 {
-    uint8_t n = (uint8_t)string_no;
-    uint16_t v = var;
+    uint8_t slot = (uint8_t)string_no;
+    uint16_t addr = var;
     int8_t region;
     uint8_t i;
     char *text;
 
-    region = EclVarRegion(v);
-    EclStrings[n][0] = '\0';
+    region = EclVarRegion(addr);
+    EclStrings[slot][0] = '\0';
     i = 0;
     switch (region) {
     case REGION_GAME:
-        while (ECL_VARS->var[(uint16_t)(v + i)] != 0) {
-            text = FormatText(FmtAppendChar, EclStrings[n], ECL_VARS->var[(uint16_t)(v + i)]);
-            strcpy(EclStrings[n], text);
+        while (ECL_VARS->var[(uint16_t)(addr + i)] != 0) {
+            text = FormatText(FmtAppendChar, EclStrings[slot], ECL_VARS->var[(uint16_t)(addr + i)]);
+            strcpy(EclStrings[slot], text);
             i++;
         }
         break;
     case REGION_CHAR:
-        if (v == CV_NAME)
-            strcpy(EclStrings[n], CurrentPlayer->name);
+        if (addr == CV_NAME)
+            strcpy(EclStrings[slot], CurrentPlayer->name);
         break;
     case REGION_MEMORY:
-        while (EclCode[(uint16_t)(v + i)] != 0) {
-            text = FormatText(FmtAppendChar2, EclStrings[n], EclCode[(uint16_t)(v + i)]);
-            strcpy(EclStrings[n], text);
+        while (EclCode[(uint16_t)(addr + i)] != 0) {
+            text = FormatText(FmtAppendChar2, EclStrings[slot], EclCode[(uint16_t)(addr + i)]);
+            strcpy(EclStrings[slot], text);
             i++;
         }
         break;

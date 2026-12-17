@@ -228,17 +228,17 @@ void TwoDigits(int16_t value, char *text)
 /*
  * PrintRestTime   [$12bca]
  * Shows the rest time as days:hours:minutes on line 17; the field being
- * edited (unit: TU_DAYS, TU_HOURS or TU_TENS for the minutes) in color 15.
+ * edited (unit: TU_DAYS, TU_HOURS or TU_TENS for the minutes) in COLOUR_WHITE.
  */
 void PrintRestTime(int16_t edited)
 {
     /* the locals as in the original frame: an edited unit out of range
-     * changes the same bytes above the colors (frame pointer, return
+     * changes the same bytes above the colours (frame pointer, return
      * address) */
     struct {
         uint8_t pad;
         char text[41];
-        uint16_t color[TU_COUNT];
+        uint16_t colour[TU_COUNT];
         uint32_t frame_pointer;
     } f;
     uint16_t minutes;
@@ -247,13 +247,13 @@ void PrintRestTime(int16_t edited)
 
     f.frame_pointer = __builtin_getreg(REG_A5);
     for (u = 0; u < TU_COUNT; u++)
-        f.color[u] = COLOUR_NORMAL;
-    f.color[(int8_t)edited] = COLOUR_WHITE;
+        f.colour[u] = COLOUR_NORMAL;
+    f.colour[(int8_t)edited] = COLOUR_WHITE;
     PrintAt(1, 0x11, COLOUR_NORMAL, 0, MsgRestTime);
     column = 11;
     for (u = TU_DAYS; u >= TU_HOURS; u--) {
         TwoDigits(RestTimeField.unit[u], f.text);
-        PrintAt(column + 1, 0x11, f.color[u], 0, f.text);
+        PrintAt(column + 1, 0x11, f.colour[u], 0, f.text);
         PrintAt(column + 3, 0x11, COLOUR_NORMAL, 0, TextColon);
         column += 3;
     }
@@ -261,5 +261,5 @@ void PrintRestTime(int16_t edited)
     TwoDigits(minutes, f.text);
     /* the original leaves the arguments of TwoDigits on the stack under
      * those of PrintAt (which ignores them): passed again here */
-    PrintAt(column + 1, 0x11, f.color[TU_TENS], 0, f.text, minutes, f.text);
+    PrintAt(column + 1, 0x11, f.colour[TU_TENS], 0, f.text, minutes, f.text);
 }

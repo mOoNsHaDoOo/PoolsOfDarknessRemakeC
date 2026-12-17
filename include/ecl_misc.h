@@ -5,9 +5,9 @@
 #ifndef POD_ECL_MISC_H
 #define POD_ECL_MISC_H
 
-int8_t EclHorizontalChoice(char *title, char *text, int16_t allow_esc, int16_t flags);
+int8_t EclHorizontalChoice(char *title, char *text, int16_t allow_esc, int16_t pic_id);
 void EclListMenu(char *prompt, char *text, int16_t left, int16_t top, int16_t right, int16_t bottom,
-                 TextLine *list, int16_t p8, uint8_t *redraw, int16_t *position, TextLine **chosen);
+                 TextLine *list, int16_t unused_8, uint8_t *redraw, int16_t *position, TextLine **chosen);
 void SetStringCompareFlags(char *a, char *b);
 void SetCompareFlags(int16_t a, int16_t b);
 void EclPushReturn(int16_t n);

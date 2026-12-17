@@ -28,7 +28,7 @@ extern __far char MsgPointsOfDamage[];  /* $21989 */
  * cycle the party member are handled here (in a dungeon), Esc ends the
  * menu (answer 0) only when allow_esc is set.
  */
-int8_t EclHorizontalChoice(char *title, char *text, int16_t allow_esc, int16_t flags)
+int8_t EclHorizontalChoice(char *title, char *text, int16_t allow_esc, int16_t pic_id)
 {
     int8_t press_return;
     uint8_t choice;
@@ -38,13 +38,13 @@ int8_t EclHorizontalChoice(char *title, char *text, int16_t allow_esc, int16_t f
     press_return = StringsEqualNoCase(ContinueChoiceText, text) != 0;
     ParseMenuHotkeys(text, hotkeys, &count);
     if (press_return) {
-        PressReturnMenu((int8_t)flags);
+        PressReturnMenu((int8_t)pic_id);
         return 0;
     }
 
     MenuInitEntries(count - 1);
     for (;;) {
-        choice = ChooseMenu(title, text, 1, (int8_t)flags);
+        choice = ChooseMenu(title, text, 1, (int8_t)pic_id);
         if (SpecialChoiceFlag && choice != KEY_ESC) {
             if (GameMode != GM_OVERLAND && GameVars->dungeon_area == 1) {
                 PrintPartyRow(CurrentPlayer, 0);
@@ -70,7 +70,7 @@ int8_t EclHorizontalChoice(char *title, char *text, int16_t allow_esc, int16_t f
  * original does the same).
  */
 void EclListMenu(char *prompt, char *text, int16_t left, int16_t top, int16_t right, int16_t bottom,
-                 TextLine *list, int16_t p8, uint8_t *redraw, int16_t *position, TextLine **chosen)
+                 TextLine *list, int16_t unused_8, uint8_t *redraw, int16_t *position, TextLine **chosen)
 {
     uint8_t count;
     char copy[51];
@@ -80,7 +80,7 @@ void EclListMenu(char *prompt, char *text, int16_t left, int16_t top, int16_t ri
     ParseMenuHotkeys(copy, hotkeys, &count);
     MenuInitEntries(0);
     ListMenu(prompt, SelectTitlePtr, (int8_t)left, (int8_t)top, (int8_t)right, (int8_t)bottom,
-             list, (int8_t)p8, 0, redraw, position, chosen);
+             list, (int8_t)unused_8, 0, redraw, position, chosen);
 }
 
 /*
@@ -111,15 +111,15 @@ void SetStringCompareFlags(char *a, char *b)
  */
 void SetCompareFlags(int16_t a, int16_t b)
 {
-    uint16_t x = a, y = b;
+    uint16_t ua = a, ub = b;
 
     SetMem(EclCompareFlags, 6, 0);
-    if (x == y) EclCompareFlags[CMP_EQUAL] = 1;
-    if (x != y) EclCompareFlags[CMP_NOT_EQUAL] = 1;
-    if (x < y)  EclCompareFlags[CMP_LESS] = 1;
-    if (x > y)  EclCompareFlags[CMP_GREATER] = 1;
-    if (x <= y) EclCompareFlags[CMP_LESS_EQUAL] = 1;
-    if (x >= y) EclCompareFlags[CMP_GREATER_EQUAL] = 1;
+    if (ua == ub) EclCompareFlags[CMP_EQUAL] = 1;
+    if (ua != ub) EclCompareFlags[CMP_NOT_EQUAL] = 1;
+    if (ua < ub)  EclCompareFlags[CMP_LESS] = 1;
+    if (ua > ub)  EclCompareFlags[CMP_GREATER] = 1;
+    if (ua <= ub) EclCompareFlags[CMP_LESS_EQUAL] = 1;
+    if (ua >= ub) EclCompareFlags[CMP_GREATER_EQUAL] = 1;
 }
 
 /*

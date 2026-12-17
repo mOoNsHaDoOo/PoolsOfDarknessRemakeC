@@ -34,9 +34,9 @@ void __asm SndPitchBend(register __a0 struct SndChannel *channel, register __a1 
 uint16_t __asm SndPitchToPeriod(register __d0 uint32_t pitch);
 
 /* arithmetic of the driver (arguments in D0/D1) */
-int32_t __asm SndLongDivS(register __d0 int32_t a, register __d1 int32_t b);
-uint32_t __asm SndLongModU(register __d0 uint32_t a, register __d1 uint32_t b);
-uint32_t __asm SndLongDivU(register __d0 uint32_t a, register __d1 uint32_t b);
+int32_t __asm SndLongDivS(register __d0 int32_t dividend, register __d1 int32_t divisor);
+uint32_t __asm SndLongModU(register __d0 uint32_t dividend, register __d1 uint32_t divisor);
+uint32_t __asm SndLongDivU(register __d0 uint32_t dividend, register __d1 uint32_t divisor);
 int32_t __asm SndLongMul(register __d0 int32_t a, register __d1 int32_t b);
 /* in assembler: quotient in D0, remainder in D1 */
 void SndLongDivModU(void);

@@ -17,7 +17,7 @@ extern __far char MsgMoveAttack[];      /* $1468A */
 extern char *TextLeaveCombat;             /* $733FE question: leave the combat (flee)? */
 extern char *TextNoMovementLeft;          /* $73402 status: not enough movement */
 extern char *MoveMenuText;                /* $7354A entries of the move menu */
-extern void CheckCombatantInCloud(struct Player *pl, int16_t p2, int16_t p3);  /* assembler */
+extern void CheckCombatantInCloud(struct Player *pl, int16_t save_allowed, int16_t no_stinking);  /* effect_events.c */
 
 #define NO_MOVE_KEY      0xff   /* no key yet: show the menu and read one */
 

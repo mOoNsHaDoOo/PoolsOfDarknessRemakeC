@@ -42,7 +42,7 @@ static void show_box(char *text)
 void SellItem(struct Item *item)
 {
     uint16_t price = 0;
-    uint16_t pool;
+    uint16_t amount;
     uint32_t carried;              /* platinum the character can take */
     char question[41];
 
@@ -81,8 +81,8 @@ void SellItem(struct Item *item)
         else
             ShowStatus(MsgIllTakeThem);
         DestroyItem(CurrentPlayer, item);
-        pool = price;
-        if (WouldBeOverloaded(CurrentPlayer, (uint32_t)pool, &carried)) {
+        amount = price;
+        if (WouldBeOverloaded(CurrentPlayer, (uint32_t)amount, &carried)) {
             ShowStatus(MsgMoneyToPool);
             CurrentPlayer->platinum += (uint16_t)carried;
             price = price - (uint16_t)carried;

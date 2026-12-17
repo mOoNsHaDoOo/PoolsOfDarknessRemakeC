@@ -64,10 +64,10 @@ void EclClearBox(void)
  */
 void EclWho(void)
 {
-    uint8_t saved_7695a;
+    uint8_t saved_has_keys;
     char question[81];
 
-    saved_7695a = MenuHasKeys;
+    saved_has_keys = MenuHasKeys;
     MenuHasKeys = 0;
     NoSuchMember = 0;
     EclReadOperands(1);
@@ -76,6 +76,6 @@ void EclWho(void)
     if (StringsEqualNoCase(question, MsgWhoDisarmLong))
         strcpy(question, MsgWhoDisarm);
     ChooseCharacter(question, 0, 0, &CurrentPlayer);
-    MenuHasKeys = saved_7695a;
+    MenuHasKeys = saved_has_keys;
     CurrentPlayer = GetChosenPlayer();
 }

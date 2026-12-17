@@ -34,7 +34,7 @@ void FreeBlockMemory(void)
 int8_t SetupResourceGroup(char *name, int16_t id)
 {
     char base[FILE_NAME_SIZE];
-    int16_t g;
+    int16_t group;
 
     FilePartOf(name, base);
     base[GROUP_NAME_SIZE - 1] = 0;
@@ -42,13 +42,13 @@ int8_t SetupResourceGroup(char *name, int16_t id)
         ShowError(FmtInvalidGroup, id);
     if (!(ResourceIndex[id] & NOT_LOADED))
         ShowError(FmtGroupInUse, id, ResourceGroupNames[ResourceIndex[id]]);
-    for (g = 0; g < ResourceGroupCount; g++) {
-        if (StringsEqualNoCase(ResourceGroupNames[g], base)) {
+    for (group = 0; group < ResourceGroupCount; group++) {
+        if (StringsEqualNoCase(ResourceGroupNames[group], base)) {
             /* already loaded: now the most recently used */
-            ResourceIndex[id] = (int8_t)g;
+            ResourceIndex[id] = (int8_t)group;
             MoveMem(ResourceGroupOrder, &ResourceGroupOrder[1],
-                    FindByteIndex(ResourceGroupOrder, ResourceGroupCount, g));
-            ResourceGroupOrder[0] = (int8_t)g;
+                    FindByteIndex(ResourceGroupOrder, ResourceGroupCount, group));
+            ResourceGroupOrder[0] = (int8_t)group;
             return 1;
         }
     }

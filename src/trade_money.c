@@ -41,7 +41,7 @@ void TradeMoney(void)
     int16_t lines;
     int16_t top;                   /* first line shown, kept by ListMenu */
     uint8_t redraw;
-    int8_t n;
+    int8_t kind;
     uint8_t pad, i;
     int8_t coin;
     uint8_t choice;
@@ -69,8 +69,8 @@ void TradeMoney(void)
             head = NULL;
             lines = 0;
             /* the list is built from the last kind, each line in front */
-            for (n = COIN_KINDS - 1; n >= 0; n--) {
-                if (COINS(CurrentPlayer, n) == 0)
+            for (kind = COIN_KINDS - 1; kind >= 0; kind--) {
+                if (COINS(CurrentPlayer, kind) == 0)
                     continue;
                 lines++;
                 if (list == NULL) {
@@ -81,13 +81,13 @@ void TradeMoney(void)
                     PoolAlloc(&list, sizeof(struct TextLine), TextListPool);
                     list->next = line;
                 }
-                strcpy(number, WordToText(COINS(CurrentPlayer, n)));
-                pad = COIN_COLUMN - strlen(CoinNames[n]);
+                strcpy(number, WordToText(COINS(CurrentPlayer, kind)));
+                pad = COIN_COLUMN - strlen(CoinNames[kind]);
                 pad -= strlen(number);
                 strcpy(spaces, EmptyCoinText);
                 for (i = 1; i <= pad; i++)
                     strcpy(spaces, FormatText(FmtAddSpace, spaces));
-                strcpy(list->text, FormatText(FmtCoinLine, CoinNames[n], spaces,
+                strcpy(list->text, FormatText(FmtCoinLine, CoinNames[kind], spaces,
                                               number, 0L));
                 list->header = 0;
             }
@@ -110,8 +110,8 @@ void TradeMoney(void)
                 GiveMoney(&CurrentPlayer, &to, (uint32_t)amount, coin);
                 list_done = 1;
                 all_given = 1;
-                for (n = 0; n < COIN_KINDS; n++) {
-                    if (COINS(CurrentPlayer, n) > 0) {
+                for (kind = 0; kind < COIN_KINDS; kind++) {
+                    if (COINS(CurrentPlayer, kind) > 0) {
                         all_given = 0;
                         list_done = 0;
                     }

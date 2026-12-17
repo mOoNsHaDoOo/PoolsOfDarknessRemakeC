@@ -53,39 +53,39 @@ void DeleteCharacterMenu(void)
         struct TextLine *line;  /* ListMenu: the line chosen */
         struct TextLine *files; /* file names, one per line */
         struct TextLine *names; /* the list shown */
-    } v;
+    } f;
 
     ClearTextArea(1, 1, BOX_RIGHT, 0x16);
     CharacterSource = 1;
-    ListCharacterFiles(&v.names, &v.files, 1);
-    if (v.names == NULL)
+    ListCharacterFiles(&f.names, &f.files, 1);
+    if (f.names == NULL)
         return;
-    v.line = v.names;
-    v.selected = 0;
-    for (v.line = v.names; v.line != NULL; v.line = v.line->next) {
-        if (IsNameInParty(v.line->text))
-            strcpy(v.line->text, FormatText(FmtInParty2, v.line->text));
+    f.line = f.names;
+    f.selected = 0;
+    for (f.line = f.names; f.line != NULL; f.line = f.line->next) {
+        if (IsNameInParty(f.line->text))
+            strcpy(f.line->text, FormatText(FmtInParty2, f.line->text));
     }
 
     do {
-        v.redraw = 1;
+        f.redraw = 1;
         MenuInitEntries(1);
         choice = ListMenu(DeleteTitleText, DeleteMenuText, 1, 2, BOX_RIGHT, 0x16,
-                          v.names, 1, 0,
-                          &v.redraw, &v.selected, &v.line);
+                          f.names, 1, 0,
+                          &f.redraw, &f.selected, &f.line);
         if (SpecialChoiceFlag && choice == KEY_ESC)
             choice = DELETE_EXIT;
         if (choice != DELETE_CHOSEN)
             continue;
-        strcpy(v.question, FormatText(FmtDeleteForever,
-                   v.line->text + (v.line->text[0] == MARK_IN_PARTY ? 2 : 0)));
+        strcpy(f.question, FormatText(FmtDeleteForever,
+                   f.line->text + (f.line->text[0] == MARK_IN_PARTY ? 2 : 0)));
         /* (the original pushes one more word, 0, that AskYesNo ignores) */
-        if (!AskYesNo(v.question) || !AskYesNo(MsgDeleteSure))
+        if (!AskYesNo(f.question) || !AskYesNo(MsgDeleteSure))
             continue;
-        file = MenuEntryAt(v.selected, v.files);
+        file = MenuEntryAt(f.selected, f.files);
         TryLoadFile(DISK_SAVE, file->text, FILE_DELETE, NULL);
-        remove_line(&v.names, v.line);
-        remove_line(&v.files, file);
-    } while (choice != DELETE_EXIT && v.names != NULL);
-    FreeMenuPair(v.names, v.files);
+        remove_line(&f.names, f.line);
+        remove_line(&f.files, file);
+    } while (choice != DELETE_EXIT && f.names != NULL);
+    FreeMenuPair(f.names, f.files);
 }

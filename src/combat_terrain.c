@@ -361,9 +361,10 @@ int8_t WildernessTerrainFlags(void)
 /*
  * PlaceWildStripCrossing   [$15058]
  * A crossing of the river at column x of row y (at most 4 squares, up to
- * the map's edge); the river becomes narrow again (*width = 1).
+ * the map's edge); the chance of the next one starts again from 1
+ * (*crossing_chance = 1).
  */
-void PlaceWildStripCrossing(int16_t x_word, int16_t y_word, uint8_t *width)
+void PlaceWildStripCrossing(int16_t x_word, int16_t y_word, uint8_t *crossing_chance)
 {
     int8_t x = (int8_t)x_word, y = (int8_t)y_word;
 
@@ -375,7 +376,7 @@ void PlaceWildStripCrossing(int16_t x_word, int16_t y_word, uint8_t *width)
         if (x + 2 < MAP_WIDTH - 1)
             MAP_AT(x + 3, y) = TILE_CROSSING_END;
     }
-    *width = 1;
+    *crossing_chance = 1;
 }
 
 /*
@@ -383,14 +384,14 @@ void PlaceWildStripCrossing(int16_t x_word, int16_t y_word, uint8_t *width)
  * When the area has a river: it runs from top to bottom, one column to the
  * right on every row, starting from a random column, always 6 squares
  * wide (bank, water, bank).  On each row a crossing replaces the water
- * with a chance of width in 20, where width counts the rows since the
+ * with a chance of crossing_chance in 20, which counts the rows since the
  * last crossing (it starts at 1 and goes back to 1 after a crossing).
  */
 void PlaceWildStrip(void)
 {
     int8_t x, y;
     struct {
-        uint8_t width;          /* its address goes to PlaceWildStripCrossing */
+        uint8_t crossing_chance; /* its address goes to PlaceWildStripCrossing */
         uint8_t spare;          /* (the test writes a word there) */
     } strip;
 
@@ -399,16 +400,16 @@ void PlaceWildStrip(void)
     x = 0x22 - RollDice(5, 4);
     while ((x + 2) % 7 > 0)
         x--;
-    strip.width = 1;
+    strip.crossing_chance = 1;
     for (y = 0; y < MAP_HEIGHT; y++) {
         if (x > MAP_WIDTH - 1)
             continue;
         MAP_AT(x, y) = TILE_STRIP_EDGE;
         if (x < MAP_WIDTH - 1) {
-            if (RollDice(1, 20) <= (int16_t)strip.width) {
-                PlaceWildStripCrossing(x + 1, y, &strip.width);
+            if (RollDice(1, 20) <= (int16_t)strip.crossing_chance) {
+                PlaceWildStripCrossing(x + 1, y, &strip.crossing_chance);
             } else {
-                strip.width++;
+                strip.crossing_chance++;
                 MAP_AT(x + 1, y) = TILE_STRIP_EDGE + RollDice(1, 2);
                 if (x + 1 < MAP_WIDTH - 1)
                     MAP_AT(x + 2, y) = TILE_STRIP_MID;

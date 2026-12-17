@@ -125,13 +125,13 @@ void TurnUndead(struct Player *cleric)
     uint8_t max_destroyed, roll, count;
     int8_t level, chance;
     struct Player *undead;
-    int8_t search;
+    int8_t max_type;
 
     PlayerMessage(cleric, MsgTurnsUndead, PANEL_MESSAGE_ROW, 0);
     ClearStatusLine();
     WaitShort();
     cleric->turn->turned_undead++;
-    search = ANY_UNDEAD;
+    max_type = ANY_UNDEAD;
     max_destroyed = MAX_DESTROYED;
     roll = (uint8_t)RollDice(1, 20);
 
@@ -146,7 +146,7 @@ void TurnUndead(struct Player *cleric)
         level -= GameVars->turn_undead_penalty;
 
     count = 0xff;               /* not rolled yet */
-    while (FindUndead(cleric, &undead, &search) && count != 0) {
+    while (FindUndead(cleric, &undead, &max_type) && count != 0) {
         chance = TURN_CHANCE(undead->undead_type, level);
         if (count == 0xff) {
             if (chance < 0)
@@ -155,7 +155,7 @@ void TurnUndead(struct Player *cleric)
                 count = (uint8_t)RollDice(1, 12);
         }
         if (AbsByte(chance) > roll) {
-            search--;
+            max_type--;
             continue;
         }
         any = 1;

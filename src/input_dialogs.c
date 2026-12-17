@@ -415,9 +415,9 @@ void FadePalette(uint8_t *from, uint8_t *to, int16_t steps)
 {
     uint8_t *out;
     uint8_t palette[768];
-    uint8_t *a, *b;
+    uint8_t *from_rgb, *to_rgb;
     int16_t bits, entries, i, step, tick;
-    int16_t va, vb;
+    int16_t from_level, to_level;
 
     if (PlaneCount() > 1)
         bits = PlaneCount();
@@ -426,13 +426,13 @@ void FadePalette(uint8_t *from, uint8_t *to, int16_t steps)
     entries = (1 << bits) * 3;
     tick = (int16_t)GetTicks();
     for (step = 0; step <= steps; step++) {
-        a = from;
-        b = to;
+        from_rgb = from;
+        to_rgb = to;
         out = palette;
         for (i = 0; i < entries; i++) {
-            va = (a != NULL) ? *a++ : 0;
-            vb = (b != NULL) ? *b++ : 0;
-            *out++ = (uint8_t)((int16_t)((vb - va) * step) / steps + va);
+            from_level = (from_rgb != NULL) ? *from_rgb++ : 0;
+            to_level = (to_rgb != NULL) ? *to_rgb++ : 0;
+            *out++ = (uint8_t)((int16_t)((to_level - from_level) * step) / steps + from_level);
         }
         SetPalette(palette);
         while (GetTicks() <= tick)
@@ -450,14 +450,14 @@ void FadePalette(uint8_t *from, uint8_t *to, int16_t steps)
  */
 void InitMusic(void)
 {
-    int16_t v;
+    int16_t voice_no;
 
     InitSound();
-    v = 0;
+    voice_no = 0;
     do {
-        MusicVoices[v].next_time = 0;
-        v++;
-    } while (v < MUSIC_VOICES);
+        MusicVoices[voice_no].next_time = 0;
+        voice_no++;
+    } while (voice_no < MUSIC_VOICES);
     CurrentSong = -1;
     MusicEnabled = 1;
     MusicTickHook = 0;
@@ -479,14 +479,14 @@ void CloseMusic(void)
  */
 void StopMusic(void)
 {
-    int16_t v;
+    int16_t voice_no;
 
     CurrentSong = -1;
-    v = 0;
+    voice_no = 0;
     do {
-        MusicVoices[v].next_time = 0;
-        v++;
-    } while (v < MUSIC_VOICES);
+        MusicVoices[voice_no].next_time = 0;
+        voice_no++;
+    } while (voice_no < MUSIC_VOICES);
     SoundStopAll();
 }
 
@@ -496,11 +496,11 @@ void StopMusic(void)
  */
 int8_t MusicVoicesActive(void)
 {
-    int16_t v;
+    int16_t voice_no;
     int8_t active = 0;
 
-    for (v = 0; v < MUSIC_VOICES; v++)
-        if (MusicVoices[v].next_time != 0)
+    for (voice_no = 0; voice_no < MUSIC_VOICES; voice_no++)
+        if (MusicVoices[voice_no].next_time != 0)
             active++;
     return active;
 }

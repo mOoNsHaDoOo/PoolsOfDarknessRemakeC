@@ -87,7 +87,7 @@ void DrainLevels(struct Player *pl, int16_t levels)
     uint8_t any_level;
     uint8_t highest, lvl;
     int8_t cls;
-    int32_t xp_low, xp_high, xp_a;
+    int32_t xp_low, xp_high, xp_drained;
 
     if (pl == NULL)
         return;
@@ -105,8 +105,8 @@ void DrainLevels(struct Player *pl, int16_t levels)
                 highest = lvl;
                 drained = cls;
             } else if (lvl == highest && highest != 0) {
-                xp_a = XP_FOR_LEVEL(pl, lvl, drained);
-                if (xp_a > XP_FOR_LEVEL(pl, highest, cls)) {
+                xp_drained = XP_FOR_LEVEL(pl, lvl, drained);
+                if (xp_drained > XP_FOR_LEVEL(pl, highest, cls)) {
                     highest = lvl;
                     drained = cls;
                 }

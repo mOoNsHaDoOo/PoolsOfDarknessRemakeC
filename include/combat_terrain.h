@@ -29,7 +29,7 @@ void CombatBlockNorthWest(uint8_t *x, uint8_t *y);
 void CombatBlockNorthEast(uint8_t *x, uint8_t *y);
 void BuildCombatMap(void);
 int8_t WildernessTerrainFlags(void);
-void PlaceWildStripCrossing(int16_t x, int16_t y, uint8_t *width);
+void PlaceWildStripCrossing(int16_t x, int16_t y, uint8_t *crossing_chance);
 void PlaceWildStrip(void);
 void PlaceWildTallObjects(void);
 void DecorateWildGround(void);

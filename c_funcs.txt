@@ -1298,7 +1298,7 @@
 0x5512e IntersectClipRect
 0x551cc SaveClipRect
 0x551e6 RestoreClipRect
-0x55200 ReverseBits
+0x55200 DoubleBits
 0x55226 ChunkyToPlanar4
 0x552e2 HuffmanDecode
 0x5535e UnpackBits

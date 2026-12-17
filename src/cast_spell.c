@@ -250,45 +250,45 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
         int8_t pad_y, end_y;            /* addresses like the original's byte parameters */
     } f;
     uint8_t last_dir = (uint8_t)__builtin_getreg(REG_D7);    /* D7: unset when no one is met */
-    uint8_t n, count, i, t;
+    uint8_t step, count, i, slot;
     uint8_t travelled;
-    uint8_t width;
+    uint8_t max_travel;
     int8_t dup;
 
     /* the directions of the steps from the caster to the target */
-    n = 0;
+    step = 0;
     LineInitPoints((int8_t)x0, (int8_t)y0, (int8_t)x1, (int8_t)y1, &f.line);
     do {
         f.done = !LineStep(&f.line);
         if (!f.done)
-            f.steps[n++] = f.line.direction;
+            f.steps[step++] = f.line.direction;
     } while (!f.done);
-    f.last_step = n - 1;
+    f.last_step = step - 1;
 
     /* the same steps again from the target, up to the length */
-    n = 0;
-    width = (uint8_t)length * 2;
+    step = 0;
+    max_travel = (uint8_t)length * 2;
     f.end_x = (int8_t)x1;
     f.end_y = (int8_t)y1;
     travelled = f.line.length;
     f.done = 0;
-    while (travelled < width && !f.done) {
+    while (travelled < max_travel && !f.done) {
         if (f.end_x < MAP_WIDTH - 1 && f.end_x > 0 &&
             f.end_y < MAP_HEIGHT - 1 && f.end_y > 0) {
-            if (f.steps[n] < 8)
-                travelled += (f.steps[n] & 1) ? 3 : 2;
-            f.end_x += DirDX[f.steps[n]];
-            f.end_y += DirDY[f.steps[n]];
-            if (n == f.last_step)
-                n = 0;
+            if (f.steps[step] < 8)
+                travelled += (f.steps[step] & 1) ? 3 : 2;
+            f.end_x += DirDX[f.steps[step]];
+            f.end_y += DirDY[f.steps[step]];
+            if (step == f.last_step)
+                step = 0;
             else
-                n++;
+                step++;
         } else {
             f.done = 1;
         }
     }
     ClampToCombatMap(&f.end_x, &f.end_y);
-    f.distance = width;
+    f.distance = max_travel;
     LineOfSight((int8_t)x0, (int8_t)y0, &f.end_x, &f.end_y,
                 &f.distance);
     LineInitPoints((int8_t)x0, (int8_t)y0, f.end_x, f.end_y, &f.line);
@@ -341,19 +341,19 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
     }
 
     /* the original keeps the doubled length and the end in its parameters */
-    length = (length & 0xff00) | width;
+    length = (length & 0xff00) | max_travel;
     x1 = (x1 & 0xff00) | (uint8_t)f.end_x;
     y1 = (y1 & 0xff00) | (uint8_t)f.end_y;
 
     i = 1;
-    t = 1;
+    slot = 1;
     SpellTargetCount = 0;
     if (f.found[0] != 0) {
         do {
             if (COMBATANT(f.found[i - 1]) != CurrentPlayer) {
                 SpellTargetCount++;
-                SpellTargets[t] = COMBATANT(f.found[i - 1]);
-                t++;
+                SpellTargets[slot] = COMBATANT(f.found[i - 1]);
+                slot++;
             }
             i++;
         } while (f.found[i - 1] != 0);

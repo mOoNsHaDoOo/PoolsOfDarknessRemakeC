@@ -16,7 +16,7 @@
 	xref	_IntersectClipRect
 	xref	_SaveClipRect
 	xref	_RestoreClipRect
-	xref	_ReverseBits
+	xref	_DoubleBits
 	xref	_ChunkyToPlanar4
 	xref	_HuffmanDecode
 	xref	_UnpackBits
@@ -58,7 +58,7 @@
 
 ; _RestoreClipRect [$551e6-$55200] is implemented in C (src/)
 
-; _ReverseBits [$55200-$55226] is implemented in C (src/)
+; _DoubleBits [$55200-$55226] is implemented in C (src/)
 
 ; _ChunkyToPlanar4 [$55226-$552e2] is implemented in C (src/)
 
