@@ -374,11 +374,11 @@ void PrepareCombatTurn(struct Player *pl)
  */
 void AttackDamage(struct Player *attacker, struct Player *defender, int16_t attack)
 {
-    int16_t a = (uint8_t)attack - 1;   /* attack 0 reads the bytes before the arrays, as the original */
+    int16_t index = (uint8_t)attack - 1;   /* attack 0 reads the bytes before the arrays, as the original */
     uint8_t multiplier;
 
-    DamageAmount = RollDamageDice(attacker->damage_dice[a], attacker->damage_sides[a]) +
-                   attacker->damage_bonus[a];
+    DamageAmount = RollDamageDice(attacker->damage_dice[index], attacker->damage_sides[index]) +
+                   attacker->damage_bonus[index];
     if (DamageAmount < 0)
         DamageAmount = 0;
     TriggerEvent(EVENT_DAMAGE_ROLLED, &attacker);

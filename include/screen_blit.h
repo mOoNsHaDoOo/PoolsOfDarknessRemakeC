@@ -49,7 +49,7 @@ void SetDrawPos(int16_t row, int16_t column);
 void *DrawPosAddr(void);
 void GetScreenBlock(void *dest, int16_t rows, int16_t bytes);
 void PutScreenBlock(void *src, int16_t rows, int16_t bytes, int16_t skip);
-void DrawPackedImage(uint8_t *image, int16_t p2, int16_t p3, int16_t bytes, int16_t p5, int16_t planes);
+void DrawPackedImage(uint8_t *image, int16_t plane_size, int16_t rows, int16_t bytes, int16_t skip, int16_t planes);
 void PutMaskedBlock(uint8_t *src, uint8_t *mask, int16_t rows, int16_t bytes, int16_t skip);
 void BlitHookNop(void);
 void UnpackRleClipped(int16_t skip_rows, int16_t rows, int16_t skip_columns, int16_t width, uint8_t *ctrl,

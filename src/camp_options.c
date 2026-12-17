@@ -73,7 +73,7 @@ void MoveMemberUp(void)
 {
     struct Player *prev2 = NULL;    /* the one before prev */
     struct Player *prev = PartyList;
-    struct Player *p = PartyList;
+    struct Player *pl = PartyList;
     struct Player *after;
 
     if (PartyList == CurrentPlayer) {
@@ -81,11 +81,11 @@ void MoveMemberUp(void)
             prev = prev->next;
     } else {
         for (;;) {
-            prev = p;
+            prev = pl;
             if (prev->next == CurrentPlayer)
                 break;
             prev2 = prev;
-            p = prev->next;
+            pl = prev->next;
         }
     }
     after = CurrentPlayer->next;

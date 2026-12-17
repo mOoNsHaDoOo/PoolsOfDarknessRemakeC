@@ -21,12 +21,12 @@ extern __far char MsgCannotMemorize2[];   /* $10AF5, same text */
 void ComputeRestTime(uint8_t *result)
 {
     struct Player *pl;
-    uint16_t minutes = 0, m;
+    uint16_t minutes = 0, needed;
 
     for (pl = PartyList; pl != NULL; pl = pl->next) {
-        m = PlayerMemorizeMinutes(pl);
-        if (minutes < m)
-            minutes = m;
+        needed = PlayerMemorizeMinutes(pl);
+        if (minutes < needed)
+            minutes = needed;
     }
     RestHours         = minutes / 60;
     RestTensOfMinutes = (minutes % 60) / 10;

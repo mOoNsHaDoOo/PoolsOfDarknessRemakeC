@@ -16,7 +16,7 @@ extern __far char MsgTeammateDying[];   /* $142AC */
 
 extern char *CombatMenuText;              /* $73546 entries of the combat menu */
 extern char *TextGoOnFighting;            /* $734C6 question: go on fighting? */
-extern void CheckCombatantInCloud(struct Player *pl, int16_t p2, int16_t p3);  /* assembler */
+extern void CheckCombatantInCloud(struct Player *pl, int16_t save_allowed, int16_t no_stinking);  /* effect_events.c */
 
 
 /* entries of the combat menu (see combat_main_loop.c) */

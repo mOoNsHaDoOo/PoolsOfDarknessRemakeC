@@ -105,13 +105,13 @@ void EffectImmuneFire(void)
  */
 void EffectConSaveBonus(struct Player *pl, struct Effect *ef, int16_t removing)
 {
-    uint8_t d2 = (uint8_t)__builtin_getreg(REG_D2);     /* see con_save_bonus */
+    uint8_t caller_d2 = (uint8_t)__builtin_getreg(REG_D2);     /* see con_save_bonus */
 
     if ((uint8_t)removing)
         return;
     if (SavingThrowType == SAVE_VS_SPELL || SavingThrowType == SAVE_VS_ROD ||
         SavingThrowType == SAVE_VS_POISON)
-        SaveRollValue += con_save_bonus(pl->ability[AB_CON].current, d2);
+        SaveRollValue += con_save_bonus(pl->ability[AB_CON].current, caller_d2);
 }
 
 /*
@@ -132,12 +132,12 @@ void EffectElfTrait(struct Player *pl, struct Effect *ef, int16_t removing)
  */
 void EffectConSaveBonusMagic(struct Player *pl, struct Effect *ef, int16_t removing)
 {
-    uint8_t d2 = (uint8_t)__builtin_getreg(REG_D2);     /* see con_save_bonus */
+    uint8_t caller_d2 = (uint8_t)__builtin_getreg(REG_D2);     /* see con_save_bonus */
 
     if ((uint8_t)removing)
         return;
     if (SavingThrowType == SAVE_VS_SPELL || SavingThrowType == SAVE_VS_ROD)
-        SaveRollValue += con_save_bonus(pl->ability[AB_CON].current, d2);
+        SaveRollValue += con_save_bonus(pl->ability[AB_CON].current, caller_d2);
 }
 
 /*
