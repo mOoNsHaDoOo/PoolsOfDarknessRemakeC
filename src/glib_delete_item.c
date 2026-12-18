@@ -10,6 +10,8 @@ extern __far char MsgDeleteInvalidItem[];   /* $529AA */
  * GlibDeleteItem   [$528be]
  * Removes entry number index from the GLIB archive in group: its offset
  * leaves the table and its data is cut out; the offsets are corrected.
+ * An invalid index only shows an error (ShowError returns unless the key
+ * is q): the original goes on with a position it never set (sic).
  * Never called by the game (docs/UNUSED.md).
  */
 void GlibDeleteItem(int16_t group, int16_t index)

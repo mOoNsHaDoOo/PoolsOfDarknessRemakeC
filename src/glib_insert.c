@@ -118,6 +118,9 @@ void CreateEmptyGlib(char *name, int16_t group, int32_t type)
  * Inserts a new entry of size bytes (whatever was there) as entry number
  * index of the archive in group: one more offset in the table, the data
  * of the following entries moves up.
+ * An invalid index only shows an error (ShowError returns unless the key
+ * is q): the original goes on with a position it never set (sic; the
+ * game never passes one).
  */
 void GlibInsertItem(int16_t group, int16_t index, int32_t size)
 {

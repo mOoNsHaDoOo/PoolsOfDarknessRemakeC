@@ -17,7 +17,7 @@ extern __far char MsgDisposingNil[];     /* $2B3F2 */
 /*
  * FreePlayer   [$2b2ea]
  * Frees the character *ppl and sets *ppl to NULL.  A null ppl only gets
- * a message (and is used all the same).
+ * a message (and is used all the same, sic; no caller passes one).
  */
 void FreePlayer(struct Player **ppl)
 {

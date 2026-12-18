@@ -426,7 +426,7 @@ void MarkSpellCast(struct Player *pl, int16_t spell)
  * DestroyItem   [$29a92]
  * Takes the item out of the owner's list and frees it, with the contents
  * of a bundle.  (If the item is not in the list the original writes
- * through a null pointer.)
+ * through a null pointer, sic; every caller passes an item of the owner.)
  */
 void DestroyItem(struct Player *owner, struct Item *it)
 {

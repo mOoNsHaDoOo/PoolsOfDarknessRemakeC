@@ -11,6 +11,9 @@ extern __far char MsgResizeInvalidItem[];   /* $52AA2 */
  * Changes the size of entry number index of the GLIB archive in group to
  * new_size: bytes are added or cut at the end of the entry and the
  * following offsets corrected.
+ * An invalid index only shows an error (ShowError returns unless the key
+ * is q): the original goes on with a position it never set (sic; the
+ * game never passes one).
  */
 void GlibResizeItem(int16_t group, int16_t index, int32_t new_size)
 {

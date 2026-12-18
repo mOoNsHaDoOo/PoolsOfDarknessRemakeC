@@ -560,6 +560,8 @@ static void skip_to(char **fmt, char end)
  *   [ a %; b %; c %]  chooses the argument-th text (%: ends a choice)
  *   z           n zero bytes; other letters: the letter n times
  * extra: more letters, handled by the functions given after it.
+ * (A width of 0 with / # \ divides by zero, a %: %; %] with no %[ before
+ * it takes an unset argument pointer: no format of the game does either.)
  */
 void FormatCore(char *fmt, uint8_t *args, FormatPutChar putc, char *extra, ...)
 {

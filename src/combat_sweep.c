@@ -28,7 +28,10 @@ int8_t CombatSweep(Player *attacker, Player *target)
 {
     int8_t swept = 0;
     uint8_t count, weak, i;
-    uint8_t target_pos;           /* not set if the target is not in the list */
+    uint8_t target_pos;           /* not set if the target is not in the list
+                                   * (sic: a weak target of the attacker's own
+                                   * side; then the index is written to a stray
+                                   * byte around NearCombatants) */
     Player *pl;
 
     if (attacker->attacks[0] >= attacker->turn->sweep_attacks ||
