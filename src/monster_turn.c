@@ -83,6 +83,9 @@ int8_t MonsterTurn(struct Player *mon)
         if (reach == 0 || reach == 0xff)
             reach = 1;
         target = mon->turn->target;
+        /* sic: NULL after MonsterMove gave up a blocked walk (the third
+         * blocked step clears the target but leaves the turn going): the
+         * test then reads low memory; target stays NULL either way */
         if (!target->active || target->combat_side == SIDE_PARTY)
             target = NULL;
         if (target != NULL && CanAttack(mon, target, 0)) {

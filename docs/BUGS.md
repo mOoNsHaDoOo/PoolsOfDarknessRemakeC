@@ -50,6 +50,12 @@ macchina: legge la memoria bassa, di solito zeri.
   gruppo, cioè sempre per i mostri: il test "posso colpirlo da qui?" non
   riesce mai e si passa a sceglierne uno a caso tra quelli a portata.
   `MonsterTurn`, `src/monster_turn.c`.
+* **[interno] Bersaglio nullo dopo tre passi bloccati.** Quando un mostro
+  resta bloccato per la terza volta, `MonsterMove` gli toglie il bersaglio
+  e azzera il movimento senza chiudere il turno; al giro seguente
+  `MonsterTurn` legge lo stato del bersaglio attraverso il puntatore nullo
+  (memoria bassa). Il bersaglio resta comunque nullo e il turno prosegue
+  normalmente. `MonsterTurn`, `src/monster_turn.c`.
 * **[interno] Scacciare i non morti sotto il controllo del computer.** Il
   turno finisce comunque, ma il risultato della fine del turno va nella
   variabile globale della risposta al menu di combattimento invece che in
