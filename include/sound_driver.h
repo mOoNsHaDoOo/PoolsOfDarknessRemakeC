@@ -101,21 +101,7 @@ struct SndPatchRecord {
     uint16_t release_count;
 };
 
-/* functions of the voices of the driver ($5B12A-$5B930, src/sound_voices.c)
- * called from here, as declared in sound_voices.h */
-struct SndVoice *__asm SndAllocVoice(register __d0 uint16_t want, register __d1 uint16_t priority,
-                                     register __a0 struct SndVoice *caller_a0);
-struct SndSample *__asm SndVoicePeriod(register __a0 struct SndVoice *voice);
-void __asm SndUpdateVoices(register __d0 int32_t ticks);
-void __asm SndStopChannel(register __d0 uint16_t hw_channel);
-void __asm SndReleaseVoice(register __a0 struct SndVoice *voice);
-void __asm SndResetVoice(register __a0 struct SndChannel *channel);
-void __asm SndControlChange(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *msg,
-                            register __a2 struct SndChannel *caller_a2);
-void __asm SndPitchBend(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *msg);
-int32_t __asm SndLongDivS(register __d0 int32_t dividend, register __d1 int32_t divisor);
-uint32_t __asm SndLongDivU(register __d0 uint32_t dividend, register __d1 uint32_t divisor);
-int32_t __asm SndLongMul(register __d0 int32_t a, register __d1 int32_t b);
+/* the functions of the voices (src/sound_voices.c) are in sound_voices.h */
 
 /* this module */
 int32_t SndStart(void);

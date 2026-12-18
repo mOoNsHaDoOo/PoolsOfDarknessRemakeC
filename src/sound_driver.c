@@ -23,7 +23,7 @@
 #include "pod.h"
 #include "pod_amiga.h"
 #include "pod_custom.h"
-#include "pod_amiga.h"
+#include "sound_voices.h"
 
 extern struct SndPatch SndInstruments[64];      /* $73FB8 */
 extern uint16_t MusicScoreCount;                /* $7479C scores loaded (for the game) */

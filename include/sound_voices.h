@@ -41,9 +41,7 @@ int32_t __asm SndLongMul(register __d0 int32_t a, register __d1 int32_t b);
 /* in assembler: quotient in D0, remainder in D1 */
 void SndLongDivModU(void);
 
-/* functions of module m5bcb0 (assembler) called from here */
-void __asm SndChannelNotesOff(register __a0 struct SndChannel *channel);
-void __asm SetAudioFilter(register __d0 int16_t on);
-void __asm SndFreeAllSamples(register __d0 int16_t mode);
+/* SndChannelNotesOff, SetAudioFilter and SndFreeAllSamples, called from
+ * here, are in sound_driver.h */
 
 #endif

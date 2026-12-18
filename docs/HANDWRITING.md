@@ -120,7 +120,11 @@ un gestore che legge meno argomenti di quelli che riceve, una chiamata che
 spinge più argomenti o tiene tutto D0) si scrive `FUNCTION_AS(tipo,
 funzione)` (`pod_types.h`), con il typedef del tipo con cui la si chiama
 e un commento.  `tools/gcc_lint.sh` (GCC come secondo compilatore, solo
-controllo della sintassi) deve stampare `gcc_lint: no warnings`.
+controllo della sintassi) deve stampare `gcc_lint: no warnings`; oltre a
+`-Wall -Wextra` controlla che ogni funzione abbia un prototipo (uno solo,
+nell'header del modulo che la definisce: niente `extern` di funzioni nei
+`.c`) e che i prototipi elenchino i parametri (`(void)` quando non ce ne
+sono).
 
 ## Costanti
 

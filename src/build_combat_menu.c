@@ -16,13 +16,10 @@ extern __far char MsgTeammateDying[];   /* $142AC */
 
 extern char *CombatMenuText;              /* $73546 entries of the combat menu */
 extern char *TextGoOnFighting;            /* $734C6 question: go on fighting? */
-extern void CheckCombatantInCloud(struct Player *pl, int16_t save_allowed, int16_t no_stinking);  /* effect_events.c */
-
 
 /* entries of the combat menu (see combat_main_loop.c) */
 enum { CMB_MOVE, CMB_AIM, CMB_USE, CMB_CAST, CMB_TURN, CMB_GUARD, CMB_QUICK, CMB_DELAY,
        CMB_BANDAGE, CMB_VIEW, CMB_SPEED, CMB_END };
-
 
 /* a dying member dies when his rounds below zero exceed this (the 10th
  * round) */

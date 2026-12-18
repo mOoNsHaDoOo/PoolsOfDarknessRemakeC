@@ -12,8 +12,6 @@
 #include "pod_game.h"
 #include "inventory_vars.h"
 
-extern void SpellSleep(void);            /* $40AFE, assembler */
-
 /* menus of spells (built by AddSpellMenuEntry) */
 #define SelectedSpellItem  ScrollBeingRead     /* $77A3E scroll of the spell chosen to scribe */
 

@@ -24,8 +24,6 @@ typedef void           *APTR;
 
 #endif
 
-/* a function returning LONG: used for function pointers */
-typedef LONG CODE();
 
 /* the gadgets of the dialogs (struct Gadget in pod_structs.h, which uses
  * these types): the handler of a gadget receives the message and up to

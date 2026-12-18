@@ -17,8 +17,6 @@ extern __far char FmtMoveLeft2[];       /* $16F67 */
 
 extern uint8_t StepTurns[][6];           /* $70D42 [deviation][try] turn of the try-th step */
 
-extern void CheckCombatantInCloud(struct Player *pl, int16_t save_allowed, int16_t no_stinking);  /* effect_events.c */
-
 #define AllyBoldness     MoraleValue
 #define BlockedSteps     MonsterMoveCount
 

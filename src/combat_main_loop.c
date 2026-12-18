@@ -19,7 +19,6 @@ extern __far char MsgDoesNotWork[];     /* $13F5A */
 #define TURN_ORDER_LAST  72
 #define TURN_ORDER_SORTED 65            /* insertion looks at entries 1..64 */
 
-extern void ChooseCombatSpellTargets(int16_t, int16_t, uint8_t *);   /* $1980A */
 extern char *TextMagicOn;                 /* $733F6 status: magic on */
 extern char *TextMagicOff;                /* $733FA status: magic off */
 

@@ -9,6 +9,8 @@ cd "$(dirname "$0")/.." || exit 1
 out=$(for f in "$@"; do
   gcc -m32 -std=c89 -fsyntax-only -fno-builtin -D__SASC \
       -Wall -Wextra -Wno-unknown-pragmas -Wno-unused-parameter \
+      -Wstrict-prototypes -Wredundant-decls -Wold-style-definition \
+      -Wmissing-prototypes -Wmissing-declarations -Wnested-externs -Wundef \
       -include tools/gcc_lint.h -Iinclude "$f" 2>&1
 done)
 [ -z "$out" ] && { echo "gcc_lint: no warnings"; exit 0; }

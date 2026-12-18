@@ -40,10 +40,6 @@ extern struct TimeRequest *MusicTimerRequest;   /* $755DC */
 
 extern __far char MusicTimerDeviceName[];       /* $54CC4 */
 
-/* runtime: loads the program's data base register (A4), leaving the old
- * one on the stack (used at the start of a task, which never returns) */
-void CallSavingA4(void);
-
 /*
  * GetTicks   [$54424]
  * The game clock: 72 ticks a second since the timer was opened.
