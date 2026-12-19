@@ -33,7 +33,11 @@ int8_t DispelRoll(int16_t target_level, uint8_t *caster_level)
     if (*caster_level > level)
         DispelChance = (*caster_level - level) * 5 + 50;
     else if (*caster_level < level)
+#ifdef POD_FIX_BUGS
+        DispelChance = 50 - (level - *caster_level) * 2;   /* fix: the cloud's level */
+#else
         DispelChance = 50 - (EffectLevel - *caster_level) * 2;   /* sic */
+#endif
     else
         DispelChance = 50;
     return (int8_t)(RollDice(1, 100) <= (int16_t)DispelChance);

@@ -62,7 +62,11 @@ void ExpireEffects(int16_t count, int16_t unit)
     struct Effect *eff, *next;
 
     if (GameMode == GM_CAMP) {
+#ifdef POD_FIX_BUGS
+        i = 0;              /* fix: the search starts from the first member */
+#else
         i = 1;
+#endif
         do {
             i++;
             if (MemberHasTimers[i])

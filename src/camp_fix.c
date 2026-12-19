@@ -125,7 +125,13 @@ void CountPartyAilments(uint16_t *dead, uint16_t *cursed, uint16_t *blind, uint1
     *poisoned = 0;
     *petrified = 0;
     for (pl = PartyList; pl != NULL; pl = pl->next) {
+#ifdef POD_FIX_BUGS
+        *drained += CountDrainedLevels(pl); /* fix: the drained levels and */
+        if (pl->status == STATUS_DEAD)      /* the dead are counted */
+            (*dead)++;
+#else
         CountDrainedLevels(pl);             /* result lost (see above) */
+#endif
         if (pl->status == STATUS_PETRIFIED)
             (*petrified)++;
         if (FindEffect(pl, EF_ACCURSED, &found))
@@ -253,6 +259,10 @@ void ComputeHealTime(uint16_t *cure4, uint16_t *cure3, uint16_t *cure2, uint16_t
     *cure3 = 0;
     *cure4 = 0;
     for (pl = PartyList; pl != NULL; pl = pl->next) {
+#ifdef POD_FIX_BUGS
+        /* fix: a member not in good shape needs no time */
+        t_light = t_druid = t_serious = t_critical = t_heal = 0;
+#endif
         if (IsPlayerOkay(pl) && pl->ability[AB_WIS].current > 3) {
             n = pl->spells_per_level[SLOTS(SPELLS_CLERIC, 1)];
             *cure1 += n;
@@ -405,7 +415,11 @@ void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_d
             FirstSpellTarget = pl;
             CastingSpell = SP_RESTORATION;
             SpellHandlers[SP_RESTORATION]();
+#ifdef POD_FIX_BUGS
+            (*restoration)--;                   /* fix: the counter */
+#else
             restoration--;                      /* sic: the pointer */
+#endif
         }
         if (*heal != 0 && FindEffect(pl, EF_MENTALLY_ENFEEBLED, &found)) {
             RemoveEffect(pl, EF_MENTALLY_ENFEEBLED, NULL);
@@ -461,8 +475,15 @@ void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_d
             (*remove_curse)--;
         }
         if (!healed && *cure_blindness != 0 && FindEffect(pl, EF_BLIND, &found)) {
+#ifdef POD_FIX_BUGS
+            /* fix: the member is cured, and the spell is counted */
+            RemoveEffect(pl, EF_BLIND, NULL);
+            PlayerMessage(pl, MsgRegainsSight, PANEL_MESSAGE_ROW, 1);
+            (*cure_blindness)--;
+#else
             RemoveEffect(CurrentPlayer, EF_BLIND, NULL);     /* sic: CurrentPlayer */
             PlayerMessage(CurrentPlayer, MsgRegainsSight, PANEL_MESSAGE_ROW, 1);
+#endif
         }
     }
 }

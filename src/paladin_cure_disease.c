@@ -40,6 +40,11 @@ void PaladinCureDisease(struct Player *paladin)
         ShowCharacterSheet();
         return;
     }
+#ifdef POD_FIX_BUGS
+    /* fix: look for the diseases that cure disease removes */
+    diseased = FindEffect(target, EF_DISEASED, &found) ||
+               FindEffect(target, EF_STRENGTH_DRAIN, &found);
+#endif
     if (!diseased) {
         PlayerMessage(target, MsgNotDiseased, 0, 0);
         /* (the original pushes one more word, 0, that AskYesNo ignores) */
@@ -47,8 +52,18 @@ void PaladinCureDisease(struct Player *paladin)
         ClearMessageArea();
     }
     if (cure == 1) {
+#ifdef POD_FIX_BUGS
+        if (diseased) {                 /* fix: the disease is cured */
+            Player *saved = FirstSpellTarget;
+
+            FirstSpellTarget = target;
+            CureDiseaseEffects();
+            FirstSpellTarget = saved;
+        }
+#else
         EffectAddSuppressed = 1;        /* (cleared at once) */
         EffectAddSuppressed = 0;
+#endif
         if (paladin->cure_disease_uses != 0)
             paladin->cure_disease_uses--;
         if (!FindEffect(paladin, EF_CURE_DISEASE_USED, &found))

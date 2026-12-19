@@ -46,11 +46,20 @@ void TempleRemoveCurse(void)
         if (it->cursed)
             cursed = 1;
     }
+#ifdef POD_FIX_BUGS
+    /* fix: cast for the cursed; ask only the others whether to pay anyway */
+    if (cursed || FindEffect(CurrentPlayer, EF_ACCURSED, &found) ||
+        TempleRefuse(TempleNotCursedText) == 1) {
+        FirstSpellTarget = CurrentPlayer;
+        RemoveCurse();
+    }
+#else
     if (!cursed && !FindEffect(CurrentPlayer, EF_ACCURSED, &found) &&
         TempleRefuse(TempleNotCursedText) == 1) {
         FirstSpellTarget = CurrentPlayer;
         RemoveCurse();
     }
+#endif
 }
 
 /*

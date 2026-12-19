@@ -19,6 +19,11 @@ extern __far char MsgPotionExtraHealed[];   /* $42F74 */
  */
 void PotionOfExtraHealing(void)
 {
+#ifdef POD_FIX_BUGS
+    /* fix: 3d8+3 (6-27, the AD&D extra-healing potion) instead of 2d4+2 */
+    if (HealPlayer(FirstSpellTarget, RollDice(3, 8) + 3, 0))
+#else
     if (HealPlayer(FirstSpellTarget, RollDice(HEAL_DICE, HEAL_SIDES) + HEAL_BONUS, 0))
+#endif
         ShowCombatHit(FirstSpellTarget, 1, MsgPotionExtraHealed);
 }
