@@ -23,6 +23,14 @@ chiamata. Il C lo riproduce con `getreg()` e l'esito dipende da chi chiama.
 Su Amiga la lettura dell'indirizzo 0 (un puntatore nullo) non blocca la
 macchina: legge la memoria bassa, di solito zeri.
 
+**Versione corretta.** `make fixed` compila `build/pod_fixed` con l'opzione
+`POD_FIX_BUGS`: i bug **[visibile]** segnati qui sotto con "Corretto con
+`POD_FIX_BUGS`" sono corretti dentro `#ifdef POD_FIX_BUGS ... #else
+(codice originale) #endif`, e la compilazione normale (`make`, `build/pod`)
+resta identica all'originale byte per byte. I [raro] e gli [interno] non
+sono toccati. Le correzioni sono compilate e il gioco corretto si avvia in
+FS-UAE, ma non sono state provate giocando.
+
 ## Combattimento
 
 * **[visibile] L'evocazione di creature può bloccare il gioco.** Gli
@@ -216,6 +224,12 @@ macchina: legge la memoria bassa, di solito zeri.
 
 ## Oggetti, tesori e negozi
 
+* **[visibile] Unire oggetti diversi.** Il comando che riunisce in un
+  gruppo gli oggetti uguali di un personaggio ha lo stesso difetto del
+  bottino impilato: cariche e incantesimi dell'altro oggetto sono
+  confrontati con se stessi, e oggetti che differiscono solo per questi
+  possono essere uniti. `JoinItems`, `src/join_items.c`. Corretto con
+  `POD_FIX_BUGS`.
 * **[visibile] Gioiello tenuto da chi non ha oggetti.** Se dopo la stima si
   sceglie di tenere un gioiello ma il personaggio non porta nessun oggetto,
   il gioiello non gli viene dato e va perso. `AppraiseGems`,

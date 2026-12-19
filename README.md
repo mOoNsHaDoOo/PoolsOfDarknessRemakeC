@@ -205,7 +205,9 @@ Quello che il gioco originale non usa mai (124 funzioni mai chiamate e 75
 testi a cui nessuno arriva, resti di altri giochi della serie) è elencato in
 `docs/UNUSED.md`, generato da `tools/unused.py` sul solo eseguibile originale.
 Gli errori del gioco originale che il C conserva (le note "sic") sono
-raccolti in `docs/BUGS.md`.
+raccolti in `docs/BUGS.md`; `make fixed` compila `build/pod_fixed`, la
+stessa versione con i bug visibili corretti (opzione `POD_FIX_BUGS`, 31 su
+32), mentre `make` resta identico all'originale.
 I valori di `GameMode` sono
 costanti `GM_*` (`GM_COMBAT`, `GM_EXPLORE`, `GM_CAMP`, ...).
 I nomi stanno in

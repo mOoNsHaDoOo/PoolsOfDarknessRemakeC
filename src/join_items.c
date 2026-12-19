@@ -139,7 +139,15 @@ static int8_t same_kind(struct Item *a, struct Item *b)
     return (int8_t)(a->name_word[0] == b->name_word[0] && a->name_word[1] == b->name_word[1] &&
                     a->name_word[2] == b->name_word[2] && a->type == b->type &&
                     a->bonus == b->bonus && a->save_bonus == b->save_bonus &&
-                    a->cursed == b->cursed && a->spell_slot[1] < 2);
+                    a->cursed == b->cursed &&
+#ifdef POD_FIX_BUGS
+                    /* fix: compare the charges, spell and effect of both items */
+                    a->spell_slot[1] == b->spell_slot[1] && a->spell_slot[1] < 2 &&
+                    a->spell_slot[2] == b->spell_slot[2] &&
+                    a->spell_slot[3] == b->spell_slot[3]);
+#else
+                    a->spell_slot[1] < 2);
+#endif
 }
 
 /*
