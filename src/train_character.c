@@ -255,6 +255,10 @@ void TrainCharacter(void)
          * loop above, not of each class (sic) */
         best = 0;
         for (cls = 0; cls < CLASS_COUNT; cls++) {
+#ifdef POD_FIX_BUGS
+            /* fixed: the level of each class, as in the second comparison */
+            level = CurrentPlayer->level[cls];
+#endif
             if ((train_mask & ClassMasks[cls])
                 && ExperienceForLevel(CurrentPlayer, level + 1, cls) > best) {
                 best = ExperienceForLevel(CurrentPlayer, level + 1, cls);
@@ -263,6 +267,9 @@ void TrainCharacter(void)
         }
         if (best > 0) {
             train_mask |= ClassMasks[best_cls];
+#ifdef POD_FIX_BUGS
+            level = CurrentPlayer->level[best_cls];
+#endif
             next = ExperienceForLevel(CurrentPlayer, level + 2, best_cls);
             if (next > 0 && (int32_t)CurrentPlayer->experience >= next && next > exp_cap)
                 exp_cap = next - 1;

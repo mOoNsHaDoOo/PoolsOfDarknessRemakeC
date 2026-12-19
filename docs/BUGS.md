@@ -208,13 +208,13 @@ macchina: legge la memoria bassa, di solito zeri.
 * **[visibile] Gioiello tenuto da chi non ha oggetti.** Se dopo la stima si
   sceglie di tenere un gioiello ma il personaggio non porta nessun oggetto,
   il gioiello non gli viene dato e va perso. `AppraiseGems`,
-  `src/appraise_gems.c`.
+  `src/appraise_gems.c`. Corretto con `POD_FIX_BUGS`.
 * **[raro] Valore di una gemma fuori tabella.** Un tiro fuori da 1..100
   (impossibile) terrebbe il valore precedente, la prima volta un registro.
   `AppraiseGems`, `src/appraise_gems.c`.
 * **[visibile] Lo schermo del negozio dopo "Fondo".** Viene ridisegnato
   solo se l'ultima stima lo aveva chiesto, con un indicatore che può non
-  essere mai stato impostato. `ShopMenu`, `src/shop_menu.c`.
+  essere mai stato impostato. `ShopMenu`, `src/shop_menu.c`. Corretto con `POD_FIX_BUGS`.
 * **[raro] Acquisto con l'inventario vuoto.** Un oggetto raggruppabile
   comprato da chi non ha oggetti viene unito a quello che indica un
   registro rimasto dal chiamante. `AddItemToPlayer`,
@@ -222,12 +222,12 @@ macchina: legge la memoria bassa, di solito zeri.
 * **[visibile] Divisione del denaro.** La parte di un personaggio
   giocante sotto incantamento viene contata ma non data a nessuno, e
   nemmeno lasciata nel fondo: sparisce. `SharePooledMoney`,
-  `src/share_pooled_money.c`.
+  `src/share_pooled_money.c`. Corretto con `POD_FIX_BUGS`.
 * **[visibile] Pergamene in un fascio.** Per un contenitore il controllo
   guarda i segni del contenitore stesso invece di quelli degli oggetti
   dentro: la domanda "va bene perderlo?" per un fascio non viene mai fatta
   e il fascio può essere lasciato o venduto senza avviso.
-  `AskLoseScrollSpells`, `src/character_view_menu.c`.
+  `AskLoseScrollSpells`, `src/character_view_menu.c`. Corretto con `POD_FIX_BUGS`.
 * **[raro] Individua magia tra i tesori.** L'incantesimo ricordato per la
   voce "individua" non si azzera tra un giro e l'altro e all'inizio è un
   registro del chiamante; la voce è disabilitata ma la risposta non viene
@@ -252,15 +252,15 @@ macchina: legge la memoria bassa, di solito zeri.
 * **[visibile] Perdere la classe di mago cancella gli incantesimi
   sbagliati.** L'incantesimo n è nel bit (n-1); la funzione cancella il bit
   n, cioè l'incantesimo successivo. `ForgetMageSpells`,
-  `src/encumbrance.c`.
+  `src/encumbrance.c`. Corretto con `POD_FIX_BUGS`.
 * **[visibile] Addestramento dei multiclasse.** Nel primo dei due confronti
   per scegliere la classe che guadagna un livello in più, il livello usato
   per tutte le classi è quello dell'ultima classe del ciclo precedente.
-  `TrainCharacter`, `src/train_character.c`.
+  `TrainCharacter`, `src/train_character.c`. Corretto con `POD_FIX_BUGS`.
 * **[visibile] Equipaggiamento iniziale.** Il numero di oggetti del
   personaggio viene fissato a 3 qualunque cosa sia stata data, e per le
   voci vuote del corredo viene comunque allocato un oggetto.
-  `GiveStartingEquipment`, `src/starting_items.c`.
+  `GiveStartingEquipment`, `src/starting_items.c`. Corretto con `POD_FIX_BUGS`.
 * **[interno] Saggezza minima dei chierici.** Il minimo di 13 per le classi
   dei chierici non si applica mai: nessuna classe soddisfa insieme i due
   limiti del test. `ApplyAbilityLimits`, `src/new_character.c`.
@@ -283,7 +283,7 @@ macchina: legge la memoria bassa, di solito zeri.
 * **[visibile] Tasti del suono e della musica nel menu del gruppo.**
   Mentre ci sono tasti in coda si tiene l'ultimo, ma i tasti del suono e
   della musica agiscono subito, anche ogni volta che vengono visti nel
-  ciclo. `PartyMenuKeyHandler`, `src/party_menu_key_handler.c`.
+  ciclo. `PartyMenuKeyHandler`, `src/party_menu_key_handler.c`. Corretto con `POD_FIX_BUGS`.
 * **[raro] Colore della richiesta di un numero.** L'argomento del colore
   manca nella chiamata ed è quello che si trova sullo stack.
   `InputNumberField`, `src/text_input.c`.
@@ -354,7 +354,7 @@ macchina: legge la memoria bassa, di solito zeri.
 * **[visibile] Salvataggio con il gruppo completo.** I personaggi vengono
   scritti solo finché il numero dei membri è sotto 8: con un gruppo di 8
   il file non contiene nessun personaggio. `WriteSaveGame`,
-  `src/write_save_game.c`.
+  `src/write_save_game.c`. Corretto con `POD_FIX_BUGS`.
 * **[raro] Caricamento di personaggi con errori.** Leggendo un personaggio
   con un fascio di pergamene un errore di lettura viene dimenticato
   (`ReadImportCharacter`, `src/read_import_character.c`); il membro letto

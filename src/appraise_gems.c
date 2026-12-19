@@ -205,13 +205,25 @@ void AppraiseGems(uint8_t *acted)
                 AddPlatinum(value);
             } else {
                 it = new_gem_item(NAME_WORD_JEWELRY, value);
-                /* sic: a character without items does not get the jewel */
                 last = CurrentPlayer->items;
+#ifdef POD_FIX_BUGS
+                /* fixed: a character without items gets the jewel too,
+                 * as with a gem */
+                if (last == NULL) {
+                    CurrentPlayer->items = it;
+                } else {
+                    while (last->next != NULL)
+                        last = last->next;
+                    last->next = it;
+                }
+#else
+                /* sic: a character without items does not get the jewel */
                 if (last != NULL) {
                     while (last->next != NULL)
                         last = last->next;
                     last->next = it;
                 }
+#endif
             }
             break;
         case APPRAISE_EXIT:
