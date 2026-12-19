@@ -166,6 +166,18 @@ int8_t AskLoseScrollSpells(struct Item *item)
         if (ask_lose(MsgScribeFromScroll, MsgOkToLoseIt))
             allowed = 1;
     } else if (item->type == IT_BUNDLE) {
+#ifdef POD_FIX_BUGS
+        /* fixed: the marks of each scroll in the bundle are looked at,
+         * and the bundle may go if the player says so (as for a scroll) */
+        allowed = 1;
+        for (inside = item->contents; inside != NULL; inside = inside->contents) {
+            if (SCROLL_MARKED(inside)) {
+                if (!ask_lose(MsgScribeFromBundle, MsgOkToLoseIt2))
+                    allowed = 0;
+                break;
+            }
+        }
+#else
         inside = item;
         allowed = 0;
         for (;;) {
@@ -180,6 +192,7 @@ int8_t AskLoseScrollSpells(struct Item *item)
             }
             inside = inside->contents;
         }
+#endif
     } else {
         allowed = 1;
     }

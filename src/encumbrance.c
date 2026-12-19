@@ -58,7 +58,12 @@ void ForgetMageSpells(void)
 
     for (spell = 1; spell <= LAST_SPELL_ID; spell++) {
         if (SpellTable[spell].spell_class == SPELLS_MAGE)
+#ifdef POD_FIX_BUGS
+            /* fixed: spell n is bit (n-1), as where it is learned */
+            CurrentPlayer->known_spells[(spell - 1) / 8] &= ~BitMasks[(spell - 1) % 8];
+#else
             CurrentPlayer->known_spells[spell / 8] &= ~BitMasks[spell % 8];   /* sic */
+#endif
     }
 }
 

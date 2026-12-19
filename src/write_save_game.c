@@ -45,10 +45,24 @@ int32_t WriteSaveGame(int16_t file)
         members++;
     failed |= FileWrite(file, &members, 2) != 2;
 
+#ifdef POD_FIX_BUGS
+    /* fixed: the members counted are written, a party of 8 included */
+    {
+        int16_t written;
+
+        pl = PartyList;
+        for (written = 0; pl != NULL && written < members; written++) {
+            LoadTarget = pl;
+            failed |= !WriteCharacterFile(file);
+            pl = pl->next;
+        }
+    }
+#else
     for (pl = PartyList; pl != NULL && members < MAX_PARTY; pl = pl->next) {
         LoadTarget = pl;
         failed |= !WriteCharacterFile(file);
     }
+#endif
 
     pos = FileSeek(file, 0, 1);
     if (pos < SAVE_FILE_SIZE &&

@@ -116,8 +116,14 @@ void ShopMenu(void)
             RedrawScreen();
             break;
         case SHOP_POOL:
+#ifdef POD_FIX_BUGS
+            /* fixed: redrawn like after the other commands, not after a
+             * flag left by the last appraisal (possibly never set) */
+            RedrawScreen();
+#else
             if (f.appraise_redraw)          /* sic */
                 RedrawScreen();
+#endif
             break;
         }
     } while (!leave);

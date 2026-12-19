@@ -90,8 +90,15 @@ void SharePooledMoney(void)
 
     /* the shares, jewelry first */
     for (; pl != NULL; pl = pl->next) {
+#ifdef POD_FIX_BUGS
+        /* fixed: the shares go to the members counted, a charmed player
+         * character included */
+        if (!SHARES_MONEY(pl))
+            continue;
+#else
         if (pl->control >= CONTROL_NPC)
             continue;
+#endif
         for (type = COIN_KINDS - 1; type >= 0; type--) {
             if (!WouldBeOverloaded(pl, share[type], &room)) {
                 PLAYER_COINS(pl)[type] += share[type];

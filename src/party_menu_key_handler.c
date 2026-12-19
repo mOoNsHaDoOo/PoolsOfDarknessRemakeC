@@ -43,6 +43,12 @@ void SliderHookNop(void)
  */
 int32_t PartyMenuKeyHandler(int16_t gadget, int16_t key)
 {
+#ifdef POD_FIX_BUGS
+    /* fixed: only the last key waiting is used, sound and music
+     * included (they toggle once, below) */
+    while (KeyPressed())
+        key = GetKey();
+#else
     while (KeyPressed()) {
         if (key == KEY_SOUND)
             ToggleSound();
@@ -51,6 +57,7 @@ int32_t PartyMenuKeyHandler(int16_t gadget, int16_t key)
         else
             key = GetKey();
     }
+#endif
     if (key == KEY_SOUND) {
         ToggleSound();
         return 0;

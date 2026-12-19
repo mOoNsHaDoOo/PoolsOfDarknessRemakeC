@@ -113,11 +113,20 @@ void GiveStartingEquipment(Player *pl)
 
     pl->item_count = 0;
     for (n = 1; n <= KIT_ITEMS; n++) {
+#ifdef POD_FIX_BUGS
+        /* fixed: no item record for an empty entry of the kit */
+        number = STARTING_ITEM(kit, n);
+        if (number == 0 || ItemDataBlock[number].type == NO_ITEM)
+            continue;
+        item = NewItem();
+        ClearMem(item, 4);
+#else
         item = NewItem();
         ClearMem(item, 4);
         number = STARTING_ITEM(kit, n);
         if (number == 0 || ItemDataBlock[number].type == NO_ITEM)
             continue;
+#endif
         pl->item_count++;
         /* the template is the item from its type on */
         CopyBytes(&ItemDataBlock[number], &item->type,
@@ -138,7 +147,11 @@ void GiveStartingEquipment(Player *pl)
             pl->items->readied = 1;
     }
     RecalcStats(pl);
+#ifdef POD_FIX_BUGS
+    /* fixed: item_count stays the number of items given */
+#else
     pl->item_count = 3;                     /* sic: whatever was given */
+#endif
 }
 
 /*
