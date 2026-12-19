@@ -296,7 +296,8 @@ void ComputeClericSpells(Player *pl)
  * The best saving throw of the classes, per kind.  For the first kind a
  * readied item of passive effect 6 adds the constitution bonus (+1 to +5
  * for constitution 4..18), and constitution 19..25 adds +1 to +4; both
- * are added once per class the character has (sic).
+ * are added once per class the character has (sic; with POD_FIX_BUGS
+ * once, after the best class).
  */
 void ComputeSavingThrows(Player *pl)
 {
@@ -320,6 +321,9 @@ void ComputeSavingThrows(Player *pl)
             capped = (level > MAX_SAVE_LEVEL) ? MAX_SAVE_LEVEL : level;
             if (ClassSaveTable[cls].by_level[capped][kind] < *save)
                 *save = ClassSaveTable[cls].by_level[capped][kind];
+#ifdef POD_FIX_BUGS
+        }   /* fix: end of the class loop: the constitution bonus below once */
+#endif
             if (kind == 0 && con_item) {
                 switch (pl->ability[AB_CON].current) {
                 case 4: case 5: case 6:
@@ -355,7 +359,9 @@ void ComputeSavingThrows(Player *pl)
                     break;
                 }
             }
+#ifndef POD_FIX_BUGS
         }
+#endif
     }
 }
 

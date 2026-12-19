@@ -136,25 +136,29 @@ macchina: legge la memoria bassa, di solito zeri.
   bersaglio con più di 90 punti ferita, oppure con esattamente 0 o 25 (il
   25 manca dalla tabella), riceve comunque l'effetto con durata 0, che per
   lo scorrere del tempo significa "permanente". `SpellPowerWordStun`,
-  `src/spell_power_word_stun.c`.
+  `src/spell_power_word_stun.c`. Corretto con `POD_FIX_BUGS`.
 * **[visibile] Probabilità di dissolvere una nube.** Quando l'incantatore
   è di livello più basso della nube, la penalità usa il livello
   dell'ultimo effetto esaminato invece di quello della nube.
-  `DispelRoll`, `src/spell_dispel_magic.c`.
+  `DispelRoll`, `src/spell_dispel_magic.c`. Corretto con `POD_FIX_BUGS`.
 * **[visibile] La pozione di guarigione superiore cura quanto quella
   normale.** `PotionOfExtraHealing`, `src/potion_extra_healing.c`.
+  Corretto con `POD_FIX_BUGS`. (3d8+3, come la pozione di AD&D.)
 * **[visibile] Guarigione: messaggio della malattia sempre presente.** Il
   messaggio "malattia curata" compare a ogni lancio, perché la cura delle
   malattie risponde sempre di sì; inoltre la guarigione lascia 1d4 punti
   mancanti e non cura nulla se ne mancano meno di 1d4. `SpellHeal`,
-  `src/spell_create_cloud.c`.
+  `src/spell_create_cloud.c`. Il messaggio è corretto con `POD_FIX_BUGS`;
+  i punti ferita no: guarire tutto tranne 1d4 è la regola di AD&D.
 * **[visibile] Scudo di fuoco freddo.** Il raddoppio del danno da freddo
   dipende da un indicatore che non c'entra (quello del gioco salvato)
   invece che dal tiro salvezza, come fa invece lo scudo caldo.
-  `FireShieldColdEffect`, `src/effects_drain.c`.
+  `FireShieldColdEffect`, `src/effects_drain.c`. Corretto con
+  `POD_FIX_BUGS`.
 * **[visibile] Tiri salvezza dei multiclasse.** Il bonus di costituzione
   (da un oggetto o da costituzione 19-25) viene sommato una volta per ogni
   classe del personaggio. `ComputeSavingThrows`, `src/dual_class.c`.
+  Corretto con `POD_FIX_BUGS`.
 * **[raro] Bonus di costituzione fuori tabella.** Per una costituzione
   fuori da 4..20 il bonus ai tiri salvezza è il valore rimasto in un
   registro del chiamante. `EffectConSaveBonus` (`con_save_bonus`),
@@ -179,7 +183,8 @@ macchina: legge la memoria bassa, di solito zeri.
 * **[visibile] Gli effetti del primo membro non scadono in campo.**
   Durante il riposo gli effetti a tempo si aggiornano solo se qualche
   membro è segnato, ma la ricerca parte dal secondo: se è segnato solo il
-  primo, non succede nulla. `ExpireEffects`, `src/rest_time.c`.
+  primo, non succede nulla. `ExpireEffects`, `src/rest_time.c`. Corretto
+  con `POD_FIX_BUGS`.
 
 ## Accampamento e templi
 
@@ -191,20 +196,23 @@ macchina: legge la memoria bassa, di solito zeri.
   sempre 0, per lo stesso tipo di errore. Un membro non in buone
   condizioni ripete i tempi di memorizzazione di quello prima di lui.
   `CampFix`, `CountPartyAilments`, `ComputeHealTime`, `src/camp_fix.c`,
-  `CampFixParty`, `src/camp_fix_party.c`.
+  `CampFixParty`, `src/camp_fix_party.c`. Corretto con `POD_FIX_BUGS`.
 * **[visibile] Il paladino non cura mai le malattie.** Non viene cercata
   nessuna malattia: il bersaglio risulta sempre sano e, se il giocatore
   insiste, si consuma solo una cura del paladino. `PaladinCureDisease`,
-  `src/paladin_cure_disease.c`.
+  `src/paladin_cure_disease.c`. Corretto con `POD_FIX_BUGS`.
 * **[visibile] Togli maledizione al tempio.** La condizione è rovesciata:
   l'incantesimo viene lanciato solo se il personaggio non ha oggetti
   maledetti e non è maledetto; chi è maledetto paga e non ottiene nulla.
-  `TempleRemoveCurse`, `src/temple_heal.c`.
+  `TempleRemoveCurse`, `src/temple_heal.c`. Corretto con `POD_FIX_BUGS`.
 * **[visibile] Cura della cecità al tempio.** Dopo la cura viene stampato
   un testo mai riempito. `TempleCureBlindness`, `src/combat_map.c`.
+  Corretto con `POD_FIX_BUGS`. (Il testo è "is cured." della tabella del
+  tempio, mai usato.)
 * **[visibile] Guarigione al tempio.** Come l'incantesimo: lascia 1d4
   punti mancanti e non cura nulla se ne mancano meno di 1d4.
-  `TempleCureWounds`, `src/temple_cures.c`.
+  `TempleCureWounds`, `src/temple_cures.c`. Non corretto: guarire tutto
+  tranne 1d4 punti è la regola dell'incantesimo in AD&D.
 
 ## Oggetti, tesori e negozi
 

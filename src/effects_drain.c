@@ -119,8 +119,13 @@ void FireShieldColdEffect(struct Player *pl, struct Effect *ef, int16_t removing
         return;
     if (DamageType & DMG_FIRE)
         SaveRollValue += 2;
+#ifdef POD_FIX_BUGS
+    else if (!SaveSucceeded && (DamageType & DMG_COLD))   /* fix: the saving throw, as the hot shield */
+        DamageAmount *= 2;
+#else
     else if ((DamageType & DMG_COLD) && !GameSaved)
         DamageAmount *= 2;
+#endif
 }
 
 /*

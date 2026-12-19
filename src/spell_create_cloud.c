@@ -168,9 +168,21 @@ void SpellHeal(void)
 {
     Player *target = FirstSpellTarget;
     uint8_t roll, heal;
+#ifdef POD_FIX_BUGS
+    struct Effect *found;
+    int8_t diseased;
+
+    /* fix: the message only when there was a disease to cure */
+    diseased = FindEffect(target, EF_DISEASED, &found) ||
+               FindEffect(target, EF_STRENGTH_DRAIN, &found);
+    CureDiseaseEffects();
+    if (diseased)
+        PlayerMessage(target, MsgIsCured2, PANEL_MESSAGE_ROW, 0);
+#else
 
     if (CureDiseaseEffects())
         PlayerMessage(target, MsgIsCured2, PANEL_MESSAGE_ROW, 0);
+#endif
     if (CureEffect(target, EF_BLIND))
         PlayerMessage(target, MsgNoLongerBlind, PANEL_MESSAGE_ROW, 0);
     if (CureEffect(target, EF_MENTALLY_ENFEEBLED)) {

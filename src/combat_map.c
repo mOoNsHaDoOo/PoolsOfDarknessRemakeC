@@ -49,6 +49,9 @@ extern char *TempleNotBlindText;        /* $73452 the character is not blind */
 
 extern __far char MsgNotDiseased2[];     /* $4A35A */
 extern __far char MsgIsCured3[];         /* $4A36A */
+#ifdef POD_FIX_BUGS
+extern __far char LAB_47d20[];           /* $47D20 "is cured." of the temple, never used */
+#endif
 
 /* output bytes of ShapeCell (dy first, as in the original frame) */
 struct ShapeOut {
@@ -961,15 +964,25 @@ int8_t TempleRefuse(char *message)
  */
 void TempleCureBlindness(void)
 {
+#ifndef POD_FIX_BUGS
     char message[41];
+#endif
     struct Effect *found;
     int8_t go_on = 1;
 
     if (!FindEffect(CurrentPlayer, EF_BLIND, &found))
         go_on = TempleRefuse(TempleNotBlindText);
+#ifdef POD_FIX_BUGS
+    /* fix: the temple's "is cured." instead of the empty buffer */
+    if (go_on == 1) {
+        RemoveEffect(CurrentPlayer, EF_BLIND, NULL);
+        PlayerMessage(CurrentPlayer, LAB_47d20, PANEL_MESSAGE_ROW, 1);
+    }
+#else
     if (go_on == 1)
         RemoveEffect(CurrentPlayer, EF_BLIND, NULL);
     PlayerMessage(CurrentPlayer, message, PANEL_MESSAGE_ROW, 1);
+#endif
 }
 
 /*
