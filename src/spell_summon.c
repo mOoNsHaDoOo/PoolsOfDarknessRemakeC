@@ -70,8 +70,15 @@ void SpellSummon(void)
         do {
             x = anchor_x + DirDX[dir];
             y = anchor_y + DirDY[dir];
+#ifdef POD_FIX_BUGS
+            if (x >= MAP_WIDTH || x < 0 || y >= MAP_HEIGHT || y < 0) {
+                dir++;          /* fix: go on to the next direction */
+                continue;
+            }
+#else
             if (x >= MAP_WIDTH || x < 0 || y >= MAP_HEIGHT || y < 0)
                 continue;                           /* sic: dir stays */
+#endif
             CombatMapCell(x, y, &cell.occupant, &cell.floor);
             if (cell.occupant == 0 && cell.floor == cell.floor_tile) {
                 n = (uint8_t)CombatantIndex(summoned);

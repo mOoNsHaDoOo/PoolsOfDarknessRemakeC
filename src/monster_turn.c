@@ -86,8 +86,14 @@ int8_t MonsterTurn(struct Player *mon)
         /* sic: NULL after MonsterMove gave up a blocked walk (the third
          * blocked step clears the target but leaves the turn going): the
          * test then reads low memory; target stays NULL either way */
+#ifdef POD_FIX_BUGS
+        /* fix: drop the target only when it is on the combatant's own side */
+        if (!target->active || target->combat_side == mon->combat_side)
+            target = NULL;
+#else
         if (!target->active || target->combat_side == SIDE_PARTY)
             target = NULL;
+#endif
         if (target != NULL && CanAttack(mon, target, 0)) {
             target_x = CombatantX(target);
             target_y = CombatantY(target);

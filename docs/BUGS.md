@@ -30,26 +30,27 @@ macchina: legge la memoria bassa, di solito zeri.
   a ogni combattente; se una di queste è fuori dalla mappa la direzione non
   avanza e la stessa casella viene riprovata all'infinito. Succede quando
   il combattente di riferimento è sul bordo della mappa.
-  `SpellSummon`, `src/spell_summon.c`.
+  `SpellSummon`, `src/spell_summon.c`. Corretto con `POD_FIX_BUGS`.
 * **[visibile] Le linee e i coni di incantesimo saltano dei bersagli.**
   Mentre raccoglie i combattenti lungo la linea, il controllo dei doppioni
   non si azzera da una casella all'altra: dopo il primo combattente
   incontrato due volte (una creatura grande occupa più caselle) nessun
-  altro viene aggiunto. `FindConeTargets`, `src/cast_spell.c`.
+  altro viene aggiunto. `FindConeTargets`, `src/cast_spell.c`. Corretto
+  con `POD_FIX_BUGS`.
 * **[visibile] Un incantesimo a contatto mancato annulla il danno anche
   per i bersagli successivi.** Il tiro per colpire fallito azzera il danno
   una volta per tutte e conta come tiro salvezza riuscito.
-  `ApplySpellToTargets`, `src/spell_targets.c`.
+  `ApplySpellToTargets`, `src/spell_targets.c`. Corretto con `POD_FIX_BUGS`.
 * **[visibile] Le creature controllate dal computer non evitano la nube
   maleodorante.** Il test sull'immunità al veleno è scritto in modo da dare
   sempre 0, quindi il costo extra che dovrebbe tenerle fuori dalla nube non
   si applica mai (per la nube mortale e la barriera di lame invece sì).
-  `AiStepDirection`, `src/monster_move.c`.
+  `AiStepDirection`, `src/monster_move.c`. Corretto con `POD_FIX_BUGS`.
 * **[visibile] I mostri cambiano bersaglio a ogni turno.** Il
   bersaglio del turno precedente viene scartato se è della parte del
   gruppo, cioè sempre per i mostri: il test "posso colpirlo da qui?" non
   riesce mai e si passa a sceglierne uno a caso tra quelli a portata.
-  `MonsterTurn`, `src/monster_turn.c`.
+  `MonsterTurn`, `src/monster_turn.c`. Corretto con `POD_FIX_BUGS`.
 * **[interno] Bersaglio nullo dopo tre passi bloccati.** Quando un mostro
   resta bloccato per la terza volta, `MonsterMove` gli toglie il bersaglio
   e azzera il movimento senza chiudere il turno; al giro seguente
@@ -70,7 +71,7 @@ macchina: legge la memoria bassa, di solito zeri.
   Nella scelta casuale del terreno la seconda soglia è controllata due
   volte con lo stesso limite: il ramo che dovrebbe scegliere una delle
   cinque varianti successive non viene mai preso.
-  `PlaceWildGroundTile`, `src/combat_terrain.c`.
+  `PlaceWildGroundTile`, `src/combat_terrain.c`. Corretto con `POD_FIX_BUGS`.
 * **[raro] Angoli di mappa con codici di muro insoliti.** Un codice di muro
   diverso da nessuno, pieno o porta lascia una casella dell'angolo non
   impostata: viene disegnato quello che la funzione chiamante aveva in un
@@ -79,7 +80,8 @@ macchina: legge la memoria bassa, di solito zeri.
 * **[visibile] L'IA mira le nubi con limiti diversi.** Nel cercare il centro
   migliore per nube maleodorante e barriera di lame i combattenti
   considerati partono dal limite più stretto, per la nube mortale no.
-  `CombatSpellTargets`, `src/combat_spell_targets.c`.
+  `CombatSpellTargets`, `src/combat_spell_targets.c`. Corretto con
+  `POD_FIX_BUGS`.
 * **[raro] La distanza tra due combattenti sporca i risultati della
   ricerca.** La funzione vorrebbe salvare e ripristinare i risultati della
   ricerca d'area intorno al proprio calcolo, ma copia solo i 4 byte che li
@@ -113,12 +115,13 @@ macchina: legge la memoria bassa, di solito zeri.
   confronto degli script.** `EndCombat`, `src/treasure_menu.c`.
 * **[visibile] Esperienza del chierico.** Il bonus del 10% per la saggezza
   alta scatta da 15 invece che da 16. `AwardExperience`,
-  `src/combat_outcome.c`.
+  `src/combat_outcome.c`. Corretto con `POD_FIX_BUGS`.
 * **[visibile] Bottino impilato male.** Nel decidere se due oggetti del
   bottino sono uguali, cariche e incantesimi dell'altro oggetto sono
   confrontati con se stessi: conta solo che abbiano al massimo una carica,
   e oggetti diversi per incantesimi o cariche possono finire nella stessa
-  pila. `StackTreasureItem`, `src/combat_outcome.c`.
+  pila. `StackTreasureItem`, `src/combat_outcome.c`. Corretto con
+  `POD_FIX_BUGS`.
 * **[raro] Gruppo sconfitto.** Quando tutto il gruppo è perduto, il ciclo
   che rimuove i membri legge il membro successivo da quello appena
   rimosso. `CheckCombatOutcome`, `src/combat_outcome.c`.

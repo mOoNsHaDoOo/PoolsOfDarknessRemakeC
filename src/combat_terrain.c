@@ -526,10 +526,18 @@ void PlaceWildGroundTile(int16_t x_word, int16_t y_word, int16_t chance1, int16_
     roll = (uint8_t)RollDice(1, 100);
     if (roll <= c1)
         MAP_AT(x, y) = 0x31 + RollDice(1, 2);
+#ifdef POD_FIX_BUGS
+    /* fix: cumulative limits for the second and third kinds, as for the others */
+    else if ((int16_t)roll <= c1 + c2)
+        MAP_AT(x, y) = 0x2c;
+    else if ((int16_t)roll <= c1 + c2 + c3)
+        MAP_AT(x, y) = 0x2c + RollDice(1, 5);
+#else
     else if ((int16_t)roll <= c1 + c2 + 1)
         MAP_AT(x, y) = 0x2c;
     else if ((int16_t)roll <= c1 + c2 + 1)             /* sic: never true */
         MAP_AT(x, y) = 0x2c + RollDice(1, 5);
+#endif
     else if ((int16_t)roll <= c1 + c2 + c3 + c4)
         MAP_AT(x, y) = 0x44;
     else if ((int16_t)roll <= c1 + c2 + c3 + c4 + c5)

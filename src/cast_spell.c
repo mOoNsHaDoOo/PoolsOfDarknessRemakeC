@@ -304,6 +304,9 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
         if (f.occupant == 0)
             continue;
         if (count > 1) {
+#ifdef POD_FIX_BUGS
+            dup = 0;            /* fix: a new test for every cell */
+#endif
             /* once a combatant is found twice, no more are added (sic) */
             for (LoopCounter = 1; LoopCounter <= count - 1; LoopCounter++) {
                 if (f.found[LoopCounter - 1] == f.occupant)

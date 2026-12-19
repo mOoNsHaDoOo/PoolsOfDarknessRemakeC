@@ -291,6 +291,9 @@ void ApplySpellToTargets(int16_t spell, int16_t effect_param, int16_t call_on_re
         return;
     param = (uint8_t)effect_param ? (uint8_t)effect_param : (uint8_t)SpellCasterLevel((uint8_t)spell, 1);
     for (i = 1; i <= SpellTargetCount; i++) {
+#ifdef POD_FIX_BUGS
+        dmg = (uint8_t)damage;  /* fix: a missed touch cancels only this target's damage */
+#endif
         if (SpellTargets[i] == NULL)
             continue;
         if (si->save_kind == 0)

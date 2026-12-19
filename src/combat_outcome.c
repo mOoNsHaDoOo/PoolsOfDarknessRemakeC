@@ -74,7 +74,14 @@ static int8_t same_item(struct Item *other, struct Item *item)
            other->save_bonus == item->save_bonus &&
            other->cursed == item->cursed &&
            other->weight == item->weight &&
+#ifdef POD_FIX_BUGS
+           /* fix: compare the charges, spell and effect of both items */
+           other->spell_slot[1] == item->spell_slot[1] && other->spell_slot[1] < 2 &&
+           other->spell_slot[2] == item->spell_slot[2] &&
+           other->spell_slot[3] == item->spell_slot[3]);
+#else
            other->spell_slot[1] < 2);
+#endif
 }
 
 /*
@@ -190,7 +197,11 @@ void AwardExperience(int32_t experience)
         xp = experience;
         switch ((int8_t)pl->char_class) {
         case CC_CLERIC:
+#ifdef POD_FIX_BUGS
+            if (ABILITY(pl, AB_WIS) > 15)               /* fix: 16, as the other classes */
+#else
             if (ABILITY(pl, AB_WIS) > 14)               /* sic: 15, not 16 */
+#endif
                 xp = experience + experience / 10;
             break;
         case CC_FIGHTER:

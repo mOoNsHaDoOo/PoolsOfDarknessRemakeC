@@ -136,8 +136,13 @@ int8_t AiStepDirection(struct Player *pl, int16_t try_word, int16_t base_word, u
         if (!FindEffect(pl, EF_NAUSEATED, &found) &&
             !FindEffect(pl, EF_IN_MINOR_GLOBE_OF_INVULNERABILITY, &found) &&
             !pl->turn->forced_flee &&
+#ifdef POD_FIX_BUGS
+            /* fix: avoid it unless immune, as CheckCombatantInCloud */
+            !(pl->creature_flags2 & (CREATURE2_NO_POISON | CREATURE2_NO_DEATH)))
+#else
             ((pl->creature_flags2 == 0) &
              (CREATURE2_NO_POISON | CREATURE2_NO_DEATH)))  /* sic: always 0 */
+#endif
             cost = pl->turn->movement_left + 1;
         break;
     }

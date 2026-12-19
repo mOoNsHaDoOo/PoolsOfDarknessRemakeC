@@ -358,6 +358,11 @@ int8_t CombatSpellTargets(int16_t spell_word, struct TargetSel *aim)
     cx = CombatantX(centre_pl);
     cy = CombatantY(centre_pl);
 
+#ifdef POD_FIX_BUGS
+    /* fix: every combatant an allowed area can cover, for all the spells */
+    min_x = cx - reach;
+    min_y = cy - reach;
+#else
     if (spell == SP_STINKING_CLOUD || spell == SP_BLADE_BARRIER) {
         min_x = cx - span;
         min_y = cy - span;
@@ -365,6 +370,7 @@ int8_t CombatSpellTargets(int16_t spell_word, struct TargetSel *aim)
         min_x = cx - reach;
         min_y = cy - reach;
     }
+#endif
     in_min_x = cx - span;
     in_min_y = cy - span;
     max_x = cx + reach;
