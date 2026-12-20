@@ -15,7 +15,7 @@ extern uint8_t  PartyListKeys;         /* $779C1 the menu keys pick the party me
 /* items */
 extern ItemType *ItemTypes;             /* $76968 one entry per Item.type */
 extern struct Item *TreasureItems;      /* $76C4C treasure here; in the vault, its contents */
-extern struct Item *FreeingItem;          /* $779C8 last item of the vault list */
+extern struct Item *FreeingItem;          /* $779C8 vault list end; item being freed */
 extern uint8_t  ItemScreenDirty;        /* $77A5A set by others: draw the item screen again */
 extern struct Item *ScrollBeingRead;    /* $77A3E item whose spells the spell list shows */
 

@@ -2,8 +2,10 @@
  *
  * The original was built with Lattice C 5 using 16-bit ints (-w); we build
  * with SAS/C 6.58 and SHORTINTEGERS, so `int' is 16 bits again.  To keep
- * the source unambiguous every object uses an explicit-size type:
- *   BYTE/UBYTE 8 bit, WORD/UWORD 16 bit, LONG/ULONG 32 bit.
+ * the source unambiguous every object uses an explicit-size type: the
+ * generated headers (pod_structs.h, pod_protos.h) use
+ *   BYTE/UBYTE 8 bit, WORD/UWORD 16 bit, LONG/ULONG 32 bit,
+ * the hand-written code the int8_t ... uint32_t of pod_stdint.h.
  */
 #ifndef POD_TYPES_H
 #define POD_TYPES_H
@@ -46,7 +48,8 @@ typedef void (*AnyFunction)(void);
 #define FUNCTION_AS(type, fn)  ((type)(AnyFunction)(fn))
 #endif
 
-/* Helpers that Ghidra's decompiler uses for partial-register operations */
+/* Helpers of the code Ghidra's decompiler generated, for partial-register
+ * operations (tools/ghidra2c.py emits them; no source file uses them now) */
 #define CONCAT11(h,l)  ((UWORD)(((UWORD)(UBYTE)(h) << 8) | (UBYTE)(l)))
 #define CONCAT22(h,l)  ((ULONG)(((ULONG)(UWORD)(h) << 16) | (UWORD)(l)))
 #define CONCAT31(h,l)  ((ULONG)(((ULONG)(h) << 8) | (UBYTE)(l)))

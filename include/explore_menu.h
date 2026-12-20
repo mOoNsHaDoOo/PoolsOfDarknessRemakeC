@@ -11,7 +11,7 @@ enum { EXPLORE_MOVE, EXPLORE_AREA, EXPLORE_CAST, EXPLORE_VIEW, EXPLORE_ENCAMP,
 void ExploreMenuStub(void);
 void MoveForward(void);
 void WalkForward(void);
-void MoveOverland(void);               /* assembler (see the .c file) */
+void MoveOverland(void);
 int8_t ExploreMenu(void);
 void DoMoveForward(void);
 

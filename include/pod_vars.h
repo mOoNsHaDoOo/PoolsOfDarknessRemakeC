@@ -194,8 +194,8 @@ extern uint8_t CloudPartDir[];                   /* $71DC7 [1..9]: direction of 
 extern struct ClassThac0 ClassThac0Table[];      /* $71DE0 by class */
 extern uint8_t ClassWeaponMasks[7];              /* $71E7A weapons usable by each class */
 extern uint8_t AreaStyleBigPics[];               /* $71FA3: big picture of each area style */
-extern uint16_t MenuMode;                        /* $7235E */
-extern uint8_t PartyListReclick;                 /* $72362 */
+extern uint16_t MenuMode;                        /* $7235E menu waiting (MENU_MODE_*) */
+extern uint8_t PartyListReclick;                 /* $72362 the selected member was clicked again */
 extern char *SpellNames[];                       /* $7250A name of each spell */
 extern char SpellLevelHeaders[][41];             /* $72FE6 */
 extern uint16_t MapIconSetIds[];                 /* $731B2 picture block of each icon set */
@@ -367,7 +367,8 @@ extern struct Body Bodies[];                     /* $768F6 */
 extern uint8_t EnemyDirections;                  /* $768FC directions (bits 0-3) the enemies come from */
 extern uint8_t CombatantCount;                   /* $768FD */
 extern uint8_t BodyCount;                        /* $768FE */
-extern uint8_t ViewRedrawFlag;                   /* $76950 cleared before every 3D view */
+extern uint8_t ViewRedrawFlag;                   /* $76950 cleared before every 3D view;
+                                                  * never read */
 extern uint8_t UnusedCombatFlag1;                /* $76958 cleared by InitGame, ResetGameState and StartCombat, never read */
 extern uint8_t UnusedCombatFlag2;                /* $76959 cleared with UnusedCombatFlag1, never read */
 extern uint8_t MenuHasKeys;                      /* $7695A the menu has the keyboard (Esc: the keypad moves) */
@@ -378,7 +379,7 @@ extern uint8_t MonsterMoveCount;                 /* $76964 counter used by Monst
 extern uint8_t NearCombatants[];                 /* $7696C combatants found by CombatantsNear (indexes of Combatants) */
 #define NEAR_INDEX(n)  NearCombatants[(n) - 1]   /* the n-th one found (1..) */
 extern uint8_t RoundAttacks;                     /* $76ACD attacks of the round (the effects may change it) */
-extern uint8_t RoundAttacksExtra;                /* $76ACE cleared with it */
+extern uint8_t RoundAttacksExtra;                /* $76ACE cleared with it; never read */
 extern struct Player *SavedAttackTarget;         /* $76AD8 target before the last step of AimCycleTarget */
 extern uint8_t SpellTargetCount;                 /* $76C52 targets chosen for the spell */
 extern uint8_t AreaSpell;                        /* $76C53 the spell being cast hits an area */
@@ -454,7 +455,7 @@ extern int16_t  PartyListX;                      /* $77932 and column (virtual c
 extern uint8_t PartyListHidden;                  /* $77936 non zero: the party list is not shown */
 extern int8_t CombatantViewX[];                  /* $77945 view column of each combatant (index 0 unused) */
 extern int8_t CombatantViewY[];                  /* $77981 row of each combatant in the view */
-extern uint8_t ShopShows3DView;                  /* $779BF cleared while the screen is redrawn */
+extern uint8_t ShopShows3DView;                  /* $779BF RedrawScreen: shop over 3D frame */
 extern uint8_t ExploreFrameDirty;                /* $779C0 the explore frame must be drawn again */
 extern uint8_t PrevKeyToStart;                   /* $779C6 the keys of the previous member go back to that member */
 extern uint8_t MonstersLoaded;                   /* $779CC */
@@ -468,11 +469,13 @@ extern uint8_t Unused77A01;                      /* $77A01 only cleared at the s
 extern uint8_t NoSuchMember;                     /* $77A02 LOAD CHARACTER: no member with that index */
 extern uint8_t Unused77A04;                      /* $77A04 only cleared at the start */
 extern uint8_t TextAreaClear;                    /* $77A05 the text area is clear */
-extern uint8_t PrintReturnPending;               /* $77A07 cleared by PRINT RETURN */
-extern uint8_t TextBoxCleared;                   /* $77A08 set by CLEAR BOX, cleared by EXIT */
+extern uint8_t PrintReturnPending;               /* $77A07 only cleared (PRINT RETURN, start);
+                                                  * never read */
+extern uint8_t TextBoxCleared;                   /* $77A08 set by CLEAR BOX, cleared by EXIT;
+                                                  * never read */
 extern uint8_t SavedGameFlags;                   /* $77A09 GameVars->search_flags kept during a search */
 extern uint8_t EclArea;                          /* $77A0A area whose program is loaded */
-extern int32_t   CombatExperience;               /* $77A0C experience of each member */
+extern int32_t   CombatExperience;               /* $77A0C experience each member earns */
 extern uint8_t EncounterPic;                     /* $77A1C */
 extern uint8_t EncounterSprite;                  /* $77A1D */
 extern uint8_t Unused77A26;                      /* $77A26 only set at the start */
@@ -481,7 +484,8 @@ extern uint8_t PoolMoneyLeft;                    /* $77A3C set while money is le
 extern struct LoadedPicture LoadedPictures[3];   /* $77A48 */
 extern struct PictureSlot *BigPicture;                      /* $77A4A = LoadedPictures[0].picture */
 extern uint8_t GameLoaded;                       /* $77A72 set once a saved game is read */
-extern uint8_t PicFileNumber;                    /* $77A73 set while loading an icon set */
+extern uint8_t PicFileNumber;                    /* $77A73 number in the picture file names
+                                                  * (0; DrawMapIcon: the dungeon flag of a set) */
 extern uint8_t  AnimLoopStart;                   /* $77AB7 frame the animation loops back to */
 extern uint8_t PicLastFrame;                     /* $77AB8 */
 extern uint8_t PicAnimFrame;                     /* $77AB9 frame of the animated picture */
@@ -503,7 +507,7 @@ extern struct Item *SpellMenuItems[];            /* $77C14 item holding each spe
 extern struct WallDef *WallDefs;                 /* $77D78 wall definitions of the loaded sets */
 extern struct AreaMap *GeoPlanes;                /* $77D7C map of the area */
 extern int32_t  RandomSeed;                      /* $77D94 */
-extern int16_t WaitPointerFrame;                 /* $77D98 its normal pointer (+1: outside the gadgets) */
+extern int16_t WaitPointerFrame;                 /* $77D98 frame of WaitPointerImage */
 extern struct MusicVoice MusicVoices[MUSIC_VOICES]; /* $77D9A */
 extern int16_t  CurrentSong;                     /* $77DE0 (-1: none) */
 extern uint8_t MusicEnabled;                     /* $77DE2 */

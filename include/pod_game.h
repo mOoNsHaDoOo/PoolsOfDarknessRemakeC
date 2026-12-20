@@ -28,7 +28,7 @@
 #define CLASS_COUNT          7
 
 /* Player.char_class: the single classes have the numbers of CL_*, the
- * combinations follow (ClassNames, DATA $472BC) */
+ * combinations follow (ClassNames, DATA $731C2) */
 enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIEF,
        CC_MONK, CC_CLERIC_FIGHTER, CC_CLERIC_FIGHTER_MAGE, CC_CLERIC_RANGER,
        CC_CLERIC_MAGE, CC_CLERIC_THIEF, CC_FIGHTER_MAGE, CC_FIGHTER_THIEF,

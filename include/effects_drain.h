@@ -1,6 +1,6 @@
 /* effects_drain.h - module m24da8 ($24DA8-$25160): hit point drain,
- * prayer, fire shields, ring of invisibility, globe of invulnerability,
- * petrifying gaze.  Hand-written interface of src/effects_drain.c. */
+ * dwarf and gnome traits, prayer, fire shields, ring of invisibility, globe
+ * of invulnerability, petrifying gaze.  Hand-written interface of src/effects_drain.c. */
 #ifndef POD_EFFECTS_DRAIN_H
 #define POD_EFFECTS_DRAIN_H
 

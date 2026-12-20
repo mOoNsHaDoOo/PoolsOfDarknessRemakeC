@@ -5,7 +5,7 @@
 
 #define LZW_CODES        0x400      /* codes are 10 bits long */
 #define LZW_FIRST_CODE   0x100      /* codes below stand for a byte */
-#define LZW_STATE_LEAF   -1         /* in use, no longer string uses it */
+#define LZW_STATE_LEAF   -1         /* in use, no other code extends it */
 #define LZW_STATE_PREFIX 1          /* in use as a prefix */
 #define LZW_STATE_FREE   0
 
