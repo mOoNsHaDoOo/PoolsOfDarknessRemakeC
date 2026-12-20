@@ -278,8 +278,14 @@ void AddMenuBarGadgets(int16_t count, char **words, char *prompt, int16_t all_ke
     AddUiGadget(G_KEY_HANDLER, (int8_t)all_keys ? MenuBarKeyFilter : MenuBarEscKeyFilter, G_SET_FLAG(4), 0);
     /* sic: a bar without words has words[0] = NULL, and the byte at
      * address 0 is read */
+#ifdef POD_FIX_BUGS
+    /* fixed: a bar without words is not read through NULL */
+    if (words[0] != NULL && *words[0] != '\0')
+        AddMenuWordGadgets(x, count, words);
+#else
     if (*words[0] != '\0')
         AddMenuWordGadgets(x, count, words);
+#endif
 }
 
 /*

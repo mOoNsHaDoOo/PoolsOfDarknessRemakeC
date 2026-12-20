@@ -66,9 +66,14 @@ static void load_game_from_where(char *extension)
     case FROM_EXIT:
         return;
     default:
+#ifdef POD_FIX_BUGS
+        /* fixed: any other key leaves too (no source was chosen) */
+        return;
+#else
         if (SpecialChoiceFlag && choice == KEY_ESC)
             return;
         break;
+#endif
     }
 
     SetMem(scan.found, SLOT_COUNT, 0);

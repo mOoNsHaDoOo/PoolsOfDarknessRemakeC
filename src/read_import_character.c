@@ -132,7 +132,11 @@ int8_t ReadImportCharacter(int16_t file)
             last = 1;
         if (it->type == IT_BUNDLE) {
             scroll = it;
+#ifdef POD_FIX_BUGS
+            /* fixed: a failed read of the bundle is kept */
+#else
             error = 0;                  /* (sic: a failed read is forgotten) */
+#endif
             if ((int16_t)(CountPartyContainerItems() + it->quantity + scrolls_read) >
                 PARTY_SCROLLS_MAX) {
                 drop_now = 1;

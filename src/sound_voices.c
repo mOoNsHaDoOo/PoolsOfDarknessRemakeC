@@ -484,7 +484,13 @@ void __saveds __asm SndControlChange(register __a0 struct SndChannel *channel,
         if (diff != 0) {
             /* sic: unsigned, so a wheel below the centre gives a wrong
              * offset until it moves (SndPitchBend is signed) */
+#ifdef POD_FIX_BUGS
+            /* fixed: signed, as in SndPitchBend */
+            channel->bend_offset = divs_w((int32_t)(int16_t)diff
+                                          * (int16_t)((uint16_t)value << 8), 0x2000);
+#else
             channel->bend_offset = (int16_t)divu_w(((uint32_t)diff * value) << 8, 0x2000);
+#endif
             channel->flags |= SCF_CHANGED;
         }
         break;
@@ -566,7 +572,11 @@ void __asm SndPitchBend(register __a0 struct SndChannel *channel, register __a1 
     uint16_t bend = (uint16_t)msg->data2 << 7;
 
     /* sic: a byte add, the carry is lost (none with MIDI data below $80) */
+#ifdef POD_FIX_BUGS
+    bend = (uint16_t)(bend + msg->data1);   /* fixed: with the carry */
+#else
     bend = (bend & 0xff00) | (uint8_t)(bend + msg->data1);
+#endif
     channel->bend = bend;
     channel->bend_offset = divs_w((int32_t)(int16_t)(bend - BEND_CENTRE)
                                   * (int16_t)((uint16_t)channel->bend_range << 8), 0x2000);

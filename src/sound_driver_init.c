@@ -66,10 +66,14 @@ int32_t SndInit(void)
         SndTimerClock = NTSC_CLOCK;
         if (GFX->display_flags & GFXF_PAL) {
             SndTimerClock = PAL_CLOCK;
+#ifdef POD_FIX_BUGS
+            /* fixed: PAL_CLOCK stays (exec before V36 has no E clock) */
+#else
             /* sic: the branch meant to skip the next line tests the
              * value just stored, never 0: on a PAL machine the clock is
              * taken from a field exec has only from V36 */
             SndTimerClock = EXEC->eclock_frequency * 5;
+#endif
         }
     } else {
         SndTimerClock = EXEC->eclock_frequency * 5;

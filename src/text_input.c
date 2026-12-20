@@ -111,7 +111,9 @@ char *InputTextLine(char *prompt, int16_t text_colour, int16_t background, int16
  */
 int16_t InputNumberField(char *prompt, int16_t text_colour, int16_t background)
 {
+#ifndef POD_FIX_BUGS
     int32_t callers_d2 = getreg(REG_D2);
+#endif
     uint8_t colour = (uint8_t)text_colour;
     uint8_t back = (uint8_t)background;
     int16_t number;
@@ -124,7 +126,12 @@ int16_t InputNumberField(char *prompt, int16_t text_colour, int16_t background)
     open_input_box(back);
     SetMessageColour(COLOUR_PAIR(colour, back));
     do {
+#ifdef POD_FIX_BUGS
+        /* fixed: the colour pair is passed, as InputTextLine does */
+        number = InputNumber(0, INT16_MAX, prompt, COLOUR_PAIR(colour, back));
+#else
         number = InputNumber(0, INT16_MAX, prompt, (int16_t)(callers_d2 >> 16));
+#endif
     } while (number < 0);
     PopMessageWindow();
     return number;

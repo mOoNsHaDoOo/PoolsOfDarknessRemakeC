@@ -520,6 +520,18 @@ void FormatDigits(uint16_t value, int16_t width, int16_t zero_pad, uint16_t base
  */
 void FormatLongDigits(int32_t value, int16_t width, int16_t zero_pad, uint16_t base, FormatPutChar putc)
 {
+#ifdef POD_FIX_BUGS
+    /* fixed: the value is unsigned, as in FormatDigits (%ld has
+     * already printed the sign) */
+    if ((uint32_t)base <= (uint32_t)value) {
+        FormatLongDigits((int32_t)((uint32_t)value / base), width - 1, (int8_t)zero_pad, base,
+                         putc);
+    } else {
+        while (--width > 0)
+            putc((int8_t)zero_pad ? '0' : ' ');
+    }
+    putc(DIGIT((int16_t)((uint32_t)value % base)));
+#else
     if ((int32_t)base <= value) {
         FormatLongDigits(value / (int32_t)base, width - 1, (int8_t)zero_pad, base, putc);
     } else {
@@ -527,6 +539,7 @@ void FormatLongDigits(int32_t value, int16_t width, int16_t zero_pad, uint16_t b
             putc((int8_t)zero_pad ? '0' : ' ');
     }
     putc(DIGIT((int16_t)(value % (int32_t)base)));
+#endif
 }
 
 /* skips the format up to after "%" followed by end */
