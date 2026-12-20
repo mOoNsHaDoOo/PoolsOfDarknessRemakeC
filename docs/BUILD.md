@@ -57,6 +57,14 @@ cartella del progetto:
 smake
 ```
 
+La versione con i bug dell'originale corretti (`POD_FIX_BUGS`, vedi
+`docs/BUGS.md`; con make è `make fixed` → `build/pod_fixed`):
+
+```
+smake clean
+smake SCDEF=DEF=POD_FIX_BUGS
+```
+
 `smakefile` e la lista di link `pod.lnk` sono generati da
 `tools/gen_smakefile.py` con gli stessi file e le stesse opzioni del
 Makefile: gli oggetti vanno accanto ai sorgenti (`src/*.o`, `asm/*.o`, così
