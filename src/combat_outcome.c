@@ -274,6 +274,17 @@ void CheckCombatOutcome(void)
     pl = PartyList;
 
     if (DemoMode) {
+#ifdef POD_FIX_BUGS
+        /* fix: the loot and the experience once, as outside the demo */
+        for (; pl != NULL; pl = pl->next) {
+            if (pl->active && pl->status == STATUS_OKAY && pl->combat_side != SIDE_MONSTERS)
+                PartySurvived = 1;
+        }
+        if (PartySurvived) {
+            CollectMonsterLoot(&CombatExperience);
+            AwardExperience(CombatExperience);
+        }
+#else
         for (; pl != NULL; pl = pl->next) {
             if (pl->active && pl->status == STATUS_OKAY && pl->combat_side != SIDE_MONSTERS) {
                 PartySurvived = 1;
@@ -281,6 +292,7 @@ void CheckCombatOutcome(void)
                 AwardExperience(CombatExperience);
             }
         }
+#endif
         for (pl = PartyList; pl != NULL; pl = pl->next) {
             if (pl->status == STATUS_OKAY || pl->status == STATUS_ANIMATED)
                 pl->active = 1;
@@ -354,6 +366,19 @@ void CheckCombatOutcome(void)
     } else {
         /* the whole party is lost (the original reads the next member
          * after removing the current one) */
+#ifdef POD_FIX_BUGS
+        /* fix: take the next member before removing the current one, as
+         * for the members left behind above */
+        for (stop = 0; pl != NULL && !stop; ) {
+            if (pl->turn->not_party == 1) {
+                stop = 1;
+            } else {
+                CurrentPlayer = pl;
+                pl = pl->next;
+                RemoveCurrentMember(0, 1);
+            }
+        }
+#else
         for (stop = 0; pl != NULL && !stop; pl = pl->next) {
             if (pl->turn->not_party == 1) {
                 stop = 1;
@@ -362,6 +387,7 @@ void CheckCombatOutcome(void)
                 RemoveCurrentMember(0, 1);
             }
         }
+#endif
         GameVars->party_count = 0;
     }
 }

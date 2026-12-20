@@ -33,6 +33,13 @@ void SpellHold(void)
     case 3:
         modifier = 0;
         break;
+#ifdef POD_FIX_BUGS
+    default:
+        /* fix: no modifier for more targets (or none), as for three,
+         * instead of the caller's register */
+        modifier = 0;
+        break;
+#endif
     }
     AffectSpellTargets(modifier, MsgIsHeld);
 }

@@ -90,8 +90,15 @@ int8_t CombatantDistance(struct Player *pl, struct Player *target)
     struct AreaHit saved[255];
     uint8_t size, i, distance;
     int8_t x, y;
+#ifdef POD_FIX_BUGS
+    uint8_t saved_count = AreaCount;
 
+    /* fix: save the results of the search in progress, not the 4 bytes
+     * before them (restored below) */
+    CopyBytes(AreaFound, saved, (int16_t)(saved_count * sizeof(struct AreaHit)));
+#else
     CopyBytes(&TargetX, saved, 4);   /* sic: TargetX .. AreaSpell */
+#endif
     Combatants.map->sight_through = 1;
     size = CombatantSize(pl);
     y = CombatantY(pl);
@@ -102,7 +109,12 @@ int8_t CombatantDistance(struct Player *pl, struct Player *target)
     while (COMBATANT(AreaFound[i - 1].combatant) != target && i < AreaCount)
         i++;
     distance = AreaFound[i - 1].distance / 2;
+#ifdef POD_FIX_BUGS
+    CopyBytes(saved, AreaFound, (int16_t)(saved_count * sizeof(struct AreaHit)));
+    AreaCount = saved_count;
+#else
     CopyBytes(saved, &TargetX, 4);
+#endif
     return (int8_t)distance;
 }
 

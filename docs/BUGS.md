@@ -27,8 +27,9 @@ macchina: legge la memoria bassa, di solito zeri.
 `POD_FIX_BUGS`: i bug **[visibile]** segnati qui sotto con "Corretto con
 `POD_FIX_BUGS`" sono corretti dentro `#ifdef POD_FIX_BUGS ... #else
 (codice originale) #endif`, e la compilazione normale (`make`, `build/pod`)
-resta identica all'originale byte per byte. I [raro] e gli [interno] non
-sono toccati. Le correzioni sono compilate e il gioco corretto si avvia in
+resta identica all'originale byte per byte. I [raro] corretti sono
+segnati allo stesso modo; gli [interno] non sono toccati. Le correzioni
+sono compilate e il gioco corretto si avvia in
 FS-UAE, ma non sono state provate giocando.
 
 ## Combattimento
@@ -75,6 +76,8 @@ FS-UAE, ma non sono state provate giocando.
   intorno, usa una posizione nella lista mai impostata e scrive l'indice del
   bersaglio in un byte qualsiasi vicino alla lista dei combattenti vicini.
   `CombatSweep`, `src/combat_sweep.c` (trovato dall'analisi statica).
+  Corretto con `POD_FIX_BUGS`: se il bersaglio non è tra i combattenti
+  della spazzata non si spazza e l'attacco resta normale.
 * **[visibile] Alcune varianti di terreno all'aperto non compaiono mai.**
   Nella scelta casuale del terreno la seconda soglia è controllata due
   volte con lo stesso limite: il ramo che dovrebbe scegliere una delle
@@ -84,7 +87,9 @@ FS-UAE, ma non sono state provate giocando.
   diverso da nessuno, pieno o porta lascia una casella dell'angolo non
   impostata: viene disegnato quello che la funzione chiamante aveva in un
   registro o un byte mai scritto. `CombatBlockNorthWest`,
-  `CombatBlockNorthEast`, `src/combat_terrain.c`.
+  `CombatBlockNorthEast`, `src/combat_terrain.c`. Non corretto:
+  `CombatWallBetween` dà solo 0, 1 o 3 (l'unione di due codici 0, 1 o 3),
+  quindi il caso non si presenta, e non c'è una casella prevista per esso.
 * **[visibile] L'IA mira le nubi con limiti diversi.** Nel cercare il centro
   migliore per nube maleodorante e barriera di lame i combattenti
   considerati partono dal limite più stretto, per la nube mortale no.
@@ -95,14 +100,17 @@ FS-UAE, ma non sono state provate giocando.
   ricerca d'area intorno al proprio calcolo, ma copia solo i 4 byte che li
   precedono; i risultati di una ricerca in corso vengono sovrascritti. Se il
   bersaglio non viene trovato si usa la distanza dell'ultimo combattente
-  della lista. `CombatantDistance`, `src/combatants_near.c`.
+  della lista. `CombatantDistance`, `src/combatants_near.c`. Corretto con
+  `POD_FIX_BUGS`: si salvano e si ripristinano i risultati e il loro
+  numero; il bersaglio non trovato no (non c'è una distanza prevista).
 * **[raro] Fulmine di lunghezza zero.** Il fulmine ricorda l'ultima casella
   dentro la mappa in due registri mai impostati quando la linea non ha
-  lunghezza. `LightningBoltPath`, `src/lightning_bolt_path.c`.
+  lunghezza. `LightningBoltPath`, `src/lightning_bolt_path.c`. Corretto
+  con `POD_FIX_BUGS` (si parte dalla casella mirata).
 * **[raro] Direzione di passo indefinita.** Quando lo schema di deviazione
   del passo è fuori dall'intervallo previsto, la direzione è quella rimasta
   in un registro della funzione chiamante. `MonsterMove`,
-  `src/monster_move.c`.
+  `src/monster_move.c`. Corretto con `POD_FIX_BUGS` (si va dritti).
 * **[interno] Ricerche d'area con valori indefiniti.** Con una direzione di
   sguardo oltre 8 il test "davanti" restituisce un registro del chiamante;
   la coppia di caselle migliore di un combattente visto solo da 255 o più
@@ -132,11 +140,13 @@ FS-UAE, ma non sono state provate giocando.
   `POD_FIX_BUGS`.
 * **[raro] Gruppo sconfitto.** Quando tutto il gruppo è perduto, il ciclo
   che rimuove i membri legge il membro successivo da quello appena
-  rimosso. `CheckCombatOutcome`, `src/combat_outcome.c`.
+  rimosso. `CheckCombatOutcome`, `src/combat_outcome.c`. Corretto con
+  `POD_FIX_BUGS`.
 * **[raro] Demo: bottino moltiplicato.** Nella demo bottino ed esperienza
   vengono raccolti una volta per ogni membro ancora in piedi, e le monete
   dei mostri si sommano al fondo comune ogni volta. `CheckCombatOutcome`,
-  `src/combat_outcome.c`.
+  `src/combat_outcome.c`. Corretto con `POD_FIX_BUGS` (una volta sola,
+  come fuori dalla demo).
 
 ## Incantesimi ed effetti
 
@@ -170,13 +180,16 @@ FS-UAE, ma non sono state provate giocando.
 * **[raro] Bonus di costituzione fuori tabella.** Per una costituzione
   fuori da 4..20 il bonus ai tiri salvezza è il valore rimasto in un
   registro del chiamante. `EffectConSaveBonus` (`con_save_bonus`),
-  `src/effects_special.c`.
+  `src/effects_special.c`. Corretto con `POD_FIX_BUGS`: 0 sotto 4, +5
+  sopra 20, come nella tabella di AD&D.
 * **[raro] Blocca persone senza bersagli o con più di tre.** Il modificatore
   del tiro salvezza è quello rimasto in un registro. `SpellHold`,
-  `src/spell_hold.c`.
+  `src/spell_hold.c`. Corretto con `POD_FIX_BUGS` (0, come per tre).
 * **[raro] Forza su un personaggio senza classe.** Il dado aggiunto alla
   forza è il valore rimasto in un registro. `SpellStrength`,
-  `src/spell_create_cloud.c`.
+  `src/spell_create_cloud.c`. Non corretto: le regole danno il dado solo
+  per classe, e per una creatura senza classe non è chiaro quale sia
+  previsto (nessuno, o quello dei guerrieri).
 * **[interno] Nube per un incantesimo diverso.** Chiamata per un
   incantesimo che non sia nube maleodorante, nube mortale o barriera di
   lame, la funzione prende il numero di parti da un registro e la lista dei
@@ -295,7 +308,8 @@ FS-UAE, ma non sono state provate giocando.
   `ModifyCharacter`, `src/modify_character.c`.
 * **[raro] Risucchio di livelli su un personaggio senza livelli.** La
   classe non viene impostata e si usa un registro del chiamante.
-  `DrainLevels`, `src/drain_levels.c`.
+  `DrainLevels`, `src/drain_levels.c`. Corretto con `POD_FIX_BUGS`: senza
+  livelli il risucchio si ferma e il personaggio è perduto, come prima.
 * **[interno] Aggiunta di personaggi al gruppo.** Il primo controllo del
   ciclo legge il numero di personaggi giocanti da un registro mai
   impostato. `AddCharacterMenu`, `src/add_character_menu.c`.

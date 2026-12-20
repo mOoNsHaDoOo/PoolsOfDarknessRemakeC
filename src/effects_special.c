@@ -35,6 +35,14 @@ static uint8_t con_save_bonus(uint8_t con, uint8_t bonus)
         bonus = 4;
     else if (con >= 18 && con <= 20)
         bonus = 5;
+#ifdef POD_FIX_BUGS
+    /* fix: no bonus below 4, the highest above 20 (as in AD&D), instead
+     * of the caller's register */
+    else if (con > 20)
+        bonus = 5;
+    else
+        bonus = 0;
+#endif
     return bonus;
 }
 

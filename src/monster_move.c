@@ -218,6 +218,12 @@ void MonsterMove(struct Player *pl)
     } else {
         if (try < STEP_TRIES && pl->turn->step_deviation < 7)
             dir = (StepTurns[pl->turn->step_deviation][try] + base) % 8;
+#ifdef POD_FIX_BUGS
+        /* fix: a pattern out of the table steps straight on, instead of
+         * keeping the caller's register */
+        else if (try < STEP_TRIES)
+            dir = base;
+#endif
         if (try == STEP_TRIES || (dir + 4) % 8 == LastMoveDirection) {
             /* blocked, or going back: another pattern */
             BlockedSteps++;
