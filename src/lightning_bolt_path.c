@@ -28,8 +28,12 @@ extern __far char MsgIsSlowed[];        /* $41F2C */
  */
 void LightningBoltPath(int16_t length, int16_t damage, int16_t can_rebound)
 {
+#ifdef POD_FIX_BUGS
+    int16_t prev_x, prev_y;   /* set to the cell aimed at below */
+#else
     int16_t prev_x = (int16_t)getreg(REG_D5);
     int16_t prev_y = (int16_t)getreg(REG_D6);
+#endif
     struct BoltCell c;
     struct Line bolt, back;
     int16_t caster_x, caster_y;
@@ -46,6 +50,12 @@ void LightningBoltPath(int16_t length, int16_t damage, int16_t can_rebound)
     caster_y = CombatantY(CurrentPlayer);
     start_x = TargetX;
     start_y = TargetY;
+#ifdef POD_FIX_BUGS
+    /* fix: the last cell inside starts as the cell aimed at, not as the
+     * registers of the caller (a line without length never sets it) */
+    prev_x = start_x;
+    prev_y = start_y;
+#endif
     BoltHitCell(start_x, start_y, damage);
     CombatMapCell(start_x, start_y, &c.last_occupant, &c.cell);
     left *= 2;

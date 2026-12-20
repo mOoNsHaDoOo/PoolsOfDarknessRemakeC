@@ -28,10 +28,14 @@ int8_t CombatSweep(Player *attacker, Player *target)
 {
     int8_t swept = 0;
     uint8_t count, weak, i;
+#ifdef POD_FIX_BUGS
+    uint8_t target_pos = 0;       /* 0: the target is not in the list */
+#else
     uint8_t target_pos;           /* not set if the target is not in the list
                                    * (sic: a weak target of the attacker's own
                                    * side; then the index is written to a stray
                                    * byte around NearCombatants) */
+#endif
     Player *pl;
 
     if (attacker->attacks[0] >= attacker->turn->sweep_attacks ||
@@ -49,6 +53,12 @@ int8_t CombatSweep(Player *attacker, Player *target)
         if (pl->highest_level == 0)
             weak++;
     }
+#ifdef POD_FIX_BUGS
+    /* fix: no sweep when the target is not one of the swept combatants
+     * (a creature of the attacker's own side), whose position is unset */
+    if (target_pos == 0)
+        return swept;
+#endif
     if (weak <= attacker->attacks[0])
         return swept;
 

@@ -112,6 +112,12 @@ void DrainLevels(struct Player *pl, int16_t levels)
                 }
             }
         }
+#ifdef POD_FIX_BUGS
+        /* fix: no level left to drain: stop here (the character is gone
+         * below) instead of draining the class in the caller's register */
+        if (highest == 0)
+            break;
+#endif
 
         if (pl->level_max[drained] <= pl->level[drained])
             pl->level_max[drained] = pl->level[drained];
