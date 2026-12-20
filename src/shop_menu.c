@@ -31,9 +31,9 @@ extern __far char MsgSongNotFound[];    /* $3FADE */
  * highlight.  TreasureAvailable tells whether coins are left in the pool
  * (f.has_money) and whether items are (TreasureItems, here the goods of
  * the shop: f.has_items).
- * Leaving with money still in the pool asks whether to go back for it.  After every command but View and
- * Share the screen is redrawn; after Pool only when the appraisal last
- * asked for it (sic: the flag of AppraiseGems, possibly never set).
+ * Leaving with money still in the pool asks whether to go back for it.  After every command but
+ * View and Share the screen is redrawn; after Pool only when the appraisal last asked for it (sic:
+ * the flag of AppraiseGems, possibly never set).
  */
 void ShopMenu(void)
 {

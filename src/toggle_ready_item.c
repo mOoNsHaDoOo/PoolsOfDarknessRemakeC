@@ -125,7 +125,8 @@ void ToggleReadyItem(struct Item *item)
         why = READY_SLOT_USED;
         slot = RD_ARROWS;
     }
-    if ((item->type == IT_BOLTS || item->type == IT_BOLTS_BLESSED) && pl->readied[RD_BOLTS] != NULL) {
+    if ((item->type == IT_BOLTS || item->type == IT_BOLTS_BLESSED) &&
+        pl->readied[RD_BOLTS] != NULL) {
         why = READY_SLOT_USED;
         slot = RD_BOLTS;
     }
@@ -142,7 +143,8 @@ void ToggleReadyItem(struct Item *item)
         ShowStatus(MsgWrongClass);
         break;
     case READY_SLOT_USED:
-        PrintItemName((int16_t)((uint32_t)pl >> 16), (int16_t)(uint32_t)pl, pl->readied[slot], 0, 0, 0, 0);
+        PrintItemName((int16_t)((uint32_t)pl >> 16), (int16_t)(uint32_t)pl,
+                      pl->readied[slot], 0, 0, 0, 0);
         ShowStatus(FormatText(FmtAlreadyUsing, pl->readied[slot]));
         break;
     case READY_HANDS_FULL:

@@ -76,7 +76,8 @@ int32_t GadgetQueryHandler(int16_t index, int16_t message)
     case 0x10: case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16:
         return ((int8_t)GadgetTable[index].flags & (1 << (message - GMSG_SET_FLAG))) ? 1 : 0;
     case GMSG_WIDTH:
-        return (int32_t)((((int32_t)index << 5) & 0xffff0000L) | (uint16_t)GadgetTable[index].width);
+        return (int32_t)((((int32_t)index << 5) & 0xffff0000L) |
+                         (uint16_t)GadgetTable[index].width);
     }
     return 0;
 }

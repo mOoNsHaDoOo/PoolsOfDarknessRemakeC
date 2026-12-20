@@ -15,8 +15,8 @@
 #define TEXT_BOX_LOW_TOP 0x15
 #define TEXT_BOX_BOTTOM  0x16
 
-void PrintTextBox(int16_t left, int16_t top, int16_t right, int16_t bottom, int16_t colour, int16_t background,
-                  int16_t clear, char *text);
+void PrintTextBox(int16_t left, int16_t top, int16_t right, int16_t bottom, int16_t colour,
+                  int16_t background, int16_t clear, char *text);
 void PrintSpacesAt(int16_t column, int16_t row, int16_t colour, int16_t count);
 
 #endif

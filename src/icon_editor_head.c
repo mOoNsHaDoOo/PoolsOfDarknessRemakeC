@@ -89,9 +89,11 @@ void DefaultCombatIcon(void)
     if (CurrentPlayer->race == RACE_HALFLING)
         CurrentPlayer->icon_head = HEAD_HALFLING;
     else if (CurrentPlayer->sex == SEX_FEMALE)
-        CurrentPlayer->icon_head = (CurrentPlayer->icon_size == ICON_LARGE) ? HEAD_WOMAN_LARGE : HEAD_WOMAN;
+        CurrentPlayer->icon_head = (CurrentPlayer->icon_size == ICON_LARGE) ? HEAD_WOMAN_LARGE
+                                                                            : HEAD_WOMAN;
     else
-        CurrentPlayer->icon_head = (CurrentPlayer->icon_size == ICON_LARGE) ? HEAD_MAN_LARGE : HEAD_MAN;
+        CurrentPlayer->icon_head = (CurrentPlayer->icon_size == ICON_LARGE) ? HEAD_MAN_LARGE
+                                                                            : HEAD_MAN;
 
     if (CurrentPlayer->level[CL_CLERIC] != 0)
         CurrentPlayer->icon_body = BODY_CLERIC;
@@ -178,9 +180,11 @@ void HeadGridClick(int16_t gadget, int16_t y, int16_t x)
     cell = HeadGridRow * GRID_LINE + HeadGridCol;
     if (cell != HeadGridLastCell) {
         /* the old cell loses its frame, the new one gets it */
-        DrawCombatIcon(HeadGridLastCell % GRID_LINE, HeadGridLastCell / GRID_LINE, 0, 0, ICON_FRAME_CLEAR);
+        DrawCombatIcon(HeadGridLastCell % GRID_LINE, HeadGridLastCell / GRID_LINE, 0, 0,
+                       ICON_FRAME_CLEAR);
         LoadCharacterIcon(1);
-        DrawCombatIcon(HeadGridLastCell % GRID_LINE, HeadGridLastCell / GRID_LINE, 0, 0, ICON_EDITED);
+        DrawCombatIcon(HeadGridLastCell % GRID_LINE, HeadGridLastCell / GRID_LINE, 0, 0,
+                       ICON_EDITED);
         DrawCombatIcon(HeadGridCol, HeadGridRow, 0, 0, ICON_FRAME_SEL);
         CurrentPlayer->icon_head = (uint8_t)((int16_t)(SavedIconHead + cell) % HEAD_COUNT);
         LoadCharacterIcon(1);

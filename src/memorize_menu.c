@@ -114,7 +114,8 @@ void MemorizeMenu(void)
             continue;
         }
         info = &SpellTable[spell];
-        if ((uint8_t)SpellsLeftToMemorize(info->spell_level, (int8_t)info->spell_class, &selected) > 0 ||
+        if ((uint8_t)SpellsLeftToMemorize(info->spell_level, (int8_t)info->spell_class,
+                                          &selected) > 0 ||
             (info->spell_class == SPELLS_MAGE && (uint8_t)ExtraMageSpells > 0)) {
             SpellListFlag = 0;
             for (i = 0; CurrentPlayer->memorized[i] != 0; i++)

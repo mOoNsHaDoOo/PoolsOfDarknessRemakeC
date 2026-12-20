@@ -19,6 +19,7 @@ void StripChar(char *str, int16_t ch);
 void MakeFileName(char *name);
 void SetLoadGroup(int16_t group);
 int32_t ReadDataFileBlock(int16_t file);
-void LoadDataFile(char *name, int16_t unused1, int16_t unused2, int16_t entry, uint16_t *size_out, void *buffer);
+void LoadDataFile(char *name, int16_t unused1, int16_t unused2, int16_t entry, uint16_t *size_out,
+                  void *buffer);
 
 #endif

@@ -96,7 +96,8 @@ int32_t PartyMenuKeyHandler(int16_t gadget, int16_t key)
         CyclePartyMember(key);
         ShowPartyList(CurrentPlayer);
         /* the menu changes when the new member differs in that */
-        RebuildPartyMenu = (can_change_class() != CouldChangeClass) && GameVars->training_allowed > 0;
+        RebuildPartyMenu = (can_change_class() != CouldChangeClass) &&
+                           GameVars->training_allowed > 0;
         return 1;
     }
     return 0;

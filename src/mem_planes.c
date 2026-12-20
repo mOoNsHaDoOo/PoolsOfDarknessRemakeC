@@ -199,7 +199,8 @@ void ChunkyToPlanar4(uint8_t *src, uint8_t *dest, uint16_t plane_size, uint16_t 
     int16_t bit;
 
     do {
-        pixels = ((uint32_t)src[0] << 24) | ((uint32_t)src[1] << 16) | ((uint32_t)src[2] << 8) | src[3];
+        pixels = ((uint32_t)src[0] << 24) | ((uint32_t)src[1] << 16) | ((uint32_t)src[2] << 8) |
+                 src[3];
         src += 4;
         b0 = b1 = b2 = b3 = 0;
         for (bit = 0; bit < 8; bit++) {         /* bit 0: the last pixel */
@@ -445,7 +446,8 @@ void ScrollPlanes(uint8_t *p0, uint8_t *p1, uint8_t *p2, uint8_t *p3, uint16_t f
  * InputHandlerEntry   [$55608]
  * The input handler given to input.device: events in A0, data in A1.
  */
-int32_t __asm InputHandlerEntry(register __a0 struct PodInputEvent *events, register __a1 void *data)
+int32_t __asm InputHandlerEntry(register __a0 struct PodInputEvent *events,
+                                register __a1 void *data)
 {
     return InputHandler(events);
 }
@@ -633,7 +635,8 @@ void MoveMemLong(void *src, void *dest, int32_t count)
 }
 
 /* copies n bytes forwards (a DBF loop: n = 0 copies 65536) */
-#define COPY_BYTES(to, from, n)  { uint16_t k_ = (n) - 1; do *(to)++ = *(from)++; while (k_-- != 0); }
+#define COPY_BYTES(to, from, n) \
+    { uint16_t k_ = (n) - 1; do *(to)++ = *(from)++; while (k_-- != 0); }
 
 /*
  * UnpackLZ   [$558a0]

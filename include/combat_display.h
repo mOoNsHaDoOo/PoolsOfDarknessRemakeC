@@ -53,8 +53,10 @@ void CopyMissileFrame(int16_t column, int16_t row, int16_t slot, int16_t mirror)
 void LoadMissileFrames(int16_t column);
 int16_t MissileCellToRow(int16_t third);
 int16_t MissileCellToColumn(int16_t third);
-void DrawMissileFrame(int16_t x, int16_t y, int16_t frame, int16_t mode, struct PictureSlot *picture);
-void AnimateMissile(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, int16_t frames, int16_t delay);
+void DrawMissileFrame(int16_t x, int16_t y, int16_t frame, int16_t mode,
+                      struct PictureSlot *picture);
+void AnimateMissile(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, int16_t frames,
+                    int16_t delay);
 void ShowCombatHit(struct Player *pl, int16_t healed, char *text);
 int8_t FindEffect(struct Player *pl, int16_t type, struct Effect **found);
 void UpdateDyingStatus(struct Player *pl, int16_t damage);

@@ -149,7 +149,8 @@ struct SndVoice *__saveds __asm SndAllocVoice(register __d0 uint16_t want,
             if (k)
                 hw ^= 3;
             voice = &voices[hw];
-            if (!(voice->flags & SVF_SAMPLE) && (int8_t)((uint8_t)priority - voice->priority) >= 0) {
+            if (!(voice->flags & SVF_SAMPLE) &&
+                (int8_t)((uint8_t)priority - voice->priority) >= 0) {
                 *last = hw & 2;
                 return voice;
             }
@@ -169,7 +170,8 @@ uint32_t __saveds __asm SndPickVoice(register __d0 uint32_t hw_channel,
                                      register __a0 struct SndVoice *voices)
 {
     uint8_t *last = side_of((uint16_t)hw_channel);
-    int8_t diff = (int8_t)(voices[(uint16_t)hw_channel].state - voices[(uint16_t)hw_channel ^ 3].state);
+    int8_t diff = (int8_t)(voices[(uint16_t)hw_channel].state -
+                           voices[(uint16_t)hw_channel ^ 3].state);
 
     if (diff < 0)
         return hw_channel;
@@ -336,7 +338,8 @@ static void send_period_volume(struct SndVoice *voice, uint16_t volume)
  * and volume when something changed.  A voice whose release ended is
  * freed on the next tick.
  */
-void __saveds __asm SndUpdateVoice(register __a2 struct SndVoice *voice, register __d2 int32_t ticks)
+void __saveds __asm SndUpdateVoice(register __a2 struct SndVoice *voice,
+                                   register __d2 int32_t ticks)
 {
     struct SndChannel *channel = voice->channel;
     uint16_t volume;
@@ -567,7 +570,8 @@ void __saveds __asm SndControlChange(register __a0 struct SndChannel *channel,
  * A pitch wheel message (low 7 bits, high 7 bits) for a channel: the
  * pitch offset is the wheel times the range, in 1/256 semitone.
  */
-void __asm SndPitchBend(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *msg)
+void __asm SndPitchBend(register __a0 struct SndChannel *channel,
+                        register __a1 struct SndMidiArgs *msg)
 {
     uint16_t bend = (uint16_t)msg->data2 << 7;
 

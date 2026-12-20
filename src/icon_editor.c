@@ -277,6 +277,7 @@ void DrawIconEditor(void)
         for (j = 0; j < 4; j++)
             FillRect(i * PALETTE_SQUARE + PALETTE_TOP, j * PALETTE_SQUARE + PALETTE_LEFT,
                      i * PALETTE_SQUARE + PALETTE_TOP + PALETTE_SQUARE,
-                     j * PALETTE_SQUARE + PALETTE_LEFT + PALETTE_SQUARE, IconPaletteColours[i].colour[j]);
+                     j * PALETTE_SQUARE + PALETTE_LEFT + PALETTE_SQUARE,
+                     IconPaletteColours[i].colour[j]);
     }
 }

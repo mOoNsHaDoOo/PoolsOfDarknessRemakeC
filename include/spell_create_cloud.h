@@ -1,5 +1,5 @@
-/* spell_create_cloud.h - module m40f32 ($40F32-$4146E): stinking cloud, strength, cure disease effects, heal.
- * Hand-written interface of src/spell_create_cloud.c. */
+/* spell_create_cloud.h - module m40f32 ($40F32-$4146E): stinking cloud, strength, cure disease
+ * effects, heal.  Hand-written interface of src/spell_create_cloud.c. */
 #ifndef POD_SPELL_CREATE_CLOUD_H
 #define POD_SPELL_CREATE_CLOUD_H
 

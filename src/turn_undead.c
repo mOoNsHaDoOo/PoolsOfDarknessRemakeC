@@ -10,7 +10,8 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern int8_t TurnUndeadTable[];                /* $70D96 turn undead table: 11 cleric levels per undead type */
+extern int8_t TurnUndeadTable[];                /* $70D96 turn undead table: 11 cleric levels per
+                                                   undead type */
 
 extern __far char MsgTurnsUndead[];     /* $18DF6 */
 extern __far char MsgIsTurned[];        /* $18E06 */
@@ -98,7 +99,8 @@ int8_t CanAttack(struct Player *attacker, struct Player *target, int16_t same_si
     CurrentPlayer = attacker;
     TriggerEvent(EVENT_TARGET_CHOSEN, &target);
     CurrentPlayer = saved;
-    if (!AttackForbidden && (target->combat_side != attacker->combat_side || (int8_t)same_side_ok)) {
+    if (!AttackForbidden &&
+        (target->combat_side != attacker->combat_side || (int8_t)same_side_ok)) {
         SavedAttackTarget = attacker->turn->target;
         attacker->turn->target = target;
         TriggerEvent(EVENT_ATTACK_DECLARED, &attacker);

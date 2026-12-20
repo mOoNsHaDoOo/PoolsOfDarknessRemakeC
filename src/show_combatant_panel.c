@@ -44,7 +44,8 @@ void PrintArmorClass(struct Player *pl, int16_t column, int16_t row)
  * Prints the hit points, in another colour when below the maximum (or
  * highlighted); with show_max also "/maximum" after them.
  */
-void PrintHitPoints(struct Player *pl, int16_t column, int16_t row, int16_t highlight, int16_t show_max)
+void PrintHitPoints(struct Player *pl, int16_t column, int16_t row, int16_t highlight,
+                    int16_t show_max)
 {
     char text[41];
     uint8_t colour, length;

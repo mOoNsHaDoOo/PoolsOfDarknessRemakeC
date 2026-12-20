@@ -96,12 +96,14 @@ void AddUiGadget(int16_t kind, ...)
                 }
             }
             break;
-        case GMSG_SET_FLAG:     case GMSG_SET_FLAG + 1: case GMSG_SET_FLAG + 2: case GMSG_SET_FLAG + 3:
-        case GMSG_SET_FLAG + 4: case GMSG_SET_FLAG + 5: case GMSG_SET_FLAG + 6:
+        case GMSG_SET_FLAG:     case GMSG_SET_FLAG + 1: case GMSG_SET_FLAG + 2:
+        case GMSG_SET_FLAG + 3: case GMSG_SET_FLAG + 4: case GMSG_SET_FLAG + 5:
+        case GMSG_SET_FLAG + 6:
             g->flags |= 1 << (kind - GMSG_SET_FLAG);
             break;
-        case GMSG_CLEAR_FLAG:     case GMSG_CLEAR_FLAG + 1: case GMSG_CLEAR_FLAG + 2: case GMSG_CLEAR_FLAG + 3:
-        case GMSG_CLEAR_FLAG + 4: case GMSG_CLEAR_FLAG + 5: case GMSG_CLEAR_FLAG + 6:
+        case GMSG_CLEAR_FLAG:     case GMSG_CLEAR_FLAG + 1: case GMSG_CLEAR_FLAG + 2:
+        case GMSG_CLEAR_FLAG + 3: case GMSG_CLEAR_FLAG + 4: case GMSG_CLEAR_FLAG + 5:
+        case GMSG_CLEAR_FLAG + 6:
             g->flags &= ~(1 << (kind - GMSG_SET_FLAG));     /* sic */
             break;
         case GMSG_HOTKEY1:

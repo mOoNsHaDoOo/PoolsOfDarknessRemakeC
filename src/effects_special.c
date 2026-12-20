@@ -48,7 +48,8 @@ static uint8_t con_save_bonus(uint8_t con, uint8_t bonus)
 
 /*
  * EffectStrongPoisonAttack   [$259d0]
- * Handler of EF_STRONG_POISON_ATTACK: the target of the attack is poisoned (-2 to its saving throw).
+ * Handler of EF_STRONG_POISON_ATTACK: the target of the attack is poisoned (-2 to its saving
+ * throw).
  */
 void EffectStrongPoisonAttack(struct Player *pl, struct Effect *ef, int16_t removing)
 {

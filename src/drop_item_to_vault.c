@@ -36,7 +36,8 @@ static void show_box(char *text)
 
 /* PrintItemName takes the owner as two words (high, low) */
 #define PRINT_ITEM_NAME(pl, it, a, b, c, d) \
-    PrintItemName((int16_t)((uint32_t)(pl) >> 16), (int16_t)(uint32_t)(pl), (it), (a), (b), (c), (d))
+    PrintItemName((int16_t)((uint32_t)(pl) >> 16), (int16_t)(uint32_t)(pl), \
+                  (it), (a), (b), (c), (d))
 
 /* the entries this character can use here */
 static void build_item_menu(struct Player *pl)
@@ -49,7 +50,8 @@ static void build_item_menu(struct Player *pl)
         (GameMode == GM_CAMP || GameMode == GM_OVERLAND || GameMode == GM_EXPLORE ||
          (GameMode == GM_COMBAT && pl->turn->can_use_items)))
         MenuAddEntry(ITEM_USE, &count);
-    if ((pl->control < CONTROL_NPC || !pl->active || pl->status == STATUS_ANIMATED) && GameMode != GM_COMBAT)
+    if ((pl->control < CONTROL_NPC || !pl->active || pl->status == STATUS_ANIMATED) &&
+        GameMode != GM_COMBAT)
         MenuAddEntry(ITEM_TRADE, &count);
     if (GameMode == GM_VAULT)
         MenuAddEntry(ITEM_DEPOSIT, &count);
@@ -160,7 +162,8 @@ void DropItemToVault(uint8_t *done)
             selected = item;
             choice = ListMenu(EmptyTextPtr, ItemMenuText, 1, 5, BOX_RIGHT, 0x16,
                               (TextLine *)pl->items, 1, 8, &redraw_list, &top,
-                              (TextLine **)&selected);  /* Items as TextLine records: menu_choice.h */
+                              (TextLine **)&selected);  /* Items as TextLine records:
+                                                           menu_choice.h */
             item = selected;
             highlight = MenuSelection;
             if (SpecialChoiceFlag && choice == KEY_ESC)

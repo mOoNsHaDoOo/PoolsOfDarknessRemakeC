@@ -70,7 +70,8 @@ int8_t EclHorizontalChoice(char *title, char *text, int16_t allow_esc, int16_t p
  * original does the same).
  */
 void EclListMenu(char *prompt, char *text, int16_t left, int16_t top, int16_t right, int16_t bottom,
-                 TextLine *list, int16_t unused_8, uint8_t *redraw, int16_t *position, TextLine **chosen)
+                 TextLine *list, int16_t unused_8, uint8_t *redraw, int16_t *position,
+                 TextLine **chosen)
 {
     uint8_t count;
     char copy[51];

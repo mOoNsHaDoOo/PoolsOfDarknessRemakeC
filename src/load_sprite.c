@@ -94,7 +94,8 @@ void LoadSprite(int16_t sprite, int16_t picture, int16_t distance, uint8_t *show
         if (GameMode == GM_EXPLORE)
             Show3DSprite(frame);
     }
-    if (!shown[1] && pic != NO_PICTURE && (dist == 0 || spr == NO_PICTURE) && GameMode == GM_EXPLORE) {
+    if (!shown[1] && pic != NO_PICTURE && (dist == 0 || spr == NO_PICTURE) &&
+        GameMode == GM_EXPLORE) {
         YesNoKeys = 1;
         LoadPicFile(PicFileName, pic, 0, &EventPicture);
         shown[1] = 1;

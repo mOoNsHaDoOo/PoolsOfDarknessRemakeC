@@ -142,7 +142,8 @@ void BlitMasked(uint8_t *image, uint8_t *mask, int16_t rows, int16_t bytes, int1
  * word a row, the last one masked out.
  * Never called by the game (docs/UNUSED.md).
  */
-void BlitMaskedShifted(uint8_t *image, uint8_t *mask, int16_t rows, int16_t bytes, int16_t skip, int16_t shift)
+void BlitMaskedShifted(uint8_t *image, uint8_t *mask, int16_t rows, int16_t bytes, int16_t skip,
+                       int16_t shift)
 {
     uint16_t con1 = BLT_SHIFT(shift & 0xf);
 
@@ -262,8 +263,8 @@ void BlitPatternRows(int16_t rows, int16_t bytes, uint16_t *patterns, int16_t fi
  * wider, otherwise the last column is tested by a second call.
  * Never called by the game (docs/UNUSED.md).
  */
-int8_t BlitTestOverlap(uint8_t *image, int16_t rows, int16_t bytes, int16_t skip, int16_t first_mask,
-                     int16_t last_mask, int16_t shift)
+int8_t BlitTestOverlap(uint8_t *image, int16_t rows, int16_t bytes, int16_t skip,
+                       int16_t first_mask, int16_t last_mask, int16_t shift)
 {
     uint16_t status;
     int8_t hit;
@@ -375,7 +376,8 @@ void BlitMaskedPlanes(uint8_t *image, uint8_t *mask, int16_t rows, int16_t bytes
     BlitStart(0);
     if (shift) {
         DrawAddress += bytes - 2;
-        BlitMaskedPlanes(image + (int32_t)(bytes >> 1) * 2 - 2, mask + (int32_t)(bytes >> 1) * 2 - 2,
+        BlitMaskedPlanes(image + (int32_t)(bytes >> 1) * 2 - 2,
+                         mask + (int32_t)(bytes >> 1) * 2 - 2,
                          rows, 2, skip + bytes - 2, last_mask, -1, shift);
         DrawAddress -= bytes - 2;
     }

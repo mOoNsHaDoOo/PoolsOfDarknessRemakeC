@@ -190,7 +190,8 @@ int8_t AimMenu(struct Player *aimer, struct Player *target, int16_t range, int16
     Combatants.map->sight_through = saved_sight_through;
     distance >>= 1;
     if ((int8_t)attacking)
-        PrintAt(0, MESSAGE_ROW, COLOUR_NORMAL, 0, FormatText(FmtRangeValue, AimRangeLabel, distance));
+        PrintAt(0, MESSAGE_ROW, COLOUR_NORMAL, 0,
+                FormatText(FmtRangeValue, AimRangeLabel, distance));
 
     SetMem(MenuEntries, sizeof(MenuEntries), 0xff);
     count = 0;

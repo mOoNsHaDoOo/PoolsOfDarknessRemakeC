@@ -61,8 +61,10 @@ int32_t FileReadLong(int16_t slot, void *buffer, int32_t length);
 int32_t FileClose(int16_t slot);
 void ConsolePutString(char *s);
 int16_t CharPosition(char *s, int16_t c);
-void FormatDigits(uint16_t value, int16_t width, int16_t zero_pad, uint16_t base, FormatPutChar putc);
-void FormatLongDigits(int32_t value, int16_t width, int16_t zero_pad, uint16_t base, FormatPutChar putc);
+void FormatDigits(uint16_t value, int16_t width, int16_t zero_pad, uint16_t base,
+                  FormatPutChar putc);
+void FormatLongDigits(int32_t value, int16_t width, int16_t zero_pad, uint16_t base,
+                      FormatPutChar putc);
 void FormatCore(char *fmt, uint8_t *args, FormatPutChar putc, char *extra, ...);
 void SetFileExtension(char *name, char *ext, int16_t force);
 void FilePartOf(char *path, char *dest);

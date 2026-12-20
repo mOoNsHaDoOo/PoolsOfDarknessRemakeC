@@ -159,7 +159,8 @@ void ComputeSpellSlots(Player *pl)
     }
     for (it = pl->items; it != NULL; it = it->next) {
         if (it->spell_slot[3] == ITEM_DOUBLE_MAGE5 && it->readied)
-            pl->spells_per_level[SLOTS(SPELLS_MAGE, 5)] += pl->spells_per_level[SLOTS(SPELLS_MAGE, 5)];
+            pl->spells_per_level[SLOTS(SPELLS_MAGE, 5)] +=
+                pl->spells_per_level[SLOTS(SPELLS_MAGE, 5)];
     }
 }
 
@@ -423,7 +424,8 @@ int8_t CanDualClassTo(int16_t new_class, Player *pl)
             break;
     }
     ok = ok && ability > AB_CHA;
-    for (n = 0; ClassAlignmentTable[cls].count > n && ClassAlignmentTable[cls].alignment[n] != pl->alignment; n++)
+    for (n = 0; ClassAlignmentTable[cls].count > n &&
+         ClassAlignmentTable[cls].alignment[n] != pl->alignment; n++)
         ;
     ok = ok && ClassAlignmentTable[cls].count > n;
     return ok;
@@ -471,7 +473,8 @@ int8_t DualClassMenu(Player *pl)
         }
     }
     if (DualClassEntries == 1) {
-        ShowMessageLine(FmtDualClassName2, COLOUR_WARNING, BACKGROUND_LOW, pl->name, MsgDualClassNotQualified2);
+        ShowMessageLine(FmtDualClassName2, COLOUR_WARNING, BACKGROUND_LOW, pl->name,
+                        MsgDualClassNotQualified2);
         MenuFree(&DualClassMenuList);
         return NO_CLASS;
     }
@@ -526,7 +529,8 @@ int8_t DualClassMenu(Player *pl)
     }
     pl->char_class = new_class;
     ClearStatusLine();
-    ShowMessageLine(FmtDualClassBecomes, COLOUR_NORMAL, 0, pl->name, MsgBecomesA, ClassNames[new_class]);
+    ShowMessageLine(FmtDualClassBecomes, COLOUR_NORMAL, 0, pl->name, MsgBecomesA,
+                    ClassNames[new_class]);
     SetMem(pl->memorized, sizeof(pl->memorized), 0);
     UpdateClassAbilities(pl);
     ComputeClericSpells(pl);

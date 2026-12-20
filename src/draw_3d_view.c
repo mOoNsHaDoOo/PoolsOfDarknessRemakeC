@@ -27,7 +27,8 @@
 #define MAP_ICON_SET        0xca
 
 
-extern uint8_t SlotFirstSymbol[VIEW_SLOTS];  /* $73814 first symbol of the slot in a wall definition */
+extern uint8_t SlotFirstSymbol[VIEW_SLOTS];  /* $73814 first symbol of the slot in a wall
+                                                definition */
 extern uint8_t SlotWidth[VIEW_SLOTS];   /* $7381E cells of the slot */
 extern uint8_t SlotHeight[VIEW_SLOTS];  /* $73828 */
 extern int16_t SlotX[VIEW_SLOTS];       /* $73832 view cell of the slot */
@@ -52,7 +53,8 @@ void DrawMapSymbol(int16_t x, int16_t y, int16_t wall, int16_t slot)
     for (row = (int8_t)y; row <= last_row; row++) {
         for (col = (int8_t)x; col <= last_col; col++) {
             def = &WallDefs[(uint8_t)wall - 1];
-            if (row >= 0 && row < VIEW_GRID && col >= 0 && col < VIEW_GRID && def->symbol[symbol] != 0)
+            if (row >= 0 && row < VIEW_GRID && col >= 0 && col < VIEW_GRID &&
+                def->symbol[symbol] != 0)
                 DrawMapIcon(col + 2, row + 2, def->symbol[symbol], 1, 1);
             symbol++;
         }
@@ -177,7 +179,8 @@ void Draw3DView(int16_t x, int16_t y, int16_t facing)
 {
     uint8_t ahead = (uint8_t)facing;
     uint8_t left, back, right;
-    int16_t row_x, row_y;                  /* square of the row being drawn, in line with the party */
+    int16_t row_x, row_y;                  /* square of the row being drawn, in line with the
+                                              party */
     int16_t sx, sy, offset;
     uint8_t i, wall, pending;
     int8_t depth;

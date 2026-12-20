@@ -20,7 +20,8 @@ extern __far char MsgAlreadyTargeted[];   /* $19D00 */
 extern __far char MsgCannotTargetSelf[];  /* $19D16 */
 extern __far char MsgAlreadyTargeted2[];  /* $19D2D, same text */
 
-#define AREA_FOUND(i)        COMBATANT(AreaFound[(i) - 1].combatant)   /* i-th (1-based) in the area */
+/* i-th (1-based) in the area */
+#define AREA_FOUND(i)        COMBATANT(AreaFound[(i) - 1].combatant)
 #define BLOWS_HIT(a)         BlowsHit[a]
 #define BLOWS_TRIED(a)       BlowsTried[a]
 #define LARGE_SIZE(pl)       ((pl)->combat_size > 0x80 || ((pl)->combat_size & 7) > 1)
@@ -235,7 +236,8 @@ void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from
                 ammo->quantity -= BLOWS_TRIED(1);
             if (ammo->quantity == 0) {
                 /* the thrown weapon lies on the battlefield, not the spiritual hammer */
-                if (IsThrowingWeaponReadied(attacker) && ammo->spell_slot[2] != EF_CARRIES_SPIRITUAL_HAMMER) {
+                if (IsThrowingWeaponReadied(attacker) &&
+                    ammo->spell_slot[2] != EF_CARRIES_SPIRITUAL_HAMMER) {
                     PoolAlloc(&copy, ITEM_SIZE, &ItemPool);
                     CopyBytes(ammo, copy, ITEM_SIZE);
                     it = TreasureItems;
@@ -270,8 +272,8 @@ void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from
 /*
  * RangePenalty   [$19596]
  * Beyond a third of the weapon's range the target's armour class counts
- * 2 better (armor_class + 2: harder to hit), beyond two thirds 3 more.  Without a missile weapon the step is
- * the distance itself (no penalty).
+ * 2 better (armor_class + 2: harder to hit), beyond two thirds 3 more.  Without a missile weapon
+ * the step is the distance itself (no penalty).
  */
 void RangePenalty(struct Player *attacker, struct Player *defender, uint8_t *armor_class)
 {
@@ -467,7 +469,8 @@ void ChooseCombatSpellTargets(int16_t spell, int16_t ai, uint8_t *ok)
     case TARGET_AREA: case TARGET_AREA + 1: case TARGET_AREA + 2: case TARGET_AREA + 3:
     case TARGET_AREA + 4: case TARGET_AREA + 5: case TARGET_AREA + 6:
         if (SelectSpellTarget(id, by_ai, 1, &sel)) {
-            FindInArea((int8_t)TargetX, (int8_t)TargetY, SpellTable[id].targeting & 7, FACING_ANY, 1);
+            FindInArea((int8_t)TargetX, (int8_t)TargetY, SpellTable[id].targeting & 7,
+                       FACING_ANY, 1);
             take_area_targets();
         } else {
             *ok = 0;
@@ -480,7 +483,8 @@ void ChooseCombatSpellTargets(int16_t spell, int16_t ai, uint8_t *ok)
                 FirstSpellTarget = CurrentPlayer->turn->target;
                 SpellTargetCount = 1;
             } else {
-                FindInArea((int8_t)TargetX, (int8_t)TargetY, SpellTable[id].targeting >> 4, FACING_ANY, 1);
+                FindInArea((int8_t)TargetX, (int8_t)TargetY, SpellTable[id].targeting >> 4,
+                           FACING_ANY, 1);
                 take_area_targets();
             }
         } else {

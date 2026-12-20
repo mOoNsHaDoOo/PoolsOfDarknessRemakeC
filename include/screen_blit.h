@@ -30,8 +30,8 @@ void SetPen(int16_t pen);
 void DrawRect(int16_t top, int16_t left, int16_t bottom, int16_t right);
 void SetWriteMaskAll(void);
 void ScrollScreenRows(int16_t top, int16_t bottom, int16_t dy, int16_t fill);
-void ScrollArea(int16_t top, int16_t left, int16_t bottom, int16_t right, int16_t to_row, int16_t to_column,
-                int16_t fill);
+void ScrollArea(int16_t top, int16_t left, int16_t bottom, int16_t right, int16_t to_row,
+                int16_t to_column, int16_t fill);
 void BlitScreenBox(int16_t top, int16_t left, int16_t bottom, int16_t right);
 void LoadPalette(int16_t extra);
 void SetPaletteColour(int16_t index, int16_t rgb);
@@ -49,11 +49,12 @@ void SetDrawPos(int16_t row, int16_t column);
 void *DrawPosAddr(void);
 void GetScreenBlock(void *dest, int16_t rows, int16_t bytes);
 void PutScreenBlock(void *src, int16_t rows, int16_t bytes, int16_t skip);
-void DrawPackedImage(uint8_t *image, int16_t plane_size, int16_t rows, int16_t bytes, int16_t skip, int16_t planes);
+void DrawPackedImage(uint8_t *image, int16_t plane_size, int16_t rows, int16_t bytes, int16_t skip,
+                     int16_t planes);
 void PutMaskedBlock(uint8_t *src, uint8_t *mask, int16_t rows, int16_t bytes, int16_t skip);
 void BlitHookNop(void);
-void UnpackRleClipped(int16_t skip_rows, int16_t rows, int16_t skip_columns, int16_t width, uint8_t *ctrl,
-                      uint8_t *data);
+void UnpackRleClipped(int16_t skip_rows, int16_t rows, int16_t skip_columns, int16_t width,
+                      uint8_t *ctrl, uint8_t *data);
 void OpenTimer(void);
 
 #endif

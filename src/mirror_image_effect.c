@@ -32,8 +32,8 @@ void InvisibleEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 
 /*
  * EffectDwarfToHit   [$2461a]
- * Handler of EF_DWARF_TO_HIT (racial): +1 to hit when the creature's target has bit 7 of creature_flags (only
- * in combat).
+ * Handler of EF_DWARF_TO_HIT (racial): +1 to hit when the creature's target has bit 7 of
+ * creature_flags (only in combat).
  */
 void EffectDwarfToHit(struct Player *pl, struct Effect *ef, int16_t removing)
 {

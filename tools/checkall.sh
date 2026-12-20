@@ -30,6 +30,11 @@ if command -v gcc > /dev/null; then
   tools/gcc_lint.sh | tail -1 | grep -q 'no warnings' || fail "tools/gcc_lint.sh"
 fi
 
+step "line length (at most 100 columns; not the generated pod_lib13.h, pod_structs.h)"
+long=$(awk 'length($0) > 100 { print FILENAME ":" FNR }' \
+           $(ls src/*.c include/*.h | grep -v -e '/pod_lib13\.h$' -e '/pod_structs\.h$'))
+if [ -n "$long" ]; then printf '%s\n' "$long"; fail "lines longer than 100 columns"; fi
+
 step "tests of the POD_FIX_BUGS corrections"
 python3 -I tools/fixtest.py | tail -1 | grep -q ', 0 failed' || fail "tools/fixtest.py"
 

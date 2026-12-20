@@ -58,7 +58,8 @@ void AllocSampleBuffer(void);
 void FreeSampleBuffer(void);
 void SetSampleLibrary(int16_t library);
 void PlaySampleAtRate(int16_t sample, int16_t rate, int16_t times);
-void PlaySampleRepeat(int16_t times, int16_t sample, int16_t unused1, int16_t unused2, int16_t repeat);
+void PlaySampleRepeat(int16_t times, int16_t sample, int16_t unused1, int16_t unused2,
+                      int16_t repeat);
 void PlaySampleTimes(int16_t times, void *sample);
 void PlaySample(void *sample);
 int8_t HotkeyMatches(int16_t hotkey, int16_t key);

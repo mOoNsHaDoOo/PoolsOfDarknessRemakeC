@@ -148,8 +148,8 @@ static void take_target(struct Player *aimer, int16_t mode, uint8_t *done, struc
  * AIM_FOR_SPELL just chooses the target, AIM_FOR_ATTACK attacks it.
  * *done: a target was taken (attack: the turn is over); sel: the target.
  */
-void AimCursor(struct Player *aimer, int16_t range, int16_t mode, int16_t square_ok, int16_t combatant_ok,
-               uint8_t *done, struct TargetSel *sel)
+void AimCursor(struct Player *aimer, int16_t range, int16_t mode, int16_t square_ok,
+               int16_t combatant_ok, uint8_t *done, struct TargetSel *sel)
 {
     uint8_t finished;
     int8_t can_target;          /* TargetMenu output */
@@ -268,7 +268,8 @@ void AimCursor(struct Player *aimer, int16_t range, int16_t mode, int16_t square
         old_x = CombatantX(AimTarget);
         RedrawCombatCell(old_x, old_y);
         AimTarget = AimCycleTarget(AimCycleStep, aimer);
-        if (AimTarget != NULL && (AimKey == AIM_NEXT || AimKey == AIM_PREV || AimKey == AIM_TARGET)) {
+        if (AimTarget != NULL &&
+            (AimKey == AIM_NEXT || AimKey == AIM_PREV || AimKey == AIM_TARGET)) {
             x = CombatantX(AimTarget);
             y = CombatantY(AimTarget);
         }
@@ -312,7 +313,8 @@ int8_t AiPickTarget(struct Player *pl, int16_t range, int16_t retry_any, int16_t
             left--;
             if (NEAR_INDEX(pick) != 0) {
                 target = COMBATANT(NEAR_INDEX(pick));
-                if (((int8_t)retry_any && Combatants.map->sight_through) || CanAttack(pl, target, allies)) {
+                if (((int8_t)retry_any && Combatants.map->sight_through) ||
+                    CanAttack(pl, target, allies)) {
                     found = 1;
                     pl->turn->target = target;
                 } else {

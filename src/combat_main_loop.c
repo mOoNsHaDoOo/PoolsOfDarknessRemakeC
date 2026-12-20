@@ -119,7 +119,8 @@ void CombatMainLoop(void)
             else
                 pl = TurnOrder[TurnOrderIndex];
             CountCombatSides();
-            if ((SideCounts[SIDE_PARTY] == 0 || EnemySideCount == 0 || CombatRound >= CombatEndRound) &&
+            if ((SideCounts[SIDE_PARTY] == 0 || EnemySideCount == 0 ||
+                 CombatRound >= CombatEndRound) &&
                 !end_seen) {
                 over = 1;
                 end_seen = 1;

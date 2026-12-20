@@ -185,8 +185,8 @@ void JoinItems(struct Item *item)
             it->quantity = it->quantity - (GROUP_MAX - total);
             total = it->quantity;
             item = it;
-            PrintItemName((int16_t)((uint32_t)CurrentPlayer >> 16), (int16_t)(uint32_t)CurrentPlayer,
-                          item, 0, 0, 0, 0);
+            PrintItemName((int16_t)((uint32_t)CurrentPlayer >> 16),
+                          (int16_t)(uint32_t)CurrentPlayer, item, 0, 0, 0, 0);
         }
     }
     item->quantity = total;

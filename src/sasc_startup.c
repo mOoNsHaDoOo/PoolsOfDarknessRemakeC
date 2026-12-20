@@ -73,7 +73,8 @@ void VirtualToPixel(int16_t y, int16_t x, int16_t *pixel_y, int16_t *pixel_x)
  * (origin_y, origin_x), in units of two pixels (rounded down).  Only the
  * origin is converted: y and x are pixels already.
  */
-void VirtualDistance(int16_t origin_y, int16_t origin_x, int16_t y, int16_t x, int16_t *half_dy, int16_t *half_dx)
+void VirtualDistance(int16_t origin_y, int16_t origin_x, int16_t y, int16_t x, int16_t *half_dy,
+                     int16_t *half_dx)
 {
     VirtualToPixel(origin_y, origin_x, &origin_y, &origin_x);
     *half_dy = (int16_t)(y - origin_y) >> 1;
@@ -86,8 +87,8 @@ void VirtualDistance(int16_t origin_y, int16_t origin_x, int16_t y, int16_t x, i
  * position, the offsets dy, dx are pixels, or virtual (relative to 8000)
  * when above 6000.
  */
-void VirtualOffsetToPixel(int16_t origin_y, int16_t origin_x, int16_t dy, int16_t dx, int16_t *pixel_y,
-                          int16_t *pixel_x)
+void VirtualOffsetToPixel(int16_t origin_y, int16_t origin_x, int16_t dy, int16_t dx,
+                          int16_t *pixel_y, int16_t *pixel_x)
 {
     VirtualToPixel(origin_y, origin_x, &origin_y, &origin_x);
     if (dy > VIRTUAL_LIMIT)

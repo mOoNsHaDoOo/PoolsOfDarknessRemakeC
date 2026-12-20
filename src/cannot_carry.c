@@ -34,12 +34,14 @@ extern __far char FmtSpellsTitle[];      /* $33CC8 */
 /* the item would join the group "it" */
 static int8_t same_group(struct Item *it, struct Item *item)
 {
-    return (int8_t)(it->name_word[0] == item->name_word[0] && it->name_word[1] == item->name_word[1] &&
+    return (int8_t)(it->name_word[0] == item->name_word[0] &&
+                    it->name_word[1] == item->name_word[1] &&
                     it->name_word[2] == item->name_word[2] && it->type == item->type &&
                     it->bonus == item->bonus && it->save_bonus == item->save_bonus &&
                     it->cursed == item->cursed && it->weight == item->weight &&
                     it->spell_slot[1] == item->spell_slot[1] && it->spell_slot[1] < 2 &&
-                    it->spell_slot[2] == item->spell_slot[2] && it->spell_slot[3] == item->spell_slot[3]);
+                    it->spell_slot[2] == item->spell_slot[2] &&
+                    it->spell_slot[3] == item->spell_slot[3]);
 }
 
 /*
@@ -65,7 +67,8 @@ int8_t CannotCarry(struct Player *pl, int16_t may_stack, struct Item *item)
     weight = item->weight;
     if (item->quantity != 0)
         weight = weight * item->quantity;
-    if ((uint16_t)(StrengthWeightAllowance(pl) + EXTRA_WEIGHT) < (uint16_t)(pl->encumbrance + weight))
+    if ((uint16_t)(StrengthWeightAllowance(pl) + EXTRA_WEIGHT) <
+        (uint16_t)(pl->encumbrance + weight))
         full = 1;
     return full;
 }

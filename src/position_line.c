@@ -41,8 +41,8 @@ extern __far char MsgSearching[];        /* $2AEE9 */
  * character of no casting class (and for any other spell cast from an
  * item).  "No casting class": no cleric or magic-user level, ranger below
  * 8 and knight (CL_KNIGHT, not CL_PALADIN) below 9, so a paladin without
- * other casting class always casts at level 6.  With cap, at most 31.  For a spell class not in the list the original returns what
- * the caller left in register d2 (read the same way here).
+ * other casting class always casts at level 6.  With cap, at most 31.  For a spell class not in the
+ * list the original returns what the caller left in register d2 (read the same way here).
  */
 int16_t SpellCasterLevel(int16_t spell, int16_t cap)
 {

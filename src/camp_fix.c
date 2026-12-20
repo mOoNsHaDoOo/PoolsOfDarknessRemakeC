@@ -206,7 +206,8 @@ void CountHealingSpells(uint16_t *hit_points, uint16_t *resurrection, uint16_t *
  * Rolls the hit points the cure spells give: 1d8, 2d8+1, 3d8+3 and 4d8+3
  * for the four counts.
  */
-void RollCampHealing(uint16_t *hit_points, uint16_t *cure4, uint16_t *cure3, uint16_t *cure2, uint16_t *cure1)
+void RollCampHealing(uint16_t *hit_points, uint16_t *cure4, uint16_t *cure3, uint16_t *cure2,
+                     uint16_t *cure1)
 {
     uint16_t hp = 0;
     uint8_t i;
@@ -244,10 +245,11 @@ int16_t PartyHitPointsLost(void)
  * needs to memorize his (15, 30, 60, 75, 90 minutes per spell); if the
  * spells can heal more than the party lost, the time is divided by
  * their ratio, in whole numbers (CampFixParty calls it only when some
- * hit points are lost, so the ratio never divides by zero).  A member not in good shape repeats the time
- * of the member before him (the original keeps the values).
+ * hit points are lost, so the ratio never divides by zero).  A member not in good shape repeats the
+ * time of the member before him (the original keeps the values).
  */
-void ComputeHealTime(uint16_t *cure4, uint16_t *cure3, uint16_t *cure2, uint16_t *cure1, uint16_t *hit_points)
+void ComputeHealTime(uint16_t *cure4, uint16_t *cure3, uint16_t *cure2, uint16_t *cure1,
+                     uint16_t *hit_points)
 {
     struct Player *pl;
     uint16_t t_light = 0, t_druid = 0, t_serious = 0, t_critical = 0, t_heal = 0;
@@ -451,7 +453,8 @@ void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_d
             PlayerMessage(pl, MsgDetoxified, PANEL_MESSAGE_ROW, 1);
             (*neutralize_poison)--;
         }
-        if ((*raise_dead != 0 || *resurrection != 0) && pl->status == STATUS_DEAD && pl->race != RACE_ELF) {
+        if ((*raise_dead != 0 || *resurrection != 0) && pl->status == STATUS_DEAD &&
+            pl->race != RACE_ELF) {
             EffectAddSuppressed = 1;
             RemoveEffect(pl, EF_POISONED, NULL);
             EffectAddSuppressed = 0;

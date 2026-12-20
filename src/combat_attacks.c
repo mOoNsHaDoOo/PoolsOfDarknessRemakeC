@@ -97,8 +97,8 @@ void CombatStep(struct Player *mover, int16_t dir)
  * Before a step in direction dir: every enemy next to the mover that will
  * not be next to it after the step (and is not helpless, fleeing or
  * befuddled) gets a free attack, if it can strike in melee: with the last
- * of its two attacks that has blows left (given one blow if it has none).  One that has already acted this round and was attacked must
- * also face the mover.
+ * of its two attacks that has blows left (given one blow if it has none).  One that has already
+ * acted this round and was attacked must also face the mover.
  */
 void CombatAttacks(struct Player *mover, int16_t dir)
 {

@@ -24,7 +24,8 @@ extern __far char NameTitle[];          /* $30912 file of the title pictures */
 
 extern uint16_t ShopFirstItem[SHOPS];      /* $721CC ECL shops: first item */
 extern uint16_t ShopLastItem[SHOPS];       /* $721E2 ECL shops: last item */
-extern uint16_t ShopItems[];            /* $721F8 ECL shops: item list (low byte: ITEM.DAT record) */
+extern uint16_t ShopItems[];            /* $721F8 ECL shops: item list (low byte: ITEM.DAT
+                                           record) */
 
 /*
  * EclSurprise   [$3060a]

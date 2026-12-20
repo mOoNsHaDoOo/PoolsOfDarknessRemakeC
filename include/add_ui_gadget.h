@@ -35,7 +35,8 @@
 
 /* virtual coordinates of the dialogs (see VirtualDistance) */
 #define G_INSET          0x1f44 /* 4 units (8 pixels, a text cell) in from the top or left edge */
-#define BUTTON_ROW       0x1f9e /* top of the row of buttons at the bottom of the screen (pixel 188) */
+#define BUTTON_ROW       0x1f9e /* top of the row of buttons at the bottom of the screen (pixel
+                                   188) */
 
 void MainHookNop(void);
 GadgetHandler *SetGadgetClass(int16_t class_number, GadgetHandler *handler);

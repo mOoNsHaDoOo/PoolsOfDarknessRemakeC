@@ -50,7 +50,8 @@ extern volatile int16_t SndCommand;             /* $74814 SC_*, 0 when done */
 extern volatile int32_t SndCommandArg;          /* $74816 argument, then result */
 extern struct PodInterrupt SndTickInterrupt;    /* $74840 runs SndTickServer */
 extern struct PodInterrupt SndCommandInterrupt; /* $74856 runs SndCommandServer */
-extern struct SndSample *SndInstrumentSamples[64]; /* $7488A samples allocated for each instrument */
+extern struct SndSample *SndInstrumentSamples[64]; /* $7488A samples allocated for each
+                                                      instrument */
 
 extern __far char AudioDeviceName[];            /* $5BCA2 */
 
@@ -226,8 +227,9 @@ static uint16_t note_volume(struct SndMidiArgs *note)
  * new note) and queues the samples of the patch on the voice's audio
  * channel.  priority: of the voice, against later notes.
  */
-void __saveds __asm SndNoteOn(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *note,
-                     register __d0 int16_t priority)
+void __saveds __asm SndNoteOn(register __a0 struct SndChannel *channel,
+                              register __a1 struct SndMidiArgs *note,
+                              register __d0 int16_t priority)
 {
     struct SndVoice *voice;
     struct SndSample *sample;
@@ -392,7 +394,8 @@ void __saveds __asm SndWaitAudioDma(register __a1 struct PodIOAudio *request)
  * started is looked at.  The voice goes to its release, or is held while
  * the damper pedal is down.
  */
-void __saveds __asm SndNoteOff(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *note)
+void __saveds __asm SndNoteOff(register __a0 struct SndChannel *channel,
+                               register __a1 struct SndMidiArgs *note)
 {
     struct SndVoice *voice;
 
@@ -469,7 +472,8 @@ void __saveds SndReleaseAllVoices(void)
  * SndGetInstrument   [$5c24e]
  * Program change: data1 (modulo 64) is the new patch of the channel.
  */
-void __saveds __asm SndGetInstrument(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *program)
+void __saveds __asm SndGetInstrument(register __a0 struct SndChannel *channel,
+                                     register __a1 struct SndMidiArgs *program)
 {
     channel->program = INSTRUMENT_SLOT(&SndInstruments[program->data1 & 0x3f]);
 }
@@ -891,7 +895,8 @@ int8_t MusicSelectScore(int32_t score)
  */
 int32_t MusicPlayNote(int32_t note, int32_t patch, int32_t duration, int32_t volume, int32_t pan)
 {
-    return SndPlayNote((int16_t)note, (int16_t)patch, (int16_t)duration, (int16_t)volume, (int16_t)pan);
+    return SndPlayNote((int16_t)note, (int16_t)patch, (int16_t)duration, (int16_t)volume,
+                       (int16_t)pan);
 }
 
 /*

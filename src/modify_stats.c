@@ -165,11 +165,14 @@ void CommitModifyCharacter(void)
             continue;
         if (CurrentPlayer->level[cls] < MaxHitDiceLevels[cls]) {
             if (cls == CL_RANGER)
-                SavedHpMax += (int8_t)ConHitPointBonus(CurrentPlayer, cls) * (CurrentPlayer->level[cls] + 1);
+                SavedHpMax +=
+                    (int8_t)ConHitPointBonus(CurrentPlayer, cls) * (CurrentPlayer->level[cls] + 1);
             else
-                SavedHpMax += (int8_t)ConHitPointBonus(CurrentPlayer, cls) * CurrentPlayer->level[cls];
+                SavedHpMax +=
+                    (int8_t)ConHitPointBonus(CurrentPlayer, cls) * CurrentPlayer->level[cls];
         } else {
-            SavedHpMax += (int8_t)ConHitPointBonus(CurrentPlayer, cls) * (MaxHitDiceLevels[cls] - 1);
+            SavedHpMax +=
+                (int8_t)ConHitPointBonus(CurrentPlayer, cls) * (MaxHitDiceLevels[cls] - 1);
         }
         LoopCounter++;
     }
@@ -198,7 +201,8 @@ void ModifyStrength(int16_t key)
             if (CUR(AB_STR) > 18 &&
                 (CurrentPlayer->level[CL_FIGHTER] || CurrentPlayer->level[CL_PALADIN] ||
                  CurrentPlayer->level[CL_RANGER] || CurrentPlayer->level[CL_KNIGHT]) &&
-                LIMITS(CurrentPlayer)->exc_str_max[(int8_t)CurrentPlayer->sex] > CurrentPlayer->exc_strength)
+                LIMITS(CurrentPlayer)->exc_str_max[(int8_t)CurrentPlayer->sex] >
+                    CurrentPlayer->exc_strength)
                 CurrentPlayer->exc_strength++;
             CUR(AB_STR) = LIMITS(CurrentPlayer)->str_max[(int8_t)CurrentPlayer->sex];
         }

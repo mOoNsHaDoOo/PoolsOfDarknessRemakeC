@@ -5,7 +5,7 @@
 #define POD_APPLY_SPELL_EFFECT_H
 
 
-void ApplySpellEffect(Player *pl, int16_t type, int16_t duration, int16_t param, int16_t call_on_remove,
-                      int16_t save_kind, int16_t saved, char *message);
+void ApplySpellEffect(Player *pl, int16_t type, int16_t duration, int16_t param,
+                      int16_t call_on_remove, int16_t save_kind, int16_t saved, char *message);
 
 #endif

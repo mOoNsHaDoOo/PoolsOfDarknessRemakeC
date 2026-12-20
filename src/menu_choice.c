@@ -24,7 +24,8 @@ extern uint8_t SpaceKeyPressed;            /* $72363 */
 extern TextLine *ListMenuCurrentEntry;   /* $74E30 */
 extern uint8_t PicAnimStopped;            /* $77ABA the picture is not animated */
 extern uint8_t PicAnimEnabled;            /* $77435 */
-extern uint8_t CombatMenuY;               /* $74E39 cell the combat direction areas were made for: row */
+extern uint8_t CombatMenuY;               /* $74E39 cell the combat direction areas were made for:
+                                             row */
 extern uint8_t CombatMenuX;               /* $74E38 and column (of the view) */
 extern TextLine *ListMenuFirst;           /* $74E34 first line of the list shown */
 extern int16_t ListMenuFirstShown;        /* $72366 */
@@ -45,10 +46,10 @@ extern __far char MsgEditName[];         /* $39DF4 */
  * plain menus (CLOCKED_MODE).  In those menus only, MenuTimeout (when
  * set) ends the wait with MenuTimedOut once that many ticks have passed
  * since anim_start, which each animation step resets: with an animated
- * picture a timeout longer than 30 ticks never comes.  The two overland clocks are kept but never used.
- * In the other menus the original leaves the clocks unset (whatever the
- * caller had in D2-D4); they are not used there either.
- * Returns the gadget (0 when the treasure menu picked a member).
+ * picture a timeout longer than 30 ticks never comes.  The two overland clocks are kept but never
+ * used.  In the other menus the original leaves the clocks unset (whatever the caller had in
+ * D2-D4); they are not used there either.  Returns the gadget (0 when the treasure menu picked a
+ * member).
  */
 int16_t WaitMenuEvent(int16_t pic_id)
 {
@@ -239,7 +240,8 @@ int32_t CombatMenuSpaceKey(int16_t gadget, int16_t key)
  * The combat menu: the eight areas around the combatant's cell (y, x) of
  * the 7 x 7 view answer the directions, Space answers ' '.
  */
-int8_t CombatMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id, int16_t cell_y, int16_t cell_x)
+int8_t CombatMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id,
+                        int16_t cell_y, int16_t cell_x)
 {
     char *words[20];
     uint8_t y = (uint8_t)cell_y, x = (uint8_t)cell_x;
@@ -257,19 +259,19 @@ int8_t CombatMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t p
                         GMSG_POINTER, 9, G_SET_FLAG(4),
                     G_AREA, 0x1f40, x * CELL_SIZE + 0x1f44, y * CELL_SIZE + 2, 0xc,
                         GMSG_POINTER, 0xb, G_SET_FLAG(4),
-                    G_AREA, y * CELL_SIZE + 0x1f44, x * CELL_SIZE + 0x1f4e, 0xc, (6 - x) * CELL_SIZE + 6,
-                        GMSG_POINTER, 5, G_SET_FLAG(4),
-                    G_AREA, y * CELL_SIZE + 0x1f52, x * CELL_SIZE + 0x1f42, (6 - y) * CELL_SIZE + 4, 0xc,
-                        GMSG_POINTER, 7, G_SET_FLAG(4), G_END);
+                    G_AREA, y * CELL_SIZE + 0x1f44, x * CELL_SIZE + 0x1f4e, 0xc,
+                        (6 - x) * CELL_SIZE + 6, GMSG_POINTER, 5, G_SET_FLAG(4),
+                    G_AREA, y * CELL_SIZE + 0x1f52, x * CELL_SIZE + 0x1f42, (6 - y) * CELL_SIZE + 4,
+                        0xc, GMSG_POINTER, 7, G_SET_FLAG(4), G_END);
     if (MenuBarDrawn)
         AddUiGadget(G_AREA, 0x1f40, 0x1f40, y * CELL_SIZE + 4, x * CELL_SIZE + 4,
                         GMSG_POINTER, 0xa, G_SET_FLAG(4),
-                    G_AREA, 0x1f40, x * CELL_SIZE + 0x1f50, y * CELL_SIZE + 4, (6 - x) * CELL_SIZE + 4,
-                        GMSG_POINTER, 4, G_SET_FLAG(4),
+                    G_AREA, 0x1f40, x * CELL_SIZE + 0x1f50, y * CELL_SIZE + 4,
+                        (6 - x) * CELL_SIZE + 4, GMSG_POINTER, 4, G_SET_FLAG(4),
                     G_AREA, y * CELL_SIZE + 0x1f50, x * CELL_SIZE + 0x1f50, (6 - y) * CELL_SIZE + 4,
                         (6 - x) * CELL_SIZE + 4, GMSG_POINTER, 6, G_SET_FLAG(4),
-                    G_AREA, y * CELL_SIZE + 0x1f50, 0x1f40, (6 - y) * CELL_SIZE + 4, x * CELL_SIZE + 4,
-                        GMSG_POINTER, 8, G_SET_FLAG(4), G_END);
+                    G_AREA, y * CELL_SIZE + 0x1f50, 0x1f40, (6 - y) * CELL_SIZE + 4,
+                        x * CELL_SIZE + 4, GMSG_POINTER, 8, G_SET_FLAG(4), G_END);
     if (MenuBarDrawn)
         AddUiGadget(G_KEY_HANDLER, CombatMenuSpaceKey, G_END);
     SetMenuMode(MENU_MODE_MAP);
@@ -391,7 +393,8 @@ int8_t ExploreMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t 
  * The overland map: the eight areas around the party's square (y, x),
  * 4 units per square, and the square itself.
  */
-int8_t OverlandMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id, int16_t square_y, int16_t square_x)
+int8_t OverlandMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id,
+                          int16_t square_y, int16_t square_x)
 {
     char *words[20];
     uint8_t y = (uint8_t)square_y, x = (uint8_t)square_x;
@@ -495,9 +498,9 @@ int32_t ListMenuRefresh(void)
  * is passed to the list box and cleared.  Without a list the answer is
  * KEY_ESC and only the copy of `chosen` on the stack is cleared (sic).
  */
-int8_t ListMenu(char *prompt, char *hotkeys, int16_t left, int16_t top, int16_t right, int16_t bottom,
-              TextLine *list, int16_t unused_8, int16_t unused_9, uint8_t *redraw, int16_t *position,
-              TextLine **chosen)
+int8_t ListMenu(char *prompt, char *hotkeys, int16_t left, int16_t top, int16_t right,
+                int16_t bottom, TextLine *list, int16_t unused_8, int16_t unused_9, uint8_t *redraw,
+                int16_t *position, TextLine **chosen)
 {
     char *words[20];
     union WordOrBytes all_keys;       /* never set: PrepareMenuBar reads its low byte */

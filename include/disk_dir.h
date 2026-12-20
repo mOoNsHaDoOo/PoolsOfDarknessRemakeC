@@ -6,7 +6,8 @@
 
 void SetDiskPromptHook(void (*hook)(int16_t kind, int16_t disk, char *text), int16_t use_volumes,
                        char *disk_name, int16_t save_disk);
-int8_t ScanDiskDirFirst(int16_t disk, char *path, char *extension, int16_t want_files, int16_t want_dirs);
+int8_t ScanDiskDirFirst(int16_t disk, char *path, char *extension, int16_t want_files,
+                        int16_t want_dirs);
 char *ScanDirNextFiltered(uint8_t *is_dir);
 void InitTileLibrary(void);
 void CloseTileLibrary(void);

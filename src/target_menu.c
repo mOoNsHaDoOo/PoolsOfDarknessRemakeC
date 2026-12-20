@@ -12,7 +12,8 @@
 #include "pod_keys.h"
 #include "pod_game.h"
 
-extern char *TargetMenuText;                   /* $73552 entries: take the square, centre the view, exit */
+extern char *TargetMenuText;                   /* $73552 entries: take the square, centre the view,
+                                                  exit */
 
 extern __far char FmtRangeTab[];        /* $1AA1C */
 
@@ -115,7 +116,8 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
         if (LineOfSight(from_x, from_y, &sight_x, &sight_y, &distance)) {
             *can_target = 1;
             if ((int8_t)attacking)
-                PrintAt(0, MESSAGE_ROW, COLOUR_NORMAL, 0, FormatText(FmtRangeTab, AimRangeLabel, distance >> 1));
+                PrintAt(0, MESSAGE_ROW, COLOUR_NORMAL, 0,
+                        FormatText(FmtRangeTab, AimRangeLabel, distance >> 1));
         } else if ((int8_t)attacking) {
             ClearMenuLine();
         }

@@ -148,7 +148,8 @@ void ScribeMenu(void)
         if (already_scribing(spell))
             continue;
         info = &SpellTable[spell];
-        if (CurrentPlayer->spells_per_level[SLOTS((int8_t)info->spell_class, info->spell_level)] == 0)
+        if (CurrentPlayer->spells_per_level[SLOTS((int8_t)info->spell_class,
+                                                  info->spell_level)] == 0)
             ShowStatus(MsgCannotScribe);
         else
             mark_for_scribing(spell);

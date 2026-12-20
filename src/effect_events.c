@@ -452,7 +452,8 @@ void TriggerEvent(int16_t event, Player **target)
     }
 }
 
-#define CREATURE2_NO_NAUSEA     (CREATURE2_NO_POISON | CREATURE2_NO_DEATH)  /* not hurt by a stinking cloud */
+/* not hurt by a stinking cloud */
+#define CREATURE2_NO_NAUSEA     (CREATURE2_NO_POISON | CREATURE2_NO_DEATH)
 
 
 extern __far char MsgStartsToCough[];   /* $22C62 */

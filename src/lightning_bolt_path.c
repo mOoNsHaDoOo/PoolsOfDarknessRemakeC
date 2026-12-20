@@ -81,7 +81,8 @@ void LightningBoltPath(int16_t length, int16_t damage, int16_t can_rebound)
                     more = LineStep(&bolt);
                     CombatMapCell(bolt.x, bolt.y, &c.occupant, &c.cell);
                 } while (more && (c.occupant == 0 || c.occupant == c.last_occupant) &&
-                         c.cell != 0 && CombatTileInfo[c.cell].move_cost <= 1 && bolt.length < left);
+                         c.cell != 0 && CombatTileInfo[c.cell].move_cost <= 1 &&
+                         bolt.length < left);
             }
             if (c.cell == 0)
                 left = 0;
@@ -121,7 +122,8 @@ void LightningBoltPath(int16_t length, int16_t damage, int16_t can_rebound)
             else
                 left = 0;
             run = bolt.length;
-        } while (left != 0 && !(CombatTileInfo[c.cell].move_cost > 1 && GameVars->dungeon_area == 1));
+        } while (left != 0 &&
+                 !(CombatTileInfo[c.cell].move_cost > 1 && GameVars->dungeon_area == 1));
     }
     AreaSpell = 0;
 }

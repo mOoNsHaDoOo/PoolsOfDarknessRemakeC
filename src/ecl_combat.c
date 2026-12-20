@@ -19,7 +19,8 @@ extern __far char MsgPartyKilled[];     /* $2F47C */
 #define OP_ON_GOTO      0x25            /* ON GOSUB is $26 */
 
 /* DAMAGE: bits of the first operand */
-#define ECL_DMG_SAVE_KIND      0x0f         /* bonus to the saving throw (SavingThrow's third argument) */
+#define ECL_DMG_SAVE_KIND      0x0f         /* bonus to the saving throw (SavingThrow's third
+                                               argument) */
 #define ECL_DMG_FULL_ON_SAVE   0x10         /* see EclDamage */
 #define ECL_DMG_NO_SAVE        0x20
 #define ECL_DMG_ALL_MEMBERS    0x40
@@ -275,12 +276,11 @@ static void damage_with_save(struct Player *pl, uint16_t damage, uint8_t flags, 
  * EclDamage   [$2f1d0]
  * DAMAGE flags, dice, sides, bonus, save: damage (dice d sides + bonus)
  * to the party.  Without ECL_DMG_SAVING_THROW the flags byte itself (all
- * its bits, not only the low ones) counts attacks against random members, each an attack roll (EclAttackHits with
- * the fifth operand) and a new damage roll.  With it: every member
- * (ECL_DMG_ALL_MEMBERS; no saving throw with ECL_DMG_NO_SAVE), the current
- * character (save & ECL_DMG_CURRENT_PLAYER: save type 0 means no throw,
- * else the type is save_type - 1; full damage when the throw fails, half
- * with ECL_DMG_FULL_ON_SAVE otherwise, the reverse of the other cases),
+ * its bits, not only the low ones) counts attacks against random members, each an attack roll
+ * (EclAttackHits with the fifth operand) and a new damage roll.  With it: every member
+ * (ECL_DMG_ALL_MEMBERS; no saving throw with ECL_DMG_NO_SAVE), the current character (save &
+ * ECL_DMG_CURRENT_PLAYER: save type 0 means no throw, else the type is save_type - 1; full damage
+ * when the throw fails, half with ECL_DMG_FULL_ON_SAVE otherwise, the reverse of the other cases),
  * or one random member.  Then the party may be dead.
  */
 void EclDamage(void)

@@ -66,7 +66,8 @@ int32_t WriteSaveGame(int16_t file)
 
     pos = FileSeek(file, 0, 1);
     if (pos < SAVE_FILE_SIZE &&
-        (int32_t)FileWrite(file, ItemDataBlock, (int16_t)(SAVE_FILE_SIZE - pos)) != SAVE_FILE_SIZE - pos)
+        (int32_t)FileWrite(file, ItemDataBlock, (int16_t)(SAVE_FILE_SIZE - pos)) !=
+            SAVE_FILE_SIZE - pos)
         return 0;
     return !failed;
 }

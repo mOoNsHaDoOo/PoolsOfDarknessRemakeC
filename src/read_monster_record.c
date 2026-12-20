@@ -32,7 +32,8 @@ void ReadMonsterRecord(int16_t monster, int16_t new_items, Player *pl)
     LoadDataFile(MonsterFileName, 0, 0, (uint8_t)monster, &packed_len, buf.raw);
     /* the first two bytes: length of the unpacked data (big-endian) */
     unpacked_len = (uint16_t)(buf.file.length_high << 8) | buf.file.length_low;
-    MoveMem(buf.file.packed, &buf.raw[(int32_t)MONSTER_PACKED_END - (int32_t)packed_len], packed_len);
+    MoveMem(buf.file.packed, &buf.raw[(int32_t)MONSTER_PACKED_END - (int32_t)packed_len],
+            packed_len);
     packed = &buf.raw[(int32_t)MONSTER_PACKED_END - (int32_t)packed_len];
     UnpackBits(packed, buf.raw, unpacked_len);
 

@@ -19,7 +19,8 @@
 uint16_t __asm SndVoiceVolume(register __a0 struct SndVoice *voice);
 struct SndVoice *__asm SndAllocVoice(register __d0 uint16_t want, register __d1 uint16_t priority,
                                      register __a0 struct SndVoice *caller_a0);
-uint32_t __asm SndPickVoice(register __d0 uint32_t hw_channel, register __a0 struct SndVoice *voices);
+uint32_t __asm SndPickVoice(register __d0 uint32_t hw_channel,
+                            register __a0 struct SndVoice *voices);
 struct SndSample *__asm SndVoicePeriod(register __a0 struct SndVoice *voice);
 int32_t __asm SndEnvSlope(register __d0 int32_t delta, register __d1 uint16_t time);
 void __asm SndUpdateVoice(register __a2 struct SndVoice *voice, register __d2 int32_t ticks);
@@ -28,9 +29,11 @@ void __asm SndStopChannel(register __d0 uint16_t hw_channel);
 void __asm SndReleaseVoice(register __a0 struct SndVoice *voice);
 void __asm SndResetVoice(register __a0 struct SndChannel *channel);
 struct SndMidiArgs;                     /* sound_driver.h */
-void __asm SndControlChange(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *msg,
+void __asm SndControlChange(register __a0 struct SndChannel *channel,
+                            register __a1 struct SndMidiArgs *msg,
                             register __a2 struct SndChannel *caller_a2);
-void __asm SndPitchBend(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *msg);
+void __asm SndPitchBend(register __a0 struct SndChannel *channel,
+                        register __a1 struct SndMidiArgs *msg);
 uint16_t __asm SndPitchToPeriod(register __d0 uint32_t pitch);
 
 /* arithmetic of the driver (arguments in D0/D1) */

@@ -139,7 +139,8 @@ void GlibInsertItem(int16_t group, int16_t index, int32_t size)
     count = ++header.count;
     header.file_size += size + sizeof(offset);
     MoveMem(&header, glib, sizeof(header));
-    ResourceShift(group, (int32_t)sizeof(struct GlibHeader) + (int32_t)(index + 1) * sizeof(int32_t), 4);
+    ResourceShift(group,
+                  (int32_t)sizeof(struct GlibHeader) + (int32_t)(index + 1) * sizeof(int32_t), 4);
     slot = ((struct GlibFile *)ResourceAddr(group))->offsets;
     for (i = 0; i <= count; i++, slot++) {
         /* the new slot (index + 1) keeps the previous offset */

@@ -75,9 +75,10 @@ int8_t GetAmmunition(struct Player *pl, struct Item **ammo)
  * zero.  Returns the item.
  * Never called by the game (docs/UNUSED.md).
  */
-struct Item *MakeItem(int16_t type, int16_t word1, int16_t word2, int16_t word3, int16_t bonus, int16_t save_bonus,
-              int16_t readied, int16_t ident_flags, int16_t cursed, int16_t weight, int16_t quantity,
-              int16_t value, int16_t slot1, int16_t slot2, int16_t slot3)
+struct Item *MakeItem(int16_t type, int16_t word1, int16_t word2, int16_t word3, int16_t bonus,
+                      int16_t save_bonus, int16_t readied, int16_t ident_flags, int16_t cursed,
+                      int16_t weight, int16_t quantity, int16_t value, int16_t slot1, int16_t slot2,
+                      int16_t slot3)
 {
     struct Item *it;
 

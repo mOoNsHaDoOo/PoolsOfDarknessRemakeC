@@ -221,7 +221,8 @@ void FillScreenBlack(void)
  */
 void ClearTextArea(int16_t left, int16_t top, int16_t right, int16_t bottom)
 {
-    FillRect(VIRT((int8_t)top), VIRT((int8_t)left), VIRT_END((int8_t)bottom), VIRT_END((int8_t)right), 0);
+    FillRect(VIRT((int8_t)top), VIRT((int8_t)left), VIRT_END((int8_t)bottom),
+             VIRT_END((int8_t)right), 0);
 }
 
 /*
@@ -230,8 +231,8 @@ void ClearTextArea(int16_t left, int16_t top, int16_t right, int16_t bottom)
  */
 void FillTextCellRect(int16_t left, int16_t top, int16_t right, int16_t bottom, int16_t colour)
 {
-    FillRect(VIRT((int8_t)top), VIRT((int8_t)left), VIRT_END((int8_t)bottom), VIRT_END((int8_t)right),
-             (int8_t)colour);
+    FillRect(VIRT((int8_t)top), VIRT((int8_t)left), VIRT_END((int8_t)bottom),
+             VIRT_END((int8_t)right), (int8_t)colour);
 }
 
 /*

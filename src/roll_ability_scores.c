@@ -20,7 +20,8 @@ extern uint8_t MoralAxisFitFound;         /* $76E92 */
 extern uint8_t LawAxisFitFound;           /* $76E94 */
 extern uint8_t MoralAxisTry;              /* $76E93 good/evil step tried */
 extern uint8_t LawAxisTry;                /* $76E95 law/chaos step tried */
-extern uint8_t ClassAlignmentRowBase;     /* $70E26 first row of ClassAlignmentTable (always 0 here) */
+extern uint8_t ClassAlignmentRowBase;     /* $70E26 first row of ClassAlignmentTable (always 0
+                                             here) */
 extern struct RaceStartingAges StartingAgeBase[];  /* $710F4 */
 
 extern __far char LevelSeparatorText[]; /* $1EB3A */
@@ -478,7 +479,8 @@ void ClassGadgetClick(void)
     /* a good/evil step that fits with the chosen law/chaos step */
     MoralAxisFitFound = 0;
     for (MoralAxisTry = 1; MoralAxisTry <= 3 && !MoralAxisFitFound; MoralAxisTry++) {
-        for (LoopCounter = 0; LoopCounter < ClassAlignmentCount && !MoralAxisFitFound; LoopCounter++) {
+        for (LoopCounter = 0; LoopCounter < ClassAlignmentCount &&
+             !MoralAxisFitFound; LoopCounter++) {
             NewCharacter->alignment = ALIGNMENT(AlignmentLawAxis, MoralAxisTry);
             if (ALLOWED_ALIGNMENT(NewCharacter, LoopCounter) == NewCharacter->alignment)
                 MoralAxisFitFound = 1;
@@ -492,7 +494,8 @@ void ClassGadgetClick(void)
         /* else a law/chaos step that fits with the chosen good/evil step */
         LawAxisFitFound = 0;
         for (LawAxisTry = 1; LawAxisTry <= 3 && !LawAxisFitFound; LawAxisTry++) {
-            for (LoopCounter = 0; LoopCounter < ClassAlignmentCount && !LawAxisFitFound; LoopCounter++) {
+            for (LoopCounter = 0; LoopCounter < ClassAlignmentCount &&
+                 !LawAxisFitFound; LoopCounter++) {
                 NewCharacter->alignment = ALIGNMENT(LawAxisTry, AlignmentMoralAxis);
                 if (ALLOWED_ALIGNMENT(NewCharacter, LoopCounter) == NewCharacter->alignment)
                     LawAxisFitFound = 1;

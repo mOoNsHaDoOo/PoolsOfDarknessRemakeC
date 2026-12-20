@@ -24,9 +24,10 @@
 void CloseConsole(void);
 void ConsoleWrite(void *request, char *data, int16_t length);
 void VirtualToPixel(int16_t y, int16_t x, int16_t *pixel_y, int16_t *pixel_x);
-void VirtualDistance(int16_t origin_y, int16_t origin_x, int16_t y, int16_t x, int16_t *half_dy, int16_t *half_dx);
-void VirtualOffsetToPixel(int16_t origin_y, int16_t origin_x, int16_t dy, int16_t dx, int16_t *pixel_y,
-                          int16_t *pixel_x);
+void VirtualDistance(int16_t origin_y, int16_t origin_x, int16_t y, int16_t x, int16_t *half_dy,
+                     int16_t *half_dx);
+void VirtualOffsetToPixel(int16_t origin_y, int16_t origin_x, int16_t dy, int16_t dx,
+                          int16_t *pixel_y, int16_t *pixel_x);
 
 /* CallSavingA4 [$5A44A] (in assembler): pushes A4 under the return
  * address and loads the program's A4 (GetA4) before going back to the

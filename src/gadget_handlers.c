@@ -123,7 +123,8 @@ void PlaySampleAtRate(int16_t sample, int16_t rate, int16_t times)
  * Nothing calls it; the third and fourth word of the arguments are not
  * used.
  */
-void PlaySampleRepeat(int16_t times, int16_t sample, int16_t unused1, int16_t unused2, int16_t repeat)
+void PlaySampleRepeat(int16_t times, int16_t sample, int16_t unused1, int16_t unused2,
+                      int16_t repeat)
 {
     struct Sample *s;
     int16_t count;
@@ -429,7 +430,8 @@ int32_t ButtonGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16
             VirtualDistance(top + VIRTUAL_ORIGIN, left + VIRTUAL_ORIGIN, bottom, right,
                       &bottom, &right);
             length = strlen(gadget->text);
-            VirtualOffsetToPixel(0, left + VIRTUAL_ORIGIN, 0, (right >> 1) + VIRTUAL_ORIGIN - length * 2,
+            VirtualOffsetToPixel(0, left + VIRTUAL_ORIGIN, 0,
+                                 (right >> 1) + VIRTUAL_ORIGIN - length * 2,
                       &top, &left);
         }
         VirtualToPixel(gadget->top, left, &top, &left);
@@ -450,8 +452,8 @@ int32_t ButtonGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16
             state = 2;
         PrintAtColour(top + state, left, right, gadget->text);
         if ((gadget->flags & GADF_UNDERLINE) && !(gadget->flags & GADF_DISABLED))
-            PrintAtColour(top + state, left, (gadget->colour & 0xf0) | COLOUR_WARNING, StrCharFormat,
-                          (int16_t)gadget->text[0]);
+            PrintAtColour(top + state, left, (gadget->colour & 0xf0) | COLOUR_WARNING,
+                          StrCharFormat, (int16_t)gadget->text[0]);
         return 0;
 
     case GMSG_HIT:
@@ -692,7 +694,8 @@ int32_t LabelGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_
         gadget->flags |= GADF_DRAWN;
         if (gadget->flags & GADF_HIDDEN)
             return 0;
-        PrintAtColour(gadget->top, gadget->left, gadget->colour ? gadget->colour : COLOUR_BLACK_ON_WHITE,
+        PrintAtColour(gadget->top, gadget->left,
+                      gadget->colour ? gadget->colour : COLOUR_BLACK_ON_WHITE,
                       gadget->text, gadget->height);
         return 0;
     }

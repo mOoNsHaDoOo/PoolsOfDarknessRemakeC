@@ -62,7 +62,8 @@ int8_t CombatantX(Player *pl);
 int8_t CombatantY(Player *pl);
 int8_t CombatantSize(Player *pl);
 int16_t CombatantIndex(Player *pl);
-void ProbeCombatStep(Player *pl, int16_t dir, uint8_t *occupant, uint8_t *terrain, uint8_t *special);
+void ProbeCombatStep(Player *pl, int16_t dir, uint8_t *occupant, uint8_t *terrain,
+                     uint8_t *special);
 void CombatantFalls(Player *pl);
 int8_t PlaceCombatant(Player *pl, int16_t x, int16_t y, int16_t revive);
 void SetCombatantFrame(Player *pl, int16_t margin, int16_t mark);

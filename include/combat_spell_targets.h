@@ -21,7 +21,8 @@ int8_t CombatSpellTargets(int16_t spell, struct TargetSel *aim);
 int8_t PaladinLeadershipRoll(struct Player *paladin);
 void SetCombatControl(void);
 void AnimateRay(int16_t missile, struct Player *target, struct Player *attacker);
-void AiPickRayTarget(int16_t first, uint16_t *distance, struct Player *attacker, uint8_t *no_target);
+void AiPickRayTarget(int16_t first, uint16_t *distance, struct Player *attacker,
+                     uint8_t *no_target);
 void MonsterRayAttack(struct Player *monster);
 
 #endif

@@ -32,7 +32,8 @@ struct SongLibraryHeader {
 };
 
 int8_t InputString(char *prompt, char *buffer, int16_t max_len, int16_t x_offset);
-int16_t InputNumber(int16_t min, int16_t max, char *prompt, int16_t first_arg);  /* prompt: format, arguments follow */
+/* prompt: format, arguments follow */
+int16_t InputNumber(int16_t min, int16_t max, char *prompt, int16_t first_arg);
 void SetAltRandomSeed(int16_t seed);
 int16_t AltRandomBelow(int16_t n);
 void SetWaitPointer(int16_t image, int16_t frame);

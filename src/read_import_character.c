@@ -199,7 +199,8 @@ int8_t ReadImportCharacter(int16_t file)
         ShowMessageLine(MsgScrollsDropped2, COLOUR_WARNING, 0);
     if (!error) {
         for (it = LoadTarget->items; it != NULL; it = it->next) {
-            if (it->type == IT_GAUNTLETS && it->spell_slot[3] == (EFFECT_PASSIVE | POWER_STR_18_100)) {
+            if (it->type == IT_GAUNTLETS &&
+                it->spell_slot[3] == (EFFECT_PASSIVE | POWER_STR_18_100)) {
                 fix_stats = 1;
                 it->readied = 0;
             }

@@ -218,7 +218,9 @@ void GameSpeedMenu(void)
             switch (choice) {
             case KEY_ESC:   choice = SPEED_EXIT; break;
             case KEYPAD(4): if (GameVars->game_speed > 0) GameVars->game_speed--; break;
-            case KEYPAD(8): if (GameVars->game_speed < MAX_GAME_SPEED) GameVars->game_speed++; break;
+            case KEYPAD(8):
+                if (GameVars->game_speed < MAX_GAME_SPEED) GameVars->game_speed++;
+                break;
             }
         } else if (choice == SPEED_FASTER) {
             if (GameVars->game_speed > 0)

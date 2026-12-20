@@ -60,6 +60,11 @@ Regole per riscrivere in C leggibile un modulo del programma originale
   (`build/ghidra_full/insns.txt`) e correggere; il test intercetta le
   chiamate, quindi un parametro d'uscita (`&x` passato a una funzione)
   conviene che sia di 2 byte (il test vi scrive una word).
+* Le righe di `src/*.c` e `include/*.h` non superano le 100 colonne (tranne
+  `include/pod_lib13.h` e `include/pod_structs.h`, generati): i commenti
+  vanno a capo come paragrafi, prototipi, chiamate e condizioni si spezzano
+  dopo le virgole o gli operatori, con la continuazione allineata alla
+  parentesi aperta; `tools/checkall.sh` lo controlla (passo "line length").
 
 ## Riferimenti
 

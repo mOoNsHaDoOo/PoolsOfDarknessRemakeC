@@ -9,8 +9,8 @@
  * pod_shared.h */
 #include "pod_shared.h"
 
-void SetGameTime(int16_t fraction, int16_t minutes, int16_t minutes_tens, int16_t hours, int16_t days,
-                 int16_t months, int16_t years);
+void SetGameTime(int16_t fraction, int16_t minutes, int16_t minutes_tens, int16_t hours,
+                 int16_t days, int16_t months, int16_t years);
 void ExpireEffects(int16_t count, int16_t unit);
 void CarryTimeUnits(uint16_t *time);
 void NormalizeRestTime(void);

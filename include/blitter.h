@@ -69,12 +69,13 @@ int32_t TimerSeed(void);
 void BlitStart(int16_t keep);
 void BlitCopy(uint8_t *src, int16_t rows, int16_t bytes, int16_t skip);
 void BlitMasked(uint8_t *image, uint8_t *mask, int16_t rows, int16_t bytes, int16_t skip);
-void BlitMaskedShifted(uint8_t *image, uint8_t *mask, int16_t rows, int16_t bytes, int16_t skip, int16_t shift);
+void BlitMaskedShifted(uint8_t *image, uint8_t *mask, int16_t rows, int16_t bytes, int16_t skip,
+                       int16_t shift);
 void FillPlaneWords(int16_t rows, int16_t bytes, int16_t pattern);
 void MaskPlaneWords(int16_t xor_mask, int16_t and_mask, int16_t rows, int16_t bytes);
 void BlitPatternRows(int16_t rows, int16_t bytes, uint16_t *patterns, int16_t first);
-int8_t BlitTestOverlap(uint8_t *image, int16_t rows, int16_t bytes, int16_t skip, int16_t first_mask,
-                     int16_t last_mask, int16_t shift);
+int8_t BlitTestOverlap(uint8_t *image, int16_t rows, int16_t bytes, int16_t skip,
+                       int16_t first_mask, int16_t last_mask, int16_t shift);
 void BlitShifted(uint8_t *image, int16_t rows, int16_t bytes, int16_t skip, int16_t first_mask,
                  int16_t last_mask, int16_t shift);
 void BlitMaskedPlanes(uint8_t *image, uint8_t *mask, int16_t rows, int16_t bytes, int16_t skip,

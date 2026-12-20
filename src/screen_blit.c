@@ -460,8 +460,8 @@ void ScrollScreenRows(int16_t top, int16_t bottom, int16_t dy, int16_t fill)
  * gets colour fill.  Full-width areas scrolled vertically use
  * ScrollScreenRows, the others ScrollRaster.
  */
-void ScrollArea(int16_t top, int16_t left, int16_t bottom, int16_t right, int16_t to_row, int16_t to_column,
-                int16_t fill)
+void ScrollArea(int16_t top, int16_t left, int16_t bottom, int16_t right, int16_t to_row,
+                int16_t to_column, int16_t fill)
 {
     struct RastPortData *rp;
 
@@ -728,7 +728,8 @@ void PutScreenBlock(void *src, int16_t rows, int16_t bytes, int16_t skip)
  * Draws a packed image at the drawing position with DrawPacked4Planes or
  * DrawPacked5Planes.
  */
-void DrawPackedImage(uint8_t *image, int16_t plane_size, int16_t rows, int16_t bytes, int16_t skip, int16_t planes)
+void DrawPackedImage(uint8_t *image, int16_t plane_size, int16_t rows, int16_t bytes, int16_t skip,
+                     int16_t planes)
 {
     if (planes == 4)
         DrawPacked4Planes(image, plane_size, DRAW_PLANES,
@@ -800,8 +801,8 @@ static void rle_skip_row(uint8_t **ctrl, uint8_t **data)
  * bytes, each through a mask byte that follows in ctrl; n alone: n bytes
  * left as they are; 0: end of the row.
  */
-void UnpackRleClipped(int16_t skip_rows, int16_t rows, int16_t skip_columns, int16_t width, uint8_t *ctrl,
-                      uint8_t *data)
+void UnpackRleClipped(int16_t skip_rows, int16_t rows, int16_t skip_columns, int16_t width,
+                      uint8_t *ctrl, uint8_t *data)
 {
     uint8_t *dst, *row_start;
     uint8_t c, value, mask;

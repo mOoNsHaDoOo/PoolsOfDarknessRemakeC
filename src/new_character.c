@@ -10,7 +10,8 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern uint16_t SavedIconSlot;            /* $749A0 icon slot of the character, kept during the editor */
+extern uint16_t SavedIconSlot;            /* $749A0 icon slot of the character, kept during the
+                                             editor */
 
 extern struct RaceAges RaceAgeTable[];          /* $7119C */
 

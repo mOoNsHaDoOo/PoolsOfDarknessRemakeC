@@ -38,7 +38,8 @@ uint8_t *UnpackLZBlock(uint8_t *src, uint8_t *dst, int16_t size)
  * end; it is then unpacked front to back into the space after the header,
  * in chunks, and finally the extra room left at the end is removed.
  */
-void GlibUnpackEntry(int16_t group, int32_t offset, int32_t packed_size, int32_t unpacked_size, int16_t method)
+void GlibUnpackEntry(int16_t group, int32_t offset, int32_t packed_size, int32_t unpacked_size,
+                     int16_t method)
 {
     int32_t left = unpacked_size - sizeof(struct GlibHeader);
     int32_t grow = unpacked_size - packed_size;

@@ -90,8 +90,8 @@ void GrantStartingSpells(Player *pl)
  * Six items from the kit of the character's class (warriors, thieves,
  * clerics, magic-users), all readied but the fourth; the fifth item of
  * the warrior kit and the fourth of the magic-user kit get quantity 50
- * (missiles).  Each item is put at the head of the list.  Empty or unused entries are skipped, but an item
- * record is allocated for each of them anyway.
+ * (missiles).  Each item is put at the head of the list.  Empty or unused entries are skipped, but
+ * an item record is allocated for each of them anyway.
  */
 void GiveStartingEquipment(Player *pl)
 {

@@ -26,7 +26,8 @@ struct ImagePart {
 };
 
 /* (the clip rectangle, ClipTop ... ClipRight in pixels, is in pod_vars.h) */
-extern int16_t TileGroupRows;                  /* $752AA rows of the plain bottom part of IMG_TILE_SPLIT */
+extern int16_t TileGroupRows;                  /* $752AA rows of the plain bottom part of
+                                                  IMG_TILE_SPLIT */
 
 /* the mouse pointer made from an image */
 extern struct PointerPicture CustomPointerImage;  /* $750A2 */
@@ -134,8 +135,8 @@ void InvertImageMask(int16_t group, int32_t offset)
  * plane in front of them.  The blitter is used when everything is word
  * aligned.  'skip' bytes are left out at the end of each row.
  */
-void DrawImageBits(uint8_t *data, int16_t y, int16_t x, int16_t plane_size, int16_t rows, int16_t width,
-                   int16_t planes, int16_t skip, int16_t mode)
+void DrawImageBits(uint8_t *data, int16_t y, int16_t x, int16_t plane_size, int16_t rows,
+                   int16_t width, int16_t planes, int16_t skip, int16_t mode)
 {
     uint8_t *mask;
     int16_t p;
@@ -188,8 +189,9 @@ void DrawImageBits(uint8_t *data, int16_t y, int16_t x, int16_t plane_size, int1
  * what it returns in D0 as the start of the next plane's data, as
  * UnpackRleClipped does for IMG_RLE_CLIPPED; nothing is drawn.
  */
-void DrawPackedPlanesImage(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t planes, int16_t skip_top,
-                    int16_t skip_left, int16_t skip_bottom, int16_t skip_right, uint8_t *data)
+void DrawPackedPlanesImage(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t planes,
+                           int16_t skip_top, int16_t skip_left, int16_t skip_bottom,
+                           int16_t skip_right, uint8_t *data)
 {
     int16_t p;
 
@@ -208,8 +210,8 @@ void DrawPackedPlanesImage(int16_t y, int16_t x, int16_t rows, int16_t width, in
  * line buffer); 4-plane images keep 4-bit pixels, converted to planes.
  * The rows above the clip rectangle are unpacked and dropped.
  */
-void DrawRLEImage(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t planes, int16_t skip_top,
-                  int16_t skip_left, int16_t skip_right, uint8_t *data)
+void DrawRLEImage(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t planes,
+                  int16_t skip_top, int16_t skip_left, int16_t skip_right, uint8_t *data)
 {
     uint8_t line[LINE_BYTES];
     uint8_t chunky_planes[8][CHUNKY_STRIDE];
@@ -250,7 +252,8 @@ void DrawRLEImage(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t pla
  * Draws image data at pixel (y, x), clipped: the parts outside the clip
  * rectangle are skipped (rows above and below, bytes left and right).
  */
-void DrawImageClipped(uint8_t *data, int16_t height, int16_t width, int16_t y, int16_t x, int16_t format)
+void DrawImageClipped(uint8_t *data, int16_t height, int16_t width, int16_t y, int16_t x,
+                      int16_t format)
 {
     int16_t planes, plane_size, part_format, top_rows, p;
     int16_t skip_top, skip_bottom, skip_left, skip_right;

@@ -31,8 +31,8 @@ extern uint16_t TimeUnitSizes[7];          /* $71DD2 how many of each unit make 
  * Sets the game clock; the year is a word split into two bytes.
  * Never called by the game (docs/UNUSED.md).
  */
-void SetGameTime(int16_t fraction, int16_t minutes, int16_t minutes_tens, int16_t hours, int16_t days,
-                 int16_t months, int16_t years)
+void SetGameTime(int16_t fraction, int16_t minutes, int16_t minutes_tens, int16_t hours,
+                 int16_t days, int16_t months, int16_t years)
 {
     GameVars->clock_fraction = (uint8_t)fraction;
     GameVars->minutes = (uint8_t)minutes;
@@ -197,7 +197,8 @@ void DecrementRestTime(int16_t count, int16_t unit)
     int8_t u = (int8_t)unit;
     int8_t from, i;
 
-    if (RestTimeField.unit[TU_DAYS] == 0 && RestTimeField.unit[TU_HOURS] == 0 && RestTimeField.unit[TU_TENS] == 0 && RestTimeField.unit[TU_MINUTES] == 0)
+    if (RestTimeField.unit[TU_DAYS] == 0 && RestTimeField.unit[TU_HOURS] == 0 &&
+        RestTimeField.unit[TU_TENS] == 0 && RestTimeField.unit[TU_MINUTES] == 0)
         return;
     while (amount > RestTimeField.unit[u]) {
         /* the first larger unit that is not zero */

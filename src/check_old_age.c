@@ -138,7 +138,8 @@ void CheckOldAge(void)
 
         witnesses = 0;
         for (other = PartyList; other != NULL; other = other->next) {
-            if (other->active == 1 && other->status == STATUS_OKAY && other->combat_side != SIDE_MONSTERS) {
+            if (other->active == 1 && other->status == STATUS_OKAY &&
+                other->combat_side != SIDE_MONSTERS) {
                 witnesses++;
                 witness = other;
             }

@@ -14,7 +14,8 @@ void LineInitPoints(int16_t x0, int16_t y0, int16_t x1, int16_t y1, struct Line 
 void ClampToCombatMap(int8_t *x, int8_t *y);
 void TraceLineCells(uint8_t *found, uint8_t *floor, uint8_t *occupant, struct Line *line,
                     uint8_t *done);
-void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spread, int16_t length);
+void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spread,
+                     int16_t length);
 void AffectSpellTargets(int16_t save_modifier, char *text);
 void CastSpellStub(void);
 void LoadCombatTileset(char *file, int16_t block, int16_t tileset);

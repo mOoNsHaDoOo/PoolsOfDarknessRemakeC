@@ -19,7 +19,8 @@
 
 extern uint8_t StepDirection[3][3];       /* $71C12 direction of a step: [sy + 1][sx + 1] */
 extern GadgetHandler *PrevButtonClassProc; /* $74F30 handler replaced by ButtonClassProc */
-extern uint8_t TreasurePartyPick;         /* $72361 the party list picked a member in the treasure menu */
+extern uint8_t TreasurePartyPick;         /* $72361 the party list picked a member in the treasure
+                                             menu */
 extern Player *ChosenPlayer;              /* $74F8A member clicked in the party list */
 extern char *YesNoMenu;                   /* $734DE */
 
@@ -430,7 +431,8 @@ int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_y, int16_t mou
             style = 2;
         PrintAtColour(top + 1, left, colour, g->text);
         if (!(g->flags & (GADF_DISABLED | GADF_HORIZONTAL)))
-            PrintAtColour(top + 1, left, (style ? COLOUR_NORMAL : COLOUR_WHITE) + (BACKGROUND_LOW << 4),
+            PrintAtColour(top + 1, left,
+                          (style ? COLOUR_NORMAL : COLOUR_WHITE) + (BACKGROUND_LOW << 4),
                           FmtButtonKey, (int16_t)g->text[0]);
         return 0;
     }

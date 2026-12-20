@@ -184,7 +184,8 @@ void RecalcStats(struct Player *pl)
     pl->armor_class = 0;
     for (i = 0; i < AC_PARTS; i++)
         pl->armor_class += ac.part[i];
-    pl->armor_class_rear = ac.part[ACP_ARMOR] + ac.part[ACP_MAGIC] + ac.part[ACP_CLOAK] + ac.part[ACP_RING] - 2;
+    pl->armor_class_rear = ac.part[ACP_ARMOR] + ac.part[ACP_MAGIC] + ac.part[ACP_CLOAK] +
+                           ac.part[ACP_RING] - 2;
 }
 
 /*
@@ -600,7 +601,8 @@ int16_t MissileCellToColumn(int16_t third)
  * next UpdateScreen) at a third of cell of the view; mode is passed on but
  * not used.
  */
-void DrawMissileFrame(int16_t x, int16_t y, int16_t frame, int16_t mode, struct PictureSlot *picture)
+void DrawMissileFrame(int16_t x, int16_t y, int16_t frame, int16_t mode,
+                      struct PictureSlot *picture)
 {
     DrawFrameHiddenAtCell(x, y, (uint8_t)frame, (uint8_t)mode, picture);
 }
@@ -634,7 +636,8 @@ static void flash_missile(int16_t x, int16_t y, uint8_t frame, int16_t millis)
  * view, then forward again.  With delay 0 only the positions on a cell
  * boundary (x or y a multiple of 3) are drawn.
  */
-void AnimateMissile(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, int16_t frames, int16_t delay)
+void AnimateMissile(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, int16_t frames,
+                    int16_t delay)
 {
     struct Line line;
     uint8_t dirs[0x94];                   /* direction of each step */

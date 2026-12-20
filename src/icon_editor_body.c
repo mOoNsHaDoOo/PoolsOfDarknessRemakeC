@@ -56,9 +56,11 @@ void BodyGridClick(int16_t gadget, int16_t y, int16_t x)
     BodyGridCol = grid_col / CELL_SIZE;
     cell = BodyGridRow * GRID_LINE + BodyGridCol;
     if (cell != BodyGridLastCell) {
-        DrawCombatIcon(BodyGridLastCell % GRID_LINE, BodyGridLastCell / GRID_LINE, 0, 0, ICON_FRAME_CLEAR);
+        DrawCombatIcon(BodyGridLastCell % GRID_LINE, BodyGridLastCell / GRID_LINE, 0, 0,
+                       ICON_FRAME_CLEAR);
         LoadCharacterIcon(1);
-        DrawCombatIcon(BodyGridLastCell % GRID_LINE, BodyGridLastCell / GRID_LINE, 0, 0, ICON_EDITED);
+        DrawCombatIcon(BodyGridLastCell % GRID_LINE, BodyGridLastCell / GRID_LINE, 0, 0,
+                       ICON_EDITED);
         DrawCombatIcon(BodyGridCol, BodyGridRow, 0, 0, ICON_FRAME_SEL);
         CurrentPlayer->icon_body = (uint8_t)((int16_t)(SavedIconBody + cell) % BODY_COUNT);
         LoadCharacterIcon(1);
@@ -89,7 +91,8 @@ void DrawBodyChoices(void)
         if (LoopCounter == 0)
             DrawCombatIcon(0, 0, 0, 0, ICON_FRAME_SEL);
         else
-            DrawCombatIcon(LoopCounter % GRID_LINE, LoopCounter / GRID_LINE, 0, 0, ICON_FRAME_CLEAR);
+            DrawCombatIcon(LoopCounter % GRID_LINE, LoopCounter / GRID_LINE, 0, 0,
+                           ICON_FRAME_CLEAR);
         LoadCharacterIcon(1);
         DrawCombatIcon(LoopCounter % GRID_LINE, LoopCounter / GRID_LINE, 0, 0, ICON_EDITED);
         UpdateScreen();

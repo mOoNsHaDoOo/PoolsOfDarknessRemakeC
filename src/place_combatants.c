@@ -28,7 +28,8 @@ extern uint8_t DeployShape;               /* $76414 */
 extern uint8_t DeployMoveDirs[][4];      /* $70CB1 [dir][k] directions the group may move to */
 extern uint8_t DeployRingDirs[][4];      /* $70CC1 [dir][k] direction the rings grow towards */
 extern uint8_t CombatFacingOfDir[4];      /* $70CD1 combat facing of each of the 4 directions */
-extern int8_t DeployRingStartX[2][4];    /* $70CD5 [moved][dir] first square of a ring: column ... */
+extern int8_t DeployRingStartX[2][4];    /* $70CD5 [moved][dir] first square of a ring: column
+                                            ... */
 extern int8_t DeployRingStartY[2][4];    /* $70CDD ... and row */
 extern struct DeployRowSpan DeployShapes[][DEPLOY_H]; /* $70CE5 [shape][row] */
 extern int8_t PlacingSide;                /* $76090 side being placed */
@@ -89,8 +90,8 @@ int8_t OutsideDeployGrid(int16_t x_word, int16_t y_word)
  * group_y) if the mask allows it, then checks the map square: free, on
  * the map and passable keeps it (and takes the square out of the mask).
  */
-int8_t TryPlaceCombatant(int16_t index_word, int16_t x_word, int16_t y_word, int16_t group_x, int16_t group_y,
-                       int16_t mask_word)
+int8_t TryPlaceCombatant(int16_t index_word, int16_t x_word, int16_t y_word, int16_t group_x,
+                         int16_t group_y, int16_t mask_word)
 {
     uint8_t index = (uint8_t)index_word, mask = (uint8_t)mask_word;
     int8_t x = (int8_t)x_word, y = (int8_t)y_word, gy = (int8_t)group_y;

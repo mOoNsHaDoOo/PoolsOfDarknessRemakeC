@@ -6,8 +6,8 @@
  * ResourceTable[g + 1] where it ends), ResourceGroupNames[g] its file name;
  * ResourceIndex maps the 48 resource ids to a group ($FF = not loaded) and
  * ResourceGroupOrder lists the groups from the most to the least recently
- * used (SetupResourceGroup puts a group used at its front).  Here: deleting a group (the groups after it slide down), purging
- * one when memory runs out, and the check of a resource id.
+ * used (SetupResourceGroup puts a group used at its front).  Here: deleting a group (the groups
+ * after it slide down), purging one when memory runs out, and the check of a resource id.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */

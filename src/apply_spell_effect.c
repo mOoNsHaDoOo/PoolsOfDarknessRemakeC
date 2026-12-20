@@ -19,8 +19,8 @@ extern __far char MsgIsUnaffected[];    /* $23B90 */
  * when save_kind negates it.  Otherwise a lasting effect of the same type
  * is replaced by the new one, and message (if any) is shown.
  */
-void ApplySpellEffect(Player *pl, int16_t type, int16_t duration, int16_t param, int16_t call_on_remove,
-                      int16_t save_kind, int16_t saved, char *message)
+void ApplySpellEffect(Player *pl, int16_t type, int16_t duration, int16_t param,
+                      int16_t call_on_remove, int16_t save_kind, int16_t saved, char *message)
 {
     uint8_t effect_type = (uint8_t)type;
     struct Effect *eff;

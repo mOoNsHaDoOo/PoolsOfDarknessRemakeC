@@ -31,7 +31,8 @@ extern __far char EmptyChoiceTitle[];   /* $2ED06 "" */
 
 /* flags set by COMPARE, tested by IF =, IF <>, IF <, IF >, IF <=, IF >= */
 #define OP_IF_EQUAL     0x16            /* first of the six IF opcodes */
-#define OP_PRINT_CLEAR  0x11            /* despite the name, PRINT ($11): it continues the text; PRINT CLEAR ($12) starts again */
+#define OP_PRINT_CLEAR  0x11            /* despite the name, PRINT ($11): it continues the text;
+                                           PRINT CLEAR ($12) starts again */
 #define OP_AND          0x2f
 
 

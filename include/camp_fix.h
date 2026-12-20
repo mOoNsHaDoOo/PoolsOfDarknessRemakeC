@@ -12,9 +12,11 @@ int8_t IsPlayerOkay(struct Player *pl);
 void CountHealingSpells(uint16_t *hit_points, uint16_t *resurrection, uint16_t *cure_blindness,
                         uint16_t *stone_to_flesh, uint16_t *remove_curse, uint16_t *raise_dead,
                         uint16_t *neutralize_poison, uint16_t *heal);
-void RollCampHealing(uint16_t *hit_points, uint16_t *cure4, uint16_t *cure3, uint16_t *cure2, uint16_t *cure1);
+void RollCampHealing(uint16_t *hit_points, uint16_t *cure4, uint16_t *cure3, uint16_t *cure2,
+                     uint16_t *cure1);
 int16_t PartyHitPointsLost(void);
-void ComputeHealTime(uint16_t *cure4, uint16_t *cure3, uint16_t *cure2, uint16_t *cure1, uint16_t *hit_points);
+void ComputeHealTime(uint16_t *cure4, uint16_t *cure3, uint16_t *cure2, uint16_t *cure1,
+                     uint16_t *hit_points);
 void ComputeCureTime(uint16_t *cursed, uint16_t *blind, uint16_t *poisoned, uint16_t *petrified,
                      uint16_t *enfeebled, uint16_t *dead, uint16_t *drained,
                      uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *neutralize_poison,

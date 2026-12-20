@@ -515,8 +515,8 @@ void DecorateWildGround(void)
  * with the same limit in the original (one more than its chance), so the
  * variants $2D-$31 are never chosen.
  */
-void PlaceWildGroundTile(int16_t x_word, int16_t y_word, int16_t chance1, int16_t chance2, int16_t chance3,
-                         int16_t chance4, int16_t chance5)
+void PlaceWildGroundTile(int16_t x_word, int16_t y_word, int16_t chance1, int16_t chance2,
+                         int16_t chance3, int16_t chance4, int16_t chance5)
 {
     int8_t x = (int8_t)x_word, y = (int8_t)y_word;
     uint8_t c1 = (uint8_t)chance1, c2 = (uint8_t)chance2, c3 = (uint8_t)chance3;

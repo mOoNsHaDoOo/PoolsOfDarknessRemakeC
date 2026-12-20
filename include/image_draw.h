@@ -31,13 +31,15 @@ uint8_t *ReadImageSize(uint8_t *data, uint16_t *packed_size, uint16_t *plane_siz
 int32_t InvertTileMaskCb(int16_t group, int32_t offset, int32_t size);
 void InvertBytes(uint8_t *end, uint8_t *data, int16_t count);
 void InvertImageMask(int16_t group, int32_t offset);
-void DrawImageBits(uint8_t *data, int16_t y, int16_t x, int16_t plane_size, int16_t rows, int16_t width,
-                   int16_t planes, int16_t skip, int16_t mode);
-void DrawPackedPlanesImage(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t planes, int16_t skip_top,
-                    int16_t skip_left, int16_t skip_bottom, int16_t skip_right, uint8_t *data);
-void DrawRLEImage(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t planes, int16_t skip_top,
-                  int16_t skip_left, int16_t skip_right, uint8_t *data);
-void DrawImageClipped(uint8_t *data, int16_t height, int16_t width, int16_t y, int16_t x, int16_t format);
+void DrawImageBits(uint8_t *data, int16_t y, int16_t x, int16_t plane_size, int16_t rows,
+                   int16_t width, int16_t planes, int16_t skip, int16_t mode);
+void DrawPackedPlanesImage(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t planes,
+                           int16_t skip_top, int16_t skip_left, int16_t skip_bottom,
+                           int16_t skip_right, uint8_t *data);
+void DrawRLEImage(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t planes,
+                  int16_t skip_top, int16_t skip_left, int16_t skip_right, uint8_t *data);
+void DrawImageClipped(uint8_t *data, int16_t height, int16_t width, int16_t y, int16_t x,
+                      int16_t format);
 void DrawPicture(int16_t y, int16_t x, uint8_t *glib, int16_t entry);
 void DrawResourcePicture(int16_t y, int16_t x, int16_t res, int16_t entry);
 void DrawPictureById(int16_t y, int16_t x, int16_t res, int16_t entry);
@@ -45,6 +47,7 @@ void SetTileGroup(int16_t rows);
 void ImageScreenRect(int16_t y, int16_t x, int16_t res, int16_t entry, int16_t *top, int16_t *left,
                      int16_t *bottom, int16_t *right);
 void SetPointerFromImage(int16_t res, int16_t entry);
-void LoadResourcePalette(int16_t res, int16_t entry, int16_t swap, ...);   /* swap: then a int16_t for SetPaletteSwap */
+/* swap: then a int16_t for SetPaletteSwap */
+void LoadResourcePalette(int16_t res, int16_t entry, int16_t swap, ...);
 
 #endif

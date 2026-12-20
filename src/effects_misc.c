@@ -57,8 +57,8 @@ void ImmuneElectricityEffect(struct Player *pl, struct Effect *ef, int16_t remov
 
 /*
  * EffectGnomeToHit   [$2410e]
- * Handler of EF_GNOME_TO_HIT (racial): +1 to hit when the creature's target has bit 2 of creature_flags2
- * (only in combat).
+ * Handler of EF_GNOME_TO_HIT (racial): +1 to hit when the creature's target has bit 2 of
+ * creature_flags2 (only in combat).
  */
 void EffectGnomeToHit(struct Player *pl, struct Effect *ef, int16_t removing)
 {

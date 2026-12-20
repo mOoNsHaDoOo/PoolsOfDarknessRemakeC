@@ -12,10 +12,14 @@
 #include "pod_game.h"
 
 /* DATA hunk */
-extern int8_t TargetResistsBlunt;                  /* $769A8 target resists blunt/edged weapons (EF_RESISTS_BLUNT) */
-extern int8_t TargetResistsOther;                  /* $769A9 target resists other weapons (EF_RESISTS_OTHER) */
-extern uint8_t TargetMinWeaponPlus;       /* $769AA magic bonus a missile weapon needs to hurt the target */
-extern uint8_t TargetMinMeleePlus;                 /* $769AB magic bonus a melee weapon needs to hurt the target */
+extern int8_t TargetResistsBlunt;                  /* $769A8 target resists blunt/edged weapons
+                                                      (EF_RESISTS_BLUNT) */
+extern int8_t TargetResistsOther;                  /* $769A9 target resists other weapons
+                                                      (EF_RESISTS_OTHER) */
+extern uint8_t TargetMinWeaponPlus;       /* $769AA magic bonus a missile weapon needs to hurt the
+                                             target */
+extern uint8_t TargetMinMeleePlus;                 /* $769AB magic bonus a melee weapon needs to
+                                                      hurt the target */
 extern struct Effect *FoundEffectBuf;          /* $769AC effect found (FindEffect, not used) */
 extern int16_t AiSpellListIndex;           /* $769B0 position in AiSpellCandidates */
 extern uint16_t AiSpellCandidates[MEMORIZED_SIZE];    /* $769B2 combat spells, best first, 0 ends */
@@ -69,7 +73,8 @@ int8_t AiRateWeapon(struct Player *pl, struct Item *weapon)
         score = 0;
     if (weapon->cursed)
         score = 0;
-    if ((type.damage_kind <= 1 && TargetResistsBlunt) || ((type.damage_kind & 0x80) && TargetResistsOther))
+    if ((type.damage_kind <= 1 && TargetResistsBlunt) ||
+        ((type.damage_kind & 0x80) && TargetResistsOther))
         score /= 2;
     if ((type.weapon_flags & WF_LAUNCHER) || (type.weapon_flags & WF_THROWN)) {
         if (weapon->bonus < (int16_t)TargetMinWeaponPlus)
@@ -194,7 +199,8 @@ void AiReadyBestWeapon(struct Player *pl, struct Player *target)
     /* the weapon hand */
     changed = 0;
     swap = 1;
-    if (pl->readied[RD_WEAPON] != NULL && (pl->readied[RD_WEAPON] == weapon || pl->readied[RD_WEAPON]->cursed))
+    if (pl->readied[RD_WEAPON] != NULL &&
+        (pl->readied[RD_WEAPON] == weapon || pl->readied[RD_WEAPON]->cursed))
         swap = 0;
     if (swap) {
         if (pl->readied[RD_WEAPON] != NULL)
@@ -211,7 +217,8 @@ void AiReadyBestWeapon(struct Player *pl, struct Player *target)
 
     /* the other hand */
     swap = 1;
-    if (pl->readied[RD_SHIELD] != NULL && (pl->readied[RD_SHIELD] == best_shield || pl->readied[RD_SHIELD]->cursed))
+    if (pl->readied[RD_SHIELD] != NULL &&
+        (pl->readied[RD_SHIELD] == best_shield || pl->readied[RD_SHIELD]->cursed))
         swap = 0;
     if (pl->hands_used > 2) {
         /* too many hands: drop the shield, or the weapon when it cannot */
@@ -374,7 +381,8 @@ void PrepareCombatTurn(struct Player *pl)
  */
 void AttackDamage(struct Player *attacker, struct Player *defender, int16_t attack)
 {
-    int16_t index = (uint8_t)attack - 1;   /* attack 0 reads the bytes before the arrays, as the original */
+    int16_t index = (uint8_t)attack - 1;   /* attack 0 reads the bytes before the arrays, as the
+                                              original */
     uint8_t multiplier;
 
     DamageAmount = RollDamageDice(attacker->damage_dice[index], attacker->damage_sides[index]) +

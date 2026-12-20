@@ -150,7 +150,8 @@ struct Line {
     int16_t dx, dy;                   /* +$0A absolute deltas */
     int16_t x, y;                     /* +$0E current cell */
     int16_t step_x, step_y;           /* +$12 -1, 0 or 1 */
-    uint8_t length;                   /* +$16 length so far (half squares): 2 per straight step, 3 per diagonal */
+    uint8_t length;                   /* +$16 length so far (half squares): 2 per straight step, 3
+                                         per diagonal */
     uint8_t direction;                /* +$17 direction of the last step (0..7, 8 none) */
 };
 
@@ -268,7 +269,8 @@ typedef int8_t (*FileCallback)(int16_t file, char *path);
 
 /* pictures of the combat map */
 extern struct PictureSlot *CombatTilesetPic;    /* $75CF4 tiles of the terrain */
-extern struct PictureSlot *CombatIconPic;       /* $77942 icons of the combatants, then the missiles */
+extern struct PictureSlot *CombatIconPic;       /* $77942 icons of the combatants, then the
+                                                   missiles */
 
 /* a scrolling list of entries (list_box.c) */
 struct ListBox {
@@ -445,7 +447,8 @@ struct SndVoice {
     struct SndInstrument *instrument;   /* +$04 */
     struct SndEnvPoint *env;            /* +$08 current envelope point */
     int32_t  sample_handle;             /* +$0C sample played: handle | audio channel |
-                                         *      $80000000 (SC_STOP_SAMPLE, SC_CHECK_SAMPLE); 0 none */
+                                         *      $80000000 (SC_STOP_SAMPLE, SC_CHECK_SAMPLE);
+                                         *      0 none */
     int32_t  elapsed;                   /* +$10 time in the current state */
     int32_t  seg_left;                  /* +$14 time left in the segment (x256) */
     int32_t  glide_elapsed;             /* +$18 portamento time (x256) */

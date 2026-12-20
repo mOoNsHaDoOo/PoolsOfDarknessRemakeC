@@ -503,7 +503,8 @@ int16_t CharPosition(char *s, int16_t c)
  * Outputs value (unsigned) in base, right-aligned in width characters
  * (padded with zeros or spaces).
  */
-void FormatDigits(uint16_t value, int16_t width, int16_t zero_pad, uint16_t base, FormatPutChar putc)
+void FormatDigits(uint16_t value, int16_t width, int16_t zero_pad, uint16_t base,
+                  FormatPutChar putc)
 {
     if (value >= base) {
         FormatDigits(value / base, width - 1, (int8_t)zero_pad, base, putc);
@@ -518,7 +519,8 @@ void FormatDigits(uint16_t value, int16_t width, int16_t zero_pad, uint16_t base
  * FormatLongDigits   [$561e2]
  * The same for a long (a negative one prints as a single odd digit).
  */
-void FormatLongDigits(int32_t value, int16_t width, int16_t zero_pad, uint16_t base, FormatPutChar putc)
+void FormatLongDigits(int32_t value, int16_t width, int16_t zero_pad, uint16_t base,
+                      FormatPutChar putc)
 {
 #ifdef POD_FIX_BUGS
     /* fixed: the value is unsigned, as in FormatDigits (%ld has

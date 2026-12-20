@@ -55,7 +55,8 @@ int8_t ScribeNextScroll(struct Player *pl, uint8_t *learned)
                     if (!SLOT_MARKED(scroll->spell_slot[slot]))
                         continue;
                     if (*learned) {
-                        next_level = SpellTable[scroll->spell_slot[slot] & SPELL_ID_MASK].spell_level;
+                        next_level =
+                            SpellTable[scroll->spell_slot[slot] & SPELL_ID_MASK].spell_level;
                     } else {
                         scribe(pl, it, scroll->spell_slot[slot], MsgHasScribed);
                         *learned = 1;

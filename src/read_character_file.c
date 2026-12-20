@@ -93,7 +93,8 @@ int8_t ReadCharacterFile(int16_t file)
         if (it->type != IT_BUNDLE)
             continue;
         scroll = it;
-        if ((int16_t)(CountPartyContainerItems() + it->quantity + scrolls_read) > PARTY_SCROLLS_MAX) {
+        if ((int16_t)(CountPartyContainerItems() + it->quantity + scrolls_read) >
+            PARTY_SCROLLS_MAX) {
             /* too many scrolls: the bundle is skipped and dropped */
             dropped = 1;
             for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
@@ -136,7 +137,8 @@ int8_t ReadCharacterFile(int16_t file)
                 /* fixed: the scrolls of this bundle */
                 for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
 #else
-                for (LoopCounter = 1; LoopCounter <= (int16_t)FreeingItem->quantity; LoopCounter++) {
+                for (LoopCounter = 1; LoopCounter <= (int16_t)FreeingItem->quantity;
+                     LoopCounter++) {
 #endif
                     if (scroll != NULL) {
                         gone = scroll;

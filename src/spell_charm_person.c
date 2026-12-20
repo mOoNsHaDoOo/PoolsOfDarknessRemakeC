@@ -18,8 +18,8 @@ extern __far char MsgIsCharmed[];       /* $407EE */
  */
 void SpellBurningHands(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, (uint8_t)SpellCasterLevel(CastingSpell, 0), DMG_FIRE | DMG_MAGIC,
-                        NoMsgBurningHands);
+    ApplySpellToTargets(CastingSpell, 0, 0, (uint8_t)SpellCasterLevel(CastingSpell, 0),
+                        DMG_FIRE | DMG_MAGIC, NoMsgBurningHands);
 }
 
 /*

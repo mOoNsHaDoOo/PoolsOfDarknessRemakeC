@@ -40,6 +40,7 @@ void GlibDeleteItem(int16_t group, int16_t index)
             offset -= size;
         MoveMem(&offset, slot, sizeof(offset));
     }
-    ResourceShift(group, (int32_t)sizeof(struct GlibHeader) + (int32_t)index * sizeof(int32_t), -4L);
+    ResourceShift(group, (int32_t)sizeof(struct GlibHeader) + (int32_t)index * sizeof(int32_t),
+                  -4L);
     ResourceShift(group, delete_at, -size);
 }

@@ -20,7 +20,8 @@ extern struct PictureSlot *CurrentPicture;   /* $74D78 picture whose palette is 
 extern int32_t CurrentPictureSize;                   /* $721B4 size of its resource when chosen */
 extern uint8_t PicturePalette[0x60];       /* $74D18 32 colours, R G B */
 extern uint8_t PaletteChanged;             /* $721B3 */
-extern uint8_t DrawingOnHidden;            /* $721B1 drawing on the hidden screen until UpdateScreen */
+extern uint8_t DrawingOnHidden;            /* $721B1 drawing on the hidden screen until
+                                              UpdateScreen */
 extern uint8_t DrawMode;                   /* $721B2 2: drawing animations (no updates) */
 extern struct SavedPlane SavedScreenArea[];  /* $74A48 saved screen area, one block per plane */
 
@@ -57,7 +58,8 @@ int8_t PictureFrameCount(struct PictureSlot *pic)
  * the visible one copied to it first), at a third of cell of the combat
  * or overland map; the next UpdateScreen shows it.
  */
-void DrawFrameHiddenAtCell(int16_t x, int16_t y, int16_t frame, int16_t unused, struct PictureSlot *pic)
+void DrawFrameHiddenAtCell(int16_t x, int16_t y, int16_t frame, int16_t unused,
+                           struct PictureSlot *pic)
 {
     DrawOnHiddenScreen(1);
     DrawResourcePicture(VIRTUAL_MAP(y), VIRTUAL_MAP(x), pic->resource, frame);
@@ -488,7 +490,8 @@ void PrintAt(int16_t column, int16_t row, int16_t colour, int16_t background, ch
  * Prints a character count times from a text cell, in a colour on a
  * background (by default that of the row, as PrintAt).
  */
-void PrintCharAt(int16_t column, int16_t row, int16_t colour, int16_t background, int16_t count, int16_t ch)
+void PrintCharAt(int16_t column, int16_t row, int16_t colour, int16_t background, int16_t count,
+                 int16_t ch)
 {
     int16_t y, x;
     int16_t i;

@@ -14,7 +14,7 @@ void ApplyWeaponStats(struct Player *pl);
 void ApplyArmorMovement(struct Player *pl, struct Item *it);
 void ApplyItemProtection(struct Player *pl, struct Item *it, int8_t *ac, int8_t *magic_armor);
 void ApplyEncumbranceMovement(struct Player *pl);
-void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_t column, int16_t row,
-                   int16_t show_readied, int16_t print);
+void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_t column,
+                   int16_t row, int16_t show_readied, int16_t print);
 
 #endif

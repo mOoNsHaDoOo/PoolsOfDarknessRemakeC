@@ -50,8 +50,10 @@ struct SavedPlane {
 };
 
 int8_t PictureFrameCount(struct PictureSlot *pic);
-void DrawFrameHiddenAtCell(int16_t x, int16_t y, int16_t frame, int16_t unused, struct PictureSlot *pic);
-void DrawFrameHiddenAt(int16_t x, int16_t y, int16_t frame, int16_t unused, struct PictureSlot *pic);
+void DrawFrameHiddenAtCell(int16_t x, int16_t y, int16_t frame, int16_t unused,
+                           struct PictureSlot *pic);
+void DrawFrameHiddenAt(int16_t x, int16_t y, int16_t frame, int16_t unused,
+                       struct PictureSlot *pic);
 void DrawFrameAt(int16_t x, int16_t y, int16_t frame, int16_t unused, struct PictureSlot *pic);
 void MirrorPictureFrame(struct PictureSlot *pic, int16_t frame);
 void DrawPictureAtCell(int16_t column, int16_t row, struct PictureSlot *pic);
@@ -77,7 +79,8 @@ void ViewHookNop2(void);
 int8_t LastInputAccepted(void);
 void InitMessageWindow(void);
 void PrintAt(int16_t column, int16_t row, int16_t colour, int16_t background, char *format, ...);
-void PrintCharAt(int16_t column, int16_t row, int16_t colour, int16_t background, int16_t count, int16_t ch);
+void PrintCharAt(int16_t column, int16_t row, int16_t colour, int16_t background, int16_t count,
+                 int16_t ch);
 extern __far char FmtPrintChar[];          /* $2CDBC: not code, the format "%c" (assembler) */
 int8_t IsPunctuation(int16_t ch);
 

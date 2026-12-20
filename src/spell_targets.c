@@ -170,7 +170,8 @@ int8_t BuildSpellList(int16_t kind)
     case LIST_KNOWN:
         for (i = 1; i <= LAST_SPELL_ID; i++) {
             if (KNOWS_SIGNED(pl, i) &&
-                pl->spells_per_level[SLOTS((int8_t)SpellTable[i].spell_class, SpellTable[i].spell_level)] != 0 &&
+                pl->spells_per_level[SLOTS((int8_t)SpellTable[i].spell_class,
+                                           SpellTable[i].spell_level)] != 0 &&
                 CanUseSpellClass(pl, i, 0))
                 InsertSpellEntry(i);
         }
@@ -276,8 +277,8 @@ int16_t SpellDuration(int16_t spell)
  * the damage, for the following targets too (sic), and counts as a saving
  * throw.
  */
-void ApplySpellToTargets(int16_t spell, int16_t effect_param, int16_t call_on_remove, int16_t damage, int16_t damage_type,
-                         char *text)
+void ApplySpellToTargets(int16_t spell, int16_t effect_param, int16_t call_on_remove,
+                         int16_t damage, int16_t damage_type, char *text)
 {
     struct SpellInfo *si = &SpellTable[(uint8_t)spell];
     uint8_t dmg = (uint8_t)damage;
@@ -289,7 +290,8 @@ void ApplySpellToTargets(int16_t spell, int16_t effect_param, int16_t call_on_re
     DamageType = dmg ? damage_type : 0;
     if (SpellTargetCount == 0)
         return;
-    param = (uint8_t)effect_param ? (uint8_t)effect_param : (uint8_t)SpellCasterLevel((uint8_t)spell, 1);
+    param = (uint8_t)effect_param ? (uint8_t)effect_param
+                                  : (uint8_t)SpellCasterLevel((uint8_t)spell, 1);
     for (i = 1; i <= SpellTargetCount; i++) {
 #ifdef POD_FIX_BUGS
         dmg = (uint8_t)damage;  /* fix: a missed touch cancels only this target's damage */

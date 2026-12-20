@@ -453,7 +453,8 @@ int8_t ScrollViewTo(int16_t x, int16_t y, int16_t margin)
     right = (int8_t)(centre_x + cell_margin);
     top = (int8_t)(centre_y - cell_margin);
     bottom = (int8_t)(centre_y + cell_margin);
-    if ((uint8_t)margin != 0xff && target_x >= left && target_x <= right && target_y >= top && target_y <= bottom)
+    if ((uint8_t)margin != 0xff && target_x >= left && target_x <= right && target_y >= top &&
+        target_y <= bottom)
         return 0;
 
     /* move the centre towards the cell, keeping the view on the map */
@@ -753,7 +754,8 @@ int8_t PlaceCombatant(Player *pl, int16_t x, int16_t y, int16_t revive)
     CombatantPos[index].x = (uint8_t)x;
     CombatantPos[index].y = (uint8_t)y;
     ProbeCombatStep(pl, DIR_NONE, &locals.who, &locals.terrain, &locals.special);
-    if (locals.who != 0 || locals.terrain == 0 || CombatTileInfo[locals.terrain].move_cost == IMPASSABLE) {
+    if (locals.who != 0 || locals.terrain == 0 ||
+        CombatTileInfo[locals.terrain].move_cost == IMPASSABLE) {
         CombatantPos[index].shape = 0;
         return placed;
     }

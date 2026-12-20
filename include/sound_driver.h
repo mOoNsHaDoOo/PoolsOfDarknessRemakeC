@@ -106,13 +106,15 @@ struct SndPatchRecord {
 /* this module */
 int32_t SndStart(void);
 void SndStop(void);
-void __asm SndNoteOn(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *note,
-                     register __d0 int16_t priority);
+void __asm SndNoteOn(register __a0 struct SndChannel *channel,
+                     register __a1 struct SndMidiArgs *note, register __d0 int16_t priority);
 void __asm SndWaitAudioDma(register __a1 struct PodIOAudio *request);
-void __asm SndNoteOff(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *note);
+void __asm SndNoteOff(register __a0 struct SndChannel *channel,
+                      register __a1 struct SndMidiArgs *note);
 void __asm SndChannelNotesOff(register __a0 struct SndChannel *channel);
 void SndReleaseAllVoices(void);
-void __asm SndGetInstrument(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *program);
+void __asm SndGetInstrument(register __a0 struct SndChannel *channel,
+                            register __a1 struct SndMidiArgs *program);
 void MusicSetTempo(int32_t tempo);
 void __asm SndSetTempo(register __d0 uint16_t tempo);
 int32_t SndGetTempo(void);
@@ -133,7 +135,8 @@ int32_t MusicPlayNote(int32_t note, int32_t patch, int32_t duration, int32_t vol
 int32_t __asm SndPlayNote(register __d0 int16_t note, register __d1 int16_t patch,
                           register __d2 int16_t duration, register __d3 int16_t volume,
                           register __d4 int16_t pan);
-int32_t MusicPlaySample(int8_t *data, int32_t length, int32_t volume, int32_t period, int32_t flags);
+int32_t MusicPlaySample(int8_t *data, int32_t length, int32_t volume, int32_t period,
+                        int32_t flags);
 int32_t __asm SndPlaySample(register __a0 int8_t *data, register __d0 uint32_t length,
                             register __d1 int16_t volume, register __d2 int16_t period,
                             register __d3 int16_t flags);

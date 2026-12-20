@@ -41,7 +41,8 @@ void ParalyzingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
 
     if ((uint8_t)removing)
         return;
-    ChooseSpellTargetsHook(SP_CHARM_PERSON, 1, &CombatMenuAnswered);  /* one target, as charm person */
+    /* one target, as charm person */
+    ChooseSpellTargetsHook(SP_CHARM_PERSON, 1, &CombatMenuAnswered);
     if (IsPartySide(pl) != FirstSpellTarget->combat_side)
         CombatMenuAnswered = 0;
     if (!CombatMenuAnswered)

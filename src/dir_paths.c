@@ -52,8 +52,8 @@ void ClosePrinter(void)
 
 /*
  * PrinterPutChar   [$56afe]
- * Sends one character (the low byte of the argument) to the printer; on failure brings the game screen back.
- * Never called by the game (docs/UNUSED.md).
+ * Sends one character (the low byte of the argument) to the printer; on failure brings the game
+ * screen back.  Never called by the game (docs/UNUSED.md).
  */
 void PrinterPutChar(int16_t ch)
 {

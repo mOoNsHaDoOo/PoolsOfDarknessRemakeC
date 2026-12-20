@@ -83,7 +83,8 @@ int8_t CombatantsNear(struct Player *pl, int16_t range, int16_t own_side)
  * Distance in squares from pl to target, found with FindInArea over the
  * whole map.  The original means to save the area results around the
  * search, but copies only the 4 bytes before them (TargetX, TargetY,
- * SpellTargetCount, AreaSpell) to and from its 1020-byte buffer.  If target is not found the last result is used.
+ * SpellTargetCount, AreaSpell) to and from its 1020-byte buffer.  If target is not found the last
+ * result is used.
  */
 int8_t CombatantDistance(struct Player *pl, struct Player *target)
 {

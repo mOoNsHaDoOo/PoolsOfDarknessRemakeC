@@ -13,7 +13,8 @@
 #define TILE_GROUP_ROWS  8
 
 /* disk settings */
-extern char    *DiskPromptArg;                 /* $73884 name of the game disk: set, never read here */
+extern char    *DiskPromptArg;                 /* $73884 name of the game disk: set, never read
+                                                  here */
 
 /* directory scan */
 extern char *ScanDirPattern;              /* $75098 extension wanted (NULL: any) */
@@ -50,7 +51,8 @@ void SetDiskPromptHook(void (*hook)(int16_t kind, int16_t disk, char *text), int
  * then returns the files with extension 'extension' and/or the
  * directories.  Returns 1 when the directory was found.
  */
-int8_t ScanDiskDirFirst(int16_t disk, char *path, char *extension, int16_t want_files, int16_t want_dirs)
+int8_t ScanDiskDirFirst(int16_t disk, char *path, char *extension, int16_t want_files,
+                        int16_t want_dirs)
 {
     int8_t d = (int8_t)disk;
     int8_t dirs = (int8_t)want_dirs;
