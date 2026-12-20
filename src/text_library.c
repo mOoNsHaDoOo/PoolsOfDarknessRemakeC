@@ -102,10 +102,17 @@ int16_t LoadGlibItem(int16_t disk, char *name, int16_t entry, uint8_t *dest)
  */
 int32_t ReadDecodeTable(int16_t file)
 {
+#ifdef POD_FIX_BUGS
+    /* fixed: the size of the file also when the buffer exists */
+    int16_t size = (int16_t)FileSize(file);
+
+    if (DecodeTableBuffer == NULL) {
+#else
     int16_t size = (int16_t)__builtin_getreg(REG_D2);
 
     if (DecodeTableBuffer == NULL) {
         size = (int16_t)FileSize(file);
+#endif
         DecodeTableBuffer = AllocBlockShort(size);
         if (DecodeTableBuffer == NULL) {
             ShowError(MsgDecodeOutOfMemory);

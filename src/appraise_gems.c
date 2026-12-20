@@ -128,7 +128,11 @@ static struct Item *new_gem_item(uint8_t name_word, int16_t value)
  */
 void AppraiseGems(uint8_t *acted)
 {
+#ifdef POD_FIX_BUGS
+    int16_t value = 0;      /* fixed: no undefined start value */
+#else
     int16_t value = (int16_t)__builtin_getreg(REG_D2);   /* sic: undefined */
+#endif
     char gems_text[41], jewelry_text[41];
     uint8_t count;
     int8_t choice, cannot_keep, done;

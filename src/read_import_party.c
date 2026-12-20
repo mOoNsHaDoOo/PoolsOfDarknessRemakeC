@@ -37,6 +37,14 @@ int16_t ReadImportParty(int16_t file)
         PoolAlloc(&pl, PLAYER_SIZE, &PlayerPool);
         LoadTarget = pl;
         failed |= !ReadImportCharacter(file);
+#ifdef POD_FIX_BUGS
+        /* fixed: a member not read whole is dropped, not added (its
+         * item and effect lists can end in pointers from the file) */
+        if (failed) {
+            PoolFree(pl, PLAYER_SIZE, &PlayerPool);
+            break;
+        }
+#endif
         if (pl->control < CONTROL_NPC) {
             RecalcStats(pl);
             AddToParty(pl);

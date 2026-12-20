@@ -132,7 +132,12 @@ int8_t ReadCharacterFile(int16_t file)
         while (it != NULL) {
             if (it->type == IT_BUNDLE) {
                 scroll = it->contents;
+#ifdef POD_FIX_BUGS
+                /* fixed: the scrolls of this bundle */
+                for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
+#else
                 for (LoopCounter = 1; LoopCounter <= (int16_t)FreeingItem->quantity; LoopCounter++) {
+#endif
                     if (scroll != NULL) {
                         gone = scroll;
                         scroll = scroll->contents;

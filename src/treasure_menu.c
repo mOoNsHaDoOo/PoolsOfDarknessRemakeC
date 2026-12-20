@@ -113,7 +113,13 @@ void TreasureMenu(void)
             SharePooledMoney();
             break;
         case TREASURE_DETECT:
+#ifdef POD_FIX_BUGS
+            /* fixed: only with a detect spell found in this round */
+            if (has_detect)
+                CastSpell(detect_spell, 0, 0, &view_result);
+#else
             CastSpell(detect_spell, 0, 0, &view_result);
+#endif
             break;
         case TREASURE_EXIT:
             TreasureAvailable(&TreasureHasMoney, &TreasureHasItems);

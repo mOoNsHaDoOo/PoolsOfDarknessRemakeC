@@ -194,8 +194,14 @@ void SndStop(void)
     for (i = 3; i >= 0; i--) {
         /* sic: stops channel 3 - n for voice n (the counter runs down
          * while the voices are walked up) */
+#ifdef POD_FIX_BUGS
+        /* fixed: the channel of this voice */
+        if (voice->flags & SVF_SAMPLE)
+            SndStopChannel(voice->hw_channel);
+#else
         if (voice->flags & SVF_SAMPLE)
             SndStopChannel(i);
+#endif
         voice->flags = 0;
         voice++;
     }
@@ -704,7 +710,12 @@ void __saveds SndTick(void)
         } else {
             /* sic: the delta is taken unsigned, a slide to a slower tempo
              * goes wrong */
+#ifdef POD_FIX_BUGS
+            /* fixed: a signed delta, slides to a slower tempo too */
+            step = SndLongMul((int16_t)SndTempoRampDelta, time);
+#else
             step = SndLongMul((uint32_t)SndTempoRampDelta, time);
+#endif
             step = SndLongDivS(step, SndTempoRampTime);
             SndSetTempo((uint16_t)step + SndTempoRampStart);
         }

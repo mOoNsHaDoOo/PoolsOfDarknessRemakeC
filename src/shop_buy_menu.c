@@ -111,6 +111,9 @@ void AddItemToPlayer(Item *item, uint8_t *refused)
         *last = *item;
         last->next = NULL;
         CurrentPlayer->items = last;
+#ifdef POD_FIX_BUGS
+        copy = last;    /* fixed: the new item is the one joined */
+#endif
     } else {
         while (last->next != NULL)
             last = last->next;

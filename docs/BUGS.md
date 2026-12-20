@@ -24,12 +24,11 @@ Su Amiga la lettura dell'indirizzo 0 (un puntatore nullo) non blocca la
 macchina: legge la memoria bassa, di solito zeri.
 
 **Versione corretta.** `make fixed` compila `build/pod_fixed` con l'opzione
-`POD_FIX_BUGS`: i bug **[visibile]** segnati qui sotto con "Corretto con
-`POD_FIX_BUGS`" sono corretti dentro `#ifdef POD_FIX_BUGS ... #else
-(codice originale) #endif`, e la compilazione normale (`make`, `build/pod`)
-resta identica all'originale byte per byte. I [raro] corretti sono
-segnati allo stesso modo; gli [interno] non sono toccati. Le correzioni
-sono compilate e il gioco corretto si avvia in
+`POD_FIX_BUGS`: i bug **[visibile]** e **[raro]** segnati qui sotto con
+"Corretto con `POD_FIX_BUGS`" sono corretti dentro `#ifdef POD_FIX_BUGS
+... #else (codice originale) #endif`, e la compilazione normale (`make`,
+`build/pod`) resta identica all'originale byte per byte. Gli [interno] non
+sono toccati. Le correzioni sono compilate e il gioco corretto si avvia in
 FS-UAE, ma non sono state provate giocando.
 
 ## Combattimento
@@ -249,14 +248,15 @@ FS-UAE, ma non sono state provate giocando.
   `src/appraise_gems.c`. Corretto con `POD_FIX_BUGS`.
 * **[raro] Valore di una gemma fuori tabella.** Un tiro fuori da 1..100
   (impossibile) terrebbe il valore precedente, la prima volta un registro.
-  `AppraiseGems`, `src/appraise_gems.c`.
+  `AppraiseGems`, `src/appraise_gems.c`. Corretto con `POD_FIX_BUGS`
+  (il valore parte da 0).
 * **[visibile] Lo schermo del negozio dopo "Fondo".** Viene ridisegnato
   solo se l'ultima stima lo aveva chiesto, con un indicatore che può non
   essere mai stato impostato. `ShopMenu`, `src/shop_menu.c`. Corretto con `POD_FIX_BUGS`.
 * **[raro] Acquisto con l'inventario vuoto.** Un oggetto raggruppabile
   comprato da chi non ha oggetti viene unito a quello che indica un
   registro rimasto dal chiamante. `AddItemToPlayer`,
-  `src/shop_buy_menu.c`.
+  `src/shop_buy_menu.c`. Corretto con `POD_FIX_BUGS`.
 * **[visibile] Divisione del denaro.** La parte di un personaggio
   giocante sotto incantamento viene contata ma non data a nessuno, e
   nemmeno lasciata nel fondo: sparisce. `SharePooledMoney`,
@@ -269,7 +269,8 @@ FS-UAE, ma non sono state provate giocando.
 * **[raro] Individua magia tra i tesori.** L'incantesimo ricordato per la
   voce "individua" non si azzera tra un giro e l'altro e all'inizio è un
   registro del chiamante; la voce è disabilitata ma la risposta non viene
-  controllata. `TreasureMenu`, `src/treasure_menu.c`.
+  controllata. `TreasureMenu`, `src/treasure_menu.c`. Corretto con
+  `POD_FIX_BUGS` (l'incantesimo si lancia solo se trovato nel giro).
 * **[interno] Lista delle monete non liberata** uscendo dal menu per
   prendere denaro. `TakeMoney`, `src/take_money.c`.
 * **[interno] Tipo di moneta sconosciuto.** Per una lettera non prevista
@@ -325,10 +326,12 @@ FS-UAE, ma non sono state provate giocando.
   ciclo. `PartyMenuKeyHandler`, `src/party_menu_key_handler.c`. Corretto con `POD_FIX_BUGS`.
 * **[raro] Colore della richiesta di un numero.** L'argomento del colore
   manca nella chiamata ed è quello che si trova sullo stack.
-  `InputNumberField`, `src/text_input.c`.
+  `InputNumberField`, `src/text_input.c`. Corretto con `POD_FIX_BUGS`
+  (la coppia di colori, come in `InputTextLine`).
 * **[raro] Barra dei menu senza parole.** Con una barra vuota il primo
   puntatore alle parole è nullo e si legge il byte all'indirizzo 0.
   `AddMenuBarGadgets`, `src/menu_bar.c` (trovato dall'analisi statica).
+  Corretto con `POD_FIX_BUGS`.
 * **[interno] Modalità di menu 8.** Il ridisegno della barra viene evitato
   in una modalità che nessun menu imposta (quello di modifica, a cui era
   destinato, usa la 10). `PrepareMenuBar`, `src/menu_bar.c`.
@@ -373,7 +376,16 @@ FS-UAE, ma non sono state provate giocando.
   `src/screen_blit.c`); le immagini di tipo 7 non disegnano nulla
   (`BlitHookNop`, `src/screen_blit.c`); un numero lungo negativo viene
   stampato come una cifra sola (`FormatLongDigits`,
-  `src/format_strings.c`).
+  `src/format_strings.c`). Corretto con `POD_FIX_BUGS` solo l'ultimo
+  (`%lu`, `%lx` e `%lo` trattano il valore come senza segno, come per le
+  word). Non corretti gli altri: per `DrawRLEImage` non è chiaro quanti
+  piani contenga una riga (nello stesso caso la sua lunghezza viene
+  quadruplicata); `TranslateImageColours` gira solo su schermi da 8 pixel
+  per byte (`PixelByteShift` vale sempre 3); in `ScrollScreenRows` lo
+  scorrimento verso il basso è incoerente anche per i primi quattro piani
+  e il gioco non lo usa (nessuna lista è larga quanto lo schermo); la
+  routine che dovrebbe decomprimere le immagini di tipo 7 è vuota
+  nell'originale e il formato non è noto.
 * **[interno] Disco di salvataggio.** L'ultimo argomento del menu è un
   registro del chiamante. `CheckSaveDisk`, `src/disk_requests.c`.
 
@@ -402,12 +414,18 @@ FS-UAE, ma non sono state provate giocando.
   `src/read_import_party.c`); restituendo gli oggetti dopo un errore, le
   pergamene di un fascio sono contate con la quantità dell'ultimo oggetto
   del deposito (`ReadCharacterFile`, `src/read_character_file.c`).
+  Corretto con `POD_FIX_BUGS`: l'errore resta, il membro letto male non
+  entra nel gruppo (viene liberato il suo record, le sue liste possono
+  finire in puntatori presi dal file) e le pergamene sono contate con la
+  quantità del fascio.
 * **[raro] Scelta del salvataggio.** Un tasto diverso da Esc nel primo menu
   prosegue con l'estensione lasciata in un registro dal chiamante.
-  `LoadGameFromWhere`, `src/load_game_from_where.c`.
+  `LoadGameFromWhere`, `src/load_game_from_where.c`. Corretto con
+  `POD_FIX_BUGS` (ogni altro tasto esce, come Esc).
 * **[raro] Tabella di decodifica.** Se il buffer esiste già la dimensione
   non viene calcolata e si leggono tanti byte quanti ne indica un
-  registro. `ReadDecodeTable`, `src/text_library.c`.
+  registro. `ReadDecodeTable`, `src/text_library.c`. Corretto con
+  `POD_FIX_BUGS`.
 * **[interno] Archivi GLIB.** Quando un convertitore cambia la dimensione di
   una voce si correggono gli offset ma non la dimensione dell'archivio
   nell'intestazione (`GlibReadItem`, `src/glib_read_item.c`); con un indice
@@ -434,14 +452,16 @@ FS-UAE, ma non sono state provate giocando.
 * **[raro] Arresto del suono.** Per la voce n si ferma il canale 3 - n:
   il contatore scende mentre le voci vengono percorse in avanti. Un
   campione può continuare sul canale sbagliato. `SndStop`,
-  `src/sound_driver.c`.
+  `src/sound_driver.c`. Corretto con `POD_FIX_BUGS`.
 * **[raro] Rallentamento graduale del tempo.** La differenza di tempo è
   presa senza segno: un passaggio a un tempo più lento va storto. `SndTick`,
-  `src/sound_driver.c`.
+  `src/sound_driver.c`. Corretto con `POD_FIX_BUGS`.
 * **[raro] Pitch bend.** Cambiando l'estensione del bend con la rotella
   sotto il centro lo scostamento è sbagliato fino al movimento successivo
   (`SndControlChange`); il byte basso del bend perde il riporto, senza
   effetto con dati MIDI sotto $80 (`SndPitchBend`); `src/sound_voices.c`.
+  Corretto con `POD_FIX_BUGS` (con segno, come in `SndPitchBend`; la
+  somma con il riporto).
 * **[interno] Pedale del portamento.** Rilasciandolo si segna "nessuna
   ultima nota" nell'evento della partitura invece che nel canale; un
   controller fuori uso scrive un byte oltre l'evento. `SndControlChange`,
@@ -449,7 +469,7 @@ FS-UAE, ma non sono state provate giocando.
 * **[raro] Orologio su macchine PAL vecchie.** Su Kickstart anteriore al
   2.0 con schermo PAL il salto che doveva evitarlo non scatta mai e la
   frequenza viene presa da un campo che exec ha solo dalla V36.
-  `SndInit`, `src/sound_driver_init.c`.
+  `SndInit`, `src/sound_driver_init.c`. Corretto con `POD_FIX_BUGS`.
 * **[interno] Caricamento della musica.** Caricando solo gli strumenti si
   controlla un registro lasciato da `Read` invece dei flag
   dell'intestazione; caricando solo le partiture il file non viene chiuso
