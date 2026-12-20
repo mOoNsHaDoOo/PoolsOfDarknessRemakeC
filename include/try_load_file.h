@@ -21,7 +21,7 @@
 #define SAVE_DISK_SLOT 4
 #define MAX_DRIVE      2    /* last drive tried */
 
-/* callback: int8_t callback(int16_t file, uint8_t *path), non zero when done */
+/* callback (FileCallback, pod_shared.h): (file, path), non zero when done */
 int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, FileCallback callback);
 
 #endif

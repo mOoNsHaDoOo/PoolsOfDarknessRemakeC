@@ -2,8 +2,7 @@
  * variables written by the scripts, knock-out, removing effects, magic
  * resistance, events that call the effect handlers.
  * Hand-written interface of src/effect_events.c.
- * Effects are passed as Player* (as by the generated callers): they are
- * Effect*.  target of the events is the address of a Player*. */
+ * The target of the events is the address of a Player* (Player **). */
 #ifndef POD_EFFECT_EVENTS_H
 #define POD_EFFECT_EVENTS_H
 

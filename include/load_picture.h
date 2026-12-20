@@ -11,8 +11,8 @@
 #define READ_WITH_MASK      2           /* ... and entry id + $80 as item 1 */
 #define FIRST_GROUP         2           /* resource group of PictureSlots[0] */
 
-/* a picture: one of the 16 PictureSlots ($74D88); a picture handle is a
- * pointer to its slot (NULL: none) */
+/* a picture is one of the 16 PictureSlots ($74D88, struct PictureSlot in
+ * pod_shared.h); a picture handle is a pointer to its slot (NULL: none) */
 #ifndef POD_PICTURE_SLOT
 #define POD_PICTURE_SLOT
 #endif

@@ -5,6 +5,6 @@
 #define POD_APPRAISE_GEMS_H
 
 void TreasureAvailable(uint8_t *money, uint8_t *items);
-void AppraiseGems(uint8_t *acted);    /* assembler (see the .c file) */
+void AppraiseGems(uint8_t *acted);
 
 #endif

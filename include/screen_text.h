@@ -1,6 +1,6 @@
 /* screen_text.h - module m2c418 ($2C418-$2CDE2): pictures and text on the
  * screen.  Hand-written interface of src/screen_text.c.
- * struct PictureSlot: include/load_picture.h. */
+ * struct PictureSlot: include/pod_shared.h. */
 #ifndef POD_SCREEN_TEXT_H
 #define POD_SCREEN_TEXT_H
 
@@ -29,7 +29,8 @@
 #define COLOUR_NORMAL    10     /* light cyan: the usual text */
 #define COLOUR_LIGHT_GREEN 11   /* the loading message at start, the labels of the
                                    journal question */
-#define COLOUR_MAGENTA   13     /* names of the characters who can train (can_advance_level) */
+#define COLOUR_MAGENTA   13     /* names of the characters who can train
+                                   (Player.can_advance_level) */
 #define COLOUR_DISABLED  14     /* dark grey: labels of disabled buttons and gadgets */
 #define COLOUR_WHITE     0x0f   /* highlighted text, headers, selected lines, the hot
                                    key letter of the buttons */

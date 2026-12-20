@@ -2,7 +2,7 @@
  * m5a8d4 ($5B12A-$5B930) that follows the runtime library.  Hand-written
  * interface of src/sound_voices.c.
  *
- * The driver is hand-written assembler: its functions take their
+ * The original driver was written in assembler: its functions take their
  * arguments in registers (SAS/C __asm).  The records (SndVoice,
  * SndChannel, SndInstrument) are in pod_shared.h.
  *

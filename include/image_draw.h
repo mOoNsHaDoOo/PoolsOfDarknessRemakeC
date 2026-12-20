@@ -11,7 +11,7 @@ struct ImageInfo {
     int16_t  y_origin;     /* +2 subtracted from the position (pointer: hot spot) */
     int16_t  x_origin;     /* +4 */
     uint8_t width;        /* +6 bytes per row of a plane */
-    uint8_t format;       /* +7 low nibble: IMG_*; high nibble: planes (0: 4, $E0: 5, other: 1) */
+    uint8_t format;       /* +7 low nibble: IMG_*; high nibble: planes (0: 4, $E: 5, other: 1) */
 };
 
 /* ImageInfo.format, low nibble */
@@ -19,7 +19,7 @@ struct ImageInfo {
 #define IMG_MASKED       1      /* a mask plane, then the bitplanes */
 #define IMG_RLE          2      /* PackBits rows */
 #define IMG_RLE_CLIPPED  3      /* packed planes (UnpackRleClipped) */
-#define IMG_TRANSPARENT  5      /* (Mirror/ClrTran accept it) */
+#define IMG_TRANSPARENT  5      /* (MirrorImage, TranslateImageColours accept it) */
 #define IMG_TYPE7        7      /* drawn by an empty routine */
 #define IMG_PALETTE      8      /* $300 bytes of RGB */
 #define IMG_COMPOSITE    9      /* a list of other images of the library */

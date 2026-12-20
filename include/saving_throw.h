@@ -5,7 +5,6 @@
 #define POD_SAVING_THROW_H
 
 int8_t EclAttackHits(Player *target, int16_t bonus);
-/* the target (a Player*) is passed as two words, high word first */
 int8_t AttackRoll(Player *attacker, Player *target, int16_t needed);
 int8_t SavingThrow(Player *pl, int16_t type, int16_t bonus);
 int16_t RollDice(int16_t count, int16_t sides);
