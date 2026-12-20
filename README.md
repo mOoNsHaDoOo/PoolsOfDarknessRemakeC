@@ -292,7 +292,9 @@ diviso in `<nome>.c`, `<nome>_1.c`, ...
     (strutture), `tools/gen_file_names.py` (nomi dei file),
     `tools/gen_smakefile.py` (`smakefile` e `pod.lnk`), `tools/unused.py`
     (`docs/UNUSED.md`), `tools/ecldis.py` (script ECL), `tools/gcc_lint.sh`
-    (GCC come secondo compilatore, solo controllo: nessun avviso).
+    (GCC come secondo compilatore, solo controllo: nessun avviso),
+    `tools/clang_analyze.sh` (analisi statica), `tools/fixtest.py` (test delle
+    correzioni); `make check` (`tools/checkall.sh`) li esegue tutti.
 
 ## Build
 

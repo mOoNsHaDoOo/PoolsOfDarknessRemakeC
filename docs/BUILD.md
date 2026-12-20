@@ -48,6 +48,19 @@ slink  (SMALLCODE SMALLDATA, LIB scs.lib amiga.lib)  -> build/pod
 * Riferimenti PC-relativi tra moduli diversi diventano assoluti (SAS asm non
   accetta `jsr esterno(pc)`); i salti corti diventano `.w`.
 
+## Tutti i controlli
+
+```
+make check
+```
+
+esegue `tools/checkall.sh`: compila le due versioni (`make`, `make fixed`)
+senza avvisi di SAS/C, `make verify`, `tools/globals.py` e
+`tools/macros.py`, `tools/gen_smakefile.py --check`, `tools/gcc_lint.sh`,
+`tools/fixtest.py` e un campione del test differenziale; si ferma al primo
+controllo che fallisce. Il test differenziale completo (circa mezz'ora) e
+l'avvio in FS-UAE si lanciano a parte (`docs/DIFFTEST.md`).
+
 ## Build nativo con smake
 
 Su un Amiga (o sotto vamos) con SAS/C 6.58 installato basta, dalla

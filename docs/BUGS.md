@@ -217,7 +217,8 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   della cecità guarisce il personaggio corrente invece del membro e non
   viene contata. Il conteggio dei morti e dei livelli risucchiati resta
   sempre 0, per lo stesso tipo di errore. Un membro non in buone
-  condizioni ripete i tempi di memorizzazione di quello prima di lui.
+  condizioni ripete i tempi di memorizzazione di quello prima di lui
+  (questo senza effetti: il tempo ripetuto non supera mai il più lungo).
   `CampFix`, `CountPartyAilments`, `ComputeHealTime`, `src/camp_fix.c`,
   `CampFixParty`, `src/camp_fix_party.c`. Corretto con `POD_FIX_BUGS`.
 * **[visibile] Il paladino non cura mai le malattie.** Non viene cercata

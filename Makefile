@@ -3,6 +3,7 @@
 #   make            build build/pod (Amiga executable)
 #   make -j4        parallel (each tool runs in its own vamos)
 #   make verify     byte-exact round trip of the full disassembly with vasm
+#   make check      every check of the project (tools/checkall.sh)
 #   make fixed      build/pod_fixed: the same program with the bugs of the
 #                   original corrected (POD_FIX_BUGS, see docs/BUGS.md)
 #
@@ -66,6 +67,9 @@ build/pod_fixed: build/pod_fixed.with
 
 fixed: build/pod_fixed
 
+check:
+	tools/checkall.sh
+
 verify:
 	tools/rt.sh && python3 -I tools/cmp_exe.py orig/pod.exe build/verify.exe
 
@@ -73,4 +77,4 @@ clean:
 	rm -rf build/obj build/cobj build/fobj build/pod build/pod.with build/pod.map \
 	      build/pod_fixed build/pod_fixed.with build/pod_fixed.map
 
-.PHONY: all fixed verify clean
+.PHONY: all fixed check verify clean
