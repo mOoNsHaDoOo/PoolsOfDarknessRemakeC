@@ -42,7 +42,8 @@ def split_top(s, sep=','):
 
 def parse_line(line):
     """[(name, normalised type, declarator)] for one extern line, or []"""
-    code = re.sub(r'/\*.*?\*/', '', line).strip()
+    code = re.sub(r'/\*.*?\*/', '', line)
+    code = re.sub(r'/\*.*$', '', code).strip()      # a comment going on below
     m = re.match(r'extern\s+(.*);$', code)
     if not m:
         return []
@@ -87,9 +88,15 @@ def collect():
     decl = collections.defaultdict(list)
     for p in sorted(glob.glob(os.path.join(ROOT, 'src/*.c')) + glob.glob(os.path.join(ROOT, 'include/*.h'))):
         rel = os.path.relpath(p, ROOT)
-        for i, line in enumerate(open(p, encoding='latin-1'), 1):
+        lines = open(p, encoding='latin-1').read().split('\n')
+        for i, line in enumerate(lines, 1):
             if not line.lstrip().startswith('extern'):
                 continue
+            # a declaration wrapped over several lines: join them up to the ;
+            j = i
+            while ';' not in re.sub(r'/\*.*?\*/|/\*.*$', '', line) and j < len(lines):
+                line = line.rstrip() + ' ' + lines[j].strip()
+                j += 1
             for name, t, d in parse_line(line.strip()):
                 decl[name].append({'file': rel, 'line': i, 'type': t.strip(), 'text': line.strip(),
                                    'sizes': SIZES.get((name, d), '')})
