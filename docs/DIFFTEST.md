@@ -20,6 +20,31 @@ Ogni funzione dà `ok`, `FAIL` (con il primo punto di differenza),
 `GlibDeleteItem`, `GlibResizeItem`, `CreateStdIO`, `DeleteStdIO`,
 `DeleteExtIO`: il perché è nel `README.md`).
 
+## Test delle correzioni (`tools/fixtest.py`)
+
+`tools/fixtest.py` prova le correzioni di `POD_FIX_BUGS` (`docs/BUGS.md`)
+con lo stesso emulatore e lo stesso caricatore di `tools/difftest.py`:
+
+```bash
+make && make fixed
+python3 -I tools/fixtest.py [-v] [-b] [NOME ...]
+```
+
+Ogni test prepara lo stato che fa scattare un bug (personaggi, oggetti,
+effetti, variabili globali, con le strutture di `tools/structs.json`),
+chiama la funzione nell'originale e in `build/pod_fixed` e controlla che
+l'originale mostri il bug descritto e la versione corretta il
+comportamento voluto; dove c'è, anche che il caso normale non cambi.
+L'originale è `orig/pod.exe` (i registri lasciati dal chiamante sono
+quelli del codice originale); con `-b` è `build/pod`. Le chiamate alle
+altre funzioni del gioco sono intercettate: il test dà i risultati che
+servono (i tiri di `RollDice`, le letture dei file, le scelte dei menu)
+oppure lascia girare quelle semplici (`FindEffect`, `MoveMem`,
+`ExperienceForLevel`, ...). Stampa `PASS`/`FAIL` con una riga per test
+ed esce con 1 se un test fallisce; `-v` mostra i valori visti e le
+correzioni non provate, con il motivo. Ultimo giro: 56 test, tutti
+`PASS`, con `orig/pod.exe` e con `-b`.
+
 ## Come funziona
 
 * **A** = `orig/pod.exe` (codice a `$600000`), **B** = `build/pod` (codice a

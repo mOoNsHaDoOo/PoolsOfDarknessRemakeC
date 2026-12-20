@@ -29,7 +29,10 @@ macchina: legge la memoria bassa, di solito zeri.
 ... #else (codice originale) #endif`, e la compilazione normale (`make`,
 `build/pod`) resta identica all'originale byte per byte. Gli [interno] non
 sono toccati. Le correzioni sono compilate e il gioco corretto si avvia in
-FS-UAE, ma non sono state provate giocando.
+FS-UAE, ma non sono state provate giocando; `tools/fixtest.py`
+(`docs/DIFFTEST.md`) le prova in emulatore, chiamando le funzioni con lo
+stato che fa scattare ogni bug: tutte tranne `ComputeHealTime`, che non ha
+effetti visibili (il tempo ripetuto non supera mai il più lungo).
 
 ## Combattimento
 
