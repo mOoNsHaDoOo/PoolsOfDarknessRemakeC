@@ -22,6 +22,20 @@ SIZES = {'UBYTE': 1, 'BYTE': 1, 'char': 1, 'UWORD': 2, 'WORD': 2, 'ULONG': 4, 'L
 
 NO_TYPEDEF = {'GameVars'}
 
+
+WIDTH = 100                             # lines of include/pod_structs.h
+
+
+def comment(lead, text):
+    """lead + '/* text */', wrapped at WIDTH: the next lines start under
+    the text of the first"""
+    import textwrap
+    first = lead + '/* '
+    pad = ' ' * len(first)
+    lines = textwrap.wrap(text + ' */', WIDTH - len(first), break_long_words=False,
+                          break_on_hyphens=False) or ['*/']
+    return [first + lines[0]] + [pad + l for l in lines[1:]]
+
 def ftype_size(t, structs):
     if t.endswith('*'):
         return 4
@@ -89,7 +103,7 @@ def main():
     G = []
     for s in spec['structs']:
         name, size = s['name'], s['size']
-        H.append('/* %s ($%X bytes) */' % (s.get('doc', name), size))
+        H.extend(comment('', '%s ($%X bytes)' % (s.get('doc', name), size)))
         H.append('struct %s {' % name)
         G.append('STRUCT %s %d' % (name, size))
         pos = 0
@@ -106,7 +120,7 @@ def main():
             if re.match(r'(in|unaff|extraout)_', fname):
                 sys.exit('%s.%s: prefix reserved for Ghidra register artefacts (ghidra2c rejects it)' % (name, fname))
             decl = '%s %s%s;' % (t, fname, '[%d]' % cnt if cnt > 1 else '')
-            H.append('    %-34s/* +$%02X: %s */' % (decl, off, doc))
+            H.extend(comment('    %-34s' % decl, '+$%02X: %s' % (off, doc)))
             G.append('FIELD %s %d %s %d %s' % (name, off, t.replace(' ', ''), cnt, fname))
             pos = off + n
         if pos > size:
@@ -116,7 +130,7 @@ def main():
         H.append('};')
         H.append('')
     for d, v, doc in spec.get('defines', []):
-        H.append('#define %-16s %d   /* %s */' % (d, v, doc))
+        H.extend(comment('#define %-16s %-4d' % (d, v), doc))
     H += ['', '#endif', '']
     open(os.path.join(ROOT, 'include/pod_structs.h'), 'w').write('\n'.join(H))
     names = json.load(open(os.path.join(ROOT, 'tools/names.json')))
