@@ -149,7 +149,7 @@ void EnterArea(void)
     do {
         UnloadPicFile();
         strcpy(CampPicFileName, EmptyPicName);
-        SavedPicIndex = 0xff;
+        SavedPicId = 0xff;
         EclNewProgram = 0;
         SquareFlagsHere = SquareFlags(PartyX, PartyY);
         GameVars->left_area = 0;
@@ -195,10 +195,13 @@ static uint8_t explore_menu(uint8_t *highlight)
  * the demo) and plays: the explore menu, then a step forward with the
  * scripts before and after it.  Camping opens the camp menu, and the look
  * command (FLAG_LOOKING: GameVars->search_flags above 1) runs the
- * after-step script in search mode, both without moving.  When a game is
- * loaded (LeaveAdventure) the loop starts again; when the party is dead its
- * members are removed and the load menu may follow.  In the demo the
- * start script plays everything and the party is removed at once.
+ * after-step script in search mode, both without moving.  The outer loop
+ * would start again when LeaveAdventure is set, but nothing sets it: the
+ * adventure ends when the party leaves the game (PartyGone: the party is
+ * dead or removed, or a game is to be loaded from the party menu); its
+ * members are then removed and the load menu follows if a game was asked
+ * for.  In the demo the start script plays everything and the party is
+ * removed at once.
  */
 void AdventureLoop(void)
 {
@@ -283,7 +286,7 @@ void AdventureLoop(void)
                 GameVars->overland_prev_y = PartyY;
                 DoMoveForward();
                 RedrawView();
-                YesNoKeys = 0;
+                PicCoversView = 0;
                 RunEcl(EclEntryAfterStep);
                 if (EclNewProgram)
                     EnterArea();
@@ -315,7 +318,7 @@ void EclPartyStrength(void)
 
     EclPC++;
     strcpy(choices, ContinueChoiceText);
-    EclHorizontalChoice(EmptyChoiceTitle3, choices, 1, (int8_t)YesNoKeys);
+    EclHorizontalChoice(EmptyChoiceTitle3, choices, 1, (int8_t)PicCoversView);
     ClearStatusLine();
 }
 
@@ -385,6 +388,6 @@ void EclJournalEntry(void)
     PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM,
                  COLOUR_NORMAL, 0, 1, text);
     strcpy(text, ContinueChoiceText);
-    EclHorizontalChoice(EmptyChoiceTitle4, text, 1, (int8_t)YesNoKeys);
+    EclHorizontalChoice(EmptyChoiceTitle4, text, 1, (int8_t)PicCoversView);
     ClearStatusLine();
 }

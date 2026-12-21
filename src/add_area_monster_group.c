@@ -33,7 +33,8 @@ extern __far char CombatPicFileName[];  /* $21C42 base name of the combat icon f
 void UpdateAfterMove(void)
 {
     SquareFlagsHere = SquareFlags(PartyX, PartyY);
-    if (YesNoKeys || EncounterSpriteLoaded || AreaJustEntered || PartyMovedFlag || ViewStaleFlag) {
+    if (PicCoversView || EncounterSpriteLoaded || AreaJustEntered || PartyMovedFlag ||
+        ViewStaleFlag) {
         SetMem(EncounterPicShown, sizeof(EncounterPicShown), 0);
         ScreenRedrawn = 1;
         RedrawView();
@@ -41,7 +42,7 @@ void UpdateAfterMove(void)
         ViewStaleFlag = 0;
         AreaJustEntered = 0;
         PartyMovedFlag = 0;
-        YesNoKeys = 0;
+        PicCoversView = 0;
         EncounterSpriteLoaded = 0;
         WallAhead = WallType(PartyX, PartyY, PartyFacing);
     }

@@ -46,9 +46,9 @@ void ShopMenu(void)
 
     PrevGameMode = GameMode;
     GameMode = GM_SHOP;
-    ShopShows3DView = 0;
+    ShopRedrawsExploreFrame = 0;
     RedrawScreen();
-    ShopShows3DView = 1;
+    ShopRedrawsExploreFrame = 1;
     ShowPartyList(CurrentPlayer);
     ClearMem(PooledMoney, sizeof(PooledMoney));
     PoolMoneyLeft = 0;

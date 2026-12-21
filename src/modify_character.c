@@ -21,13 +21,6 @@ extern __far char FmtCannotModify[];    /* $3B38A "%s%s" */
 extern __far char ModifyTitle[];        /* $3B38F title of the menu */
 extern __far char ModifyMenuText[];     /* $3B397 the menu entries */
 
-/* the fields of the modify screen */
-enum { MODIFY_STR, MODIFY_INT, MODIFY_WIS, MODIFY_DEX, MODIFY_CON, MODIFY_CHA,
-       MODIFY_NAME, MODIFY_HP };
-
-/* the entries of the modify menu */
-enum { MOD_NEXT, MOD_PREVIOUS, MOD_ADD, MOD_SUB, MOD_KEEP, MOD_EXIT };
-
 /*
  * ModifyHitPoints   [$3b04e]
  * The hit point field: add/subtract (or the keypad) change the maximum by
@@ -38,41 +31,41 @@ enum { MOD_NEXT, MOD_PREVIOUS, MOD_ADD, MOD_SUB, MOD_KEEP, MOD_EXIT };
 void ModifyHitPoints(int16_t choice)
 {
     switch ((uint8_t)choice) {
-    case MOD_NEXT:
-    case KEYPAD(4):
-    case KEYPAD(5):
-        SelectModifyField(MODIFY_STR);
+    case MODIFY_NEXT:
+    case KEY_NEXT1:
+    case KEY_NEXT2:
+        SelectModifyField(FIELD_STR);
         break;
-    case MOD_PREVIOUS:
-    case KEYPAD(7):
-    case KEYPAD(8):
+    case MODIFY_PREVIOUS:
+    case KEY_PREV1:
+    case KEY_PREV2:
         if (!IsModifyingNewCharacter())
-            SelectModifyField(MODIFY_NAME);
+            SelectModifyField(FIELD_NAME);
         else
-            SelectModifyField(MODIFY_CHA);
+            SelectModifyField(FIELD_CHA);
         break;
-    case MOD_ADD:
-    case KEYPAD(2):
+    case MODIFY_ADD:
+    case KEYPAD_RIGHT:
         CurrentPlayer->hp_max++;
         if ((uint8_t)MaxPossibleHitPoints(CurrentPlayer) < CurrentPlayer->hp_max)
             CurrentPlayer->hp_max = MaxPossibleHitPoints(CurrentPlayer);
         CurrentPlayer->hp = CurrentPlayer->hp_max;
         break;
-    case MOD_SUB:
-    case KEYPAD(6):
+    case MODIFY_SUB:
+    case KEYPAD_LEFT:
         CurrentPlayer->hp_max--;
         if (CurrentPlayer->hp_max < (uint8_t)MinimumMaxHp(CurrentPlayer))
             CurrentPlayer->hp_max = MinimumMaxHp(CurrentPlayer);
         CurrentPlayer->hp = CurrentPlayer->hp_max;
         break;
-    case MOD_KEEP:
+    case MODIFY_KEEP:
         CommitModifyCharacter();
         break;
-    case MOD_EXIT:
+    case MODIFY_EXIT:
         UndoModifyCharacter();
         break;
     }
-    DrawModifyField(0, MODIFY_HP);
+    DrawModifyField(0, FIELD_HP);
 }
 
 /*
@@ -106,15 +99,15 @@ void ModifyCharacter(void)
     strcpy(SavedName, CurrentPlayer->name);
     NameCursor = 0;
     if (!IsModifyingNewCharacter())
-        DrawModifyField(0, MODIFY_NAME);
-    SelectModifyField(MODIFY_STR);
+        DrawModifyField(0, FIELD_NAME);
+    SelectModifyField(FIELD_STR);
     DrawModifyField(1, ModifyField);
     ModifyDone = 0;
     NameEditing = 1;
     ModifyDone = 0;
 
     while (!ModifyDone) {
-        if (ModifyField != MODIFY_NAME) {
+        if (ModifyField != FIELD_NAME) {
             SetModifyFieldClicked(0);
             MenuInitEntries(5);
             choice = ModifyMenuChoice(ModifyTitle, ModifyMenuText, 1, 0);
@@ -128,14 +121,14 @@ void ModifyCharacter(void)
             SetModifyFieldClicked(0);
         } else {
             switch (ModifyField) {
-            case MODIFY_STR:  ModifyStrength(choice); break;
-            case MODIFY_INT:  ModifyIntelligence(choice); break;
-            case MODIFY_WIS:  ModifyWisdom(choice); break;
-            case MODIFY_DEX:  ModifyDexterity(choice); break;
-            case MODIFY_CON:  ModifyConstitution(choice); break;
-            case MODIFY_CHA:  ModifyCharisma(choice); break;
-            case MODIFY_NAME: EditCharacterName(); break;
-            case MODIFY_HP:   ModifyHitPoints(choice); break;
+            case FIELD_STR:  ModifyStrength(choice); break;
+            case FIELD_INT:  ModifyIntelligence(choice); break;
+            case FIELD_WIS:  ModifyWisdom(choice); break;
+            case FIELD_DEX:  ModifyDexterity(choice); break;
+            case FIELD_CON:  ModifyConstitution(choice); break;
+            case FIELD_CHA:  ModifyCharisma(choice); break;
+            case FIELD_NAME: EditCharacterName(); break;
+            case FIELD_HP:   ModifyHitPoints(choice); break;
             }
         }
         ShowCombatStats();

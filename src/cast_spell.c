@@ -31,7 +31,6 @@ extern char *MsgThatItemPtr, *MsgUseItPtr, *MsgCastsPtr, *MsgSpellAbortedPtr;
 #define MsgCombatOnly      MsgCombatOnlyPtr    /* $7329E */
 #define MsgUseIt           MsgUseItPtr   /* $732A2 */
 #define MsgCasts           MsgCastsPtr   /* $732A6 */
-#define MsgAbortSpell      FireShieldQuitText     /* $732AA */
 #define MsgSpellAborted    MsgSpellAbortedPtr  /* $732AE */
 
 extern __far char NameCpic[];            /* $46F1A */
@@ -148,7 +147,7 @@ void CastSpell(int16_t spell, int16_t no_confirm, int16_t show_message, uint8_t 
             AreaSpell = 0;
         } else if (GameMode != GM_COMBAT) {
             again = 0;
-        } else if ((int8_t)no_confirm || AskYesNo(MsgAbortSpell)) {
+        } else if ((int8_t)no_confirm || AskYesNo(TextAbortSpell)) {
             ShowStatus(MsgSpellAborted);
             if (!SpellFromItem && id != 0)
                 MarkSpellCast(caster, id);

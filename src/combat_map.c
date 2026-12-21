@@ -989,7 +989,9 @@ void TempleCureBlindness(void)
 
 /*
  * TempleCureDisease   [$4a29c]
- * Removes the four disease effects, if the character has one.
+ * Removes the four disease effects, if the character has one.  The
+ * original reads DiseaseEffects[1..4] (sic): a character left helpless by
+ * a disease stays helpless, and one only helpless is "not diseased".
  */
 void TempleCureDisease(void)
 {
@@ -998,7 +1000,14 @@ void TempleCureDisease(void)
     int8_t diseased = 0;
     uint8_t i;
 
+#ifdef POD_FIX_BUGS
+    /* fix: the four effects of the table */
+    for (i = 0; i < DISEASE_EFFECT_COUNT; i++) {
+#else
+    /* sic: [1..4]: EF_HELPLESS ([0]) is not looked for, [4] is the snakes
+     * effect of the next table (CombatEndEffects) */
     for (i = 1; i <= 4; i++) {
+#endif
         if (FindEffect(CurrentPlayer, DiseaseEffects[i], &found)) {
             diseased = 1;
             break;
@@ -1006,7 +1015,11 @@ void TempleCureDisease(void)
     }
     if (diseased) {
         EffectAddSuppressed = 1;
-        for (i = 1; i <= 4; i++)
+#ifdef POD_FIX_BUGS
+        for (i = 0; i < DISEASE_EFFECT_COUNT; i++)
+#else
+        for (i = 1; i <= 4; i++)            /* sic: as above, EF_HELPLESS stays */
+#endif
             RemoveEffect(CurrentPlayer, DiseaseEffects[i], NULL);
         RecomputeStat(CurrentPlayer, AB_STR);
         EffectAddSuppressed = 0;

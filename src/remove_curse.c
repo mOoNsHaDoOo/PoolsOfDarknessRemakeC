@@ -35,7 +35,7 @@ void RemoveCurse(void)
         found = 1;
         it->readied = 0;
         if (it->spell_slot[3] & EFFECT_PASSIVE) {
-            EffectHandlersDisabled = 1;
+            ItemPowerCall = 1;
             /* the passive handler gets the item in place of an effect */
             CallEffectHandler(EF_ITEM_POWER, FirstSpellTarget, (struct Effect *)it, 1);
             for (ability = AB_STR; ability <= AB_CHA; ability++)

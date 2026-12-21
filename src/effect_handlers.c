@@ -169,7 +169,7 @@ void EffectMarkerNop(void)
  */
 void EffectToggleItemEffect(struct Player *pl, struct Item *item, int16_t removing)
 {
-    EffectHandlersDisabled = 0;
+    ItemPowerCall = 0;
     if ((uint8_t)removing)
         RemoveEffect(pl, item->spell_slot[2], NULL);
     else

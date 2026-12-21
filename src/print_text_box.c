@@ -18,7 +18,7 @@ extern __far char FmtSpaces[];           /* $2D122 "%( %)": count spaces */
 static void put_char(uint8_t colour, uint8_t background, char ch)
 {
     PrintCharAt(TextColumn, TextRow, colour, background, 1, ch);
-    if (CombatJustEnded)
+    if (PrintSlowly)
         WaitMillis(GameVars->game_speed * 3);
     TextColumn++;
 }

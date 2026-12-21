@@ -61,7 +61,7 @@
 	xdef	_MsgCombatOnlyPtrStr
 	xdef	_MsgUseItPtrStr
 	xdef	_MsgCastsPtrStr
-	xdef	_FireShieldQuitTextStr
+	xdef	_TextAbortSpellStr
 	xdef	_MsgSpellAbortedPtrStr
 	xdef	_TextHowManyStr
 	xdef	_TextWillYouTakeStr
@@ -271,7 +271,7 @@ _MsgUseItPtrStr:
 	dc.b	$00
 _MsgCastsPtrStr:
 	dc.b	'casts',0
-_FireShieldQuitTextStr:
+_TextAbortSpellStr:
 	dc.b	'Abort Spell',0
 _MsgSpellAbortedPtrStr:
 	dc.b	'Spell Aborted',0

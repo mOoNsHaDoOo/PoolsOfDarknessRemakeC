@@ -70,7 +70,7 @@ extern uint16_t RestHours;                 /* $757B8 hours */
 /* combat */
 extern uint8_t SideCounts[2];             /* $75CF2 combatants standing on each side ([1]:
                                              EnemySideCount) */
-extern uint8_t CombatJustEnded;           /* $75E24 PrintTextBox prints slowly, one character at a
+extern uint8_t PrintSlowly;               /* $75E24 PrintTextBox prints slowly, one character at a
                                              time: set by the ECL PRINT while it runs, after a
                                              combat and at the start; cleared when one starts */
 extern uint8_t UndeadMonsterCount;        /* $75E27 undead among the monsters loaded */
@@ -78,9 +78,10 @@ extern int8_t HitRollValue;               /* $76952 d20 rolled to hit (100: natu
                                              events adjust it (< 0: a miss) */
 extern struct Item *LastThrownItem;       /* $76954 last item thrown in this combat (in
                                              TreasureItems) */
-extern uint8_t HasAmmunition;             /* $76965 the AI combatant has a target it can attack
-                                             this turn; after a ranged attack, whether it found
-                                             ammunition (MonsterMove reads the last value) */
+extern uint8_t AiCanAttack;               /* $76965 the AI combatant has a target it can attack
+                                             this turn; after a ranged attack, whether it has
+                                             ammunition to go on (MonsterMove reads the last
+                                             value) */
 extern int16_t DamageAmount;              /* $76AD0 damage being dealt (the effect events may change
                                              it) */
 extern uint16_t DamageType;               /* $76AD2 kind of that damage (DMG_* bits) */
@@ -99,7 +100,7 @@ extern void (*ChooseSpellTargetsHook)(int16_t spell, int16_t ai, uint8_t *ok);
 
 /* the handler of each effect type (EF_*), called by CallEffectHandler
  * when the effect is added or removed and on the events it reacts to;
- * [127] is called instead while EffectHandlersDisabled is set */
+ * [127] is called instead while ItemPowerCall is set */
 typedef void (*EffectHandler)(struct Player *pl, struct Effect *ef, int16_t removing);
 extern EffectHandler EffectHandlers[];   /* $77700 */
 
@@ -179,8 +180,10 @@ extern int8_t PartyY;                     /* $75F21 */
 /* view and pictures */
 extern uint8_t AreaViewMode;              /* $77432 the overhead area map replaces the 3D view */
 extern uint8_t BigPicId;                  /* $76951 big picture loaded ($FF: none) */
-extern uint8_t YesNoKeys;                 /* $772B6 a close-up picture covers the view;
-                                           * also passed as the picture flag of the menus */
+extern uint8_t PicCoversView;             /* $772B6 an event picture or sprite covers the view
+                                           * (ShowEventPicture, LoadSprite; cleared when the
+                                           * view is redrawn); also passed as the picture
+                                           * flag of the menus */
 extern int8_t SkyGroundFrame;             /* $779F4 frame of the sky/ground picture (0: none) */
 extern int8_t PrevSkyGroundFrame;         /* $779F5 the frame shown before */
 
@@ -201,14 +204,14 @@ extern uint8_t InputAccepted;             /* $74DE8 the last text input was conf
 extern uint16_t PrinterReady;             /* $75700 the last character got out to the printer */
 extern int16_t EditorTextColour;          /* $7499E colour of the labels of the editor screens */
 extern uint8_t ModifyField;               /* $72368 field being edited in the modify screen
-                                             (MODIFY_*: 0..5 abilities, 6 name, 7 hit points) */
+                                             (FIELD_*: 0..5 abilities, 6 name, 7 hit points) */
 
 /* texts of the menus and questions (pointers to strings in DATA) */
 extern char *ChoiceMenuText;              /* $734E6 entries: select and exit */
 extern char *ShopListTitle;               /* $734CE title of the item lists */
 extern char *ContinueChoiceText;          /* $731BE text of the choice to go on */
-extern char *FireShieldQuitText;          /* $732AA question: abort the spell (no fire shield type
-                                             chosen, cast cancelled) */
+extern char *TextAbortSpell;              /* $732AA question: abort the spell? (casting cancelled,
+                                             no fire shield type chosen) */
 extern char *TextQuitGame;                /* $73322 question: leave the game or not */
 
 
@@ -229,9 +232,12 @@ extern int8_t DirDX[9];                          /* $71C2C step of each directio
                                                     */
 extern int8_t DirDY[8];                          /* $71C35 step of each direction (y); [5..7] are
                                                     also the first bytes of CombatTileInfo */
-extern uint8_t DiseaseEffects[];                 /* $71DA2 4 disease effects, but read as [1..4]:
-                                                    [0] is skipped and [4] is the first byte of
-                                                    the next table (the snakes effect), sic */
+#define DISEASE_EFFECT_COUNT 4                  /* DiseaseEffects */
+extern uint8_t DiseaseEffects[DISEASE_EFFECT_COUNT]; /* $71DA2 the effects a temple cure of disease
+                                                    removes (EF_HELPLESS, EF_DISEASED, the two
+                                                    drains), but read as [1..4]: [0] is skipped
+                                                    and [4] is the first byte of the next table
+                                                    (CombatEndEffects: the snakes effect), sic */
 extern uint8_t CloudPartDir[];                   /* $71DC7 [1..9]: direction of a cloud cell from
                                                     its centre */
 extern struct ClassThac0 ClassThac0Table[];      /* $71DE0 THAC0 by class and level */
@@ -434,7 +440,7 @@ extern char  LoadedPicFileName[];                /* $75B16 file of the picture l
                                                     ("": none) */
 extern uint8_t LoadedPicId;                      /* $75B40 id of the picture loaded by LoadPicFile
                                                     (NO_PICTURE: none) */
-extern uint8_t SavedPicIndex;                    /* $75B41 LoadedPicId kept by the camp ($FF: none);
+extern uint8_t SavedPicId;                       /* $75B41 LoadedPicId kept by the camp ($FF: none);
                                                     never read */
 extern uint8_t  GameSaved;                       /* $75B42 the game has been saved (no change since)
                                                     */
@@ -454,11 +460,10 @@ extern uint8_t TurnIsVisible;                    /* $75E25 the view follows the 
 #define CombatViewChanged  TurnIsVisible         /* $75E25 (spells) set: the view follows the
                                                     caster */
 extern uint8_t RedrawCombatPanel;                /* $75E26 non zero: ShowCombatantPanel redraws */
-extern uint8_t CombatMenuAnswered;               /* $75E29 the combat menu got a usable answer; also
-                                                    reused: the step was taken, the target choice
-                                                    was made */
-#define TargetsChosen  CombatMenuAnswered        /* $75E29 (breath) the target choice was not
-                                                    cancelled */
+extern uint8_t ActionDone;                       /* $75E29 the action asked for went through: the
+                                                    combat menu got a usable answer, the step
+                                                    forward was taken (DoMoveForward), the target
+                                                    choice of a gaze or breath was not cancelled */
 extern uint8_t PartyFacing;                      /* $75F22 0..7 (north, north-east, ...) */
 extern uint8_t WallAhead;                        /* $75F23 wall type in front of the party (read by
                                                     ECL) */
@@ -487,8 +492,8 @@ extern uint8_t EnemyStrength;                    /* $76962 hit points the monste
                                                     of its maximum (steps of 5) */
 extern uint8_t LastMoveDirection;                /* $76963 direction of the monster's last step
                                                     (DIR_NONE at the start of its turn) */
-extern uint8_t MonsterMoveCount;                 /* $76964 times the monster found its step blocked
-                                                    this turn (BlockedSteps) */
+extern uint8_t MonsterBlockedSteps;              /* $76964 times the monster found its step blocked
+                                                    in this turn */
 extern uint8_t NearCombatants[];                 /* $7696C combatants found by CombatantsNear
                                                     (indexes of Combatants) */
 #define NEAR_INDEX(n)  NearCombatants[(n) - 1]   /* the n-th one found (1..) */
@@ -597,7 +602,7 @@ extern uint8_t PartyListHidden;                  /* $77936 non zero: the party l
 extern int8_t CombatantViewX[];                  /* $77945 view column of each combatant (index 0
                                                     unused) */
 extern int8_t CombatantViewY[];                  /* $77981 row of each combatant in the view */
-extern uint8_t ShopShows3DView;                  /* $779BF GM_SHOP: RedrawScreen draws the explore
+extern uint8_t ShopRedrawsExploreFrame;          /* $779BF GM_SHOP: RedrawScreen draws the explore
                                                     frame too (0 for the first drawing) */
 extern uint8_t ExploreFrameDirty;                /* $779C0 only cleared, so the frame redraws it
                                                     guards never run */

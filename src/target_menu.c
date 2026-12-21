@@ -222,7 +222,7 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
                     sel->target = NULL;
                 Combatants.map->cursor_mark = 0;
                 RedrawCombatCell(x, y);
-                CombatMenuAnswered = 0;
+                ActionDone = 0;
                 break;
             case MANUAL_CENTER:
                 CenterView(x, y, 0, DIR_NONE);

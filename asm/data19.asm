@@ -9,7 +9,7 @@
 	xdef	_EffectPool
 	xdef	_EffectHandlers
 	xdef	_IncomingEffect
-	xdef	_EffectHandlersDisabled
+	xdef	_ItemPowerCall
 	xdef	_AttackHandler
 
 	section	__MERGED,bss
@@ -25,7 +25,7 @@ _EffectHandlers:
 	ds.b	2
 _IncomingEffect:
 	ds.b	1
-_EffectHandlersDisabled:
+_ItemPowerCall:
 	ds.b	1
 	ds.b	4
 	ds.b	4

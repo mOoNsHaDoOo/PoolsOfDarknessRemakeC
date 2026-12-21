@@ -64,7 +64,14 @@ void FullyRestoreParty(void)
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         RemoveEffect(pl, EF_MENTALLY_ENFEEBLED, NULL);
         RemoveEffect(pl, EF_BLIND, NULL);
+#ifdef POD_FIX_BUGS
+        /* fix: the four disease effects, [0..3] */
+        for (i = 0; i < DISEASE_EFFECT_COUNT; i++)
+#else
+        /* sic: [1..4]: EF_HELPLESS ([0]) stays, [4] is the snakes effect of
+         * the next table (CombatEndEffects) */
         for (i = 1; i <= 4; i++)
+#endif
             RemoveEffect(pl, DiseaseEffects[i], NULL);
         if (FindEffect(pl, EF_POISONED, &found)) {
             if (pl->hp == 0)
@@ -115,9 +122,9 @@ void TempleMenu(void)
     int8_t done;
 
     GameMode = GM_SHOP;
-    ShopShows3DView = 0;
+    ShopRedrawsExploreFrame = 0;
     RedrawScreen();
-    ShopShows3DView = 1;
+    ShopRedrawsExploreFrame = 1;
     ShowPartyList(CurrentPlayer);
     ClearMem(PooledMoney, sizeof(PooledMoney));
     PoolMoneyLeft = 0;

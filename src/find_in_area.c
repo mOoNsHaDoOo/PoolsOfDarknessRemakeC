@@ -597,7 +597,7 @@ int8_t AskYesNo(char *question)
 
     MenuInitEntries(1);
     do {
-        choice = ChooseMenu(question, YesNoMenu, 1, (int8_t)YesNoKeys);
+        choice = ChooseMenu(question, YesNoMenu, 1, (int8_t)PicCoversView);
         if (SpecialChoiceFlag) {
             if (choice == '\r')
                 choice = 0;

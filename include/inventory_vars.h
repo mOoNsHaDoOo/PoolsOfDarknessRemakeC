@@ -23,8 +23,9 @@ extern struct Item *ScrollBeingRead;    /* $77A3E item whose spells the spell li
 
 /* spells */
 extern uint8_t  SpellFromItem;          /* $779BE the spell comes from an item */
-extern uint8_t  EffectHandlersDisabled; /* $77703 CallEffectHandler calls the EF_ITEM_POWER handler
-                                           instead (an item stands for the effect) */
+extern uint8_t  ItemPowerCall;          /* $77703 the effect handler call is for an item power:
+                                           CallEffectHandler calls the EF_ITEM_POWER handler
+                                           instead (the item stands for the effect) */
 /* spells per level of the spell casting classes: [table][class level - 1] */
 extern uint8_t  ClassSpellTable[7];     /* $71324 table of SpellSlotTable of each class (CL_*; $FF
                                            none) */

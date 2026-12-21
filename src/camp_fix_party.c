@@ -149,7 +149,7 @@ void CampMenu(uint8_t *done)
     RestSteps = 0;
     SetMem(&RestTimeField, REST_TIME_SIZE, 0);
     strcpy(CampPicFileName, LoadedPicFileName);
-    SavedPicIndex = LoadedPicId;
+    SavedPicId = LoadedPicId;
     RedrawScreen();
     ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
     PrintAt(1, 0x12, COLOUR_NORMAL, 0, TextCampTitle);

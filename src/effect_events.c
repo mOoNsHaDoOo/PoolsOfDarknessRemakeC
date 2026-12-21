@@ -240,13 +240,13 @@ void EffectEventCheck(Player **who, int16_t type)
 
 /*
  * CallEffectHandler   [$22124]
- * Calls the handler of effect type (or the replacement handler while the
- * handlers are disabled) with the character, the effect (an Effect*) and
- * removing (1 when the effect is being removed).
+ * Calls the handler of effect type (the EF_ITEM_POWER handler instead
+ * while ItemPowerCall is set) with the character, the effect (an Effect*)
+ * and removing (1 when the effect is being removed).
  */
 void CallEffectHandler(int16_t type, Player *pl, struct Effect *effect, int16_t removing)
 {
-    if (EffectHandlersDisabled)
+    if (ItemPowerCall)
         EffectHandlers[EF_ITEM_POWER](pl, effect, (int8_t)removing);
     else
         EffectHandlers[(uint8_t)type](pl, effect, (int8_t)removing);

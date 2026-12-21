@@ -55,7 +55,7 @@ void FleeInPanic(struct Player *pl)
         CastSpell(pl->turn->spell, 1, 1, &done);
         done = ResetCombatTurn(pl);
     } else if (AiTryTurnUndead(pl)) {
-        CombatMenuAnswered = ResetCombatTurn(pl);   /* sic: not the turn's result */
+        ActionDone = ResetCombatTurn(pl);   /* sic: not the turn's result */
     } else if (AiTryCast(pl)) {
         done = 1;
     } else {

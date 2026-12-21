@@ -233,6 +233,17 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   un testo mai riempito. `TempleCureBlindness`, `src/combat_map.c`.
   Corretto con `POD_FIX_BUGS`. (Il testo è "is cured." della tabella del
   tempio, mai usato.)
+* **[visibile] La cura delle malattie al tempio non toglie l'impotenza.**
+  La tabella delle quattro malattie (impotenza, malattia, risucchio di
+  forza e di punti ferita) è letta dalla seconda alla quinta voce: la
+  prima, l'impotenza in cui la malattia lascia il personaggio quando la
+  forza o i punti ferita sono finiti, non viene mai cercata né tolta, e la
+  quinta è il primo byte della tabella seguente (l'effetto dei serpenti,
+  che fuori dal combattimento non c'è). Un personaggio reso impotente
+  dalla malattia resta impotente dopo la cura, e uno soltanto impotente
+  risulta "non malato". Lo stesso nel ripristino di tutto il gruppo.
+  `TempleCureDisease`, `src/combat_map.c`; `FullyRestoreParty`,
+  `src/sky_ground.c`. Corretto con `POD_FIX_BUGS` (voci 0..3).
 * **[visibile] Guarigione al tempio.** Come l'incantesimo: lascia 1d4
   punti mancanti e non cura nulla se ne mancano meno di 1d4.
   `TempleCureWounds`, `src/temple_cures.c`. Non corretto: guarire tutto
@@ -508,7 +519,7 @@ ricostruzione: i file oggetto sono identici a quelli dell'originale.
   `FreeVaultItems`); `InsertSpellEntry` (il chiamante azzera gli id, la
   voce dopo l'ultima riga vale 0); `FormatCore` (nessun formato del gioco
   divide per zero o usa `%:`/`%;`/`%]` senza `%[`); `WaitMenuChoice`
-  (lo `switch` copre tutti i casi); `MonsterTurn` (con `HasAmmunition`
+  (lo `switch` copre tutti i casi); `MonsterTurn` (con `AiCanAttack`
   impostato il bersaglio non è nullo); `AttackTarget` (la direzione
   serve solo se il difensore è visibile, ed è impostata in quel caso);
   `SharePooledMoney` (il gruppo ha sempre almeno un personaggio

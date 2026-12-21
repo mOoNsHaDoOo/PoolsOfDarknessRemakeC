@@ -266,12 +266,12 @@ static uint16_t read_entry_point(void)
  */
 void EclStartArea(void)
 {
-    YesNoKeys = 0;
+    PicCoversView = 0;
     AreaJustEntered = 1;
     SetMem(EncounterPicShown, sizeof(EncounterPicShown), 0);
     NextMonsterIconSlot = PARTY_ICON_SLOTS;
     EclPC = ECL_BASE;
-    CombatMenuAnswered = 0;
+    ActionDone = 0;
     EclReturnStack = NULL;
     SetMem(EclCompareFlags, 4, 0);
     GameVars->rest_encounter_period = 0;

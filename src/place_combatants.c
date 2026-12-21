@@ -397,7 +397,7 @@ void StartCombat(void)
     struct Player *pl;          /* its address goes to TriggerEvent */
 
     ViewRedrawFlag = 0;
-    CombatJustEnded = 0;
+    PrintSlowly = 0;
     SwitchDisplayMode(4);
     BigPicId = NO_PICTURE;
     GameMode = GM_EXPLORE;

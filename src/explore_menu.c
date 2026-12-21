@@ -312,7 +312,7 @@ int8_t ExploreMenu(void)
  */
 void DoMoveForward(void)
 {
-    CombatMenuAnswered = 0;
+    ActionDone = 0;
     switch ((int8_t)GameMode) {
     case GM_OVERLAND:
         if (GameVars->skip_next_step != SKIP_STEP) {
@@ -326,7 +326,7 @@ void DoMoveForward(void)
         } else {
             ScreenRedrawn = 1;
             if (CanMove(PartyX, PartyY, PartyFacing) == 1) {
-                CombatMenuAnswered = 1;
+                ActionDone = 1;
                 WalkForward();
             }
             ShowPositionLine();

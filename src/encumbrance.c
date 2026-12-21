@@ -28,7 +28,7 @@ void DrawModifyField(int16_t highlight, int16_t field)
     int8_t fld = (int8_t)field;
 
     switch ((uint8_t)field) {
-    case 0: case 1: case 2: case 3: case 4: case 5:
+    case FIELD_STR: case FIELD_INT: case FIELD_WIS: case FIELD_DEX: case FIELD_CON: case FIELD_CHA:
         PrintAbilityScore(fld, hl);
         break;
     case FIELD_NAME:

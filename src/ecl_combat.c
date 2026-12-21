@@ -112,7 +112,7 @@ void EclCombat(void)
     GameMode = GameVars->dungeon_area ? GM_EXPLORE : GM_OVERLAND;
     GameVars->search_flags &= FLAG_SEARCH;     /* only the search mode is kept */
     SetMem(EncounterPicShown, sizeof(EncounterPicShown), 0);
-    YesNoKeys = 0;
+    PicCoversView = 0;
     if (redraw) {
         RedrawScreen();
         if (!GameVars->dungeon_area && !PartyGone && GameVars->full_frame == 1)

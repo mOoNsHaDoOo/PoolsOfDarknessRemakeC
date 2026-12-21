@@ -177,10 +177,10 @@ void PetrifyingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
     if ((uint8_t)removing)
         return;
     /* targets as for the wand of paralyzation */
-    ChooseSpellTargetsHook(SP_WAND_OF_PARALYZATION, 1, &CombatMenuAnswered);
+    ChooseSpellTargetsHook(SP_WAND_OF_PARALYZATION, 1, &ActionDone);
     if (IsPartySide(pl) != FirstSpellTarget->combat_side)
-        CombatMenuAnswered = 0;
-    if (!CombatMenuAnswered)
+        ActionDone = 0;
+    if (!ActionDone)
         return;
 
     ActionTarget = FirstSpellTarget;

@@ -4516,8 +4516,8 @@
   "toggled by Return in CheckCombatHotkeys (\"Magic On\"/\"Magic Off\"); AiTryCast lets quick-combat characters cast only when set"
  ],
  "0x76965": [
-  "HasAmmunition",
-  "MonsterTurn sets it from GetAmmunition(p1,...); MonsterMove tests it to choose a ranged attack"
+  "AiCanAttack",
+  "MonsterTurn sets it when the target can be attacked this turn, then from GetAmmunition(p1,...) after a ranged attack; MonsterMove reads it for TurnIsVisible"
  ],
  "0x77436": [
   "PicFilePicture",
@@ -4856,8 +4856,8 @@
   "EclLoadCharacter sets 1; EclExit/EclProgram restore CurrentPlayer from 0x74e14 and clear it"
  ],
  "0x77703": [
-  "EffectHandlersDisabled",
-  "CallEffectHandler calls EffectHandlers[n] only when it is 0"
+  "ItemPowerCall",
+  "CallEffectHandler calls EffectHandlers[n] only when it is 0, else EffectHandlers[EF_ITEM_POWER]; set by ApplyItemSpecial/SpellRemoveCurse before calling it for an item"
  ],
  "0x749b6": [
   "ClassListChoice",
@@ -5284,8 +5284,8 @@
   "name of the loaded pic file; LoadPicFile compares and strcpy's into it"
  ],
  "0x75b41": [
-  "SavedPicIndex",
-  "CampMenu saves the loaded pic index (0x75b40) here; EnterArea/InitGame reset to 0xff"
+  "SavedPicId",
+  "CampMenu saves the loaded picture id (LoadedPicId, 0x75b40) here; EnterArea/InitGame reset to 0xff"
  ],
  "0x75b92": [
   "CloudPool",

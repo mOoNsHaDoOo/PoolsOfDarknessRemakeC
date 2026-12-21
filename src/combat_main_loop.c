@@ -144,7 +144,7 @@ void CombatMainLoop(void)
     if (StudyState.year_passed)
         CheckOldAge();
     EndCombatCleanup();
-    CombatJustEnded = 1;
+    PrintSlowly = 1;
 }
 
 /*

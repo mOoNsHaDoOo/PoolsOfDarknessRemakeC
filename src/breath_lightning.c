@@ -28,8 +28,8 @@ void BreathLightning(struct Player *monster, struct Effect *breath)
     DamageType = DMG_BREATH_LIGHTNING;
     x = CombatantX(monster);
     y = CombatantY(monster);
-    (*ChooseSpellTargetsHook)(SP_LIGHTNING_BOLT, 1, &TargetsChosen);
-    if (!TargetsChosen)
+    (*ChooseSpellTargetsHook)(SP_LIGHTNING_BOLT, 1, &ActionDone);
+    if (!ActionDone)
         return;
     PlayerMessage(monster, MsgBreathesLightning, PANEL_MESSAGE_ROW, 1);
     dir = DirectionToward(monster, FirstSpellTarget);

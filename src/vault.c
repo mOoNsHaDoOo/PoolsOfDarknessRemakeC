@@ -224,9 +224,9 @@ void VaultMenu(void)
     uint8_t highlight;
 
     GameMode = GM_VAULT;
-    ShopShows3DView = 1;
+    ShopRedrawsExploreFrame = 1;
     RedrawScreen();
-    ShopShows3DView = 1;
+    ShopRedrawsExploreFrame = 1;
     ShowPartyList(CurrentPlayer);
     FreeVaultItems();
     LoadVaultFile();

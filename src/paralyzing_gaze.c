@@ -42,10 +42,10 @@ void ParalyzingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
     if ((uint8_t)removing)
         return;
     /* one target, as charm person */
-    ChooseSpellTargetsHook(SP_CHARM_PERSON, 1, &CombatMenuAnswered);
+    ChooseSpellTargetsHook(SP_CHARM_PERSON, 1, &ActionDone);
     if (IsPartySide(pl) != FirstSpellTarget->combat_side)
-        CombatMenuAnswered = 0;
-    if (!CombatMenuAnswered)
+        ActionDone = 0;
+    if (!ActionDone)
         return;
 
     DamageType = DMG_GAZE;

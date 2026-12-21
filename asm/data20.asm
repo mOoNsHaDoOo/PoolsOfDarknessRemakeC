@@ -37,7 +37,7 @@
 	xdef	_CombatantViewX
 	xdef	_CombatantViewY
 	xdef	_SpellFromItem
-	xdef	_ShopShows3DView
+	xdef	_ShopRedrawsExploreFrame
 	xdef	_ExploreFrameDirty
 	xdef	_PartyListKeys
 	xdef	_ChoiceStartPlayer
@@ -189,7 +189,7 @@ _CombatantViewY:
 	ds.b	61
 _SpellFromItem:
 	ds.b	1
-_ShopShows3DView:
+_ShopRedrawsExploreFrame:
 	ds.b	1
 _ExploreFrameDirty:
 	ds.b	1

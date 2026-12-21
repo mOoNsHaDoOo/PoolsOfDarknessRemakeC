@@ -14,25 +14,8 @@
 #include "pod_game.h"
 #include "pod_keys.h"
 
-/* the fields of the screen (ModifyField, DrawModifyField) */
-#define FIELD_STR     0
-#define FIELD_INT     1
-#define FIELD_WIS     2
-#define FIELD_DEX     3
-#define FIELD_CON     4
-#define FIELD_CHA     5
-
 #define NAME_MAX      15
 
-/* the answers of the modify menu (and the keypad keys doing the same) */
-#define MODIFY_NEXT   0           /* next field */
-#define MODIFY_PREV   1           /* previous field */
-#define MODIFY_UP     2           /* raise the value */
-#define MODIFY_DOWN   3           /* lower the value */
-#define MODIFY_EXIT   4           /* keep the changes */
-#define MODIFY_UNDO   5           /* restore the saved values */
-#define KEYPAD_RIGHT  KEYPAD(2)   /* KEY_RIGHT: raise the value; in the name, cursor right */
-#define KEYPAD_LEFT   KEYPAD(6)   /* KEY_LEFT: lower the value; in the name, cursor left */
 #define KEYPAD_DELETE KEYPAD(10)  /* KEY_DEL */
 #define KEY_TYPED     (-1)        /* a character to insert in the name */
 
@@ -46,18 +29,18 @@ extern __far char MsgNameInParty2[];     /* $3B037 same text */
 #define LIMITS(pl)     (&RaceAbilityLimits[(int8_t)(pl)->race])
 #define CUR(ab)        (CurrentPlayer->ability[ab].current)
 
-enum { ACT_NONE, ACT_NEXT, ACT_PREV, ACT_UP, ACT_DOWN, ACT_EXIT, ACT_UNDO };
+enum { ACT_NONE, ACT_NEXT, ACT_PREV, ACT_UP, ACT_DOWN, ACT_KEEP, ACT_UNDO };
 
 /* what an answer of the modify menu does */
 static int16_t modify_action(uint8_t key)
 {
     switch (key) {
-    case MODIFY_NEXT: case KEY_NEXT1: case KEY_NEXT2: return ACT_NEXT;
-    case MODIFY_PREV: case KEY_PREV1: case KEY_PREV2: return ACT_PREV;
-    case MODIFY_UP:   case KEYPAD_RIGHT:              return ACT_UP;
-    case MODIFY_DOWN: case KEYPAD_LEFT:               return ACT_DOWN;
-    case MODIFY_EXIT:                                       return ACT_EXIT;
-    case MODIFY_UNDO:                                       return ACT_UNDO;
+    case MODIFY_NEXT:     case KEY_NEXT1: case KEY_NEXT2: return ACT_NEXT;
+    case MODIFY_PREVIOUS: case KEY_PREV1: case KEY_PREV2: return ACT_PREV;
+    case MODIFY_ADD:      case KEYPAD_RIGHT:              return ACT_UP;
+    case MODIFY_SUB:      case KEYPAD_LEFT:               return ACT_DOWN;
+    case MODIFY_KEEP:                                     return ACT_KEEP;
+    case MODIFY_EXIT:                                     return ACT_UNDO;
     }
     return ACT_NONE;
 }
@@ -219,7 +202,7 @@ void ModifyStrength(int16_t key)
         if (CLASS_MIN(CurrentPlayer, AB_STR) > CUR(AB_STR))
             CUR(AB_STR) = CLASS_MIN(CurrentPlayer, AB_STR);
         break;
-    case ACT_EXIT: CommitModifyCharacter(); break;
+    case ACT_KEEP: CommitModifyCharacter(); break;
     case ACT_UNDO: UndoModifyCharacter(); break;
     }
     DrawModifyField(0, FIELD_STR);
@@ -247,7 +230,7 @@ void ModifyIntelligence(int16_t key)
         if (CLASS_MIN(CurrentPlayer, AB_INT) > CUR(AB_INT))
             CUR(AB_INT) = CLASS_MIN(CurrentPlayer, AB_INT);
         break;
-    case ACT_EXIT: CommitModifyCharacter(); break;
+    case ACT_KEEP: CommitModifyCharacter(); break;
     case ACT_UNDO: UndoModifyCharacter(); break;
     }
     DrawModifyField(0, FIELD_INT);
@@ -278,7 +261,7 @@ void ModifyWisdom(int16_t key)
         if (CurrentPlayer->spells_per_level[SLOTS(SPELLS_CLERIC, 1)] != 0)
             CurrentPlayer->spells_per_level[SLOTS(SPELLS_CLERIC, 1)] = 1;
         break;
-    case ACT_EXIT: CommitModifyCharacter(); break;
+    case ACT_KEEP: CommitModifyCharacter(); break;
     case ACT_UNDO: UndoModifyCharacter(); break;
     }
     DrawModifyField(0, FIELD_WIS);
@@ -306,7 +289,7 @@ void ModifyDexterity(int16_t key)
         if (CLASS_MIN(CurrentPlayer, AB_DEX) > CUR(AB_DEX))
             CUR(AB_DEX) = CLASS_MIN(CurrentPlayer, AB_DEX);
         break;
-    case ACT_EXIT: CommitModifyCharacter(); break;
+    case ACT_KEEP: CommitModifyCharacter(); break;
     case ACT_UNDO: UndoModifyCharacter(); break;
     }
     DrawModifyField(0, FIELD_DEX);
@@ -342,7 +325,7 @@ void ModifyConstitution(int16_t key)
         CurrentPlayer->hp = CurrentPlayer->hp_max;
         DrawModifyField(0, FIELD_HP);
         break;
-    case ACT_EXIT: CommitModifyCharacter(); break;
+    case ACT_KEEP: CommitModifyCharacter(); break;
     case ACT_UNDO: UndoModifyCharacter(); break;
     }
     DrawModifyField(0, FIELD_CON);
@@ -374,7 +357,7 @@ void ModifyCharisma(int16_t key)
         if (CLASS_MIN(CurrentPlayer, AB_CHA) > CUR(AB_CHA))
             CUR(AB_CHA) = CLASS_MIN(CurrentPlayer, AB_CHA);
         break;
-    case ACT_EXIT: CommitModifyCharacter(); break;
+    case ACT_KEEP: CommitModifyCharacter(); break;
     case ACT_UNDO: UndoModifyCharacter(); break;
     }
     DrawModifyField(0, FIELD_CHA);

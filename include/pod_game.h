@@ -396,7 +396,7 @@ enum { CC_CLERIC, CC_KNIGHT, CC_FIGHTER, CC_PALADIN, CC_RANGER, CC_MAGE, CC_THIE
                                      * throw roll is set to 20) */
 #define EF_ITEM_POWER        0x7f   /* EffectToggleItemEffect: the power of a readied
                                      * item; called in place of every handler while
-                                     * EffectHandlersDisabled is set */
+                                     * ItemPowerCall is set */
 #define EF_LAID_ON_HANDS     0x8c   /* the power was used today */
 
 /* effect types of the monsters' special attacks */

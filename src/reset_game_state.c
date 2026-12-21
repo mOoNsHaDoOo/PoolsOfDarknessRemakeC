@@ -32,7 +32,7 @@ void ResetGameState(void)
     PartyFacing = DIR_EAST;
     PartyListKeys = 1;
     ClearMem(&CurrentWallSet, 4);   /* and CurrentWallSlot */
-    CombatJustEnded = 1;
+    PrintSlowly = 1;
     GameJustLoaded = 0;
     RestEncounterCounter = 0;
     PartyList = NULL;
@@ -48,14 +48,14 @@ void ResetGameState(void)
     SavedGameFlags = 0;
     TextBoxCleared = 0;
     PrintReturnPending = 0;
-    YesNoKeys = 0;
+    PicCoversView = 0;
     PartyGone = 0;
     EncounterSpriteLoaded = 0;
     ReadingRecord = 0;
     LoadedPicFileName[0] = '\0';
     CampPicFileName[0] = '\0';
     LoadedPicId = NO_PICTURE;
-    SavedPicIndex = 0xff;
+    SavedPicId = 0xff;
     GameSaved = 0;
     Unused77A26 = 0xe8;
     Unused77A27 = 0xdb;
@@ -66,7 +66,7 @@ void ResetGameState(void)
     MenuSelection = 1;
     GameMode = GM_EXPLORE;
     PrevGameMode = GM_PARTY_MENU;
-    EffectHandlersDisabled = 0;
+    ItemPowerCall = 0;
     Unused77A01 = 0;
     UnusedCombatFlag1 = 0;
     UnusedCombatFlag2 = 0;

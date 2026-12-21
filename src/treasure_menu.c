@@ -221,7 +221,7 @@ void EndCombat(void)
         PrintTextBox(2, 5, 0x25, 0x16, COLOUR_NORMAL, 0, 1, MsgMonstersRejoice);
         ShowMessageAndWait(COLOUR_NORMAL, 0, TextPressToContinue);
     }
-    CombatJustEnded = 1;
+    PrintSlowly = 1;
     GameVars->monster_hit_bonus = 0;
     GameVars->party_hit_bonus = 0;
     GameVars->party_movement_bonus = 0;

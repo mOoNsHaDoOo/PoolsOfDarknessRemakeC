@@ -18,7 +18,6 @@ extern __far char FmtMoveLeft2[];       /* $16F67 */
 extern uint8_t StepTurns[][6];           /* $70D42 [deviation][try] turn of the try-th step */
 
 #define AllyBoldness     MoraleValue
-#define BlockedSteps     MonsterMoveCount
 
 #define STEP_TRIES       6      /* tries 1..5 */
 
@@ -226,11 +225,11 @@ void MonsterMove(struct Player *pl)
 #endif
         if (try == STEP_TRIES || (dir + 4) % 8 == LastMoveDirection) {
             /* blocked, or going back: another pattern */
-            BlockedSteps++;
+            MonsterBlockedSteps++;
             pl->turn->step_deviation = pl->turn->step_deviation % 6 + 1;
-            if (BlockedSteps > 1) {
+            if (MonsterBlockedSteps > 1) {
                 pl->turn->target = NULL;
-                if (BlockedSteps > 2) {
+                if (MonsterBlockedSteps > 2) {
                     pl->turn->movement_left = 0;
                     done = 1;
                 } else if (!AiPickTarget(pl, 0xff, 1, 0, 0)) {
@@ -246,7 +245,7 @@ void MonsterMove(struct Player *pl)
     if (done)
         return;
 
-    TurnIsVisible = (HasAmmunition || CombatantVisible(pl, 0) || pl->combat_side == SIDE_PARTY);
+    TurnIsVisible = (AiCanAttack || CombatantVisible(pl, 0) || pl->combat_side == SIDE_PARTY);
     CenterOnCombatant(pl, dir, 0, 0);
     CombatAttacks(pl, pl->turn->facing);
     if (!pl->active) {

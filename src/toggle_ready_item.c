@@ -42,7 +42,7 @@ void ApplyItemSpecial(struct Item *item, int16_t readying)
     count = 0;
     switch (item->spell_slot[3] & EFFECT_MASK) {
     case POWER_EFFECT:
-        EffectHandlersDisabled = 1;
+        ItemPowerCall = 1;
         /* the item takes the place of the effect record */
         CallEffectHandler(item->spell_slot[2], pl, (struct Effect *)item, (int8_t)readying == 0);
         break;

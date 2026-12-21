@@ -66,7 +66,7 @@ void EclExit(void)
         EclPlayerChanged = 0;
     }
     SetMem(EncounterPicShown, 2, 0);
-    YesNoKeys = 0;
+    PicCoversView = 0;
     EclStop = 1;
     EclPC++;
     while (EclReturnStack != NULL) {

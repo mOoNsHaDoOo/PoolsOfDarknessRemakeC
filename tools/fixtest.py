@@ -49,6 +49,7 @@ SPELLS_MAGE = 2
 DMG_FIRE, DMG_COLD = 0x01, 0x02
 EF_BLIND, EF_ACCURSED, EF_POISONED, EF_MENTALLY_ENFEEBLED = 33, 36, 55, 68
 EF_DISEASED = 34
+EF_HARRASSED_BY_SNAKES, EF_HELPLESS, EF_STRENGTH_DRAIN, EF_HP_DRAIN = 3, 31, 0x2b, 0x2c
 
 
 # --------------------------------------------------------------------------
@@ -1191,6 +1192,36 @@ def paladin_cure_disease(o, x):
     check(r[0] == ([], 1, 1), 'orig: %s (expected "not diseased", asked, nothing cured, a use spent)' % (r[0],))
     check(r[1] == ([True], 0, 1), 'fixed: %s (expected the target cured, not asked)' % (r[1],))
     return 'orig %s, fixed %s' % tuple(r)
+
+
+@test('TempleCureDisease and FullyRestoreParty: DiseaseEffects[0..3], not [1..4]')
+def disease_effects(o, x):
+    def temple(e, effect):
+        p = new_player(e)
+        new_effect(e, p, effect)
+        e.set('CurrentPlayer', p, 4)
+        e.call('TempleCureDisease', run=('FindEffect',))
+        return [c.w(4) for c in e.called('RemoveEffect')]
+
+    def restore(e):
+        p = new_player(e)
+        link_players(e, [p])
+        e.call('FullyRestoreParty')
+        types = [c.w(4) for c in e.called('RemoveEffect')]
+        return types[2:6]       # after the enfeeblement and the blindness
+    table = [o.rd(o.addr('DiseaseEffects') + i, 1) for i in range(5)]
+    check(table == [EF_HELPLESS, EF_DISEASED, EF_STRENGTH_DRAIN, EF_HP_DRAIN,
+                    EF_HARRASSED_BY_SNAKES], 'DiseaseEffects[0..4] = %s' % table)
+    h = both(o, x, lambda e: temple(e, EF_HELPLESS))
+    d = both(o, x, lambda e: temple(e, EF_DISEASED))
+    r = both(o, x, restore)
+    check(h == [[], table[:4]], 'helpless only: removed orig %s, fixed %s '
+          '(expected "not diseased", the four effects)' % tuple(h))
+    check(d == [table[1:5], table[:4]], 'diseased: removed orig %s, fixed %s '
+          '(expected [1..4], [0..3])' % tuple(d))
+    check(r == [table[1:5], table[:4]], 'FullyRestoreParty: removed orig %s, fixed %s '
+          '(expected [1..4], [0..3])' % tuple(r))
+    return 'diseased: orig removes %s, fixed %s' % tuple(d)
 
 
 @test('SpellHeal: the "disease cured" message only with a disease')

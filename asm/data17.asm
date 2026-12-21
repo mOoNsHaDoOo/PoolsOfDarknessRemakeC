@@ -11,7 +11,7 @@
 	xdef	_LoadedPicFileName
 	xdef	_CampPicFileName
 	xdef	_LoadedPicId
-	xdef	_SavedPicIndex
+	xdef	_SavedPicId
 	xdef	_GameSaved
 	xdef	_PartyGone
 	xdef	_MemberHasTimers
@@ -29,12 +29,12 @@
 	xdef	_CombatRound
 	xdef	_CombatEndRound
 	xdef	_DemoMode
-	xdef	_CombatJustEnded
+	xdef	_PrintSlowly
 	xdef	_TurnIsVisible
 	xdef	_RedrawCombatPanel
 	xdef	_UndeadMonsterCount
 	xdef	_MagicOn
-	xdef	_CombatMenuAnswered
+	xdef	_ActionDone
 	xdef	_Combatants
 	xdef	_CombatMapOffsetX
 	xdef	_CombatMapOffsetY
@@ -80,8 +80,8 @@
 	xdef	_MoraleValue
 	xdef	_EnemyStrength
 	xdef	_LastMoveDirection
-	xdef	_MonsterMoveCount
-	xdef	_HasAmmunition
+	xdef	_MonsterBlockedSteps
+	xdef	_AiCanAttack
 	xdef	_MonsterTurnScratch
 	xdef	_ItemTypes
 	xdef	_NearCombatants
@@ -128,7 +128,7 @@ _CampPicFileName:
 	ds.b	21
 _LoadedPicId:
 	ds.b	1
-_SavedPicIndex:
+_SavedPicId:
 	ds.b	1
 _GameSaved:
 	ds.b	1
@@ -167,7 +167,7 @@ _CombatEndRound:
 	ds.b	1
 _DemoMode:
 	ds.b	1
-_CombatJustEnded:
+_PrintSlowly:
 	ds.b	1
 _TurnIsVisible:
 	ds.b	1
@@ -177,7 +177,7 @@ _UndeadMonsterCount:
 	ds.b	1
 _MagicOn:
 	ds.b	1
-_CombatMenuAnswered:
+_ActionDone:
 	ds.b	1
 _Combatants:
 	ds.b	244
@@ -277,9 +277,9 @@ _EnemyStrength:
 	ds.b	1
 _LastMoveDirection:
 	ds.b	1
-_MonsterMoveCount:
+_MonsterBlockedSteps:
 	ds.b	1
-_HasAmmunition:
+_AiCanAttack:
 	ds.b	1
 _MonsterTurnScratch:
 	ds.b	2

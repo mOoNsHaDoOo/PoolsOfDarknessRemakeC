@@ -75,12 +75,12 @@ void ShowEventPicture(int16_t picture)
     GetTicks();
     if (pic == NO_PICTURE) {
         if ((PrevGameMode != GM_EXPLORE || GameMode == GM_EXPLORE) &&
-            (YesNoKeys || EncounterSpriteLoaded)) {
+            (PicCoversView || EncounterSpriteLoaded)) {
             ViewRedrawFlag = 0;
             EventPictureShown = 1;
             ScreenRedrawn = 1;
             RedrawView();
-            YesNoKeys = 0;
+            PicCoversView = 0;
             EncounterSpriteLoaded = 0;
         }
         EncounterPicShown[0] = 0;
@@ -89,7 +89,7 @@ void ShowEventPicture(int16_t picture)
     }
     EventPictureShown = 1;
     EventPicShown = 1;
-    YesNoKeys = 1;
+    PicCoversView = 1;
     if (pic >= FIRST_BIG_PIC) {
         LoadBigPic(pic);
         ShowBigPic();
@@ -159,7 +159,7 @@ void EclPrint(void)
 
     EclReadOperands(1);
     TextAreaClear = 0;
-    CombatJustEnded = 1;
+    PrintSlowly = 1;
     if (EclOperandType[1] < OPERAND_STRING)
         strcpy(EclStringBuffer, WordToText(EclEvalOperand(1)));
     if (EclOpcode == OP_PRINT_CLEAR) {
@@ -171,7 +171,7 @@ void EclPrint(void)
         PrintTextBox(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM, colour, 0, 1,
                      EclStringBuffer);
     }
-    CombatJustEnded = 0;
+    PrintSlowly = 0;
 }
 
 /*
@@ -416,7 +416,7 @@ void EclHorizontalMenu(int16_t show_prompt)
     for (i = 1; i <= count - 1; i++)
         strcpy(choices, FormatText(FmtChoiceNext, choices, EclStrings[i]));
     strcpy(choices, FormatText(FmtChoiceLast, choices, EclStrings[count]));
-    choice = EclHorizontalChoice(EmptyChoiceTitle, choices, 0, (int8_t)YesNoKeys);
+    choice = EclHorizontalChoice(EmptyChoiceTitle, choices, 0, (int8_t)PicCoversView);
     EclWriteVar(target, choice, var_type);
     ClearStatusLine();
 }

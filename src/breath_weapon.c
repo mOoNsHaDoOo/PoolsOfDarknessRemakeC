@@ -77,14 +77,14 @@ void BreathWeapon(struct Player *monster, struct Effect *breath)
 
     x = CombatantX(monster);
     y = CombatantY(monster);
-    (*ChooseSpellTargetsHook)(SP_HOLD_PERSON, 1, &TargetsChosen);
-    if (TargetsChosen) {
+    (*ChooseSpellTargetsHook)(SP_HOLD_PERSON, 1, &ActionDone);
+    if (ActionDone) {
         FindConeTargets(x, y, TargetX, TargetY, cone_spread, cone_length);
         for (i = 1; i <= SpellTargetCount; i++) {
             if ((uint8_t)IsPartySide(monster) != SpellTargets[i]->combat_side)
-                TargetsChosen = 0;
+                ActionDone = 0;
         }
-        if (SpellTargetCount != 0 && TargetsChosen) {
+        if (SpellTargetCount != 0 && ActionDone) {
             text = FormatText(MsgBreathes, breath_name);
             PlayerMessage(monster, text, PANEL_MESSAGE_ROW, 1);
             dir = DirectionToward(monster, FirstSpellTarget);

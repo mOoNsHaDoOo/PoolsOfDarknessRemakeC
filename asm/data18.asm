@@ -64,7 +64,7 @@
 	xdef	_EclOperandHi
 	xdef	_EclStrings
 	xdef	_EclStringBuffer
-	xdef	_YesNoKeys
+	xdef	_PicCoversView
 	xdef	_AreaJustEntered
 	xdef	_EncounterPicShown
 	xdef	_EventPicShown
@@ -238,7 +238,7 @@ _EclStrings:
 _EclStringBuffer:
 	ds.b	40
 	ds.b	760
-_YesNoKeys:
+_PicCoversView:
 	ds.b	1
 _AreaJustEntered:
 	ds.b	1

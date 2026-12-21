@@ -44,7 +44,7 @@ int8_t MonsterTurn(struct Player *mon)
     struct Item *ammo;
 
     LastMoveDirection = DIR_NONE;
-    MonsterMoveCount = 0;
+    MonsterBlockedSteps = 0;
     MonsterTurnScratch = 0;
     tries = 0;
     going = 1;
@@ -76,7 +76,7 @@ int8_t MonsterTurn(struct Player *mon)
         /* can it hit its target from here?  (A target on the party's side
          * is dropped, so for the monsters this never succeeds and they
          * always go on to pick someone near.) */
-        HasAmmunition = 0;
+        AiCanAttack = 0;
         reach = 1;
         if (mon->readied[RD_WEAPON] != NULL)
             reach = ItemTypes[mon->readied[RD_WEAPON]->type].range;
@@ -104,10 +104,10 @@ int8_t MonsterTurn(struct Player *mon)
             if (LineOfSight(my_x, my_y, &target_x, &target_y,
                             &distance) &&
                 (distance >> 1) <= reach)
-                HasAmmunition = 1;
+                AiCanAttack = 1;
         }
 
-        if (!HasAmmunition) {
+        if (!AiCanAttack) {
             near_count = CombatantsNear(mon, reach, 0);
             if (near_count == 0) {
                 /* nobody in reach: choose a target and walk toward it */
@@ -127,25 +127,25 @@ int8_t MonsterTurn(struct Player *mon)
                     AiReadyBestWeapon(mon, mon->turn->target);
                     done = 1;
                 } else if (CombatantDistance(mon, target) == 1 || CanAttack(mon, target, 0)) {
-                    HasAmmunition = 1;
+                    AiCanAttack = 1;
                 }
             }
         }
 
-        if (HasAmmunition) {
+        if (AiCanAttack) {
             facing = DirectionToward(mon, target);
             my_y = CombatantY(mon);
             my_x = CombatantX(mon);
             CenterView(my_x, my_y, 2, facing);
         }
-        if (HasAmmunition) {
+        if (AiCanAttack) {
             if (CombatSweep(mon, target)) {
                 done = ResetCombatTurn(mon);
             } else {
                 RecordAttack(mon, target);
                 ammo = NULL;
                 if (HasRangedWeapon(mon)) {
-                    HasAmmunition = GetAmmunition(mon, &ammo);
+                    AiCanAttack = GetAmmunition(mon, &ammo);
                     if (IsThrowingWeaponReadied(mon) && CombatantDistance(mon, target) == 1)
                         ammo = NULL;    /* next to the target: strikes with it */
                 }

@@ -64,7 +64,7 @@ void BuildCombatMenu(struct Player *pl, uint8_t *choice)
     for (i = CMB_VIEW; i <= CMB_END; i++)
         MenuAddEntry(i, &count);
 
-    CombatMenuAnswered = 0;
+    ActionDone = 0;
     do {
         /* the cursor on the member, relative to the view */
         rel_y = (int8_t)CombatantY(pl) - Combatants.map->view_y;
@@ -80,13 +80,13 @@ void BuildCombatMenu(struct Player *pl, uint8_t *choice)
                 key == KEY_CTRL('X') || key == KEY_CTRL('R') ||
                 key == KEYPAD(8) || key == KEYPAD(4) || key == KEYPAD(6) || key == KEYPAD(2) ||
                 key == KEYPAD(3) || key == KEYPAD(1) || key == KEYPAD(7) || key == KEYPAD(5))
-                CombatMenuAnswered = 1;
+                ActionDone = 1;
             else
                 *choice = NO_CHOICE;
         }
         if (*choice <= 0xc)
-            CombatMenuAnswered = 1;
-    } while (!CombatMenuAnswered);
+            ActionDone = 1;
+    } while (!ActionDone);
     RedrawFrameResetMenu();
 }
 

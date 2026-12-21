@@ -49,7 +49,7 @@ void SpellFireShield(void)
             done = 1;
             break;
         default:
-            done = AskYesNo(FireShieldQuitText);
+            done = AskYesNo(TextAbortSpell);
             break;
         }
     } while (!done);

@@ -97,7 +97,7 @@ void RedrawScreen(void)
         DrawPlainFrame();
         break;
     case GM_SHOP:
-        if (ShopShows3DView)
+        if (ShopRedrawsExploreFrame)
             DrawExploreFrame();
         DrawPicFrame(3, 3, 1, 0);
         ShowPartyList(CurrentPlayer);
