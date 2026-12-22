@@ -505,14 +505,69 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
 
 ## Script (ECL)
 
-* **[interno] Tipi delle variabili.** L'istruzione $37 (cerca un PNG nel
+* **[visibile] Danno degli script: il tiro salvezza è a rovescio.** Il
+  comando DAMAGE con il tiro salvezza, quando colpisce tutto il gruppo o un
+  membro a caso, dà metà danno a chi fallisce il tiro e il danno intero a
+  chi lo supera (solo con il bit "metà danno", altrimenti niente): con quel
+  bit chi si salva prende il doppio di chi fallisce, senza di esso chi
+  fallisce prende solo metà danno. Per il personaggio corrente invece chi
+  fallisce prende il danno intero e chi si salva la metà (con il bit), come
+  vuole la regola; Champions of Krynn e Death Knights of Krynn danno il
+  danno intero a chi fallisce. Molte trappole e molti eventi degli script
+  usano questi casi. `EclDamage`, `src/ecl_combat.c`. Corretto con
+  `POD_FIX_BUGS` come per il personaggio corrente.
+* **[raro] Icona del gruppo dopo l'accampamento.** Dopo l'accampamento
+  l'icona del gruppo sulla mappa esterna viene disegnata quando l'area non
+  è un dungeon *oppure* ha la cornice piena (`full_frame`), invece che
+  quando valgono entrambe le condizioni come dopo un combattimento e nei
+  giochi di Krynn: accampandosi in un'area esterna senza la mappa (per
+  esempio nell'area di partenza) o in un dungeon con `full_frame` rimasto
+  a 1, l'icona compare sopra l'immagine. `EclCampMenu`,
+  `src/play_finale.c`. Corretto con `POD_FIX_BUGS`.
+* **[raro] Nome del personaggio scritto da uno script.** Una stringa
+  salvata nella variabile $401 (il nome del personaggio corrente) viene
+  copiata per intero: con più di 15 caratteri (INPUT STRING ne accetta 40)
+  scrive sui campi che seguono il nome. I giochi di Krynn copiano al
+  massimo 15 caratteri. Nessuno script del gioco scrive questa variabile.
+  `EclWriteStringVar`, `src/ecl_variables.c`. Corretto con `POD_FIX_BUGS`.
+* **[raro] ADD NPC con il gruppo al completo.** Se il gruppo è già al
+  completo il PNG non viene aggiunto, ma il byte di controllo previsto per
+  lui va al personaggio corrente, che diventa un PNG guidato dal computer.
+  Gli script non controllano il numero dei membri prima di ADD NPC.
+  Champions of Krynn e Death Knights of Krynn hanno lo stesso errore.
+  `EclAddNpc`, `src/play_finale.c`.
+* **[visibile] ROB: la probabilità ridotta resta.** Il furto di oggetti
+  riduce la probabilità di perdere un oggetto pesante (-50 oltre peso 24,
+  -90 oltre 255), ma la riduzione resta anche per tutti gli oggetti che
+  seguono. Lo stesso in Death Knights of Krynn. `RobItems`,
+  `src/ecl_misc.c`.
+* **[raro] Divisioni per zero.** DIVIDE con divisore 0 (`EclArithmetic`,
+  `src/ecl_monsters.c`) e ADD EXPERIENCE per un membro in piedi senza
+  livelli in nessuna classe (`EclAddExperience`,
+  `src/ecl_add_experience.c`) fermano la macchina con l'eccezione del
+  68000. Gli script del gioco dividono solo per 2. Champions of Krynn e
+  Death Knights of Krynn hanno la stessa divisione.
+* **[interno] Indicatori di confronto.** COMPARE AND, GET YES/NO
+  (`EclCompareAnd`, `src/ecl_menus.c`; `EclGetYesNo`,
+  `src/adventure_loop.c`) e l'avvio di un'area (`EclStartArea`,
+  `src/starting_items.c`) azzerano solo 4 dei 6 indicatori del confronto:
+  IF <= e IF >= vedono ancora l'ultimo COMPARE (i giochi di Krynn li
+  azzerano tutti). In COMPARE AND due stringhe non sono mai uguali (Death
+  Knights of Krynn le confronta). Nessuno script del gioco usa questi casi.
+* **[interno] Tipi delle variabili.** FIND NPC ($37, cerca un PNG nel
   gruppo) scrive la variabile con il tipo del primo operando; GETTABLE legge la tabella con il tipo del
-  terzo, SAVETABLE la scrive con quello del primo. `EclLoadPieces`,
+  terzo, SAVETABLE la scrive con quello del primo (come in Death Knights
+  of Krynn). `EclFindNpc`,
   `src/adventure_loop.c`; `EclGetTable`, `EclSaveTable`,
   `src/ecl_menus.c`.
 * **[interno] Variabili dell'area.** All'avvio di un'area la stessa
   condizione "partita appena caricata" è controllata due volte.
   `EclStartArea`, `src/starting_items.c`.
+* **[interno] Muro in una direzione dispari.** Il tipo di muro per una
+  direzione dispari è quello rimasto in un registro del chiamante (lo
+  stesso in Death Knights of Krynn); succede solo sulla mappa esterna,
+  con il gruppo rivolto in diagonale, dove il muro di fronte non conta.
+  `WallType`, `src/draw_3d_view.c`.
 
 ## File e salvataggi
 

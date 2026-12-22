@@ -125,7 +125,10 @@ int8_t CanMove(int16_t x, int16_t y, int16_t dir)
  * WallType   [$4b1de]
  * Wall type (0: none) on side 'dir' of square x, y.  For an odd
  * direction the original returns whatever its caller left in D4 (its
- * uninitialised result register): the result starts from D4 here too.
+ * uninitialised result register): the result starts from D4 here too
+ * (the same in Death Knights of Krynn).  In the areas the party always
+ * faces an even direction; only on the overland map (StepPosition,
+ * UpdateAfterMove) an odd one gets here.
  */
 int8_t WallType(int16_t x, int16_t y, int16_t dir)
 {

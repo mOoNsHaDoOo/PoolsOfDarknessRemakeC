@@ -185,7 +185,7 @@ void RobMoney(int16_t percent, Player *pl)
  * RobItems   [$21616]
  * Every item is taken with the given chance in %; heavy items are safer:
  * -50 above weight 24, -90 above 255.  (The reduced chance stays for the
- * following items.)
+ * following items, sic, as in Death Knights of Krynn.)
  */
 void RobItems(int16_t chance, Player *pl)
 {

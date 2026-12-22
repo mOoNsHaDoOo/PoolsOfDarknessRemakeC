@@ -38,7 +38,7 @@ EclSkipCommand, EclReadStringOperand, DecodeEclChar):
 
 variables.txt: for every GameVars variable ($001-$400) the reads and
 writes of the scripts (byte, word and string operands; a word access
-counts for the next byte too, LOAD PIECES writes a word into its target),
+counts for the next byte too, FIND NPC writes a word into its target),
 the blocks that use it and a few examples.
 """
 import os, sys, json, struct, collections
@@ -57,18 +57,18 @@ OPS = {
     0x12: ('PRINTCLEAR', 1, None), 0x13: ('RETURN', 0, None), 0x14: ('COMPARE AND', 4, None),
     0x15: ('VERTICAL MENU', 3, 3), 0x16: ('IF =', 0, None), 0x17: ('IF <>', 0, None),
     0x18: ('IF <', 0, None), 0x19: ('IF >', 0, None), 0x1A: ('IF <=', 0, None),
-    0x1B: ('IF >=', 0, None), 0x1C: ('CLEAR MONSTERS', 0, None), 0x1D: ('PARTY STRENGTH', 0, None),
+    0x1B: ('IF >=', 0, None), 0x1C: ('CLEAR MONSTERS', 0, None), 0x1D: ('CONTINUE', 0, None),
     0x1E: ('CHECK PARTY', 6, None), 0x1F: ('JOURNAL ENTRY', 1, None), 0x20: ('NEW ECL', 1, None),
-    0x21: ('LOAD FILES', 2, None), 0x22: ('PARTY SURPRISE', 0, None), 0x23: ('SURPRISE', 0, None),
+    0x21: ('LOAD FILES', 2, None), 0x22: ('GET YES/NO', 0, None), 0x23: ('ENCOUNTER EXIT', 0, None),
     0x24: ('COMBAT', 0, None), 0x25: ('ON GOTO', 2, 2), 0x26: ('ON GOSUB', 2, 2),
     0x27: ('TREASURE', 4, 4), 0x28: ('ROB', 3, None), 0x29: ('ENCOUNTER MENU', 0, None),
-    0x2A: ('GETTABLE', 3, None), 0x2B: ('HORIZONTAL MENU', 2, 2), 0x2C: ('PARLAY', 1, None),
+    0x2A: ('GETTABLE', 3, None), 0x2B: ('HORIZONTAL MENU', 2, 2), 0x2C: ('SOUND', 1, None),
     0x2D: ('CALL', 1, None), 0x2E: ('DAMAGE', 5, None), 0x2F: ('AND', 3, None),
     0x30: ('OR', 3, None), 0x31: ('HORIZONTAL MENU 2', 2, 2), 0x32: ('FIND ITEM', 1, None),
     0x33: ('PRINT RETURN', 0, None), 0x34: ('CLOCK', 2, None), 0x35: ('SAVE TABLE', 3, None),
-    0x36: ('ADD NPC', 2, None), 0x37: ('LOAD PIECES', 2, None), 0x38: ('PROGRAM', 1, None),
+    0x36: ('ADD NPC', 2, None), 0x37: ('FIND NPC', 2, None), 0x38: ('PROGRAM', 1, None),
     0x39: ('WHO', 1, None), 0x3A: ('DELAY', 0, None), 0x3B: ('SPELL', 3, None),
-    0x3C: ('PROTECTION', 1, None), 0x3D: ('CLEAR BOX', 0, None), 0x3E: ('DUMP', 0, None),
+    0x3C: ('SHOP', 1, None), 0x3D: ('CLEAR BOX', 0, None), 0x3E: ('DUMP', 0, None),
     0x3F: ('FIND SPECIAL', 1, None), 0x40: ('DESTROY ITEMS', 1, None), 0x41: ('ADD EXPERIENCE', 2, None),
 }
 # operands that the instruction writes (0-based) -- the others are read
@@ -76,11 +76,11 @@ WRITES = {'COMPARE': (), 'ADD': (2,), 'SUBTRACT': (2,), 'DIVIDE': (2,), 'MULTIPL
           'RANDOM': (1,), 'SAVE': (1,), 'INPUT NUMBER': (1,), 'INPUT STRING': (1,),
           'GETTABLE': (2,), 'AND': (2,), 'OR': (2,), 'VERTICAL MENU': (0,), 'HORIZONTAL MENU': (0,),
           'HORIZONTAL MENU 2': (0,), 'WHO': (0,), 'SPELL': (1, 2),
-          # EclLoadPieces: EclWriteVar with the type of the first operand,
+          # EclFindNpc: EclWriteVar with the type of the first operand,
           # a string: a word (the target and the byte after it)
-          'LOAD PIECES': (1,)}
+          'FIND NPC': (1,)}
 # operands that EclWriteVar writes as a word whatever their type
-WORD_WRITES = {'LOAD PIECES': (1,)}
+WORD_WRITES = {'FIND NPC': (1,)}
 # CALL n (EclCall, CALL_* of include/play_finale.h)
 CALLS = {1: 'after move', 2: 'step', 3: 'animate'}
 
@@ -296,7 +296,7 @@ def main():
                             (nxt[0] if nxt else last_str)[:50]))
         open(os.path.join(outdir, 'area%02d.txt' % i), 'w').write('\n'.join(lines) + '\n')
     rep = ['; reads and writes of the GameVars variables by the scripts: word = as part of a',
-           '; word (type 3, LOAD PIECES), str = as a string (type $81); areas = blocks']
+           '; word (type 3, FIND NPC), str = as a string (type $81); areas = blocks']
     for v in sorted(usage):
         u = usage[v]
         rep.append('V%03X %-26s r=%-3d w=%-3d word=%-3d str=%-3d areas=%d\n    %s' % (

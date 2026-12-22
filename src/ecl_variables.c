@@ -335,7 +335,12 @@ int16_t EclReadVar(int16_t var, int16_t size)
 /*
  * EclWriteStringVar   [$20e64]
  * Stores a string into GameVars variables (from var on, NUL ended) or,
- * at $401, as the name of the current character.
+ * at $401, as the name of the current character: copied whole (sic), so
+ * a text longer than 15 characters (INPUT STRING takes 40) runs over the
+ * fields after the name; Champions and Death Knights of Krynn copy at
+ * most 15 characters.  No script of the game writes $401.  A string into
+ * the ECL memory is ignored (the Krynn games store it there too; no
+ * script of the game does it).
  */
 void EclWriteStringVar(int16_t var, char *text)
 {
@@ -351,8 +356,17 @@ void EclWriteStringVar(int16_t var, char *text)
         ECL_VARS->var[(uint16_t)(addr + length)] = '\0';
         break;
     case REGION_CHAR:
-        if (addr == CV_NAME)
+        if (addr == CV_NAME) {
+#ifdef POD_FIX_BUGS
+            /* fix: at most the 15 characters of the name */
+            if (length > (uint8_t)(sizeof(CurrentPlayer->name) - 1))
+                length = (uint8_t)(sizeof(CurrentPlayer->name) - 1);
+            CopyBytes(text, CurrentPlayer->name, length);
+            CurrentPlayer->name[length] = '\0';
+#else
             strcpy(CurrentPlayer->name, text);
+#endif
+        }
         break;
     }
 }

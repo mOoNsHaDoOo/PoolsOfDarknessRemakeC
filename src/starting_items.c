@@ -264,6 +264,8 @@ static uint16_t read_entry_point(void)
  * Resets the interpreter for a newly loaded program and reads its five
  * entry points (the operands of the GOTOs it starts with).  The area
  * variables $97..$C8 are cleared unless a saved game is being resumed.
+ * Only the first four comparison flags are cleared (the Krynn games clear
+ * all six).
  */
 void EclStartArea(void)
 {

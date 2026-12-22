@@ -6,10 +6,10 @@
 
 	xdef	_PictureSuffix
 	xdef	_NameTitle
-	xref	_EclSurprise
-	xref	_EclParlay
+	xref	_EclEncounterExit
+	xref	_EclSound
 	xref	_EclEncounterMenu
-	xref	_EclProtection
+	xref	_EclShop
 	xref	_DoNothing
 	xref	_WaitKeyTimeout
 	xref	_ShowFullPicture
@@ -17,13 +17,13 @@
 
 	section	text,code
 
-; _EclSurprise [$3060a-$3062a] is implemented in C (src/)
+; _EclEncounterExit [$3060a-$3062a] is implemented in C (src/)
 
-; _EclParlay [$3062a-$30680] is implemented in C (src/)
+; _EclSound [$3062a-$30680] is implemented in C (src/)
 
 ; _EclEncounterMenu [$30680-$30686] is implemented in C (src/)
 
-; _EclProtection [$30686-$307ca] is implemented in C (src/)
+; _EclShop [$30686-$307ca] is implemented in C (src/)
 
 ; _DoNothing [$307ca-$307cc] is implemented in C (src/)
 

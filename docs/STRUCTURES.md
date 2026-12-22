@@ -236,7 +236,7 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 
 ## `GameVars` ($402 byte)
 
-Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based). ECL variable N is GameVars + N; the variables $10 (party detects magic), $11/$23 (facing), $2D (square flags), $32 (wall ahead), $34/$35 (x, y) are computed by EclReadVar instead. Use by the scripts (tools/ecldis.py on ECL.GLB; "area N" below is block N of ECL.GLB, while current_area and NEW ECL use the game area number of block 0's table): $001-$03B engine variables, $097-$0C8 variables of the current area (cleared by EclStartArea; $0BF-$0C3 temporaries), $0C9-$2EE story state (flags set in one area and tested in a few others), $2EF-$34F string variables, $385 and $3E9 tables where area pairs keep their variables. LOAD PIECES writes a word, clearing the variable after its target. The test areas 1-3 can write any variable $001-$2EF by number.
+Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based). ECL variable N is GameVars + N; the variables $10 (party detects magic), $11/$23 (facing), $2D (square flags), $32 (wall ahead), $34/$35 (x, y) are computed by EclReadVar instead. Use by the scripts (tools/ecldis.py on ECL.GLB; "area N" below is block N of ECL.GLB, while current_area and NEW ECL use the game area number of block 0's table): $001-$03B engine variables, $097-$0C8 variables of the current area (cleared by EclStartArea; $0BF-$0C3 temporaries), $0C9-$2EE story state (flags set in one area and tested in a few others), $2EF-$34F string variables, $385 and $3E9 tables where area pairs keep their variables. FIND NPC writes a word, clearing the variable after its target. The test areas 1-3 can write any variable $001-$2EF by number.
 
 | Offset | Tipo | Campo | Significato |
 |---|---|---|---|
@@ -473,8 +473,8 @@ Game state block saved with the game ($400 bytes from GameVars + 1: GameVars poi
 | `$17F` | `UBYTE` | `tyr_temple_events_c` | areas 30/34 bit flags (Tyr's blessing, ritual at the altar) |
 | `$180` | `UBYTE` | `tyr_temple_events_d` | area 30 bit flags (Priam's fate, vampire's arrows page); area 34 uses bit 8 |
 | `$181` | `UBYTE` | `tyr_temple_cleansed` | set to 1 in area 30 when the braziers and bells are restored; tested in areas 6, 8, 12, 30, 34 |
-| `$182` | `UBYTE` | `priam_char_index` | areas 30/34: party slot of Priam from LOAD PIECES 'PRIAM' ($80 added when he is not standing, 255 if absent); LOAD PIECES writes a word, clearing returning_from_crypt |
-| `$183` | `UBYTE` | `returning_from_crypt` | area 34 sets 1 on its up-stairs so area 30 places the party there; area 30 clears it, and so does every LOAD PIECES into priam_char_index (word write) |
+| `$182` | `UBYTE` | `priam_char_index` | areas 30/34: party slot of Priam from FIND NPC 'PRIAM' ($80 added when he is not standing, 255 if absent); FIND NPC writes a word, clearing returning_from_crypt |
+| `$183` | `UBYTE` | `returning_from_crypt` | area 34 sets 1 on its up-stairs so area 30 places the party there; area 30 clears it, and so does every FIND NPC into priam_char_index (word write) |
 | `$184` | `UBYTE` | `tyr_library_searched` | area 30: set to 1 after the ruined library is searched |
 | `$185` | `UBYTE` | `tyr_judgment_felt` | area 34: set to 1 after the presence judges the party |
 | `$186` | `UBYTE` | `tyr_bells_rung` | area 30: counts how many times the bells were rung |
@@ -494,8 +494,8 @@ Game state block saved with the game ($400 bytes from GameVars + 1: GameVars poi
 | `$194` | `UBYTE` | `ladder_pulled_y` | area 20: row where the ladder was drawn up; 0 once put back |
 | `$195` | `UBYTE` | `drow_caves_events_b` | area 20 bit flags (drow king pillar, Zhentilar meeting, umber hulks) |
 | `$196` | `UBYTE` | `drow_caves_events_c` | area 20 bit flags (door burst, meeting Traned, captives) |
-| `$197` | `UBYTE` | `traned_char_index` | areas 20/26/28: party slot of Traned from LOAD PIECES 'TRANED' ($80 added when he is not standing, 255 if absent; the low 3 bits select him); LOAD PIECES writes a word, clearing coach_wrecked |
-| `$198` | `UBYTE` | `coach_wrecked` | set to 1 in areas 20/26 when the coach crashes or bolts; every LOAD PIECES into traned_char_index (areas 20/26/28) clears it (word write) |
+| `$197` | `UBYTE` | `traned_char_index` | areas 20/26/28: party slot of Traned from FIND NPC 'TRANED' ($80 added when he is not standing, 255 if absent; the low 3 bits select him); FIND NPC writes a word, clearing coach_wrecked |
+| `$198` | `UBYTE` | `coach_wrecked` | set to 1 in areas 20/26 when the coach crashes or bolts; every FIND NPC into traned_char_index (areas 20/26/28) clears it (word write) |
 | `$199` | `UBYTE[2]` | `unused_199` | not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) |
 | `$19B` | `UBYTE` | `arcam_caves_events` | area 21 bit flags (Arcam flees, prisoner escape, envoy, bag); area 23 uses bit 128 |
 | `$19C` | `UBYTE` | `arcam_tunnel_exit_known` | set to 255 by area 21 on going up; area 6 then shows the tunnel underground |

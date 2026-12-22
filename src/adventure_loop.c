@@ -3,8 +3,11 @@
  * The heart of the adventure: the ECL interpreter loop (RunEcl) and its
  * dispatcher, entering an area (the start, step and after-step scripts of
  * its program), and the main loop of the game in the areas: the explore
- * menu, one step, the scripts.  Also the ECL commands PARTY STRENGTH,
- * PARTY SURPRISE, LOAD PIECES (find an NPC by name) and JOURNAL ENTRY.
+ * menu, one step, the scripts.  Also the ECL commands CONTINUE ($1D),
+ * GET YES/NO ($22), FIND NPC ($37) and JOURNAL ENTRY.  The interpreter is
+ * the one of Champions and Death Knights of Krynn (opcodes $00-$41 with
+ * the same numbers; $1D, $22, $23, $2C, $3C as in Death Knights of
+ * Krynn, $37 its own).
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
@@ -65,13 +68,13 @@ void EclDispatch(void)
     case 0x1a:
     case 0x1b: EclIf(); break;
     case 0x1c: EclClearMonsters(); break;
-    case 0x1d: EclPartyStrength(); break;
+    case 0x1d: EclContinue(); break;
     case 0x1e: EclCheckParty(); break;
     case 0x1f: EclJournalEntry(); break;
     case 0x20: EclNewEcl(); break;
     case 0x21: EclLoadFiles(); break;
-    case 0x22: EclPartySurprise(); break;
-    case 0x23: EclSurprise(); break;
+    case 0x22: EclGetYesNo(); break;
+    case 0x23: EclEncounterExit(); break;
     case 0x24: EclCombat(); break;
     case 0x25:                          /* ON GOTO */
     case 0x26: EclOnGoto(); break;      /* ON GOSUB */
@@ -80,7 +83,7 @@ void EclDispatch(void)
     case 0x29: EclEncounterMenu(); break;
     case 0x2a: EclGetTable(); break;
     case 0x2b: EclHorizontalMenu(0); break;
-    case 0x2c: EclParlay(); break;
+    case 0x2c: EclSound(); break;
     case 0x2d: EclCall(); break;
     case 0x2e: EclDamage(); break;
     case 0x2f:                          /* AND */
@@ -91,12 +94,12 @@ void EclDispatch(void)
     case 0x34: EclClock(); break;
     case 0x35: EclSaveTable(); break;
     case 0x36: EclAddNpc(); break;
-    case 0x37: EclLoadPieces(); break;
+    case 0x37: EclFindNpc(); break;
     case 0x38: EclProgram(); break;
     case 0x39: EclWho(); break;
     case 0x3a: EclDelay(); break;
     case 0x3b: EclSpell(); break;
-    case 0x3c: EclProtection(); break;
+    case 0x3c: EclShop(); break;
     case 0x3d: EclClearBox(); break;
     case 0x3e: EclDump(); break;
     case 0x3f: EclFindSpecial(); break;
@@ -308,11 +311,11 @@ void AdventureLoop(void)
 }
 
 /*
- * EclPartyStrength   [$30436]
- * PARTY STRENGTH: in this game only a choice to go on, on the status
- * line.
+ * EclContinue   [$30436]
+ * CONTINUE ($1D): only a choice to go on, on the status line (DOCONTINUE
+ * of Death Knights of Krynn; PARTY STRENGTH in Champions of Krynn).
  */
-void EclPartyStrength(void)
+void EclContinue(void)
 {
     char choices[41];
 
@@ -323,10 +326,13 @@ void EclPartyStrength(void)
 }
 
 /*
- * EclPartySurprise   [$30470]
- * PARTY SURPRISE: asks yes or no; "equal" for yes.
+ * EclGetYesNo   [$30470]
+ * GET YES/NO ($22): asks yes or no; "equal" for yes (DOGETY/N of Death
+ * Knights of Krynn).  Only the first four comparison flags are cleared
+ * (sic; Death Knights of Krynn clears all six): IF <= and IF >= after
+ * it see the last COMPARE.  No script of the game tests them there.
  */
-void EclPartySurprise(void)
+void EclGetYesNo(void)
 {
     EclPC++;
     ClearMem(EclCompareFlags, 4);
@@ -338,13 +344,14 @@ void EclPartySurprise(void)
 }
 
 /*
- * EclLoadPieces   [$304a8]
- * (opcode $37) name, var: looks for the NPC with that name in the party;
+ * EclFindNpc   [$304a8]
+ * FIND NPC ($37) name, var: looks for the NPC with that name in the party
+ * (the $37 of the Krynn games, LOAD PIECES, loads wall sets);
  * var gets his position ($80 added when he is not standing), $FF when he
  * is not there.  The variable is written with the type of the first
  * operand (sic).
  */
-void EclLoadPieces(void)
+void EclFindNpc(void)
 {
     char name[41];
     int16_t target;

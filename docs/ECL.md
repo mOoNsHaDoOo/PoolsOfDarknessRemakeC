@@ -59,7 +59,7 @@ tabella per saltare il comando dopo un `IF` falso). I menu, `ON GOTO`/`ON
 GOSUB` e `TREASURE` leggono un secondo gruppo di operandi, lungo quanto un
 operando precedente. L'operando di `CALL` è il numero di una routine nativa
 (`EclCall`: 1 aggiornamento dopo un passo, 2 un passo, 3 fotogramma
-dell'animazione), non una variabile. `LOAD PIECES` scrive il risultato con
+dell'animazione), non una variabile. `FIND NPC` scrive il risultato con
 il tipo del primo operando, una stringa: quindi una word, che azzera anche
 il byte dopo la variabile.
 
@@ -73,7 +73,15 @@ Gli opcode seguono la numerazione comune ai Gold Box: `EXIT`, `GOTO`,
 `GOSUB`, `COMPARE`, aritmetica, `RANDOM`, `SAVE`, `LOAD CHARACTER/MONSTER`,
 `PICTURE`, `INPUT`, `PRINT`, `IF =`..`IF >=`, `COMBAT`, `TREASURE`, i menu,
 `DAMAGE`, `AND`/`OR`, `CLOCK`, `ADD NPC`, `PROGRAM`, `WHO`, `SPELL`,
-`ADD EXPERIENCE`, ...
+`ADD EXPERIENCE`, ... L'interprete è quello di Champions of Krynn e Death
+Knights of Krynn, con gli stessi numeri. I nomi di `$1D` (`CONTINUE`),
+`$22` (`GET YES/NO`), `$23` (`ENCOUNTER EXIT`), `$2C` (`SOUND`) e `$3C`
+(`SHOP`) sono quelli di Death Knights of Krynn, dove questi opcode fanno le
+stesse cose (in Champions of Krynn erano PARTY STRENGTH, un test delle
+classi del gruppo, SURPRISE, PARLAY e un comando vuoto); `$29` non fa
+niente, come in Death Knights of Krynn; `$37` (`FIND NPC`) è proprio di
+Pools of Darkness (nei giochi di Krynn è LOAD PIECES, che carica i set di
+muri).
 
 ## Variabili
 

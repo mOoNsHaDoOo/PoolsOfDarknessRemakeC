@@ -52,7 +52,9 @@ void UpdateAfterMove(void)
  * AddAreaMonsterGroup   [$21a2a]
  * Loads the monster of the area style and appends it to the combatants,
  * then copies of it (with copies of its items and effects) up to ten,
- * while there is room for monsters.
+ * while there is room for monsters.  The Krynn games have no such group.
+ * Unlike EclLoadMonster the hit points are not scaled by the difficulty
+ * and an undead is not counted in UndeadMonsterCount.
  */
 void AddAreaMonsterGroup(void)
 {

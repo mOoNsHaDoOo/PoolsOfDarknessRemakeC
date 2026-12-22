@@ -257,8 +257,9 @@ struct Player {
     UBYTE thief_skill[8];             /* +$8B: thief skills: ECL character variables $53C-$543
                                          (EclReadCharVar), as CoK +$E0 */
     UBYTE control;                    /* +$93: < $80 player character; bit 7: moved by the computer
-                                         (NPC, monster), the low 7 bits its morale / 2 (CheckMorale);
-                                         $B3 a charmed player character, $B2 a charmed NPC */
+                                         (NPC, monster), the low 7 bits its morale / 2
+                                         (CheckMorale); $B3 a charmed player character, $B2 a
+                                         charmed NPC */
     UBYTE unused_094;                 /* +$94: the CoK NPC treasure share at this place (npc_share
                                          of the imported record); only copied from an imported
                                          character, never read */
@@ -346,9 +347,9 @@ struct Player {
    block N of ECL.GLB, while current_area and NEW ECL use the game area number of block 0's table):
    $001-$03B engine variables, $097-$0C8 variables of the current area (cleared by EclStartArea;
    $0BF-$0C3 temporaries), $0C9-$2EE story state (flags set in one area and tested in a few others),
-   $2EF-$34F string variables, $385 and $3E9 tables where area pairs keep their variables. LOAD
-   PIECES writes a word, clearing the variable after its target. The test areas 1-3 can write any
-   variable $001-$2EF by number. ($402 bytes) */
+   $2EF-$34F string variables, $385 and $3E9 tables where area pairs keep their variables. FIND NPC
+   writes a word, clearing the variable after its target. The test areas 1-3 can write any variable
+   $001-$2EF by number. ($402 bytes) */
 struct GameVars {
     UBYTE ecl_var0;                   /* +$00: base of the ECL variables: variable N is
                                          (&ecl_var0)[N] (EclReadVar/EclWriteVar); the byte before
@@ -1024,12 +1025,12 @@ struct GameVars {
                                          page); area 34 uses bit 8 */
     UBYTE tyr_temple_cleansed;        /* +$181: set to 1 in area 30 when the braziers and bells are
                                          restored; tested in areas 6, 8, 12, 30, 34 */
-    UBYTE priam_char_index;           /* +$182: areas 30/34: party slot of Priam from LOAD PIECES
+    UBYTE priam_char_index;           /* +$182: areas 30/34: party slot of Priam from FIND NPC
                                          'PRIAM' ($80 added when he is not standing, 255 if absent);
-                                         LOAD PIECES writes a word, clearing returning_from_crypt */
+                                         FIND NPC writes a word, clearing returning_from_crypt */
     UBYTE returning_from_crypt;       /* +$183: area 34 sets 1 on its up-stairs so area 30 places
-                                         the party there; area 30 clears it, and so does every LOAD
-                                         PIECES into priam_char_index (word write) */
+                                         the party there; area 30 clears it, and so does every FIND
+                                         NPC into priam_char_index (word write) */
     UBYTE tyr_library_searched;       /* +$184: area 30: set to 1 after the ruined library is
                                          searched */
     UBYTE tyr_judgment_felt;          /* +$185: area 34: set to 1 after the presence judges the
@@ -1073,12 +1074,12 @@ struct GameVars {
                                          meeting, umber hulks) */
     UBYTE drow_caves_events_c;        /* +$196: area 20 bit flags (door burst, meeting Traned,
                                          captives) */
-    UBYTE traned_char_index;          /* +$197: areas 20/26/28: party slot of Traned from LOAD
-                                         PIECES 'TRANED' ($80 added when he is not standing, 255 if
-                                         absent; the low 3 bits select him); LOAD PIECES writes a
-                                         word, clearing coach_wrecked */
+    UBYTE traned_char_index;          /* +$197: areas 20/26/28: party slot of Traned from FIND NPC
+                                         'TRANED' ($80 added when he is not standing, 255 if absent;
+                                         the low 3 bits select him); FIND NPC writes a word,
+                                         clearing coach_wrecked */
     UBYTE coach_wrecked;              /* +$198: set to 1 in areas 20/26 when the coach crashes or
-                                         bolts; every LOAD PIECES into traned_char_index (areas
+                                         bolts; every FIND NPC into traned_char_index (areas
                                          20/26/28) clears it (word write) */
     UBYTE unused_199[2];              /* +$199: not referenced by the engine nor by the scripts
                                          (static analysis: tools/ecldis.py and the decompiled code)

@@ -129,7 +129,9 @@ void EclDestroyItems(void)
     CurrentPlayer = saved_player;
 }
 
-/* experience shared out among the classes of a character */
+/* experience shared out among the classes of a character; a character
+ * without levels would divide by 0 (sic, the 68000 exception; the same in
+ * Death Knights of Krynn) */
 static void add_experience(struct Player *pl, int32_t amount)
 {
     int8_t cls;

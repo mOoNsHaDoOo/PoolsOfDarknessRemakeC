@@ -124,6 +124,9 @@ void EclCompare(void)
  * (a / b, remainder in GameVars->div_remainder), MULTIPLY a, b, var: all
  * unsigned 16 bit.  For any other opcode (never dispatched here) the
  * original writes the value left in D2 by its caller, reproduced here.
+ * A division by 0 stops the machine with the 68000 exception (sic; the
+ * same in Champions and Death Knights of Krynn): the scripts of the game
+ * divide only by 2.
  */
 void EclArithmetic(void)
 {
@@ -245,7 +248,9 @@ void EclSetupMonster(void)
  * copies of it (each with its own copy of the items and effects) to the
  * list of combatants after the party, all with the same combat icons.
  * On difficulty 1-5 the hit points of a hostile monster are scaled by
- * (difficulty + 1) / 4.
+ * (difficulty + 1) / 4.  The Krynn games load monsters up to $3F; here
+ * the command is ignored from $30 on (the copies still go up to $3F),
+ * leaving room for the group EclCombat adds (AddAreaMonsterGroup).
  */
 void EclLoadMonster(void)
 {

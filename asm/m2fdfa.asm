@@ -12,9 +12,9 @@
 	xref	_RunEcl
 	xref	_EnterArea
 	xref	_AdventureLoop
-	xref	_EclPartyStrength
-	xref	_EclPartySurprise
-	xref	_EclLoadPieces
+	xref	_EclContinue
+	xref	_EclGetYesNo
+	xref	_EclFindNpc
 	xref	_EclJournalEntry
 
 	section	text,code
@@ -29,13 +29,13 @@ _EmptyPicName:
 
 ; _AdventureLoop [$301e4-$30436] is implemented in C (src/)
 
-; _EclPartyStrength [$30436-$3046e] is implemented in C (src/)
+; _EclContinue [$30436-$3046e] is implemented in C (src/)
 _EmptyChoiceTitle3:
 	dc.b	$00,$00
 
-; _EclPartySurprise [$30470-$304a8] is implemented in C (src/)
+; _EclGetYesNo [$30470-$304a8] is implemented in C (src/)
 
-; _EclLoadPieces [$304a8-$30548] is implemented in C (src/)
+; _EclFindNpc [$304a8-$30548] is implemented in C (src/)
 
 ; _EclJournalEntry [$30548-$305e2] is implemented in C (src/)
 _FmtJournalEntry:

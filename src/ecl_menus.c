@@ -41,7 +41,9 @@ extern __far char EmptyChoiceTitle[];   /* $2ED06 "" */
 #define FIRST_BIG_PIC   0xf0            /* pictures from here on fill the view */
 
 /* used only by this module */
-extern uint8_t EventPicShown;           /* $772B9 an event picture is shown */
+extern uint8_t EventPicShown;           /* $772B9 an event picture is shown: the same byte as
+                                           EncounterPicShown[1] (the two flags are one array in
+                                           the Krynn games) */
 
 /* the address of the variable given as operand n */
 static int16_t operand_address(uint8_t n)
@@ -196,7 +198,11 @@ void EclReturn(void)
 /*
  * EclCompareAnd   [$2e720]
  * COMPARE AND a, b, c, d: "equal" when a = b and c = d, else "not equal"
- * (string operands never compare equal).
+ * (string operands never compare equal: Death Knights of Krynn compares
+ * the strings, Champions of Krynn their values).  Only the first four
+ * comparison flags are cleared (sic; the Krynn games clear all six): IF
+ * <= and IF >= after it see the last COMPARE.  No script of the game
+ * uses strings here or tests those flags after it.
  */
 void EclCompareAnd(void)
 {

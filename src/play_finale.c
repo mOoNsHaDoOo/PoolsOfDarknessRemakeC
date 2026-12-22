@@ -116,7 +116,12 @@ void EclCall(void)
 /*
  * EclCampMenu   [$2f792]
  * The camp menu opened by a script, with the camp scripts of the area
- * before and (if the party rested) after it.
+ * before and (if the party rested) after it.  Then the party icon is
+ * drawn on the overland map when the area is not a dungeon *or* it has
+ * the full frame (sic): everywhere else (EclCombat, ShowPartyList, and
+ * the camp of Champions and Death Knights of Krynn) both are needed, so
+ * after camping in a dungeon with full_frame left at 1 or in an overland
+ * area without the map the icon is drawn over the picture.
  */
 void EclCampMenu(void)
 {
@@ -130,7 +135,12 @@ void EclCampMenu(void)
     }
     ScreenRedrawn = 1;
     RedrawView();
+#ifdef POD_FIX_BUGS
+    /* fix: only on the overland map with its full frame */
+    if (!GameVars->dungeon_area && GameVars->full_frame == 1)
+#else
     if (!GameVars->dungeon_area || GameVars->full_frame == 1)
+#endif
         DrawOverlandParty();
     GameSaved = 0;
 }

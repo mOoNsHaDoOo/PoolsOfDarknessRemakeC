@@ -21,7 +21,8 @@ extern __far char MsgPartyKilled[];     /* $2F47C */
 /* DAMAGE: bits of the first operand */
 #define ECL_DMG_SAVE_KIND      0x0f         /* bonus to the saving throw (SavingThrow's third
                                                argument) */
-#define ECL_DMG_FULL_ON_SAVE   0x10         /* see EclDamage */
+#define ECL_DMG_HALF_ON_SAVE   0x10         /* half the damage on a successful saving throw
+                                               (see damage_with_save) */
 #define ECL_DMG_NO_SAVE        0x20
 #define ECL_DMG_ALL_MEMBERS    0x40
 #define ECL_DMG_SAVING_THROW   0x80         /* clear: the whole byte counts attacks */
@@ -262,14 +263,29 @@ void EclDelay(void)
 /*
  * Saving throw against the damage of EclDamage (save_type as the type,
  * the low bits of flags as the bonus): a failed throw (0) gives half the
- * damage, else the full damage only with ECL_DMG_FULL_ON_SAVE.
+ * damage, else the full damage only with ECL_DMG_HALF_ON_SAVE (sic: the
+ * reverse of the throw of the current character in EclDamage, which
+ * gives the full damage on a failed throw and half of it on a successful
+ * one with that flag; Champions and Death Knights of Krynn give the full
+ * damage on a failed throw, and the full damage also on a successful one
+ * with the flag).  Used for every member and for a random member: with
+ * ECL_DMG_HALF_ON_SAVE who saves takes twice the damage of who fails.
  */
 static void damage_with_save(struct Player *pl, uint16_t damage, uint8_t flags, uint8_t save_type)
 {
+#ifdef POD_FIX_BUGS
+    /* fix: as for the current character, the full damage on a failed
+       throw, half of it on a successful one with ECL_DMG_HALF_ON_SAVE */
+    if (!SavingThrow(pl, (int8_t)save_type, flags & ECL_DMG_SAVE_KIND))
+        ShowDamage(damage, pl);
+    else if (flags & ECL_DMG_HALF_ON_SAVE)
+        ShowDamage(damage >> 1, pl);
+#else
     if (!SavingThrow(pl, (int8_t)save_type, flags & ECL_DMG_SAVE_KIND))
         ShowDamage(damage >> 1, pl);
-    else if (flags & ECL_DMG_FULL_ON_SAVE)
+    else if (flags & ECL_DMG_HALF_ON_SAVE)
         ShowDamage(damage, pl);
+#endif
 }
 
 /*
@@ -280,8 +296,11 @@ static void damage_with_save(struct Player *pl, uint16_t damage, uint8_t flags, 
  * (EclAttackHits with the fifth operand) and a new damage roll.  With it: every member
  * (ECL_DMG_ALL_MEMBERS; no saving throw with ECL_DMG_NO_SAVE), the current character (save &
  * ECL_DMG_CURRENT_PLAYER: save type 0 means no throw, else the type is save_type - 1; full damage
- * when the throw fails, half with ECL_DMG_FULL_ON_SAVE otherwise, the reverse of the other cases),
- * or one random member.  Then the party may be dead.
+ * when the throw fails, half with ECL_DMG_HALF_ON_SAVE otherwise), or one random member (the
+ * reverse, sic: see damage_with_save).  Then the party may be dead.
+ * The same as the DAMAGE of Champions and Death Knights of Krynn, except
+ * the half damage (there the flag gives the full damage on a successful
+ * throw) and the bonus to the throw (there the low 5 bits of flags).
  */
 void EclDamage(void)
 {
@@ -289,7 +308,7 @@ void EclDamage(void)
     struct Player *pl = PartyList;
     uint8_t flags, dice, sides, bonus, save;
     uint8_t all = 0;
-    uint8_t full_on_save;
+    uint8_t half_on_save;
     uint8_t victim;               /* random member, from 1 */
     uint8_t save_kind, save_type, n, i;
     uint16_t damage;
@@ -301,7 +320,7 @@ void EclDamage(void)
     bonus = (uint8_t)EclEvalOperand(4);
     save = (uint8_t)EclEvalOperand(5);
     damage = RollDice(dice, sides) + bonus;
-    full_on_save = flags & ECL_DMG_FULL_ON_SAVE;
+    half_on_save = flags & ECL_DMG_HALF_ON_SAVE;
     if (flags & ECL_DMG_ALL_MEMBERS)
         all = 1;
     else
@@ -320,7 +339,7 @@ void EclDamage(void)
         } else if (save & ECL_DMG_CURRENT_PLAYER) {
             if (save_type == 0 || !SavingThrow(CurrentPlayer, (int8_t)(save_type - 1), save_kind))
                 ShowDamage(damage, CurrentPlayer);
-            else if (full_on_save)
+            else if (half_on_save)
                 ShowDamage(damage >> 1, CurrentPlayer);
         } else {
             for (n = 2; n <= victim; n++)

@@ -1856,6 +1856,67 @@ def drain_levels_tie(o, x):
           % (r[1],))
     return 'orig %s, fixed %s (fighter, mage)' % tuple(r)
 
+
+@test('EclDamage: a failed saving throw takes the full damage, a successful one half (with the flag)')
+def ecl_damage_save(o, x):
+    def run(e, flags):
+        new_gamevars(e, party_count=2)
+        a, b = new_player(e, hp=50, hp_max=50), new_player(e, hp=50, hp_max=50)
+        link_players(e, [a, b])
+        e.set('CurrentPlayer', a, 4)
+        ops = {1: flags, 2: 2, 3: 6, 4: 0, 5: 0}      # flags, 2d6 + 0, save type 0
+        e.call('EclDamage', ret_size=0,
+               stubs={'EclEvalOperand': lambda c: ops[c.w(0)], 'RollDice': 10,
+                      'SavingThrow': lambda c: 1 if c.l(0) == b else 0})
+        who = {a: 'a', b: 'b'}
+        return sorted((who[c.l(2)], c.w(0)) for c in e.called('ShowDamage'))
+    half = both(o, x, lambda e: run(e, 0xd0))    # throw, every member, half on a save
+    plain = both(o, x, lambda e: run(e, 0xc0))   # throw, every member
+    check(half[0] == [('a', 5), ('b', 10)], 'orig, flag $D0: %s (expected a failed 5, b saved 10)'
+          % (half[0],))
+    check(half[1] == [('a', 10), ('b', 5)], 'fixed, flag $D0: %s (expected a failed 10, b saved 5)'
+          % (half[1],))
+    check(plain[0] == [('a', 5)], 'orig, flag $C0: %s (expected a failed 5)' % (plain[0],))
+    check(plain[1] == [('a', 10)], 'fixed, flag $C0: %s (expected a failed 10)' % (plain[1],))
+    return '$D0: orig %s, fixed %s' % tuple(half)
+
+
+@test('EclCampMenu draws the party icon only on the overland map with the full frame')
+def ecl_camp_icon(o, x):
+    def run(e, dungeon, full):
+        new_gamevars(e, dungeon_area=dungeon, full_frame=full)
+        e.call('EclCampMenu', ret_size=0)
+        return len(e.called('DrawOverlandParty'))
+    no_map = both(o, x, lambda e: run(e, 0, 0))
+    dungeon = both(o, x, lambda e: run(e, 1, 1))
+    overland = both(o, x, lambda e: run(e, 0, 1))
+    check(no_map == [1, 0], 'overland without the full frame: %s (expected orig 1, fixed 0)'
+          % (no_map,))
+    check(dungeon == [1, 0], 'dungeon with full_frame 1: %s (expected orig 1, fixed 0)'
+          % (dungeon,))
+    check(overland == [1, 1], 'overland map: %s (expected 1 in both)' % (overland,))
+    return 'icons drawn (orig, fixed): %s %s %s' % (no_map, dungeon, overland)
+
+
+@test('EclWriteStringVar: at most 15 characters into the name of the character')
+def ecl_write_name(o, x):
+    text = b'ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMN'      # 40 characters (INPUT STRING)
+    def run(e, t):
+        p = new_player(e)
+        e.set('CurrentPlayer', p, 4)
+        s = e.alloc(64)
+        e.mem.w_block(s, t + b'\0')
+        off = ST.field('Player', 'name')[0]
+        e.call('EclWriteStringVar', W(0x401), L(s), ret_size=0, run=('StrLength', 'EclVarRegion'))
+        return cstr(e, p + off, 16), e.block(p + off + 16, 32) != bytes(32)
+    r = both(o, x, lambda e: run(e, text))
+    short = both(o, x, lambda e: run(e, b'BOB'))
+    check(r[0][1], 'orig: the fields after the name unchanged (expected overwritten)')
+    check(r[1] == (text[:15].decode(), False), 'fixed: %s (expected the first 15 characters, '
+          'nothing after the name)' % (r[1],))
+    check(short == [('BOB', False)] * 2, 'short name: %s' % (short,))
+    return 'orig %s, fixed %s' % (r[0], r[1])
+
 # ----------------------------------------------------------------------------
 
 def main():

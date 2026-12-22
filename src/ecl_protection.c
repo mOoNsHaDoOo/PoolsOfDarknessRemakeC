@@ -1,9 +1,9 @@
 /* ecl_protection.c - module m3060a ($3060A-$30918) of the original program.
  *
- * ECL interpreter (docs/ECL.md): the commands $23 (leave the encounter),
- * $2C (play a sound), ENCOUNTER MENU (nothing in this game) and $3C (a
- * shop with one of eleven stocks of items); waiting for a key with a
- * timeout, a full-screen picture, the title pictures.
+ * ECL interpreter (docs/ECL.md): the commands ENCOUNTER EXIT ($23), SOUND
+ * ($2C), $29 (nothing in this game) and SHOP ($3C, one of eleven stocks of
+ * items); waiting for a key with a timeout, a full-screen picture, the
+ * title pictures.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
@@ -20,7 +20,7 @@ extern __far char NameTitle[];          /* $30912 file of the title pictures */
  * item list (ITEM.DAT records, $FF a random scroll) */
 #define SHOPS           11
 
-#define PARLAY_SONG        0x80         /* $2C: bit 7 a song (1..), else a sound 2..14 */
+#define ECL_SOUND_SONG      0x80         /* $2C: bit 7 a song (1..), else a sound 2..14 */
 
 extern uint16_t ShopFirstItem[SHOPS];      /* $721CC ECL shops: first item */
 extern uint16_t ShopLastItem[SHOPS];       /* $721E2 ECL shops: last item */
@@ -28,10 +28,12 @@ extern uint16_t ShopItems[];            /* $721F8 ECL shops: item list (low byte
                                            record) */
 
 /*
- * EclSurprise   [$3060a]
- * (opcode $23) clears the text box, updates the view and ends the script.
+ * EclEncounterExit   [$3060a]
+ * ENCOUNTER EXIT ($23): clears the text box, updates the view and ends
+ * the script (DOENCEXIT of Death Knights of Krynn; SURPRISE in Champions
+ * of Krynn).
  */
-void EclSurprise(void)
+void EclEncounterExit(void)
 {
     ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
     UpdateAfterMove();
@@ -39,18 +41,19 @@ void EclSurprise(void)
 }
 
 /*
- * EclParlay   [$3062a]
- * (opcode $2C) plays a sound: with bit 7, song n (the low bits, from 1)
+ * EclSound   [$3062a]
+ * SOUND ($2C, DOSOUND of Death Knights of Krynn; PARLAY in Champions of
+ * Krynn) plays a sound: with bit 7, song n (the low bits, from 1)
  * of the music module; else the PlaySound commands 3..15 for the values
  * 2..14.
  */
-void EclParlay(void)
+void EclSound(void)
 {
     uint8_t sound;
 
     EclReadOperands(1);
     sound = (uint8_t)EclEvalOperand(1);
-    if (sound & PARLAY_SONG)
+    if (sound & ECL_SOUND_SONG)
         PlaySound((sound & 0x7f) + (SOUND_SONG_1 - 1));
     else if (sound < 15 && sound > 1)
         PlaySound(sound + 1);
@@ -58,7 +61,8 @@ void EclParlay(void)
 
 /*
  * EclEncounterMenu   [$30680]
- * ENCOUNTER MENU: does nothing in this game.
+ * $29: does nothing in this game, as in Death Knights of Krynn (there
+ * DOSAVECHARACTER; the ENCOUNTER menu of Champions of Krynn).
  */
 void EclEncounterMenu(void)
 {
@@ -66,12 +70,13 @@ void EclEncounterMenu(void)
 }
 
 /*
- * EclProtection   [$30686]
- * (opcode $3C) shop n (1-11, else 1): its stock is put in the treasure
+ * EclShop   [$30686]
+ * SHOP ($3C, DOSTORE of Death Knights of Krynn, which has eight stocks)
+ * n (1-11, else 1): its stock is put in the treasure
  * list, identified (IDENT_NAME_WORDS cleared), and the shop menu opens
  * on it.
  */
-void EclProtection(void)
+void EclShop(void)
 {
     struct Item stock;
     struct ItemRecord record;

@@ -179,7 +179,10 @@ static uint8_t overland_menu(uint8_t *highlight, uint8_t choice)
     return choice;
 }
 
-/* the area menu; with Esc the keypad turns the party or steps forward */
+/* the area menu; with Esc the keypad turns the party or steps forward:
+ * KEYPAD(n) is the direction n of pod_keys.h, so KEYPAD(2) is the right
+ * key (a right turn), KEYPAD(4) down (about turn), KEYPAD(6) left and
+ * KEYPAD(8) up (a step), as in the Krynn games */
 static uint8_t area_menu(uint8_t *highlight)
 {
     uint8_t choice = NO_CHOICE;

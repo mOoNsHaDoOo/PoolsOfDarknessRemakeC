@@ -453,7 +453,7 @@
  ],
  "0x21c48": [
   "MakeRandomScroll",
-  "EclTreasure/EclProtection: builds scroll item record with 3 random magic-user spells"
+  "EclTreasure/EclShop: builds scroll item record with 3 random magic-user spells"
  ],
  "0x21cda": [
   "EclWriteCharVar",
