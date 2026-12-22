@@ -86,7 +86,7 @@
 0x15fd8 SetupDeployGroups
 0x16196 PlaceCombatants
 0x16506 StartCombat
-0x1662c FleeInPanic
+0x1662c AiCombatTurn
 0x16828 AiTryTurnUndead
 0x168a6 AiTryUseItem
 0x168b6 AiTryCast
@@ -95,7 +95,7 @@
 0x16f84 MonsterTurn
 0x17372 MonsterEndTurn
 0x173c0 CheckCombatHotkeys
-0x1747c ForceFlee
+0x1747c CheckMorale
 0x175ee AiRateWeapon
 0x17710 AiReadyBestWeapon
 0x17ba6 AiNextSpellCandidate

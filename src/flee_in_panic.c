@@ -15,10 +15,14 @@ extern __far char MsgFleesInPanic[];    /* $16818 */
 
 
 /*
- * FleeInPanic   [$1662c]
- * The automatic turn (the name comes from the message it may show).
+ * AiCombatTurn   [$1662c]
+ * The automatic turn (monster_turn of the Krynn games; formerly named
+ * after the message it may show): a target if it has none, the keys, the
+ * step deviation, the morale (CheckMorale), then an item, the spell
+ * prepared, Turn Undead, a spell, or the weapons and the attacks
+ * (MonsterTurn).
  */
-void FleeInPanic(struct Player *pl)
+void AiCombatTurn(struct Player *pl)
 {
     uint8_t done;                 /* address passed to CastSpell */
     uint8_t deviation;
@@ -43,7 +47,7 @@ void FleeInPanic(struct Player *pl)
     pl->turn->step_deviation = deviation;
 
     if (!done)
-        done = ForceFlee(pl);
+        done = CheckMorale(pl);
     if (pl->turn->fleeing && !pl->turn->forced_flee)
         PlayerMessage(pl, MsgFleesInPanic, PANEL_MESSAGE_ROW, 1);
     if (done)

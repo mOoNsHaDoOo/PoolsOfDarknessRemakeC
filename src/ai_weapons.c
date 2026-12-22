@@ -52,7 +52,8 @@ extern __far char MsgIsKilled[];        /* $1832A */
  * point of magic bonus, 2 per point of damage bonus, 2 x rate - 2 for a
  * launcher, 3 when one-handed; halved when the target resists that kind
  * of weapon; 0 when the hands are not enough, the weapon is cursed or its
- * bonus does not hurt the target.
+ * bonus does not hurt the target.  (The Krynn games refuse a weapon only
+ * beyond 3 hands, and give no thought to resistances and magic bonuses.)
  */
 int8_t AiRateWeapon(struct Player *pl, struct Item *weapon)
 {
@@ -398,7 +399,8 @@ void PrepareCombatTurn(struct Player *pl)
  * AttackDamage   [$17f1c]
  * Rolls the damage of the attacker's attack number `attack' (1 or 2) into
  * DamageAmount (the effects can change it through the events); a backstab
- * multiplies it by 2 + (thief level - 1) / 4, at most 5.
+ * multiplies it by 2 + (thief level - 1) / 4, at most 5 (the AD&D table;
+ * the Krynn games have no limit).
  */
 void AttackDamage(struct Player *attacker, struct Player *defender, int16_t attack)
 {
@@ -427,6 +429,9 @@ void AttackDamage(struct Player *attacker, struct Player *defender, int16_t atta
  * and its damage (shown_damage) or the miss; applies `damage' to the
  * defender (UpdateDyingStatus), which also loses the spell it was
  * preparing; then the message that it falls, is dying or is killed.
+ * The Krynn games also give a defender that goes down the knock-out
+ * event (EVENT_KNOCKED_OUT) after DropEffects; here it is missing, without
+ * effect since no effect of Pools of Darkness reacts to that event.
  */
 void DealDamage(struct Player *attacker, struct Player *defender, int16_t kind, int16_t damage,
                 int16_t shown_damage, int16_t hit)

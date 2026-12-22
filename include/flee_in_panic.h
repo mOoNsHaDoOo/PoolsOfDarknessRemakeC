@@ -4,6 +4,6 @@
 #ifndef POD_FLEE_IN_PANIC_H
 #define POD_FLEE_IN_PANIC_H
 
-void FleeInPanic(struct Player *pl);
+void AiCombatTurn(struct Player *pl);
 
 #endif

@@ -75,7 +75,9 @@ int8_t MonsterTurn(struct Player *mon)
 
         /* can it hit its target from here?  (A target on the party's side
          * is dropped, so for the monsters this never succeeds and they
-         * always go on to pick someone near.) */
+         * always go on to pick someone near; the Krynn games have the same
+         * test.)  The reach is the range of the weapon (the Krynn games
+         * use the range less one, here and in AimCursor). */
         AiCanAttack = 0;
         reach = 1;
         if (mon->readied[RD_WEAPON] != NULL)

@@ -62,7 +62,10 @@ int8_t AiTryUseItem(struct Player *pl)
  * classes (fighter, paladin, ranger, knight: CL_KNIGHT .. CL_RANGER), the
  * less often it casts (roll 1d100 above limit = 4 x levels, cut to a
  * byte), and only spells whose AI level passes 1d5.  Returns what
- * BeginCasting reports (the turn is over).
+ * BeginCasting reports (the turn is over).  The Krynn games instead draw
+ * at random among the memorized spells the first one useful against the
+ * enemies in range, and test the control against $80: here a control of
+ * $7F would count as a monster's.
  */
 int8_t AiTryCast(struct Player *pl)
 {
@@ -74,6 +77,7 @@ int8_t AiTryCast(struct Player *pl)
 
     if (pl->turn->fleeing)
         return cast;
+    /* sic: $7F, not CONTROL_NPC; no character has the control $7F */
     if (GameVars->no_magic || !pl->turn->can_cast || (pl->control < 0x7f && !MagicOn))
         return cast;
     done = 0;
@@ -160,6 +164,10 @@ int8_t AiStepDirection(struct Player *pl, int16_t try_word, int16_t base_word, u
  * stops.  Without movement left it may still cast a spell.  When the
  * deviation pattern is out of range the original uses as step direction
  * what its caller left in register D5: the same value is read here.
+ * Compared with the Krynn games: a magic-user stays put even with
+ * something readied in the third slot, the fleeing direction is turned
+ * one eighth further (PartyFacing - ... + 1), and one that has no
+ * movement left tries a spell.
  */
 void MonsterMove(struct Player *pl)
 {

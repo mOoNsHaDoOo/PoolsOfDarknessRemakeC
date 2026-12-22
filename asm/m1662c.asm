@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_MsgFleesInPanic
-	xref	_FleeInPanic
+	xref	_AiCombatTurn
 
 	section	text,code
 
-; _FleeInPanic [$1662c-$16818] is implemented in C (src/)
+; _AiCombatTurn [$1662c-$16818] is implemented in C (src/)
 _MsgFleesInPanic:
 	dc.b	'flees in panic',0
 	dc.b	$00

@@ -142,7 +142,7 @@ Combat turn block of a combatant (Player.turn, $1A bytes, pool DATA $75F30): sam
 | `$13` | `UBYTE` | `turned_undead` | times Turn Undead was used in the combat; allowed while below UndeadMonsterCount |
 | `$14` | `UBYTE` | `off_facing_sum` | sum (mod 8) of the off-facing eighths of the attacks |
 | `$15` | `UBYTE` | `not_party` | 1: not one of the party members (beyond GameVars.party_count: monsters, extra allies; InitCombatants) |
-| `$16` | `UBYTE` | `fleeing` | fleeing this turn (ForceFlee: forced, or morale) |
+| `$16` | `UBYTE` | `fleeing` | fleeing this turn (CheckMorale: forced, or morale) |
 | `$17` | `UBYTE` | `step_deviation` | row of StepTurns (1..6) turning the steps of a computer-moved combatant; changed at random and when blocked |
 | `$18` | `UBYTE` | `initialised` | set to 1 by InitCombatants; never read |
 | `$19` | `UBYTE` | `pad_19` | alignment byte at the end of the record |
@@ -188,7 +188,7 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$89` | `UBYTE` | `highest_level` | highest level (hit dice) |
 | `$8A` | `UBYTE` | `dual_class_level` | level of the former class when a human changed class: it works again once the new class goes beyond (FormerClassActive) |
 | `$8B` | `UBYTE[8]` | `thief_skill` | thief skills: ECL character variables $53C-$543 (EclReadCharVar), as CoK +$E0 |
-| `$93` | `UBYTE` | `control` | < $80 player character; bit 7: moved by the computer (NPC, monster), the low 7 bits its morale / 2 (ForceFlee); $B3 a charmed player character, $B2 a charmed NPC |
+| `$93` | `UBYTE` | `control` | < $80 player character; bit 7: moved by the computer (NPC, monster), the low 7 bits its morale / 2 (CheckMorale); $B3 a charmed player character, $B2 a charmed NPC |
 | `$94` | `UBYTE` | `unused_094` | the CoK NPC treasure share at this place (npc_share of the imported record); only copied from an imported character, never read |
 | `$95` | `UBYTE` | `import_9d` | copied from offset $9D of an imported character; not used otherwise |
 | `$96` | `UBYTE[7]` | `level_max` | highest level reached per class (before a level drain; raised with level) |
@@ -267,7 +267,7 @@ Game state block saved with the game ($400 bytes from GameVars + 1: GameVars poi
 | `$18` | `UBYTE` | `overland_prev_y` | row before the last step: overland_y before MoveOverland, or PartyY before DoMoveForward in a dungeon (AdventureLoop); the scripts copy it back into $35 to push the party back, and some set it |
 | `$19` | `UBYTE` | `search_flags` | FLAG_SEARCH (bit 0): search mode, toggled by the explore menu, shown on the status line, a step takes ten minutes instead of one; FLAG_LOOKING (bit 1): the look command runs the after-step script in search mode (AdventureLoop); the scripts test bit 0 (== 1) |
 | `$1A` | `UBYTE` | `hide_coords` | non zero: the status line does not show x,y and the area map command is refused (unless the cheat argument); writing non zero through ECL also leaves the area map view (EclWriteVar); set 0/1 by the scripts on entering areas |
-| `$1B` | `UBYTE` | `monster_morale` | morale of the monsters of the encounter, set by the scripts (0..100, mostly 70..100): a monster flees when its morale value falls below 100 - monster_morale (ForceFlee) |
+| `$1B` | `UBYTE` | `monster_morale` | morale of the monsters of the encounter, set by the scripts (0..100, mostly 70..100): a monster flees when its morale value falls below 100 - monster_morale (CheckMorale) |
 | `$1C` | `BYTE` | `party_movement_bonus` | signed, added to the movement of the party members in combat (ComputeMovement; minimum 1); set by areas 24 (-6) and 33; EndCombat clears it |
 | `$1D` | `UBYTE` | `combat_nonlethal` | non zero: losing the fight does not end the game when someone is still up, and dying or dead members get up with 1 hp after the combat (CheckCombatOutcome, ShowCombatResults); never set by the scripts; EndCombat clears it |
 | `$1E` | `UBYTE` | `no_monster_loot` | 1: the monsters' items are not added to the treasure after the combat (CollectMonsterLoot); set by the scripts of areas 26, 33, 39, 42, 49; EndCombat clears it |

@@ -101,6 +101,10 @@ void ShowMissileAttack(struct Player *attacker, struct Player *defender, struct 
  * ComputeEnemyStrength   [$1a13a]
  * EnemyStrength = hit points the opponents have left, in % of their
  * maximum, rounded down to a multiple of 5 (kept when they have none).
+ * The opponents waiting to join the combat do not count (the Krynn games
+ * count every combatant of the side).  The product hp * 20 is cut to 16
+ * bits (sic): with more than 3276 hit points left the percentage is wrong
+ * (the Krynn games compute it in 32 bits).
  */
 void ComputeEnemyStrength(void)
 {
@@ -115,7 +119,12 @@ void ComputeEnemyStrength(void)
         }
     }
     if (max_hp != 0)
-        EnemyStrength = (uint8_t)((uint16_t)(hp * 20) / max_hp * 5);
+#ifdef POD_FIX_BUGS
+        /* fix: the product in 32 bits, as in the Krynn games */
+        EnemyStrength = (uint8_t)((uint16_t)((uint32_t)hp * 20 / max_hp) * 5);
+#else
+        EnemyStrength = (uint8_t)((uint16_t)(hp * 20) / max_hp * 5);   /* sic: 16 bits */
+#endif
 }
 
 /*

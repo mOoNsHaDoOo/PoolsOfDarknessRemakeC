@@ -20,11 +20,16 @@ extern __far char MsgSurrenders[];      /* $175E2 */
 #define MIN_INT_SURRENDER 6     /* intelligence needed to surrender */
 
 /*
- * ForceFlee   [$1747c]
+ * CheckMorale   [$1747c]
+ * The morale of a combatant (monster_morale of the Krynn games).
  * Sets mon->turn->fleeing when the combatant runs away.  Returns the
- * result of ResetCombatTurn when it surrenders, otherwise 0.
+ * result of ResetCombatTurn when it surrenders, otherwise 0.  The Krynn
+ * games count a morale above $66 (low bits of the control) as 0 (only the
+ * strength of the side is tested); here it is kept, and such a combatant
+ * never runs away for its own wounds.  A combatant without maximum hit
+ * points would divide by 0, as in the Krynn games.
  */
-int8_t ForceFlee(struct Player *mon)
+int8_t CheckMorale(struct Player *mon)
 {
     int8_t result = 0;
     uint8_t enemy_movement;

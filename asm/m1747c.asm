@@ -6,11 +6,11 @@
 
 	xdef	_MsgForcedToFlee
 	xdef	_MsgSurrenders
-	xref	_ForceFlee
+	xref	_CheckMorale
 
 	section	text,code
 
-; _ForceFlee [$1747c-$175d0] is implemented in C (src/)
+; _CheckMorale [$1747c-$175d0] is implemented in C (src/)
 _MsgForcedToFlee:
 	dc.b	'is forced to flee',0
 _MsgSurrenders:

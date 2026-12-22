@@ -216,7 +216,10 @@ void RemoveInvisibility(Player *pl)
  * The effects that need a conscious character end (the 15 types of
  * KnockOutEndsEffects: sleep, hold, charm, ...); a combatant under
  * CONTROL_CHARMED that has EF_CONFUSED_BERSERK goes back to the party
- * side.
+ * side.  That test never succeeds (sic): EF_CONFUSED_BERSERK is one of
+ * the effects just removed (as in Death Knights of Krynn; not in
+ * Champions of Krynn), but its removal (BerserkEffect) already puts the
+ * combatant back on the party side.
  */
 void DropEffects(Player *pl)
 {

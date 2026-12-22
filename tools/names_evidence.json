@@ -209,7 +209,7 @@
  ],
  "0x1a1a4": [
   "SideMaxMovement",
-  "max movement/2 among active members of a combat side (CombatFlee/ForceFlee)"
+  "max movement/2 among active members of a combat side (CombatFlee/CheckMorale)"
  ],
  "0x1a1f4": [
   "ConfirmAttack",
@@ -473,7 +473,7 @@
  ],
  "0x23026": [
   "LeaveCombat",
-  "sets combatant inactive with status/message, clears its cell, RebuildOccupancy (ForceFlee/TurnUndead)"
+  "sets combatant inactive with status/message, clears its cell, RebuildOccupancy (CheckMorale/TurnUndead)"
  ],
  "0x230be": [
   "RemoveInvisibility",
@@ -2989,7 +2989,7 @@
  ],
  "0x168a6": [
   "AiTryUseItem",
-  "stub returning 0, called by FleeInPanic before AiTryTurnUndead (position of DKK monster_use_item H104+$089C)"
+  "stub returning 0, called by AiCombatTurn before AiTryTurnUndead (position of DKK monster_use_item H104+$089C)"
  ],
  "0x17372": [
   "MonsterEndTurn",

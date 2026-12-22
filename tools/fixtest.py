@@ -1733,6 +1733,93 @@ def read_character_file(o, x):
     return 'orig %s, fixed %s' % tuple(r)
 
 
+
+@test('ComputeEnemyStrength: the % of hit points left also above 3276 (32-bit product)')
+def enemy_strength(o, x):
+    def run(e, hps):
+        mons = [new_player(e, combat_side=1, hp=hp, hp_max=mx) for hp, mx in hps]
+        link_players(e, mons)
+        e.call('ComputeEnemyStrength', ret_size=0)
+        return e.get('EnemyStrength', 1)
+    big = both(o, x, lambda e: run(e, [(250, 250)] * 14))     # 3500 hit points, all left
+    small = both(o, x, lambda e: run(e, [(100, 200), (200, 200)]))
+    check(big[0] == 5, 'orig, 3500 of 3500: %d (expected 5: 70000 cut to 16 bits)' % big[0])
+    check(big[1] == 100, 'fixed, 3500 of 3500: %d (expected 100)' % big[1])
+    check(small == [75, 75], '300 of 400: %s (expected 75 in both)' % (small,))
+    return '3500 of 3500: orig %d, fixed %d' % tuple(big)
+
+
+@test('AiPickTarget: after a candidate is dropped the scan goes on to the next one')
+def ai_pick_target(o, x):
+    def run(e):
+        new_map(e)
+        pl = new_player(e, combat_side=1)
+        new_turn(e, pl)
+        a, b, c = new_player(e), new_player(e), new_player(e)
+        set_combatants(e, [a, b, c])
+        def near(cl):
+            e.mem.w_block(e.addr('NearCombatants'), bytes([1, 2, 3]))
+            return 3
+        found = e.call('AiPickTarget', L(pl), W(0xff), W(0), W(0), W(0), ret_size=1,
+                       stubs={'CombatantsNear': near, 'RollDice': 3,
+                              'CanAttack': lambda cl: 1 if cl.l(4) == b else 0})
+        who = {a: 'a', b: 'b', c: 'c', 0: None}
+        tried = [who[cl.l(4)] for cl in e.called('CanAttack')]
+        return found, who[e.f(e.f(pl, 'Player', 'turn'), 'CombatTurn', 'target')], tried
+    r = both(o, x, run)
+    check(r[0][:2] == (0, None), 'orig: %s (expected no target: b never tried)' % (r[0],))
+    check(r[1][:2] == (1, 'b'), 'fixed: %s (expected b found after c and a)' % (r[1],))
+    return 'orig %s, fixed %s' % tuple(r)
+
+
+@test('InitCombatants: an extra ally without morale gets the monsters\' morale, not the party count')
+def init_combatants_morale(o, x):
+    def run(e, control):
+        new_gamevars(e, party_count=1, monster_morale=40)
+        member = new_player(e)
+        ally = new_player(e, control=control)
+        link_players(e, [member, ally])
+        def pool_alloc(c):
+            e.wr(c.l(0), 4, e.alloc(c.w(4)))
+        e.call('InitCombatants', ret_size=0, stubs={'PoolAlloc': pool_alloc})
+        return e.f(ally, 'Player', 'control')
+    none = both(o, x, lambda e: run(e, 0))
+    valid = both(o, x, lambda e: run(e, 0x85))
+    check(none[0] == 0x81, 'orig, no morale: control $%x (expected $81: the party count)' % none[0])
+    check(none[1] == 0xa8, 'fixed, no morale: control $%x (expected $a8: morale 40)' % none[1])
+    check(valid == [0x85, 0x85], 'valid morale: %s (expected kept)' % (valid,))
+    return 'no morale: orig $%x, fixed $%x' % tuple(none)
+
+
+@test('AttackByMoving and AimSelectTarget try a sweep before the attack')
+def sweep_player_attacks(o, x):
+    def run(e, fn, sweeps):
+        new_map(e)
+        att = new_player(e)
+        new_turn(e, att)
+        tgt = new_player(e, combat_side=1)
+        new_turn(e, tgt)
+        done = e.alloc(2)
+        stubs = {'HasRangedWeapon': 0, 'ConfirmAttack': 1, 'CombatSweep': sweeps,
+                 'ResetCombatTurn': 1}
+        if fn == 'AttackByMoving':
+            e.call(fn, L(att), L(tgt), L(done), ret_size=0, stubs=stubs)
+        else:
+            e.call(fn, L(att), L(tgt), W(1), L(done), L(e.alloc(16)), ret_size=0, stubs=stubs)
+        return (len(e.called('CombatSweep')), len(e.called('AttackTarget')),
+                e.rd(done, 1))
+    out = {}
+    for fn in ('AttackByMoving', 'AimSelectTarget'):
+        sw = both(o, x, lambda e: run(e, fn, 1))
+        no = both(o, x, lambda e: run(e, fn, 0))
+        check(sw[0][:2] == (0, 1), '%s orig: (sweeps, attacks) %s (expected no sweep tried)'
+              % (fn, sw[0][:2]))
+        check(sw[1] == (1, 0, 1), '%s fixed, sweeping: %s (expected swept, turn over)' % (fn, sw[1]))
+        check(no[1][:2] == (1, 1), '%s fixed, no sweep: %s (expected the normal attack)'
+              % (fn, no[1][:2]))
+        out[fn] = (sw[0][:2], sw[1][:2])
+    return ' '.join('%s %s' % kv for kv in out.items())
+
 # ----------------------------------------------------------------------------
 
 def main():

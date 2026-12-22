@@ -4,6 +4,6 @@
 #ifndef POD_FORCE_FLEE_H
 #define POD_FORCE_FLEE_H
 
-int8_t ForceFlee(struct Player *mon);
+int8_t CheckMorale(struct Player *mon);
 
 #endif

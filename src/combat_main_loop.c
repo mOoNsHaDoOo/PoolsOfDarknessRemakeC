@@ -180,7 +180,7 @@ void CombatantTurn(struct Player *pl)
         TriggerEvent(EVENT_NO_SPELL, &pl);
     if (pl->turn->initiative > 0) {
         if (pl->auto_control)
-            FleeInPanic(pl);
+            AiCombatTurn(pl);
         else
             PlayerCombatTurn(pl);
     }
@@ -288,7 +288,7 @@ void PlayerCombatTurn(struct Player *pl)
                 FlushKeys();
                 WaitMillis(200);
                 menu.done = 1;
-                FleeInPanic(pl);
+                AiCombatTurn(pl);
                 break;
             case CMB_DELAY:
                 delay_turn(pl);

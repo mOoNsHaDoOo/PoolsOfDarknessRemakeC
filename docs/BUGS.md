@@ -61,6 +61,7 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   bersaglio del turno precedente viene scartato se è della parte del
   gruppo, cioè sempre per i mostri: il test "posso colpirlo da qui?" non
   riesce mai e si passa a sceglierne uno a caso tra quelli a portata.
+  Champions of Krynn e Death Knights of Krynn hanno lo stesso test.
   `MonsterTurn`, `src/monster_turn.c`. Corretto con `POD_FIX_BUGS`.
 * **[interno] Bersaglio nullo dopo tre passi bloccati.** Quando un mostro
   resta bloccato per la terza volta, `MonsterMove` gli toglie il bersaglio
@@ -71,7 +72,7 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
 * **[interno] Scacciare i non morti sotto il controllo del computer.** Il
   turno finisce comunque, ma il risultato della fine del turno va nella
   variabile globale della risposta al menu di combattimento invece che in
-  quella locale. `FleeInPanic`, `src/flee_in_panic.c`.
+  quella locale. `AiCombatTurn`, `src/flee_in_panic.c`.
 * **[visibile] Nessun colpo a spazzata.** Nelle regole di AD&D e nei Gold
   Box precedenti un guerriero contro creature di meno di un dado vita
   (livello 0) attacca tante creature quanti sono i suoi livelli ("sweeps").
@@ -86,9 +87,12 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   of Darkness hanno perso entrambe le righe. `PrepareCombatTurn`,
   `src/ai_weapons.c`; `ResolveAttack`, `src/resolve_attack.c`. Corretto con
   `POD_FIX_BUGS` come in Champions of Krynn (il livello con `ClassLevel`,
-  che conta anche la classe precedente di un umano a doppia classe);
-  restano senza spazzata, come nell'originale, gli attacchi scelti dal
-  giocatore con Aim, che non chiamano `CombatSweep`.
+  che conta anche la classe precedente di un umano a doppia classe).
+  Anche le chiamate a `CombatSweep` negli attacchi del giocatore (andando
+  addosso al nemico e con Aim), che i giochi di Krynn hanno, mancano in
+  Pools of Darkness: con la correzione ci sono di nuovo
+  (`AttackByMoving`, `src/attack_by_moving.c`; `AimSelectTarget`,
+  `src/target_menu.c`).
 * **[raro] Il colpo a spazzata con un bersaglio alleato.** Un guerriero con
   attacchi a spazzata che colpisce una creatura debole della propria parte
   (dopo la conferma dell'attacco a un alleato), con abbastanza nemici deboli
@@ -99,6 +103,42 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   `CombatSweep`, `src/combat_sweep.c` (trovato dall'analisi statica).
   Corretto con `POD_FIX_BUGS`: se il bersaglio non è tra i combattenti
   della spazzata non si spazza e l'attacco resta normale.
+* **[raro] Forza dei nemici con molti punti ferita.** La percentuale dei
+  punti ferita rimasti ai nemici (usata dal morale) moltiplica i punti per
+  20 in 16 bit: con più di 3276 punti ferita rimasti il prodotto perde il
+  riporto e la percentuale è sbagliata (con 3500 punti su 3500 vale 5
+  invece di 100), e i mostri fuggono o si arrendono come se fossero
+  decimati. Champions of Krynn e Death Knights of Krynn fanno il conto a
+  32 bit. `ComputeEnemyStrength`, `src/aim_menu.c`. Corretto con
+  `POD_FIX_BUGS`.
+* **[raro] Il computer non trova un bersaglio che potrebbe attaccare.**
+  Nella scelta del bersaglio i candidati si provano in giro partendo da
+  uno a caso, ma dopo averne scartato uno (invisibile, intoccabile per gli
+  script...) l'indice del giro è riusato per controllare se ne restano:
+  la scansione riparte dal primo e quelli dopo lo scartato possono non
+  essere mai provati (con tre candidati e solo il secondo attaccabile,
+  partendo dal terzo nessuno viene scelto). I giochi di Krynn fanno fino a
+  20 estrazioni a caso. `AiPickTarget`, `src/aim_cursor.c`. Corretto con
+  `POD_FIX_BUGS` (un indice a parte: la scansione prosegue).
+* **[raro] Morale degli alleati aggiunti al gruppo.** I combattenti dalla
+  parte del gruppo che non ne sono membri (alleati aggiunti dagli script)
+  e non hanno un morale valido ricevono come morale il numero dei membri
+  del gruppo invece del morale dei mostri dell'area, come fanno i giochi
+  di Krynn: fuggono o si arrendono appena hanno perso più del doppio del
+  numero dei membri in percentuale dei loro punti ferita.
+  `InitCombatants`, `src/place_combatants.c`. Corretto con `POD_FIX_BUGS`.
+* **[interno] Incantesimi dei personaggi giocanti sotto il computer.** Per
+  lanciare incantesimi senza il trucco `MagicOn` il controllo deve essere
+  almeno $7F invece di $80 (`CONTROL_NPC`, come nei giochi di Krynn);
+  nessun personaggio ha il controllo $7F. `AiTryCast`,
+  `src/monster_move.c`.
+* **[interno] Ritorno alla parte del gruppo di un combattente furioso.**
+  Dopo aver tolto gli effetti di chi va a terra, il controllo "furioso e
+  incantato: torna dalla parte del gruppo" non riesce mai, perché
+  l'effetto della furia è uno di quelli appena tolti; la sua rimozione
+  però riporta già il combattente dalla parte del gruppo. Lo stesso in
+  Death Knights of Krynn (in Champions of Krynn l'effetto non è nella
+  lista). `DropEffects`, `src/saving_throw.c`.
 * **[visibile] Alcune varianti di terreno all'aperto non compaiono mai.**
   Nella scelta casuale del terreno la seconda soglia è controllata due
   volte con lo stesso limite: il ramo che dovrebbe scegliere una delle
@@ -123,7 +163,8 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   bersaglio non viene trovato si usa la distanza dell'ultimo combattente
   della lista. `CombatantDistance`, `src/combatants_near.c`. Corretto con
   `POD_FIX_BUGS`: si salvano e si ripristinano i risultati e il loro
-  numero; il bersaglio non trovato no (non c'è una distanza prevista).
+  numero, come fanno Champions of Krynn e Death Knights of Krynn; il
+  bersaglio non trovato no (non c'è una distanza prevista).
 * **[raro] Fulmine di lunghezza zero.** Il fulmine ricorda l'ultima casella
   dentro la mappa in due registri mai impostati quando la linea non ha
   lunghezza. `LightningBoltPath`, `src/lightning_bolt_path.c`. Corretto
@@ -151,7 +192,8 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
 * **[interno] A fine combattimento si azzerano solo 4 dei 6 indicatori di
   confronto degli script.** `EndCombat`, `src/treasure_menu.c`.
 * **[visibile] Esperienza del chierico.** Il bonus del 10% per la saggezza
-  alta scatta da 15 invece che da 16. `AwardExperience`,
+  alta scatta da 15 invece che da 16 (come già in Champions of Krynn e
+  Death Knights of Krynn). `AwardExperience`,
   `src/combat_outcome.c`. Corretto con `POD_FIX_BUGS`.
 * **[visibile] Bottino impilato male.** Nel decidere se due oggetti del
   bottino sono uguali, cariche e incantesimi dell'altro oggetto sono
@@ -161,11 +203,12 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   `POD_FIX_BUGS`.
 * **[raro] Gruppo sconfitto.** Quando tutto il gruppo è perduto, il ciclo
   che rimuove i membri legge il membro successivo da quello appena
-  rimosso. `CheckCombatOutcome`, `src/combat_outcome.c`. Corretto con
-  `POD_FIX_BUGS`.
+  rimosso (come in Death Knights of Krynn). `CheckCombatOutcome`,
+  `src/combat_outcome.c`. Corretto con `POD_FIX_BUGS`.
 * **[raro] Demo: bottino moltiplicato.** Nella demo bottino ed esperienza
   vengono raccolti una volta per ogni membro ancora in piedi, e le monete
-  dei mostri si sommano al fondo comune ogni volta. `CheckCombatOutcome`,
+  dei mostri si sommano al fondo comune ogni volta (lo stesso ciclo è in
+  Death Knights of Krynn; Champions of Krynn non ha la demo). `CheckCombatOutcome`,
   `src/combat_outcome.c`. Corretto con `POD_FIX_BUGS` (una volta sola,
   come fuori dalla demo).
 

@@ -284,6 +284,10 @@ void AimCursor(struct Player *aimer, int16_t range, int16_t mode, int16_t square
  * force_new), otherwise picks one at random among those within range
  * that it may attack; a second pass looks past the other combatants
  * (and with retry_any takes anyone found then).  True if it has a target.
+ * The candidates are tried in turn from a random one (the Krynn games
+ * make up to 20 random draws), but after one is dropped the scan starts
+ * again from the first (sic): those after the dropped one may never be
+ * tried, and a target that could be attacked is missed.
  */
 int8_t AiPickTarget(struct Player *pl, int16_t range, int16_t retry_any, int16_t force_new,
                   int16_t same_side_ok)
@@ -291,6 +295,9 @@ int8_t AiPickTarget(struct Player *pl, int16_t range, int16_t retry_any, int16_t
     int8_t allies = (int8_t)same_side_ok;
     uint8_t second_pass = 0, found = 0, last_pass = 0;
     uint8_t count, left, pick;
+#ifdef POD_FIX_BUGS
+    uint8_t i;
+#endif
     struct Player *target;
 
     target = pl->turn->target;
@@ -320,10 +327,22 @@ int8_t AiPickTarget(struct Player *pl, int16_t range, int16_t retry_any, int16_t
                 } else {
                     /* drop it; give up when nobody is left */
                     NEAR_INDEX(pick) = 0;
+#ifdef POD_FIX_BUGS
+                    /* fix: look with another index, so that the scan goes
+                     * on after the one dropped */
+                    for (i = 1; i <= count; i++) {
+                        if (NEAR_INDEX(i) != 0)
+                            found = 1;
+                    }
+#else
+                    /* sic: pick is the loop index, so the scan starts again
+                     * from the first one, and the last ones may never be
+                     * tried */
                     for (pick = 1; pick <= count; pick++) {
                         if (NEAR_INDEX(pick) != 0)
                             found = 1;
                     }
+#endif
                     if (found)
                         found = 0;
                     else

@@ -564,7 +564,7 @@
      "UBYTE",
      1,
      "fleeing",
-     "fleeing this turn (ForceFlee: forced, or morale)"
+     "fleeing this turn (CheckMorale: forced, or morale)"
     ],
     [
      23,
@@ -844,7 +844,7 @@
      "UBYTE",
      1,
      "control",
-     "< $80 player character; bit 7: moved by the computer (NPC, monster), the low 7 bits its morale / 2 (ForceFlee); $B3 a charmed player character, $B2 a charmed NPC"
+     "< $80 player character; bit 7: moved by the computer (NPC, monster), the low 7 bits its morale / 2 (CheckMorale); $B3 a charmed player character, $B2 a charmed NPC"
     ],
     [
      148,
@@ -1355,7 +1355,7 @@
      "UBYTE",
      1,
      "monster_morale",
-     "morale of the monsters of the encounter, set by the scripts (0..100, mostly 70..100): a monster flees when its morale value falls below 100 - monster_morale (ForceFlee)"
+     "morale of the monsters of the encounter, set by the scripts (0..100, mostly 70..100): a monster flees when its morale value falls below 100 - monster_morale (CheckMorale)"
     ],
     [
      28,

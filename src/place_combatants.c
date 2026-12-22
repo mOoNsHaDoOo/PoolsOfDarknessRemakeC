@@ -44,7 +44,12 @@ extern uint8_t PlacingIndex;              /* $76418 combatant being placed (inde
  * InitCombatants   [$1586c]
  * Gives every combatant a cleared turn record, his facing (the party's,
  * the other side turned around); the extra combatants beyond the party
- * members on the party's side get a control code above the party count.
+ * members on the party's side without a valid morale (low 7 bits of the
+ * control 0 or above $66) get a control code of CONTROL_NPC plus the
+ * party count (sic): the low bits of the control are the morale
+ * (CheckMorale), and the Krynn games give them the monsters' morale of the
+ * area (GameVars.monster_morale).  So these allies flee as soon as they
+ * have lost more than twice the party count in % of their hit points.
  */
 void InitCombatants(void)
 {
@@ -64,7 +69,12 @@ void InitCombatants(void)
             pl->turn->facing = (pl->turn->facing + 4) % 8;
         ctrl = pl->control & 0x7f;
         if (pl->combat_side == SIDE_PARTY && pl->turn->not_party == 1 && (ctrl == 0 || ctrl > 0x66))
-            pl->control = GameVars->party_count + CONTROL_NPC;
+#ifdef POD_FIX_BUGS
+            /* fix: the monsters' morale of the area, as in the Krynn games */
+            pl->control = GameVars->monster_morale + CONTROL_NPC;
+#else
+            pl->control = GameVars->party_count + CONTROL_NPC;  /* sic: not the morale */
+#endif
         pl->turn->initialised = 1;
     }
 }

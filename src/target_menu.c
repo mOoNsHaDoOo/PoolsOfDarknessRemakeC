@@ -23,7 +23,10 @@ extern __far char FmtRangeTab[];        /* $1AA1C */
  * Takes `target' as the target in sel (and centres the view); in attack
  * mode, after a confirmation for an ally, the aimer attacks it (a
  * throwing weapon strikes in melee next to the target).  *done: chosen
- * (attack: the attacker's turn is over); sel cleared otherwise.
+ * (attack: the attacker's turn is over); sel cleared otherwise.  The
+ * Krynn games try a sweep (CombatSweep) before the attack; Pools of
+ * Darkness has lost the call with the sweep attacks (see
+ * PrepareCombatTurn).
  */
 void AimSelectTarget(struct Player *aimer, struct Player *target, int16_t mode, uint8_t *done,
                      struct TargetSel *sel)
@@ -43,6 +46,14 @@ void AimSelectTarget(struct Player *aimer, struct Player *target, int16_t mode, 
     Combatants.map->cursor_mark = 0;
     CenterView(Combatants.map->view_x + 3, Combatants.map->view_y + 3, VIEW_MARGIN, DIR_NONE);
     if ((uint8_t)mode == AIM_FOR_ATTACK) {
+#ifdef POD_FIX_BUGS
+        /* fix: with the sweep attacks set again (PrepareCombatTurn), a
+         * fighter sweeps the weak creatures around, as in the Krynn games */
+        if (CombatSweep(aimer, target)) {
+            *done = ResetCombatTurn(aimer);
+            return;
+        }
+#endif
         RecordAttack(aimer, target);
         if (HasRangedWeapon(aimer) && GetAmmunition(aimer, &ammo) &&
             IsThrowingWeaponReadied(aimer) && CombatantDistance(aimer, target) == 1)

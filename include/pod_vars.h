@@ -486,7 +486,7 @@ extern uint8_t UnusedCombatFlag2;                /* $76959 cleared with UnusedCo
 extern uint8_t MenuHasKeys;                      /* $7695A the keypad steers the party (Move sets
                                                     it, Esc clears it); only the overland menu tests
                                                     it */
-extern uint8_t MoraleValue;                      /* $76961 morale tested by ForceFlee, in %; the
+extern uint8_t MoraleValue;                      /* $76961 morale tested by CheckMorale, in %; the
                                                     EVENT_MORALE effects change it */
 extern uint8_t EnemyStrength;                    /* $76962 hit points the monsters' side has left, %
                                                     of its maximum (steps of 5) */

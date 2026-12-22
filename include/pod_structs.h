@@ -188,7 +188,7 @@ struct CombatTurn {
     UBYTE not_party;                  /* +$15: 1: not one of the party members (beyond
                                          GameVars.party_count: monsters, extra allies;
                                          InitCombatants) */
-    UBYTE fleeing;                    /* +$16: fleeing this turn (ForceFlee: forced, or morale) */
+    UBYTE fleeing;                    /* +$16: fleeing this turn (CheckMorale: forced, or morale) */
     UBYTE step_deviation;             /* +$17: row of StepTurns (1..6) turning the steps of a
                                          computer-moved combatant; changed at random and when
                                          blocked */
@@ -257,7 +257,7 @@ struct Player {
     UBYTE thief_skill[8];             /* +$8B: thief skills: ECL character variables $53C-$543
                                          (EclReadCharVar), as CoK +$E0 */
     UBYTE control;                    /* +$93: < $80 player character; bit 7: moved by the computer
-                                         (NPC, monster), the low 7 bits its morale / 2 (ForceFlee);
+                                         (NPC, monster), the low 7 bits its morale / 2 (CheckMorale);
                                          $B3 a charmed player character, $B2 a charmed NPC */
     UBYTE unused_094;                 /* +$94: the CoK NPC treasure share at this place (npc_share
                                          of the imported record); only copied from an imported
@@ -438,7 +438,7 @@ struct GameVars {
                                          (EclWriteVar); set 0/1 by the scripts on entering areas */
     UBYTE monster_morale;             /* +$1B: morale of the monsters of the encounter, set by the
                                          scripts (0..100, mostly 70..100): a monster flees when its
-                                         morale value falls below 100 - monster_morale (ForceFlee)
+                                         morale value falls below 100 - monster_morale (CheckMorale)
                                          */
     BYTE party_movement_bonus;        /* +$1C: signed, added to the movement of the party members in
                                          combat (ComputeMovement; minimum 1); set by areas 24 (-6)

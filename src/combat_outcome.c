@@ -126,7 +126,11 @@ void StackTreasureItem(struct Item *item)
  * The defeated monsters' coins go to the pool and their items to the
  * treasure; *experience receives what each member that stood to the end
  * earns: the monsters' experience plus the value of the coins and of the
- * magic items found (400 per plus), shared out.
+ * magic items found (400 per plus), shared out.  Only the combatants
+ * beyond the party members (not_party) give experience and items: the
+ * Krynn games also take those of a party member fallen on the monsters'
+ * side, and add an experience per hit die; and here a party that is all
+ * down does not divide by 0.
  */
 void CollectMonsterLoot(int32_t *experience)
 {
@@ -182,7 +186,8 @@ void CollectMonsterLoot(int32_t *experience)
  * AwardExperience   [$3dea2]
  * Gives the experience to every active member: +10% for a high prime
  * requisite, half or a third for the combinations of two or three
- * classes.  Then checks who can train.
+ * classes.  Then checks who can train.  The cleric's wisdom from 15 is
+ * already in the Krynn games.
  */
 void AwardExperience(int32_t experience)
 {
@@ -247,7 +252,10 @@ void AwardExperience(int32_t experience)
  * removed.  In the demo the loot and the experience are collected once
  * for every member still standing (sic: the monsters' coins are added to
  * the pool each time), the members standing become active again and the
- * dying unconscious; nobody is removed.
+ * dying unconscious; nobody is removed.  (Death Knights of Krynn has the
+ * same demo loop and the same removal of a lost party; the Krynn games
+ * leave the dying ones dying after a lethal fight, and stand them up only
+ * with hit points left, which a dying character never has.)
  */
 void CheckCombatOutcome(void)
 {
