@@ -34,7 +34,8 @@ extern __far char FmtTempleTitle[];     /* $4A9FD "%s%s" */
  * TempleRemoveCurse   [$4a61c]
  * The original casts remove curse only when the character carries no
  * cursed item and is not accursed, and the player pays anyway (sic): a
- * cursed character gets nothing.
+ * cursed character gets nothing (Champions and Death Knights of Krynn
+ * cast it for the cursed and ask the others).
  */
 void TempleRemoveCurse(void)
 {

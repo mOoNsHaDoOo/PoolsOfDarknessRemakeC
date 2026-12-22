@@ -209,7 +209,9 @@ void AdjustLevelHitPoints(struct Player *pl, int16_t class_mask, int16_t classes
             hp += roll;
             con_hp = (int16_t)ConHpAdjustment(pl, cls) * dice + con_hp;
         } else {
-            /* beyond the hit dice (the original sets, does not add) */
+            /* beyond the hit dice: the original sets, does not add (sic: the
+             * points rolled for the classes before this one are lost; the
+             * same in Champions and Death Knights of Krynn) */
             switch (cls) {
             case CL_CLERIC:
             case CL_RANGER:

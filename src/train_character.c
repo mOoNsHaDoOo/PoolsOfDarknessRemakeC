@@ -252,7 +252,8 @@ void TrainCharacter(void)
     if (!IsModifyingNewCharacter()) {
         /* among the training classes, the one whose next level needs most
          * experience; 'level' is still the level of the last class of the
-         * loop above, not of each class (sic) */
+         * loop above, not of each class (sic; the same in Champions and
+         * Death Knights of Krynn, which have only this comparison) */
         best = 0;
         for (cls = 0; cls < CLASS_COUNT; cls++) {
 #ifdef POD_FIX_BUGS
@@ -346,7 +347,10 @@ void TrainCharacter(void)
 
     if (!IsModifyingNewCharacter()) {
         /* a new magic-user level teaches a spell; so does every training of
-         * a ranger above level 8, whether his ranger level rose or not */
+         * a ranger above level 8, whether his ranger level rose or not (as
+         * in Champions of Krynn; Death Knights of Krynn also wants the
+         * ranger level to rise).  Outside FreeTraining the racial limits
+         * keep a multi-class ranger at level 8 or below, so the two agree */
         if (CurrentPlayer->level[CL_MAGE] > old_mage_level
             || CurrentPlayer->level[CL_RANGER] > 8) {
             spell_cursor = -1;

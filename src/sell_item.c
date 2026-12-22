@@ -2,8 +2,9 @@
  *
  * The sell command of a shop's item screen: the shopkeeper offers half the
  * value of the item (for a group: of each piece, arrows and bolts by the
- * score).  An item worth nothing can be left to him.  Coins the character
- * cannot carry go to the money pool.
+ * score; Champions of Krynn divided every group by 20).  An item worth
+ * nothing can be left to him.  Coins the character cannot carry go to the
+ * money pool.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */

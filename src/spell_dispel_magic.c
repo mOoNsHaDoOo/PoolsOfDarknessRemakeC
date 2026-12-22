@@ -24,7 +24,8 @@ extern __far char MsgDispelAffected[];  /* $4181C */
  * Chance to dispel a cloud of the given level: 50%, plus 5% per level the
  * caster has more, minus 2% per level less.  The original computes the
  * last case with the level of the last effect tried (EffectLevel) instead
- * of the cloud's (sic).
+ * of the cloud's (sic; the same in Death Knights of Krynn, not in
+ * Champions of Krynn).
  */
 int8_t DispelRoll(int16_t target_level, uint8_t *caster_level)
 {
@@ -46,7 +47,9 @@ int8_t DispelRoll(int16_t target_level, uint8_t *caster_level)
 /*
  * SpellDispelMagic   [$415ce]
  * Effects: the same chance as DispelRoll against the level kept in the
- * effect parameter (permanent effects are never dispelled).
+ * effect parameter (permanent effects are never dispelled), on every
+ * target (Champions and Death Knights of Krynn look at the first target
+ * as many times as there are targets).
  * In combat, also the clouds on the 9 cells around the cell aimed at.
  */
 void SpellDispelMagic(void)

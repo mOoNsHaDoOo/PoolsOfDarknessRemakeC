@@ -401,7 +401,8 @@ static void lose_constitution_hit_points(struct Player *pl, uint16_t *raise_dead
  * one per spell used).  Restoration: the original moves the pointer to the
  * counter instead of the counter, so after one restoration it reads the
  * word before it (in CampFixParty's frame); cure blindness heals the
- * current player instead of the member and is not counted.
+ * current player instead of the member and is not counted (the same in
+ * Death Knights of Krynn, which counts its other cures correctly).
  */
 void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_dead,
              uint16_t *neutralize_poison, uint16_t *stone_to_flesh, uint16_t *heal,

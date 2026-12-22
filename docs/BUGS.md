@@ -180,6 +180,8 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   è di livello più basso della nube, la penalità usa il livello
   dell'ultimo effetto esaminato invece di quello della nube.
   `DispelRoll`, `src/spell_dispel_magic.c`. Corretto con `POD_FIX_BUGS`.
+  (Lo stesso errore è in Death Knights of Krynn; Champions of Krynn usa il
+  livello della nube.)
 * **[visibile] La pozione di guarigione superiore cura quanto quella
   normale.** `PotionOfExtraHealing`, `src/potion_extra_healing.c`.
   Corretto con `POD_FIX_BUGS`. (3d8+3, come la pozione di AD&D.)
@@ -197,7 +199,9 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
 * **[visibile] Tiri salvezza dei multiclasse.** Il bonus di costituzione
   (da un oggetto o da costituzione 19-25) viene sommato una volta per ogni
   classe del personaggio. `ComputeSavingThrows`, `src/dual_class.c`.
-  Corretto con `POD_FIX_BUGS`.
+  Corretto con `POD_FIX_BUGS`. (Champions e Death Knights of Krynn hanno lo
+  stesso errore, anzi peggiore: il bonus si somma a ognuno degli otto
+  passaggi del ciclo delle classi, anche per le classi senza livelli.)
 * **[raro] Bonus di costituzione fuori tabella.** Per una costituzione
   fuori da 4..20 il bonus ai tiri salvezza è il valore rimasto in un
   registro del chiamante. `EffectConSaveBonus` (`con_save_bonus`),
@@ -226,7 +230,7 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   Durante il riposo gli effetti a tempo si aggiornano solo se qualche
   membro è segnato, ma la ricerca parte dal secondo: se è segnato solo il
   primo, non succede nulla. `ExpireEffects`, `src/rest_time.c`. Corretto
-  con `POD_FIX_BUGS`.
+  con `POD_FIX_BUGS`. (Death Knights of Krynn parte dal primo membro.)
 
 ## Accampamento e templi
 
@@ -240,6 +244,9 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   (questo senza effetti: il tempo ripetuto non supera mai il più lungo).
   `CampFix`, `CountPartyAilments`, `ComputeHealTime`, `src/camp_fix.c`,
   `CampFixParty`, `src/camp_fix_party.c`. Corretto con `POD_FIX_BUGS`.
+  (In Death Knights of Krynn, che non ha il ripristino, i contatori sono
+  giusti e i morti vengono contati; la cura della cecità sul personaggio
+  corrente e i tempi ripetuti ci sono anche lì.)
 * **[visibile] Il paladino non cura mai le malattie.** Non viene cercata
   nessuna malattia: il bersaglio risulta sempre sano e, se il giocatore
   insiste, si consuma solo una cura del paladino. `PaladinCureDisease`,
@@ -247,7 +254,9 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
 * **[visibile] Togli maledizione al tempio.** La condizione è rovesciata:
   l'incantesimo viene lanciato solo se il personaggio non ha oggetti
   maledetti e non è maledetto; chi è maledetto paga e non ottiene nulla.
-  `TempleRemoveCurse`, `src/temple_heal.c`. Corretto con `POD_FIX_BUGS`.
+  `TempleRemoveCurse`, `src/temple_heal.c`. Corretto con `POD_FIX_BUGS`
+  (come in Champions e Death Knights of Krynn, dove la condizione è
+  quella giusta).
 * **[visibile] Cura della cecità al tempio.** Dopo la cura viene stampato
   un testo mai riempito. `TempleCureBlindness`, `src/combat_map.c`.
   Corretto con `POD_FIX_BUGS`. (Il testo è "is cured." della tabella del
@@ -266,7 +275,8 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
 * **[visibile] Guarigione al tempio.** Come l'incantesimo: lascia 1d4
   punti mancanti e non cura nulla se ne mancano meno di 1d4.
   `TempleCureWounds`, `src/temple_cures.c`. Non corretto: guarire tutto
-  tranne 1d4 punti è la regola dell'incantesimo in AD&D.
+  tranne 1d4 punti è la regola dell'incantesimo in AD&D, e Champions e
+  Death Knights of Krynn fanno lo stesso.
 
 ## Oggetti, tesori e negozi
 
@@ -294,7 +304,8 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
 * **[visibile] Divisione del denaro.** La parte di un personaggio
   giocante sotto incantamento viene contata ma non data a nessuno, e
   nemmeno lasciata nel fondo: sparisce. `SharePooledMoney`,
-  `src/share_pooled_money.c`. Corretto con `POD_FIX_BUGS`.
+  `src/share_pooled_money.c`. Corretto con `POD_FIX_BUGS`. (Lo stesso
+  errore è in Champions e Death Knights of Krynn.)
 * **[visibile] Pergamene in un fascio.** Per un contenitore il controllo
   guarda i segni del contenitore stesso invece di quelli degli oggetti
   dentro: la domanda "va bene perderlo?" per un fascio non viene mai fatta
@@ -306,7 +317,8 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   controllata. `TreasureMenu`, `src/treasure_menu.c`. Corretto con
   `POD_FIX_BUGS` (l'incantesimo si lancia solo se trovato nel giro).
 * **[interno] Lista delle monete non liberata** uscendo dal menu per
-  prendere denaro. `TakeMoney`, `src/take_money.c`.
+  prendere denaro (anche in Death Knights of Krynn). `TakeMoney`,
+  `src/take_money.c`.
 * **[interno] Tipo di moneta sconosciuto.** Per una lettera non prevista
   il risultato è un registro del chiamante. `ParseCoinType`,
   `src/parse_coin_type.c`.
@@ -330,13 +342,21 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   per scegliere la classe che guadagna un livello in più, il livello usato
   per tutte le classi è quello dell'ultima classe del ciclo precedente.
   `TrainCharacter`, `src/train_character.c`. Corretto con `POD_FIX_BUGS`.
+  (Champions e Death Knights of Krynn hanno solo questo confronto, con lo
+  stesso errore; Pools of Darkness ha aggiunto il secondo, giusto.)
 * **[visibile] Equipaggiamento iniziale.** Il numero di oggetti del
   personaggio viene fissato a 3 qualunque cosa sia stata data, e per le
   voci vuote del corredo viene comunque allocato un oggetto.
   `GiveStartingEquipment`, `src/starting_items.c`. Corretto con `POD_FIX_BUGS`.
-* **[interno] Saggezza minima dei chierici.** Il minimo di 13 per le classi
-  dei chierici non si applica mai: nessuna classe soddisfa insieme i due
-  limiti del test. `ApplyAbilityLimits`, `src/new_character.c`.
+  (Anche Death Knights of Krynn fissa il numero, a 2 o 3, e alloca gli
+  oggetti delle voci vuote.)
+* **[visibile] Saggezza minima dei chierici multiclasse.** Il minimo di 13
+  per le classi da chierico/guerriero a chierico/ladro non si applica mai:
+  i due limiti del test sono scambiati e nessuna classe li soddisfa
+  insieme, quindi un chierico multiclasse può nascere con saggezza da 9 a
+  12. Champions e Death Knights of Krynn hanno il test giusto.
+  `ApplyAbilityLimits`, `src/new_character.c`. Corretto con
+  `POD_FIX_BUGS`.
 * **[interno] Parola segreta di modifica.** Il personaggio dovrebbe poter
   essere modificato anche con una parola sulla riga di comando, ma si
   confrontano gli indirizzi dei testi invece dei testi: non funziona mai.
@@ -345,6 +365,23 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   classe non viene impostata e si usa un registro del chiamante.
   `DrainLevels`, `src/drain_levels.c`. Corretto con `POD_FIX_BUGS`: senza
   livelli il risucchio si ferma e il personaggio è perduto, come prima.
+* **[visibile] Risucchio di livelli a parità di livello.** Quando due
+  classi hanno lo stesso livello, più alto delle altre, il livello viene
+  tolto a quella che ha bisogno di meno esperienza per quel livello; Death
+  Knights of Krynn lo toglie a quella che ne richiede di più (il confronto
+  è rovesciato). `DrainLevels`, `src/drain_levels.c`. Corretto con
+  `POD_FIX_BUGS` come in Death Knights of Krynn.
+* **[visibile] Punti ferita di un livello oltre i dadi vita.** Quando più
+  classi salgono (o scendono) di livello insieme, una classe già oltre i
+  suoi dadi vita (ladro dall'11°, mago dal 12°, ...) assegna i suoi punti
+  fissi invece di sommarli: i punti tirati per le classi che la precedono
+  (chierico, guerriero, paladino, ranger prima del mago e del ladro) vanno
+  persi. Per esempio un mezzelfo guerriero/ladro che sale insieme
+  all'8° livello da guerriero e all'11° da ladro guadagna solo i 2 punti
+  fissi del ladro (divisi per le due classi) invece del tiro del guerriero
+  più quei 2 punti. Champions e Death Knights of Krynn
+  hanno lo stesso errore. `AdjustLevelHitPoints`, `src/list_box.c`. Non
+  corretto.
 * **[interno] Aggiunta di personaggi al gruppo.** Il primo controllo del
   ciclo legge il numero di personaggi giocanti da un registro mai
   impostato. `AddCharacterMenu`, `src/add_character_menu.c`.

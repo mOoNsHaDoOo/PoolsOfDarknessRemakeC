@@ -63,9 +63,10 @@ extern __far char LabelPickClass[];     /* $1F6BF */
  * RollAbilityScores   [$1e7b2]
  * Rolls the six abilities (the best of six 3d6+1, with the racial
  * adjustments: elves dex +1 con -1, dwarves con +1 cha -1, halflings
- * str -1 dex +1) within the limits, gives the base values of a first
- * level character, the first cleric spells, the hit points, then lets
- * the training hall train him to his levels and shows the result.
+ * str -1 dex +1; Champions and Death Knights of Krynn never apply theirs)
+ * within the limits, gives the base values of a first level character,
+ * the first cleric spells, the hit points, then lets the training hall
+ * train him to his levels and shows the result.
  */
 void RollAbilityScores(Player *pl)
 {
