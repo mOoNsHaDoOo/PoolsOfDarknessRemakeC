@@ -131,16 +131,44 @@ void UndoModifyCharacter(void)
  * Keeps the changes: spell slots (a magic-user gets his starting spells
  * again), hit points without the constitution bonus (the average bonus
  * per class, computed in SavedHpMax), base abilities.
+ * The bonuses are added up in the byte SavedHpMax and divided as an
+ * unsigned value (sic): with a constitution of 6 or less (a negative
+ * bonus) and two or three classes the average is wrong, e.g. -2 over two
+ * classes gives 127 instead of -1, and hp_base becomes nonsense (Death
+ * Knights of Krynn sums in a signed word).
  */
 void CommitModifyCharacter(void)
 {
     int8_t cls, ab;
+#ifdef POD_FIX_BUGS
+    int16_t sum;
+#endif
 
     ComputeSpellSlots(CurrentPlayer);
     if (CurrentPlayer->level[CL_MAGE] != 0) {
         ForgetMageSpells();
         GrantStartingSpells(CurrentPlayer);
     }
+#ifdef POD_FIX_BUGS
+    /* fixed: the bonuses added up with their sign */
+    sum = 0;
+    LoopCounter = 0;                /* classes counted */
+    for (cls = 0; cls <= 6; cls++) {
+        if (CurrentPlayer->level[cls] == 0)
+            continue;
+        if (CurrentPlayer->level[cls] < MaxHitDiceLevels[cls]) {
+            if (cls == CL_RANGER)
+                sum += (int8_t)ConHitPointBonus(CurrentPlayer, cls) *
+                       (CurrentPlayer->level[cls] + 1);
+            else
+                sum += (int8_t)ConHitPointBonus(CurrentPlayer, cls) * CurrentPlayer->level[cls];
+        } else {
+            sum += (int8_t)ConHitPointBonus(CurrentPlayer, cls) * (MaxHitDiceLevels[cls] - 1);
+        }
+        LoopCounter++;
+    }
+    SavedHpMax = (uint8_t)(sum / (int16_t)LoopCounter);
+#else
     SavedHpMax = 0;
     LoopCounter = 0;                /* classes counted */
     for (cls = 0; cls <= 6; cls++) {
@@ -160,6 +188,7 @@ void CommitModifyCharacter(void)
         LoopCounter++;
     }
     SavedHpMax = (uint8_t)((int16_t)SavedHpMax / (int16_t)LoopCounter);
+#endif
     CurrentPlayer->hp_base = CurrentPlayer->hp_max - SavedHpMax;
     for (ab = 0; ab <= 5; ab++)
         CurrentPlayer->ability[ab].base = CurrentPlayer->ability[ab].current;

@@ -9,11 +9,11 @@
 	xdef	_FmtDumpedOutBack
 	xdef	_FmtBidsFarewell
 	xdef	_FmtSighOfRelief
-	xref	_AskAreYouSure
+	xref	_DropCharacter
 
 	section	text,code
 
-; _AskAreYouSure [$28604-$286dc] is implemented in C (src/)
+; _DropCharacter [$28604-$286dc] is implemented in C (src/)
 _FmtDropForever:
 	dc.b	'Drop %s forever? ',0
 _MsgDropSure:

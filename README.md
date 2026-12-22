@@ -206,9 +206,9 @@ testi a cui nessuno arriva, resti di altri giochi della serie) è elencato in
 `docs/UNUSED.md`, generato da `tools/unused.py` sul solo eseguibile originale.
 Gli errori del gioco originale che il C conserva (le note "sic") sono
 raccolti in `docs/BUGS.md`; `make fixed` compila `build/pod_fixed`, la
-stessa versione con i bug corretti (opzione `POD_FIX_BUGS`: 33 dei 36
-visibili e 25 dei 27 rari), mentre `make` resta identico all'originale;
-`tools/fixtest.py` prova ogni correzione nell'emulatore 68000 (65 test:
+stessa versione con i bug corretti (opzione `POD_FIX_BUGS`: 35 dei 38
+visibili e 27 dei 30 rari), mentre `make` resta identico all'originale;
+`tools/fixtest.py` prova ogni correzione nell'emulatore 68000 (69 test:
 l'originale mostra il bug, la versione corretta no).
 I valori di `GameMode` sono
 costanti `GM_*` (`GM_COMBAT`, `GM_EXPLORE`, `GM_CAMP`, ...).

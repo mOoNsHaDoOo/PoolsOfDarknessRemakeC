@@ -29,6 +29,13 @@ static void put_char(uint8_t colour, uint8_t background, char ch)
  * cursor when it is inside the box (from the top left corner after
  * clearing the box with clear).  The background is by default that of
  * the rows (lower window from row 23).
+ * When the box is full the wait is skipped if only the last character of
+ * the text is left (start < last instead of start <= last, sic): a final
+ * word of one character after a line that ends at the right edge of the
+ * last row is printed on the row below the box.  Champions and Death
+ * Knights of Krynn compare with the length (word_wrap_text) and wait.
+ * Unlike them, a word that fits but for its space is printed before the
+ * line break (their test is never true).
  */
 void PrintTextBox(int16_t left, int16_t top, int16_t right, int16_t bottom, int16_t colour,
                   int16_t background, int16_t clear, char *text)
@@ -42,7 +49,8 @@ void PrintTextBox(int16_t left, int16_t top, int16_t right, int16_t bottom, int1
     UpdateScreen();
     if (bg == 0)
         bg = (y0 >= MESSAGE_ROW) ? BACKGROUND_LOW : 0;
-    /* sic: the bottom row is checked against the number of columns */
+    /* sic: the bottom row is checked against the number of columns (as
+     * in the Krynn games) */
     if (x0 >= TEXT_COLUMNS || y0 >= TEXT_ROWS || x1 >= TEXT_COLUMNS || y1 >= TEXT_COLUMNS)
         return;
     if (TextColumn < x0 || TextColumn > x1 || TextRow < y0 || TextRow > y1) {
@@ -83,7 +91,12 @@ void PrintTextBox(int16_t left, int16_t top, int16_t right, int16_t bottom, int1
             TextRow++;
             while (start <= last && s[start] == ' ')
                 start++;
+#ifdef POD_FIX_BUGS
+            /* fixed: also when one character is left, as in the Krynn games */
+            if (TextRow > y1 && start <= last) {
+#else
             if (TextRow > y1 && start < last) {
+#endif
                 /* the box is full: wait, clear it, go on at the top
                  * (only up to the end of the word measured: the rest of
                  * it is printed when it is measured again) */

@@ -44,6 +44,9 @@ static uint16_t money_amount(struct Player *pl, int8_t kind)
  * that make sense are offered: items, memorized spells, trading money
  * (not for an NPC in good shape, not in combat), the money (in the vault
  * the vault's entry), the paladin's powers (not in the vault).
+ * (Champions and Death Knights of Krynn let only an active animated NPC
+ * trade; here any NPC out of action, or animated, can.  Their Heal and
+ * Cure entries are never offered.)
  */
 void CharacterViewMenu(uint8_t *done)
 {
@@ -100,7 +103,7 @@ void CharacterViewMenu(uint8_t *done)
         cursor = -1;
         switch (choice) {
         case VIEW_ITEMS:
-            DropItemToVault(done);
+            ItemsMenu(done);
             break;
         case VIEW_SPELLS:
             ChooseSpell(0, 0, &cursor, &has_spells);

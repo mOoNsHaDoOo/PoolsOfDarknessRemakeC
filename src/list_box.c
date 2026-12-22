@@ -105,6 +105,8 @@ int8_t IsDoubleClick(void)
  * fixed points of the levels beyond the hit dice; for a multi-class
  * character the average of his classes.  A human who changed class counts
  * the levels of his former class and those of the new class above them.
+ * (Death Knights of Krynn sets the total instead of adding to it for a
+ * class beyond its hit dice; here the classes are added up.)
  */
 int8_t MaxPossibleHitPoints(struct Player *pl)
 {

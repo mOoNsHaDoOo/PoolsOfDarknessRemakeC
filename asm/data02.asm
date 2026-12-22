@@ -49,7 +49,7 @@
 	xref	_ShowCombatStats
 	xref	_PrintAbilityScore
 	xref	_CharacterViewMenu
-	xref	_DropItemToVault
+	xref	_ItemsMenu
 	xref	_ToggleReadyItem
 	xref	_CountPartyContainerItems
 	xref	_JoinItems
@@ -157,7 +157,7 @@ _ALV_703d2:
 _ALV_703d8:
 	jmp	_CharacterViewMenu
 _ALV_703de:
-	jmp	_DropItemToVault
+	jmp	_ItemsMenu
 _ALV_703e4:
 	jmp	_ToggleReadyItem
 _ALV_703ea:

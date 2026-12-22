@@ -1856,6 +1856,95 @@ def drain_levels_tie(o, x):
           % (r[1],))
     return 'orig %s, fixed %s (fighter, mage)' % tuple(r)
 
+
+@test('RetryFileAccess: giving up after a failed write returns 0, not success')
+def retry_file_access(o, x):
+    def run(e, written):
+        r = e.call('RetryFileAccess', L(e.alloc(16)), L(FAKE_FN), ret_size=1,
+                   stubs={'TryLoadFile': written, 'ChooseMenu': 1})      # ENTRY_EXIT
+        return r
+    gave_up = both(o, x, lambda e: run(e, 0))
+    ok = both(o, x, lambda e: run(e, 1))
+    check(gave_up[0] == 1, 'given up, orig: %d (expected 1, the bug)' % gave_up[0])
+    check(gave_up[1] == 0, 'given up, fixed: %d (expected 0)' % gave_up[1])
+    check(ok == [1, 1], 'written: %s (expected 1 for both)' % ok)
+    return 'given up: orig %d, fixed %d' % tuple(gave_up)
+
+
+@test('PrintTextBox: a last one-letter word after a full box waits and goes to the top')
+def print_text_box_last_char(o, x):
+    def run(e):
+        e.set('TextColumn', 1, 1)
+        e.set('TextRow', 2, 1)                  # the last row of the box
+        e.set('PrintSlowly', 0, 1)
+        text = e.alloc(32)
+        e.mem.w_block(text, b'abcdefghij a\0')  # the first word fills the row
+        e.call('PrintTextBox', W(1), W(1), W(10), W(2), W(15), W(1), W(0), L(text),
+               run=('IsPunctuation', 'StrLength'))
+        last = e.called('PrintCharAt')[-1]
+        return last.w(10) & 0xff, last.w(2), len(e.called('PressButtonToContinue'))
+    r = both(o, x, run)
+    check(r[0] == (ord('a'), 3, 0), 'orig: last char, row, waits %s (expected a on row 3, '
+          'below the box, no wait)' % (r[0],))
+    check(r[1] == (ord('a'), 1, 1), 'fixed: %s (expected a on row 1 after a wait)' % (r[1],))
+    return 'orig row %d, fixed row %d' % (r[0][1], r[1][1])
+
+
+@test('CommitModifyCharacter: a negative constitution bonus averaged with its sign')
+def commit_modify_negative_con(o, x):
+    def run(e):
+        p = new_player(e, hp_max=10)
+        e.setf(p, 'Player', 'level[5]', 1)      # CL_MAGE
+        e.setf(p, 'Player', 'level[6]', 1)      # CL_THIEF
+        e.set('CurrentPlayer', p, 4)
+        e.call('CommitModifyCharacter', stubs={'ConHitPointBonus': 0xff})   # -1 per level
+        return e.f(p, 'Player', 'hp_base')
+    r = both(o, x, run)
+    check(r[0] == (10 - 127) & 0xff, 'orig: hp_base %d (expected 10 - 127, the bug)' % r[0])
+    check(r[1] == 11, 'fixed: hp_base %d (expected 10 + 1)' % r[1])
+    return 'hp_base: orig %d, fixed %d' % tuple(r)
+
+
+@test('AddCharacterMenu: a refused fourth ranger loses the "* " mark of the list')
+def add_character_refused_mark(o, x):
+    def run(e):
+        new_gamevars(e, party_count=3)
+        rangers = [new_player(e) for _ in range(3)]
+        for pl in rangers:
+            e.setf(pl, 'Player', 'level[4]', 1)  # CL_RANGER
+        link_players(e, rangers)
+        names = e.new('TextLine', text=b'BOB\0')
+        files = e.new('TextLine', text=b'BOB.PC\0')
+        added = e.alloc(16)
+        e.mem.w_block(added, b'* BOB\0')
+        record = new_player(e)
+        answers = iter([0, 1])                   # ADD_CHOSEN, then ADD_EXIT
+
+        def list_files(c):
+            e.mem.w32(c.l(0), names)
+            e.mem.w32(c.l(4), files)
+
+        def list_menu(c):
+            e.mem.w32(e.mem.r32(c.sp + 4 + 32), names)   # chosen: the line
+            return next(answers)
+
+        def pool_alloc(c):
+            e.mem.w32(c.l(0), record)
+
+        def load(c):
+            e.setf(c.l(4), 'Player', 'level[4]', 1)       # another ranger
+
+        e.call('AddCharacterMenu', regs={'D2': 0},
+               stubs={'ChooseMenu': 0, 'ListCharacterFiles': list_files, 'ListMenu': list_menu,
+                      'PoolAlloc': pool_alloc, 'MenuEntryAt': files, 'LoadCharacter': load,
+                      'FormatText': added, 'IsNameInParty': 0})
+        return bytes(e.block(names, 8)).split(b'\0')[0], len(e.called('AddToParty'))
+    r = both(o, x, run)
+    check(r[0] == (b'* BOB', 0), 'orig: line, added %s (expected "* BOB" left, none added)'
+          % (r[0],))
+    check(r[1] == (b'BOB', 0), 'fixed: %s (expected "BOB", none added)' % (r[1],))
+    return 'orig %s, fixed %s' % (r[0][0], r[1][0])
+
 # ----------------------------------------------------------------------------
 
 def main():

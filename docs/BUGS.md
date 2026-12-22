@@ -428,6 +428,27 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
 * **[interno] Aggiunta di personaggi al gruppo.** Il primo controllo del
   ciclo legge il numero di personaggi giocanti da un registro mai
   impostato. `AddCharacterMenu`, `src/add_character_menu.c`.
+* **[visibile] Personaggio rifiutato segnato come membro.** Nella lista
+  dei personaggi da aggiungere quello scelto viene segnato con "*" prima
+  dei controlli, e il segno resta quando viene rifiutato (un quarto
+  ranger, un PNG con il gruppo pieno): la lista lo mostra come membro del
+  gruppo e non si può più sceglierlo. Champions e Death Knights of Krynn
+  tolgono il segno. `AddCharacterMenu`, `src/add_character_menu.c`.
+  Corretto con `POD_FIX_BUGS`.
+* **[interno] Personaggio rifiutato.** Viene liberato solo il suo record,
+  non i suoi oggetti e i suoi effetti (come in Champions e Death Knights
+  of Krynn); il controllo "è già nel gruppo?" confronta il record appena
+  caricato con i membri e non è mai vero (i giochi di Krynn confrontano i
+  nomi): i membri non si possono scegliere solo grazie al loro segno "*".
+  `AddCharacterMenu`, `src/add_character_menu.c`.
+* **[raro] Punti ferita di base dopo la modifica.** Confermando la modifica
+  di un personaggio i bonus di costituzione delle sue classi vengono
+  sommati in un byte e divisi senza segno: con costituzione 6 o meno (bonus
+  negativo) e due o tre classi la media è sbagliata (-2 su due classi dà
+  127 invece di -1) e i punti ferita di base, usati quando la costituzione
+  cambia (per esempio dopo una resurrezione), diventano assurdi. Death
+  Knights of Krynn somma con segno. `CommitModifyCharacter`,
+  `src/modify_stats.c`. Corretto con `POD_FIX_BUGS`.
 * **[interno] Protezione dalla copia disattivata.** La parola del diario
   viene confrontata con se stessa: qualunque risposta va bene al primo
   tentativo. `JournalWordCheck`, `src/journal_word_check.c`.
@@ -465,8 +486,22 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
 * **[interno] Disegno del menu di caricamento.** Un test sempre falso.
   `LoadGameMenu`, `src/load_game_menu.c`.
 * **[interno] Riquadro di testo.** La riga inferiore è confrontata con il
-  numero di colonne invece che di righe. `PrintTextBox`,
-  `src/print_text_box.c`.
+  numero di colonne invece che di righe (come in Champions e Death Knights
+  of Krynn). `PrintTextBox`, `src/print_text_box.c`.
+* **[raro] Ultima lettera sotto il riquadro di testo.** Quando il riquadro
+  è pieno l'attesa del tasto e la pulizia vengono saltate se del testo
+  resta solo l'ultimo carattere: una parola finale di una lettera, dopo
+  una riga che arriva al bordo destro dell'ultima riga, viene stampata
+  sulla riga sotto il riquadro. Champions e Death Knights of Krynn
+  confrontano con la lunghezza e aspettano. `PrintTextBox`,
+  `src/print_text_box.c`. Corretto con `POD_FIX_BUGS`.
+* **[raro] Quantità oltre 65535.** Il numero scritto dal giocatore viene
+  restituito in una parola: con un massimo sopra 65535 (il denaro del
+  fondo del gruppo può superarlo) un numero più grande viene troncato a 16
+  bit (70000 diventa 4464) e il personaggio prende meno di quanto chiesto
+  invece di risultare sovraccarico. Death Knights of Krynn richiede il
+  numero se supera 65535. `InputAmount`, `src/input_amount.c`. Non
+  corretto.
 * **[interno] Segni di punteggiatura.** Un carattere che non è nella lista
   fa leggere l'indirizzo 0. `IsPunctuation`, `src/screen_text.c`.
 * **[interno] Gadget.** I tag che dovrebbero cancellare un bit dei flag
@@ -516,6 +551,15 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
 
 ## File e salvataggi
 
+* **[visibile] Salvataggio fallito considerato riuscito.** Se la scrittura
+  del salvataggio non riesce e il giocatore sceglie di uscire dal menu
+  "riprova/esci", la funzione restituisce lo stesso valore di un
+  salvataggio riuscito: la partita viene segnata come salvata (uscendo dal
+  gioco non c'è l'avviso "partita non salvata") e il deposito viene
+  copiato nello slot. Champions e Death Knights of Krynn controllano lo
+  spazio sul disco e non segnano la partita come salvata.
+  `RetryFileAccess`, `src/retry_file_access.c`; `ChooseSaveSlot`,
+  `src/write_save_game.c`. Corretto con `POD_FIX_BUGS` (uscire dà 0).
 * **[visibile] Salvataggio con il gruppo completo.** I personaggi vengono
   scritti solo finché il numero dei membri è sotto 8: con un gruppo di 8
   il file non contiene nessun personaggio. `WriteSaveGame`,

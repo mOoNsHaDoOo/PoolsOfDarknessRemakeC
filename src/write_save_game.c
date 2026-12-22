@@ -76,6 +76,8 @@ int32_t WriteSaveGame(int16_t file)
  * ChooseSaveSlot   [$37260]
  * Asks for the slot (Esc gives up), writes the game into "SavGam<slot>"
  * and, when the slot changed, saves the vault under the new slot too.
+ * A failed save the player gives up is not noticed: RetryFileAccess
+ * returns 1 then (sic, see there).
  */
 void ChooseSaveSlot(void)
 {
