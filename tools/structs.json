@@ -1159,7 +1159,7 @@
   {
    "name": "GameVars",
    "size": 1026,
-   "doc": "Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based). ECL variable N is GameVars + N; the variables $10 (party detects magic), $11/$23 (facing), $2D (square flags), $32 (wall ahead), $34/$35 (x, y) are computed by EclReadVar instead. Use by the scripts (tools/ecldis.py on ECL.GLB): $001-$03F engine variables, $097-$0BE variables reused by every area with its own meaning, $0BF-$0C3 temporaries, $100-$2FF story state (flags set in one area and tested in a few others).",
+   "doc": "Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based). ECL variable N is GameVars + N; the variables $10 (party detects magic), $11/$23 (facing), $2D (square flags), $32 (wall ahead), $34/$35 (x, y) are computed by EclReadVar instead. Use by the scripts (tools/ecldis.py on ECL.GLB; \"area N\" below is block N of ECL.GLB, while current_area and NEW ECL use the game area number of block 0's table): $001-$03B engine variables, $097-$0C8 variables of the current area (cleared by EclStartArea; $0BF-$0C3 temporaries), $0C9-$2EE story state (flags set in one area and tested in a few others), $2EF-$34F string variables, $385 and $3E9 tables where area pairs keep their variables. LOAD PIECES writes a word, clearing the variable after its target. The test areas 1-3 can write any variable $001-$2EF by number.",
    "fields": [
     [
      0,
@@ -1173,21 +1173,21 @@
      "BYTE",
      1,
      "monster_hit_bonus",
-     "to-hit bonus of the monsters (AttackRoll); the scripts raise it (10) before hard fights; EndCombat clears it"
+     "to-hit bonus of the monsters (AttackRoll), signed; the scripts set it before some fights (10, 8, 6, 1, also -2 and -4 in area 34); EndCombat clears it"
     ],
     [
      2,
      "UBYTE",
      1,
      "no_magic",
-     "non zero: spells cannot be cast here (CanUseMagicHere, combat menu, AI)"
+     "non zero: spells cannot be cast (CanUseMagicHere, combat menu, item menu, AI); set and cleared by the scripts of areas 24 and 47"
     ],
     [
      3,
      "UBYTE",
      1,
      "skip_next_step",
-     "255 = the next forward step in exploration is swallowed (DoMoveForward resets it to 0); scripts set it after moving the party or changing area"
+     "255: DoMoveForward makes no step (on the overland map or in a dungeon, where it also resets it to 0); the scripts set it after moving the party; ExploreMenu and LOAD FILES reset it"
     ],
     [
      4,
@@ -1201,35 +1201,35 @@
      "UBYTE",
      1,
      "clock_fraction",
-     "clock: units below the minute (carry at 10; carry table DATA $71DD2)"
+     "clock: tenths of a minute (carry at 10, TimeUnitSizes $71DD2); written by AdvanceTime"
     ],
     [
      6,
      "UBYTE",
      1,
      "minutes",
-     "clock: minutes, units"
+     "clock: minutes, units (carry at 10); shown on the status line; area 5 adds 1"
     ],
     [
      7,
      "UBYTE",
      1,
      "minutes_tens",
-     "clock: minutes, tens"
+     "clock: minutes, tens (carry at 6); shown on the status line"
     ],
     [
      8,
      "UBYTE",
      1,
      "hours",
-     "clock: hours"
+     "clock: hours (carry at 24); shown on the status line; from 14 on DrawSkyGround uses the evening sky; the scripts compare it with 14, area 4 sets 10"
     ],
     [
      9,
      "UBYTE",
      1,
      "days",
-     "clock: days (carry at 30)"
+     "clock: days (carry at 30); area 47 adds 1"
     ],
     [
      10,
@@ -1243,35 +1243,35 @@
      "UBYTE",
      1,
      "years",
-     "clock: years, low byte (carry at 100: the party ages one year, CarryTimeUnits)"
+     "clock: years, low byte (carry at 100: the count drops by 100 and the party members age one year, CarryTimeUnits)"
     ],
     [
      12,
      "UBYTE",
      1,
      "years_high",
-     "clock: years, high byte (SetGameTime)"
+     "clock: years, high byte; written only by SetGameTime (never called), AdvanceTime ignores it"
     ],
     [
      13,
      "UBYTE",
      1,
      "selected_character",
-     "index of a party member picked by a script (LOAD CHARACTER, GETTABLE index after the player chose who does it)"
+     "party member index of the scripts, never touched by the engine: area 42 loops it over the party (LOAD CHARACTER up to party_count); areas 28 and 40 read it without setting it"
     ],
     [
      14,
      "UBYTE",
      1,
      "area_entry_point",
-     "written before NEW ECL / setting the overland position: which entrance of the next area is used"
+     "entrance number (1..5) the scripts store before NEW ECL or a position change; read only by the test area 1 (PRINT): no other program and not the engine test it"
     ],
     [
      15,
      "UBYTE",
      1,
      "turn_undead_penalty",
-     "subtracted from the cleric level in TurnUndead"
+     "subtracted from the cleric level (capped to 10 first) in TurnUndead, level 0 when bigger; the scripts set 6, 8, 9 or 20 in some areas and clear it on entering others"
     ],
     [
      16,
@@ -1292,161 +1292,161 @@
      "UBYTE",
      1,
      "game_speed",
-     "game speed (message delays: WaitGameSpeed)"
+     "game speed 0 (fastest)..9 (MAX_GAME_SPEED), 4 at start: message and animation delays (WaitGameSpeed, put_char, ShowCombatHit); GameSpeedMenu/CombatSpeedMenu; area 47 saves it, sets 5 and restores it, area 4 sets 9"
     ],
     [
      19,
      "UBYTE",
      1,
      "area_map_request",
-     "area map to load (EclLoadFiles, LoadSavedGame -> LoadAreaMap)"
+     "map (GEO block) of the last LOAD FILES in a dungeon (EclLoadFiles, below $7F); LoadSavedGame loads it again with LoadAreaMap"
     ],
     [
      20,
      "UBYTE",
      1,
      "building_is_temple",
-     "1: the building menu opens the temple (TempleMenu); set by the scripts at temples"
+     "1: the building event (EclCombat without monsters) opens TempleMenu and then clears it; also hides selling and identifying in the item menu; set (and sometimes cleared) by the scripts at temples"
     ],
     [
      21,
      "UBYTE",
      1,
      "monsters_removed",
-     "counter of the monsters removed from the combat (RemoveCombatMonsters)"
+     "monsters found inactive (killed or fled) when RemoveCombatMonsters takes the monsters off after a combat; area 42 compares it with 17 and 7"
     ],
     [
      22,
      "UBYTE",
      1,
      "current_area",
-     "number of the area (ECL program) being run: area N sets it to N; copied by AdventureLoop"
+     "game area number (id in the table of ECL.GLB block 0, not the block index) of the program being run: AdventureLoop/EnterArea store EclArea after each start script, AdventureLoop loads that program on resuming; during a start script after NEW ECL it holds the previous program (EclNewEcl), which the scripts test to know where the party comes from; their own writes are overwritten"
     ],
     [
      23,
      "UBYTE",
      1,
      "overland_prev_x",
-     "overland map: previous column"
+     "column before the last step: overland_x before MoveOverland, or PartyX before DoMoveForward in a dungeon (AdventureLoop); the scripts copy it back into $34 to push the party back, and some set it"
     ],
     [
      24,
      "UBYTE",
      1,
      "overland_prev_y",
-     "overland map: previous row"
+     "row before the last step: overland_y before MoveOverland, or PartyY before DoMoveForward in a dungeon (AdventureLoop); the scripts copy it back into $35 to push the party back, and some set it"
     ],
     [
      25,
      "UBYTE",
      1,
      "search_flags",
-     "FLAG_SEARCH (bit 0): search mode, shown on the status line; FLAG_LOOKING (bit 1): a look command (one step of searching) is under way"
+     "FLAG_SEARCH (bit 0): search mode, toggled by the explore menu, shown on the status line, a step takes ten minutes instead of one; FLAG_LOOKING (bit 1): the look command runs the after-step script in search mode (AdventureLoop); the scripts test bit 0 (== 1)"
     ],
     [
      26,
      "UBYTE",
      1,
      "hide_coords",
-     "non zero: the status line does not show x,y"
+     "non zero: the status line does not show x,y and the area map command is refused (unless the cheat argument); writing non zero through ECL also leaves the area map view (EclWriteVar); set 0/1 by the scripts on entering areas"
     ],
     [
      27,
      "UBYTE",
      1,
      "monster_morale",
-     "morale of the monsters of the encounter set by the scripts (40..100): a monster flees when its morale falls below 100 - monster_morale (ForceFlee)"
+     "morale of the monsters of the encounter, set by the scripts (0..100, mostly 70..100): a monster flees when its morale value falls below 100 - monster_morale (ForceFlee)"
     ],
     [
      28,
      "BYTE",
      1,
      "party_movement_bonus",
-     "added to the movement of the party members in combat (ComputeMovement; minimum 1)"
+     "signed, added to the movement of the party members in combat (ComputeMovement; minimum 1); set by areas 24 (-6) and 33; EndCombat clears it"
     ],
     [
      29,
      "UBYTE",
      1,
      "combat_nonlethal",
-     "nonzero: losing the fight does not kill; dying characters are revived with 1 hp after combat (CheckCombatOutcome); cleared with the other combat modifiers"
+     "non zero: losing the fight does not end the game when someone is still up, and dying or dead members get up with 1 hp after the combat (CheckCombatOutcome, ShowCombatResults); never set by the scripts; EndCombat clears it"
     ],
     [
      30,
      "UBYTE",
      1,
      "no_monster_loot",
-     "1: the monsters' items are not collected after the combat"
+     "1: the monsters' items are not added to the treasure after the combat (CollectMonsterLoot); set by the scripts of areas 26, 33, 39, 42, 49; EndCombat clears it"
     ],
     [
      31,
      "UBYTE",
      1,
      "no_combat_xp",
-     "non zero: no experience after the combat (AwardExperience)"
+     "non zero: no experience after the combat (AwardExperience, ShowCombatResults); set and cleared by area 38; EndCombat clears it"
     ],
     [
      32,
      "UBYTE",
      1,
      "party_count",
-     "members in the party (max 8)"
+     "members in the party (max 8): AddToParty, RemoveCurrentMember, ReadSaveGame...; the scripts read it (RANDOM, loops, damage)"
     ],
     [
      33,
      "UBYTE",
      1,
      "left_area",
-     "set when a step leaves the 16x16 area"
+     "1: the last keypad step crossed the edge of the 16x16 area and the party was put on the edge (MoveForward); cleared by MoveForward and EnterArea; tested by the scripts to change area"
     ],
     [
      34,
      "UBYTE",
      1,
      "dungeon_area",
-     "1: dungeon area (3D view, facing in 4 steps for ECL var $11, dungeon combat backdrop)"
+     "0: overland map, else dungeon (3D view; $11 reads the facing in 4 steps; dungeon combat backdrop, maps of LOAD FILES); 1 at start; writing it through ECL switches GameMode (EclWriteVar); set by the overland areas 1, 3, 6, 7, 14, 31, 50"
     ],
     [
      35,
      "UBYTE",
      1,
      "ecl_facing8",
-     "ECL variable $23: PartyFacing in 8 steps (computed by EclReadVar)"
+     "ECL variable $23: PartyFacing in 8 steps (computed by EclReadVar; the byte is not read); the overland areas 6, 14, 31, 50 dispatch on it"
     ],
     [
      36,
      "UBYTE",
      1,
      "full_frame",
-     "1 on the overland map: full-screen picture frame instead of the party list (DrawPictureFrame)"
+     "1 on the overland map: full picture frame (DrawPictureFrame) and the overland menu instead of the explore frame; set 0/1 by the overland areas"
     ],
     [
      37,
      "UBYTE",
      1,
      "overland_x",
-     "overland map: column (0..37)"
+     "overland map: column (0..37), MoveOverland; the overland scripts read and set it"
     ],
     [
      38,
      "UBYTE",
      1,
      "overland_y",
-     "overland map: row"
+     "overland map: row (0..14), MoveOverland; the overland scripts read and set it"
     ],
     [
      39,
      "UBYTE",
      1,
      "difficulty",
-     "difficulty level (DifficultyMenu; 3 at start; used by AttackRoll)"
+     "difficulty level 1..5 (DifficultyMenu; 3 at start): party to-hit bonus in AttackRoll, monster hp * (level + 1) / 4 in EclLoadMonster; areas 24/25 set 5, other scripts scale encounters with it"
     ],
     [
      40,
      "UBYTE",
      1,
      "shop_price_mode",
-     "price calculation of the shop (1: value / 16)"
+     "price factor of the shop as one bit (ShopBuyMenu, ShopBuyItem): 1 value/16, 2 /8, 4 /4, 8 /2, 16 value, 32 x2, 64 x4, 128 x8, other values the value; the scripts set 16, 32 or 64"
     ],
     [
      41,
@@ -1467,14 +1467,14 @@
      "UBYTE",
      1,
      "rest_encounter_period",
-     "rest intervals between encounter checks (0 = none)"
+     "rest steps between two encounter checks (0 = none), AskStopResting; with period 1 and chance 100 the camp menus hide Rest and Fix; set by the scripts, cleared by EclStartArea"
     ],
     [
      44,
      "UBYTE",
      1,
      "rest_encounter_chance",
-     "chance in % of an encounter at each check while resting"
+     "chance in % of an encounter at each check while resting (AskStopResting); set by the scripts (some from tables), cleared by EclStartArea"
     ],
     [
      45,
@@ -1488,42 +1488,42 @@
      "UBYTE",
      1,
      "surprised_sides",
-     "bit (combat_side + 1) set: that side is surprised, initiative -6"
+     "bit (combat_side + 1) set: that side is surprised, initiative -6 in the first round (PrepareCombatTurn); set by the scripts (0, 1, 2) before COMBAT; cleared by CombatMainLoop after the first round and by EndCombat"
     ],
     [
      47,
      "BYTE",
      1,
      "party_hit_bonus",
-     "to-hit bonus of the party, adjusted by difficulty (AttackRoll); the scripts set negative values; EndCombat clears it"
+     "signed to-hit bonus of the party, adjusted by difficulty (AttackRoll); the scripts set 0 or negative values (-1..-11); EndCombat clears it"
     ],
     [
      48,
      "UBYTE",
      1,
      "training_allowed",
-     "nonzero: training is available (training hall menu); 255 while a new character is created, scripts set 127"
+     "non zero: the party menu offers training and class change; the training halls set 127 (area 10: 255); RollAbilityScores sets 255 while a new character trains; cleared when the party menu starts the game (LoadGameMenu)"
     ],
     [
      49,
      "UBYTE",
      1,
      "building_is_vault",
-     "1: the building menu opens the vault (VaultMenu)"
+     "1: the building event (EclCombat without monsters) opens VaultMenu and clears it; set by the scripts of areas 1, 7, 13"
     ],
     [
      50,
      "UBYTE",
      1,
      "ecl_wall_ahead",
-     "ECL variable $32: wall in front of the party (computed, WallAhead)"
+     "ECL variable $32: wall in front of the party (computed, WallAhead); area 42 writes 0 into the byte, which nothing reads"
     ],
     [
      51,
      "UBYTE",
      1,
      "combat_river",
-     "non zero: the wilderness combat map gets a river (PlaceWildStrip)"
+     "non zero: the wilderness combat map gets a river strip (PlaceWildStrip); set 0/1 by the overland areas 3, 6, 14, 31, 50"
     ],
     [
      52,
@@ -1544,42 +1544,42 @@
      "UBYTE",
      1,
      "attacked_friendly",
-     "set by ConfirmAttack when the party attacks non hostile creatures, cleared by StartCombat"
+     "set by ConfirmAttack when the party attacks non hostile creatures, cleared by StartCombat; area 20 tests and clears it"
     ],
     [
      55,
      "UBYTE",
      1,
      "encounter_distance",
-     "distance of the encounter (EclApproach decrements it)"
+     "squares between party and encounter: SETUP MONSTER sets the free steps ahead (at most encounter_distance_start), APPROACH decrements it, EclCombat caps it before the fight; SetupDeployGroups places the sides with it"
     ],
     [
      56,
      "UBYTE",
      1,
      "encounter_distance_start",
-     "starting distance of the encounter (EclSetupMonster)"
+     "starting distance of the encounter (operand of SETUP MONSTER); FreeStepsInDirection sets 2 on the overland map"
     ],
     [
      57,
      "UBYTE",
      1,
      "print_colour",
-     "text colour of EclPrint (0: 10); 11 at start"
+     "colour of PRINT: non zero COLOUR_WHITE, 0 COLOUR_NORMAL (EclPrint); 11 at start; the scripts set 14 before a spoken line and 0 after"
     ],
     [
      58,
      "UBYTE",
      1,
      "area_style",
-     "style of the area: frame (LoadFrame), big picture table DATA $71FA3, combat backdrop"
+     "style of the area 0..4: frame (LoadFrame; 4 uses frame 0), big picture table AreaStyleBigPics $71FA3, sky (0 and 4 outdoors), combat backdrop; writing it through ECL reloads the frame (EclWriteVar)"
     ],
     [
      59,
      "UBYTE",
      1,
      "alt_day_sky",
-     "nonzero: in daytime outdoor areas the sky/ground picture uses frame 3 instead of 1 (DrawSkyGround)"
+     "non zero: in daytime outdoor areas the sky/ground picture uses frame 3 instead of 1 (DrawSkyGround); set by areas 4, 5, 42, 52, tested by 6, 12, 14; area 42 saves it in red_tower_saved_sky"
     ],
     [
      60,
@@ -1593,308 +1593,308 @@
      "UBYTE",
      1,
      "area_var_97",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      152,
      "UBYTE",
      1,
      "area_var_98",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short keep it across NEW ECL"
     ],
     [
      153,
      "UBYTE",
      1,
      "area_var_99",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short keep it across NEW ECL"
     ],
     [
      154,
      "UBYTE",
      1,
      "area_var_9a",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short, the $2EF table of areas 24/25 keep it across NEW ECL"
     ],
     [
      155,
      "UBYTE",
      1,
      "area_var_9b",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short, the $2EF table of areas 24/25 keep it across NEW ECL"
     ],
     [
      156,
      "UBYTE",
      1,
      "area_var_9c",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short, the $2EF table of areas 24/25 keep it across NEW ECL"
     ],
     [
      157,
      "UBYTE",
      1,
      "area_var_9d",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short, the $2EF table of areas 24/25 keep it across NEW ECL"
     ],
     [
      158,
      "UBYTE",
      1,
      "area_var_9e",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short, the $2EF table of areas 24/25 keep it across NEW ECL"
     ],
     [
      159,
      "UBYTE",
      1,
      "area_var_9f",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short, the $2EF table of areas 24/25 keep it across NEW ECL"
     ],
     [
      160,
      "UBYTE",
      1,
      "area_var_a0",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short, the $2EF table of areas 24/25 keep it across NEW ECL"
     ],
     [
      161,
      "UBYTE",
      1,
      "area_var_a1",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short, the $2EF table of areas 24/25 keep it across NEW ECL"
     ],
     [
      162,
      "UBYTE",
      1,
      "area_var_a2",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short, the $2EF table of areas 24/25 keep it across NEW ECL"
     ],
     [
      163,
      "UBYTE",
      1,
      "area_var_a3",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short, the $2EF table of areas 24/25 keep it across NEW ECL"
     ],
     [
      164,
      "UBYTE",
      1,
      "area_var_a4",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short, the $2EF table of areas 24/25 keep it across NEW ECL; area 7 stores a text here (string variable $A4, through $B5)"
     ],
     [
      165,
      "UBYTE",
      1,
      "area_var_a5",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short, the $2EF table of areas 24/25 keep it across NEW ECL"
     ],
     [
      166,
      "UBYTE",
      1,
      "area_var_a6",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short, the $2EF table of areas 24/25 keep it across NEW ECL"
     ],
     [
      167,
      "UBYTE",
      1,
      "area_var_a7",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars, saved_area_vars_short, the $2EF table of areas 24/25 keep it across NEW ECL"
     ],
     [
      168,
      "UBYTE",
      1,
      "area_var_a8",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      169,
      "UBYTE",
      1,
      "area_var_a9",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      170,
      "UBYTE",
      1,
      "area_var_aa",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      171,
      "UBYTE",
      1,
      "area_var_ab",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      172,
      "UBYTE",
      1,
      "area_var_ac",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      173,
      "UBYTE",
      1,
      "area_var_ad",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      174,
      "UBYTE",
      1,
      "area_var_ae",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      175,
      "UBYTE",
      1,
      "area_var_af",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      176,
      "UBYTE",
      1,
      "area_var_b0",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      177,
      "UBYTE",
      1,
      "area_var_b1",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      178,
      "UBYTE",
      1,
      "area_var_b2",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      179,
      "UBYTE",
      1,
      "area_var_b3",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      180,
      "UBYTE",
      1,
      "area_var_b4",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      181,
      "UBYTE",
      1,
      "area_var_b5",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL; areas 21 and 39 use $B5..$C4 as a table indexed by the party y (21) or x (39)"
     ],
     [
      182,
      "UBYTE",
      1,
      "area_var_b6",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      183,
      "UBYTE",
      1,
      "area_var_b7",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      184,
      "UBYTE",
      1,
      "area_var_b8",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      185,
      "UBYTE",
      1,
      "area_var_b9",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      186,
      "UBYTE",
      1,
      "area_var_ba",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      187,
      "UBYTE",
      1,
      "area_var_bb",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      188,
      "UBYTE",
      1,
      "area_var_bc",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      189,
      "UBYTE",
      1,
      "area_var_bd",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      190,
      "UBYTE",
      1,
      "area_var_be",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      191,
      "UBYTE",
      1,
      "script_temp0",
-     "temporary of the scripts: menu choice, results of GETTABLE/COMPARE"
+     "temporary of the scripts (all areas): menu choices, results of GETTABLE/AND/COMPARE; areas 1-3 also use it as a word with script_temp1"
     ],
     [
      192,
      "UBYTE",
      1,
      "script_temp1",
-     "temporary of the scripts"
+     "temporary of the scripts; high byte of the word script_temp0 in areas 1-3; area 33 prints the bytes from here as a string"
     ],
     [
      193,
      "UBYTE",
      1,
      "script_temp2",
-     "temporary of the scripts"
+     "temporary of the scripts; areas 1-3 use it as a word (with script_temp3) to index any variable"
     ],
     [
      194,
      "UBYTE",
      1,
      "script_temp3",
-     "temporary of the scripts"
+     "temporary of the scripts; high byte of the word script_temp2 in areas 1-3"
     ],
     [
      195,
@@ -1908,42 +1908,42 @@
      "UBYTE",
      1,
      "area_var_c4",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      197,
      "UBYTE",
      1,
      "area_var_c5",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      198,
      "UBYTE",
      1,
      "area_map",
-     "id of the loaded area map (LoadAreaMap)"
+     "map id stored by LoadAreaMap (never read by the engine); in the range of the area variables: cleared by EclStartArea and used as an ordinary variable by the scripts of 12 areas (6, 8, 14, 19, 21, 29, 30, 31, 33, 34, 47, 50), so a LOAD FILES overwrites their value"
     ],
     [
      199,
      "UBYTE",
      1,
      "area_var_c7",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      200,
      "UBYTE",
      1,
      "area_var_c8",
-     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+     "variable of the current area, with its own meaning in each area: cleared by EclStartArea (not when a saved game resumes); the area pairs that copy it into saved_area_vars keep it across NEW ECL"
     ],
     [
      201,
      "UBYTE",
      1,
      "phlan_places_seen",
-     "bit flags set on first visit to Phlan sites (park, inn, council, library, bar) in areas 5/12/13"
+     "bit flags of the Phlan places already visited (first-visit scenes): bits 2, 4, 16, 64 in area 5, bits 1, 8, 32, 128 in area 12 (8 also in area 13); area 13 sets 119"
     ],
     [
      202,
@@ -1978,7 +1978,7 @@
      "UBYTE",
      1,
      "council_meeting_bits",
-     "bits for the Phlan council audiences (Sasha, Unhar, Shal) in areas 5/12/13"
+     "bits for the Phlan council audiences (Sasha, Unhar, Shal) in areas 5/12/13; area 13 clears it when the party is back in Phlan"
     ],
     [
      207,
@@ -1992,7 +1992,7 @@
      "UBYTE",
      1,
      "came_to_phlan_from_area39",
-     "area 13 sets it to 1 when arriving from area 39; non-zero skips Rolf's dock meeting"
+     "area 13 sets it to 1 when it is entered from game area 39 (block 24, current_area = 39); non zero skips Rolf's dock meeting"
     ],
     [
      209,
@@ -2034,7 +2034,7 @@
      "UBYTE",
      1,
      "council_mission",
-     "area 12 stores the accepted council mission number; 128 when done (set by areas 11/22/34/38), 255 while offered"
+     "council mission accepted in area 12 (its number; 255 while offered): 1 done in area 34, 2 in area 22, 3 in area 38, 4 in area 11, which set 128; area 12 clears it when the mission is rewarded"
     ],
     [
      215,
@@ -2174,7 +2174,7 @@
      "UBYTE",
      1,
      "zhentil_keep_entry",
-     "area 8: 1 after entering Zhentil Keep, 2 after passing into Manshoon's tower; tested by areas 8/28 to place the party"
+     "area 8: 1 after entering Zhentil Keep, 2 after passing into Manshoon's tower; area 28 tests 2 and sets it back to 1"
     ],
     [
      248,
@@ -2195,7 +2195,7 @@
      "UBYTE",
      1,
      "zk_events",
-     "bits in area 8 (gate guard fight, wounded man, wagon sneak) and bit 128 in area 15 (Mulmaster alarm)"
+     "bits in area 8 (1 gate guard fight, 4 wounded man, 2 wagon sneak) and bits 64/128 in area 15; the area 8 tavern ANDs it with 8 into itself, clearing it (a script slip: bit 8 is never set)"
     ],
     [
      251,
@@ -2209,7 +2209,7 @@
      "UBYTE",
      1,
      "mulmaster_barracks_state",
-     "area 15 counts barracks fights (empty after 8); area 14 reads 255 as Mulmaster sealed"
+     "area 15 counts barracks fights (empty after 8); area 14 shows Mulmaster sealed when it is 255, which no script sets"
     ],
     [
      253,
@@ -2279,7 +2279,7 @@
      "UBYTE",
      1,
      "steading_events_b",
-     "area 10 bit flags (gate opened by hill giants, assassins, fire knife commander)"
+     "area 10 bit flags (gate opened by hill giants, assassins, fire knife commander); area 17 tests bit 64"
     ],
     [
      278,
@@ -2335,7 +2335,7 @@
      "UBYTE",
      1,
      "kimarr_defeated",
-     "set to 1 in area 11 when Kimarr (blue dragon) dies; tested in areas 6 and 11"
+     "set to 1 in area 11 when Kimarr (blue dragon) dies; tested in areas 6, 11 and 12"
     ],
     [
      292,
@@ -2496,7 +2496,7 @@
      "UBYTE",
      9,
      "unused_147",
-     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+     "not referenced, except $14A: area 11 writes a character byte there (SAVE TABLE with base $AB and index 159, a script slip), which nothing reads"
     ],
     [
      336,
@@ -2517,7 +2517,7 @@
      "UBYTE",
      1,
      "thorne_defeated",
-     "set to 255 in area 19 after Thorne is beaten; tested in areas 6, 7, 12, 36"
+     "set to 255 in area 19 after Thorne is beaten; tested in areas 6, 7, 12, 19, 23, 27, 29, 36"
     ],
     [
      339,
@@ -2566,7 +2566,7 @@
      "UBYTE",
      1,
      "zk_dungeon_flags",
-     "area 28 Zhentil Keep dungeon bit flags (examination room, escorts)"
+     "Zhentil Keep dungeon bit flags (examination room, escorts): area 28 sets and clears bits (255 at once), area 29 bits 1, 2 and clears 1 and 8"
     ],
     [
      353,
@@ -2615,7 +2615,7 @@
      "UBYTE",
      1,
      "zk_alarm_guard_count",
-     "area 28: number of guards sent after the alarm at the gate"
+     "area 28: number of guards sent after the alarm at the gate (0, 5, 6, 12; 255 when done); area 29 sets 1"
     ],
     [
      360,
@@ -2650,7 +2650,7 @@
      "UBYTE",
      1,
      "conjurer_alerted",
-     "area 28: the conjuring master has been disturbed"
+     "area 28: the conjuring master has been disturbed (set 1, cleared); area 29 sets it"
     ],
     [
      365,
@@ -2671,7 +2671,7 @@
      "UBYTE",
      1,
      "red_tower_counter_a",
-     "area 42: counter of a repeated action, checked against 4"
+     "area 42: counter raised by one event, compared with 4"
     ],
     [
      368,
@@ -2706,7 +2706,7 @@
      "UBYTE",
      1,
      "red_tower_counter_b",
-     "area 42: counter of a repeated action, checked against 4"
+     "area 42: counter raised by the otyugh escape event, compared with 4"
     ],
     [
      373,
@@ -2734,7 +2734,7 @@
      "UBYTE",
      1,
      "red_tower_alert",
-     "area 42: alarm level of the tower garrison"
+     "area 42: alarm level of the tower garrison (bits 1/2, then 7, 15, 31, 255); area 48 tests 7"
     ],
     [
      377,
@@ -2762,14 +2762,14 @@
      "UBYTE",
      1,
      "tyr_temple_events_a",
-     "area 30 Temple of Tyr bit flags (meeting room, altar stain, braziers lit)"
+     "area 30 Temple of Tyr bit flags (meeting room, altar stain, braziers lit); area 34 sets bit 1"
     ],
     [
      382,
      "UBYTE",
      1,
      "tyr_temple_events_b",
-     "area 30 bit flags (warded paint, vampire's office, bells)"
+     "areas 30/34 bit flags (warded paint, vampire's office, bells)"
     ],
     [
      383,
@@ -2783,28 +2783,28 @@
      "UBYTE",
      1,
      "tyr_temple_events_d",
-     "area 30 bit flags (Priam's fate, vampire's arrows page)"
+     "area 30 bit flags (Priam's fate, vampire's arrows page); area 34 uses bit 8"
     ],
     [
      385,
      "UBYTE",
      1,
      "tyr_temple_cleansed",
-     "set to 1 in area 30 when the braziers and bells are restored; tested in areas 6, 8, 12"
+     "set to 1 in area 30 when the braziers and bells are restored; tested in areas 6, 8, 12, 30, 34"
     ],
     [
      386,
      "UBYTE",
      1,
      "priam_char_index",
-     "areas 30/34: party slot of Priam (LOAD PIECES 'PRIAM'), 255 if absent"
+     "areas 30/34: party slot of Priam from LOAD PIECES 'PRIAM' ($80 added when he is not standing, 255 if absent); LOAD PIECES writes a word, clearing returning_from_crypt"
     ],
     [
      387,
      "UBYTE",
      1,
      "returning_from_crypt",
-     "area 34 sets 1 on its up-stairs so area 30 places the party there; area 30 clears it"
+     "area 34 sets 1 on its up-stairs so area 30 places the party there; area 30 clears it, and so does every LOAD PIECES into priam_char_index (word write)"
     ],
     [
      388,
@@ -2867,7 +2867,7 @@
      "UBYTE",
      1,
      "drow_caves_events_a",
-     "area 20 bit flags (coach, sharp-eyed drow, ladder ambush)"
+     "area 20 bit flags (coach, sharp-eyed drow, ladder ambush); area 26 sets bit 1"
     ],
     [
      397,
@@ -2888,14 +2888,14 @@
      "UBYTE",
      1,
      "saved_char_status",
-     "area 20: status of a character saved by the script (copy of ECL variable $5EE); 6 = not saved"
+     "Traned's status (STATUS_*): areas 20, 26, 28 copy it from his ECL variable $5EE (slot traned_char_index); the scripts also set 6 (dead: not with the party), 1 (area 26) and 5 (area 41, when he leaves); tested above 1 and against 0"
     ],
     [
      400,
      "UBYTE",
      1,
      "came_by_wagon",
-     "area 20 sets it when the party takes the supply wagons; areas 8 and 28 test and clear it"
+     "area 20 sets it when the party takes the supply wagons; area 28 tests it, area 8 tests and clears it"
     ],
     [
      401,
@@ -2944,14 +2944,14 @@
      "UBYTE",
      1,
      "traned_char_index",
-     "areas 20/26: party slot of Traned (LOAD PIECES 'TRANED'), 255 if absent"
+     "areas 20/26/28: party slot of Traned from LOAD PIECES 'TRANED' ($80 added when he is not standing, 255 if absent; the low 3 bits select him); LOAD PIECES writes a word, clearing coach_wrecked"
     ],
     [
      408,
      "UBYTE",
      1,
      "coach_wrecked",
-     "set to 1 in areas 20/26 when the coach crashes or bolts"
+     "set to 1 in areas 20/26 when the coach crashes or bolts; every LOAD PIECES into traned_char_index (areas 20/26/28) clears it (word write)"
     ],
     [
      409,
@@ -2965,7 +2965,7 @@
      "UBYTE",
      1,
      "arcam_caves_events",
-     "area 21 bit flags (Arcam flees, prisoner escape, envoy, bag)"
+     "area 21 bit flags (Arcam flees, prisoner escape, envoy, bag); area 23 uses bit 128"
     ],
     [
      412,
@@ -2986,7 +2986,7 @@
      "UBYTE",
      1,
      "council_missions_done",
-     "bits: 1 Sasha freed (area 11), 2 Priam (area 30), 4 Vala (area 22); listed in area 27"
+     "bits of the finished council missions: 1 area 11, 2 area 30, 4 area 22, 8 area 38, 16 area 43 (31 = all); listed in area 27, compared with council_missions_seen in area 21"
     ],
     [
      415,
@@ -3000,7 +3000,7 @@
      "UBYTE",
      1,
      "council_missions_seen",
-     "area 21: value of council_missions_done at the last visit"
+     "area 21: value of council_missions_done at the last visit (64 at first)"
     ],
     [
      417,
@@ -3014,14 +3014,14 @@
      "UBYTE",
      1,
      "wilderness_terrain",
-     "terrain kind of the wilderness combat map (GenerateWildernessMap)"
+     "terrain kind of the wilderness combat map (GenerateWildernessMap -> CombatTerrainKind); area 23 sets 0 or 1"
     ],
     [
      419,
      "UBYTE",
      1,
      "arcam_merc_teams",
-     "area 21: number of Arcam's mercenary teams left"
+     "area 21: number of Arcam's mercenary teams left; area 27 prints it"
     ],
     [
      420,
@@ -3035,7 +3035,7 @@
      "UBYTE",
      1,
      "arcam_cell_flags",
-     "area 21: bits of the prison cells already visited"
+     "area 21: bits of the prison cells already visited; area 23 uses bits 64/128"
     ],
     [
      422,
@@ -3161,7 +3161,7 @@
      "UBYTE",
      1,
      "doom_clock_tick",
-     "area 45: state of the clock that strikes while the party fights (0, 1, 2)"
+     "areas 45/46: state of the clock that strikes while the party fights (0, 1, 2)"
     ],
     [
      457,
@@ -3196,28 +3196,28 @@
      "UBYTE",
      1,
      "doom_clock_limit",
-     "area 37 sets it (66 or 77): number of clock strikes before the end; area 45 compares doom_clock_strikes with it"
+     "area 37 sets it (66 or 77): number of clock strikes before the end; areas 45/46 compare doom_clock_strikes with it"
     ],
     [
      462,
      "UBYTE",
      1,
      "doom_clock_strikes",
-     "area 45: counts the clock strikes (printed), compared with the limit"
+     "areas 45/46: counts the clock strikes (printed), compared with doom_clock_limit"
     ],
     [
      463,
      "UBYTE",
      1,
      "bane_crystal_taken",
-     "area 45: 255 when a hero grabs the Crystal of Bane, 0 when it drops; tested in area 37"
+     "area 45: 255 when a hero grabs the Crystal of Bane, 0 when it drops; tested in areas 37 and 46"
     ],
     [
      464,
      "UBYTE",
      1,
      "final_area_resumed",
-     "255: the final area is entered again and its introduction is skipped (areas 37, 45, 46)"
+     "255: the final area is entered again and its introduction is skipped (set by areas 45/46, tested by 37 and 47)"
     ],
     [
      465,
@@ -3231,14 +3231,14 @@
      "UBYTE",
      1,
      "gothmenes_palace_events_a",
-     "area 37 bit flags (footsteps, Xoham, dragon circle)"
+     "bit flags of areas 37 (footsteps, Xoham, dragon circle) and 45 (bits 32/128); area 46 tests bits 32/64"
     ],
     [
      467,
      "UBYTE",
      1,
      "gothmenes_palace_events_b",
-     "areas 37/45 bit flags (dragons' terror, secret door, clerics' box)"
+     "areas 37/45/46 bit flags (dragons' terror, secret door, clerics' box)"
     ],
     [
      468,
@@ -3357,14 +3357,14 @@
      "UBYTE",
      1,
      "spider_realm_score_2",
-     "area 53: one of seven event counters (raised as events happen there, set to 6 once above 5)"
+     "area 53: one of seven event counters (raised as events happen there, set to 6 once above 5); area 55 adds 2"
     ],
     [
      494,
      "UBYTE",
      1,
      "spider_realm_score_3",
-     "area 53: one of seven event counters (raised as events happen there, set to 6 once above 5)"
+     "area 53: one of seven event counters (raised as events happen there, set to 6 once above 5); area 55 adds 1"
     ],
     [
      495,
@@ -3378,7 +3378,7 @@
      "UBYTE",
      1,
      "spider_realm_score_5",
-     "area 53: one of seven event counters (raised as events happen there, set to 6 once above 5)"
+     "area 53: one of seven event counters (raised as events happen there, set to 6 once above 5); area 55 adds 1"
     ],
     [
      497,
@@ -3413,7 +3413,7 @@
      "UBYTE",
      1,
      "testing_ground_state",
-     "area 51: 1/2 while in the testing ground, 0 after it is done"
+     "area 51: 1/2 while in the testing ground, 0 after it is done; area 56 tests 1"
     ],
     [
      502,
@@ -3427,7 +3427,7 @@
      "UBYTE",
      1,
      "has_safe_passage_ward",
-     "set to 1 in area 51 when the party takes the ward; Kalistes' pets ignore the party in area 50; area 55 clears it"
+     "set to 1 in area 51 when the party takes the ward; tested in areas 50 (Kalistes' pets ignore the party), 52, 53, 54, 55; area 55 clears it"
     ],
     [
      504,
@@ -3441,14 +3441,14 @@
      "UBYTE",
      1,
      "testing_ground_events",
-     "area 51 bit flags (pens, Balia's room)"
+     "area 51 bit flags (pens, Balia's room); area 56 sets bits 16, 32, 64"
     ],
     [
      506,
      "UBYTE",
      1,
      "testing_trials_done",
-     "area 51: bits for the trial chambers passed (wall, fear, spiders, drider)"
+     "area 51: bits for the trial chambers passed (wall, fear, spiders, drider); area 56 sets bit 64"
     ],
     [
      507,
@@ -3532,7 +3532,7 @@
      "UBYTE",
      1,
      "kalistes_slain",
-     "set in area 52 when the party wins the fight with Kalistes; tested in many areas (6,7,8,12,20,40,41,43,53...) to change events after her death"
+     "set in area 52 when the party wins the fight with Kalistes; tested in areas 6, 7, 8, 12, 20, 23, 28, 29, 36, 40, 41, 43, 50, 53, 55 to change events after her death"
     ],
     [
      521,
@@ -3763,21 +3763,21 @@
      "UBYTE",
      1,
      "subarea_event_id",
-     "event id passed between an area and its companion program (areas 20/26, 21/27, 28/29, 39, 42/48/49): ON GOSUB/GOTO dispatch on it"
+     "event id passed between an area and its companion program (areas 20/26, 21/27, 28/29, 39/49, 42/48): ON GOSUB/GOTO dispatch on it"
     ],
     [
      558,
      "UBYTE",
      1,
      "area_vars_copy_index",
-     "loop index used to copy the 51 area variables to/from the V385 table when switching programs"
+     "loop index (0..50) of the copy of the 51 area variables $97..$C9 to/from saved_area_vars (areas 20/26, 21/27, 28/29, 39/49, 42/48)"
     ],
     [
      559,
      "UBYTE",
      1,
      "area_vars_copy_value",
-     "value temporary of the V385 area variable copy loop"
+     "value temporary of the saved_area_vars copy loop"
     ],
     [
      560,
@@ -3917,7 +3917,7 @@
      "UBYTE",
      1,
      "heart_beat_rate",
-     "area 33 heartbeat value (60 at entry), copied into the area timer V0A0/V0A1"
+     "area 33 heartbeat value (60 at entry, then from script_temp1), copied into area_var_a0"
     ],
     [
      580,
@@ -4022,7 +4022,7 @@
      "UBYTE",
      1,
      "bat_swarm_pending",
-     "area 45: a bat swarm attack is pending, cleared when it is fought"
+     "area 45: a bat swarm attack is pending, cleared when it is fought; area 46 tests it"
     ],
     [
      598,
@@ -4043,7 +4043,7 @@
      "UBYTE",
      1,
      "whispers_heard",
-     "area 37: the party has heard the whispers (tested before a random event)"
+     "area 37: whisper state 0..2 (set at random, tested before an event); area 45 clears it and tests 1"
     ],
     [
      601,
@@ -4162,7 +4162,7 @@
      "UBYTE",
      1,
      "traned_in_party",
-     "1 when Traned joins (areas 41/44), 0 when he dies; tested for his dialogue"
+     "1 when Traned joins (areas 41/44), 0 when he leaves the party (area 41); tested for his dialogue"
     ],
     [
      625,
@@ -4281,28 +4281,28 @@
      "UBYTE",
      1,
      "bane_crystal_destroyed",
-     "set to 255 in area 47 when Bane's crystal turns to dust (end game); tested in Phlan and other towns (6, 8, 12, 13, 15)"
+     "set to 255 in area 47 when Bane's crystal turns to dust (end game); tested for 255 in areas 8, 12, 13, 15, 47; area 6 compares it with 1, never true"
     ],
     [
      751,
      "UBYTE",
      1,
      "unused_2ef",
-     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+     "first byte of the script string variable at $2EF (see unused_2f0); areas 24/25 also keep their variables $9A..$A7 in $2EF..$2FC while the other one of the pair runs"
     ],
     [
      752,
      "UBYTE",
      149,
      "unused_2f0",
-     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+     "string variables of the scripts (operand type $81, NUL ended, from $2EF): $2EF, $2F9, $303, $30D, $317, $32B, $33F, texts up to 21 characters (through $34F); $2F0..$2FC also hold the table of areas 24/25; $350..$384 not referenced"
     ],
     [
      901,
      "UBYTE",
      51,
      "saved_area_vars",
-     "51-byte table where an area saves V097.. before switching to its companion program and restores them after (areas 20-29, 39, 42, 45, 48, 49)"
+     "51-byte table: areas 20/26, 21/27, 28/29, 39/49, 42/48 copy $97..$C9 here before NEW ECL to the companion program and back at its start; area 45 uses the first 41 bytes for $98..$C0 (going to area 46)"
     ],
     [
      952,
@@ -4316,7 +4316,7 @@
      "UBYTE",
      16,
      "saved_area_vars_short",
-     "16-byte table holding V098.. across the area pairs 33/35, 41/44, 51/56, 52/54, 53/55"
+     "16-byte table holding $98..$A7 across the area pairs 33/35, 41/44, 51/56, 52/54, 53/55"
     ],
     [
      1017,
