@@ -7,7 +7,7 @@
 
 /* a row of a screen plane (40 bytes), as ScrollPlanes moves it */
 struct PlaneRowHalf {
-    uint32_t longs[5];
+    uint32_t longs[5];                  /* 20 bytes, moved by longs */
 };
 struct PlaneRow {
     struct PlaneRowHalf left;

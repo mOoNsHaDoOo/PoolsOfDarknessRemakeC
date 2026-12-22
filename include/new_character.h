@@ -9,8 +9,8 @@
 /* RaceAgeTable (DATA $7119C): ages by race (10 bytes a race); from these
  * ages the abilities change */
 struct RaceAges {
-    uint16_t base;
-    uint16_t middle_age;
+    uint16_t base;                      /* never read */
+    uint16_t middle_age;                /* years: above each age the abilities change */
     uint16_t old;
     uint16_t venerable;
     uint16_t ancient;

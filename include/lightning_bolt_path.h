@@ -10,17 +10,17 @@
 /* bytes of the original frame (-3..-1), in the same order: the outputs of
  * CombatMapCell are written as in the original */
 struct BoltCell {
-    uint8_t pad;
-    uint8_t occupant;                 /* combatant on the cell reached */
-    uint8_t cell;                     /* map cell reached */
-    uint8_t last_occupant;            /* combatant last hit */
+    uint8_t pad;                      /* never used */
+    uint8_t occupant;                 /* combatant on the cell reached (0: none) */
+    uint8_t cell;                     /* terrain code of the cell reached (0: off the map) */
+    uint8_t last_occupant;            /* combatant last hit (first: the one at the start) */
 };
 
 
 /* bytes of the original frame (-2..-1): the outputs of CombatMapCell */
 struct HitCell {
-    uint8_t cell;
-    uint8_t occupant;
+    uint8_t cell;                     /* terrain code (never read) */
+    uint8_t occupant;                 /* combatant on the cell (0: none) */
 };
 
 

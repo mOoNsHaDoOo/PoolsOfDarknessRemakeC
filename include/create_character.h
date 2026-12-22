@@ -9,10 +9,10 @@
  * just below the new record; the last 4 bytes stand for the frame pointer
  * the original saved there (SAS/C does not use one) */
 struct CreateCharacterFrame {
-    char question[41];
+    char question[41];          /* the save question (FmtSaveQuestion) */
     char pad;
-    struct Player character;
-    uint8_t saved_frame_pointer[4];
+    struct Player character;    /* the new character (NewCharacter points here) */
+    uint8_t saved_frame_pointer[4];     /* never used */
 };
 
 void CreateCharacter(void);

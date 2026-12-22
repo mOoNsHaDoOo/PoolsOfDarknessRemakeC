@@ -6,10 +6,10 @@
 /* bytes of the original frame (-3..-1), in the same order: the outputs of
  * CombatMapCell are written as in the original */
 struct DispelFrame {
-    uint8_t pad;
+    uint8_t pad;              /* never used */
     uint8_t parts;            /* parts of the cloud (first: occupant of the cell) */
-    uint8_t cell;
-    uint8_t caster_level;
+    uint8_t cell;             /* terrain code of the cell */
+    uint8_t caster_level;     /* level of the caster (DispelRoll reads it by address) */
 };
 
 

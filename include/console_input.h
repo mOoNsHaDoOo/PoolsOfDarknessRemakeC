@@ -22,9 +22,9 @@ struct PodKeyMap {                      /* struct KeyMap */
 
 /* sprite data of the pointer (PointerImage, BlankPointerData) */
 struct PointerSprite {
-    uint16_t control[2];
+    uint16_t control[2];                /* sprite position/control words (left 0) */
     uint16_t lines[16][2];              /* the two planes of each line */
-    uint16_t end[4];
+    uint16_t end[4];                    /* end of the sprite data (left 0) */
 };
 #define POINTER_SPRITE_SIZE 0x4c        /* bytes of a pointer sprite (chip memory) */
 

@@ -230,8 +230,8 @@ void PlayerCombatTurn(struct Player *pl)
     /* addresses passed to the actions and to BuildCombatMenu; in the
      * order of the original frame (the test writes a word at each) */
     struct {
-        uint8_t done;
-        uint8_t choice;
+        uint8_t done;               /* the turn is over */
+        uint8_t choice;             /* BuildCombatMenu: the key chosen */
     } menu;
     uint8_t spell;
     struct TargetSel aim_result;  /* output of AimCursor, not used */

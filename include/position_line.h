@@ -6,7 +6,7 @@
 
 /* name of a facing (DirectionNames, $71BFA) */
 struct DirectionName {
-    char text[3];
+    char text[3];                       /* abbreviation, NUL-terminated */
 };
 
 int16_t SpellCasterLevel(int16_t spell, int16_t cap);

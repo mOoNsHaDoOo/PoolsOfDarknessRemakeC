@@ -7,8 +7,9 @@
 /* A character record of the import format (the layout of the earlier
  * games of the series), read by ReadImportCharacter and converted by
  * ConvertImportCharacter.  Only the fields the conversion uses are named
- * (the others are unused_*);
- * the pointers are those of the program that wrote the file. */
+ * (the others are unused_*); each one is copied to the Player field of
+ * the same name.  The pointers are those of the program that wrote the
+ * file: next and turn are cleared after the copy. */
 struct ImportRecord {
     char name[16];                    /* +$00 */
     struct AbilityScore ability[6];   /* +$10 */
@@ -17,7 +18,7 @@ struct ImportRecord {
     uint8_t unused_1e[0x4b];          /* +$1E */
     uint8_t study_prep_hours;         /* +$69 */
     uint8_t thac0_base;               /* +$6A */
-    uint8_t race;                     /* +$6B 1-based */
+    uint8_t race;                     /* +$6B 1-based (Player.race + 1) */
     uint8_t char_class;               /* +$6C */
     uint8_t cure_disease_uses;        /* +$6D */
     uint16_t age;                     /* +$6E */
@@ -40,7 +41,8 @@ struct ImportRecord {
     uint8_t import_9d;                /* +$9D */
     uint8_t unused_9e[8];             /* +$9E */
     uint16_t coins[3];                /* +$A6 platinum, gems, jewelry */
-    uint8_t level[7];                 /* +$AC */
+    uint8_t level[7];                 /* +$AC (copied as 8 bytes, with level_former[0],
+                                       *       which is copied again later) */
     uint8_t level_former[7];          /* +$B3 */
     uint8_t sex;                      /* +$BA */
     uint8_t alignment;                /* +$BB */
@@ -65,8 +67,8 @@ struct ImportRecord {
     uint8_t icon_slot;                /* +$F1 */
     uint8_t icon_size;                /* +$F2 */
     uint8_t icon_colour[6];           /* +$F3 */
-    uint8_t creature_flags;           /* +$F9 */
-    uint8_t creature_flags2;          /* +$FA */
+    uint8_t creature_flags;           /* +$F9 copied, then replaced: mammal */
+    uint8_t creature_flags2;          /* +$FA copied, then replaced: person */
     uint8_t unused_fb;                /* +$FB */
     uint8_t item_count;               /* +$FC */
     uint8_t unused_fd;                /* +$FD */

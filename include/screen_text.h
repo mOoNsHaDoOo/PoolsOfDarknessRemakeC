@@ -40,7 +40,7 @@
 
 /* an entry of a picture glib: its 32-colour palette after 8 bytes */
 struct GlibPaletteEntry {
-    uint8_t header[8];
+    uint8_t header[8];                  /* not read here */
     uint8_t colours[0x60];              /* R G B of colours 0..31 */
 };
 

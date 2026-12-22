@@ -34,7 +34,7 @@ void SpellSummon(void)
     struct {
         uint8_t floor_tile;     /* the free floor of this map */
         uint8_t occupant;       /* CombatMapCell: combatant in the cell */
-        uint8_t floor;          /* CombatMapCell: the cell's floor */
+        uint8_t floor;          /* CombatMapCell: terrain code of the cell */
         uint8_t count;          /* creatures gated in */
     } cell;
     int8_t anchor_x, anchor_y;

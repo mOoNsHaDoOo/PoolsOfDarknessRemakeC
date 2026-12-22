@@ -45,11 +45,11 @@ void DeleteCharacterMenu(void)
     int8_t choice;
     struct TextLine *file;
     struct {
-        uint8_t pad;
+        uint8_t pad;              /* never used */
         uint8_t redraw;           /* ListMenu: draw the list again */
         int16_t selected;          /* ListMenu: line chosen */
-        uint8_t pad2;
-        char question[41];
+        uint8_t pad2;             /* never used */
+        char question[41];        /* the first question (FmtDeleteForever) */
         struct TextLine *line;  /* ListMenu: the line chosen */
         struct TextLine *files; /* file names, one per line */
         struct TextLine *names; /* the list shown */

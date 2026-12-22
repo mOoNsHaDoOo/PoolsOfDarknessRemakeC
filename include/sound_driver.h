@@ -21,7 +21,7 @@
  * instrument and its own index */
 struct SndPatch {
     struct SndInstrument inst;  /* $00 */
-    uint8_t number;             /* $14 */
+    uint8_t number;             /* $14 its index (set by SndStart, never read) */
     uint8_t pad;                /* $15 */
 };
 
@@ -47,11 +47,12 @@ struct SndMidiArgs {
 /* an event of a score (6 bytes); a command below $80 is a note */
 struct SndEvent {
     uint8_t command;            /* $00 note number or SCORE_EV_* */
-    uint8_t data;               /* $01 note: velocity (high nibble), channel (low) */
+    uint8_t data;               /* $01 channel (low nibble) and, for a note, velocity / 8
+                                 *     (high nibble); SCORE_EV_TEMPO: tempo / 16 */
     uint16_t delta;             /* $02 ticks after the previous event */
     union {
         uint16_t duration;      /* $04 note: ticks it lasts */
-        uint8_t param[2];
+        uint8_t param[2];       /* $04 the other commands: see SCORE_EV_* */
     } u;
 };
 
@@ -73,32 +74,32 @@ struct SndPendingOff {
 
 /* argument block of SC_PLAY_NOTE (on the caller's stack) */
 struct SndNoteCmd {
-    int16_t note;
-    int16_t patch;
-    int16_t duration;
+    int16_t note;               /* MIDI note (bit 7 ignored) */
+    int16_t patch;              /* instrument (index of SndInstruments) */
+    int16_t duration;           /* ticks until the note stops */
     int16_t volume;             /* low byte: velocity */
     int16_t pan;                /* non zero: right */
 };
 
 /* argument block of SC_PLAY_SAMPLE */
 struct SndSampleCmd {
-    int8_t *data;
-    uint32_t length;
-    uint16_t volume;
-    uint16_t period;
+    int8_t *data;               /* the samples (chip memory) */
+    uint32_t length;            /* bytes */
+    uint16_t volume;            /* 0..64 */
+    uint16_t period;            /* Paula period */
     uint16_t flags;             /* bit 0: right, bit 1: stereo pair, bit 3: priority */
 };
 
 /* the record of a patch in a performance file (20 bytes) */
 struct SndPatchRecord {
-    uint16_t number;
-    int16_t tune;
-    int16_t volume;
+    uint16_t number;            /* instrument slot (index of SndInstruments) */
+    int16_t tune;               /* SndInstrument.fine_tune */
+    int16_t volume;             /* SndInstrument.sustain_level */
     uint16_t sample_count;      /* octaves */
     uint32_t attack_size;       /* of the lowest octave, doubled for each next one */
     uint32_t sustain_size;
-    uint16_t attack_count;
-    uint16_t release_count;
+    uint16_t attack_count;      /* points of the attack envelope (follow the record) */
+    uint16_t release_count;     /* points of the release envelope (follow them) */
 };
 
 /* the functions of the voices (src/sound_voices.c) are in sound_voices.h */

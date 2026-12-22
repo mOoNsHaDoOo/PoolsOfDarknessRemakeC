@@ -37,11 +37,11 @@ struct GlibFile {
 
 /* entry 0 of some archives: a table of ids (glib_file_seek_item.c) */
 struct GlibIdRecord {
-    int16_t id;
+    int16_t id;             /* id looked for (GlibFindId, GlibFileHasEntry) */
     int16_t entry;          /* number of the entry holding it */
 };
 struct GlibIdTable {
-    int16_t count;
+    int16_t count;          /* records that follow */
     struct GlibIdRecord records[1];
 };
 

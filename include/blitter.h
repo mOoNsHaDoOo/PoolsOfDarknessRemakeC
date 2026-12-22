@@ -9,9 +9,9 @@
 struct BlitRegs {
     uint16_t con0, con1;            /* BLTCON0/1 */
     uint16_t first_mask, last_mask; /* BLTAFWM/ALWM */
-    uint8_t *c_ptr, *b_ptr, *a_ptr, *d_ptr;
-    int16_t  c_mod, b_mod, a_mod, d_mod;
-    uint16_t c_data, b_data, a_data;
+    uint8_t *c_ptr, *b_ptr, *a_ptr, *d_ptr; /* BLTCPT ... BLTDPT */
+    int16_t  c_mod, b_mod, a_mod, d_mod;    /* BLTCMOD ... BLTDMOD, bytes */
+    uint16_t c_data, b_data, a_data;        /* BLTCDAT ... BLTADAT */
     uint16_t size;                  /* BLTSIZE: written last, starts the blit */
 };
 union BlitShadowRegs {

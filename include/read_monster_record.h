@@ -6,10 +6,12 @@
 #define MONSTER_BUFFER_SIZE  0x272
 #define MONSTER_PACKED_END   0x269   /* the packed data is moved to end here */
 
-/* An effect and an item as stored in the monster file. */
+/* An effect and an item as stored in the monster file: the fields of
+ * Effect up to its next pointer, and of Item from type on (copied over
+ * them, the same names). */
 struct MonsterFileEffect {
     uint8_t type, pad;
-    uint16_t duration;                /* byte order of the PC version */
+    uint16_t duration;                /* byte order of the PC version (swapped on reading) */
     uint8_t param, call_on_remove;
 };
 struct MonsterFileItem {              /* Item from .type to the end */
@@ -17,7 +19,7 @@ struct MonsterFileItem {              /* Item from .type to the end */
     uint8_t name_word[3];
     int8_t bonus, save_bonus;
     uint8_t readied, ident_flags, cursed;
-    uint16_t weight;
+    uint16_t weight;                  /* PC byte order, like value */
     uint8_t quantity, pad_b;
     uint16_t value;
     uint8_t spell_slot[4];
@@ -28,7 +30,7 @@ struct MonsterFileItem {              /* Item from .type to the end */
  * Player followed by the counts and the lists of effects and items. */
 union MonsterBuffer {
     struct {
-        uint8_t length_high, length_low;
+        uint8_t length_high, length_low;  /* size of the unpacked record, high byte first */
         uint8_t packed[MONSTER_BUFFER_SIZE - 2];
     } file;
     struct {

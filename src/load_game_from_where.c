@@ -42,7 +42,7 @@ static void load_game_from_where(char *extension)
     /* as in the original frame, the byte ScanDirNextFiltered writes (an
      * entry is a directory) is just before the flags of the slots */
     struct {
-        uint8_t is_dir;
+        uint8_t is_dir;             /* ScanDirNextFiltered: a directory (not read) */
         int8_t found[SLOT_COUNT];   /* slot A.. holds a saved game */
         int16_t even;                /* puts the structure on an even address */
     } scan;

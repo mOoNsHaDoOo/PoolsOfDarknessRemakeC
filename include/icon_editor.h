@@ -17,7 +17,8 @@
 /* IconPaletteColours (DATA $70E28): the 4 x 4 colour grid of the editor,
  * by row (IconPaletteColours[row].colour[column]) */
 struct PaletteRow {
-    uint16_t colour[4];
+    uint16_t colour[4];                 /* screen pen of the square (its index in
+                                         * IconColourMap is the icon colour) */
 };
 
 void IconEditorTextEnd(void);       /* assembler: the end of a text, not code */

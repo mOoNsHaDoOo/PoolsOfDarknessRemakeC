@@ -7,9 +7,10 @@
 /* LoadedPictures (DATA $77A48): pictures loaded by id; slot 0 is the big
  * picture (BigPicture, $77A4A) */
 struct LoadedPicture {
-    uint8_t id;                     /* $FF: none */
+    uint8_t id;                     /* picture id ($FF: none); only set at the start */
     uint8_t loaded;                 /* set to 1 for slot 0 only; never read */
-    struct PictureSlot *picture;
+    struct PictureSlot *picture;    /* the picture (NULL: none); slot 0 is used as
+                                     * BigPicture, the others are only cleared */
 };
 
 /* EclCode points $8000 before the ECL program: it is indexed by the ECL

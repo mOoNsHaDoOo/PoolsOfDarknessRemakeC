@@ -17,11 +17,13 @@
 /* the map of an area (GeoPlanes, loaded from a GEO file): four planes of
  * 16 x 16 squares, [y][x] */
 struct AreaMap {
-    uint8_t walls_ne[AREA_SIZE][AREA_SIZE];   /* wall north (high nibble), east (low) */
-    uint8_t walls_sw[AREA_SIZE][AREA_SIZE];   /* wall south (high nibble), west (low) */
-    uint8_t flags[AREA_SIZE][AREA_SIZE];      /* flags of the square */
-    uint8_t passage[AREA_SIZE][AREA_SIZE];    /* 2 bits per side (N, E, S, W from bit 0): can be
-                                                 crossed */
+    uint8_t walls_ne[AREA_SIZE][AREA_SIZE];   /* wall type north (high nibble), east (low);
+                                                 0: no wall */
+    uint8_t walls_sw[AREA_SIZE][AREA_SIZE];   /* wall type south (high nibble), west (low) */
+    uint8_t flags[AREA_SIZE][AREA_SIZE];      /* flags of the square (SquareFlags) */
+    uint8_t passage[AREA_SIZE][AREA_SIZE];    /* 2 bits per side (N, E, S, W from bit 0): the
+                                                 wall on that side can be crossed (0: blocked;
+                                                 not read where there is no wall) */
 };
 
 /* one wall type of the wall definitions (WallDefs): the symbol drawn in

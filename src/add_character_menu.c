@@ -59,7 +59,7 @@ void AddCharacterMenu(void)
     char *file;
     struct Player *member;
     struct {
-        uint8_t pad;
+        uint8_t pad;              /* never used */
         uint8_t redraw;           /* ListMenu: draw the list again */
         int16_t selected;          /* ListMenu: line chosen */
         struct Player *pl;      /* the character being added */

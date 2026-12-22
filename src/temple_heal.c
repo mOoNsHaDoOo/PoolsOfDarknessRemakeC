@@ -106,8 +106,8 @@ void TempleRestoration(void)
 /* state of the list menu, in the order of the original frame */
 struct HealMenuState {
     int16_t cursor;                        /* ListMenu: line chosen */
-    uint8_t pad;
-    uint8_t redraw;
+    uint8_t pad;                           /* never used */
+    uint8_t redraw;                        /* ListMenu: draw the list again */
     TextLine *chosen;                   /* ListMenu: the line chosen (first the
                                          * head of the list while it is filled) */
     TextLine *first;                    /* the list */

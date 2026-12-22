@@ -37,11 +37,14 @@
 
 /* locals of CheckCombatantInCloud, laid out as in the original frame */
 struct CloudCheckFrame {
-    uint8_t pad;
-    uint8_t cloud;                  /* -$0B */
-    Effect *nausea;                 /* -$0A */
-    Effect *helpless;               /* -$06 */
-    uint8_t x, y;                   /* -$02, -$01 */
+    uint8_t pad;                    /* -$0C never used */
+    uint8_t cloud;                  /* -$0B cloud code under the combatant (ProbeCombatStep's
+                                     *       special cell; 0: none) */
+    Effect *nausea;                 /* -$0A nausea effect found by FindEffect (only tested) */
+    Effect *helpless;               /* -$06 helplessness effect found by FindEffect; also
+                                     *       given to the nausea handler (sic), maybe unset */
+    uint8_t x, y;                   /* -$02, -$01 not coordinates: ProbeCombatStep's occupant
+                                     *       and terrain results; never read */
 };
 
 void MakeRandomScroll(struct ItemRecord *item);

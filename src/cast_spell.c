@@ -236,12 +236,12 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
      * test writes words through the even pointers passed to the callees */
     struct {
         uint16_t distance;               /* LineOfSight: length seen */
-        uint8_t floor;                  /* CombatMapCell: floor of the cell */
+        uint8_t floor;                  /* CombatMapCell: terrain code (never tested) */
         uint8_t occupant;               /* CombatMapCell: combatant in the cell */
         uint8_t found[30];              /* combatants met, ended by 0 */
         uint8_t steps[50];              /* directions of the steps of the line */
-        int8_t last_step;
-        uint8_t done;
+        int8_t last_step;               /* index of the last entry of steps */
+        uint8_t done;                   /* the walk along the line is over */
         struct Line line;
         int8_t end2_y, end2_x;          /* ends of the two side lines */
         int8_t end1_y, end1_x;
