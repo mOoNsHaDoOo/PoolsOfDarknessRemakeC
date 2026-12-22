@@ -404,8 +404,10 @@ class Runner:
             ent = B_ENTRIES if (self.name == 'A' and B_CODE[0] <= x < B_CODE[1]) else self.entries
             if x in ent:
                 return ('FN', ent[x])
-            if self.mem.r16(x) == 0x4ef9 and self.mem.r32(x + 2) in self.entries:
-                return ('FN', self.entries[self.mem.r32(x + 2)])     # ALV made by slink
+            # ALV made by slink (in B's code: its target is in B's entries,
+            # also when A's memory holds that code)
+            if self.mem.r16(x) == 0x4ef9 and self.mem.r32(x + 2) in ent:
+                return ('FN', ent[self.mem.r32(x + 2)])
             return ('PTR', bytes(self.mem.r_block(x, 16)).split(b'\0')[0])
         # an ALV thunk (jmp abs.l in DATA) stands for the function it jumps to
         if 0x70000 <= x < 0x77fdc and self.mem.r16(x) == 0x4ef9:
