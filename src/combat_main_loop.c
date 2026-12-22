@@ -263,7 +263,7 @@ void PlayerCombatTurn(struct Player *pl)
                 break;
             case CMB_USE:
                 MenuSelection = 2;
-                DropItemToVault(&menu.done);
+                ItemsMenu(&menu.done);
                 ComputeAttacksThisRound(pl);
                 if (!menu.done)
                     CenterViewOnCursor();

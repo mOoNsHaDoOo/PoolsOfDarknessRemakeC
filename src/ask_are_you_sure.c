@@ -15,11 +15,13 @@ extern __far char FmtBidsFarewell[];    /* $28713 */
 extern __far char FmtSighOfRelief[];    /* $28729 not dropped */
 
 /*
- * AskAreYouSure   [$28604]
+ * DropCharacter   [$28604]
  * The member's file is deleted and he leaves the party; in any case the
- * party list is shown again.
+ * party list is shown again.  (Formerly named AskAreYouSure: it is the
+ * drop_character of Champions and Death Knights of Krynn, which have the
+ * same two questions and messages.)
  */
-void AskAreYouSure(void)
+void DropCharacter(void)
 {
     char question[41];
 

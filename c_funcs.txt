@@ -403,7 +403,7 @@
 0x280e0 IsNameInParty
 0x28112 AddCharacterMenu
 0x283de DeleteCharacterMenu
-0x28604 AskAreYouSure
+0x28604 DropCharacter
 0x28748 SetExploreFrameFlag
 0x28750 ApplyWeaponStats
 0x2888c ApplyArmorMovement
@@ -609,7 +609,7 @@
 0x312d2 PrintAbilityScore
 0x3149e CharacterViewMenu
 0x316e6 AskLoseScrollSpells
-0x3190a DropItemToVault
+0x3190a ItemsMenu
 0x31fb6 ApplyItemSpecial
 0x3212a ToggleReadyItem
 0x3237a TradeItem

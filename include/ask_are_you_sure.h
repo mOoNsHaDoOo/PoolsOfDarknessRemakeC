@@ -3,6 +3,6 @@
 #ifndef POD_ASK_ARE_YOU_SURE_H
 #define POD_ASK_ARE_YOU_SURE_H
 
-void AskAreYouSure(void);
+void DropCharacter(void);
 
 #endif

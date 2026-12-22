@@ -68,7 +68,7 @@ void AltMenu(void)
             break;
         case ALT_DROP:
             if (GameVars->party_count > 1) {
-                AskAreYouSure();
+                DropCharacter();
                 MenuSelection = highlight;
             }
             break;

@@ -1205,7 +1205,7 @@
  ],
  "0x35790": [
   "DeleteCharacterFile",
-  "from AskAreYouSure: MakeFileName(name)+'pc' and TryLoadFile mode 3 (FileDelete)"
+  "from DropCharacter: MakeFileName(name)+'pc' and TryLoadFile mode 3 (FileDelete)"
  ],
  "0x357de": [
   "ReadCharacterFile",
@@ -3761,7 +3761,7 @@
  ],
  "0x4da50": [
   "SetVaultItemCount",
-  "setter of DAT_7502c, item count checked <201 in GameMode 10 by DropItemToVault/PickUpItems"
+  "setter of DAT_7502c, item count checked <201 in GameMode 10 by ItemsMenu/PickUpItems"
  ],
  "0x4da58": [
   "VaultItemCount",
@@ -3773,7 +3773,7 @@
  ],
  "0x4e10a": [
   "DrawTextOnlyFrame",
-  "DrawPlainFrame + DrawFrameDivider(2) + SetCurrentPicture(NULL); ChooseSpell/DropItemToVault"
+  "DrawPlainFrame + DrawFrameDivider(2) + SetCurrentPicture(NULL); ChooseSpell/ItemsMenu"
  ],
  "0x4e436": [
   "SeedRandom",

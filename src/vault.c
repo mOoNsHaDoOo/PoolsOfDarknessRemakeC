@@ -272,7 +272,7 @@ void VaultMenu(void)
                 ClearTextArea(TEXT_BOX_LEFT, TEXT_BOX_TOP, BOX_RIGHT, TEXT_BOX_BOTTOM);
                 break;
             case VAULT_DROP:
-                DropItemToVault(&redraw);
+                ItemsMenu(&redraw);
                 RedrawScreen();
                 break;
             case VAULT_EXIT:

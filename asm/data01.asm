@@ -16,7 +16,7 @@
 	xref	_GameMain
 	xref	_SliderHookNop
 	xref	_LoadGameMenu
-	xref	_AskAreYouSure
+	xref	_DropCharacter
 	xref	_SetExploreFrameFlag
 	xref	_PrintItemName
 	xref	_PrintPartyRow
@@ -90,7 +90,7 @@ _ALV_7019e:
 _ALV_701a4:
 	jmp	_LoadGameMenu
 _ALV_701aa:
-	jmp	_AskAreYouSure
+	jmp	_DropCharacter
 _ALV_701b0:
 	jmp	_SetExploreFrameFlag
 _ALV_701b6:

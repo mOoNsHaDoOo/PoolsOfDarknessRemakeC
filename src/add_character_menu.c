@@ -48,6 +48,15 @@ int8_t IsNameInParty(char *name)
  * The count of player characters is set only when one is chosen: the
  * first test of the loop reads what the register D2 held before (sic,
  * read here with getreg).
+ * The chosen line is marked "* " before the checks, and the mark stays
+ * when the character is refused (a fourth ranger, an NPC with a full
+ * party; sic): the list shows him as a member and he cannot be chosen
+ * again.  Champions and Death Knights of Krynn take the mark away.  A
+ * refused character frees only his record, not his items and effects
+ * (as in the Krynn games).  The test that the loaded character is not
+ * already in the party compares the new record with the members (never
+ * equal; the Krynn games compare the names): the mark of the members
+ * keeps them from being chosen instead.
  * The locals the original passes by address are kept in one record laid
  * out as its stack frame.
  */
@@ -139,6 +148,16 @@ void AddCharacterMenu(void)
         }
         if (f.pl->level[CL_RANGER] > 0 && rangers >= MAX_RANGERS)
             ShowStatus(MsgTooManyRangers);
+#ifdef POD_FIX_BUGS
+        /* fixed: the mark "* " goes away again, as in the Krynn games */
+        {
+            char *t = f.line->text;
+
+            do
+                t[0] = t[2];
+            while (*t++ != '\0');
+        }
+#endif
         PoolFree(f.pl, PLAYER_SIZE, &PlayerPool);
     } while (choice != ADD_EXIT && players < MAX_PLAYER_CHARACTERS &&
              GameVars->party_count < MAX_PARTY);

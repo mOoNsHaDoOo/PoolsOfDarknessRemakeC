@@ -71,7 +71,7 @@ static void build_item_menu(struct Player *pl)
 
 /* Deposit: the item goes into the vault list (the menu offers the entry
  * only in the vault, so the drop branch here is never reached; Drop is
- * handled in DropItemToVault) */
+ * handled in ItemsMenu) */
 static void deposit_item(struct Player *pl, struct Item *item, uint8_t *redraw_list)
 {
     int16_t pieces;
@@ -126,11 +126,14 @@ static void deposit_item(struct Player *pl, struct Item *item, uint8_t *redraw_l
 }
 
 /*
- * DropItemToVault   [$3190a]
+ * ItemsMenu   [$3190a]
  * The item screen of the current character, until Exit (or Esc), until
  * *done is set (an item used in combat ends the turn) or nothing is left.
+ * (Formerly named DropItemToVault: it is the show_items of Champions and
+ * Death Knights of Krynn, with the same entries; the vault capacity check
+ * of Deposit is new in Pools of Darkness.)
  */
-void DropItemToVault(uint8_t *done)
+void ItemsMenu(uint8_t *done)
 {
     struct Player *pl = CurrentPlayer;
     struct Item *item = pl->items;      /* item highlighted in the list */

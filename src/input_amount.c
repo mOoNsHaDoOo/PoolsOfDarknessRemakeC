@@ -16,7 +16,10 @@ extern __far char FmtAppendChar3[];      /* $3B7F7 "%s%c" */
 /*
  * InputAmount   [$3b63e]
  * Prints the prompt in the given colour on the status line and reads a
- * number between 0 and max.
+ * number between 0 and max.  The result is a word (sic): with a maximum
+ * above 65535 (the money in the party pool can be) a larger number comes
+ * back cut to 16 bits, e.g. 70000 as 4464.  (Death Knights of Krynn asks
+ * again for a number above 65535.)
  */
 int16_t InputAmount(int32_t max, char *prompt, int16_t colour)
 {

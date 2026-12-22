@@ -4,6 +4,6 @@
 #ifndef POD_DROP_ITEM_TO_VAULT_H
 #define POD_DROP_ITEM_TO_VAULT_H
 
-void DropItemToVault(uint8_t *done);
+void ItemsMenu(uint8_t *done);
 
 #endif

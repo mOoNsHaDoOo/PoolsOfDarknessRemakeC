@@ -177,7 +177,7 @@ void LoadGameMenu(int16_t in_game)
                     RemoveCurrentMember(0, 1);
                 } else {
                     DrawPlainFrame();
-                    AskAreYouSure();
+                    DropCharacter();
                 }
                 if (CurrentPlayer == NULL) {
                     if ((uint8_t)in_game)

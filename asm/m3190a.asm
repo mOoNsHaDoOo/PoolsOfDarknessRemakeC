@@ -10,11 +10,11 @@
 	xdef	_MsgBundleWontFit
 	xdef	_MsgVaultFull
 	xdef	_FmtThreeStrings3
-	xref	_DropItemToVault
+	xref	_ItemsMenu
 
 	section	text,code
 
-; _DropItemToVault [$3190a-$31f34] is implemented in C (src/)
+; _ItemsMenu [$3190a-$31f34] is implemented in C (src/)
 _MsgLeftInVault:
 	dc.b	'Your %swill be left in the vault',0
 _MsgItemGoneForever:
