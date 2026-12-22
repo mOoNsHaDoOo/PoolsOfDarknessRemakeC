@@ -83,7 +83,7 @@ int8_t AiTryCast(struct Player *pl)
     sum += (uint8_t)ClassLevel(pl, CL_RANGER);
     sum += (uint8_t)ClassLevel(pl, CL_KNIGHT);
     limit = (uint8_t)sum << 2;
-    if (spell && RollDice(1, 100) > limit && RollDice(1, 5) <= SpellTable[spell].ai_level)
+    if (spell && RollDice(1, 100) > limit && RollDice(1, 5) <= SpellTable[spell].ai_preference)
         BeginCasting(spell, 1, &done);
     cast = done;
     return cast;

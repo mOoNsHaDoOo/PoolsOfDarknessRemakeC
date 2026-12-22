@@ -877,8 +877,8 @@ int8_t FindEffect(struct Player *pl, int16_t type, struct Effect **found)
 /*
  * UpdateDyingStatus   [$2a704]
  * The character loses damage hit points: at 0 unconscious, below 0
- * dying (in combat rounds_below_zero keeps how far below), 10 below or
- * more dead; an animated dead brought to 0 is destroyed.  Out of the
+ * dying (in combat hp_below_zero keeps how far below), more than
+ * MAX_HP_BELOW_ZERO below dead; an animated dead brought to 0 is destroyed.  Out of the
  * fight he is no longer active and, in combat, no longer counted on his
  * side.
  */
@@ -892,12 +892,12 @@ void UpdateDyingStatus(struct Player *pl, int16_t damage)
     else
         below = (uint16_t)damage - pl->hp;
 
-    if (below > 9 || (left == 0 && pl->status == STATUS_ANIMATED)) {
+    if (below > MAX_HP_BELOW_ZERO || (left == 0 && pl->status == STATUS_ANIMATED)) {
         pl->status = STATUS_DEAD;
     } else if (below > 0) {
         pl->status = STATUS_DYING;
         if (GameMode == GM_COMBAT)
-            pl->turn->rounds_below_zero = (uint8_t)below;
+            pl->turn->hp_below_zero = (uint8_t)below;
     } else if (left == 0) {
         pl->status = STATUS_UNCONSCIOUS;
     }

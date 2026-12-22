@@ -34,7 +34,7 @@ void SpellSummon(void)
     struct {
         uint8_t floor_tile;     /* the free floor of this map */
         uint8_t occupant;       /* CombatMapCell: combatant in the cell */
-        uint8_t floor;          /* CombatMapCell: terrain code of the cell */
+        uint8_t terrain;        /* CombatMapCell: terrain code of the cell */
         uint8_t count;          /* creatures gated in */
     } cell;
     int8_t anchor_x, anchor_y;
@@ -79,8 +79,8 @@ void SpellSummon(void)
             if (x >= MAP_WIDTH || x < 0 || y >= MAP_HEIGHT || y < 0)
                 continue;                           /* sic: dir stays */
 #endif
-            CombatMapCell(x, y, &cell.occupant, &cell.floor);
-            if (cell.occupant == 0 && cell.floor == cell.floor_tile) {
+            CombatMapCell(x, y, &cell.occupant, &cell.terrain);
+            if (cell.occupant == 0 && cell.terrain == cell.floor_tile) {
                 n = (uint8_t)CombatantIndex(summoned);
                 CombatantPos[n].shape = summoned->combat_size & 7;
                 CombatantPos[n].x = x;

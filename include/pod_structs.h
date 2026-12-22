@@ -57,7 +57,7 @@ struct SpellInfo {
     UBYTE casting_time;               /* +$0C: casting time: / 3 is taken from the caster's
                                          initiative (BeginCasting); below 3 the spell goes off at
                                          once */
-    UBYTE ai_level;                   /* +$0D: preference of the AI: memorized spells are tried
+    UBYTE ai_preference;              /* +$0D: preference of the AI: memorized spells are tried
                                          highest first (AiSortCombatSpells), and cast when 1d5 <=
                                          this (0: never) */
     UBYTE hits_enemies;               /* +$0E: non zero: aimed at the caster's enemies; 0: at the
@@ -162,8 +162,10 @@ struct CombatTurn {
                                          when surprised: PrepareCombatTurn); <= 0: turn over */
     UBYTE attack_index;               /* +$06: current attack, 1 or 2 (index + 1 of Player.attacks);
                                          set to 2 each round, lowered to the last with blows left */
-    UBYTE sweep_attacks;              /* +$07: sweep attacks available (CombatSweep); never written,
-                                         so always 0 and no sweep ever happens */
+    UBYTE sweep_attacks;              /* +$07: sweep attacks available (CombatSweep): never written,
+                                         so always 0 and no sweep ever happens (CoK set the best
+                                         fighter/knight/ranger level here each round; POD_FIX_BUGS
+                                         does) */
     UBYTE movement_left;              /* +$08: movement left in the turn, in half squares
                                          (ComputeMovement): a step costs 2 x the terrain cost, 3 x
                                          diagonally; shown / 2 */
@@ -172,9 +174,10 @@ struct CombatTurn {
     UBYTE has_attacked;               /* +$0A: has already attacked in the round */
     UBYTE facing;                     /* +$0B: facing of the combatant (direction 0..7) */
     Player * target;                  /* +$0C: target of the turn */
-    UBYTE rounds_below_zero;          /* +$10: hit points below zero of a dying combatant: the
-                                         damage beyond 0, one more each round; dead above
-                                         ROUNDS_TO_DIE (0 when bandaged) */
+    UBYTE hp_below_zero;              /* +$10: hit points below zero of a dying combatant: the
+                                         damage beyond 0 (UpdateDyingStatus), one more each round
+                                         (EndCombatRound); dead above MAX_HP_BELOW_ZERO (0 when
+                                         bandaged) */
     UBYTE attacks_received;           /* +$11: attacks received in the round (RecordAttack); from 2
                                          on an attacker may count as behind */
     UBYTE forced_flee;                /* +$12: forced to flee (fear, confusion) */
@@ -256,8 +259,9 @@ struct Player {
     UBYTE control;                    /* +$93: < $80 player character; bit 7: moved by the computer
                                          (NPC, monster), the low 7 bits its morale / 2 (ForceFlee);
                                          $B3 a charmed player character, $B2 a charmed NPC */
-    UBYTE npc_share;                  /* +$94: named as the CoK NPC treasure share at this place;
-                                         only copied from an imported character, never read */
+    UBYTE unused_094;                 /* +$94: the CoK NPC treasure share at this place (npc_share
+                                         of the imported record); only copied from an imported
+                                         character, never read */
     UBYTE import_9d;                  /* +$95: copied from offset $9D of an imported character; not
                                          used otherwise */
     UBYTE level_max[7];               /* +$96: highest level reached per class (before a level
@@ -270,8 +274,9 @@ struct Player {
     UBYTE damage_sides_base[2];       /* +$AF: base sides of the damage die, attacks 1 and 2 */
     BYTE damage_bonus_base[2];        /* +$B1: base damage bonus, attacks 1 and 2 */
     UBYTE armor_class_base;           /* +$B3: encoded base armour class, copied into armor_class */
-    UBYTE str_bonus_applies;          /* +$B4: named as the CoK field at this place; only copied
-                                         from an imported character, never read */
+    UBYTE unused_0b4;                 /* +$B4: the CoK field str_bonus_applies at this place (of the
+                                         imported record); only copied from an imported character,
+                                         never read */
     UBYTE id;                         /* +$B5: monster number of an NPC (AddNpcToParty); for control
                                          >= $80 it names the combat pictures loaded with a game
                                          (LoadCombatSprites) */
@@ -769,9 +774,9 @@ struct GameVars {
     UBYTE phlan_gate_just_entered;    /* +$CF: set to 1 when the party enters Phlan through a gate,
                                          cleared on the next gate step so the leave prompt is
                                          skipped (areas 5/13) */
-    UBYTE came_to_phlan_from_area39;  /* +$D0: area 13 sets it to 1 when it is entered from game
-                                         area 39 (block 24, current_area = 39); non zero skips
-                                         Rolf's dock meeting */
+    UBYTE came_to_phlan_from_area24;  /* +$D0: area 13 sets it to 1 when it is entered from area 24
+                                         (block 24 of ECL.GLB, whose game area id is 39:
+                                         current_area = 39); non zero skips Rolf's dock meeting */
     UBYTE bar_ettin_challenger_met;   /* +$D1: area 12: set after the bar patron's first greeting,
                                          before he offers the ettin fight */
     UBYTE council_missions_offered;   /* +$D2: bits in area 12 for the missions the clerk has
@@ -1049,7 +1054,7 @@ struct GameVars {
                                          patrols */
     UBYTE patrol_table_index;         /* +$18E: areas 20/28: random patrol type index used for table
                                          lookups */
-    UBYTE saved_char_status;          /* +$18F: Traned's status (STATUS_*): areas 20, 26, 28 copy it
+    UBYTE traned_status;              /* +$18F: Traned's status (STATUS_*): areas 20, 26, 28 copy it
                                          from his ECL variable $5EE (slot traned_char_index); the
                                          scripts also set 6 (dead: not with the party), 1 (area 26)
                                          and 5 (area 41, when he leaves); tested above 1 and against
@@ -1493,15 +1498,13 @@ struct GameVars {
     UBYTE bane_crystal_destroyed;     /* +$2EE: set to 255 in area 47 when Bane's crystal turns to
                                          dust (end game); tested for 255 in areas 8, 12, 13, 15, 47;
                                          area 6 compares it with 1, never true */
-    UBYTE unused_2ef;                 /* +$2EF: first byte of the script string variable at $2EF
-                                         (see unused_2f0); areas 24/25 also keep their variables
-                                         $9A..$A7 in $2EF..$2FC while the other one of the pair runs
-                                         */
-    UBYTE unused_2f0[149];            /* +$2F0: string variables of the scripts (operand type $81,
-                                         NUL ended, from $2EF): $2EF, $2F9, $303, $30D, $317, $32B,
-                                         $33F, texts up to 21 characters (through $34F); $2F0..$2FC
-                                         also hold the table of areas 24/25; $350..$384 not
-                                         referenced */
+    UBYTE script_strings[97];         /* +$2EF: string variables of the scripts (operand type $81,
+                                         NUL ended): $2EF, $2F9, $303, $30D, $317, $32B, $33F, texts
+                                         up to 21 characters (through $34F); areas 24/25 also keep
+                                         their variables $9A..$A7 in $2EF..$2FC while the other one
+                                         of the pair runs */
+    UBYTE unused_350[53];             /* +$350: not referenced by the scripts nor by the engine
+                                         (saved with the game) */
     UBYTE saved_area_vars[51];        /* +$385: 51-byte table: areas 20/26, 21/27, 28/29, 39/49,
                                          42/48 copy $97..$C9 here before NEW ECL to the companion
                                          program and back at its start; area 45 uses the first 41

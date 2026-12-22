@@ -24,6 +24,10 @@
                                      * monsters), not on the map yet: not counted */
 #define STATUS_REMOVED       10     /* taken out of the combat: does not fall */
 
+/* a dying character dies beyond this many hit points below zero (at -10):
+ * UpdateDyingStatus, and in combat EndCombatRound (one more each round) */
+#define MAX_HP_BELOW_ZERO    9
+
 /* classes (CL_* of pod_structs.h): entries of Player.level[] */
 #define CLASS_COUNT          7
 

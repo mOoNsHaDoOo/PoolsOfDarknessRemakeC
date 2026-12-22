@@ -161,6 +161,11 @@ void ResolveAttack(struct Player *attacker, struct Player *defender, int16_t fro
             if (attacker->attacks[attack - 1] != 0)
                 *done = 0;
         }
+#ifdef POD_FIX_BUGS
+        /* fix: with the sweep attacks set again (PrepareCombatTurn), as in
+         * the Krynn games no sweep after the first attack of the turn */
+        attacker->turn->sweep_attacks = 0;
+#endif
     }
     if (!attacker->active)
         *done = 1;

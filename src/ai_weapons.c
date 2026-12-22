@@ -265,7 +265,7 @@ void AiNextSpellCandidate(void)
 /*
  * AiSortCombatSpells   [$17c04]
  * Fills list (zeroed, 0 ends it) with the memorized spells that can be
- * cast in combat, sorted by SpellInfo.ai_level, highest first (insertion:
+ * cast in combat, sorted by SpellInfo.ai_preference, highest first (insertion:
  * the spells from the insertion point on move one place down).
  */
 void AiSortCombatSpells(uint16_t *list, struct Player *pl)
@@ -282,7 +282,8 @@ void AiSortCombatSpells(uint16_t *list, struct Player *pl)
             if (list[i] == 0) {
                 list[i] = spell;
                 placed = 1;
-            } else if (SpellTable[(int16_t)list[i]].ai_level > SpellTable[spell].ai_level) {
+            } else if (SpellTable[(int16_t)list[i]].ai_preference >
+                       SpellTable[spell].ai_preference) {
                 i++;
             } else {
                 do {
@@ -330,9 +331,12 @@ void AiUnusedHook(void)
 /*
  * PrepareCombatTurn   [$17d36]
  * Start of a combatant's round: can it cast spells (it has some memorized
- * and is not inside a cloud) and use items (not inside a cloud), its attacks, its initiative (d6 +
- * dexterity bonus, -6 when its side is surprised; 0 = no turn) and its
- * movement.
+ * and is not inside a cloud) and use items (not inside a cloud), its
+ * attacks, its initiative (d6 + dexterity bonus, -6 when its side is
+ * surprised; 0 = no turn) and its movement.
+ * The sweep attacks (CombatTurn.sweep_attacks) are never set (sic): the
+ * Krynn games set them here, but Death Knights of Krynn and Pools of
+ * Darkness lost that line, so CombatSweep never sweeps.
  */
 void PrepareCombatTurn(struct Player *pl)
 {
@@ -340,6 +344,9 @@ void PrepareCombatTurn(struct Player *pl)
     uint8_t cloud;              /* the square holds a cloud */
     uint8_t i;
     int16_t roll;
+#ifdef POD_FIX_BUGS
+    uint8_t sweeps, level;
+#endif
 
     pl->turn->spell = 0;
     ProbeCombatStep(pl, DIR_NONE, &occupant, &occupant, &cloud);
@@ -357,6 +364,20 @@ void PrepareCombatTurn(struct Player *pl)
     RoundAttacksExtra = 0;
     TriggerEvent(EVENT_ROUND_ATTACKS, &pl);
     pl->attacks[1] = HalfRound(RoundAttacks);
+#ifdef POD_FIX_BUGS
+    /* fix: as in Champions of Krynn, a person (not a monster) sweeps as
+     * many weak creatures as his level in the best warrior class (knight,
+     * fighter, paladin, ranger); everybody else 1, which never sweeps */
+    sweeps = 1;
+    if (pl->race < RACE_MONSTER) {
+        for (i = CL_KNIGHT; i <= CL_RANGER; i++) {
+            level = (uint8_t)ClassLevel(pl, i);
+            if (level > sweeps)
+                sweeps = level;
+        }
+    }
+    pl->turn->sweep_attacks = sweeps;
+#endif
 
     if (pl->active) {
         roll = RollDice(1, 6);

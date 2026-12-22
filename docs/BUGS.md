@@ -72,11 +72,30 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   turno finisce comunque, ma il risultato della fine del turno va nella
   variabile globale della risposta al menu di combattimento invece che in
   quella locale. `FleeInPanic`, `src/flee_in_panic.c`.
+* **[visibile] Nessun colpo a spazzata.** Nelle regole di AD&D e nei Gold
+  Box precedenti un guerriero contro creature di meno di un dado vita
+  (livello 0) attacca tante creature quanti sono i suoi livelli ("sweeps").
+  Il codice c'è ancora (`CombatSweep`, chiamato dal turno dei combattenti
+  guidati dal computer), ma il numero di colpi a spazzata del turno
+  (`CombatTurn.sweep_attacks`) non viene mai scritto: resta 0 da
+  `InitCombatants` e la spazzata non avviene mai (nel codice macchina
+  nessuna istruzione scrive quel byte). Champions of Krynn lo impostava
+  all'inizio del turno con il livello più alto tra cavaliere, guerriero e
+  ranger (1 per chi non è un personaggio o non ha classi da guerriero) e
+  lo azzerava dopo il primo attacco normale; Death Knights of Krynn e Pools
+  of Darkness hanno perso entrambe le righe. `PrepareCombatTurn`,
+  `src/ai_weapons.c`; `ResolveAttack`, `src/resolve_attack.c`. Corretto con
+  `POD_FIX_BUGS` come in Champions of Krynn (il livello con `ClassLevel`,
+  che conta anche la classe precedente di un umano a doppia classe);
+  restano senza spazzata, come nell'originale, gli attacchi scelti dal
+  giocatore con Aim, che non chiamano `CombatSweep`.
 * **[raro] Il colpo a spazzata con un bersaglio alleato.** Un guerriero con
   attacchi a spazzata che colpisce una creatura debole della propria parte
   (dopo la conferma dell'attacco a un alleato), con abbastanza nemici deboli
   intorno, usa una posizione nella lista mai impostata e scrive l'indice del
   bersaglio in un byte qualsiasi vicino alla lista dei combattenti vicini.
+  Nell'originale non succede, perché la spazzata non avviene mai (vedi
+  sopra): conta solo con la correzione precedente.
   `CombatSweep`, `src/combat_sweep.c` (trovato dall'analisi statica).
   Corretto con `POD_FIX_BUGS`: se il bersaglio non è tra i combattenti
   della spazzata non si spazza e l'attacco resta normale.

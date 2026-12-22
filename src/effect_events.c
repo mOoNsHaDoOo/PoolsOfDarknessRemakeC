@@ -499,7 +499,7 @@ void CheckCombatantInCloud(Player *pl, int16_t save_allowed, int16_t no_stinking
     if (!pl->active)
         return;
     AreaSpell = 1;
-    ProbeCombatStep(pl, 8, &f.x, &f.y, &f.cloud);
+    ProbeCombatStep(pl, 8, &f.occupant, &f.terrain, &f.cloud);
     if (f.cloud == 0 || (f.cloud == CLOUD_STINKING && (uint8_t)no_stinking)) {
         AreaSpell = 0;
         return;

@@ -43,8 +43,8 @@ struct CloudCheckFrame {
     Effect *nausea;                 /* -$0A nausea effect found by FindEffect (only tested) */
     Effect *helpless;               /* -$06 helplessness effect found by FindEffect; also
                                      *       given to the nausea handler (sic), maybe unset */
-    uint8_t x, y;                   /* -$02, -$01 not coordinates: ProbeCombatStep's occupant
-                                     *       and terrain results; never read */
+    uint8_t occupant;               /* -$02 ProbeCombatStep: combatant in the cell (never read) */
+    uint8_t terrain;                /* -$01 ProbeCombatStep: terrain code (never read) */
 };
 
 void MakeRandomScroll(struct ItemRecord *item);

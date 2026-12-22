@@ -118,11 +118,11 @@ void ConvertImportCharacter(struct ImportRecord *rec, Player *pl)
     }
 
     pl->dual_class_level  = rec->dual_class_level;
-    pl->npc_share         = rec->npc_share;
+    pl->unused_094        = rec->npc_share;
     pl->import_9c         = rec->import_9c;
     pl->import_9d         = rec->import_9d;
     CopyBytes(rec->level_former, pl->level_former, sizeof(rec->level_former));
-    pl->str_bonus_applies = rec->str_bonus_applies;
+    pl->unused_0b4        = rec->str_bonus_applies;
     pl->race--;
     pl->turn = NULL;
     pl->next = NULL;

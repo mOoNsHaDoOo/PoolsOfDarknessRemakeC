@@ -193,7 +193,7 @@ void ClampToCombatMap(int8_t *x, int8_t *y)
  * Follows the line to its end and adds every combatant met to found (a
  * list of combatant numbers ended by 0, each one once).
  */
-void TraceLineCells(uint8_t *found, uint8_t *floor, uint8_t *occupant, struct Line *line,
+void TraceLineCells(uint8_t *found, uint8_t *terrain, uint8_t *occupant, struct Line *line,
                     uint8_t *done)
 {
     uint8_t i;
@@ -203,7 +203,7 @@ void TraceLineCells(uint8_t *found, uint8_t *floor, uint8_t *occupant, struct Li
         *done = !LineStep(line);
         if (*done)
             break;
-        CombatMapCell(line->x, line->y, occupant, floor);
+        CombatMapCell(line->x, line->y, occupant, terrain);
         if (*occupant == 0)
             continue;
         i = 1;
@@ -236,7 +236,7 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
      * test writes words through the even pointers passed to the callees */
     struct {
         uint16_t distance;               /* LineOfSight: length seen */
-        uint8_t floor;                  /* CombatMapCell: terrain code (never tested) */
+        uint8_t terrain;                /* CombatMapCell: terrain code (never tested) */
         uint8_t occupant;               /* CombatMapCell: combatant in the cell */
         uint8_t found[30];              /* combatants met, ended by 0 */
         uint8_t steps[50];              /* directions of the steps of the line */
@@ -299,7 +299,7 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
         f.done = !LineStep(&f.line);
         if (f.done)
             break;
-        CombatMapCell(f.line.x, f.line.y, &f.occupant, &f.floor);
+        CombatMapCell(f.line.x, f.line.y, &f.occupant, &f.terrain);
         if (f.occupant == 0)
             continue;
         if (count > 1) {
@@ -330,10 +330,10 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
         f.end2_y = f.end_y + ConeSideBY[last_dir];
         ClampToCombatMap(&f.end2_x, &f.end2_y);
         LineInitPoints((int8_t)x0, (int8_t)y0, f.end2_x, f.end2_y, &f.line);
-        TraceLineCells(f.found, &f.floor, &f.occupant, &f.line, &f.done);
+        TraceLineCells(f.found, &f.terrain, &f.occupant, &f.line, &f.done);
         if ((uint8_t)spread > 2) {
             LineInitPoints((int8_t)x0, (int8_t)y0, f.end1_x, f.end1_y, &f.line);
-            TraceLineCells(f.found, &f.floor, &f.occupant, &f.line, &f.done);
+            TraceLineCells(f.found, &f.terrain, &f.occupant, &f.line, &f.done);
         }
     }
     if ((uint8_t)spread == CONE_ROUND) {

@@ -13,7 +13,7 @@ struct DispelFrame {
 };
 
 
-int8_t DispelRoll(int16_t target_level, uint8_t *effect_level);
+int8_t DispelRoll(int16_t target_level, uint8_t *caster_level);
 void SpellDispelMagic(void);
 
 #endif

@@ -925,12 +925,12 @@ def new_turn(e, pl, **fields):
     return t
 
 
-def map_cell_stub(e, cells, floor=0x45):
-    """CombatMapCell(x, y, &occupant, &floor): the occupant from cells"""
+def map_cell_stub(e, cells, terrain=0x45):
+    """CombatMapCell(x, y, &occupant, &terrain): the occupant from cells"""
     def f(c):
         x, y = c.ws(0), c.ws(2)
         e.wr(c.l(4), 1, cells.get((x, y), 0))
-        e.wr(c.l(8), 1, floor)
+        e.wr(c.l(8), 1, terrain)
     return f
 
 
@@ -992,7 +992,7 @@ def lightning_bolt_zero(o, x):
         e.mem.w_block(e.addr('TargetX'), bytes([60, 10]))         # beyond the right edge
         e.call('LightningBoltPath', W(1), W(5), W(0), regs={'D5': 0x1234, 'D6': 0x0567},
                run=('ClearMem', 'LineInit', 'LineStep'),
-               stubs={'CombatantX': 60, 'CombatantY': 10, 'CombatMapCell': map_cell_stub(e, {}, floor=0)})
+               stubs={'CombatantX': 60, 'CombatantY': 10, 'CombatMapCell': map_cell_stub(e, {}, terrain=0)})
         a = e.called('AnimateMissile')
         return [(c.ws(4), c.ws(6)) for c in a]
     r = both(o, x, run)
@@ -1096,6 +1096,43 @@ def combat_sweep(o, x):
     check(own[1] == (0, 0), 'target of the own side, fixed: %s (expected no sweep)' % (own[1],))
     check(enemy[0] == enemy[1] == (1, 3), 'target among them: %s (expected a sweep, 3 attacks)' % (enemy,))
     return 'own side: orig %s, fixed %s' % tuple(own)
+
+
+@test('PrepareCombatTurn sets the sweep attacks: best warrior level of a person, else 1')
+def sweep_attacks(o, x):
+    CL_FIGHTER, CL_RANGER, RACE_HUMAN, RACE_MONSTER = 2, 4, 5, 6
+    def run(e, race, levels):
+        pl = new_player(e, race=race)
+        t = new_turn(e, pl)
+        def class_level(c):
+            return levels.get(c.w(4), 0)
+        e.call('PrepareCombatTurn', L(pl), ret_size=0, stubs={'ClassLevel': class_level})
+        return e.f(t, 'CombatTurn', 'sweep_attacks')
+    fighter = both(o, x, lambda e: run(e, RACE_HUMAN, {CL_FIGHTER: 7, CL_RANGER: 3}))
+    mage = both(o, x, lambda e: run(e, RACE_HUMAN, {}))
+    monster = both(o, x, lambda e: run(e, RACE_MONSTER, {CL_FIGHTER: 5}))
+    check(fighter[0] == mage[0] == monster[0] == 0,
+          'orig: %s %s %s (expected never set: 0)' % (fighter[0], mage[0], monster[0]))
+    check(fighter[1] == 7, 'fixed, fighter 7 / ranger 3: %s (expected 7)' % fighter[1])
+    check(mage[1] == 1 and monster[1] == 1,
+          'fixed, no warrior class / monster: %s %s (expected 1, no sweep)' % (mage[1], monster[1]))
+    return 'fighter: orig %s, fixed %s' % tuple(fighter)
+
+
+@test('ResolveAttack: no sweep left after a normal attack (with the sweeps set)')
+def sweep_after_attack(o, x):
+    def run(e):
+        att = new_player(e, attacks=bytes([1, 0]))
+        t = new_turn(e, att, sweep_attacks=7, attack_index=1)
+        dfd = new_player(e)
+        new_turn(e, dfd)
+        done = e.alloc(2)
+        e.call('ResolveAttack', L(att), L(dfd), W(0), L(done), L(0), ret_size=0)
+        return e.f(t, 'CombatTurn', 'sweep_attacks'), len(e.called('AttackRoll'))
+    r = both(o, x, run)
+    check(r[0] == (7, 1), 'orig: (sweeps, blows) %s (expected (7, 1): never cleared)' % (r[0],))
+    check(r[1] == (0, 1), 'fixed: %s (expected (0, 1))' % (r[1],))
+    return 'orig %s, fixed %s' % tuple(r)
 
 
 @test('AiStepDirection: the computer avoids the stinking cloud unless immune')

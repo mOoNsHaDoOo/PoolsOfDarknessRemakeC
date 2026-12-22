@@ -21,10 +21,6 @@ extern char *TextGoOnFighting;            /* $734C6 question: go on fighting? */
 enum { CMB_MOVE, CMB_AIM, CMB_USE, CMB_CAST, CMB_TURN, CMB_GUARD, CMB_QUICK, CMB_DELAY,
        CMB_BANDAGE, CMB_VIEW, CMB_SPEED, CMB_END };
 
-/* a dying member dies when his rounds below zero exceed this (the 10th
- * round) */
-#define ROUNDS_TO_DIE      9
-
 /*
  * BuildCombatMenu   [$13f6c]
  * Enables the entries the member can use: Aim always, Use with items,
@@ -93,10 +89,10 @@ void BuildCombatMenu(struct Player *pl, uint8_t *choice)
 /*
  * EndCombatRound   [$14190]
  * A minute passes (clouds age, effects run out); every member gets the
- * end-of-round event and the clouds around him; the dying bleed (dead
- * when the count passes ROUNDS_TO_DIE).  *over is set when a side is gone or the
- * last round is reached; when the enemies are gone the player may still
- * choose to go on (outside the demo).
+ * end-of-round event and the clouds around him; the dying bleed one hit
+ * point a round (dead beyond MAX_HP_BELOW_ZERO).  *over is set when a side
+ * is gone or the last round is reached; when the enemies are gone the
+ * player may still choose to go on (outside the demo).
  */
 void EndCombatRound(uint8_t *over)
 {
@@ -110,8 +106,8 @@ void EndCombatRound(uint8_t *over)
         TriggerEvent(EVENT_ROUND_END, &pl);
         CheckCombatantInCloud(pl, 0, 1);
         if (pl->status == STATUS_DYING) {
-            pl->turn->rounds_below_zero++;
-            if (pl->turn->rounds_below_zero > ROUNDS_TO_DIE)
+            pl->turn->hp_below_zero++;
+            if (pl->turn->hp_below_zero > MAX_HP_BELOW_ZERO)
                 pl->status = STATUS_DEAD;
         }
     }

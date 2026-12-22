@@ -122,7 +122,7 @@
      13,
      "UBYTE",
      1,
-     "ai_level",
+     "ai_preference",
      "preference of the AI: memorized spells are tried highest first (AiSortCombatSpells), and cast when 1d5 <= this (0: never)"
     ],
     [
@@ -480,7 +480,7 @@
      "UBYTE",
      1,
      "sweep_attacks",
-     "sweep attacks available (CombatSweep); never written, so always 0 and no sweep ever happens"
+     "sweep attacks available (CombatSweep): never written, so always 0 and no sweep ever happens (CoK set the best fighter/knight/ranger level here each round; POD_FIX_BUGS does)"
     ],
     [
      8,
@@ -521,8 +521,8 @@
      16,
      "UBYTE",
      1,
-     "rounds_below_zero",
-     "hit points below zero of a dying combatant: the damage beyond 0, one more each round; dead above ROUNDS_TO_DIE (0 when bandaged)"
+     "hp_below_zero",
+     "hit points below zero of a dying combatant: the damage beyond 0 (UpdateDyingStatus), one more each round (EndCombatRound); dead above MAX_HP_BELOW_ZERO (0 when bandaged)"
     ],
     [
      17,
@@ -850,8 +850,8 @@
      148,
      "UBYTE",
      1,
-     "npc_share",
-     "named as the CoK NPC treasure share at this place; only copied from an imported character, never read"
+     "unused_094",
+     "the CoK NPC treasure share at this place (npc_share of the imported record); only copied from an imported character, never read"
     ],
     [
      149,
@@ -920,8 +920,8 @@
      180,
      "UBYTE",
      1,
-     "str_bonus_applies",
-     "named as the CoK field at this place; only copied from an imported character, never read"
+     "unused_0b4",
+     "the CoK field str_bonus_applies at this place (of the imported record); only copied from an imported character, never read"
     ],
     [
      181,
@@ -1991,8 +1991,8 @@
      208,
      "UBYTE",
      1,
-     "came_to_phlan_from_area39",
-     "area 13 sets it to 1 when it is entered from game area 39 (block 24, current_area = 39); non zero skips Rolf's dock meeting"
+     "came_to_phlan_from_area24",
+     "area 13 sets it to 1 when it is entered from area 24 (block 24 of ECL.GLB, whose game area id is 39: current_area = 39); non zero skips Rolf's dock meeting"
     ],
     [
      209,
@@ -2887,7 +2887,7 @@
      399,
      "UBYTE",
      1,
-     "saved_char_status",
+     "traned_status",
      "Traned's status (STATUS_*): areas 20, 26, 28 copy it from his ECL variable $5EE (slot traned_char_index); the scripts also set 6 (dead: not with the party), 1 (area 26) and 5 (area 41, when he leaves); tested above 1 and against 0"
     ],
     [
@@ -4286,16 +4286,16 @@
     [
      751,
      "UBYTE",
-     1,
-     "unused_2ef",
-     "first byte of the script string variable at $2EF (see unused_2f0); areas 24/25 also keep their variables $9A..$A7 in $2EF..$2FC while the other one of the pair runs"
+     97,
+     "script_strings",
+     "string variables of the scripts (operand type $81, NUL ended): $2EF, $2F9, $303, $30D, $317, $32B, $33F, texts up to 21 characters (through $34F); areas 24/25 also keep their variables $9A..$A7 in $2EF..$2FC while the other one of the pair runs"
     ],
     [
-     752,
+     848,
      "UBYTE",
-     149,
-     "unused_2f0",
-     "string variables of the scripts (operand type $81, NUL ended, from $2EF): $2EF, $2F9, $303, $30D, $317, $32B, $33F, texts up to 21 characters (through $34F); $2F0..$2FC also hold the table of areas 24/25; $350..$384 not referenced"
+     53,
+     "unused_350",
+     "not referenced by the scripts nor by the engine (saved with the game)"
     ],
     [
      901,

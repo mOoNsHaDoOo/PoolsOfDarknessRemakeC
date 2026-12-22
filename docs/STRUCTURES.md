@@ -55,7 +55,7 @@ Spell descriptor (SpellTable, DATA $72726): 16 bytes per spell id, same layout a
 | `$0A` | `UBYTE` | `effect` | effect added to the targets (0 none; ApplySpellEffect) |
 | `$0B` | `UBYTE` | `combat_usable` | can be cast in combat (0 camp only) |
 | `$0C` | `UBYTE` | `casting_time` | casting time: / 3 is taken from the caster's initiative (BeginCasting); below 3 the spell goes off at once |
-| `$0D` | `UBYTE` | `ai_level` | preference of the AI: memorized spells are tried highest first (AiSortCombatSpells), and cast when 1d5 <= this (0: never) |
+| `$0D` | `UBYTE` | `ai_preference` | preference of the AI: memorized spells are tried highest first (AiSortCombatSpells), and cast when 1d5 <= this (0: never) |
 | `$0E` | `UBYTE` | `hits_enemies` | non zero: aimed at the caster's enemies; 0: at the caster's own side (the AI picks its targets there; a mirror image is not lost to it) |
 | `$0F` | `UBYTE` | `area` | never read (the area comes from targeting) |
 
@@ -130,13 +130,13 @@ Combat turn block of a combatant (Player.turn, $1A bytes, pool DATA $75F30): sam
 | `$03` | `UBYTE` | `pad_03` | alignment byte before the word initiative (as the DKK CombatTurn) |
 | `$04` | `WORD` | `initiative` | initiative of the round (1d6 + dexterity bonus, -6 when surprised: PrepareCombatTurn); <= 0: turn over |
 | `$06` | `UBYTE` | `attack_index` | current attack, 1 or 2 (index + 1 of Player.attacks); set to 2 each round, lowered to the last with blows left |
-| `$07` | `UBYTE` | `sweep_attacks` | sweep attacks available (CombatSweep); never written, so always 0 and no sweep ever happens |
+| `$07` | `UBYTE` | `sweep_attacks` | sweep attacks available (CombatSweep): never written, so always 0 and no sweep ever happens (CoK set the best fighter/knight/ranger level here each round; POD_FIX_BUGS does) |
 | `$08` | `UBYTE` | `movement_left` | movement left in the turn, in half squares (ComputeMovement): a step costs 2 x the terrain cost, 3 x diagonally; shown / 2 |
 | `$09` | `UBYTE` | `guarding` | on guard: attacks whoever comes close (cleared each round and after striking) |
 | `$0A` | `UBYTE` | `has_attacked` | has already attacked in the round |
 | `$0B` | `UBYTE` | `facing` | facing of the combatant (direction 0..7) |
 | `$0C` | `Player *` | `target` | target of the turn |
-| `$10` | `UBYTE` | `rounds_below_zero` | hit points below zero of a dying combatant: the damage beyond 0, one more each round; dead above ROUNDS_TO_DIE (0 when bandaged) |
+| `$10` | `UBYTE` | `hp_below_zero` | hit points below zero of a dying combatant: the damage beyond 0 (UpdateDyingStatus), one more each round (EndCombatRound); dead above MAX_HP_BELOW_ZERO (0 when bandaged) |
 | `$11` | `UBYTE` | `attacks_received` | attacks received in the round (RecordAttack); from 2 on an attacker may count as behind |
 | `$12` | `UBYTE` | `forced_flee` | forced to flee (fear, confusion) |
 | `$13` | `UBYTE` | `turned_undead` | times Turn Undead was used in the combat; allowed while below UndeadMonsterCount |
@@ -189,7 +189,7 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$8A` | `UBYTE` | `dual_class_level` | level of the former class when a human changed class: it works again once the new class goes beyond (FormerClassActive) |
 | `$8B` | `UBYTE[8]` | `thief_skill` | thief skills: ECL character variables $53C-$543 (EclReadCharVar), as CoK +$E0 |
 | `$93` | `UBYTE` | `control` | < $80 player character; bit 7: moved by the computer (NPC, monster), the low 7 bits its morale / 2 (ForceFlee); $B3 a charmed player character, $B2 a charmed NPC |
-| `$94` | `UBYTE` | `npc_share` | named as the CoK NPC treasure share at this place; only copied from an imported character, never read |
+| `$94` | `UBYTE` | `unused_094` | the CoK NPC treasure share at this place (npc_share of the imported record); only copied from an imported character, never read |
 | `$95` | `UBYTE` | `import_9d` | copied from offset $9D of an imported character; not used otherwise |
 | `$96` | `UBYTE[7]` | `level_max` | highest level reached per class (before a level drain; raised with level) |
 | `$9D` | `UBYTE[7]` | `level` | level per class (CL_*); sheet: Level |
@@ -199,7 +199,7 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$AF` | `UBYTE[2]` | `damage_sides_base` | base sides of the damage die, attacks 1 and 2 |
 | `$B1` | `BYTE[2]` | `damage_bonus_base` | base damage bonus, attacks 1 and 2 |
 | `$B3` | `UBYTE` | `armor_class_base` | encoded base armour class, copied into armor_class |
-| `$B4` | `UBYTE` | `str_bonus_applies` | named as the CoK field at this place; only copied from an imported character, never read |
+| `$B4` | `UBYTE` | `unused_0b4` | the CoK field str_bonus_applies at this place (of the imported record); only copied from an imported character, never read |
 | `$B5` | `UBYTE` | `id` | monster number of an NPC (AddNpcToParty); for control >= $80 it names the combat pictures loaded with a game (LoadCombatSprites) |
 | `$B6` | `UBYTE` | `hp_max_prev` | maximum hit points before a level drain |
 | `$B7` | `UBYTE` | `weapon_mask` | usable weapons: sum of the class masks (DATA $71E7A) |
@@ -358,7 +358,7 @@ Game state block saved with the game ($400 bytes from GameVars + 1: GameVars poi
 | `$CD` | `UBYTE` | `unused_0cd` | not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) |
 | `$CE` | `UBYTE` | `council_meeting_bits` | bits for the Phlan council audiences (Sasha, Unhar, Shal) in areas 5/12/13; area 13 clears it when the party is back in Phlan |
 | `$CF` | `UBYTE` | `phlan_gate_just_entered` | set to 1 when the party enters Phlan through a gate, cleared on the next gate step so the leave prompt is skipped (areas 5/13) |
-| `$D0` | `UBYTE` | `came_to_phlan_from_area39` | area 13 sets it to 1 when it is entered from game area 39 (block 24, current_area = 39); non zero skips Rolf's dock meeting |
+| `$D0` | `UBYTE` | `came_to_phlan_from_area24` | area 13 sets it to 1 when it is entered from area 24 (block 24 of ECL.GLB, whose game area id is 39: current_area = 39); non zero skips Rolf's dock meeting |
 | `$D1` | `UBYTE` | `bar_ettin_challenger_met` | area 12: set after the bar patron's first greeting, before he offers the ettin fight |
 | `$D2` | `UBYTE` | `council_missions_offered` | bits in area 12 for the missions the clerk has offered (Priam, Vala, Cormyr, Sasha); area 5 uses bits for the gate warrior and the hostage family |
 | `$D3` | `UBYTE` | `phlan_siege_state` | area 5: 1 after the dragon attack at the gate, 255 once the hostage family is rescued; tested by the council in area 12 |
@@ -486,7 +486,7 @@ Game state block saved with the game ($400 bytes from GameVars + 1: GameVars poi
 | `$18C` | `UBYTE` | `drow_caves_events_a` | area 20 bit flags (coach, sharp-eyed drow, ladder ambush); area 26 sets bit 1 |
 | `$18D` | `UBYTE` | `drow_patrols_cleared` | area 20: bit per patrol type beaten; 255 stops the patrols |
 | `$18E` | `UBYTE` | `patrol_table_index` | areas 20/28: random patrol type index used for table lookups |
-| `$18F` | `UBYTE` | `saved_char_status` | Traned's status (STATUS_*): areas 20, 26, 28 copy it from his ECL variable $5EE (slot traned_char_index); the scripts also set 6 (dead: not with the party), 1 (area 26) and 5 (area 41, when he leaves); tested above 1 and against 0 |
+| `$18F` | `UBYTE` | `traned_status` | Traned's status (STATUS_*): areas 20, 26, 28 copy it from his ECL variable $5EE (slot traned_char_index); the scripts also set 6 (dead: not with the party), 1 (area 26) and 5 (area 41, when he leaves); tested above 1 and against 0 |
 | `$190` | `UBYTE` | `came_by_wagon` | area 20 sets it when the party takes the supply wagons; area 28 tests it, area 8 tests and clears it |
 | `$191` | `UBYTE` | `drow_coach_events` | areas 20/26 bits for the coach ride and its ambush |
 | `$192` | `UBYTE` | `drow_ambushes_done` | area 20: bits of drow archer ambushes done, 15 = all |
@@ -686,8 +686,8 @@ Game state block saved with the game ($400 bytes from GameVars + 1: GameVars poi
 | `$2E6` | `UBYTE` | `jumper_menu_choice` | debug JUMPER (area 1): last chosen action (jump, train, go to ECL), dispatched by ON GOTO |
 | `$2E7` | `UBYTE[7]` | `unused_2e7` | not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) |
 | `$2EE` | `UBYTE` | `bane_crystal_destroyed` | set to 255 in area 47 when Bane's crystal turns to dust (end game); tested for 255 in areas 8, 12, 13, 15, 47; area 6 compares it with 1, never true |
-| `$2EF` | `UBYTE` | `unused_2ef` | first byte of the script string variable at $2EF (see unused_2f0); areas 24/25 also keep their variables $9A..$A7 in $2EF..$2FC while the other one of the pair runs |
-| `$2F0` | `UBYTE[149]` | `unused_2f0` | string variables of the scripts (operand type $81, NUL ended, from $2EF): $2EF, $2F9, $303, $30D, $317, $32B, $33F, texts up to 21 characters (through $34F); $2F0..$2FC also hold the table of areas 24/25; $350..$384 not referenced |
+| `$2EF` | `UBYTE[97]` | `script_strings` | string variables of the scripts (operand type $81, NUL ended): $2EF, $2F9, $303, $30D, $317, $32B, $33F, texts up to 21 characters (through $34F); areas 24/25 also keep their variables $9A..$A7 in $2EF..$2FC while the other one of the pair runs |
+| `$350` | `UBYTE[53]` | `unused_350` | not referenced by the scripts nor by the engine (saved with the game) |
 | `$385` | `UBYTE[51]` | `saved_area_vars` | 51-byte table: areas 20/26, 21/27, 28/29, 39/49, 42/48 copy $97..$C9 here before NEW ECL to the companion program and back at its start; area 45 uses the first 41 bytes for $98..$C0 (going to area 46) |
 | `$3B8` | `UBYTE[49]` | `unused_3b8` | not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) |
 | `$3E9` | `UBYTE[16]` | `saved_area_vars_short` | 16-byte table holding $98..$A7 across the area pairs 33/35, 41/44, 51/56, 52/54, 53/55 |

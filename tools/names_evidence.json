@@ -161,7 +161,7 @@
  ],
  "0x17c04": [
   "AiSortCombatSpells",
-  "inserts memorized combat_usable spells into list sorted by SpellTable ai_level"
+  "inserts memorized combat_usable spells into list sorted by SpellTable ai_preference"
  ],
  "0x17cc8": [
   "AiChooseSpell",
