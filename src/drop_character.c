@@ -1,4 +1,4 @@
-/* ask_are_you_sure.c - module m28604 ($28604-$28748) of the original program.
+/* drop_character.c - module m28604 ($28604-$28748) of the original program.
  *
  * Dropping the current party member (an NPC, or a member from the camp
  * menu) for good, after two confirmations.

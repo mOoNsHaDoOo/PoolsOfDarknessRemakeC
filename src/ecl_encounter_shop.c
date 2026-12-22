@@ -1,4 +1,4 @@
-/* ecl_protection.c - module m3060a ($3060A-$30918) of the original program.
+/* ecl_encounter_shop.c - module m3060a ($3060A-$30918) of the original program.
  *
  * ECL interpreter (docs/ECL.md): the commands ENCOUNTER EXIT ($23), SOUND
  * ($2C), $29 (nothing in this game) and SHOP ($3C, one of eleven stocks of

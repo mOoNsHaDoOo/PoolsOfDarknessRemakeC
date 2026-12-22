@@ -1,4 +1,4 @@
-/* drop_item_to_vault.c - module m3190a ($3190A-$31FB6) of the original program.
+/* items_menu.c - module m3190a ($3190A-$31FB6) of the original program.
  *
  * The item screen of a character: the list of what he carries and the
  * menu: ready, use, trade, deposit (in the vault) or drop (the item is

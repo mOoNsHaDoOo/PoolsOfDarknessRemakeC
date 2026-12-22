@@ -1,4 +1,4 @@
-/* force_flee.c - module m1747c ($1747C-$175EE) of the original program.
+/* check_morale.c - module m1747c ($1747C-$175EE) of the original program.
  *
  * Morale of a combatant: one forced to flee (fear) runs away; a combatant
  * under computer control (CONTROL_NPC) loses heart when it is badly hurt

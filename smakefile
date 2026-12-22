@@ -103,31 +103,31 @@ objs34: asm/m580a6.o asm/m58776.o asm/m589be.o asm/m58a8a.o asm/m58d6a.o asm/m59
 
 objs35: asm/m5bb32.o asm/m5bcb0.o src/add_area_monster_group.o src/add_character_menu.o src/add_npc_to_party.o src/add_spell_menu_entry.o src/add_to_party.o src/add_ui_gadget.o src/adventure_loop.o src/age_clouds.o
 
-objs36: src/ai_weapons.o src/aim_cursor.o src/aim_menu.o src/apply_spell_effect.o src/apply_spell_to_side.o src/appraise_gems.o src/ask_are_you_sure.o src/ask_roll_scores_choice.o src/ask_stop_resting.o src/assert_failed.o
+objs36: src/ai_combat_turn.o src/ai_weapons.o src/aim_cursor.o src/aim_menu.o src/apply_spell_effect.o src/apply_spell_to_side.o src/appraise_gems.o src/ask_roll_scores_choice.o src/ask_stop_resting.o src/assert_failed.o
 
 objs37: src/attack_by_moving.o src/audio_mouse.o src/avoid_missile.o src/begin_casting.o src/berserk_effect.o src/blit_start.o src/blitter.o src/breath_lightning.o src/breath_poison.o src/breath_weapon.o
 
 objs38: src/build_combat_menu.o src/build_disk_path.o src/build_text_huffman.o src/camp_cast_menu.o src/camp_fix.o src/camp_fix_party.o src/camp_options.o src/cannot_carry.o src/cast_spell.o src/changing_weapon.o
 
-objs39: src/character_view_menu.o src/check_old_age.o src/choose_character.o src/choose_coin_type.o src/cloud_coughing.o src/combat_attacks.o src/combat_display.o src/combat_main_loop.o src/combat_map.o src/combat_move.o
+objs39: src/character_view_menu.o src/check_morale.o src/check_old_age.o src/choose_character.o src/choose_coin_type.o src/cloud_coughing.o src/combat_attacks.o src/combat_display.o src/combat_main_loop.o src/combat_map.o
 
-objs40: src/combat_outcome.o src/combat_speed_menu.o src/combat_spell_targets.o src/combat_sweep.o src/combat_terrain.o src/combatants_near.o src/confusion_effect.o src/console_input.o src/create_character.o src/create_empty_picture.o
+objs40: src/combat_move.o src/combat_outcome.o src/combat_speed_menu.o src/combat_spell_targets.o src/combat_sweep.o src/combat_terrain.o src/combatants_near.o src/confusion_effect.o src/console_input.o src/create_character.o
 
-objs41: src/decode_journal_word.o src/delete_character.o src/delete_resource_group.o src/dir_paths.o src/disk_dir.o src/disk_requests.o src/dispel_evil_effect.o src/drain_levels.o src/draw_3d_view.o src/draw_combat_icon.o
+objs41: src/create_empty_picture.o src/decode_journal_word.o src/delete_character.o src/delete_resource_group.o src/dir_paths.o src/disk_dir.o src/disk_requests.o src/dispel_evil_effect.o src/drain_levels.o src/draw_3d_view.o
 
-objs42: src/draw_gadgets.o src/draw_map_icon.o src/drop_item_to_vault.o src/dual_class.o src/dump_resource_groups.o src/ecl_add_experience.o src/ecl_combat.o src/ecl_menus.o src/ecl_misc.o src/ecl_monsters.o
+objs42: src/draw_combat_icon.o src/draw_gadgets.o src/draw_map_icon.o src/drop_character.o src/dual_class.o src/dump_resource_groups.o src/ecl_add_experience.o src/ecl_combat.o src/ecl_encounter_shop.o src/ecl_menus.o
 
-objs43: src/ecl_protection.o src/ecl_variables.o src/ecl_who.o src/effect_events.o src/effect_fire_heals.o src/effect_giant_strength.o src/effect_handlers.o src/effect_vorpal_weapon.o src/effects_charm.o src/effects_drain.o
+objs43: src/ecl_misc.o src/ecl_monsters.o src/ecl_variables.o src/ecl_who.o src/effect_events.o src/effect_fire_heals.o src/effect_giant_strength.o src/effect_handlers.o src/effect_vorpal_weapon.o src/effects_charm.o
 
-objs44: src/effects_halve_damage.o src/effects_misc.o src/effects_special.o src/elixir_of_youth.o src/encumbrance.o src/ensure_far_memory.o src/explore_menu.o src/feeblemind_gaze.o src/find_in_area.o src/flee_in_panic.o
+objs44: src/effects_drain.o src/effects_halve_damage.o src/effects_misc.o src/effects_special.o src/elixir_of_youth.o src/encumbrance.o src/ensure_far_memory.o src/explore_menu.o src/feeblemind_gaze.o src/find_in_area.o
 
-objs45: src/force_flee.o src/format_strings.o src/free_player.o src/gadget_handlers.o src/game_main.o src/gaze_attack.o src/give_money.o src/glib_convert.o src/glib_count.o src/glib_delete_item.o
+objs45: src/format_strings.o src/free_player.o src/gadget_handlers.o src/game_main.o src/gaze_attack.o src/give_money.o src/glib_convert.o src/glib_count.o src/glib_delete_item.o src/glib_entry_addr.o
 
-objs46: src/glib_entry_addr.o src/glib_entry_size.o src/glib_file_seek_item.o src/glib_index_type.o src/glib_insert.o src/glib_read_item.o src/glib_resize_item.o src/glib_type.o src/halve_item.o src/haste_effect.o
+objs46: src/glib_entry_size.o src/glib_file_seek_item.o src/glib_index_type.o src/glib_insert.o src/glib_read_item.o src/glib_resize_item.o src/glib_type.o src/halve_item.o src/haste_effect.o src/icon_editor.o
 
-objs47: src/icon_editor.o src/icon_editor_body.o src/icon_editor_head.o src/icon_editor_main.o src/identify_item.o src/image_draw.o src/import_character.o src/init_block_memory.o src/init_game.o src/init_spell_handlers.o
+objs47: src/icon_editor_body.o src/icon_editor_head.o src/icon_editor_main.o src/identify_item.o src/image_draw.o src/import_character.o src/init_block_memory.o src/init_game.o src/init_spell_handlers.o src/input_amount.o
 
-objs48: src/input_amount.o src/input_dialogs.o src/insert_spell_entry.o src/intellect_drain.o src/item_stats.o src/join_items.o src/journal_word_check.o src/lay_on_hands.o src/lightning_bolt_path.o src/list_box.o
+objs48: src/input_dialogs.o src/insert_spell_entry.o src/intellect_drain.o src/item_stats.o src/items_menu.o src/join_items.o src/journal_word_check.o src/lay_on_hands.o src/lightning_bolt_path.o src/list_box.o
 
 objs49: src/list_character_files.o src/load_area_map.o src/load_big_pic.o src/load_character_icon.o src/load_decode_table.o src/load_frame_library.o src/load_from_disk.o src/load_game_from_where.o src/load_game_menu.o src/load_glib_file.o
 
@@ -199,6 +199,9 @@ src/adventure_loop.o: src/adventure_loop.c $(COMMON) include/adventure_loop.h
 src/age_clouds.o: src/age_clouds.c $(COMMON) include/age_clouds.h
 	sc $(SCOPTS) OBJNAME=src/age_clouds.o src/age_clouds.c
 
+src/ai_combat_turn.o: src/ai_combat_turn.c $(COMMON) include/ai_combat_turn.h
+	sc $(SCOPTS) OBJNAME=src/ai_combat_turn.o src/ai_combat_turn.c
+
 src/ai_weapons.o: src/ai_weapons.c $(COMMON) include/ai_weapons.h
 	sc $(SCOPTS) OBJNAME=src/ai_weapons.o src/ai_weapons.c
 
@@ -216,9 +219,6 @@ src/apply_spell_to_side.o: src/apply_spell_to_side.c $(COMMON) include/apply_spe
 
 src/appraise_gems.o: src/appraise_gems.c $(COMMON) include/appraise_gems.h
 	sc $(SCOPTS) OBJNAME=src/appraise_gems.o src/appraise_gems.c
-
-src/ask_are_you_sure.o: src/ask_are_you_sure.c $(COMMON) include/ask_are_you_sure.h
-	sc $(SCOPTS) OBJNAME=src/ask_are_you_sure.o src/ask_are_you_sure.c
 
 src/ask_roll_scores_choice.o: src/ask_roll_scores_choice.c $(COMMON) include/ask_roll_scores_choice.h
 	sc $(SCOPTS) OBJNAME=src/ask_roll_scores_choice.o src/ask_roll_scores_choice.c
@@ -291,6 +291,9 @@ src/changing_weapon.o: src/changing_weapon.c $(COMMON) include/changing_weapon.h
 
 src/character_view_menu.o: src/character_view_menu.c $(COMMON) include/character_view_menu.h
 	sc $(SCOPTS) OBJNAME=src/character_view_menu.o src/character_view_menu.c
+
+src/check_morale.o: src/check_morale.c $(COMMON) include/check_morale.h
+	sc $(SCOPTS) OBJNAME=src/check_morale.o src/check_morale.c
 
 src/check_old_age.o: src/check_old_age.c $(COMMON) include/check_old_age.h
 	sc $(SCOPTS) OBJNAME=src/check_old_age.o src/check_old_age.c
@@ -385,8 +388,8 @@ src/draw_gadgets.o: src/draw_gadgets.c $(COMMON) include/draw_gadgets.h
 src/draw_map_icon.o: src/draw_map_icon.c $(COMMON) include/draw_map_icon.h
 	sc $(SCOPTS) OBJNAME=src/draw_map_icon.o src/draw_map_icon.c
 
-src/drop_item_to_vault.o: src/drop_item_to_vault.c $(COMMON) include/drop_item_to_vault.h
-	sc $(SCOPTS) OBJNAME=src/drop_item_to_vault.o src/drop_item_to_vault.c
+src/drop_character.o: src/drop_character.c $(COMMON) include/drop_character.h
+	sc $(SCOPTS) OBJNAME=src/drop_character.o src/drop_character.c
 
 src/dual_class.o: src/dual_class.c $(COMMON) include/dual_class.h
 	sc $(SCOPTS) OBJNAME=src/dual_class.o src/dual_class.c
@@ -400,6 +403,9 @@ src/ecl_add_experience.o: src/ecl_add_experience.c $(COMMON) include/ecl_add_exp
 src/ecl_combat.o: src/ecl_combat.c $(COMMON) include/ecl_combat.h
 	sc $(SCOPTS) OBJNAME=src/ecl_combat.o src/ecl_combat.c
 
+src/ecl_encounter_shop.o: src/ecl_encounter_shop.c $(COMMON) include/ecl_encounter_shop.h
+	sc $(SCOPTS) OBJNAME=src/ecl_encounter_shop.o src/ecl_encounter_shop.c
+
 src/ecl_menus.o: src/ecl_menus.c $(COMMON) include/ecl_menus.h
 	sc $(SCOPTS) OBJNAME=src/ecl_menus.o src/ecl_menus.c
 
@@ -408,9 +414,6 @@ src/ecl_misc.o: src/ecl_misc.c $(COMMON) include/ecl_misc.h
 
 src/ecl_monsters.o: src/ecl_monsters.c $(COMMON) include/ecl_monsters.h
 	sc $(SCOPTS) OBJNAME=src/ecl_monsters.o src/ecl_monsters.c
-
-src/ecl_protection.o: src/ecl_protection.c $(COMMON) include/ecl_protection.h
-	sc $(SCOPTS) OBJNAME=src/ecl_protection.o src/ecl_protection.c
 
 src/ecl_variables.o: src/ecl_variables.c $(COMMON) include/ecl_variables.h
 	sc $(SCOPTS) OBJNAME=src/ecl_variables.o src/ecl_variables.c
@@ -465,12 +468,6 @@ src/feeblemind_gaze.o: src/feeblemind_gaze.c $(COMMON) include/feeblemind_gaze.h
 
 src/find_in_area.o: src/find_in_area.c $(COMMON) include/find_in_area.h
 	sc $(SCOPTS) OBJNAME=src/find_in_area.o src/find_in_area.c
-
-src/flee_in_panic.o: src/flee_in_panic.c $(COMMON) include/flee_in_panic.h
-	sc $(SCOPTS) OBJNAME=src/flee_in_panic.o src/flee_in_panic.c
-
-src/force_flee.o: src/force_flee.c $(COMMON) include/force_flee.h
-	sc $(SCOPTS) OBJNAME=src/force_flee.o src/force_flee.c
 
 src/format_strings.o: src/format_strings.c $(COMMON) include/format_strings.h
 	sc $(SCOPTS) OBJNAME=src/format_strings.o src/format_strings.c
@@ -573,6 +570,9 @@ src/intellect_drain.o: src/intellect_drain.c $(COMMON) include/intellect_drain.h
 
 src/item_stats.o: src/item_stats.c $(COMMON) include/item_stats.h
 	sc $(SCOPTS) OBJNAME=src/item_stats.o src/item_stats.c
+
+src/items_menu.o: src/items_menu.c $(COMMON) include/items_menu.h
+	sc $(SCOPTS) OBJNAME=src/items_menu.o src/items_menu.c
 
 src/join_items.o: src/join_items.c $(COMMON) include/join_items.h
 	sc $(SCOPTS) OBJNAME=src/join_items.o src/join_items.c

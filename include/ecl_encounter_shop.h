@@ -1,9 +1,9 @@
-/* ecl_protection.h - module m3060a ($3060A-$30918): ECL commands ENCOUNTER
+/* ecl_encounter_shop.h - module m3060a ($3060A-$30918): ECL commands ENCOUNTER
  * EXIT, SOUND, $29 (nothing), SHOP; waiting for a key with a timeout and
  * the title pictures.
- * Hand-written interface of src/ecl_protection.c. */
-#ifndef POD_ECL_PROTECTION_H
-#define POD_ECL_PROTECTION_H
+ * Hand-written interface of src/ecl_encounter_shop.c. */
+#ifndef POD_ECL_ENCOUNTER_SHOP_H
+#define POD_ECL_ENCOUNTER_SHOP_H
 
 #define NO_KEY         ' '      /* WaitKeyTimeout: the time ran out */
 

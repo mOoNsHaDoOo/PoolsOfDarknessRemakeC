@@ -72,7 +72,7 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
 * **[interno] Scacciare i non morti sotto il controllo del computer.** Il
   turno finisce comunque, ma il risultato della fine del turno va nella
   variabile globale della risposta al menu di combattimento invece che in
-  quella locale. `AiCombatTurn`, `src/flee_in_panic.c`.
+  quella locale. `AiCombatTurn`, `src/ai_combat_turn.c`.
 * **[visibile] Nessun colpo a spazzata.** Nelle regole di AD&D e nei Gold
   Box precedenti un guerriero contro creature di meno di un dado vita
   (livello 0) attacca tante creature quanti sono i suoi livelli ("sweeps").

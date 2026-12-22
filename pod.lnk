@@ -359,13 +359,13 @@ FROM
   src/add_ui_gadget.o
   src/adventure_loop.o
   src/age_clouds.o
+  src/ai_combat_turn.o
   src/ai_weapons.o
   src/aim_cursor.o
   src/aim_menu.o
   src/apply_spell_effect.o
   src/apply_spell_to_side.o
   src/appraise_gems.o
-  src/ask_are_you_sure.o
   src/ask_roll_scores_choice.o
   src/ask_stop_resting.o
   src/assert_failed.o
@@ -390,6 +390,7 @@ FROM
   src/cast_spell.o
   src/changing_weapon.o
   src/character_view_menu.o
+  src/check_morale.o
   src/check_old_age.o
   src/choose_character.o
   src/choose_coin_type.o
@@ -421,15 +422,15 @@ FROM
   src/draw_combat_icon.o
   src/draw_gadgets.o
   src/draw_map_icon.o
-  src/drop_item_to_vault.o
+  src/drop_character.o
   src/dual_class.o
   src/dump_resource_groups.o
   src/ecl_add_experience.o
   src/ecl_combat.o
+  src/ecl_encounter_shop.o
   src/ecl_menus.o
   src/ecl_misc.o
   src/ecl_monsters.o
-  src/ecl_protection.o
   src/ecl_variables.o
   src/ecl_who.o
   src/effect_events.o
@@ -448,8 +449,6 @@ FROM
   src/explore_menu.o
   src/feeblemind_gaze.o
   src/find_in_area.o
-  src/flee_in_panic.o
-  src/force_flee.o
   src/format_strings.o
   src/free_player.o
   src/gadget_handlers.o
@@ -484,6 +483,7 @@ FROM
   src/insert_spell_entry.o
   src/intellect_drain.o
   src/item_stats.o
+  src/items_menu.o
   src/join_items.o
   src/journal_word_check.o
   src/lay_on_hands.o

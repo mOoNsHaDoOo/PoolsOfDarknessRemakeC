@@ -1,4 +1,4 @@
-/* flee_in_panic.c - module m1662c ($1662C-$16828) of the original
+/* ai_combat_turn.c - module m1662c ($1662C-$16828) of the original
  * program.
  *
  * The turn of a combatant under the computer's control (the monsters, and

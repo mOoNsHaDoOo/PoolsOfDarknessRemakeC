@@ -30,7 +30,7 @@ OVERRIDES = {
     'm2a854': 'combatants_near', 'm2aad2': 'position_line', 'm2b408': 'spell_burst',
     'm2c418': 'screen_text', 'm2d128': 'text_input', 'm2ddc0': 'ecl_monsters',
     'm2e420': 'ecl_menus', 'm2ed08': 'ecl_combat', 'm2fdfa': 'adventure_loop',
-    'm3060a': 'ecl_protection', 'm33fc6': 'list_box', 'm35fd8': 'import_character',
+    'm3060a': 'ecl_encounter_shop', 'm33fc6': 'list_box', 'm35fd8': 'import_character',
     'm374d8': 'find_in_area', 'm38396': 'menu_bar', 'm38cec': 'menu_choice',
     'm39e18': 'modify_stats', 'm3b3b8': 'encumbrance', 'm3c81c': 'explore_menu',
     'm3cfc4': 'mem_pool', 'm3d4be': 'pic_file', 'm3da24': 'show_3d_sprite',
