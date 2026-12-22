@@ -53,10 +53,10 @@ void CombatMove(struct Player *pl, int16_t key_word, uint8_t *done)
     /* the outputs of ProbeCombatStep and the starting row, in the order
      * of the original frame (the test writes a word at each output) */
     struct {
-        uint8_t unused;
-        uint8_t tile;
-        uint8_t occupant;
-        uint8_t start_y;
+        uint8_t unused;             /* ProbeCombatStep: cloud cell (never read) */
+        uint8_t tile;               /* ProbeCombatStep: costliest terrain (0: off the map) */
+        uint8_t occupant;           /* ProbeCombatStep: combatant in the way */
+        uint8_t start_y;            /* map row where the move started */
     } probe;
     uint8_t cost;
     int16_t rel_y, rel_x;

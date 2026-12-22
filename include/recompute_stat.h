@@ -9,9 +9,9 @@
 /* locals of RecomputeStat, laid out as in the original frame: their
  * addresses go to KeepBestStrength and AddConHitPointBonus */
 struct RecomputeStatFrame {
-    uint8_t pad;
+    uint8_t pad;                    /* -$A never used */
     uint8_t con_bonus;              /* -$9: constitution hit point bonus */
-    struct Effect *eff;             /* -$8 */
+    struct Effect *eff;             /* -$8 effect found by FindEffect */
     uint8_t cand_exc;               /* -$4: candidate exceptional strength */
     uint8_t best_exc;               /* -$3: best exceptional strength */
     uint8_t cand;                   /* -$2: candidate value */

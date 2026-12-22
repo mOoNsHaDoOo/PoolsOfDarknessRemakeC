@@ -243,9 +243,9 @@ void PrintRestTime(int16_t edited)
      * address) */
     struct {
         uint8_t pad;
-        char text[41];
-        uint16_t colour[TU_COUNT];
-        uint32_t frame_pointer;
+        char text[41];                  /* two digits of a unit (TwoDigits) */
+        uint16_t colour[TU_COUNT];      /* colour of each unit (TU_*) */
+        uint32_t frame_pointer;         /* the caller's A5, as in the frame (not read) */
     } f;
     uint16_t minutes;
     int8_t u;

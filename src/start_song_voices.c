@@ -12,8 +12,8 @@
 /* a song in MusicBuffer */
 struct SongHeader {
     uint16_t tempo;                        /* SongTimeToTicks */
-    uint8_t instrument;
-    uint8_t voice_count;
+    uint8_t instrument;                    /* instrument of every voice */
+    uint8_t voice_count;                   /* voices used (up to MUSIC_VOICES) */
     uint16_t voice_offset[MUSIC_VOICES];   /* events of each voice, from the end of the header */
 };
 

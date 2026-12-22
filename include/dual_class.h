@@ -16,18 +16,18 @@ struct ClassSaves {
 
 /* the eight thief skills of a thief level (DATA $71EAC) */
 struct ThiefSkills {
-    uint8_t skill[8];
+    uint8_t skill[8];                   /* base value of each skill (Player.thief_skill) */
 };
 
 /* racial adjustment of the thief skills (RaceThiefAdjust, DATA $71F3C) */
 struct RaceThiefSkills {
-    int8_t skill[8];
+    int8_t skill[8];                    /* added to each skill */
 };
 
 /* dexterity adjustment of the first five thief skills (DATA $71F6C, from
  * dexterity 9) */
 struct DexThiefSkills {
-    int8_t skill[5];
+    int8_t skill[5];                    /* added to each of the five skills */
 };
 
 void LimitSpellsByInt(Player *pl);

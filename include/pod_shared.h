@@ -48,7 +48,7 @@ struct CombatMap {
  * count them) is combatant[n - 1], i.e. COMBATANT(n) */
 struct CombatantTable {
     struct CombatMap *map;              /* +$00 */
-    struct Player *combatant[COMBATANT_SLOTS]; /* +$04 */
+    struct Player *combatant[COMBATANT_SLOTS]; /* +$04 [n - 1]: combatant n (NULL: none) */
 };
 
 extern struct CombatantTable Combatants;    /* $75E2A */
@@ -81,25 +81,29 @@ struct CombatPos {
 
 extern struct CombatPos CombatantPos[];     /* $7629C */
 
-/* Bodies[1..8] ($768F6): the dead lying on the combat map */
+/* Bodies[1..8] ($768F6): the dead and petrified lying on the combat map
+ * (placed by PlaceCombatants and when a combatant falls) */
 struct Body {
-    struct Player *pl;                  /* +$00 */
-    int16_t  x;                         /* +$04 */
+    struct Player *pl;                  /* +$00 the fallen combatant (NULL: entry free) */
+    int16_t  x;                         /* +$04 map cell */
     int16_t  y;                         /* +$06 */
-    uint8_t  cell;                      /* +$08 terrain code under the body */
+    uint8_t  cell;                      /* +$08 code of the cell under the body (clouds
+                                         *      included), put back when it is removed */
     uint8_t  pad_09;
 };
 
 /* a cloud spell (stinking cloud, cloudkill) on the combat map */
 struct Cloud {
-    struct Player *caster;              /* +$00 */
-    struct Cloud *next;                 /* +$04 */
+    struct Player *caster;              /* +$00 set by SpellCreateCloud, never read */
+    struct Cloud *next;                 /* +$04 next cloud of CloudList */
     uint8_t  cell[10];                  /* +$08 [1..9] terrain code under each part */
     uint8_t  present[10];               /* +$12 [1..9] the part is on the map */
-    int8_t   x, y;                      /* +$1C centre */
+    int8_t   x, y;                      /* +$1C map cell of the centre (part 0) */
     int8_t   duration;                  /* +$1E rounds left; CLOUD_DISPELLED */
-    uint8_t  caster_level;              /* +$1F */
-    uint8_t  kind;                      /* +$20 cell code drawn for the cloud */
+    uint8_t  caster_level;              /* +$1F level of the caster (duration, dispel
+                                         *      roll) */
+    uint8_t  kind;                      /* +$20 cell code put on the map: CLOUD_STINKING,
+                                         *      CLOUD_CLOUDKILL or CLOUD_BLADE_BARRIER */
     uint8_t  pad_21;
 };
 
@@ -111,8 +115,9 @@ extern struct Cloud *CloudList;             /* $75B8E the clouds on the combat m
 struct AreaHit {
     uint8_t  combatant;                 /* +$00 combatant number */
     uint8_t  distance;                  /* +$01 length of the line of sight (half squares) */
-    uint8_t  facing;                    /* +$02 direction from the origin */
-    uint8_t  unused;
+    uint8_t  facing;                    /* +$02 the facing asked for, or (any facing) the
+                                         *      first direction whose arc holds it */
+    uint8_t  unused;                    /* +$03 never used */
 };
 
 /* the square aimed at by a spell or a breath (TargetX, TargetY), then
@@ -181,19 +186,19 @@ extern struct MemPool EffectPool;           /* $775A2 struct Effect */
  * there.  ItemDataBlock holds ITEM_RECORDS of them; the file fills them
  * from record 1 on. */
 struct ItemRecord {
-    uint8_t  type;                      /* +$00 $FF: empty record */
+    uint8_t  type;                      /* +$00 Item.type; $FF (NO_ITEM): empty record */
     uint8_t  pad_01;
-    uint8_t  name_word[3];              /* +$02 */
-    int8_t   bonus;                     /* +$05 */
-    int8_t   save_bonus;                /* +$06 */
-    uint8_t  readied;                   /* +$07 */
-    uint8_t  ident_flags;               /* +$08 */
-    uint8_t  cursed;                    /* +$09 */
-    uint16_t weight;                    /* +$0A */
-    uint8_t  quantity;                  /* +$0C */
+    uint8_t  name_word[3];              /* +$02 Item.name_word */
+    int8_t   bonus;                     /* +$05 Item.bonus */
+    int8_t   save_bonus;                /* +$06 Item.save_bonus */
+    uint8_t  readied;                   /* +$07 Item.readied */
+    uint8_t  ident_flags;               /* +$08 Item.ident_flags */
+    uint8_t  cursed;                    /* +$09 Item.cursed */
+    uint16_t weight;                    /* +$0A Item.weight */
+    uint8_t  quantity;                  /* +$0C Item.quantity */
     uint8_t  pad_0d;
-    uint16_t value;                     /* +$0E */
-    uint8_t  spell_slot[4];             /* +$10 */
+    uint16_t value;                     /* +$0E Item.value */
+    uint8_t  spell_slot[4];             /* +$10 Item.spell_slot */
 };
 
 /* ------------------------------------------------------------------ */
@@ -233,8 +238,8 @@ struct RestTime {
 struct StudyState {
     uint8_t  year_passed;               /* +$00 a party member has aged a year
                                          *      (CarryTimeUnits, haste) */
-    uint8_t  delay[8];                  /* +$01 per party member (from 1): rest
-                                         *      steps before their next spell is learned */
+    uint8_t  delay[8];                  /* +$01 [n - 1] for party member n: rest steps
+                                         *      before their next spell is learned */
 };
 
 /* ------------------------------------------------------------------ */
@@ -244,15 +249,18 @@ struct StudyState {
 /* PictureSlots[16] ($74D88): the pictures loaded from the glib files */
 struct PictureSlot {
     int16_t  resource;                  /* +$00 resource group (-1: free) */
-    int16_t  entry;                     /* +$02 entry of the glib shown (palette) */
-    int16_t  unused;
+    int16_t  entry;                     /* +$02 entry of the glib drawn and whose palette
+                                         *      is used (-1: empty picture) */
+    int16_t  unused;                    /* +$04 never used */
 };
 
 /* what LoadPicFile tells its caller about the picture (EventPicture,
  * $77434) */
 struct PicInfo {
-    uint8_t  frames;                    /* +$00 frames of the animation */
-    uint8_t  has_backdrop;              /* +$01 PIC files: frame 1 is the backdrop */
+    uint8_t  frames;                    /* +$00 frames of the animation (the backdrop not
+                                         *      counted) */
+    uint8_t  has_backdrop;              /* +$01 the PIC file of TextPic2: frame 1 is the
+                                         *      backdrop (set by LoadPicFile, never read) */
     struct PictureSlot *picture;        /* +$02 the picture loaded */
 };
 
@@ -279,10 +287,11 @@ struct ListBox {
     int16_t  left;                      /* +$02 left column, virtual units (4 per text column) */
     int16_t  lines;                     /* +$04 lines shown */
     int16_t  width;                     /* +$06 text columns */
-    int16_t  scroll_bar;                /* +$08 1 page buttons, 2 slider */
+    int16_t  scroll_bar;                /* +$08 0 none, 1 page buttons, 2 slider */
     int16_t  first;                     /* +$0A entry on the first line */
     int16_t  selected;                  /* +$0C entry highlighted */
-    int16_t  gadget;                    /* +$0E gadget number of the list */
+    int16_t  gadget;                    /* +$0E gadget number of the list (its scroll bar
+                                         *      gadgets follow) */
     /* +$10: entry n (n = -1: the one after the entry asked last), NULL
      * past the end; *disabled is set for an entry that cannot be chosen */
     struct TextLine *(*get_entry)(int16_t n, uint8_t *disabled);
@@ -295,9 +304,11 @@ struct ListBox {
  * to SetPointerImage, which takes the hot spot and the first 16 words of the
  * first two colour planes */
 struct PointerPicture {
-    int8_t   hot_y, hot_x;              /* +$000 hot spot (negated offsets) */
-    uint8_t  height, width;             /* +$002 rows, pixels */
-    uint8_t  image[0x100];              /* +$004 mask/image planes */
+    int8_t   hot_y, hot_x;              /* +$000 hot spot: origin of the image (negated
+                                         *      into the sprite offset) */
+    uint8_t  height, width;             /* +$002 rows, pixels (never read) */
+    uint8_t  image[0x100];              /* +$004 the mask of the image (all its planes on
+                                         *      a 256-colour screen); never read */
     uint16_t planes[4][0x20];           /* +$104 colour planes */
 };
 
@@ -307,10 +318,11 @@ struct PointerPicture {
 
 /* RaceAbilityLimits[race] ($71040) */
 struct RaceLimits {
-    uint8_t  str_min[2];                /* by sex */
-    uint8_t  str_max[2];
-    uint8_t  exc_str_max[2];            /* exceptional strength 18/xx */
-    uint8_t  int_min, int_max;
+    uint8_t  str_min[2];                /* +$00 by sex; the other scores are the same for
+                                         *      both sexes */
+    uint8_t  str_max[2];                /* +$02 */
+    uint8_t  exc_str_max[2];            /* +$04 exceptional strength 18/xx */
+    uint8_t  int_min, int_max;          /* +$06 */
     uint8_t  wis_min, wis_max;
     uint8_t  dex_min, dex_max;
     uint8_t  con_min, con_max;
@@ -324,8 +336,8 @@ struct RaceMaxLevels {
 
 /* RaceClassLists[race] ($710A0) */
 struct RaceClasses {
-    uint8_t  count;
-    uint8_t  cls[13];                   /* Player.char_class */
+    uint8_t  count;                     /* entries used in cls */
+    uint8_t  cls[13];                   /* Player.char_class values allowed */
 };
 
 /* ClassMinAbilities[class] ($711D8): least score of each ability for
@@ -340,7 +352,8 @@ extern struct ClassMinimums ClassMinAbilities[];    /* $711D8 by class (CL_*) */
 
 /* XpTable[class] ($7132C): experience needed for each level */
 struct ClassExperience {
-    int32_t  for_level[12];
+    int32_t  for_level[12];             /* [level]: experience needed to reach it (up
+                                         *      to level 11, ExperienceForLevel) */
 };
 
 extern struct ClassExperience XpTable[];    /* $7132C by class (CL_*) */
@@ -359,8 +372,8 @@ extern struct SpellSlots SpellSlotTable[][CLASS_LEVELS_MAX];   /* $7147C */
 
 /* ClassAlignmentTable[class] ($7123E) */
 struct ClassAlignments {
-    uint8_t  count;
-    uint8_t  alignment[11];
+    uint8_t  count;                     /* entries used in alignment */
+    uint8_t  alignment[11];             /* Player.alignment values allowed */
 };
 
 /* ClassThac0Table[class] ($71DE0) */
@@ -370,7 +383,7 @@ struct ClassThac0 {
 
 /* the three coin counts starting at Player.platinum */
 struct PlayerCoins {
-    uint16_t amount[3];
+    uint16_t amount[3];                 /* platinum, gems, jewelry */
 };
 
 /* ------------------------------------------------------------------ */
@@ -395,8 +408,8 @@ struct SndInstrument {
     struct SndSample *sample;           /* +$00 highest octave first */
     struct SndEnvPoint *attack;         /* +$04 envelope from note on */
     struct SndEnvPoint *release;        /* +$08 envelope from note off */
-    uint16_t attack_points;             /* +$0C */
-    uint16_t release_points;            /* +$0E */
+    uint16_t attack_points;             /* +$0C points of the attack envelope */
+    uint16_t release_points;            /* +$0E points of the release envelope */
     uint16_t sustain_level;             /* +$10 level without an attack envelope */
     int16_t  fine_tune;                 /* +$12 in 1/24 of a semitone */
 };
@@ -444,28 +457,32 @@ struct SndChannel {
 /* one of the four Amiga audio channels (SndVoices[4]) */
 struct SndVoice {
     struct SndChannel *channel;         /* +$00 NULL: free */
-    struct SndInstrument *instrument;   /* +$04 */
+    struct SndInstrument *instrument;   /* +$04 instrument of the note */
     struct SndEnvPoint *env;            /* +$08 current envelope point */
     int32_t  sample_handle;             /* +$0C sample played: handle | audio channel |
                                          *      $80000000 (SC_STOP_SAMPLE, SC_CHECK_SAMPLE);
                                          *      0 none */
-    int32_t  elapsed;                   /* +$10 time in the current state */
+    int32_t  elapsed;                   /* +$10 time in the current state (never read) */
     int32_t  seg_left;                  /* +$14 time left in the segment (x256) */
     int32_t  glide_elapsed;             /* +$18 portamento time (x256) */
-    int32_t  slope;                     /* +$1C level change per time unit */
+    int32_t  slope;                     /* +$1C level change per update (SndEnvSlope) */
     int32_t  octave_shift;              /* +$20 $10000 per octave below the top sample */
     uint16_t env_left;                  /* +$24 envelope points left */
-    uint16_t velocity;                  /* +$26 */
+    uint16_t velocity;                  /* +$26 MIDI velocity + 1 ($80 when the score has no
+                                         *      velocities); below $80 it scales the volume */
     uint16_t level;                     /* +$28 envelope level 0..$8000 */
-    uint16_t period;                    /* +$2A 0: not computed */
-    uint8_t  note;                      /* +$2C */
+    uint16_t period;                    /* +$2A Paula period; 0: none (pitch out of range,
+                                         *      the voice is silent) */
+    uint8_t  note;                      /* +$2C MIDI note number (portamento source) */
     uint8_t  target_note;               /* +$2D portamento destination */
     uint8_t  hw_channel;                /* +$2E audio channel 0..3 */
     uint8_t  link;                      /* +$2F other voice of a stereo sample (itself: none) */
-    uint8_t  priority;                  /* +$30 */
+    uint8_t  priority;                  /* +$30 a note of lower priority cannot take the
+                                         *      voice (0 free, 2 sound effect sample) */
     uint8_t  state;                     /* +$31 SVS_* */
     uint8_t  flags;                     /* +$32 SVF_* */
-    uint8_t  volume;                    /* +$33 last volume sent, 0..64 */
+    uint8_t  volume;                    /* +$33 last volume computed (SndVoiceVolume),
+                                         *      0..64 */
 };
 
 /* the channel mask of an audio request for audio channel n: the original
@@ -511,15 +528,15 @@ struct TaskData {
 
 /* the head of the audio.device base (SndAudioDevice) */
 struct SndDeviceBase {
-    uint8_t  lib_node[20];
+    uint8_t  lib_node[20];              /* +$00 struct Library up to lib_Version (not read) */
     uint16_t version;                   /* +$14 lib_Version */
 };
 
 /* SndScores[8] ($7475C): the scores loaded */
 struct SndEvent;
 struct SndScore {
-    struct SndEvent *events;
-    uint32_t count;
+    struct SndEvent *events;            /* +$00 the events (NULL: none) */
+    uint32_t count;                     /* +$04 number of events (0: slot free) */
 };
 
 #endif /* POD_SHARED_H */

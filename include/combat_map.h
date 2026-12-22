@@ -25,8 +25,8 @@
 
 /* one cell of a shape: offset from the combatant's position (dx < 0: none) */
 struct ShapeCellOffset {
-    int8_t dx;
-    int8_t dy;
+    int8_t dx;                  /* columns right of the position */
+    int8_t dy;                  /* rows below the position */
 };
 
 /* the cells of a shape (ShapeOffsets, DATA $71D56, by combatant size) */

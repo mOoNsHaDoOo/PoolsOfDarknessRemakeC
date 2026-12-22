@@ -12,7 +12,7 @@
 /* the LZW dictionary */
 struct LzwTable {
     int8_t   state[LZW_CODES];      /* LZW_STATE_ */
-    uint8_t  unused[2];
+    uint8_t  unused[2];             /* cleared by LzwInitTable, never read */
     uint8_t  suffix[LZW_CODES];     /* last byte of the string */
     int16_t  prefix[LZW_CODES];     /* code of the rest (-1 for bytes) */
     int16_t  next_code;             /* the next code to assign */

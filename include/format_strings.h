@@ -20,8 +20,8 @@ typedef void (*FormatHandler)(int16_t value, int16_t width, FormatPutChar putc, 
 
 /* a block of AllocBlock: the list link and the size, then the data */
 struct AllocHeader {
-    struct AllocHeader *next;
-    int32_t size;              /* with the header */
+    struct AllocHeader *next;  /* the block allocated before (AllocBlockList) */
+    int32_t size;              /* bytes, with the header (for FreeMem) */
 };
 
 void *AllocBlockShort(int16_t size);

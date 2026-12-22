@@ -11,7 +11,7 @@ struct SndExecBase {
     uint16_t version;                   /* +$014 lib_Version */
     uint8_t  pad_016[0x212 - 0x16];
     uint8_t  vblank_frequency;          /* +$212 VBlankFrequency */
-    uint8_t  power_frequency;           /* +$213 */
+    uint8_t  power_frequency;           /* +$213 PowerSupplyFrequency (not read) */
     uint8_t  pad_214[0x238 - 0x214];
     uint32_t eclock_frequency;          /* +$238 ex_EClockFrequency (V36) */
 };
@@ -24,11 +24,11 @@ struct SndGfxBase {
 /* the memory of the driver (SndMemBlock, $440 bytes) */
 struct SndMemory {
     struct PodIOAudio write_request[12]; /* +$000 the requests that play the samples */
-    struct PodIOAudio open_request;     /* +$330 */
-    struct PodIOAudio stop_request;     /* +$374 */
-    struct PodIOAudio pervol_request;   /* +$3B8 */
-    struct SndMsgPort reply_port;       /* +$3FC */
-    struct SndMsgPort reply_port2;      /* +$41E */
+    struct PodIOAudio open_request;     /* +$330 opens audio.device (SndOpenRequest) */
+    struct PodIOAudio stop_request;     /* +$374 CMD_FLUSH (SndStopRequest) */
+    struct PodIOAudio pervol_request;   /* +$3B8 ADCMD_PERVOL (SndPerVolRequest) */
+    struct SndMsgPort reply_port;       /* +$3FC SndReplyPort: the free write requests */
+    struct SndMsgPort reply_port2;      /* +$41E SndQuickReplyPort */
 };
 
 int32_t SndInit(void);

@@ -5,9 +5,11 @@
 #ifndef POD_SCREEN_BLIT_H
 #define POD_SCREEN_BLIT_H
 
+/* the masks of one plane for the text colour (GlyphMasks[4], set by
+ * ColourPlaneMasks): a pixel becomes (glyph & and_mask) ^ xor_mask */
 struct GlyphMasks {
-    uint16_t xor_mask;
-    uint16_t and_mask;
+    uint16_t xor_mask;          /* $FFFF inverts, 0 keeps */
+    uint16_t and_mask;          /* $FFFF: the glyph shows; 0: a solid plane (xor_mask) */
 };
 
 void ResumeDisplay(void);

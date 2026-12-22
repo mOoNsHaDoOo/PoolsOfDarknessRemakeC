@@ -29,29 +29,32 @@ enum { CAMP_VIEW, CAMP_MAGIC, CAMP_REST, CAMP_ALTER, CAMP_FIX, CAMP_LOAD, CAMP_S
  * CampFix moves its restoration pointer instead of the counter (a slip of
  * the original), so after the first restoration it reads "drained", then
  * "cure4" and then what lies below the frame.  Keeping the counters in one
- * structure keeps those neighbours.
+ * structure keeps those neighbours.  The ailment counters count members
+ * (CountPartyAilments), the spell counters the spells the party can
+ * memorize (CountHealingSpells, ComputeCureTime).
  */
 struct FixCounters {
     uint16_t cure4;                /* heal spells (4d8+3 each) */
-    uint16_t drained;              /* drained levels in the party (always 0) */
+    uint16_t drained;              /* drained levels in the party (always 0 unless
+                                    * POD_FIX_BUGS) */
     uint16_t restoration;          /* restoration spells */
-    uint16_t petrified;
-    uint16_t stone_to_flesh;
-    uint16_t poisoned;
-    uint16_t neutralize_poison;
-    uint16_t enfeebled;
-    uint16_t heal;
-    uint16_t blind;
-    uint16_t cure_blindness;
-    uint16_t cursed;
-    uint16_t remove_curse;
-    uint16_t dead;                 /* (always 0) */
-    uint16_t raise_dead;
-    uint16_t resurrection;
+    uint16_t petrified;            /* members petrified */
+    uint16_t stone_to_flesh;       /* spells */
+    uint16_t poisoned;             /* members poisoned */
+    uint16_t neutralize_poison;    /* spells */
+    uint16_t enfeebled;            /* members mentally enfeebled */
+    uint16_t heal;                 /* heal spells, against the enfeeblement */
+    uint16_t blind;                /* members blind */
+    uint16_t cure_blindness;       /* spells */
+    uint16_t cursed;               /* members cursed */
+    uint16_t remove_curse;         /* spells */
+    uint16_t dead;                 /* members dead (always 0 unless POD_FIX_BUGS) */
+    uint16_t raise_dead;           /* spells */
+    uint16_t resurrection;         /* spells */
     struct RestTime saved_rest_time;  /* RestTimeField of the camp menu */
     uint16_t cure3;                /* cure critical wounds (3d8+3) */
     uint16_t cure2;                /* cure serious wounds (2d8+1) */
-    uint16_t cure1;                /* cure light wounds (1d8) */
+    uint16_t cure1;                /* cure light wounds (1d8), cleric and druid */
     uint16_t hit_points;           /* hit points the spells give */
 };
 

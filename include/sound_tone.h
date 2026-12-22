@@ -13,7 +13,7 @@ struct AudioRegs {
     uint16_t length;                       /* AUDxLEN, in words */
     uint16_t period;                       /* AUDxPER */
     uint16_t volume;                       /* AUDxVOL */
-    uint16_t data;
+    uint16_t data;                         /* AUDxDAT (not used) */
     uint16_t pad[2];
 };
 

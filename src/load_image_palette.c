@@ -10,12 +10,13 @@
 
 /* the ImageInfo of an IMG_PALETTE image */
 struct PaletteInfo {
-    uint8_t unused;
+    uint8_t unused;       /* never read */
     uint8_t flags;        /* PAL_* */
     int16_t  first;        /* first colour (PAL_RANGE) */
     int16_t  count;        /* colours (PAL_RANGE) */
-    uint8_t cycles;       /* colour cycling ranges after the colours (PAL_CYCLES) */
-    uint8_t format;
+    uint8_t cycles;       /* colour cycling ranges after the colours, 4 bytes each
+                           * (PAL_CYCLES) */
+    uint8_t format;       /* ImageInfo.format: IMG_PALETTE */
 };
 #define PAL_RANGE        0x01
 #define PAL_CYCLES       0x02

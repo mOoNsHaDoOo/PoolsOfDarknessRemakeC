@@ -1312,18 +1312,18 @@ void __asm SndFreeAllSamples(register __d0 int16_t mode)
 
 /* what is read from a performance file at each step */
 union SndLoadBuffer {
-    uint32_t magic;
+    uint32_t magic;             /* PERF_MAGIC */
     struct {
-        uint16_t tempo;
+        uint16_t tempo;         /* MusicInitialTempo */
         uint16_t flags;         /* bit 0: filter, bit 1: velocities, bit 15: 256 bytes follow */
     } header;
-    uint16_t count;
+    uint16_t count;             /* scores, then patches, that follow */
     struct {
-        uint32_t events;
+        uint32_t events;        /* events of the score */
         int32_t size;           /* (not read: computed) */
     } score;
     struct SndPatchRecord patch;
-    uint8_t raw[0x1c];
+    uint8_t raw[0x1c];          /* never used: the size of the buffer in the frame */
 };
 
 /*

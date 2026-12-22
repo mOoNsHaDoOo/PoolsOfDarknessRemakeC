@@ -12,8 +12,8 @@
 
 /* a row of a deployment shape (DeployShapes, $70CE5): the columns used */
 struct DeployRowSpan {
-    int8_t first;               /* +0 */
-    int8_t last;                /* +1 */
+    int8_t first;               /* +0 first column used */
+    int8_t last;                /* +1 last column used */
 };
 
 void InitCombatants(void);

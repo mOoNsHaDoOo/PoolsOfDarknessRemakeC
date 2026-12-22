@@ -349,9 +349,9 @@ void CombatMapCell(int16_t x, int16_t y, uint8_t *who, uint8_t *terrain)
  * and a byte local) */
 struct CellAtOut {
     uint8_t pad_0;
-    uint8_t who;
+    uint8_t who;                /* the argument 'who', else the combatant on the cell */
     uint8_t pad_2;
-    uint8_t terrain;
+    uint8_t terrain;            /* terrain code of the cell (never read) */
 };
 
 /*
@@ -606,12 +606,12 @@ int16_t CombatantIndex(Player *pl)
 
 /* locals of ProbeCombatStep in the order of the original frame */
 struct ProbeLocals {
-    uint8_t pad;
-    int8_t  dy;
+    uint8_t pad;                /* never used */
+    int8_t  dy;                 /* ShapeCell: offset of the part */
     int8_t  dx;
-    int8_t  y;
-    uint8_t terrain;
-    uint8_t who;
+    int8_t  y;                  /* map row of the combatant */
+    uint8_t terrain;            /* CombatMapCell: terrain code of the cell */
+    uint8_t who;                /* CombatMapCell: combatant there (0: none or itself) */
 };
 
 /*
@@ -726,10 +726,11 @@ void CombatantFalls(Player *pl)
 
 /* locals of PlaceCombatant in the order of the original frame */
 struct PlaceLocals {
-    uint8_t pad;
-    uint8_t special;
-    uint8_t terrain;
-    uint8_t who;
+    uint8_t pad;                /* never used */
+    uint8_t special;            /* ProbeCombatStep: cloud cell (never read) */
+    uint8_t terrain;            /* ProbeCombatStep: costliest terrain; then the cell
+                                 * code put back from the body */
+    uint8_t who;                /* ProbeCombatStep: combatant in the way */
 };
 
 /*

@@ -21,13 +21,14 @@
 #define MISSILE_BALL         0x20   /* the big ball spells, the meteors */
 
 /* the local frame of RecalcStats ($29400, link a5,#-8): the parts of the
- * armour class (dexterity, shield, magic items, best ring, bracers,
- * armour) at -7(a5) and the flag "magic armour worn" at -1(a5), as in the
- * original (ApplyItemProtection gets pointers to both) */
+ * armour class at -7(a5) and the flag "magic armour worn" at -1(a5), as
+ * in the original (ApplyItemProtection gets pointers to both) */
 struct ArmorClassParts {
-    int8_t unused;
-    int8_t part[6];
-    int8_t magic_armor;
+    int8_t unused;              /* -8 never used */
+    int8_t part[6];             /* -7 by ACP_*: dexterity, shield, other magic items,
+                                 *    best ring, cloak, best armour value worn */
+    int8_t magic_armor;         /* -1 a magic body armour is worn: rings and cloaks
+                                 *    (except displacement) do not count */
 };
 
 int8_t IsHelpless(struct Player *pl);

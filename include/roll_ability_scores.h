@@ -9,8 +9,8 @@
 /* StartingAgeBase (DATA $710F4): starting age by race and class,
  * base + dice */
 struct StartingAge {
-    uint16_t base;
-    uint8_t dice;
+    uint16_t base;                      /* years added (a single class adds 10 more) */
+    uint8_t dice;                       /* dice rolled; a multi-class takes the most */
     uint8_t sides;
 };
 struct RaceStartingAges {

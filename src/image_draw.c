@@ -21,8 +21,8 @@
 /* an image of a composite (IMG_COMPOSITE) */
 struct ImagePart {
     uint8_t entry;        /* image of the same library */
-    uint8_t count;        /* in the first part: number of parts */
-    int16_t  dy, dx;
+    uint8_t count;        /* number of parts (read again from every part) */
+    int16_t  dy, dx;      /* pixels from the position of the composite */
 };
 
 /* (the clip rectangle, ClipTop ... ClipRight in pixels, is in pod_vars.h) */

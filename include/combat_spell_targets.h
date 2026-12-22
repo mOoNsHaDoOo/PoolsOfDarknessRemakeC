@@ -10,7 +10,7 @@
 /* AreaShapeHalfWidth (DATA $70D6C): half width of an area spell for each
  * row offset -3..3 of its centre, by radius 1..3 */
 struct AreaShapeRow {
-    int16_t half_width[3];
+    int16_t half_width[3];      /* [radius - 1]: columns each side of the centre */
 };
 
 void StepAimCursor(int16_t dir);

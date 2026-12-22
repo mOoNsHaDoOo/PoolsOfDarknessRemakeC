@@ -275,7 +275,7 @@ static void find_in_area(struct AreaArgs *arg, uint8_t best_from, uint8_t best_t
     /* the bytes the calls write, in the order of the original frame (the
      * callees may write a word at an even address) */
     struct {
-        int8_t unused;
+        int8_t unused;                /* never used */
         int8_t cell_y, cell_x;        /* outputs of ShapeCell */
         int8_t seen_y, seen_x;        /* in/out of LineOfSight */
         int8_t found;                 /* the combatant is seen */

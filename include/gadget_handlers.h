@@ -7,8 +7,8 @@
 /* a sampled sound (resource): rate, length, then the 8-bit samples */
 struct Sample {
     uint16_t rate;                         /* samples per second */
-    uint32_t length;
-    uint8_t data[1];
+    uint32_t length;                       /* bytes of data */
+    uint8_t data[1];                       /* signed 8-bit samples */
 };
 
 /* messages sent to the handler of a gadget: handler(gadget, message, ...) */

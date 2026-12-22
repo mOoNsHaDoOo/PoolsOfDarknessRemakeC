@@ -8,7 +8,7 @@
  * the same order (the redraw flag of the appraisal is tested even when it
  * was not set, see below) */
 struct ShopFrame {
-    uint8_t pad;
+    uint8_t pad;                  /* -6 never used */
     uint8_t appraise_redraw;      /* -5: AppraiseGems: the screen must be redrawn */
     uint8_t entry_count;          /* -4: MenuAddEntry */
     uint8_t has_items;            /* -3: TreasureAvailable: items left (the goods of the shop) */

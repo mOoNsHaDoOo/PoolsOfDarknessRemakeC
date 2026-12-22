@@ -9,14 +9,14 @@
 
 /* flags of each kind of wilderness terrain (TerrainFlagTable, $70D21) */
 struct TerrainFlagTable {
-    uint8_t flags[32];
+    uint8_t flags[32];          /* TF_* by CombatTerrainKind */
 };
 
 /* the locals of CombatBlockNorthEast, laid out as in the original frame
  * (-2, -1): the south-west tile is left unset for some wall codes */
 struct NorthEastFrame {
     int8_t  open;               /* -2: the diagonal is open */
-    uint8_t south_west;         /* -1 */
+    uint8_t south_west;         /* -1 tile code of the south-west cell */
 };
 
 void CombatQuick(struct Player *pl);
