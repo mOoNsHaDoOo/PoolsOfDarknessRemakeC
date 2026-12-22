@@ -11,14 +11,14 @@
      "UBYTE",
      1,
      "base",
-     "base value"
+     "permanent value (creation, training; Raise Dead lowers CON); RecomputeStat starts from it"
     ],
     [
      1,
      "UBYTE",
      1,
      "current",
-     "current value"
+     "value in use: base changed by the effects (RecomputeStat); the rules read it"
     ]
    ]
   },
@@ -32,7 +32,7 @@
      "UBYTE",
      1,
      "spell_class",
-     "class of the spell (0 cleric, 1 druid, 2 magic-user, ...)"
+     "class of the spell (SPELLS_*: 0 cleric, 1 druid, 2 magic-user, 4 spell of an item)"
     ],
     [
      1,
@@ -46,7 +46,7 @@
      "UBYTE",
      1,
      "range_base",
-     "range: base ($FF: touch, attack roll needed)"
+     "range in squares: base ($FF: touch, needs an attack roll; range 1)"
     ],
     [
      3,
@@ -60,7 +60,7 @@
      "UBYTE",
      1,
      "duration_base",
-     "duration: base"
+     "duration in rounds (= minutes, Effect.duration): base (SpellDuration)"
     ],
     [
      5,
@@ -74,14 +74,14 @@
      "UBYTE",
      1,
      "targeting",
-     "targets: low nibble kind, high nibble size"
+     "targets in combat: 0 the caster, 1..4 that many combatants ((value & 3) + 1), 5 creatures up to 2d4 hit dice, 8..14 an area of radius value - 8, 15 one combatant or an area of radius high nibble"
     ],
     [
      7,
      "UBYTE",
      1,
      "target_choice",
-     "choice of the target outside combat (0 combat only)"
+     "targets outside combat (ChooseSpellTargets): 1 the caster, 2 a member the player picks, 3 the whole party; 0: combat only"
     ],
     [
      8,
@@ -116,14 +116,14 @@
      "UBYTE",
      1,
      "casting_time",
-     "casting time (segments, /3 = delay)"
+     "casting time: / 3 is taken from the caster's initiative (BeginCasting); below 3 the spell goes off at once"
     ],
     [
      13,
      "UBYTE",
      1,
      "ai_level",
-     "AI casts it only from this level"
+     "preference of the AI: memorized spells are tried highest first (AiSortCombatSpells), and cast when 1d5 <= this (0: never)"
     ],
     [
      14,
@@ -137,7 +137,7 @@
      "UBYTE",
      1,
      "area",
-     "area size around the target (0 single target)"
+     "never read (the area comes from targeting)"
     ]
    ]
   },
@@ -151,7 +151,7 @@
      "UBYTE",
      1,
      "type",
-     "type of the effect (code of the handler)"
+     "type of the effect (EF_*): index of EffectHandlers and EffectNames"
     ],
     [
      1,
@@ -172,14 +172,14 @@
      "UBYTE",
      1,
      "param",
-     "parameter/level of the effect"
+     "parameter: usually the caster's level (Dispel Magic reads the low 5 bits; $FF: cannot be dispelled); some effects keep counters or sides here (breath uses, images, charm sides)"
     ],
     [
      5,
      "UBYTE",
      1,
      "call_on_remove",
-     "flag: on removal it first calls the handler"
+     "non zero: RemoveEffect first calls the handler with removing = 1"
     ],
     [
      6,
@@ -235,21 +235,21 @@
      "UBYTE",
      1,
      "rate",
-     "attacks per round"
+     "attacks per 2 rounds with this missile weapon (ComputeAttacksThisRound; at least 2)"
     ],
     [
      6,
      "UBYTE",
      1,
      "armor_class",
-     "armour class given by the item"
+     "protection: bit 7 the item protects (ApplyItemProtection), bits 0-6 its armour value (0: only the magic bonus counts)"
     ],
     [
      7,
      "UBYTE",
      1,
      "damage_kind",
-     "damage kind"
+     "damage kind: 0 or 1 halved by EF_RESISTS_BLUNT; bit 7 halved by EF_RESISTS_OTHER"
     ],
     [
      8,
@@ -277,14 +277,14 @@
      "BYTE",
      1,
      "damage_bonus",
-     "damage bonus"
+     "damage bonus (into Player.damage_bonus[0]; replaced by large_damage_bonus against a large target)"
     ],
     [
      12,
      "UBYTE",
      1,
      "range",
-     "range (< 2 melee)"
+     "range in squares (< 2: melee)"
     ],
     [
      13,
@@ -298,7 +298,7 @@
      "UBYTE",
      1,
      "weapon_flags",
-     "weapon flags (1, 2, 4, 8 missile, $10, $80)"
+     "WF_*: $01 uses arrows, $02 dexterity to hit, $04 strength bonuses, $08 launcher, $10 thrown, $80 uses bolts"
     ],
     [
      15,
@@ -333,7 +333,7 @@
      "UBYTE",
      1,
      "type",
-     "item type; $27/$28 scrolls, 'I' container of spell items"
+     "item type (IT_*, index of ItemTypes); $27/$28 scrolls, 'I' bundle of scrolls (IT_BUNDLE)"
     ],
     [
      47,
@@ -347,7 +347,7 @@
      "UBYTE",
      3,
      "name_word",
-     "words of the name (indexes into the item name words), as in DKK"
+     "words of the name, indexes of ItemNameWords (shown last to first); a scroll's first word drops with each spell used, a bundle's second word is its count"
     ],
     [
      51,
@@ -375,28 +375,28 @@
      "UBYTE",
      1,
      "ident_flags",
-     "bits 0..2: unidentified name words"
+     "bits 0..2 set while name words 3..1 are still hidden (IDENT_NAME_WORDS)"
     ],
     [
      55,
      "UBYTE",
      1,
      "cursed",
-     "cursed item"
+     "non zero: cursed: once readied it cannot be put away (Remove Curse unreadies it; the flag stays)"
     ],
     [
      56,
      "UWORD",
      1,
      "weight",
-     "unit weight (1 for a gem)"
+     "unit weight (1 for a gem; a bundle: its count)"
     ],
     [
      58,
      "UBYTE",
      1,
      "quantity",
-     "identical pieces grouped"
+     "pieces in the stack (0: a single item that does not stack; weight counts once); a bundle: scrolls inside"
     ],
     [
      59,
@@ -417,14 +417,14 @@
      "UBYTE",
      4,
      "spell_slot",
-     "[1..3]: spells of a scroll (spell id | $80 = to be scribed); on a magic item [1] charges, [2] spell, [3] effect type (bit 7 passive)"
+     "[1..3]: spells of a scroll (spell id | $80 = to be scribed); on a magic item [1] charges, [2] spell, [3] power (bit 7 only while readied); [0] not used"
     ],
     [
      66,
      "Item *",
      1,
      "contents",
-     "next item inside a container"
+     "chain of a bundle: the bundle points to its first item, each item to the next one"
     ]
    ]
   },
@@ -445,14 +445,14 @@
      "UBYTE",
      1,
      "can_cast",
-     "can cast spells (cleared when attacking)"
+     "can cast this round: has memorized spells and stands in no cloud (PrepareCombatTurn); cleared by a hit while casting, berserk, coughing, ..."
     ],
     [
      2,
      "UBYTE",
      1,
      "can_use_items",
-     "can use items"
+     "can use items this round: stands in no cloud (PrepareCombatTurn); cleared by coughing"
     ],
     [
      3,
@@ -466,35 +466,35 @@
      "WORD",
      1,
      "initiative",
-     "initiative of the round; <= 0: turn over"
+     "initiative of the round (1d6 + dexterity bonus, -6 when surprised: PrepareCombatTurn); <= 0: turn over"
     ],
     [
      6,
      "UBYTE",
      1,
      "attack_index",
-     "current attack (1..2, index into Player.attacks)"
+     "current attack, 1 or 2 (index + 1 of Player.attacks); set to 2 each round, lowered to the last with blows left"
     ],
     [
      7,
      "UBYTE",
      1,
      "sweep_attacks",
-     "sweep attacks available"
+     "sweep attacks available (CombatSweep); never written, so always 0 and no sweep ever happens"
     ],
     [
      8,
      "UBYTE",
      1,
      "movement_left",
-     "movement points left in the turn (shown / 2)"
+     "movement left in the turn, in half squares (ComputeMovement): a step costs 2 x the terrain cost, 3 x diagonally; shown / 2"
     ],
     [
      9,
      "UBYTE",
      1,
      "guarding",
-     "on guard (attacks whoever comes close)"
+     "on guard: attacks whoever comes close (cleared each round and after striking)"
     ],
     [
      10,
@@ -522,14 +522,14 @@
      "UBYTE",
      1,
      "rounds_below_zero",
-     "rounds spent dying (reset by BandageDying)"
+     "hit points below zero of a dying combatant: the damage beyond 0, one more each round; dead above ROUNDS_TO_DIE (0 when bandaged)"
     ],
     [
      17,
      "UBYTE",
      1,
      "attacks_received",
-     "attacks received in the round"
+     "attacks received in the round (RecordAttack); from 2 on an attacker may count as behind"
     ],
     [
      18,
@@ -543,7 +543,7 @@
      "UBYTE",
      1,
      "turned_undead",
-     "Turn Undead already used in the combat"
+     "times Turn Undead was used in the combat; allowed while below UndeadMonsterCount"
     ],
     [
      20,
@@ -557,21 +557,21 @@
      "UBYTE",
      1,
      "not_party",
-     "non zero: combatant beyond the party members (DKK)"
+     "1: not one of the party members (beyond GameVars.party_count: monsters, extra allies; InitCombatants)"
     ],
     [
      22,
      "UBYTE",
      1,
      "fleeing",
-     "fleeing (morale)"
+     "fleeing this turn (ForceFlee: forced, or morale)"
     ],
     [
      23,
      "UBYTE",
      1,
      "step_deviation",
-     "step deviation sequence (1..6)"
+     "row of StepTurns (1..6) turning the steps of a computer-moved combatant; changed at random and when blocked"
     ],
     [
      24,
@@ -683,7 +683,7 @@
      "UWORD",
      1,
      "encumbrance",
-     "encumbrance (sheet: Encumbrance)"
+     "weight carried: the items plus one per coin, gem and jewel (RecalcStats; sheet: Encumbrance)"
     ],
     [
      88,
@@ -732,14 +732,14 @@
      "UBYTE",
      1,
      "status",
-     "0 Okay, Animated, tempgone, Running, Unconscious, Dying, Dead, Petrified, ... (DATA $7325E)"
+     "STATUS_*: 0 okay, 1 animated, 3 running, 4 unconscious, 5 dying, 6 dead, 7 petrified, 8 gone, 9 waiting, 10 removed (names DATA $7325E)"
     ],
     [
      95,
      "UBYTE",
      1,
      "combat_side",
-     "side in combat (0 party, 1 opponents), compared with the target's"
+     "side in combat (SIDE_PARTY 0, SIDE_MONSTERS 1; charms change it), compared with the target's"
     ],
     [
      96,
@@ -788,7 +788,7 @@
      "UBYTE",
      1,
      "cure_disease_uses",
-     "paladin: Cure Disease uses left (CanCureDisease, PaladinCureDisease)"
+     "paladin: Cure Disease uses left, 1 + level / 5 back each week (CanCureDisease, PaladinCureDisease)"
     ],
     [
      129,
@@ -802,7 +802,7 @@
      "UBYTE",
      1,
      "combat_size",
-     "shape/size on the combat map (bits 0-2, > 1 large)"
+     "size on the combat map: bits 0-2 (1 man-sized, > 1 large; the area it covers), bit 7 also counts as large"
     ],
     [
      131,
@@ -844,14 +844,14 @@
      "UBYTE",
      1,
      "control",
-     "control: < $80 player character, >= $80 NPC/AI ($B3 charmed), as in CoK/DKK"
+     "< $80 player character; bit 7: moved by the computer (NPC, monster), the low 7 bits its morale / 2 (ForceFlee); $B3 a charmed player character, $B2 a charmed NPC"
     ],
     [
      148,
      "UBYTE",
      1,
      "npc_share",
-     "NPC share of the treasure (by position: after control, as CoK +$ED)"
+     "named as the CoK NPC treasure share at this place; only copied from an imported character, never read"
     ],
     [
      149,
@@ -886,7 +886,7 @@
      "UBYTE",
      2,
      "attacks_base",
-     "base attacks per 2 rounds, attacks 1 and 2 (copied into attacks)"
+     "base attacks per 2 rounds, attacks 1 and 2 (ComputeAttacksThisRound halves them into attacks)"
     ],
     [
      173,
@@ -921,14 +921,14 @@
      "UBYTE",
      1,
      "str_bonus_applies",
-     "applies the strength bonuses (by position: between base AC and id, as CoK +$11B)"
+     "named as the CoK field at this place; only copied from an imported character, never read"
     ],
     [
      181,
      "UBYTE",
      1,
      "id",
-     "identifier (set when the record is created), as CoK +$11C"
+     "monster number of an NPC (AddNpcToParty); for control >= $80 it names the combat pictures loaded with a game (LoadCombatSprites)"
     ],
     [
      182,
@@ -977,14 +977,14 @@
      "UBYTE",
      1,
      "icon_body",
-     "icon body figure (> 31: special icons)"
+     "icon body figure (0..31)"
     ],
     [
      189,
      "UBYTE",
      1,
      "icon_slot",
-     "slot of the combat icons (0..7)"
+     "slot of the combat icon pictures: 0..7 party members (AddToParty), monsters from NextMonsterIconSlot; $0F while the icon is edited"
     ],
     [
      190,
@@ -998,7 +998,7 @@
      "UBYTE",
      6,
      "icon_colour",
-     "icon colours"
+     "icon colours, one byte per part: low nibble first shade, high nibble second (IconColourMap indexes)"
     ],
     [
      197,
@@ -1026,21 +1026,21 @@
      "UBYTE",
      1,
      "hands_used",
-     "hands used by the readied items (item type table +1)"
+     "hands used by the readied items: sum of their ItemType.hands (RecalcStats)"
     ],
     [
      201,
      "BYTE",
      1,
      "save_bonus",
-     "saving throw bonus: sum of Item.save_bonus of the readied items"
+     "saving throw bonus: sum of Item.save_bonus of the readied items (RecalcStats)"
     ],
     [
      202,
      "UBYTE",
      1,
      "magic_resistance",
-     "magic resistance in % (> 100: spells always fail); just before status as CoK +$196"
+     "magic resistance in %: resists with d100 <= value + 5 x (11 - caster level) (CheckMagicResistance); the AI wastes no spell above 100"
     ],
     [
      203,
@@ -1075,7 +1075,7 @@
      "UBYTE",
      1,
      "active",
-     "non zero: active/standing (rests, memorizes spells); as CoK +$198"
+     "non zero: still in action (status okay or animated); cleared when the character falls or leaves the combat; only active members study spells"
     ],
     [
      389,
@@ -1103,14 +1103,14 @@
      "UBYTE",
      1,
      "armor_class_rear",
-     "encoded AC from behind (without dexterity and shield, RecalcStats); attacks from behind use it"
+     "encoded AC from behind: armour, magic, ring and cloak parts - 2, no dexterity or shield (RecalcStats); attacks from behind use it"
     ],
     [
      393,
      "UBYTE",
      2,
      "attacks",
-     "attacks per 2 rounds this round, attacks 1 and 2"
+     "attacks left in this round, attacks 1 and 2: half of the rate per 2 rounds (HalfRound), one less per blow"
     ],
     [
      395,
@@ -1131,7 +1131,7 @@
      "BYTE",
      2,
      "damage_bonus",
-     "damage bonus (signed), attacks 1 and 2"
+     "damage bonus (signed), attacks 1 and 2: base, weapon, magic and strength (ApplyWeaponStats)"
     ],
     [
      401,
@@ -4358,7 +4358,7 @@
      "char *",
      1,
      "text",
-     "pointer to the label text (message $27 sets it and marks the gadget to redraw)"
+     "pointer to the label text (GMSG_TEXT sets it and marks the gadget to redraw)"
     ],
     [
      16,
@@ -4379,7 +4379,7 @@
      "WORD",
      1,
      "pointer_image",
-     "mouse pointer shown over the gadget (0: default; UpdateGadgetPointer, WaitGadgetEvent)"
+     "mouse pointer shown over the gadget (0: the normal one; GMSG_POINTER sets it, WaitGadgetEvent shows it)"
     ],
     [
      22,
@@ -4428,7 +4428,7 @@
      "UBYTE",
      1,
      "colour",
-     "colour (0: $F0 default)"
+     "label colour, paper << 4 | ink (COLOUR_PAIR; 0: black on white); disabled: dark grey ink"
     ]
    ]
   },
@@ -4449,7 +4449,7 @@
      "UBYTE",
      1,
      "header",
-     "non zero: a header line (a character name in the effect list)"
+     "non zero: a heading that cannot be chosen (a menu title, a spell level, a character name in the effect list)"
     ],
     [
      42,
