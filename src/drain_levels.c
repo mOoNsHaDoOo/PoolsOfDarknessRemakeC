@@ -71,7 +71,8 @@ void TrimMemorizedSpells(struct Player *pl)
  * DrainLevels   [$25e8c]
  * The character loses the given number of levels.  The class drained is
  * the one with the highest level (on a tie the one that needs less
- * experience for that level); the highest values reached are kept in level_max,
+ * experience for that level: sic, Death Knights of Krynn drains the one
+ * that needs more); the highest values reached are kept in level_max,
  * experience_max, hp_max_prev for a later restoration.  A character left
  * without levels or hit points is gone; one left without current hit
  * points falls unconscious.
@@ -106,7 +107,13 @@ void DrainLevels(struct Player *pl, int16_t levels)
                 drained = cls;
             } else if (lvl == highest && highest != 0) {
                 xp_drained = XP_FOR_LEVEL(pl, lvl, drained);
-                if (xp_drained > XP_FOR_LEVEL(pl, highest, cls)) {
+#ifdef POD_FIX_BUGS
+                /* fix: the class that needs more experience, as in Death
+                 * Knights of Krynn */
+                if (XP_FOR_LEVEL(pl, highest, cls) > xp_drained) {
+#else
+                if (xp_drained > XP_FOR_LEVEL(pl, highest, cls)) {  /* sic */
+#endif
                     highest = lvl;
                     drained = cls;
                 }
@@ -141,6 +148,7 @@ void DrainLevels(struct Player *pl, int16_t levels)
             xp_high = XP_FOR_LEVEL(pl, highest, drained);
             break;
         }
+        /* (in 32 bits: Death Knights of Krynn kept only the low word) */
         pl->experience = xp_low + (xp_high - xp_low) / 2;
 
         if (pl->level[drained] > 0)

@@ -150,7 +150,8 @@ void GiveStartingEquipment(Player *pl)
 #ifdef POD_FIX_BUGS
     /* fixed: item_count stays the number of items given */
 #else
-    pl->item_count = 3;                     /* sic: whatever was given */
+    pl->item_count = 3;                     /* sic: whatever was given (Death Knights
+                                             * of Krynn: 2 or 3, also fixed) */
 #endif
 }
 

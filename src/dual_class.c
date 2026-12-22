@@ -298,7 +298,10 @@ void ComputeClericSpells(Player *pl)
  * readied item of passive effect 6 adds the constitution bonus (+1 to +5
  * for constitution 4..18), and constitution 19..25 adds +1 to +4; both
  * are added once per class the character has (sic; with POD_FIX_BUGS
- * once, after the best class).
+ * once, after the best class).  Champions and Death Knights of Krynn add
+ * them on each of their eight passes, with or without the class; there
+ * the racial bonus of dwarves, gnomes and halflings is added here too
+ * (here it is the effect EF_SHORT_RACE_SAVES).
  */
 void ComputeSavingThrows(Player *pl)
 {

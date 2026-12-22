@@ -1819,6 +1819,42 @@ def sweep_player_attacks(o, x):
               % (fn, no[1][:2]))
         out[fn] = (sw[0][:2], sw[1][:2])
     return ' '.join('%s %s' % kv for kv in out.items())
+CC_CLERIC_FIGHTER = 8
+CL_FIGHTER, CL_MAGE = 2, 5
+
+
+@test('ApplyAbilityLimits: wisdom at least 13 for the multi-class clerics')
+def ability_limits_wisdom(o, x):
+    def run(e, cls):
+        p = new_player(e, race=5, sex=0, age=0, char_class=cls)   # RACE_HUMAN, young
+        set_ability(e, p, 2, 10)                                  # AB_WIS
+        e.call('ApplyAbilityLimits', W(2), L(p))
+        return e.f(p, 'Player', 'ability[2].current')
+    multi = both(o, x, lambda e: run(e, CC_CLERIC_FIGHTER))
+    single = both(o, x, lambda e: run(e, 0))                      # CC_CLERIC
+    check(multi[0] < 13, 'cleric/fighter: orig %d (expected below 13, the bug)' % multi[0])
+    check(multi[1] == 13, 'cleric/fighter: fixed %d (expected 13)' % multi[1])
+    check(single[0] == single[1] < 13, 'cleric: orig %d, fixed %d (expected the same, below 13)'
+          % tuple(single))
+    return 'cleric/fighter: orig %d, fixed %d; cleric: %s' % (multi[0], multi[1], single)
+
+
+@test('DrainLevels: on a tie the class that needs more experience loses the level')
+def drain_levels_tie(o, x):
+    def run(e):
+        p = new_player(e, hp=20, hp_max=20)
+        e.setf(p, 'Player', 'level[%d]' % CL_FIGHTER, 5)
+        e.setf(p, 'Player', 'level[%d]' % CL_MAGE, 5)
+        xp = {CL_FIGHTER: 1000, CL_MAGE: 2000}                   # by class, any level
+        e.call('DrainLevels', L(p), W(1),
+               stubs={'ExperienceForLevel': lambda c: xp.get(c.w(6), 500)})
+        return e.f(p, 'Player', 'level[%d]' % CL_FIGHTER), e.f(p, 'Player', 'level[%d]' % CL_MAGE)
+    r = both(o, x, run)
+    check(r[0] == (4, 5), 'orig: fighter/mage levels %s (expected the fighter drained: 4, 5)'
+          % (r[0],))
+    check(r[1] == (5, 4), 'fixed: fighter/mage levels %s (expected the mage drained: 5, 4)'
+          % (r[1],))
+    return 'orig %s, fixed %s (fighter, mage)' % tuple(r)
 
 # ----------------------------------------------------------------------------
 

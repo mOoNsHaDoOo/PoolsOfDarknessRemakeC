@@ -64,7 +64,8 @@ int8_t CountPartyMembers(void)
  * remainder lasts; then what is left goes to whoever can still carry
  * some (any member this time), and the rest stays in the pool.  The share
  * of a player character under CONTROL_CHARMED is counted but given to
- * nobody, and not kept in the pool either: it is lost (sic).
+ * nobody, and not kept in the pool either: it is lost (sic; the same in
+ * Champions and Death Knights of Krynn).
  */
 void SharePooledMoney(void)
 {

@@ -208,11 +208,19 @@ void ApplyAbilityLimits(int16_t ability, Player *pl)
             *score = lim->wis_max;
         if (*score < CLASS_MIN(pl, ab))
             *score = CLASS_MIN(pl, ab);
-        /* sic: meant for the cleric classes, but no class is both <= 8
-         * and >= 12, so it never happens */
+        /* sic: meant for the multi-class clerics (CC_CLERIC_FIGHTER ..
+         * CC_CLERIC_THIEF, as in Champions and Death Knights of Krynn),
+         * but the bounds are swapped: no class is both <= 8 and >= 12, so
+         * it never happens */
+#ifdef POD_FIX_BUGS
+        if (*score < 13 && (int8_t)pl->char_class >= CC_CLERIC_FIGHTER &&
+            (int8_t)pl->char_class <= CC_CLERIC_THIEF)
+            *score = 13;
+#else
         if (*score < 13 && (int8_t)pl->char_class <= CC_CLERIC_FIGHTER &&
             (int8_t)pl->char_class >= CC_CLERIC_THIEF)
             *score = 13;
+#endif
         break;
     case AB_DEX:
         if (pl->age > ages->venerable)

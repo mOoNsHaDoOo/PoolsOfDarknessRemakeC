@@ -21,7 +21,7 @@ extern __far char MsgNotPoisoned[];     /* $4A60A */
  * Cure light (1d8), serious (2d8+1) and critical (3d8+3) wounds; strength
  * 4 (heal) also cures blindness and mental enfeeblement, but heals the
  * wounds less 1d4 points (nothing when the character is less than 1d4
- * below his maximum; sic).
+ * below his maximum; sic, as in Champions and Death Knights of Krynn).
  */
 void TempleCureWounds(int16_t strength)
 {

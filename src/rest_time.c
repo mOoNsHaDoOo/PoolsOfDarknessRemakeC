@@ -51,7 +51,8 @@ void SetGameTime(int16_t fraction, int16_t minutes, int16_t minutes_tens, int16_
  * effect that has one (10 at a time); an effect whose duration runs out is
  * removed.  A member is checked only while he still has such effects.  In
  * camp nothing happens unless some member is flagged; the original starts
- * that search from the second member (sic).
+ * that search from the second member (sic; Death Knights of Krynn starts
+ * from the first).
  */
 void ExpireEffects(int16_t count, int16_t unit)
 {
