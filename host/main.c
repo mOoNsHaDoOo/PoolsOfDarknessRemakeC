@@ -1,0 +1,76 @@
+/* main.c - the program of the host build (docs/PORTING.md).
+ *
+ *   POD_DATA=<folder of the game> build/host/pod [arguments of the game]
+ *
+ * POD_DATA: the installation of the game (DISK1, DISK2, DISK3, SAVE as on
+ * the hard disk of the Amiga); default the current folder.
+ * POD_TRACE=1: every call of AmigaOS is logged on stderr.
+ * POD_STOP_AT_SCREEN=1: the program ends when the game opens its first
+ * screen (the goal of phase 1).
+ *
+ * main() does the work of CStartup (asm/m5a2da.asm): the BSS is cleared
+ * by the C loader, the library bases are made (host/exec.c), dos.library
+ * opened; then the game runs on its own stack (HostRunGame,
+ * host/runtime.c) from RuntimeMain.
+ */
+#include <SDL.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include "host.h"
+
+int HostTraceOn;
+const char *HostDataDir = ".";
+
+void HostTrace(const char *fmt, ...)
+{
+    va_list ap;
+
+    va_start(ap, fmt);
+    fputs("pod: ", stderr);
+    vfprintf(stderr, fmt, ap);
+    fputc('\n', stderr);
+    va_end(ap);
+}
+
+void HostFatal(const char *fmt, ...)
+{
+    va_list ap;
+
+    va_start(ap, fmt);
+    fputs("pod: fatal: ", stderr);
+    vfprintf(stderr, fmt, ap);
+    fputc('\n', stderr);
+    va_end(ap);
+    exit(70);
+}
+
+int main(int argc, char **argv)
+{
+    const char *env;
+    int code;
+
+    env = getenv("POD_TRACE");
+    HostTraceOn = env != NULL && *env != '\0' && *env != '0';
+    env = getenv("POD_DATA");
+    if (env != NULL && *env != '\0')
+        HostDataDir = env;
+
+    HostMemoryInit();
+    HostDataCheck();
+    if (HostDataBad)
+        HostFatal("%d objects of the DATA hunk are not in place", HostDataBad);
+    if (SDL_Init(0) != 0)
+        HostFatal("SDL: %s", SDL_GetError());
+    HostDisplayInit();
+    HostExecInit();
+    DOSBase = OpenLibrary("dos.library", 0);
+    HOST_TRACE("start: data in %s", HostDataDir);
+
+    code = HostRunGame(argc, argv);
+
+    HostDisplayQuit();
+    SDL_Quit();
+    HOST_TRACE("end: exit code %d", code);
+    return code;
+}

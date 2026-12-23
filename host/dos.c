@@ -1,0 +1,391 @@
+/* dos.c - dos.library on the host: the files of the game in the folder
+ * POD_DATA (docs/PORTING.md).
+ *
+ * An AmigaDOS name "VOLUME:dir/file" is looked up in POD_DATA without
+ * regard to case: a volume that is a folder there (DISK1:, SAVE:, ...)
+ * is that folder, any other (DF0:, SYS:, ...) is POD_DATA itself.
+ * File handles and locks are BCPL pointers (BPTR, int32_t in the game):
+ * on the host small numbers that HostBaddr turns back into the host
+ * object.  The records of the files are read and written as they are
+ * (big-endian): their conversion is phase 3.
+ */
+#define _GNU_SOURCE
+#include <dirent.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include "host.h"
+#include "pod_amiga.h"
+
+#define MODE_READWRITE   1004
+#define ID_VALIDATED     82
+#define ID_WRITE_PROTECTED 80
+#define ERROR_OBJECT_NOT_FOUND 205
+#define MAX_BPTR         256
+
+/* ---- BCPL pointers */
+
+static void *bptr_table[MAX_BPTR];
+
+int32_t HostBptr(void *object)
+{
+    int32_t i;
+
+    for (i = 1; i < MAX_BPTR; i++) {
+        if (bptr_table[i] == NULL) {
+            bptr_table[i] = object;
+            return i;
+        }
+    }
+    HostFatal("too many BCPL pointers");
+    return 0;
+}
+
+void HostBptrFree(int32_t bptr)
+{
+    if (bptr > 0 && bptr < MAX_BPTR)
+        bptr_table[bptr] = NULL;
+}
+
+void *HostBaddr(int32_t bptr)
+{
+    if (bptr > 0 && bptr < MAX_BPTR)
+        return bptr_table[bptr];
+    if (bptr != 0)
+        HOST_TRACE("BADDR(%ld): not a BCPL pointer of the host", (long)bptr);
+    return NULL;
+}
+
+/* ---- names */
+
+/* the entry of `dir' whose name is `name' without regard to case */
+static int find_entry(const char *dir, const char *name, char *out, size_t size)
+{
+    DIR *d = opendir(dir);
+    struct dirent *e;
+    int found = 0;
+
+    if (d == NULL)
+        return 0;
+    while ((e = readdir(d)) != NULL) {
+        if (strcasecmp(e->d_name, name) == 0) {
+            snprintf(out, size, "%s", e->d_name);
+            found = 1;
+            break;
+        }
+    }
+    closedir(d);
+    return found;
+}
+
+int HostPath(const char *amiga_name, char *out, size_t size, int must_exist)
+{
+    char path[1024], part[256], real[256];
+    const char *p = amiga_name, *colon = strchr(amiga_name, ':'), *slash;
+    size_t len;
+
+    snprintf(path, sizeof(path), "%s", HostDataDir);
+    if (colon != NULL) {
+        len = (size_t)(colon - amiga_name);
+        if (len > 0 && len < sizeof(part)) {
+            memcpy(part, amiga_name, len);
+            part[len] = '\0';
+            if (find_entry(path, part, real, sizeof(real)))
+                snprintf(path + strlen(path), sizeof(path) - strlen(path), "/%s", real);
+        }
+        p = colon + 1;
+    }
+    while (*p != '\0') {
+        slash = strchr(p, '/');
+        len = slash != NULL ? (size_t)(slash - p) : strlen(p);
+        if (len >= sizeof(part))
+            return 0;
+        memcpy(part, p, len);
+        part[len] = '\0';
+        if (len == 0) {                         /* "/" alone: the parent */
+            char *up = strrchr(path, '/');
+            if (up != NULL && up != path)
+                *up = '\0';
+        } else if (find_entry(path, part, real, sizeof(real))) {
+            snprintf(path + strlen(path), sizeof(path) - strlen(path), "/%s", real);
+        } else {
+            if (must_exist || slash != NULL)
+                return 0;
+            snprintf(path + strlen(path), sizeof(path) - strlen(path), "/%s", part);
+        }
+        p += len;
+        if (*p == '/')
+            p++;
+    }
+    if (strlen(path) >= size)
+        return 0;
+    strcpy(out, path);
+    return 1;
+}
+
+/* ---- files */
+
+struct HostFile {
+    int fd;
+    char name[64];
+};
+
+static struct HostFile std_files[2] = { { 0, "stdin" }, { 1, "stdout" } };
+static int32_t std_handles[2];
+static int32_t io_error;
+
+static struct HostFile *file_of(int32_t file)
+{
+    return HostBaddr(file);
+}
+
+int32_t Open(char *name, int32_t accessMode)
+{
+    char path[1024];
+    struct HostFile *f;
+    int fd = -1;
+
+    if (HostPath(name, path, sizeof(path), accessMode != MODE_NEWFILE)) {
+        if (accessMode == MODE_NEWFILE) {
+            fd = open(path, O_RDWR | O_CREAT | O_TRUNC, 0644);
+        } else {
+            fd = open(path, O_RDWR);
+            if (fd < 0)
+                fd = open(path, O_RDONLY);
+        }
+    }
+    if (fd < 0) {
+        io_error = ERROR_OBJECT_NOT_FOUND;
+        HOST_TRACE("Open(\"%s\", %ld) = 0", name, (long)accessMode);
+        return 0;
+    }
+    f = HostAlloc(sizeof(*f));
+    f->fd = fd;
+    snprintf(f->name, sizeof(f->name), "%s", name);
+    HOST_TRACE("Open(\"%s\", %ld) = %s", name, (long)accessMode, path);
+    return HostBptr(f);
+}
+
+int32_t Close(int32_t file)
+{
+    struct HostFile *f = file_of(file);
+
+    HOST_TRACE("Close(%ld)", (long)file);
+    if (f == NULL || f == &std_files[0] || f == &std_files[1])
+        return 1;
+    close(f->fd);
+    HostFree(f);
+    HostBptrFree(file);
+    return 1;
+}
+
+int32_t Read(int32_t file, void *buffer, int32_t length)
+{
+    struct HostFile *f = file_of(file);
+    ssize_t n;
+
+    if (f == NULL || length < 0)
+        return -1;
+    n = read(f->fd, buffer, (size_t)length);
+    HOST_TRACE("Read(%s, %p, %ld) = %ld", f->name, buffer, (long)length, (long)n);
+    return (int32_t)n;
+}
+
+int32_t Write(int32_t file, void *buffer, int32_t length)
+{
+    struct HostFile *f = file_of(file);
+    ssize_t n;
+
+    if (f == NULL || length < 0)
+        return -1;
+    n = write(f->fd, buffer, (size_t)length);
+    HOST_TRACE("Write(%s, %p, %ld) = %ld", f->name, buffer, (long)length, (long)n);
+    return (int32_t)n;
+}
+
+/* returns the old position, -1 on an error */
+int32_t Seek(int32_t file, int32_t position, int32_t offset)
+{
+    struct HostFile *f = file_of(file);
+    off_t old, to;
+    int whence = offset == OFFSET_BEGINNING ? SEEK_SET :
+                 offset == OFFSET_END ? SEEK_END : SEEK_CUR;
+
+    if (f == NULL)
+        return -1;
+    old = lseek(f->fd, 0, SEEK_CUR);
+    to = lseek(f->fd, position, whence);
+    HOST_TRACE("Seek(%s, %ld, %ld) = %ld", f->name, (long)position, (long)offset,
+               (long)(to < 0 ? -1 : old));
+    return to < 0 ? -1 : (int32_t)old;
+}
+
+int32_t Input(void)
+{
+    if (std_handles[0] == 0)
+        std_handles[0] = HostBptr(&std_files[0]);
+    return std_handles[0];
+}
+
+int32_t Output(void)
+{
+    if (std_handles[1] == 0)
+        std_handles[1] = HostBptr(&std_files[1]);
+    return std_handles[1];
+}
+
+int32_t IoErr(void)
+{
+    return io_error;
+}
+
+int32_t DeleteFile(char *name)
+{
+    char path[1024];
+    int ok = HostPath(name, path, sizeof(path), 1) && unlink(path) == 0;
+
+    HOST_TRACE("DeleteFile(\"%s\") = %d", name, ok);
+    return ok;
+}
+
+/* ---- locks */
+
+struct HostLock {
+    char path[1024];
+    DIR *dir;                           /* ExNext */
+};
+
+static int32_t new_lock(const char *path)
+{
+    struct HostLock *l = HostAlloc(sizeof(*l));
+
+    snprintf(l->path, sizeof(l->path), "%s", path);
+    return HostBptr(l);
+}
+
+int32_t Lock(char *name, int32_t type)
+{
+    char path[1024];
+    struct stat st;
+    int32_t lock = 0;
+
+    if (HostPath(name, path, sizeof(path), 1) && stat(path, &st) == 0)
+        lock = new_lock(path);
+    HOST_TRACE("Lock(\"%s\", %ld) = %ld", name, (long)type, (long)lock);
+    return lock;
+}
+
+void UnLock(int32_t lock)
+{
+    struct HostLock *l = HostBaddr(lock);
+
+    HOST_TRACE("UnLock(%ld)", (long)lock);
+    if (l == NULL)
+        return;
+    if (l->dir != NULL)
+        closedir(l->dir);
+    HostFree(l);
+    HostBptrFree(lock);
+}
+
+static void fill_info(struct PodFileInfoBlock *fib, const char *path, const char *name)
+{
+    struct stat st;
+    int is_dir = stat(path, &st) == 0 && S_ISDIR(st.st_mode);
+
+    memset(fib, 0, sizeof(*fib));
+    snprintf(fib->file_name, sizeof(fib->file_name), "%s", name);
+    fib->dir_entry_type = is_dir ? 2 : -3;
+    fib->entry_type = fib->dir_entry_type;
+    fib->size = is_dir ? 0 : (int32_t)st.st_size;
+    fib->num_blocks = (fib->size + 511) / 512;
+}
+
+int32_t Examine(int32_t lock, void *fileInfoBlock)
+{
+    struct HostLock *l = HostBaddr(lock);
+    const char *name;
+
+    HOST_TRACE("Examine(%ld)", (long)lock);
+    if (l == NULL)
+        return 0;
+    name = strrchr(l->path, '/');
+    fill_info(fileInfoBlock, l->path, name != NULL ? name + 1 : l->path);
+    if (l->dir != NULL)
+        closedir(l->dir);
+    l->dir = opendir(l->path);
+    return 1;
+}
+
+int32_t ExNext(int32_t lock, void *fileInfoBlock)
+{
+    struct HostLock *l = HostBaddr(lock);
+    struct dirent *e;
+    char path[1300];
+
+    if (l == NULL || l->dir == NULL)
+        return 0;
+    do {
+        e = readdir(l->dir);
+    } while (e != NULL && e->d_name[0] == '.');
+    HOST_TRACE("ExNext(%ld) = %s", (long)lock, e != NULL ? e->d_name : "(end)");
+    if (e == NULL) {
+        io_error = 232;                 /* ERROR_NO_MORE_ENTRIES */
+        return 0;
+    }
+    snprintf(path, sizeof(path), "%s/%s", l->path, e->d_name);
+    fill_info(fileInfoBlock, path, e->d_name);
+    return 1;
+}
+
+int32_t Info(int32_t lock, void *parameterBlock)
+{
+    struct DiskInfoData *info = parameterBlock;
+    struct HostLock *l = HostBaddr(lock);
+
+    HOST_TRACE("Info(%ld)", (long)lock);
+    if (l == NULL)
+        return 0;
+    memset(info, 0, sizeof(*info));
+    info->disk_state = access(l->path, W_OK) == 0 ? ID_VALIDATED : ID_WRITE_PROTECTED;
+    info->num_blocks = 1760;
+    info->bytes_per_block = 512;
+    return 1;
+}
+
+int32_t ParentDir(int32_t lock)
+{
+    struct HostLock *l = HostBaddr(lock);
+    char path[1024];
+    char *up;
+
+    if (l == NULL || strcmp(l->path, HostDataDir) == 0)
+        return 0;
+    snprintf(path, sizeof(path), "%s", l->path);
+    up = strrchr(path, '/');
+    if (up == NULL || up == path)
+        return 0;
+    *up = '\0';
+    return new_lock(path);
+}
+
+int32_t CreateDir(char *name)
+{
+    char path[1024];
+
+    HOST_TRACE("CreateDir(\"%s\")", name);
+    if (!HostPath(name, path, sizeof(path), 0) || (mkdir(path, 0755) != 0 && errno != EEXIST))
+        return 0;
+    return new_lock(path);
+}
+
+int32_t CurrentDir(int32_t lock)
+{
+    HOST_TRACE("CurrentDir(%ld)", (long)lock);
+    return 0;
+}
