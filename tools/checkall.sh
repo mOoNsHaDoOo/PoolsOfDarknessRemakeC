@@ -39,7 +39,7 @@ step "tests of the POD_FIX_BUGS corrections"
 python3 -I tools/fixtest.py | tail -1 | grep -q ', 0 failed' || fail "tools/fixtest.py"
 
 step "sample of the differential test"
-python3 -I tools/difftest.py -j 4 -n 24 10006 55200 25990 3d098 | tail -1 | grep -q "Counter({'ok': 4})" \
+python3 -I tools/difftest.py -j 4 -n 24 10006 55200 25990 3d098 37bd4 4892e 50f72 5277e 528be 529c6 | tail -1 | grep -q "Counter({'ok': 10})" \
   || fail "tools/difftest.py"
 
 echo "all checks passed"
