@@ -500,8 +500,8 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   fondo del gruppo può superarlo) un numero più grande viene troncato a 16
   bit (70000 diventa 4464) e il personaggio prende meno di quanto chiesto
   invece di risultare sovraccarico (anche `ParseTrailingNumberU` somma le
-  cifre in una parola). Death Knights of Krynn richiede il
-  numero se supera 65535. `InputAmount`, `src/input_amount.c`. Corretto
+  cifre in una parola). In Death Knights of Krynn anche il massimo è una
+  parola, quindi il caso non si presenta. `InputAmount`, `src/input_amount.c`. Corretto
   con `POD_FIX_BUGS` limitando il massimo a 65535: i tre chiamanti tengono
   la quantità in una parola, quindi un numero più grande viene sostituito
   da 65535 come per ogni altro massimo (il resto si prende con un'altra
