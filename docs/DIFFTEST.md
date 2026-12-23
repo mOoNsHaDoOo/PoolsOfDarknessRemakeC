@@ -15,10 +15,12 @@ di processi (4), `-o` il file dei risultati (`build/difftest.json`).
 `POD_B` sceglie un altro eseguibile ricostruito al posto di `build/pod`.
 Ogni funzione dà `ok`, `FAIL` (con il primo punto di differenza),
 `nosym` (nessun simbolo con quel nome nell'eseguibile ricostruito) o
-`ERROR` (eccezione nel test stesso). Ultimo giro completo: 1558 `ok`, 27 `nosym`, 9 `FAIL`
-(`FindInArea`, `QuitGame`, `DumpResourceGroups`, `GlibInsertItem`,
-`GlibDeleteItem`, `GlibResizeItem`, `CreateStdIO`, `DeleteStdIO`,
-`DeleteExtIO`: il perché è nel `README.md`).
+`ERROR` (eccezione nel test stesso). Ultimo giro completo: 1564 `ok`, 27 `nosym`, 3 `FAIL`
+(`CreateStdIO`, `DeleteStdIO`, `DeleteExtIO`, sostituite da quelle di
+amiga.lib: il perché è nel `README.md`). `FindInArea`, `QuitGame`,
+`DumpResourceGroups`, `GlibInsertItem`, `GlibDeleteItem` e
+`GlibResizeItem` passano con gli ingressi che il gioco produce (regole
+di dominio: in fondo a questo file).
 
 ## Test delle correzioni (`tools/fixtest.py`)
 
@@ -502,3 +504,49 @@ librerie finte (offset 0): lì non c'è nessuna funzione della libreria, e i
 dal codice eseguito prima, che cambiano tra Lattice e SAS/C. Il caso
 finisce come un salto nella memoria casuale (`('fault', 'jump')`), in
 tutte e due le esecuzioni (`WaitGadgetEvent`, `UpdateGadgetPointer`).
+
+### Dominio degli ingressi delle ultime sei funzioni
+
+Sei funzioni scritte a mano differivano solo perché, sugli ingressi
+casuali, anche l'originale legge una variabile locale mai assegnata o
+scrive oltre un array locale. Per ognuna i chiamanti (in `src/`, in `asm/`
+e nell'originale) dicono quali ingressi il gioco produce davvero; il test
+ora prende gli ingressi solo da lì. Il confronto non cambia: le regole
+restringono soltanto gli ingressi, e valgono allo stesso modo per le due
+esecuzioni (generatore inizializzato dal caso).
+
+* **`DOMAIN`**: una funzione per indirizzo, chiamata dopo l'estrazione
+  della memoria e degli argomenti, che riscrive gli argomenti e la memoria
+  di partenza.
+* **`RUN_CALLEES`**: funzioni chiamate che vengono eseguite invece di
+  ricevere un risultato fittizio; la chiamata resta registrata e
+  confrontata, con le chiamate che fa a sua volta.
+* **`OUT_WORD`**: per un parametro d'uscita di una funzione intercettata,
+  il valore emulato resta dentro un limite (il solito numero modulo il
+  limite, scritto come word).
+
+| Funzione | Dominio | Da dove viene |
+|---|---|---|
+| `GlibInsertItem` | gruppo 0..47 con un archivio GLIB vero (0..256 voci), indice 0, oppure 1 se l'archivio ha almeno una voce; dimensione 0 | `LoadPicture` inserisce la voce 0 nell'archivio appena creato e poi la 1; `CreateEmptyPicture` la voce 0 quante volte vuole; la dimensione è sempre 0 |
+| `GlibResizeItem` | gruppo con un archivio GLIB vero (1..256 voci), indice di una voce esistente (sotto 256); nuova dimensione casuale | `CopyGlibEntry` (una voce dell'immagine di destinazione, un byte), `GlibReadItem` (la voce che legge: 0 da `LoadPicture`) |
+| `GlibDeleteItem` | come `GlibResizeItem` | nessun chiamante (`docs/UNUSED.md`): l'indice che il suo stesso controllo accetta, 0 <= indice < voci |
+| `DumpResourceGroups` | `ResourceGroupCount` 0..48; ogni voce di `ResourceIndex` è `NO_GROUP` o un gruppo in uso | `EnsureFarMemory`; `SetupResourceGroup` libera un gruppo prima di aggiungere il 49°, solo lei scrive un gruppo in `ResourceIndex`, gli altri scrivono `NO_GROUP` |
+| `FindInArea` | `LineOfSight` (intercettata) dà una distanza sotto 123 | una linea fra due caselle della mappa di 50 x 25 (`InFrontArc` scarta le altre) è lunga al massimo 2 * 49 + 24 = 122 mezze caselle: un combattente visto è sempre più vicino di 255 e la coppia di caselle migliore è sempre assegnata prima dell'uso; i registri D6/D7 del chiamante non contano più |
+| `QuitGame` | `ExitHandlerList` e `ExitCleanupHook` NULL | nessuna istruzione del programma li scrive (BSS) |
+
+Per le tre funzioni GLIB il gruppo punta a un archivio costruito nello
+heap (intestazione con `GLIB`, numero di voci, tabella degli offset
+crescenti) e `ResourceAddr`, `GlibCount`, `GlibEntrySize`, `MoveMem`,
+`MoveMemLong` vengono eseguite (`RUN_CALLEES`): con i risultati fittizi
+l'intestazione copiata nella variabile locale non era quella
+dell'archivio, e il numero di voci del ciclo non aveva niente a che fare
+con quello controllato da `GlibCount` (con le voci lette a zero
+`GlibResizeItem` non assegnava mai la posizione della modifica).
+
+Dentro questo dominio le sei funzioni passano (`ok` con 48 e con 200
+casi); fuori differiscono come prima: un indice oltre le voci (le GLIB),
+un gruppo oltre il 47° o un numero di gruppo casuale (`DumpResourceGroups`,
+che scrive oltre `listed[]` sopra il proprio parametro o l'indirizzo di
+ritorno), una distanza di 255 o più (`FindInArea` usa D6/D7 del
+chiamante come indici dei suoi array locali), un gestore d'uscita preso
+dalla memoria casuale (`QuitGame`). Non è emersa nessuna differenza vera.

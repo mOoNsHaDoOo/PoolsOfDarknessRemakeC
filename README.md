@@ -53,16 +53,25 @@ convertiti), leggibile e commentato.
 * la build ibrida arriva all'intro e al titolo in FS-UAE; `make verify`
   rigenera ancora l'eseguibile identico dall'assembler
 
-Funzioni con differenze nel test differenziale (sui dati casuali del test):
+Funzioni che differiscono solo sui dati casuali del test, fuori dagli
+ingressi che il gioco produce: con le regole di dominio di
+`tools/difftest.py` (`DOMAIN`, `RUN_CALLEES`, `OUT_WORD`, ricavate da tutti
+i chiamanti: `docs/DIFFTEST.md`) passano anche loro, con 48 e con 200 casi;
+senza, differiscono come prima:
 
 * `GlibInsertItem`, `GlibDeleteItem`, `GlibResizeItem`: con un indice fuori
-  dai limiti anche l'originale usa una variabile locale non inizializzata;
-* `DumpResourceGroups`: un indice casuale fa scrivere l'originale fuori dal
-  suo array locale, sopra il proprio parametro;
-* `FindInArea`: legge, come l'originale ("sic"), gli array locali con un
-  indice preso dai registri del chiamante;
-* `QuitGame`: la runtime chiama i gestori d'uscita presi dalla memoria
-  casuale.
+  dai limiti dell'archivio (o un archivio che non è quello del gruppo)
+  anche l'originale usa una variabile locale non inizializzata;
+* `DumpResourceGroups`: un numero di gruppo casuale in `ResourceIndex` (o
+  più di 48 gruppi) fa scrivere l'originale fuori dal suo array locale,
+  sopra il proprio parametro;
+* `FindInArea`: se un combattente visto non è più vicino di 255 mezze
+  caselle legge, come l'originale ("sic"), gli array locali con un indice
+  preso dai registri del chiamante; sulla mappa di 50 x 25 caselle una
+  linea è lunga al massimo 122;
+* `QuitGame`: con una lista di gestori d'uscita non vuota la runtime
+  chiama i gestori presi dalla memoria casuale (nel gioco la lista e il
+  gestore finale sono sempre NULL).
 
 `CheckOldAge`, `FullyRestoreParty`, `ScrollPlanes` e `MoveMemLong` sono
 passate con tre regole del test (limite di cicli, ritorno sbagliato,

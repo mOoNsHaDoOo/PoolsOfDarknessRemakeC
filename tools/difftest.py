@@ -116,6 +116,102 @@ B_STEPS = {0x557aa: 16}                # MoveMemLong
 REPLACED_RUNTIME = {0x5a9e2: 'DeletePort', 0x5aa38: 'DeleteStdIO', 0x5aa88: 'DeleteExtIO'}
 TRUE_ENTRY = {0x420f8: 0x420f2,         # PotionOfHealing
               0x42f42: 0x42f3c}         # PotionOfExtraHealing
+
+
+# Input domain of functions whose original reads an uninitialised local
+# (or writes past a local array) on random inputs the game never produces.
+# Each rule gives the inputs the game really passes (from all the callers)
+# and nothing more; the comparison itself is unchanged.  A DOMAIN rule
+# rewrites, after the random memory and arguments are drawn, the
+# arguments (returned) and the memory both runs start from (generator
+# seeded by the case: the same values in A and B).
+RESOURCE_IDS = 48
+RES_INDEX, RES_TABLE, RES_GROUPS = 0x77df0, 0x77e20, 0x752ba   # ResourceIndex/Table/GroupCount
+
+
+def glib_domain(mem, rnd, nmin):
+    """a resource id (0..47; the callers pass PictureLoadGroup, a picture
+    slot, PictureSlot.resource) that points to a well formed GLIB archive
+    in the heap with count entries (count >= nmin); returns (id, count)"""
+    group = rnd.randrange(RESOURCE_IDS)
+    count = rnd.randrange(nmin, 17) if rnd.random() < 0.7 else rnd.randrange(max(nmin, 1), 257)
+    sizes = [rnd.choice((0, 2, rnd.randrange(0, 0x400))) for _ in range(count)]
+    p = rnd.randrange(HEAP[0], HEAP[1] - 0x1000) & ~1
+    g = rnd.randrange(RESOURCE_IDS)
+    mem[RES_INDEX + group] = g
+    mem[RES_TABLE + 4 * g:RES_TABLE + 4 * g + 4] = struct.pack('>I', p)
+    offset = 16 + 4 * (count + 1)
+    offsets = [offset]
+    for s in sizes:
+        offset += s
+        offsets.append(offset)
+    mem[p:p + 16] = struct.pack('>IIHbbI', 0x474c4942, offset, count, 0, 0,   # 'GLIB'
+                                rnd.randrange(1 << 32))
+    for i, o in enumerate(offsets):
+        mem[p + 16 + 4 * i:p + 20 + 4 * i] = struct.pack('>I', o)
+    return group, count
+
+
+def domain_glib_insert(mem, args, rnd):
+    # GlibInsertItem(group, index, size): LoadPicture inserts entry 0 into
+    # the archive just made, then entry 1; CreateEmptyPicture entry 0 as
+    # many times as it wants entries; size is always 0
+    group, count = glib_domain(mem, rnd, 0)
+    index = rnd.randrange(2) if count >= 1 else 0
+    return struct.pack('>hhi', group, index, 0) + args[8:]
+
+
+def domain_glib_index(mem, args, rnd):
+    # GlibResizeItem(group, index, new_size): CopyGlibEntry passes an
+    # entry of the destination picture, GlibReadItem the entry it reads
+    # (an existing one: 0 from LoadPicture), both below the count of the
+    # archive (and below 256: CopyGlibEntry passes a byte); new_size as
+    # drawn.  GlibDeleteItem(group, index) has no caller (docs/UNUSED.md):
+    # the index its own check accepts, 0 <= index < count
+    group, count = glib_domain(mem, rnd, 1)
+    return struct.pack('>hh', group, rnd.randrange(min(count, 256))) + args[4:]
+
+
+def domain_resource_groups(mem, args, rnd):
+    # DumpResourceGroups (called by EnsureFarMemory): at most RESOURCE_IDS
+    # groups (SetupResourceGroup purges one before adding the 49th), each
+    # resource id either NO_GROUP (-1: ResetResources, FreeResource,
+    # DropLastGroup, DeleteResourceGroup) or a group in use
+    # (SetupResourceGroup)
+    n = rnd.randrange(RESOURCE_IDS + 1)
+    mem[RES_GROUPS:RES_GROUPS + 2] = struct.pack('>h', n)
+    for i in range(RESOURCE_IDS):
+        mem[RES_INDEX + i] = rnd.randrange(n) if n and rnd.random() < 0.6 else 0xff
+    return args
+
+
+def domain_quit_game(mem, args, rnd):
+    # QuitGame: RunExitHandlers walks ExitHandlerList and calls
+    # ExitCleanupHook; nothing in the program writes either (BSS: NULL)
+    mem[0x77fb6:0x77fbe] = bytes(8)
+    return args
+
+
+DOMAIN = {0x5277e: domain_glib_insert,       # GlibInsertItem
+          0x528be: domain_glib_index,        # GlibDeleteItem
+          0x529c6: domain_glib_index,        # GlibResizeItem
+          0x50f72: domain_resource_groups,   # DumpResourceGroups
+          0x4892e: domain_quit_game}         # QuitGame
+# callees that run (their call still recorded and compared, with their
+# own calls) instead of getting a fake result: the Glib functions read the
+# archive header and its offsets through MoveMem into locals, and its
+# count through GlibCount; with fake results the header local would not
+# be the archive's (a count unrelated to the index)
+GLIB_CALLEES = {'FUN_51420', 'FUN_51ad4', 'FUN_51c3a',   # ResourceAddr, GlibCount, GlibEntrySize
+                'FUN_553a0', 'FUN_557aa'}                # MoveMem, MoveMemLong
+RUN_CALLEES = {0x5277e: GLIB_CALLEES, 0x528be: GLIB_CALLEES, 0x529c6: GLIB_CALLEES}
+# output words of intercepted callees that the game keeps within a range
+# (the emulated output is the usual number, modulo the bound, as a plain
+# word): FindInArea gets from LineOfSight the length in half cells of a
+# line between two cells of the 50 x 25 combat map (InFrontArc rejects
+# the others), at most 2 * 49 + 24 = 122, so a combatant seen is always
+# nearer than 255 and the best pair of cells is always set before use
+OUT_WORD = {0x37bd4: {('FUN_37798', 12): 123}}   # FindInArea: LineOfSight distance
 CUR_ADDR = [0]
 REGS = [getattr(MK.Register, r) for r in ('D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7',
                                          'A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6')]
@@ -269,6 +365,9 @@ class Runner:
         elif pc in self.entries and pc != self.target:
             sp = cpu.r_sp()
             nm = self.entries[pc]
+            # a callee of RUN_CALLEES: recorded, then it runs (it writes its
+            # outputs itself)
+            run = nm in RUN_CALLEES.get(CUR_ADDR[0], ())
             n = ARGSIZE.get(nm, 0)
             args = bytes(mem.r_block(sp + 4, n)) if n else b''
             # pointers to the caller's locals: frame layouts differ between
@@ -317,9 +416,12 @@ class Runner:
                         # (not above the stack top: a pointer computed past
                         # the end of a local buffer, the place differs)
                         v = (len(self.events) * 37 + k) & 0x7f
+                        bound = OUT_WORD.get(CUR_ADDR[0], {}).get((nm, k))
                         if x >= STACK_TOP or self.entry_sp <= x < self.entry_sp + 4 \
-                                or nm in INPUT_ONLY:
+                                or nm in INPUT_ONLY or run:
                             pass        # nor over the return address of the tested function
+                        elif bound and not x & 1:
+                            mem.w16(x, v % bound)
                         elif x & 1:
                             mem.w8(x, v)
                         else:
@@ -358,7 +460,8 @@ class Runner:
                                  self.norm_va(bytes(mem.r_block(sp + 4 + n, extra)),
                                               list(FMT_ITEMS) if fmt_va is not None else None)))
             self.events.append(('call', nm, tuple(norm)))
-            self.ret(hash_ret(self.events))
+            if not run:
+                self.ret(hash_ret(self.events))
 
     def norm_va(self, b, sizes=None):
         """variadic bytes: replace 4-byte stack/code pointers (at any even
@@ -719,6 +822,8 @@ def test(addr, ncases=24):
         base = make_memory(seed, g['orig_data'])
         rnd = random.Random(seed + 7)
         args = make_args(params, rnd)
+        if addr in DOMAIN:
+            args = DOMAIN[addr](base, args, random.Random(seed * 7 + 5))
         def load(r):
             r.mem.w_block(0, bytes(base))
             img = r.img
