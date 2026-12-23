@@ -29,12 +29,14 @@ convertiti), leggibile e commentato.
 * altre 57 sono prese dalle librerie di SAS/C (`strcpy`, `strlen`, le 7
   funzioni di `amiga.lib`, i 48 stub delle librerie OS)
 * il test differenziale (`tools/difftest.py`, 48 casi per funzione) trova
-  **1531 delle 1537 funzioni scritte a mano equivalenti** all'originale
-  (tutte quelle della runtime e del driver audio); le 6 rimanenti sono
-  elencate sotto. Ultimo giro completo su tutte le 1594 funzioni di
-  `c_funcs.txt`: 1558 `ok`, 27 `nosym` (funzioni prese dalle librerie che
-  non hanno un simbolo in `build/pod`: il test non le può provare), 9 `FAIL`
-  (le 6 sotto più `CreateStdIO`, `DeleteStdIO`, `DeleteExtIO`)
+  **tutte le 1537 funzioni scritte a mano equivalenti** all'originale; per
+  6 di esse il test usa solo gli ingressi che il gioco produce davvero (fuori
+  da quel dominio l'originale legge memoria non inizializzata: vedi sotto).
+  Ultimo giro completo su tutte le 1594 funzioni di `c_funcs.txt`: 1564
+  `ok`, 27 `nosym` (funzioni prese dalle librerie che non hanno un simbolo
+  in `build/pod`: il test non le può provare), 3 `FAIL` (`CreateStdIO`,
+  `DeleteStdIO`, `DeleteExtIO` di amiga.lib, che sostituiscono quelle della
+  runtime originale)
 * in assembler restano solo le parti che il C non può esprimere:
   `StartupCode` (`$10000`, il punto d'ingresso: primo byte dell'hunk di
   codice, salta all'avvio con i registri e lo stack dati da AmigaDOS), lo
