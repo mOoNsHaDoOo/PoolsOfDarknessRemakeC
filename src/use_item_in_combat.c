@@ -78,11 +78,11 @@ void UseItemInCombat(struct Item *item, uint8_t *done)
         PlayerMessage(CurrentPlayer, MsgUsesAnItem, PANEL_MESSAGE_ROW, 0);
         if (GameMode == GM_COMBAT) {
             PrintAt(0, MESSAGE_ROW, COLOUR_NORMAL, 0, MsgItemLabel);
-            PrintItemName((int16_t)((uint32_t)CurrentPlayer >> 16),
-                          (int16_t)(uint32_t)CurrentPlayer, item, 5, MESSAGE_ROW, 0, 1);
+            PrintItemName((int16_t)(ADDR_TO_ULONG(CurrentPlayer) >> 16),
+                          (int16_t)ADDR_TO_ULONG(CurrentPlayer), item, 5, MESSAGE_ROW, 0, 1);
         } else {
-            PrintItemName((int16_t)((uint32_t)CurrentPlayer >> 16),
-                          (int16_t)(uint32_t)CurrentPlayer, item, 1, 0x16, 0, 1);
+            PrintItemName((int16_t)(ADDR_TO_ULONG(CurrentPlayer) >> 16),
+                          (int16_t)ADDR_TO_ULONG(CurrentPlayer), item, 1, 0x16, 0, 1);
         }
         WaitShort();
         ClearMessageArea();

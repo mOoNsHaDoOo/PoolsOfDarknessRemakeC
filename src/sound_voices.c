@@ -51,7 +51,9 @@ extern __far uint16_t SndPitchTable[257];       /* $5B930 */
 
 /* BeginIO through the device base the driver keeps (not io_Device) */
 void SndBeginIO(struct PodIOAudio *request);
+#ifndef POD_HOST
 #pragma libcall SndAudioDevice SndBeginIO 1e 901
+#endif
 
 /* DIVS.W of the 68000: the low word of the quotient; on overflow the
  * register keeps the dividend, whose low word is then used */

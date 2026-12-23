@@ -57,7 +57,7 @@ void SellItem(struct Item *item)
     }
 
     /* PrintItemName takes the owner as two words */
-    PrintItemName((int16_t)((uint32_t)SheetPlayer >> 16), (int16_t)(uint32_t)SheetPlayer,
+    PrintItemName((int16_t)(ADDR_TO_ULONG(SheetPlayer) >> 16), (int16_t)ADDR_TO_ULONG(SheetPlayer),
                   item, 0, 0, 0, 0);
     if (price > 0) {
         show_box(FormatText(FmtIllGiveYou, price, item));

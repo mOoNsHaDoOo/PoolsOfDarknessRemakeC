@@ -325,10 +325,10 @@ int32_t GadgetDefaultHandler(Gadget *gadget, int16_t message, int32_t arg)
     /* GMSG_CALLBACK, _VALUE, _TEXT and _HANDLER: the address is the two
      * words of the message (arg) */
     case GMSG_CALLBACK:
-        gadget->callback = (GadgetCallback *)arg;
+        gadget->callback = LONG_TO_ADDR(GadgetCallback *, arg);
         break;
     case GMSG_VALUE:
-        gadget->value = (int16_t *)arg;
+        gadget->value = LONG_TO_ADDR(int16_t *, arg);
         break;
     case GMSG_WIDTH:
         gadget->width = arg1;
@@ -346,8 +346,8 @@ int32_t GadgetDefaultHandler(Gadget *gadget, int16_t message, int32_t arg)
         }
         break;
     case GMSG_TEXT:
-        if (gadget->text != (char *)arg) {
-            gadget->text = (char *)arg;
+        if (gadget->text != LONG_TO_ADDR(char *, arg)) {
+            gadget->text = LONG_TO_ADDR(char *, arg);
             gadget->flags &= ~GADF_DRAWN;
         }
         break;
@@ -368,7 +368,7 @@ int32_t GadgetDefaultHandler(Gadget *gadget, int16_t message, int32_t arg)
         gadget->handler = GadgetClasses[arg1 - 1];
         break;
     case GMSG_HANDLER:
-        gadget->handler = (GadgetHandler *)arg;
+        gadget->handler = LONG_TO_ADDR(GadgetHandler *, arg);
         break;
     }
     return 0;

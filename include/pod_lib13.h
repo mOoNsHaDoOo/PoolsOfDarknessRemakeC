@@ -10,632 +10,640 @@ extern void *IntuitionBase;
 
 /* SysBase */
 int32_t Supervisor(void);
-#pragma libcall SysBase Supervisor 1e 00
 int32_t ExitIntr(void);
-#pragma libcall SysBase ExitIntr 24 00
 int32_t Schedule(void);
-#pragma libcall SysBase Schedule 2a 00
 int32_t Reschedule(void);
-#pragma libcall SysBase Reschedule 30 00
 int32_t Switch(void);
-#pragma libcall SysBase Switch 36 00
 int32_t Dispatch(void);
-#pragma libcall SysBase Dispatch 3c 00
 int32_t Exception(void);
-#pragma libcall SysBase Exception 42 00
 int32_t InitCode(int32_t, int32_t);   /* startClass:D0, version:D1 */
-#pragma libcall SysBase InitCode 48 1002
 int32_t InitStruct(void *, void *, int32_t);   /* initTable:A1, memory:A2, size:D0 */
-#pragma libcall SysBase InitStruct 4e 0a903
 void *MakeLibrary(void *, void *, void *, int32_t, int32_t);   /* funcInit:A0, structInit:A1, libInit:A2, dataSize:D0, codeSize:D1 */
-#pragma libcall SysBase MakeLibrary 54 10a9805
 int32_t MakeFunctions(void *, void *, void *);   /* target:A0, functionArray:A1, funcDispBase:A2 */
-#pragma libcall SysBase MakeFunctions 5a a9803
 void *FindResident(char *);   /* name:A1 */
-#pragma libcall SysBase FindResident 60 901
 void *InitResident(void *, int32_t);   /* resident:A1, segList:D1 */
-#pragma libcall SysBase InitResident 66 1902
 int32_t Alert(int32_t, void *);   /* alertNum:D7, parameters:A5 */
-#pragma libcall SysBase Alert 6c d702
 int32_t Debug(void);
-#pragma libcall SysBase Debug 72 00
 void Disable(void);
-#pragma libcall SysBase Disable 78 00
 void Enable(void);
-#pragma libcall SysBase Enable 7e 00
 void Forbid(void);
-#pragma libcall SysBase Forbid 84 00
 void Permit(void);
-#pragma libcall SysBase Permit 8a 00
 int32_t SetSR(int32_t, int32_t);   /* newSR:D0, mask:D1 */
-#pragma libcall SysBase SetSR 90 1002
 int32_t SuperState(void);
-#pragma libcall SysBase SuperState 96 00
 int32_t UserState(int32_t);   /* sysStack:D0 */
-#pragma libcall SysBase UserState 9c 001
 int32_t SetIntVector(int32_t, void *);   /* intNumber:D0, interrupt:A1 */
-#pragma libcall SysBase SetIntVector a2 9002
 void AddIntServer(int32_t, void *);   /* intNumber:D0, interrupt:A1 */
-#pragma libcall SysBase AddIntServer a8 9002
 void RemIntServer(int32_t, void *);   /* intNumber:D0, interrupt:A1 */
-#pragma libcall SysBase RemIntServer ae 9002
 void Cause(void *);   /* interrupt:A1 */
-#pragma libcall SysBase Cause b4 901
 void *Allocate(void *, uint32_t);   /* freeList:A0, byteSize:D0 */
-#pragma libcall SysBase Allocate ba 0802
 void Deallocate(void *, void *, uint32_t);   /* freeList:A0, memoryBlock:A1, byteSize:D0 */
-#pragma libcall SysBase Deallocate c0 09803
 void *AllocMem(uint32_t, uint32_t);   /* byteSize:D0, requirements:D1 */
-#pragma libcall SysBase AllocMem c6 1002
 void *AllocAbs(uint32_t, void *);   /* byteSize:D0, location:A1 */
-#pragma libcall SysBase AllocAbs cc 9002
 void FreeMem(void *, uint32_t);   /* memoryBlock:A1, byteSize:D0 */
-#pragma libcall SysBase FreeMem d2 0902
 int32_t AvailMem(uint32_t);   /* requirements:D1 */
-#pragma libcall SysBase AvailMem d8 101
 void *AllocEntry(void *);   /* entry:A0 */
-#pragma libcall SysBase AllocEntry de 801
 void FreeEntry(void *);   /* entry:A0 */
-#pragma libcall SysBase FreeEntry e4 801
 void Insert(void *, void *, void *);   /* list:A0, node:A1, pred:A2 */
-#pragma libcall SysBase Insert ea a9803
 void AddHead(void *, void *);   /* list:A0, node:A1 */
-#pragma libcall SysBase AddHead f0 9802
 void AddTail(void *, void *);   /* list:A0, node:A1 */
-#pragma libcall SysBase AddTail f6 9802
 void Remove(void *);   /* node:A1 */
-#pragma libcall SysBase Remove fc 901
 void *RemHead(void *);   /* list:A0 */
-#pragma libcall SysBase RemHead 102 801
 void *RemTail(void *);   /* list:A0 */
-#pragma libcall SysBase RemTail 108 801
 void Enqueue(void *, void *);   /* list:A0, node:A1 */
-#pragma libcall SysBase Enqueue 10e 9802
 void *FindName(void *, char *);   /* list:A0, name:A1 */
-#pragma libcall SysBase FindName 114 9802
 int32_t AddTask(void *, void *, void *);   /* task:A1, initPC:A2, finalPC:A3 */
-#pragma libcall SysBase AddTask 11a ba903
 void RemTask(void *);   /* task:A1 */
-#pragma libcall SysBase RemTask 120 901
 void *FindTask(char *);   /* name:A1 */
-#pragma libcall SysBase FindTask 126 901
 int32_t SetTaskPri(void *, int32_t);   /* task:A1, priority:D0 */
-#pragma libcall SysBase SetTaskPri 12c 0902
 int32_t SetSignal(uint32_t, uint32_t);   /* newSignals:D0, signalSet:D1 */
-#pragma libcall SysBase SetSignal 132 1002
 int32_t SetExcept(uint32_t, uint32_t);   /* newSignals:D0, signalSet:D1 */
-#pragma libcall SysBase SetExcept 138 1002
 int32_t Wait(uint32_t);   /* signalSet:D0 */
-#pragma libcall SysBase Wait 13e 001
 int32_t Signal(void *, uint32_t);   /* task:A1, signalSet:D0 */
-#pragma libcall SysBase Signal 144 0902
 int32_t AllocSignal(int32_t);   /* signalNum:D0 */
-#pragma libcall SysBase AllocSignal 14a 001
 void FreeSignal(int32_t);   /* signalNum:D0 */
-#pragma libcall SysBase FreeSignal 150 001
 int32_t AllocTrap(int32_t);   /* trapNum:D0 */
-#pragma libcall SysBase AllocTrap 156 001
 int32_t FreeTrap(int32_t);   /* trapNum:D0 */
-#pragma libcall SysBase FreeTrap 15c 001
 void AddPort(void *);   /* port:A1 */
-#pragma libcall SysBase AddPort 162 901
 void RemPort(void *);   /* port:A1 */
-#pragma libcall SysBase RemPort 168 901
 void PutMsg(void *, void *);   /* port:A0, message:A1 */
-#pragma libcall SysBase PutMsg 16e 9802
 void *GetMsg(void *);   /* port:A0 */
-#pragma libcall SysBase GetMsg 174 801
 void ReplyMsg(void *);   /* message:A1 */
-#pragma libcall SysBase ReplyMsg 17a 901
 void *WaitPort(void *);   /* port:A0 */
-#pragma libcall SysBase WaitPort 180 801
 void *FindPort(char *);   /* name:A1 */
-#pragma libcall SysBase FindPort 186 901
 void AddLibrary(void *);   /* library:A1 */
-#pragma libcall SysBase AddLibrary 18c 901
 int32_t RemLibrary(void *);   /* library:A1 */
-#pragma libcall SysBase RemLibrary 192 901
 void *OldOpenLibrary(char *);   /* libName:A1 */
-#pragma libcall SysBase OldOpenLibrary 198 901
 void CloseLibrary(void *);   /* library:A1 */
-#pragma libcall SysBase CloseLibrary 19e 901
 void *SetFunction(void *, int32_t, void *);   /* library:A1, funcOffset:A0, funcEntry:D0 */
-#pragma libcall SysBase SetFunction 1a4 08903
 int32_t SumLibrary(void *);   /* library:A1 */
-#pragma libcall SysBase SumLibrary 1aa 901
 void AddDevice(void *);   /* device:A1 */
-#pragma libcall SysBase AddDevice 1b0 901
 int32_t RemDevice(void *);   /* device:A1 */
-#pragma libcall SysBase RemDevice 1b6 901
 int32_t OpenDevice(char *, int32_t, void *, int32_t);   /* devName:A0, unit:D0, ioRequest:A1, flags:D1 */
-#pragma libcall SysBase OpenDevice 1bc 190804
 void CloseDevice(void *);   /* ioRequest:A1 */
-#pragma libcall SysBase CloseDevice 1c2 901
 int32_t DoIO(void *);   /* ioRequest:A1 */
-#pragma libcall SysBase DoIO 1c8 901
 void SendIO(void *);   /* ioRequest:A1 */
-#pragma libcall SysBase SendIO 1ce 901
 int32_t CheckIO(void *);   /* ioRequest:A1 */
-#pragma libcall SysBase CheckIO 1d4 901
 int32_t WaitIO(void *);   /* ioRequest:A1 */
-#pragma libcall SysBase WaitIO 1da 901
 void AbortIO(void *);   /* ioRequest:A1 */
-#pragma libcall SysBase AbortIO 1e0 901
 void AddResource(void *);   /* resource:A1 */
-#pragma libcall SysBase AddResource 1e6 901
 int32_t RemResource(void *);   /* resource:A1 */
-#pragma libcall SysBase RemResource 1ec 901
 void *OpenResource(char *, int32_t);   /* resName:A1, version:D0 */
-#pragma libcall SysBase OpenResource 1f2 0902
 int32_t RawIOInit(void);
-#pragma libcall SysBase RawIOInit 1f8 00
 int32_t RawMayGetChar(void);
-#pragma libcall SysBase RawMayGetChar 1fe 00
 int32_t RawPutChar(int32_t);   /* char:D0 */
-#pragma libcall SysBase RawPutChar 204 001
 int32_t GetCC(void);
-#pragma libcall SysBase GetCC 210 00
 int32_t TypeOfMem(void *);   /* address:A1 */
-#pragma libcall SysBase TypeOfMem 216 901
 int32_t Procure(void *, void *);   /* semaport:A0, bidMsg:A1 */
-#pragma libcall SysBase Procure 21c 9802
 int32_t Vacate(void *);   /* semaport:A0 */
-#pragma libcall SysBase Vacate 222 801
 void *OpenLibrary(char *, int32_t);   /* libName:A1, version:D0 */
-#pragma libcall SysBase OpenLibrary 228 0902
 void InitSemaphore(void *);   /* sigSem:A0 */
-#pragma libcall SysBase InitSemaphore 22e 801
 void ObtainSemaphore(void *);   /* sigSem:A0 */
-#pragma libcall SysBase ObtainSemaphore 234 801
 void ReleaseSemaphore(void *);   /* sigSem:A0 */
-#pragma libcall SysBase ReleaseSemaphore 23a 801
 int32_t AttemptSemaphore(void *);   /* sigSem:A0 */
-#pragma libcall SysBase AttemptSemaphore 240 801
 int32_t ObtainSemaphoreList(void *);   /* sigSem:A0 */
-#pragma libcall SysBase ObtainSemaphoreList 246 801
 int32_t ReleaseSemaphoreList(void *);   /* sigSem:A0 */
-#pragma libcall SysBase ReleaseSemaphoreList 24c 801
 void *FindSemaphore(void *);   /* sigSem:A1 */
-#pragma libcall SysBase FindSemaphore 252 901
 int32_t AddSemaphore(void *);   /* sigSem:A1 */
-#pragma libcall SysBase AddSemaphore 258 901
 int32_t RemSemaphore(void *);   /* sigSem:A1 */
-#pragma libcall SysBase RemSemaphore 25e 901
 int32_t SumKickData(void);
-#pragma libcall SysBase SumKickData 264 00
 int32_t AddMemList(int32_t, uint32_t, int32_t, void *, char *);   /* size:D0, attributes:D1, pri:D2, base:A0, name:A1 */
-#pragma libcall SysBase AddMemList 26a 9821005
 void CopyMem(void *, void *, int32_t);   /* source:A0, dest:A1, size:D0 */
-#pragma libcall SysBase CopyMem 270 09803
 void CopyMemQuick(void *, void *, int32_t);   /* source:A0, dest:A1, size:D0 */
+#ifndef POD_HOST
+#pragma libcall SysBase Supervisor 1e 00
+#pragma libcall SysBase ExitIntr 24 00
+#pragma libcall SysBase Schedule 2a 00
+#pragma libcall SysBase Reschedule 30 00
+#pragma libcall SysBase Switch 36 00
+#pragma libcall SysBase Dispatch 3c 00
+#pragma libcall SysBase Exception 42 00
+#pragma libcall SysBase InitCode 48 1002
+#pragma libcall SysBase InitStruct 4e 0a903
+#pragma libcall SysBase MakeLibrary 54 10a9805
+#pragma libcall SysBase MakeFunctions 5a a9803
+#pragma libcall SysBase FindResident 60 901
+#pragma libcall SysBase InitResident 66 1902
+#pragma libcall SysBase Alert 6c d702
+#pragma libcall SysBase Debug 72 00
+#pragma libcall SysBase Disable 78 00
+#pragma libcall SysBase Enable 7e 00
+#pragma libcall SysBase Forbid 84 00
+#pragma libcall SysBase Permit 8a 00
+#pragma libcall SysBase SetSR 90 1002
+#pragma libcall SysBase SuperState 96 00
+#pragma libcall SysBase UserState 9c 001
+#pragma libcall SysBase SetIntVector a2 9002
+#pragma libcall SysBase AddIntServer a8 9002
+#pragma libcall SysBase RemIntServer ae 9002
+#pragma libcall SysBase Cause b4 901
+#pragma libcall SysBase Allocate ba 0802
+#pragma libcall SysBase Deallocate c0 09803
+#pragma libcall SysBase AllocMem c6 1002
+#pragma libcall SysBase AllocAbs cc 9002
+#pragma libcall SysBase FreeMem d2 0902
+#pragma libcall SysBase AvailMem d8 101
+#pragma libcall SysBase AllocEntry de 801
+#pragma libcall SysBase FreeEntry e4 801
+#pragma libcall SysBase Insert ea a9803
+#pragma libcall SysBase AddHead f0 9802
+#pragma libcall SysBase AddTail f6 9802
+#pragma libcall SysBase Remove fc 901
+#pragma libcall SysBase RemHead 102 801
+#pragma libcall SysBase RemTail 108 801
+#pragma libcall SysBase Enqueue 10e 9802
+#pragma libcall SysBase FindName 114 9802
+#pragma libcall SysBase AddTask 11a ba903
+#pragma libcall SysBase RemTask 120 901
+#pragma libcall SysBase FindTask 126 901
+#pragma libcall SysBase SetTaskPri 12c 0902
+#pragma libcall SysBase SetSignal 132 1002
+#pragma libcall SysBase SetExcept 138 1002
+#pragma libcall SysBase Wait 13e 001
+#pragma libcall SysBase Signal 144 0902
+#pragma libcall SysBase AllocSignal 14a 001
+#pragma libcall SysBase FreeSignal 150 001
+#pragma libcall SysBase AllocTrap 156 001
+#pragma libcall SysBase FreeTrap 15c 001
+#pragma libcall SysBase AddPort 162 901
+#pragma libcall SysBase RemPort 168 901
+#pragma libcall SysBase PutMsg 16e 9802
+#pragma libcall SysBase GetMsg 174 801
+#pragma libcall SysBase ReplyMsg 17a 901
+#pragma libcall SysBase WaitPort 180 801
+#pragma libcall SysBase FindPort 186 901
+#pragma libcall SysBase AddLibrary 18c 901
+#pragma libcall SysBase RemLibrary 192 901
+#pragma libcall SysBase OldOpenLibrary 198 901
+#pragma libcall SysBase CloseLibrary 19e 901
+#pragma libcall SysBase SetFunction 1a4 08903
+#pragma libcall SysBase SumLibrary 1aa 901
+#pragma libcall SysBase AddDevice 1b0 901
+#pragma libcall SysBase RemDevice 1b6 901
+#pragma libcall SysBase OpenDevice 1bc 190804
+#pragma libcall SysBase CloseDevice 1c2 901
+#pragma libcall SysBase DoIO 1c8 901
+#pragma libcall SysBase SendIO 1ce 901
+#pragma libcall SysBase CheckIO 1d4 901
+#pragma libcall SysBase WaitIO 1da 901
+#pragma libcall SysBase AbortIO 1e0 901
+#pragma libcall SysBase AddResource 1e6 901
+#pragma libcall SysBase RemResource 1ec 901
+#pragma libcall SysBase OpenResource 1f2 0902
+#pragma libcall SysBase RawIOInit 1f8 00
+#pragma libcall SysBase RawMayGetChar 1fe 00
+#pragma libcall SysBase RawPutChar 204 001
+#pragma libcall SysBase GetCC 210 00
+#pragma libcall SysBase TypeOfMem 216 901
+#pragma libcall SysBase Procure 21c 9802
+#pragma libcall SysBase Vacate 222 801
+#pragma libcall SysBase OpenLibrary 228 0902
+#pragma libcall SysBase InitSemaphore 22e 801
+#pragma libcall SysBase ObtainSemaphore 234 801
+#pragma libcall SysBase ReleaseSemaphore 23a 801
+#pragma libcall SysBase AttemptSemaphore 240 801
+#pragma libcall SysBase ObtainSemaphoreList 246 801
+#pragma libcall SysBase ReleaseSemaphoreList 24c 801
+#pragma libcall SysBase FindSemaphore 252 901
+#pragma libcall SysBase AddSemaphore 258 901
+#pragma libcall SysBase RemSemaphore 25e 901
+#pragma libcall SysBase SumKickData 264 00
+#pragma libcall SysBase AddMemList 26a 9821005
+#pragma libcall SysBase CopyMem 270 09803
 #pragma libcall SysBase CopyMemQuick 276 09803
+#endif
 
 /* DOSBase */
 int32_t Open(char *, int32_t);   /* name:D1, accessMode:D2 */
-#pragma libcall DOSBase Open 1e 2102
 int32_t Close(int32_t);   /* file:D1 */
-#pragma libcall DOSBase Close 24 101
 int32_t Read(int32_t, void *, int32_t);   /* file:D1, buffer:D2, length:D3 */
-#pragma libcall DOSBase Read 2a 32103
 int32_t Write(int32_t, void *, int32_t);   /* file:D1, buffer:D2, length:D3 */
-#pragma libcall DOSBase Write 30 32103
 int32_t Input(void);
-#pragma libcall DOSBase Input 36 00
 int32_t Output(void);
-#pragma libcall DOSBase Output 3c 00
 int32_t Seek(int32_t, int32_t, int32_t);   /* file:D1, position:D2, offset:D3 */
-#pragma libcall DOSBase Seek 42 32103
 int32_t DeleteFile(char *);   /* name:D1 */
-#pragma libcall DOSBase DeleteFile 48 101
 int32_t Rename(char *, char *);   /* oldName:D1, newName:D2 */
-#pragma libcall DOSBase Rename 4e 2102
 int32_t Lock(char *, int32_t);   /* name:D1, type:D2 */
-#pragma libcall DOSBase Lock 54 2102
 void UnLock(int32_t);   /* lock:D1 */
-#pragma libcall DOSBase UnLock 5a 101
 int32_t DupLock(int32_t);   /* lock:D1 */
-#pragma libcall DOSBase DupLock 60 101
 int32_t Examine(int32_t, void *);   /* lock:D1, fileInfoBlock:D2 */
-#pragma libcall DOSBase Examine 66 2102
 int32_t ExNext(int32_t, void *);   /* lock:D1, fileInfoBlock:D2 */
-#pragma libcall DOSBase ExNext 6c 2102
 int32_t Info(int32_t, void *);   /* lock:D1, parameterBlock:D2 */
-#pragma libcall DOSBase Info 72 2102
 int32_t CreateDir(char *);   /* name:D1 */
-#pragma libcall DOSBase CreateDir 78 101
 int32_t CurrentDir(int32_t);   /* lock:D1 */
-#pragma libcall DOSBase CurrentDir 7e 101
 int32_t IoErr(void);
-#pragma libcall DOSBase IoErr 84 00
 int32_t CreateProc(char *, int32_t, int32_t, int32_t);   /* name:D1, pri:D2, segList:D3, stackSize:D4 */
-#pragma libcall DOSBase CreateProc 8a 432104
 void Exit(int32_t);   /* returnCode:D1 */
-#pragma libcall DOSBase Exit 90 101
 int32_t LoadSeg(char *);   /* fileName:D1 */
-#pragma libcall DOSBase LoadSeg 96 101
 void UnLoadSeg(int32_t);   /* segment:D1 */
-#pragma libcall DOSBase UnLoadSeg 9c 101
 int32_t GetPacket(int32_t);   /* wait:D1 */
-#pragma libcall DOSBase GetPacket a2 101
 int32_t QueuePacket(void *);   /* packet:D1 */
-#pragma libcall DOSBase QueuePacket a8 101
 int32_t DeviceProc(char *);   /* name:D1 */
-#pragma libcall DOSBase DeviceProc ae 101
 int32_t SetComment(char *, char *);   /* name:D1, comment:D2 */
-#pragma libcall DOSBase SetComment b4 2102
 int32_t SetProtection(char *, int32_t);   /* name:D1, mask:D2 */
-#pragma libcall DOSBase SetProtection ba 2102
 int32_t DateStamp(void *);   /* date:D1 */
-#pragma libcall DOSBase DateStamp c0 101
 void Delay(int32_t);   /* timeout:D1 */
-#pragma libcall DOSBase Delay c6 101
 int32_t WaitForChar(int32_t, int32_t);   /* file:D1, timeout:D2 */
-#pragma libcall DOSBase WaitForChar cc 2102
 int32_t ParentDir(int32_t);   /* lock:D1 */
-#pragma libcall DOSBase ParentDir d2 101
 int32_t IsInteractive(int32_t);   /* file:D1 */
-#pragma libcall DOSBase IsInteractive d8 101
 int32_t Execute(char *, int32_t, int32_t);   /* string:D1, file:D2, file:D3 */
+#ifndef POD_HOST
+#pragma libcall DOSBase Open 1e 2102
+#pragma libcall DOSBase Close 24 101
+#pragma libcall DOSBase Read 2a 32103
+#pragma libcall DOSBase Write 30 32103
+#pragma libcall DOSBase Input 36 00
+#pragma libcall DOSBase Output 3c 00
+#pragma libcall DOSBase Seek 42 32103
+#pragma libcall DOSBase DeleteFile 48 101
+#pragma libcall DOSBase Rename 4e 2102
+#pragma libcall DOSBase Lock 54 2102
+#pragma libcall DOSBase UnLock 5a 101
+#pragma libcall DOSBase DupLock 60 101
+#pragma libcall DOSBase Examine 66 2102
+#pragma libcall DOSBase ExNext 6c 2102
+#pragma libcall DOSBase Info 72 2102
+#pragma libcall DOSBase CreateDir 78 101
+#pragma libcall DOSBase CurrentDir 7e 101
+#pragma libcall DOSBase IoErr 84 00
+#pragma libcall DOSBase CreateProc 8a 432104
+#pragma libcall DOSBase Exit 90 101
+#pragma libcall DOSBase LoadSeg 96 101
+#pragma libcall DOSBase UnLoadSeg 9c 101
+#pragma libcall DOSBase GetPacket a2 101
+#pragma libcall DOSBase QueuePacket a8 101
+#pragma libcall DOSBase DeviceProc ae 101
+#pragma libcall DOSBase SetComment b4 2102
+#pragma libcall DOSBase SetProtection ba 2102
+#pragma libcall DOSBase DateStamp c0 101
+#pragma libcall DOSBase Delay c6 101
+#pragma libcall DOSBase WaitForChar cc 2102
+#pragma libcall DOSBase ParentDir d2 101
+#pragma libcall DOSBase IsInteractive d8 101
 #pragma libcall DOSBase Execute de 32103
+#endif
 
 /* GfxBase */
 int32_t BltBitMap(void *, int32_t, int32_t, void *, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, void *);   /* srcBitMap:A0, srcX:D0, srcY:D1, destBitMap:A1, destX:D2, destY:D3, sizeX:D4, sizeY:D5, minterm:D6, mask:D7, tempA:A2 */
-#pragma libcall GfxBase BltBitMap 1e a7654329108011
 int32_t BltTemplate(void *, int32_t, int32_t, void *, int32_t, int32_t, int32_t, int32_t);   /* source:A0, srcX:D0, srcMod:D1, destRastPort:A1, destX:D2, destY:D3, sizeX:D4, sizeY:D5 */
-#pragma libcall GfxBase BltTemplate 24 5432910808
 int32_t ClearEOL(void *);   /* rastPort:A1 */
-#pragma libcall GfxBase ClearEOL 2a 901
 int32_t ClearScreen(void *);   /* rastPort:A1 */
-#pragma libcall GfxBase ClearScreen 30 901
 int32_t TextLength(void *, char *, int32_t);   /* RastPort:A1, string:A0, count:D0 */
-#pragma libcall GfxBase TextLength 36 08903
 int32_t Text(void *, char *, int32_t);   /* RastPort:A1, string:A0, count:D0 */
-#pragma libcall GfxBase Text 3c 08903
 int32_t SetFont(void *, void *);   /* RastPortID:A1, textFont:A0 */
-#pragma libcall GfxBase SetFont 42 8902
 void *OpenFont(void *);   /* textAttr:A0 */
-#pragma libcall GfxBase OpenFont 48 801
 void CloseFont(void *);   /* textFont:A1 */
-#pragma libcall GfxBase CloseFont 4e 901
 int32_t AskSoftStyle(void *);   /* rastPort:A1 */
-#pragma libcall GfxBase AskSoftStyle 54 901
 int32_t SetSoftStyle(void *, int32_t, int32_t);   /* rastPort:A1, style:D0, enable:D1 */
-#pragma libcall GfxBase SetSoftStyle 5a 10903
 int32_t AddBob(void *, void *);   /* bob:A0, rastPort:A1 */
-#pragma libcall GfxBase AddBob 60 9802
 int32_t AddVSprite(void *, void *);   /* vSprite:A0, rastPort:A1 */
-#pragma libcall GfxBase AddVSprite 66 9802
 int32_t DoCollision(void *);   /* rasPort:A1 */
-#pragma libcall GfxBase DoCollision 6c 901
 int32_t DrawGList(void *, void *);   /* rastPort:A1, viewPort:A0 */
-#pragma libcall GfxBase DrawGList 72 8902
 int32_t InitGels(void *, void *, void *);   /* dummyHead:A0, dummyTail:A1, GelsInfo:A2 */
-#pragma libcall GfxBase InitGels 78 a9803
 int32_t InitMasks(void *);   /* vSprite:A0 */
-#pragma libcall GfxBase InitMasks 7e 801
 int32_t RemIBob(void *, void *, void *);   /* bob:A0, rastPort:A1, viewPort:A2 */
-#pragma libcall GfxBase RemIBob 84 a9803
 int32_t RemVSprite(void *);   /* vSprite:A0 */
-#pragma libcall GfxBase RemVSprite 8a 801
 int32_t SetCollision(int32_t, void *, void *);   /* type:D0, routine:A0, gelsInfo:A1 */
-#pragma libcall GfxBase SetCollision 90 98003
 int32_t SortGList(void *);   /* rastPort:A1 */
-#pragma libcall GfxBase SortGList 96 901
 int32_t AddAnimOb(void *, void *, void *);   /* obj:A0, animationKey:A1, rastPort:A2 */
-#pragma libcall GfxBase AddAnimOb 9c a9803
 int32_t Animate(void *, void *);   /* animationKey:A0, rastPort:A1 */
-#pragma libcall GfxBase Animate a2 9802
 int32_t GetGBuffers(void *, void *, int32_t);   /* animationObj:A0, rastPort:A1, doubleBuffer:D0 */
-#pragma libcall GfxBase GetGBuffers a8 09803
 int32_t InitGMasks(void *);   /* animationObj:A0 */
-#pragma libcall GfxBase InitGMasks ae 801
 int32_t DrawEllipse(void *, int32_t, int32_t, int32_t, int32_t);   /* rastPort:A1, cx:D0, cy:D1, a:D2, b:D3 */
-#pragma libcall GfxBase DrawEllipse b4 3210905
 int32_t AreaEllipse(void *, int32_t, int32_t, int32_t, int32_t);   /* rastPort:A1, cx:D0, cy:D1, a:D2, b:D3 */
-#pragma libcall GfxBase AreaEllipse ba 3210905
 void LoadRGB4(void *, void *, int32_t);   /* viewPort:A0, colors:A1, count:D0 */
-#pragma libcall GfxBase LoadRGB4 c0 09803
 void InitRastPort(void *);   /* rastPort:A1 */
-#pragma libcall GfxBase InitRastPort c6 901
 int32_t InitVPort(void *);   /* viewPort:A0 */
-#pragma libcall GfxBase InitVPort cc 801
 int32_t MrgCop(void *);   /* view:A1 */
-#pragma libcall GfxBase MrgCop d2 901
 int32_t MakeVPort(void *, void *);   /* view:A0, viewPort:A1 */
-#pragma libcall GfxBase MakeVPort d8 9802
 int32_t LoadView(void *);   /* view:A1 */
-#pragma libcall GfxBase LoadView de 901
 void WaitBlit(void);
-#pragma libcall GfxBase WaitBlit e4 00
 void SetRast(void *, int32_t);   /* rastPort:A1, color:D0 */
-#pragma libcall GfxBase SetRast ea 0902
 void Move(void *, int32_t, int32_t);   /* rastPort:A1, x:D0, y:D1 */
-#pragma libcall GfxBase Move f0 10903
 void Draw(void *, int32_t, int32_t);   /* rastPort:A1, x:D0, y:D1 */
-#pragma libcall GfxBase Draw f6 10903
 int32_t AreaMove(void *, int32_t, int32_t);   /* rastPort:A1, x:D0, y:D1 */
-#pragma libcall GfxBase AreaMove fc 10903
 int32_t AreaDraw(void *, int32_t, int32_t);   /* rastPort:A1, x:D0, y:D1 */
-#pragma libcall GfxBase AreaDraw 102 10903
 int32_t AreaEnd(void *);   /* rastPort:A1 */
-#pragma libcall GfxBase AreaEnd 108 901
 void WaitTOF(void);
-#pragma libcall GfxBase WaitTOF 10e 00
 int32_t QBlit(void *);   /* blit:A1 */
-#pragma libcall GfxBase QBlit 114 901
 int32_t InitArea(void *, void *, int32_t);   /* areaInfo:A0, vectorTable:A1, vectorTableSize:D0 */
-#pragma libcall GfxBase InitArea 11a 09803
 int32_t SetRGB4(void *, int32_t, int32_t, int32_t, int32_t);   /* viewPort:A0, index:D0, r:D1, g:D2, b:D3 */
-#pragma libcall GfxBase SetRGB4 120 3210805
 int32_t QBSBlit(void *);   /* blit:A1 */
-#pragma libcall GfxBase QBSBlit 126 901
 int32_t BltClear(void *, int32_t, int32_t);   /* memory:A1, size:D0, flags:D1 */
-#pragma libcall GfxBase BltClear 12c 10903
 void RectFill(void *, int32_t, int32_t, int32_t, int32_t);   /* rastPort:A1, xl:D0, yl:D1, xu:D2, yu:D3 */
-#pragma libcall GfxBase RectFill 132 3210905
 int32_t BltPattern(void *, void *, int32_t, int32_t, int32_t, int32_t, int32_t);   /* rastPort:A1, ras:A0, xl:D0, yl:D1, maxX:D2, maxY:D3, fillBytes:D4 */
-#pragma libcall GfxBase BltPattern 138 432108907
 int32_t ReadPixel(void *, int32_t, int32_t);   /* rastPort:A1, x:D0, y:D1 */
-#pragma libcall GfxBase ReadPixel 13e 10903
 int32_t WritePixel(void *, int32_t, int32_t);   /* rastPort:A1, x:D0, y:D1 */
-#pragma libcall GfxBase WritePixel 144 10903
 int32_t Flood(void *, int32_t, int32_t, int32_t);   /* rastPort:A1, mode:D2, x:D0, y:D1 */
-#pragma libcall GfxBase Flood 14a 102904
 int32_t PolyDraw(void *, int32_t, void *);   /* rastPort:A1, count:D0, polyTable:A0 */
-#pragma libcall GfxBase PolyDraw 150 80903
 void SetAPen(void *, int32_t);   /* rastPort:A1, pen:D0 */
-#pragma libcall GfxBase SetAPen 156 0902
 void SetBPen(void *, int32_t);   /* rastPort:A1, pen:D0 */
-#pragma libcall GfxBase SetBPen 15c 0902
 void SetDrMd(void *, int32_t);   /* rastPort:A1, drawMode:D0 */
-#pragma libcall GfxBase SetDrMd 162 0902
 int32_t InitView(void *);   /* view:A1 */
-#pragma libcall GfxBase InitView 168 901
 int32_t CBump(void *);   /* copperList:A1 */
-#pragma libcall GfxBase CBump 16e 901
 int32_t CMove(void *, int32_t, int32_t);   /* copperList:A1, destination:D0, data:D1 */
-#pragma libcall GfxBase CMove 174 10903
 int32_t CWait(void *, int32_t, int32_t);   /* copperList:A1, x:D0, y:D1 */
-#pragma libcall GfxBase CWait 17a 10903
 int32_t VBeamPos(void);
-#pragma libcall GfxBase VBeamPos 180 00
 void InitBitMap(void *, int32_t, int32_t, int32_t);   /* bitMap:A0, depth:D0, width:D1, height:D2 */
-#pragma libcall GfxBase InitBitMap 186 210804
 void ScrollRaster(void *, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t);   /* rastPort:A1, dX:D0, dY:D1, minx:D2, miny:D3, maxx:D4, maxy:D5 */
-#pragma libcall GfxBase ScrollRaster 18c 543210907
 int32_t WaitBOVP(void *);   /* viewport:A0 */
-#pragma libcall GfxBase WaitBOVP 192 801
 int32_t GetSprite(void *, int32_t);   /* simplesprite:A0, num:D0 */
-#pragma libcall GfxBase GetSprite 198 0802
 int32_t FreeSprite(int32_t);   /* num:D0 */
-#pragma libcall GfxBase FreeSprite 19e 001
 int32_t ChangeSprite(void *, void *, void *);   /* vp:A0, simplesprite:A1, data:A2 */
-#pragma libcall GfxBase ChangeSprite 1a4 a9803
 int32_t MoveSprite(void *, void *, int32_t, int32_t);   /* viewport:A0, simplesprite:A1, x:D0, y:D1 */
-#pragma libcall GfxBase MoveSprite 1aa 109804
 int32_t LockLayerRom(void *);   /* layer:A5 */
-#pragma libcall GfxBase LockLayerRom 1b0 d01
 int32_t UnlockLayerRom(void *);   /* layer:A5 */
-#pragma libcall GfxBase UnlockLayerRom 1b6 d01
 int32_t SyncSBitMap(void *);   /* l:A0 */
-#pragma libcall GfxBase SyncSBitMap 1bc 801
 int32_t CopySBitMap(void *);   /* l:A0 */
-#pragma libcall GfxBase CopySBitMap 1c2 801
 void OwnBlitter(void);
-#pragma libcall GfxBase OwnBlitter 1c8 00
 void DisownBlitter(void);
-#pragma libcall GfxBase DisownBlitter 1ce 00
 int32_t InitTmpRas(void *, void *, int32_t);   /* tmpras:A0, buff:A1, size:D0 */
-#pragma libcall GfxBase InitTmpRas 1d4 09803
 int32_t AskFont(void *, void *);   /* rastPort:A1, textAttr:A0 */
-#pragma libcall GfxBase AskFont 1da 8902
 int32_t AddFont(void *);   /* textFont:A1 */
-#pragma libcall GfxBase AddFont 1e0 901
 int32_t RemFont(void *);   /* textFont:A1 */
-#pragma libcall GfxBase RemFont 1e6 901
 void *AllocRaster(int32_t, int32_t);   /* width:D0, height:D1 */
-#pragma libcall GfxBase AllocRaster 1ec 1002
 int32_t FreeRaster(void *, int32_t, int32_t);   /* planeptr:A0, width:D0, height:D1 */
-#pragma libcall GfxBase FreeRaster 1f2 10803
 int32_t AndRectRegion(void *, void *);   /* rgn:A0, rect:A1 */
-#pragma libcall GfxBase AndRectRegion 1f8 9802
 int32_t OrRectRegion(void *, void *);   /* rgn:A0, rect:A1 */
-#pragma libcall GfxBase OrRectRegion 1fe 9802
 void *NewRegion(void);
-#pragma libcall GfxBase NewRegion 204 00
 int32_t ClearRegion(void *);   /* rgn:A0 */
-#pragma libcall GfxBase ClearRegion 210 801
 int32_t DisposeRegion(void *);   /* rgn:A0 */
-#pragma libcall GfxBase DisposeRegion 216 801
 int32_t FreeVPortCopLists(void *);   /* viewport:A0 */
-#pragma libcall GfxBase FreeVPortCopLists 21c 801
 int32_t FreeCopList(void *);   /* coplist:A0 */
-#pragma libcall GfxBase FreeCopList 222 801
 int32_t ClipBlit(void *, int32_t, int32_t, void *, int32_t, int32_t, int32_t, int32_t, int32_t);   /* srcrp:A0, srcX:D0, srcY:D1, destrp:A1, destX:D2, destY:D3, sizeX:D4, sizeY:D5, minterm:D6 */
-#pragma libcall GfxBase ClipBlit 228 65432910809
 int32_t XorRectRegion(void *, void *);   /* rgn:A0, rect:A1 */
-#pragma libcall GfxBase XorRectRegion 22e 9802
 int32_t FreeCprList(void *);   /* cprlist:A0 */
-#pragma libcall GfxBase FreeCprList 234 801
 void *GetColorMap(int32_t);   /* entries:D0 */
-#pragma libcall GfxBase GetColorMap 23a 001
 int32_t FreeColorMap(void *);   /* colormap:A0 */
-#pragma libcall GfxBase FreeColorMap 240 801
 int32_t GetRGB4(void *, int32_t);   /* colormap:A0, entry:D0 */
-#pragma libcall GfxBase GetRGB4 246 0802
 int32_t ScrollVPort(void *);   /* vp:A0 */
-#pragma libcall GfxBase ScrollVPort 24c 801
 int32_t UCopperListInit(void *, int32_t);   /* copperlist:A0, num:D0 */
-#pragma libcall GfxBase UCopperListInit 252 0802
 int32_t FreeGBuffers(void *, void *, int32_t);   /* animationObj:A0, rastPort:A1, doubleBuffer:D0 */
-#pragma libcall GfxBase FreeGBuffers 258 09803
 int32_t BltBitMapRastPort(void *, int32_t, int32_t, void *, int32_t, int32_t, int32_t, int32_t, int32_t);   /* srcbm:A0, srcx:D0, srcy:D1, destrp:A1, destX:D2, destY:D3, sizeX:D4, sizeY:D5, minterm:D6 */
-#pragma libcall GfxBase BltBitMapRastPort 25e 65432910809
 int32_t OrRegionRegion(void *, void *);   /* src:A0, dst:A1 */
-#pragma libcall GfxBase OrRegionRegion 264 9802
 int32_t XorRegionRegion(void *, void *);   /* src:A0, dst:A1 */
-#pragma libcall GfxBase XorRegionRegion 26a 9802
 int32_t AndRegionRegion(void *, void *);   /* src:A0, dst:A1 */
-#pragma libcall GfxBase AndRegionRegion 270 9802
 int32_t SetRGB4CM(void *, int32_t, int32_t, int32_t, int32_t);   /* cm:A0, i:D0, r:D1, g:D2, b:D3 */
-#pragma libcall GfxBase SetRGB4CM 276 3210805
 int32_t BltMaskBitMapRastPort(void *, int32_t, int32_t, void *, int32_t, int32_t, int32_t, int32_t, int32_t, void *);   /* srcbm:A0, srcx:D0, srcy:D1, destrp:A1, destX:D2, destY:D3, sizeX:D4, sizeY:D5, minterm:D6, bltmask:A2 */
-#pragma libcall GfxBase BltMaskBitMapRastPort 27c a654329108010
 int32_t GraphicsReserved1(void);
-#pragma libcall GfxBase GraphicsReserved1 282 00
 int32_t GraphicsReserved2(void);
-#pragma libcall GfxBase GraphicsReserved2 288 00
 int32_t AttemptLockLayerRom(void *);   /* layer:A5 */
+#ifndef POD_HOST
+#pragma libcall GfxBase BltBitMap 1e a7654329108011
+#pragma libcall GfxBase BltTemplate 24 5432910808
+#pragma libcall GfxBase ClearEOL 2a 901
+#pragma libcall GfxBase ClearScreen 30 901
+#pragma libcall GfxBase TextLength 36 08903
+#pragma libcall GfxBase Text 3c 08903
+#pragma libcall GfxBase SetFont 42 8902
+#pragma libcall GfxBase OpenFont 48 801
+#pragma libcall GfxBase CloseFont 4e 901
+#pragma libcall GfxBase AskSoftStyle 54 901
+#pragma libcall GfxBase SetSoftStyle 5a 10903
+#pragma libcall GfxBase AddBob 60 9802
+#pragma libcall GfxBase AddVSprite 66 9802
+#pragma libcall GfxBase DoCollision 6c 901
+#pragma libcall GfxBase DrawGList 72 8902
+#pragma libcall GfxBase InitGels 78 a9803
+#pragma libcall GfxBase InitMasks 7e 801
+#pragma libcall GfxBase RemIBob 84 a9803
+#pragma libcall GfxBase RemVSprite 8a 801
+#pragma libcall GfxBase SetCollision 90 98003
+#pragma libcall GfxBase SortGList 96 901
+#pragma libcall GfxBase AddAnimOb 9c a9803
+#pragma libcall GfxBase Animate a2 9802
+#pragma libcall GfxBase GetGBuffers a8 09803
+#pragma libcall GfxBase InitGMasks ae 801
+#pragma libcall GfxBase DrawEllipse b4 3210905
+#pragma libcall GfxBase AreaEllipse ba 3210905
+#pragma libcall GfxBase LoadRGB4 c0 09803
+#pragma libcall GfxBase InitRastPort c6 901
+#pragma libcall GfxBase InitVPort cc 801
+#pragma libcall GfxBase MrgCop d2 901
+#pragma libcall GfxBase MakeVPort d8 9802
+#pragma libcall GfxBase LoadView de 901
+#pragma libcall GfxBase WaitBlit e4 00
+#pragma libcall GfxBase SetRast ea 0902
+#pragma libcall GfxBase Move f0 10903
+#pragma libcall GfxBase Draw f6 10903
+#pragma libcall GfxBase AreaMove fc 10903
+#pragma libcall GfxBase AreaDraw 102 10903
+#pragma libcall GfxBase AreaEnd 108 901
+#pragma libcall GfxBase WaitTOF 10e 00
+#pragma libcall GfxBase QBlit 114 901
+#pragma libcall GfxBase InitArea 11a 09803
+#pragma libcall GfxBase SetRGB4 120 3210805
+#pragma libcall GfxBase QBSBlit 126 901
+#pragma libcall GfxBase BltClear 12c 10903
+#pragma libcall GfxBase RectFill 132 3210905
+#pragma libcall GfxBase BltPattern 138 432108907
+#pragma libcall GfxBase ReadPixel 13e 10903
+#pragma libcall GfxBase WritePixel 144 10903
+#pragma libcall GfxBase Flood 14a 102904
+#pragma libcall GfxBase PolyDraw 150 80903
+#pragma libcall GfxBase SetAPen 156 0902
+#pragma libcall GfxBase SetBPen 15c 0902
+#pragma libcall GfxBase SetDrMd 162 0902
+#pragma libcall GfxBase InitView 168 901
+#pragma libcall GfxBase CBump 16e 901
+#pragma libcall GfxBase CMove 174 10903
+#pragma libcall GfxBase CWait 17a 10903
+#pragma libcall GfxBase VBeamPos 180 00
+#pragma libcall GfxBase InitBitMap 186 210804
+#pragma libcall GfxBase ScrollRaster 18c 543210907
+#pragma libcall GfxBase WaitBOVP 192 801
+#pragma libcall GfxBase GetSprite 198 0802
+#pragma libcall GfxBase FreeSprite 19e 001
+#pragma libcall GfxBase ChangeSprite 1a4 a9803
+#pragma libcall GfxBase MoveSprite 1aa 109804
+#pragma libcall GfxBase LockLayerRom 1b0 d01
+#pragma libcall GfxBase UnlockLayerRom 1b6 d01
+#pragma libcall GfxBase SyncSBitMap 1bc 801
+#pragma libcall GfxBase CopySBitMap 1c2 801
+#pragma libcall GfxBase OwnBlitter 1c8 00
+#pragma libcall GfxBase DisownBlitter 1ce 00
+#pragma libcall GfxBase InitTmpRas 1d4 09803
+#pragma libcall GfxBase AskFont 1da 8902
+#pragma libcall GfxBase AddFont 1e0 901
+#pragma libcall GfxBase RemFont 1e6 901
+#pragma libcall GfxBase AllocRaster 1ec 1002
+#pragma libcall GfxBase FreeRaster 1f2 10803
+#pragma libcall GfxBase AndRectRegion 1f8 9802
+#pragma libcall GfxBase OrRectRegion 1fe 9802
+#pragma libcall GfxBase NewRegion 204 00
+#pragma libcall GfxBase ClearRegion 210 801
+#pragma libcall GfxBase DisposeRegion 216 801
+#pragma libcall GfxBase FreeVPortCopLists 21c 801
+#pragma libcall GfxBase FreeCopList 222 801
+#pragma libcall GfxBase ClipBlit 228 65432910809
+#pragma libcall GfxBase XorRectRegion 22e 9802
+#pragma libcall GfxBase FreeCprList 234 801
+#pragma libcall GfxBase GetColorMap 23a 001
+#pragma libcall GfxBase FreeColorMap 240 801
+#pragma libcall GfxBase GetRGB4 246 0802
+#pragma libcall GfxBase ScrollVPort 24c 801
+#pragma libcall GfxBase UCopperListInit 252 0802
+#pragma libcall GfxBase FreeGBuffers 258 09803
+#pragma libcall GfxBase BltBitMapRastPort 25e 65432910809
+#pragma libcall GfxBase OrRegionRegion 264 9802
+#pragma libcall GfxBase XorRegionRegion 26a 9802
+#pragma libcall GfxBase AndRegionRegion 270 9802
+#pragma libcall GfxBase SetRGB4CM 276 3210805
+#pragma libcall GfxBase BltMaskBitMapRastPort 27c a654329108010
+#pragma libcall GfxBase GraphicsReserved1 282 00
+#pragma libcall GfxBase GraphicsReserved2 288 00
 #pragma libcall GfxBase AttemptLockLayerRom 28e d01
+#endif
 
 /* IntuitionBase */
 int32_t OpenIntuition(void);
-#pragma libcall IntuitionBase OpenIntuition 1e 00
 int32_t Intuition(void *);   /* ievent:A0 */
-#pragma libcall IntuitionBase Intuition 24 801
 int32_t AddGadget(void *, void *, int32_t);   /* AddPtr:A0, Gadget:A1, Position:D0 */
-#pragma libcall IntuitionBase AddGadget 2a 09803
 int32_t ClearDMRequest(void *);   /* Window:A0 */
-#pragma libcall IntuitionBase ClearDMRequest 30 801
 void ClearMenuStrip(void *);   /* Window:A0 */
-#pragma libcall IntuitionBase ClearMenuStrip 36 801
 void ClearPointer(void *);   /* Window:A0 */
-#pragma libcall IntuitionBase ClearPointer 3c 801
 void CloseScreen(void *);   /* Screen:A0 */
-#pragma libcall IntuitionBase CloseScreen 42 801
 void CloseWindow(void *);   /* Window:A0 */
-#pragma libcall IntuitionBase CloseWindow 48 801
 int32_t CloseWorkBench(void);
-#pragma libcall IntuitionBase CloseWorkBench 4e 00
 int32_t CurrentTime(void *, void *);   /* Seconds:A0, Micros:A1 */
-#pragma libcall IntuitionBase CurrentTime 54 9802
 int32_t DisplayAlert(int32_t, char *, int32_t);   /* AlertNumber:D0, String:A0, Height:D1 */
-#pragma libcall IntuitionBase DisplayAlert 5a 18003
 void DisplayBeep(void *);   /* Screen:A0 */
-#pragma libcall IntuitionBase DisplayBeep 60 801
 int32_t DoubleClick(int32_t, int32_t, int32_t, int32_t);   /* sseconds:D0, smicros:D1, cseconds:D2, cmicros:D3 */
-#pragma libcall IntuitionBase DoubleClick 66 321004
 int32_t DrawBorder(void *, void *, int32_t, int32_t);   /* RPort:A0, Border:A1, LeftOffset:D0, TopOffset:D1 */
-#pragma libcall IntuitionBase DrawBorder 6c 109804
 int32_t DrawImage(void *, void *, int32_t, int32_t);   /* RPort:A0, Image:A1, LeftOffset:D0, TopOffset:D1 */
-#pragma libcall IntuitionBase DrawImage 72 109804
 int32_t EndRequest(void *, void *);   /* requester:A0, window:A1 */
-#pragma libcall IntuitionBase EndRequest 78 9802
 void *GetDefPrefs(void *, int32_t);   /* preferences:A0, size:D0 */
-#pragma libcall IntuitionBase GetDefPrefs 7e 0802
 void *GetPrefs(void *, int32_t);   /* preferences:A0, size:D0 */
-#pragma libcall IntuitionBase GetPrefs 84 0802
 int32_t InitRequester(void *);   /* req:A0 */
-#pragma libcall IntuitionBase InitRequester 8a 801
 void *ItemAddress(void *, int32_t);   /* MenuStrip:A0, MenuNumber:D0 */
-#pragma libcall IntuitionBase ItemAddress 90 0802
 int32_t ModifyIDCMP(void *, int32_t);   /* Window:A0, Flags:D0 */
-#pragma libcall IntuitionBase ModifyIDCMP 96 0802
 int32_t ModifyProp(void *, void *, void *, int32_t, int32_t, int32_t, int32_t, int32_t);   /* Gadget:A0, Ptr:A1, Req:A2, Flags:D0, HPos:D1, VPos:D2, HBody:D3, VBody:D4 */
-#pragma libcall IntuitionBase ModifyProp 9c 43210a9808
 void MoveScreen(void *, int32_t, int32_t);   /* Screen:A0, dx:D0, dy:D1 */
-#pragma libcall IntuitionBase MoveScreen a2 10803
 void MoveWindow(void *, int32_t, int32_t);   /* window:A0, dx:D0, dy:D1 */
-#pragma libcall IntuitionBase MoveWindow a8 10803
 int32_t OffGadget(void *, void *, void *);   /* Gadget:A0, Ptr:A1, Req:A2 */
-#pragma libcall IntuitionBase OffGadget ae a9803
 int32_t OffMenu(void *, int32_t);   /* Window:A0, MenuNumber:D0 */
-#pragma libcall IntuitionBase OffMenu b4 0802
 int32_t OnGadget(void *, void *, void *);   /* Gadget:A0, Ptr:A1, Req:A2 */
-#pragma libcall IntuitionBase OnGadget ba a9803
 int32_t OnMenu(void *, int32_t);   /* Window:A0, MenuNumber:D0 */
-#pragma libcall IntuitionBase OnMenu c0 0802
 void *OpenScreen(void *);   /* OSargs:A0 */
-#pragma libcall IntuitionBase OpenScreen c6 801
 void *OpenWindow(void *);   /* OWargs:A0 */
-#pragma libcall IntuitionBase OpenWindow cc 801
 int32_t OpenWorkBench(void);
-#pragma libcall IntuitionBase OpenWorkBench d2 00
 int32_t PrintIText(void *, void *, int32_t, int32_t);   /* rp:A0, itext:A1, left:D0, top:D1 */
-#pragma libcall IntuitionBase PrintIText d8 109804
 void RefreshGadgets(void *, void *, void *);   /* Gadgets:A0, Ptr:A1, Req:A2 */
-#pragma libcall IntuitionBase RefreshGadgets de a9803
 int32_t RemoveGadget(void *, void *);   /* RemPtr:A0, Gadget:A1 */
-#pragma libcall IntuitionBase RemoveGadget e4 9802
 int32_t ReportMouse(int32_t, void *);   /* Boolean:D0, Window:A0 */
-#pragma libcall IntuitionBase ReportMouse ea 8002
 int32_t Request(void *, void *);   /* Requester:A0, Window:A1 */
-#pragma libcall IntuitionBase Request f0 9802
 void ScreenToBack(void *);   /* Screen:A0 */
-#pragma libcall IntuitionBase ScreenToBack f6 801
 void ScreenToFront(void *);   /* Screen:A0 */
-#pragma libcall IntuitionBase ScreenToFront fc 801
 int32_t SetDMRequest(void *, void *);   /* Window:A0, req:A1 */
-#pragma libcall IntuitionBase SetDMRequest 102 9802
 int32_t SetMenuStrip(void *, void *);   /* Window:A0, Menu:A1 */
-#pragma libcall IntuitionBase SetMenuStrip 108 9802
 void SetPointer(void *, void *, int32_t, int32_t, int32_t, int32_t);   /* Window:A0, Pointer:A1, Height:D0, Width:D1, Xoffset:D2, Yoffset:D3 */
-#pragma libcall IntuitionBase SetPointer 10e 32109806
 int32_t SetWindowTitles(void *, char *, char *);   /* window:A0, windowtitle:A1, screentitle:A2 */
-#pragma libcall IntuitionBase SetWindowTitles 114 a9803
 void ShowTitle(void *, int32_t);   /* Screen:A0, ShowIt:D0 */
-#pragma libcall IntuitionBase ShowTitle 11a 0802
 void SizeWindow(void *, int32_t, int32_t);   /* window:A0, dx:D0, dy:D1 */
-#pragma libcall IntuitionBase SizeWindow 120 10803
 void *ViewAddress(void);
-#pragma libcall IntuitionBase ViewAddress 126 00
 void *ViewPortAddress(void *);   /* window:A0 */
-#pragma libcall IntuitionBase ViewPortAddress 12c 801
 void WindowToBack(void *);   /* window:A0 */
-#pragma libcall IntuitionBase WindowToBack 132 801
 void WindowToFront(void *);   /* window:A0 */
-#pragma libcall IntuitionBase WindowToFront 138 801
 int32_t WindowLimits(void *, int32_t, int32_t, int32_t, int32_t);   /* window:A0, minwidth:D0, minheight:D1, maxwidth:D2, maxheight:D3 */
-#pragma libcall IntuitionBase WindowLimits 13e 3210805
 int32_t SetPrefs(void *, int32_t, int32_t);   /* preferences:A0, size:D0, flag:D1 */
-#pragma libcall IntuitionBase SetPrefs 144 10803
 int32_t IntuiTextLength(void *);   /* itext:A0 */
-#pragma libcall IntuitionBase IntuiTextLength 14a 801
 int32_t WBenchToBack(void);
-#pragma libcall IntuitionBase WBenchToBack 150 00
 int32_t WBenchToFront(void);
-#pragma libcall IntuitionBase WBenchToFront 156 00
 int32_t AutoRequest(void *, void *, void *, void *, int32_t, int32_t, int32_t, int32_t);   /* Window:A0, Body:A1, PText:A2, NText:A3, PFlag:D0, NFlag:D1, W:D2, H:D3 */
-#pragma libcall IntuitionBase AutoRequest 15c 3210ba9808
 int32_t BeginRefresh(void *);   /* Window:A0 */
-#pragma libcall IntuitionBase BeginRefresh 162 801
 void *BuildSysRequest(void *, void *, void *, void *, int32_t, int32_t, int32_t);   /* Window:A0, Body:A1, PosText:A2, NegText:A3, Flags:D0, W:D1, H:D2 */
-#pragma libcall IntuitionBase BuildSysRequest 168 210ba9807
 int32_t EndRefresh(void *, int32_t);   /* Window:A0, Complete:D0 */
-#pragma libcall IntuitionBase EndRefresh 16e 0802
 int32_t FreeSysRequest(void *);   /* Window:A0 */
-#pragma libcall IntuitionBase FreeSysRequest 174 801
 int32_t MakeScreen(void *);   /* Screen:A0 */
-#pragma libcall IntuitionBase MakeScreen 17a 801
 int32_t RemakeDisplay(void);
-#pragma libcall IntuitionBase RemakeDisplay 180 00
 int32_t RethinkDisplay(void);
-#pragma libcall IntuitionBase RethinkDisplay 186 00
 void *AllocRemember(void *, int32_t, int32_t);   /* RememberKey:A0, Size:D0, Flags:D1 */
-#pragma libcall IntuitionBase AllocRemember 18c 10803
 int32_t AlohaWorkbench(void *);   /* wbport:A0 */
-#pragma libcall IntuitionBase AlohaWorkbench 192 801
 int32_t FreeRemember(void *, int32_t);   /* RememberKey:A0, ReallyForget:D0 */
-#pragma libcall IntuitionBase FreeRemember 198 0802
 int32_t LockIBase(int32_t);   /* dontknow:D0 */
-#pragma libcall IntuitionBase LockIBase 19e 001
 int32_t UnlockIBase(uint32_t);   /* IBLock:A0 */
-#pragma libcall IntuitionBase UnlockIBase 1a4 801
 int32_t GetScreenData(void *, int32_t, int32_t, void *);   /* buffer:A0, size:D0, type:D1, screen:A1 */
-#pragma libcall IntuitionBase GetScreenData 1aa 910804
 int32_t RefreshGList(void *, void *, void *, int32_t);   /* Gadgets:A0, Ptr:A1, Req:A2, NumGad:D0 */
-#pragma libcall IntuitionBase RefreshGList 1b0 0a9804
 int32_t AddGList(void *, void *, int32_t, int32_t, void *);   /* AddPtr:A0, Gadget:A1, Position:D0, NumGad:D1, Requester:A2 */
-#pragma libcall IntuitionBase AddGList 1b6 a109805
 int32_t RemoveGList(void *, void *, int32_t);   /* RemPtr:A0, Gadget:A1, NumGad:D0 */
-#pragma libcall IntuitionBase RemoveGList 1bc 09803
 void ActivateWindow(void *);   /* Window:A0 */
-#pragma libcall IntuitionBase ActivateWindow 1c2 801
 int32_t RefreshWindowFrame(void *);   /* Window:A0 */
-#pragma libcall IntuitionBase RefreshWindowFrame 1c8 801
 int32_t ActivateGadget(void *, void *, void *);   /* Gadgets:A0, Window:A1, Req:A2 */
-#pragma libcall IntuitionBase ActivateGadget 1ce a9803
 int32_t NewModifyProp(void *, void *, void *, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t);   /* Gadget:A0, Ptr:A1, Req:A2, Flags:D0, HPos:D1, VPos:D2, HBody:D3, VBody:D4, NumGad:D5 */
+#ifndef POD_HOST
+#pragma libcall IntuitionBase OpenIntuition 1e 00
+#pragma libcall IntuitionBase Intuition 24 801
+#pragma libcall IntuitionBase AddGadget 2a 09803
+#pragma libcall IntuitionBase ClearDMRequest 30 801
+#pragma libcall IntuitionBase ClearMenuStrip 36 801
+#pragma libcall IntuitionBase ClearPointer 3c 801
+#pragma libcall IntuitionBase CloseScreen 42 801
+#pragma libcall IntuitionBase CloseWindow 48 801
+#pragma libcall IntuitionBase CloseWorkBench 4e 00
+#pragma libcall IntuitionBase CurrentTime 54 9802
+#pragma libcall IntuitionBase DisplayAlert 5a 18003
+#pragma libcall IntuitionBase DisplayBeep 60 801
+#pragma libcall IntuitionBase DoubleClick 66 321004
+#pragma libcall IntuitionBase DrawBorder 6c 109804
+#pragma libcall IntuitionBase DrawImage 72 109804
+#pragma libcall IntuitionBase EndRequest 78 9802
+#pragma libcall IntuitionBase GetDefPrefs 7e 0802
+#pragma libcall IntuitionBase GetPrefs 84 0802
+#pragma libcall IntuitionBase InitRequester 8a 801
+#pragma libcall IntuitionBase ItemAddress 90 0802
+#pragma libcall IntuitionBase ModifyIDCMP 96 0802
+#pragma libcall IntuitionBase ModifyProp 9c 43210a9808
+#pragma libcall IntuitionBase MoveScreen a2 10803
+#pragma libcall IntuitionBase MoveWindow a8 10803
+#pragma libcall IntuitionBase OffGadget ae a9803
+#pragma libcall IntuitionBase OffMenu b4 0802
+#pragma libcall IntuitionBase OnGadget ba a9803
+#pragma libcall IntuitionBase OnMenu c0 0802
+#pragma libcall IntuitionBase OpenScreen c6 801
+#pragma libcall IntuitionBase OpenWindow cc 801
+#pragma libcall IntuitionBase OpenWorkBench d2 00
+#pragma libcall IntuitionBase PrintIText d8 109804
+#pragma libcall IntuitionBase RefreshGadgets de a9803
+#pragma libcall IntuitionBase RemoveGadget e4 9802
+#pragma libcall IntuitionBase ReportMouse ea 8002
+#pragma libcall IntuitionBase Request f0 9802
+#pragma libcall IntuitionBase ScreenToBack f6 801
+#pragma libcall IntuitionBase ScreenToFront fc 801
+#pragma libcall IntuitionBase SetDMRequest 102 9802
+#pragma libcall IntuitionBase SetMenuStrip 108 9802
+#pragma libcall IntuitionBase SetPointer 10e 32109806
+#pragma libcall IntuitionBase SetWindowTitles 114 a9803
+#pragma libcall IntuitionBase ShowTitle 11a 0802
+#pragma libcall IntuitionBase SizeWindow 120 10803
+#pragma libcall IntuitionBase ViewAddress 126 00
+#pragma libcall IntuitionBase ViewPortAddress 12c 801
+#pragma libcall IntuitionBase WindowToBack 132 801
+#pragma libcall IntuitionBase WindowToFront 138 801
+#pragma libcall IntuitionBase WindowLimits 13e 3210805
+#pragma libcall IntuitionBase SetPrefs 144 10803
+#pragma libcall IntuitionBase IntuiTextLength 14a 801
+#pragma libcall IntuitionBase WBenchToBack 150 00
+#pragma libcall IntuitionBase WBenchToFront 156 00
+#pragma libcall IntuitionBase AutoRequest 15c 3210ba9808
+#pragma libcall IntuitionBase BeginRefresh 162 801
+#pragma libcall IntuitionBase BuildSysRequest 168 210ba9807
+#pragma libcall IntuitionBase EndRefresh 16e 0802
+#pragma libcall IntuitionBase FreeSysRequest 174 801
+#pragma libcall IntuitionBase MakeScreen 17a 801
+#pragma libcall IntuitionBase RemakeDisplay 180 00
+#pragma libcall IntuitionBase RethinkDisplay 186 00
+#pragma libcall IntuitionBase AllocRemember 18c 10803
+#pragma libcall IntuitionBase AlohaWorkbench 192 801
+#pragma libcall IntuitionBase FreeRemember 198 0802
+#pragma libcall IntuitionBase LockIBase 19e 001
+#pragma libcall IntuitionBase UnlockIBase 1a4 801
+#pragma libcall IntuitionBase GetScreenData 1aa 910804
+#pragma libcall IntuitionBase RefreshGList 1b0 0a9804
+#pragma libcall IntuitionBase AddGList 1b6 a109805
+#pragma libcall IntuitionBase RemoveGList 1bc 09803
+#pragma libcall IntuitionBase ActivateWindow 1c2 801
+#pragma libcall IntuitionBase RefreshWindowFrame 1c8 801
+#pragma libcall IntuitionBase ActivateGadget 1ce a9803
 #pragma libcall IntuitionBase NewModifyProp 1d4 543210a9809
+#endif
 
 #endif

@@ -143,7 +143,7 @@ void ToggleReadyItem(struct Item *item)
         ShowStatus(MsgWrongClass);
         break;
     case READY_SLOT_USED:
-        PrintItemName((int16_t)((uint32_t)pl >> 16), (int16_t)(uint32_t)pl,
+        PrintItemName((int16_t)(ADDR_TO_ULONG(pl) >> 16), (int16_t)ADDR_TO_ULONG(pl),
                       pl->readied[slot], 0, 0, 0, 0);
         ShowStatus(FormatText(FmtAlreadyUsing, pl->readied[slot]));
         break;

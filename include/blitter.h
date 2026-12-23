@@ -4,6 +4,8 @@
 #ifndef POD_BLITTER_H
 #define POD_BLITTER_H
 
+#include "pod_custom.h"
+
 /* the blitter registers as the callers prepare them ($77F5A), in the
  * order of the custom chip registers; BlitStart copies them by longs */
 struct BlitRegs {
@@ -35,7 +37,7 @@ struct CustomBlit {
     uint32_t blt_cb_data;           /* $070 BLTCDAT, BLTBDAT */
     uint16_t bltadat;               /* $074 */
 };
-#define CUSTOM_CHIPS  (*(volatile struct CustomBlit *)0xdff000)
+#define CUSTOM_CHIPS  (*(volatile struct CustomBlit *)CUSTOM_ADDR(0))
 
 /* exec timerequest (timer.device) */
 struct TimeRequest {

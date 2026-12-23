@@ -161,8 +161,8 @@ void GadgetMessage(int16_t index, int16_t message, ...)
         return;
     }
     va_start(ap, message);
-    arg1 = va_arg(ap, int16_t);
-    arg2 = va_arg(ap, int16_t);
+    arg1 = VA_ARG_WORD(ap);
+    arg2 = VA_ARG_WORD(ap);
     va_end(ap);
     g = &GadgetTable[index];
     g->handler(g, message, arg1, arg2);

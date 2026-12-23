@@ -130,7 +130,7 @@ void DebugPrintf(char *fmt, ...)
 
     FormatTo(line, FmtRecursive2, fmt, (uint8_t *)(&fmt + 1));
     length = (int16_t)strlen(line);
-    Write(Output(), line, ((int32_t)length << 16) | ((uint32_t)line >> 16));
+    Write(Output(), line, ((int32_t)length << 16) | (ADDR_TO_ULONG(line) >> 16));
 }
 
 /*

@@ -89,7 +89,8 @@ void ShowCombatantPanel(struct Player *pl)
     weapon = pl->readied[RD_WEAPON];
     if (weapon != NULL) {
         row += 2;
-        PrintItemName((int16_t)((uint32_t)pl >> 16), (int16_t)(uint32_t)pl, weapon, 0, 0, 0, 0);
+        PrintItemName((int16_t)(ADDR_TO_ULONG(pl) >> 16), (int16_t)ADDR_TO_ULONG(pl), weapon,
+                      0, 0, 0, 0);
         PrintTextBox(PANEL_LEFT, row + 1, BOX_RIGHT, row + 3, COLOUR_NORMAL, 0, 1,
                      pl->readied[RD_WEAPON]->name);
     }

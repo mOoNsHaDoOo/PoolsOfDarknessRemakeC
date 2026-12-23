@@ -52,7 +52,11 @@ struct Sample {
 #define GADF_DRAWN      0x80    /* up to date on screen (cleared: redraw) */
 
 /* index of a gadget in GadgetTable, the argument of the owner callbacks */
+#ifdef POD_HOST
+#define GADGET_INDEX(g)  ((int16_t)((g) - GadgetTable))   /* a Gadget is not 32 bytes */
+#else
 #define GADGET_INDEX(g)  ((int16_t)(((int32_t)(g) - (int32_t)GadgetTable) >> 5))
+#endif
 
 void AllocSampleBuffer(void);
 void FreeSampleBuffer(void);

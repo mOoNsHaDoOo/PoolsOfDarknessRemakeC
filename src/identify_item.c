@@ -41,7 +41,7 @@ void IdentifyItem(struct Item *item, uint8_t *redraw)
         show_box(MsgOutOfTheBundle);
         return;
     }
-    PrintItemName((int16_t)((uint32_t)SheetPlayer >> 16), (int16_t)(uint32_t)SheetPlayer,
+    PrintItemName((int16_t)(ADDR_TO_ULONG(SheetPlayer) >> 16), (int16_t)ADDR_TO_ULONG(SheetPlayer),
                   item, 0, 0, 0, 0);
     show_box(FormatText(FmtIdentifyOffer, item));
     /* (the original pushes one more word, 1, that AskYesNo ignores) */
@@ -64,8 +64,8 @@ void IdentifyItem(struct Item *item, uint8_t *redraw)
             show_box(FormatText(FmtNothingNew, item));
         } else {
             item->ident_flags &= ~IDENT_NAME_WORDS;
-            PrintItemName((int16_t)((uint32_t)SheetPlayer >> 16), (int16_t)(uint32_t)SheetPlayer,
-                          item, 0, 0, 0, 0);
+            PrintItemName((int16_t)(ADDR_TO_ULONG(SheetPlayer) >> 16),
+                          (int16_t)ADDR_TO_ULONG(SheetPlayer), item, 0, 0, 0, 0);
             show_box(FormatText(FmtLooksLike, item));
             *redraw = 1;
         }

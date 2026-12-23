@@ -164,7 +164,7 @@ int8_t WriteCharacterFile(int16_t file)
     for (it = LoadTarget->items; it != NULL; it = it->next)
         count++;
     items = LoadTarget->items;
-    LoadTarget->items = (Item *)(int32_t)count;    /* the file keeps the count here */
+    LoadTarget->items = LONG_TO_ADDR(Item *, count);    /* the file keeps the count here */
     failed = FileWrite(file, LoadTarget, PLAYER_SIZE) != PLAYER_SIZE;
     LoadTarget->items = items;
 

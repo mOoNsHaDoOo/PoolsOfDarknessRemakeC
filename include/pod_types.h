@@ -27,6 +27,33 @@ typedef void           *APTR;
 #endif
 
 
+/* An address used as a 32-bit number, or a number used as an address,
+ * where the original does so (an address kept in a long, passed as two
+ * words, aligned or compared as a number).  On the Amiga they are plain
+ * casts; the host build (docs/PORTING.md) keeps all the memory the game
+ * sees below 2 GB (static data, the AmigaOS allocations, the stack of the
+ * game: host/memory.c), so 32 bits still hold the whole address. */
+#define ADDR_TO_LONG(p)        ((int32_t)(intptr_t)(p))
+#define ADDR_TO_ULONG(p)       ((uint32_t)(uintptr_t)(p))
+#define LONG_TO_ADDR(type, n)  ((type)(intptr_t)(n))
+
+/* va_arg of a word argument of a function with `...': SAS/C, whose int
+ * has 16 bits, passes it as a word; with a 32-bit int it arrives as an int */
+#ifdef POD_HOST
+#define VA_ARG_WORD(ap)  ((int16_t)va_arg(ap, int))
+#else
+#define VA_ARG_WORD(ap)  va_arg(ap, int16_t)
+#endif
+
+/* an address passed among the `...' arguments of a function that reads it
+ * with va_arg as a pointer (AddUiGadget): the original passes it as a
+ * long, which on the host would not be a whole pointer */
+#ifdef POD_HOST
+#define VA_ADDR(p)  (p)
+#else
+#define VA_ADDR(p)  ((int32_t)(p))
+#endif
+
 /* the gadgets of the dialogs (struct Gadget in pod_structs.h, which uses
  * these types): the handler of a gadget receives the message and up to
  * two words, the callback of its owner the index of the gadget (or a
@@ -45,7 +72,14 @@ typedef int32_t GadgetCallback(int16_t index, ...);
  * (and GCC does not flag it).  tools/gcc_lint.h has its own definition. */
 typedef void (*AnyFunction)(void);
 #ifndef FUNCTION_AS
+#ifdef POD_HOST
+/* GCC flags a call through a cast function: the host build casts the
+ * function that HostFunctionAs (host/runtime.c) returns unchanged */
+AnyFunction HostFunctionAs(AnyFunction fn);
+#define FUNCTION_AS(type, fn)  ((type)HostFunctionAs((AnyFunction)(fn)))
+#else
 #define FUNCTION_AS(type, fn)  ((type)(AnyFunction)(fn))
+#endif
 #endif
 
 /* Helpers of the code Ghidra's decompiler generated, for partial-register

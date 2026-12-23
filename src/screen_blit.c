@@ -680,7 +680,7 @@ void SetDrawPos(int16_t row, int16_t column)
  */
 void *DrawPosAddr(void)
 {
-    return (void *)((int32_t)DrawAddress & ~1L);   /* the address as a number */
+    return (void *)((intptr_t)DrawAddress & ~1L);   /* the address as a number */
 }
 
 /*

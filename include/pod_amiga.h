@@ -24,7 +24,12 @@
 #define OFFSET_BEGINNING (-1)
 #define OFFSET_CURRENT   0
 #define OFFSET_END       1
+#ifdef POD_HOST
+void *HostBaddr(int32_t bptr);          /* host/dos.c: the object of a BPTR */
+#define BADDR(bptr)      HostBaddr(bptr)
+#else
 #define BADDR(bptr)      ((void *)((uint32_t)(bptr) << 2))
+#endif
 
 /* devices/inputevent.h: InputEvent.ie_Code of the mouse buttons */
 #define IECODE_LBUTTON   0x68

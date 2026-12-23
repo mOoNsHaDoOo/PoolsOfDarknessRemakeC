@@ -36,7 +36,7 @@ static void show_box(char *text)
 
 /* PrintItemName takes the owner as two words (high, low) */
 #define PRINT_ITEM_NAME(pl, it, a, b, c, d) \
-    PrintItemName((int16_t)((uint32_t)(pl) >> 16), (int16_t)(uint32_t)(pl), \
+    PrintItemName((int16_t)(ADDR_TO_ULONG(pl) >> 16), (int16_t)ADDR_TO_ULONG(pl), \
                   (it), (a), (b), (c), (d))
 
 /* the entries this character can use here */

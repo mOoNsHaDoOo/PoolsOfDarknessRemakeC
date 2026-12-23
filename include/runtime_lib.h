@@ -46,12 +46,22 @@ char *StrNCpy(char *dest, const char *src, int32_t count);
  * the result, which the callers may test without a TST: a C function
  * gives no such guarantees.  The C code uses the operators * / %, which
  * SAS/C compiles with its own routines. */
+#ifdef POD_HOST
+/* the host build has them in C (host/arith.c), with the same results */
+int32_t LongMul(int32_t a, int32_t b);
+int32_t LongDivS(int32_t dividend, int32_t divisor);
+int32_t LongModS(int32_t dividend, int32_t divisor);
+uint32_t LongModU(uint32_t dividend, uint32_t divisor);
+uint32_t LongDivU(uint32_t dividend, uint32_t divisor);
+uint32_t LongDivModU(uint32_t dividend, uint32_t divisor, uint32_t *remainder);
+#else
 void LongMul(void);
 void LongDivS(void);
 void LongModS(void);
 void LongModU(void);
 void LongDivU(void);
 void LongDivModU(void);
+#endif
 
 void DoBeginIO(void *request);
 void RunExitHandlers(int16_t code);

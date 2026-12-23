@@ -32,7 +32,7 @@ extern __far char LabelCha[];           /* $30F17 */
  * pod_vars.h */
 
 /* PrintItemName takes the owner as two words it does not read */
-#define OWNER_WORDS(pl)  (int16_t)((uint32_t)(pl) >> 16), (int16_t)(uint32_t)(pl)
+#define OWNER_WORDS(pl)  (int16_t)(ADDR_TO_ULONG(pl) >> 16), (int16_t)ADDR_TO_ULONG(pl)
 
 static char *ability_label(int8_t ability)
 {

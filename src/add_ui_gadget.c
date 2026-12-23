@@ -61,7 +61,7 @@ void AddUiGadget(int16_t kind, ...)
     Gadget *g = &GadgetTable[GadgetCount - 1];
 
     va_start(ap, kind);
-    for (;; kind = va_arg(ap, int16_t)) {
+    for (;; kind = VA_ARG_WORD(ap)) {
         switch (kind) {
         case G_END:
             va_end(ap);
@@ -82,15 +82,15 @@ void AddUiGadget(int16_t kind, ...)
             }
             g->handler = GadgetClasses[kind - 1];
             if (kind == G_RADIO_GROUP) {
-                g->height = va_arg(ap, int16_t);
+                g->height = VA_ARG_WORD(ap);
             } else if (kind == G_KEY_HANDLER) {
                 g->callback = va_arg(ap, GadgetCallback *);
             } else {
-                g->top = va_arg(ap, int16_t);
-                g->left = va_arg(ap, int16_t);
+                g->top = VA_ARG_WORD(ap);
+                g->left = VA_ARG_WORD(ap);
                 if (kind == G_AREA) {
-                    g->height = va_arg(ap, int16_t);
-                    g->width = va_arg(ap, int16_t);
+                    g->height = VA_ARG_WORD(ap);
+                    g->width = VA_ARG_WORD(ap);
                 } else {
                     g->text = va_arg(ap, char *);
                 }
@@ -107,10 +107,10 @@ void AddUiGadget(int16_t kind, ...)
             g->flags &= ~(1 << (kind - GMSG_SET_FLAG));     /* sic */
             break;
         case GMSG_HOTKEY1:
-            g->hotkey = (uint8_t)va_arg(ap, int16_t);
+            g->hotkey = (uint8_t)VA_ARG_WORD(ap);
             break;
         case GMSG_HOTKEY2:
-            g->hotkey2 = (uint8_t)va_arg(ap, int16_t);
+            g->hotkey2 = (uint8_t)VA_ARG_WORD(ap);
             break;
         case GMSG_CALLBACK:
             g->callback = va_arg(ap, GadgetCallback *);
@@ -119,26 +119,26 @@ void AddUiGadget(int16_t kind, ...)
             g->value = va_arg(ap, int16_t *);
             break;
         case GMSG_WIDTH:
-            g->width = va_arg(ap, int16_t);
+            g->width = VA_ARG_WORD(ap);
             break;
         case GMSG_IMAGE:
-            g->picture = va_arg(ap, int16_t);
+            g->picture = VA_ARG_WORD(ap);
             break;
         case GMSG_COLOUR:
-            g->colour = (uint8_t)va_arg(ap, int16_t);
+            g->colour = (uint8_t)VA_ARG_WORD(ap);
             break;
         case GMSG_TEXT:
             g->text = va_arg(ap, char *);
             break;
         case GMSG_POSITION:
-            g->top = va_arg(ap, int16_t);
-            g->left = va_arg(ap, int16_t);
+            g->top = VA_ARG_WORD(ap);
+            g->left = VA_ARG_WORD(ap);
             break;
         case GMSG_POINTER:
-            g->pointer_image = va_arg(ap, int16_t);
+            g->pointer_image = VA_ARG_WORD(ap);
             break;
         case GMSG_HEIGHT:
-            g->height = va_arg(ap, int16_t);
+            g->height = VA_ARG_WORD(ap);
             break;
         }
     }

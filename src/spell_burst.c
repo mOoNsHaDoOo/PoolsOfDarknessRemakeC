@@ -261,7 +261,13 @@ static void init_pool(struct MemPool *pool, int16_t count, uint16_t size)
 {
     pool->blocks = count;
     pool->block_size = size;
+#ifdef POD_HOST
+    /* the records of the host are larger (pointers of 8 bytes): the pool
+     * may need more than the 32767 bytes of AllocBlockShort */
+    pool->base = AllocBlock((int32_t)count * size);
+#else
     pool->base = AllocBlockShort(count * size);
+#endif
 }
 
 /*

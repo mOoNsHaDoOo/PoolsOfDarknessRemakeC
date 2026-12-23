@@ -44,7 +44,21 @@ struct CustomChips {
     } aud[4];
 };
 
-#define CUSTOM ((volatile struct CustomChips *)0xdff000)
+/* the address of the custom chip register at offset `offset' ($DFF000 +
+ * offset) and of a register of CIA A ($BFE001 + offset); the host build
+ * has no hardware: the registers are fake ones in memory (host/custom.c),
+ * which nothing reads back yet (docs/PORTING.md, phase 2) */
+#ifdef POD_HOST
+extern uint32_t HostCustomRegs[0x80];   /* $DFF000-$DFF1FF */
+extern uint8_t HostCiaaRegs[0x10];      /* $BFE001, $BFE101, ... */
+#define CUSTOM_ADDR(offset)  ((volatile uint8_t *)HostCustomRegs + (offset))
+#define CIAA_ADDR(offset)    ((volatile uint8_t *)&HostCiaaRegs[(offset) >> 8])
+#else
+#define CUSTOM_ADDR(offset)  ((volatile uint8_t *)0xdff000 + (offset))
+#define CIAA_ADDR(offset)    ((volatile uint8_t *)0xbfe001 + (offset))
+#endif
+
+#define CUSTOM ((volatile struct CustomChips *)CUSTOM_ADDR(0))
 
 /* high byte of DMACONR, as the original tests it (btst #6 on $DFF002) */
 #define DMACONR_HIGH_BYTE (*(volatile uint8_t *)&CUSTOM->dmaconr)

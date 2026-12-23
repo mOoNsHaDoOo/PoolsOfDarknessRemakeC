@@ -67,7 +67,7 @@ int8_t ReadCharacterFile(int16_t file)
 
     /* the items */
     pl = LoadTarget;
-    more = (int32_t)pl->items;
+    more = ADDR_TO_LONG(pl->items);
     pl->items = NULL;
     left = (int16_t)more;
     it = NULL;
@@ -85,7 +85,7 @@ int8_t ReadCharacterFile(int16_t file)
         SetMem(it, sizeof(struct Item), 0);
         error = read_item(file, it);
         if (--left > 0)
-            more = (int32_t)it;
+            more = ADDR_TO_LONG(it);
         else
             more = 0;
         it->next = NULL;
@@ -156,7 +156,7 @@ int8_t ReadCharacterFile(int16_t file)
 
     /* the effects */
     if (!error) {
-        more = (int32_t)LoadTarget->effects;
+        more = ADDR_TO_LONG(LoadTarget->effects);
         LoadTarget->effects = NULL;
         ef = NULL;
         while (more != 0 && !error) {
@@ -168,7 +168,7 @@ int8_t ReadCharacterFile(int16_t file)
                 ef = LoadTarget->effects;
             }
             error = FileRead(file, ef, sizeof(struct Effect)) != sizeof(struct Effect);
-            more = (int32_t)ef->next;
+            more = ADDR_TO_LONG(ef->next);
             ef->next = NULL;
         }
         if (error) {

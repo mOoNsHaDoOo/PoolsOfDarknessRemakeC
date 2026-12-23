@@ -24,11 +24,13 @@ extern __far char StrWindowToolType[];          /* $5A8CD "WINDOW" */
 
 /* icon.library (version 33) */
 struct PodDiskObject *GetDiskObject(char *name);
-#pragma libcall IconBase GetDiskObject 4e 801
 void FreeDiskObject(struct PodDiskObject *icon);
-#pragma libcall IconBase FreeDiskObject 5a 801
 char *FindToolType(char **tool_types, char *type_name);
+#ifndef POD_HOST
+#pragma libcall IconBase GetDiskObject 4e 801
+#pragma libcall IconBase FreeDiskObject 5a 801
 #pragma libcall IconBase FindToolType 60 9802
+#endif
 
 /* the characters that separate two arguments */
 #define IS_BLANK(c)  ((c) == ' ' || (c) == '\t' || (c) == '\f' || (c) == '\r' || (c) == '\n')
@@ -105,7 +107,11 @@ void ParseCommandLine(struct PodStartupProcess *process, int32_t arg_length, cha
         StartupArgc++;
     }
     *out = '\0';
+#ifdef POD_HOST
+    StartupArgv = AllocMem((int32_t)(StartupArgc + 1) * sizeof(char *), 0);
+#else
     StartupArgv = AllocMem((int32_t)(StartupArgc + 1) * 4, 0);
+#endif
     if (StartupArgv == NULL) {
         StartupArgc = 0;
         return;

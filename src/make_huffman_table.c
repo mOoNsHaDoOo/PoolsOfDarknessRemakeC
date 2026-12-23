@@ -31,7 +31,7 @@ void MakeHuffmanTable(uint8_t *table, ...)
     char *symbols;
 
     va_start(args, table);
-    while ((bits = va_arg(args, int16_t)) != 0) {
+    while ((bits = VA_ARG_WORD(args)) != 0) {
         for (symbols = va_arg(args, char *); *symbols; symbols++) {
             for (n = 1 << (8 - bits); --n >= 0; ) {
                 table[0] = *symbols;

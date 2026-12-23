@@ -397,7 +397,8 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
 
     case GMSG_VALUE:
         old = *slider->value;
-        slider->value = (int16_t *)arg;    /* the address is the two words of the message */
+        /* the address is the two words of the message */
+        slider->value = LONG_TO_ADDR(int16_t *, arg);
         if (old != *slider->value)
             SliderUpdate(slider, old);
         break;
@@ -489,7 +490,7 @@ int32_t __saveds InputHandler(struct PodInputEvent *events)
         else
             ShiftHeld = 0;
     }
-    return (int32_t)events;
+    return ADDR_TO_LONG(events);
 }
 
 /*

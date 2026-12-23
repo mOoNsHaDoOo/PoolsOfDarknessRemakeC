@@ -6,7 +6,10 @@ Every argument gets the type of its use: `char *` for names and texts,
 declare: libraries, ports, messages, requests, windows, screens, rast
 ports, buffers), int32_t/uint32_t for numbers, flags and the BPTRs of
 dos.library (locks, file handles, segment lists).  The registers come from
-the '#pragma' lines only, so the types do not change the calls."""
+the '#pragma' lines only, so the types do not change the calls.
+The '#pragma' lines of each library follow its prototypes, inside
+'#ifndef POD_HOST': the host build (docs/PORTING.md) implements the same
+functions in host/ and calls them as plain C functions."""
 import json, sys
 
 # texts (any register)
@@ -65,6 +68,7 @@ L.append('')
 seen = set()
 for b, base in want.items():
     L.append('/* %s */' % base)
+    pragmas = []
     for off, (name, args, regs) in sorted(lvo[b].items(), key=lambda x: -int(x[0])):
         if name in seen:
             continue
@@ -77,7 +81,8 @@ for b, base in want.items():
         L.append('%s%s(%s);%s' % (result_type(name), name,
                                    ', '.join(arg_type(name, a, r).rstrip() for a, r in zip(al, rl)) or 'void',
                                      ('   /* %s */' % ', '.join('%s:%s' % x for x in zip(al, rl))) if al else ''))
-        L.append('#pragma libcall %s %s %x %s0%d' % (base, name, -int(off), codes[::-1], len(rl)))
-    L.append('')
+        pragmas.append('#pragma libcall %s %s %x %s0%d' % (base, name, -int(off), codes[::-1],
+                                                           len(rl)))
+    L += ['#ifndef POD_HOST'] + pragmas + ['#endif', '']
 L.append('#endif')
 open(sys.argv[2], 'w').write('\n'.join(L) + '\n')

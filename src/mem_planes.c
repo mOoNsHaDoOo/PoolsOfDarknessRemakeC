@@ -319,7 +319,7 @@ void SetMem(void *dest, int16_t count, int16_t value)
     uint16_t n;
     uint32_t fill;
 
-    if (((uint32_t)to & 1) || (count & 3)) {
+    if (((uintptr_t)to & 1) || (count & 3)) {
         for (n = count; n-- != 0; )
             *to++ = (uint8_t)value;
         return;
@@ -593,14 +593,14 @@ void MoveMemLong(void *src, void *dest, int32_t count)
 
     if (count <= 0 || from == to)
         return;
-    if ((int32_t)to < (int32_t)from) {
-        if (count < 32 || (((int32_t)from - (int32_t)to) & 1)) {
+    if ((intptr_t)to < (intptr_t)from) {
+        if (count < 32 || (((intptr_t)from - (intptr_t)to) & 1)) {
             do
                 *to++ = *from++;
             while (--count);
             return;
         }
-        if ((int32_t)to & 1) {
+        if ((intptr_t)to & 1) {
             *to++ = *from++;
             count--;
         }
@@ -614,13 +614,13 @@ void MoveMemLong(void *src, void *dest, int32_t count)
     } else {
         from += count;
         to += count;
-        if (count < 32 || (((int32_t)to - (int32_t)from) & 1)) {
+        if (count < 32 || (((intptr_t)to - (intptr_t)from) & 1)) {
             do
                 *--to = *--from;
             while (--count);
             return;
         }
-        if ((int32_t)from & 1) {
+        if ((intptr_t)from & 1) {
             *--to = *--from;
             count--;
         }

@@ -41,8 +41,13 @@ int32_t __asm SndLongDivS(register __d0 int32_t dividend, register __d1 int32_t 
 uint32_t __asm SndLongModU(register __d0 uint32_t dividend, register __d1 uint32_t divisor);
 uint32_t __asm SndLongDivU(register __d0 uint32_t dividend, register __d1 uint32_t divisor);
 int32_t __asm SndLongMul(register __d0 int32_t a, register __d1 int32_t b);
-/* in assembler: quotient in D0, remainder in D1 */
+/* in assembler: quotient in D0, remainder in D1 (the host build has it
+ * in C, host/arith.c) */
+#ifdef POD_HOST
+uint32_t SndLongDivModU(uint32_t dividend, uint32_t divisor, uint32_t *remainder);
+#else
 void SndLongDivModU(void);
+#endif
 
 /* SndChannelNotesOff, SetAudioFilter and SndFreeAllSamples, called from
  * here, are in sound_driver.h */

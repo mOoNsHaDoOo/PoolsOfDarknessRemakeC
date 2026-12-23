@@ -13,7 +13,9 @@ several modules use it, or in the .c file that alone uses it.
   --conflicts   only those whose definitions differ
   --json FILE   everything, as JSON (name -> list of definitions)
 
-Include guards (NAME_H) are not listed.
+Include guards (NAME_H) are not listed.  Definitions in different branches
+of the same #if/#ifdef (#else, #elif) are alternatives, as the host build
+(POD_HOST, docs/PORTING.md) has for some: one of them only is a definition.
 """
 import glob, json, os, re, sys, collections
 
@@ -77,12 +79,28 @@ def normalise(params, value):
     return (params or '').replace(' ', '') + ' '.join(toks)
 
 
+CONDITION = re.compile(r'^\s*#\s*(if|ifdef|ifndef|elif|else|endif)\b')
+
+
 def collect():
     defs = collections.defaultdict(list)
     paths = sorted(glob.glob(os.path.join(ROOT, 'src/*.c')) + glob.glob(os.path.join(ROOT, 'include/*.h')))
     for p in paths:
         rel = os.path.relpath(p, ROOT)
+        stack, count = [], 0            # [(conditional id, branch)] of the open #ifs
         for ln, text in logical_lines(p):
+            c = CONDITION.match(text)
+            if c:
+                kind = c.group(1)
+                if kind.startswith('if'):
+                    count += 1
+                    stack.append((rel, count, 0))
+                elif kind in ('elif', 'else') and stack:
+                    f, n, branch = stack[-1]
+                    stack[-1] = (f, n, branch + 1)
+                elif kind == 'endif' and stack:
+                    stack.pop()
+                continue
             m = DEFINE.match(text)
             if not m:
                 continue
@@ -90,8 +108,23 @@ def collect():
             if name.endswith('_H') and not m.group(3).strip():
                 continue                        # include guard
             defs[name].append({'file': rel, 'line': ln, 'value': normalise(m.group(2), m.group(3)),
-                               'text': text.strip()})
+                               'text': text.strip(), 'branches': list(stack)})
     return defs
+
+
+def alternatives(a, b):
+    """Two definitions in different branches of the same conditional."""
+    branch = {(f, n): k for f, n, k in a['branches']}
+    return any((f, n) in branch and branch[f, n] != k for f, n, k in b['branches'])
+
+
+def definitions(v):
+    """The definitions that are not alternatives of an earlier one."""
+    out = []
+    for d in v:
+        if not any(alternatives(d, e) for e in out):
+            out.append(d)
+    return out
 
 
 def main():
@@ -106,8 +139,10 @@ def main():
     n = 0
     for name in args or sorted(defs):
         v = defs.get(name, [])
-        values = {d['value'] for d in v}
-        if (mode == '--dups' and len(v) > 1) or (mode == '--conflicts' and len(values) > 1) or args:
+        real = definitions(v)
+        values = {d['value'] for d in real}
+        if (mode == '--dups' and len(real) > 1) or (mode == '--conflicts' and len(values) > 1) \
+                or args:
             n += 1
             print('## %s%s' % (name, '  (DIFFERENT VALUES)' if len(values) > 1 else ''))
             for d in v:

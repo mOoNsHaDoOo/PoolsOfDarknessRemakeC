@@ -57,7 +57,9 @@ extern __far char AudioDeviceName[];            /* $5BCA2 */
 
 /* BeginIO of audio.device, through the device base kept by the driver */
 void SndBeginIO(struct PodIOAudio *request);
+#ifndef POD_HOST
 #pragma libcall SndAudioDevice SndBeginIO 1e 901
+#endif
 
 /* SndFlags (bits 0, 2 and 4, SNDF_PUBLIC, are copied to MusicStatus for
  * the game at every tick; bit 3 goes the other way: SndTick takes it from
@@ -69,7 +71,7 @@ void SndBeginIO(struct PodIOAudio *request);
 #define SNDF_LOOP       0x10    /* the score restarts at its end */
 #define SNDF_PUBLIC     (SNDF_PLAYING | SNDF_SILENT | SNDF_LOOP)
 
-#define CIAA_PRA        (*(volatile uint8_t *)0xbfe001)
+#define CIAA_PRA        (*CIAA_ADDR(0))
 #define CIAF_LED        0x02    /* off: audio filter on */
 
 #define CMD_FLUSH       8
@@ -915,7 +917,7 @@ int32_t __asm SndPlayNote(register __d0 int16_t note, register __d1 int16_t patc
     cmd.duration = duration;
     cmd.volume = volume;
     cmd.pan = pan;
-    return send_command(SC_PLAY_NOTE, (int32_t)&cmd);    /* argument: a pointer or a handle */
+    return send_command(SC_PLAY_NOTE, ADDR_TO_LONG(&cmd));    /* argument: a pointer or a handle */
 }
 
 /*
@@ -944,7 +946,7 @@ int32_t __asm SndPlaySample(register __a0 int8_t *data, register __d0 uint32_t l
     cmd.volume = volume;
     cmd.period = period;
     cmd.flags = flags;
-    return send_command(SC_PLAY_SAMPLE, (int32_t)&cmd);
+    return send_command(SC_PLAY_SAMPLE, ADDR_TO_LONG(&cmd));
 }
 
 /*
@@ -1142,12 +1144,12 @@ void __saveds SndCommandHandler(void)
     command = SndCommand;
     SndCommand = 0;
     if (command == SC_PLAY_NOTE) {
-        struct SndNoteCmd *cmd = (struct SndNoteCmd *)SndCommandArg;
+        struct SndNoteCmd *cmd = LONG_TO_ADDR(struct SndNoteCmd *, SndCommandArg);
 
         SndCommandArg = 0;
         command_play_note(cmd);
     } else if (command == SC_PLAY_SAMPLE) {
-        struct SndSampleCmd *cmd = (struct SndSampleCmd *)SndCommandArg;
+        struct SndSampleCmd *cmd = LONG_TO_ADDR(struct SndSampleCmd *, SndCommandArg);
 
         SndCommandArg = 0;
         command_play_sample(cmd);

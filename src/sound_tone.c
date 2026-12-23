@@ -9,9 +9,10 @@
  */
 #include "pod.h"
 #include "pod_amiga.h"
+#include "pod_custom.h"
 
-#define AUDIO     ((volatile struct AudioRegs *)0xdff0a0)
-#define DMACON    (*(volatile uint16_t *)0xdff096)
+#define AUDIO     ((volatile struct AudioRegs *)CUSTOM_ADDR(0xa0))
+#define DMACON    (*(volatile uint16_t *)CUSTOM_ADDR(0x96))
 #define DMAF_AUDIO   0x000f             /* the four channels */
 
 extern uint8_t SoundOn;                   /* $7570E */

@@ -64,7 +64,14 @@ int32_t SndInit(void)
     SndFlags = 0;
     if (EXEC->version < 36) {
         SndTimerClock = NTSC_CLOCK;
+#ifdef POD_HOST
+        /* GfxBase is still NULL when LoadMusicData calls SndInit (the display
+         * opens it later): the original reads the word at $CE of the
+         * exception vectors.  The host takes the PAL branch. */
+        if (GfxBase == NULL || (GFX->display_flags & GFXF_PAL)) {
+#else
         if (GFX->display_flags & GFXF_PAL) {
+#endif
             SndTimerClock = PAL_CLOCK;
 #ifdef POD_FIX_BUGS
             /* fixed: PAL_CLOCK stays (exec before V36 has no E clock) */

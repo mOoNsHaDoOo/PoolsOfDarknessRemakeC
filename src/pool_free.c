@@ -23,7 +23,7 @@ void PoolFree(void *block, int16_t size, struct MemPool *pool)
         ShowError(MsgDisposeSizeError, size, pool->block_size);
         return;
     }
-    slot = (int16_t)(((int32_t)block - (int32_t)pool->base) / (int32_t)pool->block_size);
+    slot = (int16_t)(((intptr_t)block - (intptr_t)pool->base) / (int32_t)pool->block_size);
     if (slot < 0 || slot >= pool->blocks) {
         ShowError(MsgDisposeRangeError, slot + 1, pool->blocks);
         return;

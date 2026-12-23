@@ -5,7 +5,16 @@
 #ifndef POD_REGS_H
 #define POD_REGS_H
 
+#ifdef POD_HOST
+/* host build: there are no registers left by the caller; HostGetReg
+ * (host/runtime.c) gives a defined value, 0 for every register.  Where
+ * the original really reads a value the caller left there (and not an
+ * undefined one) the host build needs its own code: docs/PORTING.md. */
+long HostGetReg(int reg);
+#define __builtin_getreg  HostGetReg
+#else
 extern long __builtin_getreg(int);
+#endif
 #define getreg  __builtin_getreg
 
 /* register numbers of getreg */

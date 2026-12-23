@@ -160,7 +160,7 @@ void CheckSaveDisk(void)
     lock = Lock(SaveDiskPath, ACCESS_READ);
     if (lock != 0) {
         /* Info wants a longword aligned block */
-        info = (struct DiskInfoData *)(((uint32_t)buffer + 3) & ~3UL);
+        info = (struct DiskInfoData *)(((uintptr_t)buffer + 3) & ~3UL);
         if (Info(lock, info) != 0 && info->disk_state == ID_VALIDATED)
             protected = 0;
         UnLock(lock);

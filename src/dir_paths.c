@@ -121,7 +121,7 @@ int16_t ScanDirFirst(char *path)
         if (IsVolumeMounted(device) <= 0)
             return -1;
     }
-    DirFileInfo = (struct PodFileInfoBlock *)(((uint32_t)DirFibBuffer + 3) & ~3L);
+    DirFileInfo = (struct PodFileInfoBlock *)(((uintptr_t)DirFibBuffer + 3) & ~3L);
     if (DirLock != 0) {
         UnLock(DirLock);
         DirLock = 0;
@@ -205,7 +205,7 @@ void GetCurrentDirPath(char *path)
     int32_t lock, parent;
     int16_t len;
 
-    DirFileInfo = (struct PodFileInfoBlock *)((uint32_t)DirFibBuffer & ~3L);
+    DirFileInfo = (struct PodFileInfoBlock *)((uintptr_t)DirFibBuffer & ~3L);
     *path = '\0';
     task = FindTask(NULL);
     if (task->current_dir == 0) {

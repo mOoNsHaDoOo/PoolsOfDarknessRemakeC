@@ -27,7 +27,9 @@ extern int16_t RuntimeErrno;                    /* $77FDA error of the last runt
 /* BeginIO is a vector of the device itself, not of a library: the base
  * is the request's io_Device */
 void DevBeginIO(void *request);
+#ifndef POD_HOST
 #pragma libcall DeviceBase DevBeginIO 1e 901
+#endif
 
 /*
  * StrCat   [$5a8d6]

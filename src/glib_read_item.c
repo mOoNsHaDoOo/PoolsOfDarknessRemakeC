@@ -31,8 +31,8 @@ int8_t GlibReadItem(int16_t file, int32_t size, int16_t group, int16_t index, in
     for (i = 0; LibSignatures[i] != type && i < LibSignatureCount; i++)
         ;
     if (i < LibSignatureCount) {
-        offset = (int32_t)GlibEntryAddr(ResourceAddr(group), index);
-        offset -= (int32_t)ResourceAddr(group);
+        offset = ADDR_TO_LONG(GlibEntryAddr(ResourceAddr(group), index));
+        offset -= ADDR_TO_LONG(ResourceAddr(group));
         new_size = LibConverters[i](group, offset, size);
         if (new_size < 0)
             return 0;
@@ -83,7 +83,7 @@ uint8_t *LzwDecode(int16_t bits, int16_t prev, uint8_t *src, int16_t next_code, 
     uint8_t first;
     int8_t *slot;
 
-    while ((uint32_t)*dst < (uint32_t)end) {
+    while ((uintptr_t)*dst < (uintptr_t)end) {
         if (unused) {
             bits = (bits << 8) | *src++;
             unused -= 2;
