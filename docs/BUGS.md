@@ -423,8 +423,8 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   all'8° livello da guerriero e all'11° da ladro guadagna solo i 2 punti
   fissi del ladro (divisi per le due classi) invece del tiro del guerriero
   più quei 2 punti. Champions e Death Knights of Krynn
-  hanno lo stesso errore. `AdjustLevelHitPoints`, `src/list_box.c`. Non
-  corretto.
+  hanno lo stesso errore. `AdjustLevelHitPoints`, `src/list_box.c`.
+  Corretto con `POD_FIX_BUGS`: i punti fissi si sommano a quelli tirati.
 * **[interno] Aggiunta di personaggi al gruppo.** Il primo controllo del
   ciclo legge il numero di personaggi giocanti da un registro mai
   impostato. `AddCharacterMenu`, `src/add_character_menu.c`.
@@ -499,9 +499,13 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   restituito in una parola: con un massimo sopra 65535 (il denaro del
   fondo del gruppo può superarlo) un numero più grande viene troncato a 16
   bit (70000 diventa 4464) e il personaggio prende meno di quanto chiesto
-  invece di risultare sovraccarico. Death Knights of Krynn richiede il
-  numero se supera 65535. `InputAmount`, `src/input_amount.c`. Non
-  corretto.
+  invece di risultare sovraccarico (anche `ParseTrailingNumberU` somma le
+  cifre in una parola). Death Knights of Krynn richiede il
+  numero se supera 65535. `InputAmount`, `src/input_amount.c`. Corretto
+  con `POD_FIX_BUGS` limitando il massimo a 65535: i tre chiamanti tengono
+  la quantità in una parola, quindi un numero più grande viene sostituito
+  da 65535 come per ogni altro massimo (il resto si prende con un'altra
+  scelta).
 * **[interno] Segni di punteggiatura.** Un carattere che non è nella lista
   fa leggere l'indirizzo 0. `IsPunctuation`, `src/screen_text.c`.
 * **[interno] Gadget.** I tag che dovrebbero cancellare un bit dei flag
@@ -570,18 +574,22 @@ effetti visibili (il tempo ripetuto non supera mai il più lungo).
   lui va al personaggio corrente, che diventa un PNG guidato dal computer.
   Gli script non controllano il numero dei membri prima di ADD NPC.
   Champions of Krynn e Death Knights of Krynn hanno lo stesso errore.
-  `EclAddNpc`, `src/play_finale.c`.
+  `EclAddNpc`, `src/play_finale.c`. Corretto con `POD_FIX_BUGS`: con il
+  gruppo al completo il personaggio corrente non viene toccato.
 * **[visibile] ROB: la probabilità ridotta resta.** Il furto di oggetti
   riduce la probabilità di perdere un oggetto pesante (-50 oltre peso 24,
   -90 oltre 255), ma la riduzione resta anche per tutti gli oggetti che
   seguono. Lo stesso in Death Knights of Krynn. `RobItems`,
-  `src/ecl_misc.c`.
+  `src/ecl_misc.c`. Corretto con `POD_FIX_BUGS`: la riduzione vale solo
+  per l'oggetto pesante.
 * **[raro] Divisioni per zero.** DIVIDE con divisore 0 (`EclArithmetic`,
   `src/ecl_monsters.c`) e ADD EXPERIENCE per un membro in piedi senza
   livelli in nessuna classe (`EclAddExperience`,
   `src/ecl_add_experience.c`) fermano la macchina con l'eccezione del
   68000. Gli script del gioco dividono solo per 2. Champions of Krynn e
-  Death Knights of Krynn hanno la stessa divisione.
+  Death Knights of Krynn hanno la stessa divisione. Corretto con
+  `POD_FIX_BUGS`: DIVIDE per 0 dà 0 (resto 0), ADD EXPERIENCE salta il
+  membro senza livelli.
 * **[interno] Indicatori di confronto.** COMPARE AND, GET YES/NO
   (`EclCompareAnd`, `src/ecl_menus.c`; `EclGetYesNo`,
   `src/adventure_loop.c`) e l'avvio di un'area (`EclStartArea`,

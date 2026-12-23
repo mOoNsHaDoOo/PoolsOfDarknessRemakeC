@@ -211,6 +211,24 @@ void AdjustLevelHitPoints(struct Player *pl, int16_t class_mask, int16_t classes
             hp += roll;
             con_hp = (int16_t)ConHpAdjustment(pl, cls) * dice + con_hp;
         } else {
+#ifdef POD_FIX_BUGS
+            /* beyond the hit dice: the fixed points are added to those of
+             * the other classes */
+            switch (cls) {
+            case CL_CLERIC:
+            case CL_RANGER:
+            case CL_THIEF:
+                hp += 2;
+                break;
+            case CL_FIGHTER:
+            case CL_PALADIN:
+                hp += 3;
+                break;
+            case CL_MAGE:
+                hp += 1;
+                break;
+            }
+#else
             /* beyond the hit dice: the original sets, does not add (sic: the
              * points rolled for the classes before this one are lost; the
              * same in Champions and Death Knights of Krynn) */
@@ -228,6 +246,7 @@ void AdjustLevelHitPoints(struct Player *pl, int16_t class_mask, int16_t classes
                 hp = 1;
                 break;
             }
+#endif
         }
     }
 

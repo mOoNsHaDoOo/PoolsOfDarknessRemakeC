@@ -28,16 +28,29 @@ extern __far char NameFinal[];          /* $2FA58 */
  * ADD NPC id, share: the character joins the party as an NPC; share is
  * halved into the control byte of CurrentPlayer.  With a full party
  * AddNpcToParty adds nobody, and the member who was current gets that
- * control byte (and becomes an NPC) all the same.
+ * control byte (and becomes an NPC) all the same (sic; the same in
+ * Champions and Death Knights of Krynn; POD_FIX_BUGS leaves the current
+ * member alone when the party is full).
  */
 void EclAddNpc(void)
 {
     uint8_t share;
+#ifdef POD_FIX_BUGS
+    uint8_t full;
+#endif
 
     EclReadOperands(2);
+#ifdef POD_FIX_BUGS
+    full = GameVars->party_count >= MAX_PARTY;
+#endif
     AddNpcToParty((uint8_t)EclEvalOperand(1));
     share = (uint8_t)EclEvalOperand(2);
+#ifdef POD_FIX_BUGS
+    if (!full)
+        CurrentPlayer->control = (uint8_t)(share / 2) | CONTROL_NPC;
+#else
     CurrentPlayer->control = (uint8_t)(share / 2) | CONTROL_NPC;
+#endif
     RecalcStats(CurrentPlayer);
     ShowPartyList(CurrentPlayer);
 }

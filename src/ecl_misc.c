@@ -185,7 +185,8 @@ void RobMoney(int16_t percent, Player *pl)
  * RobItems   [$21616]
  * Every item is taken with the given chance in %; heavy items are safer:
  * -50 above weight 24, -90 above 255.  (The reduced chance stays for the
- * following items, sic, as in Death Knights of Krynn.)
+ * following items, sic, as in Death Knights of Krynn; POD_FIX_BUGS starts
+ * again from the given chance for every item.)
  */
 void RobItems(int16_t chance, Player *pl)
 {
@@ -194,6 +195,9 @@ void RobItems(int16_t chance, Player *pl)
     struct Item *item, *next;
 
     for (item = pl->items; item != NULL; item = next) {
+#ifdef POD_FIX_BUGS
+        pct = (uint8_t)chance;          /* the reduction is for this item only */
+#endif
         if (item->weight > 0xff)
             pct = pct > 90 ? pct - 90 : 0;
         else if (item->weight > 24)

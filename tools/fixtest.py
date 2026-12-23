@@ -1820,7 +1820,7 @@ def sweep_player_attacks(o, x):
         out[fn] = (sw[0][:2], sw[1][:2])
     return ' '.join('%s %s' % kv for kv in out.items())
 CC_CLERIC_FIGHTER = 8
-CL_FIGHTER, CL_MAGE = 2, 5
+CL_FIGHTER, CL_MAGE, CL_THIEF = 2, 5, 6
 
 
 @test('ApplyAbilityLimits: wisdom at least 13 for the multi-class clerics')
@@ -2003,6 +2003,129 @@ def add_character_refused_mark(o, x):
           % (r[0],))
     check(r[1] == (b'BOB', 0), 'fixed: %s (expected "BOB", none added)' % (r[1],))
     return 'orig %s, fixed %s' % (r[0][0], r[1][0])
+
+@test('AdjustLevelHitPoints: the fixed points beyond the hit dice add to the rolls of the other classes')
+def adjust_level_hp(o, x):
+    def run(e):
+        masks = e.block(e.addr('ClassMasks'), 7)
+        dice_levels = e.block(e.addr('MaxHitDiceLevels'), 7)
+        p = new_player(e, hp=20, hp_max=20, hp_base=20)
+        e.setf(p, 'Player', 'level[%d]' % CL_FIGHTER, dice_levels[CL_FIGHTER] - 1)
+        e.setf(p, 'Player', 'level[%d]' % CL_THIEF, dice_levels[CL_THIEF])   # beyond its dice
+        e.call('AdjustLevelHitPoints', L(p), W(masks[CL_FIGHTER] | masks[CL_THIEF]), W(2), W(1),
+               ret_size=0, stubs={'RollDice': 8, 'ConHpAdjustment': 0})
+        return e.f(p, 'Player', 'hp_max'), e.f(p, 'Player', 'hp_base')
+    r = both(o, x, run)
+    check(r[0] == (21, 21), 'orig: hp_max, hp_base %s (expected 20 + 2 / 2: the roll lost)'
+          % (r[0],))
+    check(r[1] == (25, 25), 'fixed: %s (expected 20 + (8 + 2) / 2)' % (r[1],))
+    return 'hp_max: orig %d, fixed %d' % (r[0][0], r[1][0])
+
+
+@test('RobItems: the reduced chance of a heavy item does not stay for the following ones')
+def rob_items_chance(o, x):
+    def run(e):
+        p = new_player(e)
+        items = [new_item(e, weight=30), new_item(e, weight=1), new_item(e, weight=1)]
+        link_items(e, items)
+        e.setf(p, 'Player', 'items', items[0])
+        e.call('RobItems', W(60), L(p), ret_size=0, stubs={'RollDice': 40})
+        return [items.index(c.l(4)) for c in e.called('DestroyItem')]
+    r = both(o, x, run)
+    check(r[0] == [], 'orig: items taken %s (expected none: 60 - 50 for all)' % (r[0],))
+    check(r[1] == [1, 2], 'fixed: items taken %s (expected the two light ones)' % (r[1],))
+    return 'taken: orig %s, fixed %s' % tuple(r)
+
+
+def format_to_stub(e):
+    """FormatTo with the two formats of InputAmount: "%l" and "%s%c" """
+    def fmt(c):
+        f = cstr(e, c.l(4), 8)
+        if f == '%l':
+            v = c.l(8)
+            t = str(v - (1 << 32) if v >> 31 else v)
+        else:
+            t = cstr(e, c.l(8), 16) + chr(c.w(12) & 0xff)
+        e.mem.w_block(c.l(0), t.encode() + b'\0')
+    return fmt
+
+
+@test('InputAmount: a number above 65535 is limited to 65535, not cut to 16 bits')
+def input_amount_word(o, x):
+    def run(e, mx, typed):
+        keys = iter([ord(k) for k in typed] + [0x0d])        # KEY_RETURN
+        prompt = e.alloc(8)
+        e.mem.w_block(prompt, b'HOW?\0')
+        return e.call('InputAmount', L(mx), L(prompt), W(0), ret_size=2,
+                      run=('ParseTrailingNumber', 'ParseTrailingNumberU', 'FindCharPtr',
+                           'IsDigitChar'),
+                      stubs={'ReadGameKey': lambda c: next(keys), 'FormatTo': format_to_stub(e)})
+    big = both(o, x, lambda e: run(e, 70000, '70000'))
+    small = both(o, x, lambda e: run(e, 70000, '60000'))
+    low = both(o, x, lambda e: run(e, 500, '12'))
+    check(big[0] == 70000 & 0xffff, 'orig: 70000 typed gives %d (expected 4464, the bug)' % big[0])
+    check(big[1] == 65535, 'fixed: 70000 typed gives %d (expected 65535)' % big[1])
+    check(small == [60000, 60000], '60000 typed: %s (expected 60000 for both)' % (small,))
+    check(low == [12, 12], 'maximum 500, 12 typed: %s' % (low,))
+    return '70000 typed: orig %d, fixed %d' % tuple(big)
+
+
+@test('EclAddNpc: with a full party the control byte of the current member is unchanged')
+def ecl_add_npc_full(o, x):
+    def run(e, count):
+        new_gamevars(e, party_count=count)
+        p = new_player(e)
+        e.set('CurrentPlayer', p, 4)
+        ops = {1: 5, 2: 100}                          # monster 5, share 100
+        e.call('EclAddNpc', ret_size=0, stubs={'EclEvalOperand': lambda c: ops[c.w(0)]})
+        return e.f(p, 'Player', 'control')
+    full = both(o, x, lambda e: run(e, 8))
+    room = both(o, x, lambda e: run(e, 3))
+    check(full[0] == 0xb2, 'full party, orig: control $%x (expected $B2, the bug)' % full[0])
+    check(full[1] == 0, 'full party, fixed: control $%x (expected 0, unchanged)' % full[1])
+    check(room == [0xb2, 0xb2], 'room in the party: %s (expected $B2 for both)'
+          % [hex(v) for v in room])
+    return 'full party: orig $%x, fixed $%x' % tuple(full)
+
+
+@test('EclArithmetic: DIVIDE by 0 gives 0 instead of the 68000 exception')
+def ecl_divide_zero(o, x):
+    def run(e, b):
+        new_gamevars(e)
+        e.set('EclOpcode', 6, 1)                     # OP_DIVIDE
+        ops = {1: 7, 2: b}
+        try:
+            e.call('EclArithmetic', ret_size=0, stubs={'EclEvalOperand': lambda c: ops[c.w(0)]})
+        except Timeout as ex:
+            return 'stopped (%s)' % ex.reason
+        return [c.w(2) for c in e.called('EclWriteVar')]
+    zero = both(o, x, lambda e: run(e, 0))
+    two = both(o, x, lambda e: run(e, 2))
+    check(isinstance(zero[0], str), 'orig: 7 / 0 gave %s (expected the exception)' % (zero[0],))
+    check(zero[1] == [0], 'fixed: 7 / 0 wrote %s (expected 0)' % (zero[1],))
+    check(two == [[3], [3]], '7 / 2: %s (expected 3 for both)' % (two,))
+    return 'orig %s, fixed %s' % tuple(zero)
+
+
+@test('EclAddExperience: a standing member with no class levels is skipped, not divided by 0')
+def ecl_add_xp_no_levels(o, x):
+    def run(e):
+        new_gamevars(e, party_count=2)
+        a, b = new_player(e), new_player(e)
+        e.setf(b, 'Player', 'level[%d]' % CL_FIGHTER, 1)
+        link_players(e, [a, b])
+        e.set('CurrentPlayer', a, 4)
+        ops = {1: 1, 2: 10}                           # every member, 10 * 100 points
+        try:
+            e.call('EclAddExperience', ret_size=0,
+                   stubs={'EclEvalOperand': lambda c: ops[c.w(0)]})
+        except Timeout as ex:
+            return 'stopped (%s)' % ex.reason
+        return e.f(a, 'Player', 'experience'), e.f(b, 'Player', 'experience')
+    r = both(o, x, run)
+    check(isinstance(r[0], str), 'orig: %s (expected the exception)' % (r[0],))
+    check(r[1] == (0, 1000), 'fixed: experience %s (expected 0 and 1000)' % (r[1],))
+    return 'orig %s, fixed %s' % tuple(r)
 
 # ----------------------------------------------------------------------------
 

@@ -44,7 +44,7 @@ servono (i tiri di `RollDice`, le letture dei file, le scelte dei menu)
 oppure lascia girare quelle semplici (`FindEffect`, `MoveMem`,
 `ExperienceForLevel`, ...). Stampa `PASS`/`FAIL` con una riga per test
 ed esce con 1 se un test fallisce; `-v` mostra i valori visti e le
-correzioni non provate, con il motivo. Ultimo giro: 72 test, tutti
+correzioni non provate, con il motivo. Ultimo giro: 78 test, tutti
 `PASS`, con `orig/pod.exe` e con `-b`.
 
 ## Come funziona

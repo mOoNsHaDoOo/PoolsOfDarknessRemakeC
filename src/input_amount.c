@@ -19,7 +19,10 @@ extern __far char FmtAppendChar3[];      /* $3B7F7 "%s%c" */
  * number between 0 and max.  The result is a word (sic): with a maximum
  * above 65535 (the money in the party pool can be) a larger number comes
  * back cut to 16 bits, e.g. 70000 as 4464.  (Death Knights of Krynn asks
- * again for a number above 65535.)
+ * again for a number above 65535.)  POD_FIX_BUGS limits the maximum to
+ * 65535: the callers keep the amount in a word, and a larger number is
+ * replaced by 65535 as by any other maximum (the rest can be taken with
+ * another choice).
  */
 int16_t InputAmount(int32_t max, char *prompt, int16_t colour)
 {
@@ -32,6 +35,10 @@ int16_t InputAmount(int32_t max, char *prompt, int16_t colour)
     uint32_t amount;
     uint8_t prompt_len, cursor, key;
 
+#ifdef POD_FIX_BUGS
+    if (max > 0xffffL)
+        max = 0xffffL;
+#endif
     ClearStatusLine();
     PrintAt(0, STATUS_ROW, (uint8_t)colour, 0, prompt);
     prompt_len = (uint8_t)strlen(prompt);

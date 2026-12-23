@@ -126,7 +126,8 @@ void EclCompare(void)
  * original writes the value left in D2 by its caller, reproduced here.
  * A division by 0 stops the machine with the 68000 exception (sic; the
  * same in Champions and Death Knights of Krynn): the scripts of the game
- * divide only by 2.
+ * divide only by 2.  POD_FIX_BUGS gives 0 (remainder 0) for a division
+ * by 0.
  */
 void EclArithmetic(void)
 {
@@ -146,6 +147,13 @@ void EclArithmetic(void)
         result = b - a;
         break;
     case OP_DIVIDE:
+#ifdef POD_FIX_BUGS
+        if (b == 0) {
+            result = 0;
+            GameVars->div_remainder = 0;
+            break;
+        }
+#endif
         result = a / b;
         GameVars->div_remainder = (uint8_t)(a % b);
         break;

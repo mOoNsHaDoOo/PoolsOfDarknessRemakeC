@@ -131,7 +131,7 @@ void EclDestroyItems(void)
 
 /* experience shared out among the classes of a character; a character
  * without levels would divide by 0 (sic, the 68000 exception; the same in
- * Death Knights of Krynn) */
+ * Death Knights of Krynn; POD_FIX_BUGS skips such a character) */
 static void add_experience(struct Player *pl, int32_t amount)
 {
     int8_t cls;
@@ -141,6 +141,10 @@ static void add_experience(struct Player *pl, int32_t amount)
         if (pl->level[cls] > 0)
             classes++;
     }
+#ifdef POD_FIX_BUGS
+    if (classes == 0)
+        return;
+#endif
     pl->experience += amount / classes;
     pl->can_advance_level = CanAdvanceLevel(pl);
 }
