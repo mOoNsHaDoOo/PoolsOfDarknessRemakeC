@@ -60,3 +60,187 @@ stesso con SDL2 ed è il riferimento per le scelte dello strato host.
   cui succede.
 * Nessun dato del gioco nel repository: la build host legge i file del
   gioco da una cartella indicata con `POD_DATA`.
+
+## Fase 1: stato raggiunto
+
+`make host` compila con gcc gli stessi `src/*.c` (C89, `-DPOD_HOST`,
+`<stdint.h>` del sistema) più lo strato `host/` (gnu99, SDL2) e il file
+dei dati generato, e collega `build/host/pod`, senza nessun avviso con
+`-Wall -Wextra` (più `-Wno-unused-parameter`, come `tools/gcc_lint.sh`:
+i prototipi tengono i parametri dell'originale anche quando una funzione
+non li legge).
+
+```bash
+make host                                   # build/host/pod (oggetti in build/host/)
+SDL_VIDEODRIVER=dummy POD_DATA=<cartella del gioco> POD_TRACE=1 build/host/pod
+```
+
+* `POD_DATA`: l'installazione su disco rigido (`DISK1`, `DISK2`, `DISK3`,
+  `SAVE`, come in `build/uae/hd`); un nome AmigaDOS `VOLUME:dir/file` si
+  cerca lì senza distinguere maiuscole e minuscole (un volume che non è una
+  cartella, `DF0:`, `SYS:`, è la cartella stessa).
+* `POD_TRACE=1`: ogni chiamata ad AmigaOS è registrata su stderr.
+* `POD_STOP_AT_SCREEN=1`: il programma finisce (codice 0) appena il gioco
+  apre il primo schermo, l'obiettivo di questa fase.
+* `SDL_VIDEODRIVER=dummy` (o Xvfb) per provarlo senza display.
+
+Il gioco parte, alloca la sua memoria (pool dei record, blocchi), legge
+`pod.mx` (che però rifiuta: la firma è letta big-endian, fase 3), apre
+`graphics.library` e `intuition.library`, apre i due schermi 320x200 a 5
+bitplane con le loro finestre (finestra SDL aperta, ancora vuota), carica
+le palette, apre audio, input, timer e console (richieste completate
+subito), avvia (finto) il task della musica, alloca l'area delle risorse
+(400K), legge il font `pod.fon`, e si ferma in `InitGame` alla prima
+stampa di un testo ("Loading...Please Wait"): `FormatCore` legge gli
+argomenti come byte dello stack (`&fmt + 1`), cosa che su x86-64 non
+esiste (vedi sotto, fase 2).
+
+### Cosa c'è
+
+* `include/pod_lib13.h` (generato da `tools/fd2pragma13.py`): per ogni
+  libreria prima i prototipi, poi le `#pragma libcall` dentro
+  `#ifndef POD_HOST`; lo stesso per le quattro pragma nei `.c` (icon.library,
+  `DevBeginIO`, `SndBeginIO`).  Sull'host sono normali funzioni C di `host/`.
+* `host/sasc_host.h` (incluso con `-include`): `__far`, `__chip`,
+  `__saveds`, `__asm` e i registri `__d0`...`__a6` vuoti.
+* `host/main.c`: `main()` fa il lavoro di `CStartup` (basi delle librerie,
+  `dos.library`) e controlla i dati generati (`HostDataCheck`);
+  `host/runtime.c`: `RuntimeMain` e `RuntimeExit` in C, il gioco gira su
+  uno stack suo (`makecontext`) e `RuntimeExit` torna a `main()` come
+  l'originale ricarica lo stack pointer salvato; `StartupCode`, `CStartup`,
+  `GetA4`, `CallSavingA4`, `ReturnRestoringA4`, `RuntimeExitTail`,
+  `CharmedEffectTail`, `HighlightedEffectTail`; `host/arith.c`: `LongMul`,
+  `LongDivS`, `LongModS`, `LongModU`, `LongDivU`, `LongDivModU`,
+  `SndLongDivModU` in C (prototipi veri sotto `POD_HOST` in
+  `runtime_lib.h` e `sound_voices.h`; li chiamava solo l'assembler).
+* `host/memory.c` (AllocMem, FreeMem, AvailMem, CopyMem), `host/exec.c`
+  (librerie, task, segnali, porte, device, interrupt, amiga.lib,
+  icon.library), `host/dos.c` (file, lock, BPTR), `host/display.c`
+  (schermi, finestre, palette, puntatore, blitter di sistema),
+  `host/custom.c` (registri finti).  Per ora quasi tutto registra la
+  chiamata e restituisce un valore plausibile: nessun messaggio arriva
+  mai alle porte, `Wait` ritorna subito, le richieste di I/O sono subito
+  completate, i task e gli interrupt del vertical blank non partono,
+  `Cause` chiama subito l'interrupt software.
+* `tools/gen_hostdata.py` genera `build/host/hostdata.c` da `orig/pod.exe`
+  al momento della build (contiene i testi del gioco: non si committa).
+  Legge i tipi dei 1856 oggetti `extern` dai sorgenti (pycparser dopo il
+  preprocessore, con gli header minimi di `tools/hostgen_inc/`) e i loro
+  indirizzi da `tools/names.json`; legge i byte con la disposizione
+  dell'originale (int a 16 bit, puntatori a 4 byte, allineamento a word) e
+  scrive le definizioni con i tipi C: numeri convertiti dal big-endian,
+  puntatori (i long rilocati dell'hunk) come indirizzi dei simboli giusti
+  (una funzione, un oggetto, un elemento o un campo dentro un oggetto, la
+  tabella dei salti `ALV_` risolta nella funzione), più gli oggetti che
+  nessun sorgente nomina ma che i dati puntano (`HostData_xxxxx`).  Gli
+  oggetti stanno in un file solo, nell'ordine degli indirizzi
+  (`-fno-toplevel-reorder`).  Un nome che l'originale ha dentro un altro
+  oggetto (un testo che finisce nel successivo, un elemento di una tabella
+  con un altro nome) diventa un simbolo nello stesso posto (`.set`), e
+  `HostDataCheck` verifica all'avvio ogni posto e la dimensione di ogni
+  oggetto calcolata dal generatore.  Quello che non può convertire lo
+  scrive in `build/host/hostdata.log` (elenco sotto).
+
+### Puntatori e interi a 32 bit
+
+Il gioco tiene indirizzi in long, li passa come due word, li allinea e li
+confronta come numeri.  La build host tiene **tutta la memoria che il gioco
+vede sotto i 2 GB**: l'eseguibile è collegato senza PIE (dati statici
+bassi), tutte le allocazioni di AmigaOS (AllocMem, schermi, porte, richieste)
+e lo stack del gioco vengono da un'area riservata con `MAP_32BIT`
+(`host/memory.c`; su macOS e Windows servirà un altro modo).  Così un
+indirizzo sta in 32 bit, e i 106 casti segnalati da gcc su x86-64 sono
+diventati espliciti: `ADDR_TO_LONG`, `ADDR_TO_ULONG`, `LONG_TO_ADDR`
+(`pod_types.h`) dove l'originale usa davvero l'indirizzo come numero,
+`intptr_t`/`uintptr_t` per allineamenti e confronti, `BADDR` e
+`GADGET_INDEX` con una forma host sotto `#ifdef POD_HOST`.  Con
+`-DPOD_HOST` il comando di `tools/gcc_lint.sh` senza `-D__SASC` e senza
+`-m32` non dà più avvisi (senza `POD_HOST` restano i 43 di `BADDR` e
+`GADGET_INDEX`, che per l'Amiga tengono la forma originale).  Altre forme
+host: `VA_ARG_WORD` (una word letta con `va_arg` arriva come `int`) e
+`VA_ADDR` (un indirizzo passato a `AddUiGadget` resta un puntatore intero).
+
+`getreg()` sull'host (`HostGetReg`, `pod_regs.h`) dà 0 per ogni registro:
+un valore definito.  Quasi sempre l'originale vi legge un valore indefinito
+(commentato "sic"); dove il chiamante ve lo lascia davvero
+(`BreathWeapon` D3/D4, `CombatBlockNorthWest`, `InFrontArc`, `FindInArea`,
+`LoadGameFromWhere` A3, `AddItemToPlayer` D2, ...) la build host avrà
+bisogno di codice suo (fase 2).
+
+I registri custom (`CUSTOM_ADDR`, `CIAA_ADDR` in `pod_custom.h`) puntano
+sull'host a registri finti in memoria (`host/custom.c`): il gioco li scrive
+e rilegge ciò che ha scritto (il blitter non è mai occupato).
+
+### Da fare nelle fasi 2 e 3
+
+Fase 2 (schermo, input, tempo):
+
+* `FormatCore` e i suoi chiamanti (`FormatTo`, `ConsolePrintf`,
+  `DebugPrintf`, `PrintMessageV`, ...) leggono gli argomenti come byte
+  dello stack (`&fmt + 1`, `va_list` passato come `uint8_t *`), word da 2
+  byte e puntatori da 4: sull'host servono i `va_list` veri (o un
+  impacchettatore degli argomenti).  È il punto dove il programma si
+  ferma ora.
+* Funzioni chiamate con un prototipo diverso (`FUNCTION_AS`, i gestori dei
+  gadget chiamati con due word e letti come un long, `GadgetMessage`,
+  `GadgetDefaultHandler` e `SliderHandler` con l'indirizzo in due word):
+  sull'host gli argomenti in registri non si sovrappongono come sullo
+  stack del 68000.
+* Argomenti `0` (int, 4 byte) letti con `va_arg` come puntatori (8 byte) in
+  `AddUiGadget`: da passare come `0L`/`NULL`.
+* `struct` con l'indirizzo dei parametri (`(struct ArcArgs *)&from_x` in
+  `find_in_area.c`): i parametri non sono in fila in memoria sull'host.
+* Strutture che sovrappongono byte e word (`struct WordBytes` in
+  `menu_choice.c`, `dmaconr.high` in `blitter.h`): il byte alto è altrove
+  su una macchina little-endian.
+* Lo schermo: convertire i bitplane dello schermo visibile nella finestra
+  SDL con la palette di `LoadRGB4`; `RectFill`, `ScrollRaster`, i puntatori
+  (`SetPointer`).
+* Il blitter (`BlitStart` copia `BlitShadow` per long nei registri: sull'host
+  `struct BlitRegs` ha puntatori da 8 byte), `VHPOSR` (il driver audio vi
+  aspetta il cambio di riga: con il registro finto si bloccherebbe), DMACON,
+  i registri audio, il filtro (CIA A).
+* timer.device, input.device (`InputHandlerEntry`), console.device
+  (tastiera), gameport.device, il task della musica (`AddTask`) e il server
+  del vertical blank (`AddIntServer`): oggi non partono.
+* I valori di `getreg()` che il chiamante lascia davvero (sopra).
+
+Fase 3 (file e record):
+
+* Tutti i file sono big-endian: oggi si leggono così come sono (la firma di
+  `pod.mx` non viene riconosciuta).
+* Dimensioni dei record: 61 strutture hanno sull'host un'altra dimensione
+  (puntatori da 8 byte, `int32_t` allineati a 4): `Player` 404 → 480 byte,
+  `Item` 70 → 88, `Effect` 10 → 16, `TextLine` 46 → 56, `Gadget` 32 → 48,
+  `CombatTurn`, `Cloud`, `MemPool`, `Body`, le richieste di I/O, ...  Le
+  costanti `PLAYER_SIZE`, `ITEM_SIZE`, `EFFECT_SIZE`, `TEXT_LINE_SIZE`
+  (`pod_shared.h`) si usano sia per i file sia in memoria (`MoveMem`,
+  `SetMem`, `ClearMem`, `PoolAlloc`/`PoolFree` in `icon_editor.c`,
+  `new_character.c`, `import_character.c`, `read_monster_record.c`,
+  `combat_display.c`, `make_item.c`, `menu_bar.c`, ...): sull'host
+  copiano o puliscono solo la parte iniziale del record.  Per i file
+  servono le conversioni da `tools/structs.json`; in memoria `sizeof`.
+  Già sistemati per l'avvio: i pool dei record (`init_pool` in
+  `spell_burst.c`: oltre 32767 byte, `AllocBlock` invece di
+  `AllocBlockShort`) e `argv` (`ParseCommandLine`).
+* I campi dei record che nei file tengono numeri al posto di puntatori
+  (`Player.items` come contatore in `read_character_file.c` e
+  `import_character.c`).
+* Le letture che continuano negli oggetti successivi
+  (`FileRead(&PartyX, POSITION_SIZE)`, `DiseaseEffects[4]` "sic"): sull'host
+  gli oggetti non sono necessariamente contigui (allineamenti diversi).
+* La lista dei device di dos (`VolumeDeviceName`, `IsVolumeMounted`):
+  oggi vuota; i volumi `DISK1:`...`SAVE:` delle cartelle di `POD_DATA`.
+
+Oggetti dei dati che il generatore non può riprodurre esattamente
+(`build/host/hostdata.log`): tabelle che l'originale legge oltre la fine
+dichiarata dentro un altro oggetto con un altro tipo (`SpellTargets` e
+`MenuEntries`, `CombatantPos` e `DeployMasks`, `Bodies` e
+`CombatOccupancy`, `BlowsHit` e `SavedAttackTarget`, `CombatantViewX` e
+`CombatIconPic`, `CombatTileInfo` e `DirDY`, `JournalQuestions[20]` e
+`SpellNames`: sull'host sono oggetti separati); `SpellNames` che continua
+in `SpellTable[0]` (i puntatori restano a `SpellNames`, `SpellTable[0]` è
+zero); `ScreenSetups` (le strutture `NewScreen`/`NewWindow` tenute come
+byte: i loro puntatori sono 0 sull'host, `OpenScreen` legge solo
+dimensioni e profondità); dimensioni non intere di `SpellSlotTable`,
+`KeypadDigitKeys`, `ShopItems`, `FontExtraGlyphs` (arrotondate per difetto).
