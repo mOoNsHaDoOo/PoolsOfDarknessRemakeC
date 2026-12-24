@@ -116,10 +116,13 @@ void FormatTextPutChar(int16_t c)
 char *FormatText(char *format, ...)
 {
     va_list args;
+#ifdef POD_HOST
+    struct FormatArgs packed;
+#endif
 
     va_start(args, format);
     FormatTextPtr = TextScratchBuffer;
-    FormatCore(format, (uint8_t *)args, FormatTextPutChar, NULL);
+    FormatCore(format, FORMAT_VA(packed, args), FormatTextPutChar, NULL);
     va_end(args);
     *FormatTextPtr = '\0';
     return TextScratchBuffer;
@@ -197,7 +200,9 @@ int8_t StringLess(char *a, char *b)
  */
 int8_t StringStartsWith(char *text, char *start)
 {
-    int16_t len = (int16_t)__builtin_getreg(REG_D5);     /* sic: undefined */
+    /* (host: a length other than 0, what the original nearly always finds
+     * there: a shorter text is not a match) */
+    int16_t len = (int16_t)GETREG_OR(REG_D5, 1);     /* sic: undefined */
     int16_t i;
     int8_t decided, result;
 
@@ -230,7 +235,7 @@ int8_t StringStartsWith(char *text, char *start)
  */
 int8_t StringIsPrefix(char *start, char *text)
 {
-    int16_t len = (int16_t)__builtin_getreg(REG_D5);     /* sic: undefined */
+    int16_t len = (int16_t)GETREG_OR(REG_D5, 1);     /* sic: undefined (host: see above) */
     int16_t i;
     int8_t decided, result;
 

@@ -26,7 +26,7 @@ void BlitStart(int16_t keep)
     OwnBlitter();
     do {
         WaitBlit();
-    } while (CUSTOM_CHIPS.dmaconr.high & 0x40);
+    } while (DMACONR_HIGH(CUSTOM_CHIPS.dmaconr) & 0x40);
 #ifdef POD_HOST
     /* host: the pointers of struct BlitRegs have 8 bytes, so the shadow
      * copy is no image of the registers to copy by longs; each register is

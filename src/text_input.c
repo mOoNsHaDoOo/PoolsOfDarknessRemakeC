@@ -145,12 +145,15 @@ int16_t InputNumberField(char *prompt, int16_t text_colour, int16_t background)
 void ShowMessageLine(char *format, int16_t colour, int16_t background, ...)
 {
     va_list arguments;
+#ifdef POD_HOST
+    struct FormatArgs packed;
+#endif
 
     va_start(arguments, background);
     ClearStatusLine();
     /* "%r": the format and a pointer to its arguments */
     PrintAt(0, STATUS_ROW, (uint8_t)colour, (uint8_t)background, FmtNested, format,
-            arguments);
+            FORMAT_VA(packed, arguments));
     va_end(arguments);
     UpdateScreen();
     WaitGameSpeed();

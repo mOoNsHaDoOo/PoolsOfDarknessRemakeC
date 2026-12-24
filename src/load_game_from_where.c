@@ -146,6 +146,7 @@ static void load_game_from_where(char *extension)
 
 void LoadGameFromWhere(void)
 {
-    /* the caller's A3 is read before anything uses the register */
-    load_game_from_where((char *)getreg(REG_A3));
+    /* the caller's A3 is read before anything uses the register (host:
+     * no such pointer, the extension of the saved games instead) */
+    load_game_from_where((char *)GETREG_OR(REG_A3, ExtParty));
 }

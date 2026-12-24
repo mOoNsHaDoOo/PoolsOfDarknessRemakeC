@@ -247,7 +247,7 @@ void BlitPatternRows(int16_t rows, int16_t bytes, uint16_t *patterns, int16_t fi
         first++;
         do
             WaitBlit();
-        while (CUSTOM_CHIPS.dmaconr.high & DMAB_BLTDONE_HI);
+        while (DMACONR_HIGH(CUSTOM_CHIPS.dmaconr) & DMAB_BLTDONE_HI);
         CUSTOM_CHIPS.bltadat = patterns[first & 0xf];
         CUSTOM_CHIPS.bltsize = size;          /* the destination goes on by itself */
     }

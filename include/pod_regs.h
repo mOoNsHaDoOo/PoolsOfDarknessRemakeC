@@ -17,6 +17,15 @@ extern long __builtin_getreg(int);
 #endif
 #define getreg  __builtin_getreg
 
+/* GETREG_OR(reg, value): getreg(reg) where 0 would not do on the host
+ * (a pointer, a length that 0 turns into another answer): the host
+ * build takes value, chosen at each use, instead */
+#ifdef POD_HOST
+#define GETREG_OR(reg, value)  (value)
+#else
+#define GETREG_OR(reg, value)  __builtin_getreg(reg)
+#endif
+
 /* register numbers of getreg */
 #define REG_D0  0
 #define REG_D1  1

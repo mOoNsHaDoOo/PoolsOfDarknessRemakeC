@@ -13,7 +13,12 @@ struct PodIOAudio {
     void *reply_port;                   /* $0E mn_ReplyPort */
     uint16_t length;                       /* $12 mn_Length */
     void *device;                       /* $14 io_Device */
+#ifdef POD_HOST
+    intptr_t unit;                         /* (host: the size of the pointer of the other
+                                            * requests, see PodIOStdReq) */
+#else
     int32_t  unit;                         /* $18 io_Unit: channel mask */
+#endif
     uint16_t command;                      /* $1C io_Command */
     uint8_t flags;                        /* $1E io_Flags (IOF_QUICK, ADIOF_PERVOL) */
     int8_t  error;                        /* $1F io_Error */

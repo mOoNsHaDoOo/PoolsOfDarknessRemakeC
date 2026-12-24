@@ -249,10 +249,23 @@ static int8_t in_front_arc(struct ArcArgs *arg, int8_t in_arc)
 
 int8_t InFrontArc(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, int16_t facing)
 {
+#ifdef POD_HOST
+    /* (host: the parameters are not in a row in memory; D6 matters only
+     * for a facing above 8, which the game does not pass) */
+    struct ArcArgs arg;
+
+    arg.from_x = from_x;
+    arg.from_y = from_y;
+    arg.to_x = to_x;
+    arg.to_y = to_y;
+    arg.facing = facing;
+    return in_front_arc(&arg, 0);
+#else
     /* the caller's D6 must be read before anything uses the register:
      * the arguments are passed on by address, so that SAS/C does not
      * load them into registers first */
     return in_front_arc((struct ArcArgs *)&from_x, (int8_t)getreg(REG_D6));
+#endif
 }
 
 /*
@@ -351,9 +364,22 @@ static void find_in_area(struct AreaArgs *arg, uint8_t best_from, uint8_t best_t
 
 void FindInArea(int16_t x, int16_t y, int16_t range, int16_t facing, int16_t shape)
 {
+#ifdef POD_HOST
+    /* (host: the parameters are not in a row in memory; for D6 and D7,
+     * the best pair of cells, the first cells, 0 and 0) */
+    struct AreaArgs arg;
+
+    arg.x = x;
+    arg.y = y;
+    arg.range = range;
+    arg.facing = facing;
+    arg.shape = shape;
+    find_in_area(&arg, 0, 0);
+#else
     /* the caller's D6 and D7 must be read before anything uses them (the
      * arguments are passed on by address, see InFrontArc) */
     find_in_area((struct AreaArgs *)&x, (uint8_t)getreg(REG_D6), (uint8_t)getreg(REG_D7));
+#endif
 }
 
 /*

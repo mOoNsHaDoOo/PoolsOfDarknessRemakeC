@@ -111,8 +111,10 @@ void AddItemToPlayer(Item *item, uint8_t *refused)
         *last = *item;
         last->next = NULL;
         CurrentPlayer->items = last;
-#ifdef POD_FIX_BUGS
-        copy = last;    /* fixed: the new item is the one joined */
+#if defined(POD_FIX_BUGS) || defined(POD_HOST)
+        /* fixed: the new item is the one joined (host: there is no D2 to
+         * take; the character has no other item to join it with) */
+        copy = last;
 #endif
     } else {
         while (last->next != NULL)

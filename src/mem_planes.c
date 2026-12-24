@@ -825,10 +825,13 @@ int32_t FileDelete(char *name)
 int32_t ConsoleAskYesNo(char *format, ...)
 {
     va_list args;
+#ifdef POD_HOST
+    struct FormatArgs packed;
+#endif
     int16_t key;
 
     va_start(args, format);
-    ConsolePrintf(FmtRecursive, format, args);
+    ConsolePrintf(FmtRecursive, format, FORMAT_VA(packed, args));
     for (;;) {
         key = GetKey();
         switch (key) {
