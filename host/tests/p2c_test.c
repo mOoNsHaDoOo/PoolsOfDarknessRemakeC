@@ -57,6 +57,10 @@ void HostExitGame(int code)
     longjmp(exit_jump, 1);
 }
 
+void HostDisplayPresent(void)
+{
+}
+
 int32_t HostBptr(void *object)
 {
     return ADDR_TO_LONG(object) >> 2;

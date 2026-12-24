@@ -62,9 +62,6 @@
 #define IEQUALIFIER_RBUTTON   0x2000
 #define IEQUALIFIER_LEFTBUTTON 0x4000
 
-/* redraws the window from the screen being shown (host/display.c, p2b) */
-void HostDisplayPresent(void) __attribute__((weak));
-
 static uint64_t counter_start, counter_rate;
 static uint32_t epoch_seconds;
 static uint64_t next_vblank;
@@ -571,8 +568,7 @@ static void vblank(uint64_t now)
 {
     pump_events(now);
     HostRunIntServers(INTB_VERTB);
-    if (HostDisplayPresent != NULL)
-        HostDisplayPresent();
+    HostDisplayPresent();
 }
 
 void HostPoll(void)
