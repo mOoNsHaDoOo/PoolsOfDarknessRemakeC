@@ -49,6 +49,7 @@ void GlibUnpackEntry(int16_t group, int32_t offset, int32_t packed_size, int32_t
 
     dst = (uint8_t *)glib_at(group, offset)->offsets;   /* the data after the header */
     MoveMem(dst, &extra, 2);
+    BE_SWAP16(extra);
     grow += extra;
     ResourceShift(group, offset + sizeof(struct GlibHeader), grow);
     dst = (uint8_t *)glib_at(group, offset)->offsets;
@@ -102,6 +103,7 @@ int32_t GlibConvert(int16_t group, int32_t offset, int32_t size)
 
     archive = glib_at(group, offset);
     MoveMem(archive, &header, sizeof(header));
+    GLIB_HEADER_SWAP(header);
     if (header.magic != GLIB_MAGIC)
         ShowError(MsgConvertBadHeader);
     if (header.packing) {
@@ -122,11 +124,13 @@ int32_t GlibConvert(int16_t group, int32_t offset, int32_t size)
         convert = LibConverters[i];
         slot = archive->offsets;
         MoveMem(slot, &next, 4);
+        BE_SWAP32(next);
         growth = 0;
         for (i = 0; i < header.count; ) {
             start = next;
             slot++;
             MoveMem(slot, &next, 4);
+            BE_SWAP32(next);
             next += growth;
             if (i != 0 || !header.index_type) {
                 new_size = convert(group, offset + start, next - start);
@@ -138,10 +142,14 @@ int32_t GlibConvert(int16_t group, int32_t offset, int32_t size)
             i++;
             /* the corrected offset of the next entry */
             slot = &glib_at(group, offset)->offsets[i];
+            BE_SWAP32(next);
             MoveMem(&next, slot, 4);
+            BE_SWAP32(next);
         }
         header.file_size += growth;
     }
+    GLIB_HEADER_SWAP(header);
     MoveMem(&header, glib_at(group, offset), sizeof(header));
+    GLIB_HEADER_SWAP(header);
     return header.file_size;
 }

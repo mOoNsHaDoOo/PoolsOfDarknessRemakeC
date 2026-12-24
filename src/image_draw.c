@@ -59,6 +59,9 @@ uint8_t *ImageHeader(uint8_t *glib, int16_t entry, struct ImageInfo *info)
     else
         image = glib;
     MoveMem(image, info, sizeof(struct ImageInfo));
+    BE_SWAP16(info->height);
+    BE_SWAP16(info->y_origin);
+    BE_SWAP16(info->x_origin);
     return image + sizeof(struct ImageInfo);
 }
 
@@ -71,8 +74,8 @@ uint8_t *ReadImageSize(uint8_t *data, uint16_t *packed_size, uint16_t *plane_siz
     uint16_t sizes[2];
 
     MoveMem(data, sizes, sizeof(sizes));
-    *packed_size = sizes[0];
-    *plane_size = sizes[1];
+    *packed_size = BE16U(sizes[0]);
+    *plane_size = BE16U(sizes[1]);
     return data + 4;
 }
 
@@ -356,6 +359,8 @@ void DrawPicture(int16_t y, int16_t x, uint8_t *glib, int16_t entry)
         for (i = 0; i < count; i++) {
             MoveMem(data, &part, sizeof(part));
             data += sizeof(part);
+            BE_SWAP16(part.dy);
+            BE_SWAP16(part.dx);
             DrawPicture(y + part.dy, x + part.dx, glib, part.entry);
             count = part.count;
         }
