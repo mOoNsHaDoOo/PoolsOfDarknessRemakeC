@@ -11,6 +11,7 @@
 #define POD_TYPES_H
 
 #include "pod_stdint.h"
+#include "pod_endian.h"
 
 #ifndef EXEC_TYPES_H
 typedef long            LONG;

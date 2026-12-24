@@ -47,4 +47,14 @@ struct GlibIdTable {
 
 int16_t GlibCount(void *glib);
 
+/* GLIB_HEADER_SWAP(header): a header copied out of an archive (which
+ * keeps the big-endian order of the file, pod_endian.h) in the order of the
+ * CPU, or back before it is copied in; nothing on the Amiga */
+#ifdef POD_HOST
+void GlibHeaderSwap(struct GlibHeader *header);
+#define GLIB_HEADER_SWAP(header)  GlibHeaderSwap(&(header))
+#else
+#define GLIB_HEADER_SWAP(header)
+#endif
+
 #endif

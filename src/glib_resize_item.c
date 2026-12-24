@@ -30,14 +30,17 @@ void GlibResizeItem(int16_t group, int16_t index, int32_t new_size)
     if (delta == 0)
         return;
     MoveMem(glib, &header, sizeof(header));
+    GLIB_HEADER_SWAP(header);
     count = header.count;
     header.file_size += delta;
+    GLIB_HEADER_SWAP(header);
     MoveMem(&header, glib, sizeof(header));
     slot = ((struct GlibFile *)glib)->offsets;
     for (i = 0; i <= count; i++, slot++) {
         if (i <= index)
             continue;
         MoveMem(slot, &offset, 4);
+        BE_SWAP32(offset);
         if (i == index + 1) {
             /* the end of the entry: grow there, or cut the last bytes */
             change_at = offset;
@@ -45,6 +48,7 @@ void GlibResizeItem(int16_t group, int16_t index, int32_t new_size)
                 change_at += delta;
         }
         offset += delta;
+        BE_SWAP32(offset);
         MoveMem(&offset, slot, 4);
     }
     ResourceShift(group, change_at, delta);

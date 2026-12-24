@@ -17,6 +17,7 @@ int32_t GlibEntrySize(void *glib, int16_t entry)
     int32_t offsets[2];        /* this entry, the next one */
 
     MoveMem(glib, &header, sizeof(header));
+    GLIB_HEADER_SWAP(header);
     if (header.magic != GLIB_MAGIC) {
         ShowError(MsgLBISizeBadLib);
         return 0;
@@ -26,5 +27,5 @@ int32_t GlibEntrySize(void *glib, int16_t entry)
         return 0;
     }
     MoveMem(&((struct GlibFile *)glib)->offsets[entry], offsets, 8);
-    return offsets[1] - offsets[0];
+    return BE32(offsets[1]) - BE32(offsets[0]);
 }

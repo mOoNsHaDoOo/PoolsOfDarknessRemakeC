@@ -617,12 +617,13 @@ int32_t ReadMusicFile(int16_t file)
     FileRead(file, &SongLibrary, sizeof(SongLibrary));
     FileRead(file, SongOffsets, (SongLibrary.song_count + 1) * 2);
     if (MusicBuffer == NULL) {
-        MusicBuffer = AllocBlockShort(SongOffsets[SongLibrary.song_count]);
+        MusicBuffer = AllocBlockShort(BE16U(SongOffsets[SongLibrary.song_count]));
         if (MusicBuffer == NULL) {
             ShowError(MsgNoMemoryMLoad);
             return 0;
         }
     }
-    return (int16_t)(FileRead(file, MusicBuffer, SongOffsets[SongLibrary.song_count])
-                  == (int16_t)SongOffsets[SongLibrary.song_count]);
+    /* (the offsets keep the big-endian order of the file: pod_endian.h) */
+    return (int16_t)(FileRead(file, MusicBuffer, BE16U(SongOffsets[SongLibrary.song_count]))
+                  == (int16_t)BE16U(SongOffsets[SongLibrary.song_count]));
 }

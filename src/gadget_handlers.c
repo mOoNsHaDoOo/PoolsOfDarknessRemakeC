@@ -107,7 +107,7 @@ void PlaySampleAtRate(int16_t sample, int16_t rate, int16_t times)
         return;
     s = FindSample(sample);
     MoveMem(s, &saved_rate, 2);
-    new_rate = rate;
+    new_rate = BE16U(rate);
     MoveMem(&new_rate, s, 2);
     while (--times >= 0) {
         PlaySample(s);
@@ -168,8 +168,8 @@ void PlaySample(void *sample)
     int32_t length;
     int32_t period;
 
-    rate = s->rate;
-    length = s->length;
+    rate = BE16U(s->rate);
+    length = SAMPLE_LENGTH(s);
     period = ((int32_t)rate / 2 + SAMPLE_CLOCK) / (int32_t)rate;    /* rounded */
     if (SamplePlaying) {
         WaitIO(AudioChannelRequests[0].request);

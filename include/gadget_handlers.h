@@ -5,11 +5,23 @@
 #define POD_GADGET_HANDLERS_H
 
 /* a sampled sound (resource): rate, length, then the 8-bit samples */
+/* (big-endian, as in the file; on the host the long is not aligned to 4
+ * bytes, so it is kept as bytes there: SAMPLE_LENGTH reads it) */
+#ifdef POD_HOST
+struct Sample {
+    uint16_t rate;
+    uint8_t length[4];
+    uint8_t data[1];
+};
+#define SAMPLE_LENGTH(s)  BE_GET32((s)->length)
+#else
 struct Sample {
     uint16_t rate;                         /* samples per second */
     uint32_t length;                       /* bytes of data */
     uint8_t data[1];                       /* signed 8-bit samples */
 };
+#define SAMPLE_LENGTH(s)  ((s)->length)
+#endif
 
 /* messages sent to the handler of a gadget: handler(gadget, message, ...) */
 #define GMSG_INIT          0    /* the dialog starts */

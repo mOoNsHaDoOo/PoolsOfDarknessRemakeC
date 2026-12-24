@@ -60,6 +60,6 @@ void LoadGlibFile(int16_t disk, char *name, int16_t group)
                      FUNCTION_AS(FileCallback, ReadGlibCallback));
     }
     MoveMem(ResourceAddr(group), header, GLIB_HEADER_SIZE);
-    if (header[0] != GLIB_MAGIC)
+    if (BE32(header[0]) != GLIB_MAGIC)
         ShowError(MsgBadLib, file_name);
 }

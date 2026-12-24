@@ -108,6 +108,8 @@ void CreateEmptyGlib(char *name, int16_t group, int32_t type)
         header.packing = GLIB_PACK_NONE;
         header.index_type = 0;
         header.type = type;
+        GLIB_HEADER_SWAP(header);
+        BE_SWAP32(end_offset);
         AppendToLastGroup(&header, sizeof(header));
         AppendToLastGroup(&end_offset, sizeof(end_offset));
     }
@@ -136,8 +138,10 @@ void GlibInsertItem(int16_t group, int16_t index, int32_t size)
     if (size < 0)
         ShowError(MsgInsertInvalidSize, size);
     MoveMem(glib, &header, sizeof(header));
+    GLIB_HEADER_SWAP(header);
     count = ++header.count;
     header.file_size += size + sizeof(offset);
+    GLIB_HEADER_SWAP(header);
     MoveMem(&header, glib, sizeof(header));
     ResourceShift(group,
                   (int32_t)sizeof(struct GlibHeader) + (int32_t)(index + 1) * sizeof(int32_t), 4);
@@ -146,13 +150,16 @@ void GlibInsertItem(int16_t group, int16_t index, int32_t size)
         /* the new slot (index + 1) keeps the previous offset */
         if (i != index + 1) {
             MoveMem(slot, &offset, sizeof(offset));
+            BE_SWAP32(offset);
             offset += sizeof(offset);
         }
         if (i == index)
             insert_at = offset;
         else if (i > index)
             offset += size;
+        BE_SWAP32(offset);
         MoveMem(&offset, slot, sizeof(offset));
+        BE_SWAP32(offset);
     }
     ResourceShift(group, insert_at, size);
 }

@@ -266,10 +266,10 @@ static int16_t envelope_step(struct SndVoice *voice, int32_t ticks)
             return 1;
         }
         voice->env_left = instrument->attack_points;
-        voice->seg_left = (int32_t)env->time << 8;
+        voice->seg_left = (int32_t)BE16U(env->time) << 8;
         voice->state = SVS_ATTACK;
         voice->elapsed = ticks;
-        voice->slope = SndEnvSlope((int32_t)env->level, env->time);
+        voice->slope = SndEnvSlope((int32_t)BE16U(env->level), BE16U(env->time));
     } else if (voice->state == SVS_RELEASE_START) {
         env = instrument->release;
         voice->env = env;
@@ -278,10 +278,10 @@ static int16_t envelope_step(struct SndVoice *voice, int32_t ticks)
             return 0;
         }
         voice->env_left = instrument->release_points;
-        voice->seg_left = (int32_t)env->time << 8;
+        voice->seg_left = (int32_t)BE16U(env->time) << 8;
         voice->state = SVS_RELEASE;
         voice->elapsed = ticks;
-        voice->slope = SndEnvSlope((int32_t)env->level - voice->level, env->time);
+        voice->slope = SndEnvSlope((int32_t)BE16U(env->level) - voice->level, BE16U(env->time));
     }
     if (voice->state == SVS_SUSTAIN)
         return 1;
@@ -291,7 +291,7 @@ static int16_t envelope_step(struct SndVoice *voice, int32_t ticks)
     if (!NEGATIVE32((uint32_t)ticks - (uint32_t)voice->seg_left)) {
         /* end of the segment: its level, then the next point */
         env = voice->env;
-        voice->level = env->level;
+        voice->level = BE16U(env->level);
         if (--voice->env_left == 0) {
             if (voice->state == SVS_RELEASE) {
                 voice->state = SVS_DONE;
@@ -303,8 +303,8 @@ static int16_t envelope_step(struct SndVoice *voice, int32_t ticks)
         }
         env++;
         voice->env = env;
-        voice->seg_left = (int32_t)env->time << 8;
-        voice->slope = SndEnvSlope((int32_t)env->level - voice->level, env->time);
+        voice->seg_left = (int32_t)BE16U(env->time) << 8;
+        voice->slope = SndEnvSlope((int32_t)BE16U(env->level) - voice->level, BE16U(env->time));
     } else {
         level = (int32_t)((uint32_t)voice->level + (uint32_t)voice->slope);
         if (level < 0)
