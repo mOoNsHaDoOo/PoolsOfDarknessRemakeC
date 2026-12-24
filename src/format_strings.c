@@ -85,7 +85,16 @@ void ConsolePrintfPutChar(int16_t c)
  */
 void ConsolePrintf(char *fmt, ...)
 {
+#ifdef POD_HOST
+    struct FormatArgs packed;
+    va_list args;
+
+    va_start(args, fmt);
+    FormatCore(fmt, FORMAT_VA(packed, args), ConsolePrintfPutChar, NULL);
+    va_end(args);
+#else
     FormatCore(fmt, (uint8_t *)(&fmt + 1), ConsolePrintfPutChar, NULL);
+#endif
 }
 
 /*
@@ -111,8 +120,18 @@ static void start_output(char **dest)
  */
 void FormatTo(char *dest, char *fmt, ...)
 {
+#ifdef POD_HOST
+    struct FormatArgs packed;
+    va_list args;
+
+    va_start(args, fmt);
+    start_output(&dest);
+    FormatCore(fmt, FORMAT_VA(packed, args), FormatToPutChar, NULL);
+    va_end(args);
+#else
     start_output(&dest);
     FormatCore(fmt, (uint8_t *)(&fmt + 1), FormatToPutChar, NULL);
+#endif
     *FormatToPtr = '\0';
 }
 
@@ -127,8 +146,17 @@ void DebugPrintf(char *fmt, ...)
 {
     char line[DEBUG_LINE_SIZE];
     int16_t length;
+#ifdef POD_HOST
+    struct FormatArgs packed;
+    va_list args;
+
+    va_start(args, fmt);
+    FormatTo(line, FmtRecursive2, fmt, FORMAT_VA(packed, args));
+    va_end(args);
+#else
 
     FormatTo(line, FmtRecursive2, fmt, (uint8_t *)(&fmt + 1));
+#endif
     length = (int16_t)strlen(line);
     Write(Output(), line, ((int32_t)length << 16) | (ADDR_TO_ULONG(line) >> 16));
 }
@@ -544,6 +572,32 @@ void FormatLongDigits(int32_t value, int16_t width, int16_t zero_pad, uint16_t b
 #endif
 }
 
+#ifdef POD_HOST
+/*
+ * FormatPackArgs (host only, see format_strings.h): copies the arguments
+ * of a va_list into the slots of packed; returns the first slot.
+ */
+uint8_t *FormatPackArgs(struct FormatArgs *packed, va_list args)
+{
+    int16_t i;
+
+    for (i = 0; i < FORMAT_ARGS_SLOTS; i++)
+        packed->slot[i] = va_arg(args, intptr_t);
+    return (uint8_t *)packed->slot;
+}
+
+/* (host) the functions given after extra, one for each letter of it */
+static FormatHandler *get_handlers(FormatHandler *handlers, char *extra, va_list more)
+{
+    int16_t i, count;
+
+    count = extra != NULL ? (int16_t)strlen(extra) : 0;
+    for (i = 0; i < FORMAT_MAX_HANDLERS; i++)
+        handlers[i] = i < count ? va_arg(more, FormatHandler) : NULL;
+    return handlers;
+}
+#endif
+
 /* skips the format up to after "%" followed by end */
 static void skip_to(char **fmt, char end)
 {
@@ -582,6 +636,9 @@ void FormatCore(char *fmt, uint8_t *args, FormatPutChar putc, char *extra, ...)
 {
     va_list more;
     FormatHandler *handlers;    /* the functions after extra */
+#ifdef POD_HOST
+    FormatHandler host_handlers[FORMAT_MAX_HANDLERS];
+#endif
     uint8_t *argp = args;
     int16_t repeat = 0;            /* %( count */
     char *repeat_start;         /* text repeated by %) */
@@ -591,7 +648,13 @@ void FormatCore(char *fmt, uint8_t *args, FormatPutChar putc, char *extra, ...)
     int8_t zero, c;
 
     va_start(more, extra);
+#ifdef POD_HOST
+    /* (the va_list of the host is no array of the arguments) */
+    handlers = get_handlers(host_handlers, extra, more);
+    va_end(more);
+#else
     handlers = (FormatHandler *)more;
+#endif
     for (;;) {
         c = *fmt++;
         if (c == '\0')
@@ -629,13 +692,13 @@ void FormatCore(char *fmt, uint8_t *args, FormatPutChar putc, char *extra, ...)
             /* fall through */
         case 'u':
             FormatDigits(value, width, zero, 10, putc);
-            argp += 2;
+            argp += FORMAT_WORD_SIZE;
             break;
         case 's':
             {
                 char *s = *(char **)argp;
 
-                argp += 4;
+                argp += FORMAT_PTR_SIZE;
                 if (s != NULL) {
                     while (*s) {
                         putc(*s++);
@@ -655,7 +718,7 @@ void FormatCore(char *fmt, uint8_t *args, FormatPutChar putc, char *extra, ...)
                 putc(value >> 8);
             }
             putc(value);
-            argp += 2;
+            argp += FORMAT_WORD_SIZE;
             break;
         case 'w':
             while (width > 2) {
@@ -664,16 +727,16 @@ void FormatCore(char *fmt, uint8_t *args, FormatPutChar putc, char *extra, ...)
             }
             putc(value);
             putc(value >> 8);
-            argp += 2;
+            argp += FORMAT_WORD_SIZE;
             break;
         case 'X':
         case 'x':
             FormatDigits(value, width, zero, 16, putc);
-            argp += 2;
+            argp += FORMAT_WORD_SIZE;
             break;
         case 'o':
             FormatDigits(value, width, zero, 8, putc);
-            argp += 2;
+            argp += FORMAT_WORD_SIZE;
             break;
         case 'l':
             long_arg = (int32_t *)argp;
@@ -699,18 +762,31 @@ void FormatCore(char *fmt, uint8_t *args, FormatPutChar putc, char *extra, ...)
                 width--;
                 *long_arg = -*long_arg;
             }
+#ifdef POD_HOST
+            /* (the long is in the low bytes of its slot) */
+            FormatLongDigits(*long_arg, width, zero, base & ~1, putc);
+            argp += FORMAT_PTR_SIZE;
+#else
             FormatLongDigits(*long_arg++, width, zero, base & ~1, putc);
             argp = (uint8_t *)long_arg;
+#endif
             break;
         case 'r':
             {
                 char *sub_fmt = *(char **)argp;
                 uint8_t *sub_args;
 
-                argp += 4;
+                argp += FORMAT_PTR_SIZE;
                 sub_args = *(uint8_t **)argp;
-                argp += 4;
+                argp += FORMAT_PTR_SIZE;
+#ifdef POD_HOST
+                /* (all the functions: the original passes the first only,
+                 * the others are read from its own stack frame) */
+                FormatCore(sub_fmt, sub_args, putc, extra, handlers[0], handlers[1],
+                           handlers[2], handlers[3]);
+#else
                 FormatCore(sub_fmt, sub_args, putc, extra, handlers[0]);
+#endif
             }
             break;
         case '+':
@@ -723,7 +799,7 @@ void FormatCore(char *fmt, uint8_t *args, FormatPutChar putc, char *extra, ...)
             if (width == 0) {
                 operand = value;
                 width = value;
-                argp += 2;
+                argp += FORMAT_WORD_SIZE;
                 value = *(int16_t *)argp;
                 c = *fmt++;
                 goto dispatch;
@@ -761,12 +837,12 @@ void FormatCore(char *fmt, uint8_t *args, FormatPutChar putc, char *extra, ...)
             value = width;
             goto next_char;
         case 'g':
-            argp = args + (int32_t)width * 2;
+            argp = args + (int32_t)width * FORMAT_WORD_SIZE;
             break;
         case '(':
             repeat = value;
             repeat_start = fmt;
-            argp += 2;
+            argp += FORMAT_WORD_SIZE;
             if (repeat == 0)
                 skip_to(&fmt, ')');
             break;
@@ -775,7 +851,7 @@ void FormatCore(char *fmt, uint8_t *args, FormatPutChar putc, char *extra, ...)
                 fmt = repeat_start;
             break;
         case '[':
-            after_choice = argp + 2;
+            after_choice = argp + FORMAT_WORD_SIZE;
             while (*fmt && value > 0) {
                 if (*fmt++ != '%')
                     continue;

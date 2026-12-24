@@ -7,7 +7,15 @@
 
 /* the parts of the exec and input.device structures used */
 struct PodIOStdReq {                    /* struct IOStdReq */
+#ifdef POD_HOST
+    /* (host: the message node takes 24 bytes, its name being a pointer of
+     * 8: the fields that follow are where they are in the other requests,
+     * struct TimeRequest, IOStdRequest and PodIOAudio, so that host/ can
+     * read any request through this one) */
+    uint8_t node[24];
+#else
     uint8_t node[14];
+#endif
     void *reply_port;                   /* $0E */
     uint16_t length;
     void *device;
@@ -48,7 +56,11 @@ void SliderDrawKnob(Gadget *slider, int16_t old_pos, int16_t new_pos);
 void SliderUpdate(Gadget *slider, int16_t old_value);
 int8_t SliderArrowRepeat(Gadget *slider, int16_t y, int16_t x, int16_t picture, int16_t step);
 int8_t SliderDragKnob(Gadget *slider, int16_t grab_offset);
+#ifdef POD_HOST
+int32_t SliderHandler(Gadget *slider, int16_t message, int16_t high, int16_t low);
+#else
 int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg);
+#endif
 void MouseButtonEvent(int16_t code, int16_t y, int16_t x);
 int32_t __saveds InputHandler(struct PodInputEvent *events);
 void InputPollNop(void);

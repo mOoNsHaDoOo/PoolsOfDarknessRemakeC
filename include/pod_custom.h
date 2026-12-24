@@ -60,8 +60,17 @@ extern uint8_t HostCiaaRegs[0x10];      /* $BFE001, $BFE101, ... */
 
 #define CUSTOM ((volatile struct CustomChips *)CUSTOM_ADDR(0))
 
-/* high byte of DMACONR, as the original tests it (btst #6 on $DFF002) */
-#define DMACONR_HIGH_BYTE (*(volatile uint8_t *)&CUSTOM->dmaconr)
+/* high byte of DMACONR, as the original tests it (btst #6 on $DFF002);
+ * DMACONR_HIGH(reg): the same through the union of the word and its high
+ * byte (struct CustomBlit, blitter.h).  The host is little-endian: the
+ * byte at the address of the word is the low one there */
+#ifdef POD_HOST
+#define DMACONR_HIGH_BYTE  ((uint8_t)(CUSTOM->dmaconr >> 8))
+#define DMACONR_HIGH(reg)  ((uint8_t)((reg).word >> 8))
+#else
+#define DMACONR_HIGH_BYTE  (*(volatile uint8_t *)&CUSTOM->dmaconr)
+#define DMACONR_HIGH(reg)  ((reg).high)
+#endif
 #define BLITTER_BUSY_BIT  0x40
 
 #endif

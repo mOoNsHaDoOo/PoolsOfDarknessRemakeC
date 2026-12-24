@@ -318,9 +318,12 @@ void PrintFmtPutChar(int16_t c)
 void PrintFormatted(char *format, ...)
 {
     va_list args;
+#ifdef POD_HOST
+    struct FormatArgs packed;
+#endif
 
     va_start(args, format);
-    FormatCore(format, (uint8_t *)args, PrintFmtPutChar,
+    FormatCore(format, FORMAT_VA(packed, args), PrintFmtPutChar,
                PrintFmtCommands, PrintFmtSetRow, PrintFmtSetColumn, PrintFmtSetColour);
 }
 
@@ -332,11 +335,14 @@ void PrintFormatted(char *format, ...)
 void PrintAtColour(int16_t y, int16_t x, int16_t colour, char *format, ...)
 {
     va_list args;
+#ifdef POD_HOST
+    struct FormatArgs packed;
+#endif
 
     va_start(args, format);
     SetTextColour(colour);
     SetTextPos(y, x);
-    PrintFormatted(FmtNested2, format, args);
+    PrintFormatted(FmtNested2, format, FORMAT_VA(packed, args));
 }
 
 /*
@@ -348,6 +354,9 @@ void ShowError(char *format, ...)
 {
     int8_t on_visible;
     va_list args;
+#ifdef POD_HOST
+    struct FormatArgs packed;
+#endif
 
     va_start(args, format);
 
@@ -356,7 +365,7 @@ void ShowError(char *format, ...)
     FillRect(ERROR_TOP, ERROR_LEFT, ERROR_BOTTOM, ERROR_RIGHT, COLOUR_WHITE);
     SetTextColour(COLOUR_BLACK_ON_WHITE);
     SetTextPos(ERROR_TOP, ERROR_LEFT);
-    PrintFormatted(FmtError, format, args);
+    PrintFormatted(FmtError, format, FORMAT_VA(packed, args));
     ErrorBuzz();
     FlushInput();
     while (!InputPending())

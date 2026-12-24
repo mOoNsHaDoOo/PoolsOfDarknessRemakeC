@@ -18,6 +18,35 @@ typedef void (*FormatPutChar)(int16_t c);
 typedef void (*FormatHandler)(int16_t value, int16_t width, FormatPutChar putc, uint8_t **argp,
                               char **fmt);
 
+/* The arguments FormatCore reads: on the Amiga the bytes of the stack
+ * after the format (words of 2 bytes, longs and pointers of 4), passed
+ * as the address of the first one (`&fmt + 1', or a va_list, which is
+ * that address).  The host build (docs/PORTING.md) has no such bytes: a
+ * function that formats copies its `...' arguments into a FormatArgs,
+ * one slot of the size of a pointer for each argument whatever its type
+ * (on the 64-bit ABIs every integer or pointer argument takes one such
+ * slot; a word or a long is read from the low bytes of its slot), and
+ * FormatCore steps over the slots.  FORMAT_ARGS_SLOTS slots are copied
+ * whatever the number of arguments (the slots past the last argument
+ * hold whatever the stack of the caller holds, never read).
+ * FORMAT_VA(packed, args) is the argument pointer of a va_list. */
+#ifdef POD_HOST
+#include <stdarg.h>
+#define FORMAT_ARGS_SLOTS   32
+#define FORMAT_WORD_SIZE    sizeof(intptr_t)
+#define FORMAT_PTR_SIZE     sizeof(intptr_t)
+#define FORMAT_MAX_HANDLERS 4       /* the letters of `extra' (PrintFormatted: 3) */
+struct FormatArgs {
+    intptr_t slot[FORMAT_ARGS_SLOTS];
+};
+uint8_t *FormatPackArgs(struct FormatArgs *packed, va_list args);
+#define FORMAT_VA(packed, args)  FormatPackArgs(&(packed), args)
+#else
+#define FORMAT_WORD_SIZE    2
+#define FORMAT_PTR_SIZE     4
+#define FORMAT_VA(packed, args)  ((uint8_t *)(args))
+#endif
+
 /* a block of AllocBlock: the list link and the size, then the data */
 struct AllocHeader {
     struct AllocHeader *next;  /* the block allocated before (AllocBlockList) */

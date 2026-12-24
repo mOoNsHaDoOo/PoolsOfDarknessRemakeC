@@ -24,7 +24,7 @@ void BlitStart(int16_t keep)
     OwnBlitter();
     do {
         WaitBlit();
-    } while (CUSTOM_CHIPS.dmaconr.high & 0x40);
+    } while (DMACONR_HIGH(CUSTOM_CHIPS.dmaconr) & 0x40);
     for (i = 0; i < 6; i++)                     /* BLTCON0 ... BLTDPT */
         CUSTOM_CHIPS.blt_regs[i] = BlitShadow.longs[i];
     CUSTOM_CHIPS.blt_mods[0] = BlitShadow.longs[6];

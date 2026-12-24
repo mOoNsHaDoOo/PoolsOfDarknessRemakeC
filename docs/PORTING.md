@@ -175,24 +175,6 @@ e rilegge ciò che ha scritto (il blitter non è mai occupato).
 
 Fase 2 (schermo, input, tempo):
 
-* `FormatCore` e i suoi chiamanti (`FormatTo`, `ConsolePrintf`,
-  `DebugPrintf`, `PrintMessageV`, ...) leggono gli argomenti come byte
-  dello stack (`&fmt + 1`, `va_list` passato come `uint8_t *`), word da 2
-  byte e puntatori da 4: sull'host servono i `va_list` veri (o un
-  impacchettatore degli argomenti).  È il punto dove il programma si
-  ferma ora.
-* Funzioni chiamate con un prototipo diverso (`FUNCTION_AS`, i gestori dei
-  gadget chiamati con due word e letti come un long, `GadgetMessage`,
-  `GadgetDefaultHandler` e `SliderHandler` con l'indirizzo in due word):
-  sull'host gli argomenti in registri non si sovrappongono come sullo
-  stack del 68000.
-* Argomenti `0` (int, 4 byte) letti con `va_arg` come puntatori (8 byte) in
-  `AddUiGadget`: da passare come `0L`/`NULL`.
-* `struct` con l'indirizzo dei parametri (`(struct ArcArgs *)&from_x` in
-  `find_in_area.c`): i parametri non sono in fila in memoria sull'host.
-* Strutture che sovrappongono byte e word (`struct WordBytes` in
-  `menu_choice.c`, `dmaconr.high` in `blitter.h`): il byte alto è altrove
-  su una macchina little-endian.
 * Lo schermo: convertire i bitplane dello schermo visibile nella finestra
   SDL con la palette di `LoadRGB4`; `RectFill`, `ScrollRaster`, i puntatori
   (`SetPointer`).
@@ -203,7 +185,6 @@ Fase 2 (schermo, input, tempo):
 * timer.device, input.device (`InputHandlerEntry`), console.device
   (tastiera), gameport.device, il task della musica (`AddTask`) e il server
   del vertical blank (`AddIntServer`): oggi non partono.
-* I valori di `getreg()` che il chiamante lascia davvero (sopra).
 
 Fase 3 (file e record):
 
@@ -244,3 +225,78 @@ zero); `ScreenSetups` (le strutture `NewScreen`/`NewWindow` tenute come
 byte: i loro puntatori sono 0 sull'host, `OpenScreen` legge solo
 dimensioni e profondità); dimensioni non intere di `SpellSlotTable`,
 `KeypadDigitKeys`, `ShopItems`, `FontExtraGlyphs` (arrotondate per difetto).
+
+## Fase 2
+
+### Argomenti (p2a)
+
+Le parti dei sorgenti (`src/`, `include/`) che sull'host leggevano gli
+argomenti o i byte in un modo che vale solo sul 68000.  Tutto sotto
+`#ifdef POD_HOST` o in macro che per l'Amiga restano identiche: `build/pod`
+e gli oggetti di `build/cobj` non cambiano.
+
+* **`FormatCore`**: sull'Amiga riceve l'indirizzo degli argomenti sullo
+  stack (`&fmt + 1` o un `va_list`), word da 2 byte e long e puntatori da 4.
+  Sull'host chi formatta copia i suoi `...` in una `struct FormatArgs`
+  (`format_strings.h`): `FormatPackArgs` legge con `va_arg(…, intptr_t)`
+  32 posizioni (sugli ABI a 64 bit ogni argomento intero o puntatore ne
+  occupa una, qualunque sia il tipo; word e long si leggono dai byte bassi),
+  e `FormatCore` avanza di una posizione per argomento
+  (`FORMAT_WORD_SIZE`, `FORMAT_PTR_SIZE`, che sull'Amiga valgono 2 e 4;
+  `%g` conta le posizioni, `%ld` modifica il long nella sua posizione).
+  Le posizioni oltre l'ultimo argomento contengono quello che c'è sullo
+  stack del chiamante e non vengono lette.  `FORMAT_VA(packed, args)` è il
+  puntatore agli argomenti di un `va_list` (sull'Amiga il `va_list`
+  stesso): lo usano `ConsolePrintf`, `FormatTo`, `DebugPrintf`,
+  `PrintFormatted`, `PrintAtColour`, `ShowError`, `FormatText`, `PrintAt`,
+  `ShowMessageLine`, `ConsoleAskYesNo` e le `PrintMessage…`, anche dove il
+  `va_list` passa come argomento di un `%r`.  Le funzioni dopo `extra`
+  (`PrintFormatted`) sono lette con `va_arg`, e un `%r` le passa tutte
+  (l'originale passa solo la prima, le altre le trova nel proprio frame).
+  `InputNumber` passava `&first_arg` come argomenti del prompt: sull'host
+  il parametro va nella prima posizione di una `FormatArgs`.
+* **`SliderHandler`** è chiamato tramite `GadgetHandler` con due word che
+  sullo stack del 68000 sono il long `arg`: sull'host ha due parametri word
+  e ricompone il long.  `GadgetDefaultHandler` è chiamato solo direttamente
+  con il long (`ARG`), gli altri gestori leggono due word: vanno bene così.
+  Nessuno manda un indirizzo in due word con `GadgetMessage`.  Le
+  `FUNCTION_AS` (callback dei file che rendono un byte, una word o un long
+  e di cui si guarda solo il byte basso, gestori degli effetti che leggono
+  meno argomenti, `SliderArrowRepeat`/`SliderDragKnob` di cui si usa la
+  word bassa) funzionano anche con gli argomenti in registri.
+* **`AddUiGadget`**: controllate tutte le chiamate (dopo il preprocessore):
+  nelle posizioni lette come puntatore ci sono solo puntatori, `NULL`,
+  `0L` o `VA_ADDR(...)`, mai uno `0` int.
+* **Parametri come struttura**: `InFrontArc` e `FindInArea` passavano
+  l'indirizzo del primo parametro come `struct ArcArgs`/`AreaArgs`; sull'host
+  riempiono una struttura locale.  Nessun altro punto di `src/` usa
+  l'indirizzo di un parametro per leggere quelli dopo (cercati tutti gli
+  `&parametro`: gli altri sono variabili di uscita, `&pl` di `TriggerEvent`
+  è un `Player **`).
+* **Byte alto e byte basso**: `struct WordBytes` (`menu_choice.h`) ha sull'host
+  prima il byte basso; `DMACONR_HIGH(reg)` (`pod_custom.h`) sostituisce
+  `CUSTOM_CHIPS.dmaconr.high` in `BlitStart` e `BlitPatternRows`.
+* **Le richieste di I/O**: i campi dopo il nodo (porta di risposta, device,
+  unit, `command`, `error`) stanno sull'host allo stesso posto in
+  `PodIOStdReq`, `TimeRequest`, `IOStdRequest` e `PodIOAudio` (`command` a
+  56): `PodIOStdReq` ha un nodo di 24 byte e `PodIOAudio` una unit di 8,
+  così `host/` può leggere ogni richiesta come `PodIOStdReq` (prima
+  `DoIO` vedeva il comando 0 nelle richieste del timer).
+* **`getreg()`**: `GETREG_OR(reg, valore)` (`pod_regs.h`) dà sull'host un
+  valore scelto dove lo 0 di `HostGetReg` non va bene: `LoadGameFromWhere`
+  (A3, un puntatore: l'estensione delle partite salvate),
+  `StringStartsWith` e `StringIsPrefix` (D5: una lunghezza diversa da 0,
+  come quasi sempre nell'originale; con 0 un testo più corto sarebbe un
+  prefisso).  `AddItemToPlayer` (D2, l'oggetto da unire) e
+  `ReadDecodeTable` (D2, i byte da leggere) prendono sull'host la forma di
+  `POD_FIX_BUGS`.  Gli altri punti (48 in tutto con questi) leggono un valore usato
+  solo in casi che il gioco non produce (codici di muro diversi da 0, 1,
+  3 in `CombatBlockNorthWest`/`NorthEast`, direzioni oltre 8, nessuna
+  scelta, ...) o salvato e mai letto (A5 nei frame): lo 0 è un valore
+  definito che basta.
+
+Con questo il gioco supera la prima stampa: carica `always.TLB` e si
+ferma in `GlibConvert` con l'errore di intestazione della libreria (la
+firma è letta big-endian, fase 3); `ShowError` stampa il messaggio e
+`ErrorBuzz` aspetta che `GetTicks` avanzi (timer.device, p2c).
+

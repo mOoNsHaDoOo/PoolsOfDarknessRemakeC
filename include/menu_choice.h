@@ -29,10 +29,17 @@
 
 /* The two bytes of a word (high first): the menu functions pass on the
  * address of the low byte of their "all keys" argument. */
+#ifdef POD_HOST
+struct WordBytes {                      /* (host: little-endian, the low byte first) */
+    uint8_t low;
+    uint8_t high;
+};
+#else
 struct WordBytes {
     uint8_t high;
     uint8_t low;
 };
+#endif
 union WordOrBytes {                   /* a word variable seen as its bytes */
     int16_t word;
     struct WordBytes bytes;

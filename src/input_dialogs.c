@@ -187,13 +187,25 @@ int16_t InputNumber(int16_t min, int16_t max, char *prompt, int16_t first_arg)
     char typed[8];
     char prompt_text[80];
     int16_t digits, rest, value;
+#ifdef POD_HOST
+    struct FormatArgs packed;
+#endif
 
     /* room for the digits of max, and a sign */
     digits = (min < 0) ? 2 : 1;
     for (rest = -Abs(max); rest <= -10; rest /= 10)
         digits++;
+#ifdef POD_HOST
+    /* (host: the parameters are not the bytes FormatCore reads; the
+     * argument in the first of its slots) */
+    SetMem(&packed, sizeof(packed), 0);
+    packed.slot[0] = first_arg;
+    if (prompt != NULL)
+        FormatTo(prompt_text, FmtNumberPrompt, prompt, (uint8_t *)packed.slot);
+#else
     if (prompt != NULL)
         FormatTo(prompt_text, FmtNumberPrompt, prompt, &first_arg);
+#endif
     for (;;) {
         typed[0] = 0;
         if (!InputString(prompt != NULL ? prompt_text : NULL, typed, digits, first_arg))
@@ -321,9 +333,12 @@ void PrintMessageV(char *format, uint8_t *args)
 void PrintMessage(char *format, ...)
 {
     va_list args;
+#ifdef POD_HOST
+    struct FormatArgs packed;
+#endif
 
     va_start(args, format);
-    PrintMessageV(format, (uint8_t *)args);
+    PrintMessageV(format, FORMAT_VA(packed, args));
 }
 
 /*
@@ -333,10 +348,13 @@ void PrintMessage(char *format, ...)
 void PrintMessageNoWait(char *format, ...)
 {
     va_list args;
+#ifdef POD_HOST
+    struct FormatArgs packed;
+#endif
 
     va_start(args, format);
     SelectDrawBuffer(1);
-    PrintMessageV(format, (uint8_t *)args);
+    PrintMessageV(format, FORMAT_VA(packed, args));
 }
 
 /*
@@ -348,10 +366,13 @@ void PrintMessageNoWait(char *format, ...)
 void PrintMessageWait(char *format, ...)
 {
     va_list args;
+#ifdef POD_HOST
+    struct FormatArgs packed;
+#endif
 
     va_start(args, format);
     SelectDrawBuffer(1);
-    PrintMessageV(format, (uint8_t *)args);
+    PrintMessageV(format, FORMAT_VA(packed, args));
     if (MessageBeepFlag)
         Beep();
     if (WaitPointerImage >= 0)
@@ -375,12 +396,15 @@ int16_t MessageAskYesNo(char *format, ...)
     int8_t clicked, inside;
     int8_t answer;
     va_list args;
+#ifdef POD_HOST
+    struct FormatArgs packed;
+#endif
 
     va_start(args, format);
 
     SelectDrawBuffer(1);
     if (format != NULL)
-        PrintMessageV(format, (uint8_t *)args);
+        PrintMessageV(format, FORMAT_VA(packed, args));
     Beep();
     FlushInput();
     for (;;) {

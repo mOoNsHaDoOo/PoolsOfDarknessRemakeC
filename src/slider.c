@@ -301,8 +301,17 @@ int8_t SliderDragKnob(Gadget *slider, int16_t grab_offset)
  * Handler of the slider gadgets.  GMSG_HOTKEY1 sets the value here (the
  * slider has no hotkey), GMSG_VALUE and GMSG_WIDTH move the knob.
  */
+#ifdef POD_HOST
+/* (host) it is called through GadgetHandler with the two words: on the
+ * 68000 stack they are the long arg, high word first; on the host they
+ * are two arguments of their own */
+int32_t SliderHandler(Gadget *slider, int16_t message, int16_t high, int16_t low)
+{
+    int32_t arg = ((int32_t)high << 16) | (uint16_t)low;
+#else
 int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
 {
+#endif
     int16_t arg1 = (int16_t)(arg >> 16);
     int16_t arg2 = (int16_t)arg;
     int8_t horizontal;

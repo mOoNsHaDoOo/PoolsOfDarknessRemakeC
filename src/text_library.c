@@ -102,8 +102,9 @@ int16_t LoadGlibItem(int16_t disk, char *name, int16_t entry, uint8_t *dest)
  */
 int32_t ReadDecodeTable(int16_t file)
 {
-#ifdef POD_FIX_BUGS
-    /* fixed: the size of the file also when the buffer exists */
+#if defined(POD_FIX_BUGS) || defined(POD_HOST)
+    /* fixed: the size of the file also when the buffer exists (host:
+     * there is no D2 left by the caller) */
     int16_t size = (int16_t)FileSize(file);
 
     if (DecodeTableBuffer == NULL) {

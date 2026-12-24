@@ -437,6 +437,9 @@ void PrintAt(int16_t column, int16_t row, int16_t colour, int16_t background, ch
 {
     char text[41];
     va_list args;
+#ifdef POD_HOST
+    struct FormatArgs packed;
+#endif
     int16_t text_y;
     int16_t top, left, right, bottom, length, scratch;
     uint8_t col = (uint8_t)column;
@@ -445,7 +448,7 @@ void PrintAt(int16_t column, int16_t row, int16_t colour, int16_t background, ch
     uint8_t bg = (uint8_t)background;
 
     va_start(args, format);
-    FormatTo(text, FmtIndirect, format, args);
+    FormatTo(text, FmtIndirect, format, FORMAT_VA(packed, args));
     va_end(args);
     UpdateScreen();
     if (bg == 0) {
