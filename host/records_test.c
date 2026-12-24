@@ -310,7 +310,9 @@ static void monster(int16_t number)
     PoolAlloc(&pl, PLAYER_SIZE, &PlayerPool);
     SetMem(pl, PLAYER_SIZE, 0);
     ReadMonsterRecord(number, 0, pl);
-    printf("  monster %d:\n", number);
+    printf("  monster %d: xp %u, AC base %d, THAC0 base %d, move %d, hit dice %d, items %s\n",
+           number, pl->monster_xp, pl->armor_class_base, pl->thac0_base, pl->movement_base,
+           pl->highest_level, pl->items != NULL ? "yes" : "no");
     show_player(pl);
     FreePlayer(&pl);
 }
@@ -344,7 +346,8 @@ int HostRecordsTest(void)
 
         SetColourMode(1);                  /* the screen and the resources, as GameMain */
         InitSystem(1, args, 0x96, 400);
-        monster((int16_t)atoi(getenv("POD_TEST_MONSTER")));
+        for (i = 1; i <= atoi(getenv("POD_TEST_MONSTER")); i++)
+            monster((int16_t)i);
     }
 
     printf("records test: %d failed\n", failures);

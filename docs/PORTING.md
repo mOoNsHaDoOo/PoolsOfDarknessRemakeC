@@ -602,9 +602,23 @@ ricalcolati da `RecalcStats` dopo la lettura) e `VaultA.DAT` riscritti
 sono uguali agli originali in ogni campo, e byte per byte salvo gli
 indirizzi e il riempimento; `T_*` e `T2_*` sono uguali.
 
-Resta: `POD_TEST_MONSTER=n` legge anche il mostro n di `MONCHA.GLB`, ma
-oggi si ferma su "Invalid Library File" (le librerie sono big-endian,
-parte p3a); i file da importare dai giochi precedenti non sono stati
-provati con un file vero.  Il gioco stesso arriva ancora solo a
-`always.TLB` (p3a): creare, caricare e salvare personaggi e partite dai
-menu si potrà provare quando arriva al menu principale.
+`POD_TEST_MONSTER=n` (con `POD_TEST_RECORDS`) apre anche lo schermo e le
+risorse come `GameMain` e legge i mostri da 1 a n di `MONCHA.GLB` (ordine
+dei byte del PC): nomi, punti esperienza, dadi vita, armatura plausibili.
+
+**Nel gioco** (dopo la fase 3, risorse): dal menu del party "Load saved
+game" carica la partita A (6 personaggi, armatura e punti ferita come
+nell'originale; la scheda del personaggio è giusta), "Save current game"
+la salva in B e `tools/check_records.py SAVGAMA.PTY SavGamB.pty` non trova
+differenze; "Create character" crea e salva `TESTER.pc` (404 byte più
+gli oggetti iniziali), "Add character" lo elenca con `HOPE` (nomi letti dai
+file) e li aggiunge al party.  Per esempio:
+
+```bash
+SDL_VIDEODRIVER=dummy POD_DATA=/tmp/pod POD_SCREENSHOT=party.bmp \
+    POD_KEYS="w3000 esc w4000 p w3000 l w2000 p w2000 a w6000 s w3000 b w6000 quit" \
+    build/host/pod                                  # carica A, salva in B
+```
+
+Resta: nessun file di importazione vero (dai giochi precedenti) è stato
+provato, solo quello costruito dal test.
