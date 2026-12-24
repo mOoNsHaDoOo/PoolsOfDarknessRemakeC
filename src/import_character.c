@@ -11,6 +11,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_game.h"
+#include "pod_records.h"
 
 
 /* TryLoadFile: the save disk (lower case), only in the drive it was last
@@ -165,24 +166,25 @@ int8_t WriteCharacterFile(int16_t file)
         count++;
     items = LoadTarget->items;
     LoadTarget->items = LONG_TO_ADDR(Item *, count);    /* the file keeps the count here */
-    failed = FileWrite(file, LoadTarget, PLAYER_SIZE) != PLAYER_SIZE;
+    failed = FILE_WRITE_RECORD(file, LoadTarget, PLAYER_SIZE, Player) != PLAYER_SIZE;
     LoadTarget->items = items;
 
     for (it = LoadTarget->items; it != NULL && !failed; it = it->next) {
-        failed = FileWrite(file, &it->type, ITEM_DISK_SIZE) != ITEM_DISK_SIZE;
+        failed = FILE_WRITE_RECORD(file, &it->type, ITEM_DISK_SIZE, ItemDisk) != ITEM_DISK_SIZE;
         if (!failed && it->type == IT_BUNDLE) {
             inside = it;
             for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
                 if (!failed) {
                     inside = inside->contents;
-                    failed = FileWrite(file, &inside->type, ITEM_DISK_SIZE) != ITEM_DISK_SIZE;
+                    failed = FILE_WRITE_RECORD(file, &inside->type, ITEM_DISK_SIZE, ItemDisk)
+                             != ITEM_DISK_SIZE;
                 }
             }
         }
     }
 
     for (ef = LoadTarget->effects; ef != NULL && !failed; ef = ef->next)
-        failed = FileWrite(file, ef, EFFECT_SIZE) != EFFECT_SIZE;
+        failed = FILE_WRITE_RECORD(file, ef, EFFECT_SIZE, Effect) != EFFECT_SIZE;
 
     return (int8_t)!failed;
 }

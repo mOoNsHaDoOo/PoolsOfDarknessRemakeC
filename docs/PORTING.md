@@ -181,23 +181,6 @@ Fase 3 (file e record):
 
 * Tutti i file sono big-endian: oggi si leggono così come sono (la firma di
   `pod.mx` non viene riconosciuta).
-* Dimensioni dei record: 61 strutture hanno sull'host un'altra dimensione
-  (puntatori da 8 byte, `int32_t` allineati a 4): `Player` 404 → 480 byte,
-  `Item` 70 → 88, `Effect` 10 → 16, `TextLine` 46 → 56, `Gadget` 32 → 48,
-  `CombatTurn`, `Cloud`, `MemPool`, `Body`, le richieste di I/O, ...  Le
-  costanti `PLAYER_SIZE`, `ITEM_SIZE`, `EFFECT_SIZE`, `TEXT_LINE_SIZE`
-  (`pod_shared.h`) si usano sia per i file sia in memoria (`MoveMem`,
-  `SetMem`, `ClearMem`, `PoolAlloc`/`PoolFree` in `icon_editor.c`,
-  `new_character.c`, `import_character.c`, `read_monster_record.c`,
-  `combat_display.c`, `make_item.c`, `menu_bar.c`, ...): sull'host
-  copiano o puliscono solo la parte iniziale del record.  Per i file
-  servono le conversioni da `tools/structs.json`; in memoria `sizeof`.
-  Già sistemati per l'avvio: i pool dei record (`init_pool` in
-  `spell_burst.c`: oltre 32767 byte, `AllocBlock` invece di
-  `AllocBlockShort`) e `argv` (`ParseCommandLine`).
-* I campi dei record che nei file tengono numeri al posto di puntatori
-  (`Player.items` come contatore in `read_character_file.c` e
-  `import_character.c`).
 * Le letture che continuano negli oggetti successivi
   (`FileRead(&PartyX, POSITION_SIZE)`, `DiseaseEffects[4]` "sic"): sull'host
   gli oggetti non sono necessariamente contigui (allineamenti diversi).
@@ -473,3 +456,88 @@ viene salvato.
 Resta: il joystick (gameport.device con un game controller di SDL), le
 tastiere non US (la keymap è US e i tasti si leggono per posizione), il
 suono (fase 4).
+
+## Fase 3
+
+### Record e salvataggi (p3b)
+
+I record che stanno sia nei file sia in memoria: personaggi (`.pc`),
+partite salvate (`.pty`), il caveau (`Vault?.DAT`), i personaggi
+importati, `ITEM.DAT`, i mostri.  I file restano quelli dell'Amiga
+(big-endian, int a 16 bit, puntatori da 4 byte, allineamento a word): un
+file scritto dalla build host è quello che scrive l'Amiga.
+
+* **Convertitori generati**: `tools/gen_records.py` legge le strutture C
+  di `include/` (pycparser, con i tipi di `tools/gen_hostdata.py`), le
+  scompone in numeri, puntatori e sequenze di byte e scrive al momento
+  della build `build/host/records_table.c` (non si committa, non contiene
+  dati del gioco): per ogni campo la posizione nel file, quella in memoria
+  (un `offsetof`, quindi la dà il compilatore), le due dimensioni e il
+  tipo; ogni posizione in memoria calcolata dal generatore è verificata
+  dal compilatore, e le dimensioni di `Player`, `Item`, `Effect` sono
+  confrontate con `tools/structs.json`.  Record: `Player` (404 byte nel
+  file, 480 in memoria), `Item` (70/88), `ItemDisk` (la parte di `Item`
+  da `type` in poi, `ITEM_DISK_SIZE`: 20/24), `Effect` (10/16),
+  `ImportRecord` (340/368), `ItemRecord` (20/20), `Word`, `Long`.
+  `host/records.c` converte: i numeri dal big-endian nel campo host della
+  loro dimensione (`ULONG` diventa 8 byte), i puntatori come il valore a
+  32 bit del file (nei file dei personaggi `Player.items` è il numero di
+  oggetti e `Player.effects` "ci sono effetti": restano numeri; scritto,
+  un puntatore è l'indirizzo a 32 bit, come sull'Amiga, perché la memoria
+  del gioco è sotto i 2 GB).
+* **Nei sorgenti** (`include/pod_records.h`, per l'Amiga le chiamate
+  originali): `FILE_READ_RECORD(file, p, lunghezza, Record)` e
+  `FILE_WRITE_RECORD` al posto di `FileRead`/`FileWrite` di un record
+  (sull'host restituiscono la lunghezza del chiamante quando il record del
+  file è passato tutto, così i confronti dell'originale restano);
+  `FILE_READ_RECORDS`/`FILE_WRITE_RECORDS` per gli array di numeri o di
+  `ItemRecord` (scambiati sul posto; la scrittura passa da una copia);
+  `RECORD_FROM_PC` per il record dei mostri, che è nell'ordine dei byte
+  del PC (sull'host il convertitore lo legge little-endian e gli
+  `SwapWord`/`SwapLong` di `ReadMonsterRecord` sono solo per l'Amiga);
+  `RECORD_OFFSET(Player, name)` per la posizione di un campo nel file
+  (`ReadCharFileName`).  Usati in `read_character_file.c`,
+  `import_character.c` (`WriteCharacterFile`), `read_import_character.c`,
+  `read_import_party.c`, `read_save_game.c`, `write_save_game.c`,
+  `vault.c`, `reset_game_state.c` (`ITEM.DAT` è convertito alla lettura:
+  in memoria `ItemDataBlock` è nell'ordine dell'host, e il riempimento
+  delle partite e del caveau, scritto da lì, torna big-endian),
+  `read_monster_record.c`, `scan_character_files.c`.
+* **In memoria**: `PLAYER_SIZE`, `ITEM_SIZE`, `EFFECT_SIZE`,
+  `TEXT_LINE_SIZE` (`pod_shared.h`) sono sull'host `sizeof` della
+  struttura: `MoveMem`, `SetMem`, `ClearMem`, `CopyBytes`,
+  `PoolAlloc`/`PoolFree` copiano e puliscono il record intero.
+* Una lettura corta lascia nel record i campi letti per intero
+  (sull'Amiga anche i byte di un campo letto a metà): il gioco la tratta
+  comunque come un errore.
+
+**Prova**: `POD_TEST_RECORDS=1` (`host/records_test.c`, eseguito da
+`RuntimeMain` al posto di `GameMain` con `HostTestEntry`, dopo
+`AllocGameMemory`) legge con le funzioni del gioco `ITEMS.DAT`,
+`ITEM.DAT`, `HOPE.pc`, `SAVGAMA.PTY` (6 personaggi), `VaultA.DAT`, li
+riscrive come `T_*`, li rilegge e li riscrive come `T2_*`; riempie un
+caveau (soldi, oggetti, un fascio di due oggetti) in `T_VaultX.DAT`;
+costruisce un personaggio da importare (nessun file di importazione è
+disponibile), ne controlla i numeri alle posizioni del record Amiga e lo
+legge con `ReadImportCharacter`; legge il nome di un personaggio come la
+lista del menu.  `tools/check_records.py` confronta poi campo per campo,
+con la disposizione di `tools/structs.json`, i file scritti con quelli
+originali (i puntatori solo come zero o non zero, il riempimento no):
+
+```bash
+cp -r build/uae/hd /tmp/pod      # una copia: il test scrive in SAVE
+SDL_VIDEODRIVER=dummy POD_TEST_RECORDS=1 POD_DATA=/tmp/pod build/host/pod
+python3 tools/check_records.py /tmp/pod/SAVE
+```
+
+Risultato: 0 controlli falliti; `HOPE.pc`, `SAVGAMA.PTY` (con i valori
+ricalcolati da `RecalcStats` dopo la lettura) e `VaultA.DAT` riscritti
+sono uguali agli originali in ogni campo, e byte per byte salvo gli
+indirizzi e il riempimento; `T_*` e `T2_*` sono uguali.
+
+Resta: `POD_TEST_MONSTER=n` legge anche il mostro n di `MONCHA.GLB`, ma
+oggi si ferma su "Invalid Library File" (le librerie sono big-endian,
+parte p3a); i file da importare dai giochi precedenti non sono stati
+provati con un file vero.  Il gioco stesso arriva ancora solo a
+`always.TLB` (p3a): creare, caricare e salvare personaggi e partite dai
+menu si potrà provare quando arriva al menu principale.

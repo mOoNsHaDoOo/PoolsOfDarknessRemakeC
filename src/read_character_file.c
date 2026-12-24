@@ -14,6 +14,7 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 #include "inventory_vars.h"
+#include "pod_records.h"
 
 /* messages of this module (code hunk) */
 extern __far char ExtCharacter[];        /* $357DA "pc" */
@@ -22,7 +23,7 @@ extern __far char MsgScrollsDropped[];   /* $35B74 */
 /* reads the file part of an item; true on an error */
 static int8_t read_item(int16_t file, struct Item *it)
 {
-    return (int8_t)(FileRead(file, &it->type, ITEM_DISK_SIZE) != ITEM_DISK_SIZE);
+    return (int8_t)(FILE_READ_RECORD(file, &it->type, ITEM_DISK_SIZE, ItemDisk) != ITEM_DISK_SIZE);
 }
 
 /*
@@ -59,7 +60,8 @@ int8_t ReadCharacterFile(int16_t file)
     int8_t dropped;
     uint8_t skip[ITEM_DISK_SIZE];
 
-    error = FileRead(file, LoadTarget, sizeof(struct Player)) != sizeof(struct Player);
+    error = FILE_READ_RECORD(file, LoadTarget, sizeof(struct Player), Player) !=
+            sizeof(struct Player);
     if (error)
         return 0;
     scrolls_read = 0;
@@ -167,7 +169,8 @@ int8_t ReadCharacterFile(int16_t file)
                 PoolAlloc(&LoadTarget->effects, sizeof(struct Effect), &EffectPool);
                 ef = LoadTarget->effects;
             }
-            error = FileRead(file, ef, sizeof(struct Effect)) != sizeof(struct Effect);
+            error = FILE_READ_RECORD(file, ef, sizeof(struct Effect), Effect) !=
+                    sizeof(struct Effect);
             more = ADDR_TO_LONG(ef->next);
             ef->next = NULL;
         }

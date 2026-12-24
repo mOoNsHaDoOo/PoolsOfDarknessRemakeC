@@ -8,6 +8,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_game.h"
+#include "pod_records.h"
 
 extern __far char NameItemDat[];        /* $2DDB6 */
 
@@ -86,7 +87,8 @@ void ResetGameState(void)
 int16_t ReadItemDataBlock(int16_t file)
 {
     SetMem(ItemDataBlock, ITEM_RECORDS * sizeof(struct ItemRecord), 0xff);
-    return FileRead(file, &ItemDataBlock[1], ITEM_FILE_SIZE) == ITEM_FILE_SIZE;
+    return FILE_READ_RECORDS(file, &ItemDataBlock[1], ITEM_FILE_SIZE, ItemRecord) ==
+           ITEM_FILE_SIZE;
 }
 
 /*

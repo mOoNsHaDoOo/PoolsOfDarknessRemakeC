@@ -82,7 +82,8 @@ HOST_CFLAGS    = -std=c89 $(HOST_FLAGS)
 HOST_LAYER_CFLAGS = -std=gnu99 $(HOST_FLAGS) $(HOST_SDL_CFLAGS)
 HSRC           = $(wildcard host/*.c)
 HOBJ           = $(patsubst src/%.c,$(HOST_DIR)/src/%.o,$(CSRC)) \
-                 $(patsubst host/%.c,$(HOST_DIR)/host/%.o,$(HSRC)) $(HOST_DIR)/hostdata.o
+                 $(patsubst host/%.c,$(HOST_DIR)/host/%.o,$(HSRC)) $(HOST_DIR)/hostdata.o \
+                 $(HOST_DIR)/records_table.o
 
 host: $(HOST_DIR)/pod
 
@@ -103,6 +104,14 @@ $(HOST_DIR)/hostdata.c: orig/pod.exe tools/gen_hostdata.py tools/names.json $(CS
 # (in the order of the original: the game reads past the end of some tables)
 $(HOST_DIR)/hostdata.o: $(HOST_DIR)/hostdata.c host/sasc_host.h
 	$(HOST_CC) $(HOST_CFLAGS) -fno-toplevel-reorder -c $< -o $@
+
+# phase 3: the tables of the records of the files (host/records.c)
+$(HOST_DIR)/records_table.c: tools/gen_records.py tools/gen_hostdata.py tools/structs.json \
+                             $(wildcard include/*.h) | $(HOST_DIR)/src
+	python3 tools/gen_records.py $@
+
+$(HOST_DIR)/records_table.o: $(HOST_DIR)/records_table.c host/sasc_host.h
+	$(HOST_CC) $(HOST_CFLAGS) -c $< -o $@
 
 $(HOST_DIR)/pod: $(HOBJ)
 	$(HOST_CC) -no-pie -o $@ $(HOBJ) $(HOST_SDL_LIBS)

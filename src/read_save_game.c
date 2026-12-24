@@ -10,6 +10,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_game.h"
+#include "pod_records.h"
 
 
 extern __far char CombatPicPrefix2[];    /* $36B72 prefix of the combat picture files */
@@ -30,9 +31,9 @@ int16_t ReadSaveGame(int16_t file)
     failed |= FileRead(file, &PartyX, POSITION_SIZE) != POSITION_SIZE;
     failed |= FileRead(file, &PrevGameMode, 1) != 1;
     failed |= FileRead(file, &GameMode, 1) != 1;
-    failed |= FileRead(file, &CurrentWallSet, 2) != 2;
-    failed |= FileRead(file, &CurrentWallSlot, 2) != 2;
-    failed |= FileRead(file, &members, 2) != 2;
+    failed |= FILE_READ_RECORD(file, &CurrentWallSet, 2, Word) != 2;
+    failed |= FILE_READ_RECORD(file, &CurrentWallSlot, 2, Word) != 2;
+    failed |= FILE_READ_RECORD(file, &members, 2, Word) != 2;
 
     GameLoaded = 1;
     GameVars->party_count = 0;
