@@ -200,9 +200,6 @@ Fase 2 (schermo, input, tempo):
   `struct BlitRegs` ha puntatori da 8 byte), `VHPOSR` (il driver audio vi
   aspetta il cambio di riga: con il registro finto si bloccherebbe), DMACON,
   i registri audio, il filtro (CIA A).
-* timer.device, input.device (`InputHandlerEntry`), console.device
-  (tastiera), gameport.device, il task della musica (`AddTask`) e il server
-  del vertical blank (`AddIntServer`): oggi non partono.
 * I valori di `getreg()` che il chiamante lascia davvero (sopra).
 
 Fase 3 (file e record):
@@ -244,3 +241,124 @@ zero); `ScreenSetups` (le strutture `NewScreen`/`NewWindow` tenute come
 byte: i loro puntatori sono 0 sull'host, `OpenScreen` legge solo
 dimensioni e profondità); dimensioni non intere di `SpellSlotTable`,
 `KeypadDigitKeys`, `ShopItems`, `FontExtraGlyphs` (arrotondate per difetto).
+
+## Fase 2
+
+### Tempo e input (p2c)
+
+Tutto in un solo thread (il codice del gioco non è rientrante), in
+`host/exec.c`, `host/devices.c` (nuovo) e `host/events.c` (nuovo):
+
+* **Il task della musica** (`AddTask`) è una coroutine con uno stack suo
+  da 256K (`ucontext`, come lo stack del gioco; i 768 byte di
+  `MUSIC_STACK_SIZE` non bastano sull'host).  Parte subito, come
+  sull'Amiga (priorità 1), e gira finché si blocca (`DoIO` del timer,
+  `WaitIO`, `Wait`); poi riprende quando il contesto principale fa un poll
+  e ciò che aspetta è arrivato.  `SetTaskPri(task, -1)` del task su se
+  stesso (alla fine di `InitMusicTimer`, prima del `for (;;)`) lo
+  parcheggia per sempre, `RemTask` lo toglie.  Niente thread veri.
+* **`HostPoll`** è il cuore: nel contesto principale, a ogni vertical
+  blank (50 Hz dal performance counter di SDL; al massimo 5 recuperati
+  dopo uno stallo) prende gli eventi SDL, chiama i server
+  `AddIntServer(INTB_VERTB)` (il driver della musica) e
+  `HostDisplayPresent()` (fase p2b; dichiarata `weak` finché non c'è);
+  poi completa le richieste di I/O scadute e fa girare i task pronti.  Lo
+  chiamano le funzioni con cui il gioco aspetta o interroga: `GetMsg`,
+  `SetSignal`, `Wait`, `WaitPort`, `WaitIO`, `DoIO`/`TR_GETSYSTIME`, e due
+  punti di `src/` sotto `POD_HOST`: `InputPollNop` (`slider.c`: i cicli che
+  aspettano solo il mouse, come `while (!GetMouseRelease(...))`) e il ciclo
+  di `StopMusicTask` (`open_game_port.c`).  Nelle attese il programma dorme
+  fino alla prossima scadenza; nei cicli di attesa attiva del gioco dorme
+  1 ms ogni 2000 poll a vuoto.  `SDL_QUIT` (anche il SIGTERM) chiude il
+  gioco con codice 0 (`HostExitGame`).
+* **Segnali e porte**: segnali veri per processo e task (`AllocSignal`,
+  `Signal`, `Wait`, `SetSignal`); le porte hanno la forma di `MsgPort`
+  (`struct SndMsgPort`: il driver della musica costruisce le sue), i
+  messaggi stanno in una lista dell'host (il nodo di una richiesta ha
+  sull'host una forma diversa per ogni struttura), la testa della lista
+  della porta è tenuta aggiornata e se il gioco svuota la lista da sé
+  (`SndStart`) si svuota anche quella dell'host; `PA_SIGNAL` segnala il
+  task della porta.
+* **Richieste di I/O**: ogni struttura del gioco ha sull'host una forma sua
+  (`TimeRequest`, `PodIOStdReq`, `IOStdRequest`, `PodIOAudio`: `io_Command`
+  a 56, 48, 56, 52 byte), quindi ogni device ha una base sua e il tipo di
+  una richiesta si riconosce dal campo `io_Device` (nel posto di
+  `PodIOStdReq` per input e console, in quello delle altre per timer,
+  gameport e audio).  `DoIO`, `SendIO`, `WaitIO`, `CheckIO`, `AbortIO`,
+  `BeginIO` come in exec: completata subito tiene `IOF_QUICK` e non si
+  risponde; se deve aspettare perde `IOF_QUICK` e alla fine va alla porta.
+* **timer.device**: `TR_GETSYSTIME` dall'orologio di SDL (secondi
+  dall'ora di avvio), `TR_ADDREQUEST` completata quando il tempo è passato
+  (il task della musica gira così 100 volte al secondo).
+* **input.device**: `IND_ADDHANDLER`/`IND_REMHANDLER`; il gestore
+  (`InputHandlerEntry`) riceve gli `InputEvent` fatti dagli eventi SDL:
+  `IECLASS_RAWKEY` con il codice raw della tastiera Amiga (tabella dagli
+  scancode SDL, posizione US; `+$80` al rilascio) e i qualificatori
+  (shift, caps lock, ctrl, alt, Amiga, tastierino, ripetizione, tasti del
+  mouse); `IECLASS_RAWMOUSE` con `IECODE_NOBUTTON` e la posizione assoluta
+  in pixel dello schermo (la finestra divisa per la sua scala: il gestore
+  del gioco, sotto Intuition, la mette in `MouseX`/`MouseY`) e i tasti
+  `IECODE_LBUTTON`/`RBUTTON`.
+* **console.device**: `CD_ASKKEYMAP` dà una keymap US (raw `$00-$3F`),
+  `CD_SETKEYMAP` la sostituisce (il gioco rimappa il tastierino a
+  `$B0+n`); i tasti premuti diventano caratteri con la keymap (shift, caps
+  lock, ctrl) o sequenze CSI (frecce `CSI A`...`D`, con shift `CSI T`,
+  `CSI S`, `CSI ' ' @`, `CSI ' ' A`; F1-F10 `CSI n ~`; Help `CSI ? ~`) e
+  vanno a una `CMD_READ` in attesa, uno alla volta (finché il gioco non ha
+  preso il carattere precedente, così l'ordine resta giusto fra le due
+  console); `CMD_WRITE` (solo il cursore spento) è ignorata.
+* **gameport.device** (mai usato dal gioco): nessun joystick,
+  `GPD_READEVENT` non finisce mai (finché `AbortIO`).
+* **audio.device** (senza suono, fase 4): allocazione dei canali
+  (`alloc_key`, `io_Unit` dalla mappa), una `CMD_WRITE` finisce quando i
+  suoi campioni sarebbero stati suonati (`lunghezza × periodo / 3546895`
+  s per ciclo, una dopo l'altra sullo stesso canale; `cycles` 0 mai),
+  `CMD_FLUSH`/`CMD_RESET` le finiscono con `IOERR_ABORTED`, `ADCMD_FINISH`
+  finisce quella in corso; la base ha versione 34, così
+  `SndWaitAudioDma` non aspetta il raster.
+
+**`POD_KEYS`**: input da script, per guidare il gioco anche con
+`SDL_VIDEODRIVER=dummy`.  Parole separate da spazi, ognuna 100 ms dopo la
+precedente (un tasto resta premuto 40 ms):
+
+| parola | effetto |
+|--------|---------|
+| `a` `1` `/` `?` | il tasto che scrive quel carattere (con shift se serve) |
+| `space` `return` `enter` `esc` `bs` `del` `tab` `up` `down` `left` `right` `help` | un tasto per nome |
+| `f1`...`f10`, `kp0`...`kp9`, `kp.`, `kp-` | tasti funzione e tastierino |
+| `S-x` `C-x` `A-x` | il tasto `x` con shift, ctrl o alt premuto |
+| `t:testo` | i tasti di ogni carattere del testo |
+| `w500` | aspetta 500 ms prima della parola successiva |
+| `wk` | aspetta che il gioco guardi l'input (poll del mouse o della tastiera, `Wait`), poi 100 ms |
+| `m160,100` | sposta il puntatore a x 160, y 100 dello schermo |
+| `lc` `rc` | clic del tasto sinistro / destro dove sta il puntatore |
+| `ld` `lu` `rd` `ru` | preme / rilascia il tasto sinistro / destro |
+| `quit` | chiude la finestra (`SDL_QUIT`) |
+
+Le parole diventano eventi SDL (`SDL_PushEvent`) che fanno la stessa strada
+di quelli veri (gli spostamenti del mouse dello script sono in pixel dello
+schermo, campo `which` dell'evento = `0x504F44`).  Esempio:
+
+```bash
+SDL_VIDEODRIVER=dummy POD_DATA=build/uae/hd POD_KEYS="wk w500 return wk lc w1000 quit" build/host/pod
+```
+
+**Prove**: `tools/host_test_p2c.sh` compila `host/exec.c`,
+`host/devices.c`, `host/events.c` e `host/memory.c` senza il gioco con
+`host/tests/p2c_test.c` e prova, ognuno in un processo suo: la durata di
+`TR_ADDREQUEST` e la risposta di `SendIO`, 25 vertical blank in 500 ms, un
+task come quello della musica (100 tick al secondo, fermato come fa
+`StopMusicTask`), segnali e porte (un task che aspetta un segnale), i tasti
+di `POD_KEYS` attraverso console.device con il tastierino rimappato, il
+mouse e i tasti attraverso il gestore di input.device, le scritture di
+audio.device (due cicli, `cycles` 0 e `CMD_FLUSH`), `quit`.
+
+Con le modifiche ancora in corso di p2a applicate in locale (non in
+questo ramo) il gioco arriva al primo `ShowError` di `GlibConvert` (file
+big-endian, fase 3), aspetta un tasto o un clic, e con `POD_KEYS` va avanti
+d'errore in errore fino al crash di `UnpackLZ` (fase 3); il task della
+musica gira a ~100 Hz, la CPU è quasi ferma nelle attese.
+
+Resta: il joystick (gameport.device con un game controller di SDL), le
+tastiere non US (la keymap è US e i tasti si leggono per posizione), il
+suono (fase 4).

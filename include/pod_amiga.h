@@ -26,6 +26,8 @@
 #define OFFSET_END       1
 #ifdef POD_HOST
 void *HostBaddr(int32_t bptr);          /* host/dos.c: the object of a BPTR */
+void HostPoll(void);                    /* host/events.c: time passes (busy waits) */
+void HostInputPoll(void);               /* host/events.c: the input is looked at */
 #define BADDR(bptr)      HostBaddr(bptr)
 #else
 #define BADDR(bptr)      ((void *)((uint32_t)(bptr) << 2))

@@ -33,8 +33,13 @@ extern __far char GamePortDeviceName[];     /* $54FE0 */
 void StopMusicTask(void)
 {
     MusicTaskRun = 0;
+#ifdef POD_HOST
+    while (MusicTaskAlive)
+        HostPoll();                     /* the music task runs only when the game polls */
+#else
     while (MusicTaskAlive)
         ;
+#endif
     RemTask(MusicTask);
     FreeMem(MusicTaskStack, MUSIC_STACK_SIZE);
     FreeMem(MusicTask, sizeof(struct TaskData));

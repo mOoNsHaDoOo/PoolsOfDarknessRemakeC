@@ -41,6 +41,40 @@ int HostPath(const char *amiga_name, char *out, size_t size, int must_exist);
 void HostExecInit(void);
 extern void *HostProcess;               /* what FindTask(NULL) returns */
 
+/* ---- phase 2, time and input (host/exec.c, host/events.c, host/devices.c).
+ * Everything runs in one thread.  The game's process is the "main"
+ * context; a task started with AddTask (the music task) is a coroutine
+ * with its own stack that runs when the main context polls (HostPoll)
+ * and gives the CPU back when it blocks (DoIO, WaitIO, Wait).  The vertical
+ * blank (50 Hz from the SDL clock), the SDL events, the input handler, the
+ * vertical blank servers and the completion of I/O requests also happen
+ * only in HostPoll, called by the exec functions the game waits or polls
+ * with (GetMsg, Wait, WaitIO, DoIO of the timer, ...). */
+/* exec.c: tasks, signals, message ports, interrupts */
+int HostInTask(void);                   /* running in a task, not in the main context */
+void HostBlock(int (*ready)(void *), void *arg); /* until ready(arg) is true */
+void HostRunTasks(void);                /* main context: the tasks that can run */
+void HostRunIntServers(int number);     /* the servers of an interrupt (5: vertical blank) */
+extern int HostInterruptsOff;           /* Disable() nesting */
+void HostPortPut(void *port, void *message);    /* PutMsg without the poll */
+int HostMessageQueued(void *message);   /* the message waits in a port */
+void HostMessageRemove(void *message);  /* takes it out of its port */
+/* devices.c: the I/O requests and the devices */
+void HostDevicesInit(void);
+void HostDevicesPoll(uint64_t now);     /* completes what is due */
+uint64_t HostDevicesNextDue(void);      /* when something is due (~0: nothing) */
+void *HostReplyPortOf(void *message);   /* mn_ReplyPort, whatever the request type */
+void HostInputEvent(int ie_class, int code, int qualifier, int x, int y);
+void HostConsoleRawKey(int code, int qualifier);
+/* events.c: the clock, the SDL events, POD_KEYS */
+void HostEventsInit(void);
+uint64_t HostMicros(void);              /* microseconds since the start */
+uint32_t HostEpochSeconds(void);        /* the system time at the start */
+void HostPoll(void);                    /* also declared in pod_amiga.h for src/ */
+void HostInputPoll(void);               /* the game looks at the input (InputPollNop) */
+void HostSleep(void);                   /* main context: until the next thing due */
+void HostNoteInputWait(void);           /* the game waits for input (POD_KEYS "wk") */
+
 /* ---- host/display.c */
 void HostDisplayInit(void);
 void HostDisplayQuit(void);
