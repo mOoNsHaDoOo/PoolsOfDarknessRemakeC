@@ -179,8 +179,6 @@ Fase 2 (schermo, input, tempo):
 
 Fase 3 (file e record):
 
-* Tutti i file sono big-endian: oggi si leggono così come sono (la firma di
-  `pod.mx` non viene riconosciuta).
 * Le letture che continuano negli oggetti successivi
   (`FileRead(&PartyX, POSITION_SIZE)`, `DiseaseEffects[4]` "sic"): sull'host
   gli oggetti non sono necessariamente contigui (allineamenti diversi).
@@ -458,6 +456,75 @@ tastiere non US (la keymap è US e i tasti si leggono per posizione), il
 suono (fase 4).
 
 ## Fase 3
+
+### Risorse (p3a)
+
+I dati del gioco in sola lettura (archivi GLIB, immagini, palette, font,
+campioni, modulo musicale, script ECL, mappe, muri) restano anche in
+memoria nell'ordine big-endian del file, com'erano sull'Amiga: ciò che il
+gioco riscrive in un archivio (`GlibInsertItem`, `GlibResizeItem`, la
+correzione degli offset in `GlibConvert`) resta uguale a quello
+dell'Amiga.  Le word e i long si convertono nel punto in cui il gioco li
+legge o li scrive, con le macro di `include/pod_endian.h` (incluso da
+`pod_types.h`), che sull'Amiga sono l'espressione stessa o niente:
+
+* `BE16(x)`, `BE16U(x)`, `BE32(x)`, `BE32U(x)`: il valore letto dai dati
+  nell'ordine della CPU (e viceversa); `BE_SWAP16(v);`, `BE_SWAP32(v);`
+  girano sul posto una variabile copiata dai dati con `MoveMem`/`FileRead`
+  (o da ricopiarci); `BE_GET16`, `BE_GET32`, `BE_PUT16`, `BE_PUT32` per un
+  indirizzo qualunque (anche non allineato sull'host).
+* **GLIB** (`glib_*.c`, `load_glib_file.c`): `GLIB_HEADER_SWAP(header)`
+  (`glib_count.h`, `GlibHeaderSwap` sull'host) dopo ogni copia della
+  testata e prima di ricopiarla; gli offset delle voci, la tabella degli
+  id della voce 0 (`GlibFindId`, `GlibFileHasEntry`), la word di spazio
+  in più dei dati compressi (`GlibUnpackEntry`).  Gli spacchettatori (LZ,
+  PackBits, Huffman, LZW) e le tabelle di Huffman dei testi lavorano a
+  byte: nessuna modifica.
+* **Immagini** (`image_draw.c`): `ImageHeader` gira `height`, `y_origin`,
+  `x_origin` della `ImageInfo` copiata (lo usano disegno, maschere,
+  specchio, colori, puntatore); le due word di `ReadImageSize`; `dy`, `dx`
+  delle parti di un'immagine composta.  `LoadImagePalette` (mai chiamata)
+  rimette a posto il byte dei flag, che `ImageHeader` ha scambiato come
+  parte della word `height`.  Palette, piani, RLE e font sono byte.
+* **Campioni** (`SOUNDS.GLB`, `gadget_handlers.h`): la `struct Sample`
+  ha sull'host il long `length` in byte (sull'host sarebbe allineato a 4,
+  i dati del file lo hanno al byte 2): `SAMPLE_LENGTH(s)`; `rate` con
+  `BE16U`.
+* **Modulo musicale** (`pod.mx`, `MusicLoadPerf`): firma `MXTX`, tempo e
+  flag, numero di partiture e di patch, eventi di ogni partitura; il
+  record di ogni patch girato da `SND_PATCH_SWAP`.  Gli eventi
+  (`delta`, `duration`) e i punti degli inviluppi (`time`, `level`)
+  restano big-endian in memoria e si leggono con `BE16U` in `SndTick` e
+  in `sound_voices.c` (gli altri campi sono byte).  La libreria di
+  canzoni `.SLB` (mai caricata dal gioco): offset e testate con `BE16U`.
+* **Script ECL, mappe GEO, muri WALLDEF, ITEMS.DAT**: solo byte (le word
+  degli operandi ECL e delle variabili sono composte byte per byte,
+  little-endian, dall'interprete stesso): nessuna modifica.
+* `ITEM.DAT` (`ItemDataBlock`, `struct ItemRecord` con `weight` e `value`
+  a 16 bit) resta big-endian: è un record di oggetto nel formato del file
+  che il gioco copia in un `Item` (`CopyBytes` in `ecl_combat.c`,
+  `ecl_encounter_shop.c`, `starting_items.c`, anche il record di
+  `MakeRandomScroll`) e scrive come riempitivo in `vault.c` e
+  `write_save_game.c`: la conversione va con quella degli `Item` (parte
+  record e salvataggi).
+
+Con questo il gioco fa sull'host quello che fa in FS-UAE: la schermata
+"Loading...", il titolo SSI con la dissolvenza, le nove immagini
+dell'introduzione con i testi, (Esc) la schermata della versione con PLAY
+DEMO QUIT, il menu del party (ADD/CREATE CHARACTER, LOAD SAVED GAME, ...),
+la scelta della partita salvata; la DEMO carica ECL, GEO, WALLDEF, cornici,
+cielo e terreno, immagini e ritratti e mostra i testi della storia.  Il
+modulo `pod.mx` è caricato (partiture e strumenti) e la musica gira (senza
+suono, fase 4).  Si ferma dove servono i record: caricando una partita
+(`SavGamA.pty`: "out of dynamic memory", `Player.items` letto come
+puntatore) e nei valori dei personaggi della demo (CA e PF sbagliati).
+
+```bash
+SDL_VIDEODRIVER=dummy POD_DATA=build/uae/hd POD_SCREENSHOT=menu.bmp \
+    POD_KEYS="w3000 esc w4000 p w3000 quit" build/host/pod     # menu del party
+SDL_VIDEODRIVER=dummy POD_DATA=build/uae/hd POD_SCREENSHOT=demo.bmp \
+    POD_KEYS="w3000 esc w4000 d w20000 quit" build/host/pod    # la demo
+```
 
 ### Record e salvataggi (p3b)
 

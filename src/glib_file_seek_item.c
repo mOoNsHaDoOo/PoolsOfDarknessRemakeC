@@ -27,12 +27,13 @@ int16_t GlibFindId(void *glib, int16_t id)
 
     table = (struct GlibIdTable *)GlibEntryAddr(glib, 0);
     MoveMem(&table->count, &left, 2);
+    BE_SWAP16(left);
     next = table->records;
     while (--left >= 0) {
         MoveMem(next, &rec, 4);
         next++;
-        if (rec.id == id)
-            return rec.entry;
+        if (BE16(rec.id) == id)
+            return BE16(rec.entry);
     }
     return -1;
 }
@@ -52,12 +53,13 @@ int16_t GlibFileHasEntry(int16_t file, int16_t id)
     start = FileSeek(file, 0, SEEK_FROM_CURRENT);
     if (GlibFileSeekItem(file, 0) <= 0 || FileRead(file, &left, 2) != 2)
         return -1;
+    BE_SWAP16(left);
     while (--left >= 0) {
         if (FileRead(file, &rec, 4) != 4)
             return -1;
-        if (rec.id == id) {
+        if (BE16(rec.id) == id) {
             FileSeek(file, start, SEEK_FROM_START);
-            return rec.entry;
+            return BE16(rec.entry);
         }
     }
     FileSeek(file, start, SEEK_FROM_START);
@@ -80,6 +82,7 @@ int32_t GlibFileSeekItem(int16_t file, int16_t entry)
     start = FileSeek(file, 0, SEEK_FROM_CURRENT);
     if (FileRead(file, &header, sizeof(header)) != sizeof(header))
         return -1;
+    GLIB_HEADER_SWAP(header);
     if (header.magic != GLIB_MAGIC || header.packing != 0) {
         ShowError(MsgSeekBadLib, (int16_t)header.packing);
         return -1;
@@ -92,6 +95,8 @@ int32_t GlibFileSeekItem(int16_t file, int16_t entry)
     if (FileSeek(file, pos, SEEK_FROM_START) != pos
             || FileRead(file, offsets, 8) != 8)
         return -1;
+    BE_SWAP32(offsets[0]);
+    BE_SWAP32(offsets[1]);
     if (FileSeek(file, start + offsets[0], SEEK_FROM_START) < 0)
         return -1;
     return offsets[1] - offsets[0];

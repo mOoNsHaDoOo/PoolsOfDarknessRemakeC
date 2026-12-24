@@ -41,6 +41,11 @@ void LoadImagePalette(int16_t res, int16_t entry)
     data = ImageHeader(ResourceAddr(res), entry, (struct ImageInfo *)&info);
     if (data == NULL)
         return;
+#ifdef POD_HOST
+    /* ImageHeader turned the first two bytes around as the word height of
+     * an ImageInfo: the flags are in the first one now */
+    info.flags = info.unused;
+#endif
     if ((info.format & 0x0f) != IMG_PALETTE) {
         ShowError(FmtInvalidPalette2, res, entry);
         return;

@@ -44,9 +44,9 @@ void StartSongVoices(int16_t song, int32_t start)
     uint8_t *events;
     int16_t ticks, voice;
 
-    header = (struct SongHeader *)(MusicBuffer + SongOffsets[song]);
-    events = MusicBuffer + SongOffsets[song] + sizeof(struct SongHeader);
-    ticks = SongTimeToTicks(header->tempo);
+    header = (struct SongHeader *)(MusicBuffer + BE16U(SongOffsets[song]));
+    events = MusicBuffer + BE16U(SongOffsets[song]) + sizeof(struct SongHeader);
+    ticks = SongTimeToTicks(BE16U(header->tempo));
     if (header->voice_count > 1)
         MusicHookNop();
     while (start == 0)
@@ -55,7 +55,7 @@ void StartSongVoices(int16_t song, int32_t start)
         MusicVoices[voice].instrument = header->instrument;
         MusicVoices[voice].state = VOICE_OFF;
         MusicVoices[voice].tick_length = ticks;
-        MusicVoices[voice].events = events + header->voice_offset[voice];
+        MusicVoices[voice].events = events + BE16U(header->voice_offset[voice]);
         MusicVoices[voice].remainder = 0;
         MusicVoices[voice].next_time = start;
     }

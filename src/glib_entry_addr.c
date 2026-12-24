@@ -18,6 +18,7 @@ uint8_t *GlibEntryAddr(void *glib, int16_t entry)
     int32_t offset;
 
     MoveMem(glib, &header, sizeof(header));
+    GLIB_HEADER_SWAP(header);
     if (header.magic != GLIB_MAGIC) {
         ShowError(MsgLBIBaseBadLib);
         return NULL;
@@ -27,5 +28,6 @@ uint8_t *GlibEntryAddr(void *glib, int16_t entry)
         return NULL;
     }
     MoveMem(&((struct GlibFile *)glib)->offsets[entry], &offset, 4);
+    BE_SWAP32(offset);
     return (uint8_t *)glib + offset;
 }

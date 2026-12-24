@@ -615,7 +615,7 @@ void __saveds SndTick(void)
     if (SndFlags & SNDF_PLAYING) {
         event = SndNextEvent;
         for (;;) {
-            time = event->delta + SndEventTime;
+            time = BE16U(event->delta) + SndEventTime;
             if (NEGATIVE32(now - time))
                 break;
             SndEventTime = time;
@@ -631,16 +631,16 @@ void __saveds SndTick(void)
                     off = &SndPendingOffs[SndLastVoice];
                     off->note = args.data1;
                     off->channel = event->data & 0x0f;
-                    off->time = (uint32_t)event->u.duration << 8;
+                    off->time = (uint32_t)BE16U(event->u.duration) << 8;
                 }
             } else if (command == SCORE_EV_TEMPO) {
-                if (!NEGATIVE16((uint16_t)(SndTempoStep >> 8) - event->u.duration)) {
+                if (!NEGATIVE16((uint16_t)(SndTempoStep >> 8) - BE16U(event->u.duration))) {
                     SndSetTempo(event->data << 4);
                     SndTempoRampTime = 0;
                 } else {
                     SndTempoRampStart = SndTempo;
                     SndTempoRampDelta = (event->data << 4) - SndTempo;
-                    SndTempoRampTime = (uint32_t)event->u.duration << 8;
+                    SndTempoRampTime = (uint32_t)BE16U(event->u.duration) << 8;
                     SndTempoRampElapsed = 0;
                 }
             } else if (command == SCORE_EV_END) {
@@ -1321,6 +1321,25 @@ union SndLoadBuffer {
     uint8_t raw[0x1c];          /* never used: the size of the buffer in the frame */
 };
 
+/* SND_PATCH_SWAP(record): a patch record just read, in the order of the
+ * CPU (the file is big-endian, pod_endian.h); nothing on the Amiga */
+#ifdef POD_HOST
+static void snd_patch_swap(struct SndPatchRecord *record)
+{
+    BE_SWAP16(record->number);
+    BE_SWAP16(record->tune);
+    BE_SWAP16(record->volume);
+    BE_SWAP16(record->sample_count);
+    BE_SWAP32(record->attack_size);
+    BE_SWAP32(record->sustain_size);
+    BE_SWAP16(record->attack_count);
+    BE_SWAP16(record->release_count);
+}
+#define SND_PATCH_SWAP(record)  snd_patch_swap(&(record))
+#else
+#define SND_PATCH_SWAP(record)
+#endif
+
 /*
  * MusicLoadPerf   [$5cfd8]
  * Loads a performance file ("MXTX": tempo and flags, the scores, the
@@ -1354,13 +1373,13 @@ int8_t MusicLoadPerf(char *name, int32_t what, int32_t file)
     }
     if (Read(fh, &buf, 4) != 4)
         goto failed;
-    if (buf.magic != PERF_MAGIC)
+    if (BE32U(buf.magic) != PERF_MAGIC)
         goto failed;
     if (Read(fh, &buf, 4) != 4)
         goto failed;
     if ((int16_t)what != 2) {
-        MusicInitialTempo = buf.header.tempo;
-        header_flags = buf.header.flags;
+        MusicInitialTempo = BE16U(buf.header.tempo);
+        header_flags = BE16U(buf.header.flags);
         MusicFilterOn = header_flags & 1;
         SndFlags &= ~SNDF_VELOCITY;
         MusicStatus &= ~SNDF_VELOCITY;
@@ -1376,11 +1395,12 @@ int8_t MusicLoadPerf(char *name, int32_t what, int32_t file)
     result = Read(fh, &buf, 2);
     if (result != 2)
         goto failed;
-    n = buf.count;
+    n = BE16U(buf.count);
     score = SndScores;
     while (n-- != 0) {
         if (Read(fh, &buf, 4) != 4)
             goto failed;
+        BE_SWAP32(buf.score.events);
         size = SndLongMul(buf.score.events, sizeof (struct SndEvent));
         buf.score.size = size;
         if ((int16_t)what == 2 || SndScoresLoaded == MAX_SCORES) {
@@ -1403,10 +1423,11 @@ int8_t MusicLoadPerf(char *name, int32_t what, int32_t file)
         return (int8_t)result;  /* sic: the last DOS result, the file not closed */
     if (Read(fh, &buf, 2) != 2)
         goto failed;
-    n = buf.count;
+    n = BE16U(buf.count);
     while (n-- != 0) {
         if (Read(fh, &buf, sizeof (struct SndPatchRecord)) != sizeof (struct SndPatchRecord))
             goto failed;
+        SND_PATCH_SWAP(buf.patch);
         slot = WORD_INDEX(SndInstrumentSamples, buf.patch.number);
         patch = WORD_INDEX(SndInstruments, buf.patch.number);
         patch->inst.fine_tune = buf.patch.tune;

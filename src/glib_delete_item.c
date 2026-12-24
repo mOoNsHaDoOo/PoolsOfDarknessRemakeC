@@ -27,18 +27,23 @@ void GlibDeleteItem(int16_t group, int16_t index)
         ShowError(MsgDeleteInvalidItem, index);
     size = GlibEntrySize(glib, index);
     MoveMem(glib, &header, sizeof(header));
+    GLIB_HEADER_SWAP(header);
     count = header.count--;
     header.file_size -= size + sizeof(offset);
+    GLIB_HEADER_SWAP(header);
     MoveMem(&header, glib, sizeof(header));
     slot = ((struct GlibFile *)glib)->offsets;
     for (i = 0; i <= count; i++, slot++) {
         MoveMem(slot, &offset, sizeof(offset));
+        BE_SWAP32(offset);
         offset -= sizeof(offset);                        /* one slot less in the table */
         if (i == index)
             delete_at = offset;
         else if (i > index)
             offset -= size;
+        BE_SWAP32(offset);
         MoveMem(&offset, slot, sizeof(offset));
+        BE_SWAP32(offset);
     }
     ResourceShift(group, (int32_t)sizeof(struct GlibHeader) + (int32_t)index * sizeof(int32_t),
                   -4L);
