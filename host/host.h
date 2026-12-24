@@ -44,6 +44,19 @@ extern void *HostProcess;               /* what FindTask(NULL) returns */
 /* ---- host/display.c */
 void HostDisplayInit(void);
 void HostDisplayQuit(void);
+/* redraws the SDL window from the bitmap of the screen in front (at every
+ * vertical blank); POD_SCREENSHOT saves the last frame at the end */
+void HostDisplayPresent(void);
+/* POD_TEST_DISPLAY=1 (host/display_test.c): draws with the functions of
+ * the display and the blitter, checks the results; the exit code */
+int HostDisplayTest(void);
+
+/* ---- host/custom.c: the custom chips (beam position, DMACON, INTENA,
+ * INTREQ kept by a thread of their own; the blitter) */
+void HostCustomInit(void);
+void HostCustomQuit(void);
+/* does the blit started by writing BLTSIZE, if any (WaitBlit, ...) */
+void HostBlitterRun(void);
 
 /* ---- host/runtime.c */
 int HostRunGame(int argc, char **argv);

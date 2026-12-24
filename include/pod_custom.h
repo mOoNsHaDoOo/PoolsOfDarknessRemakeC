@@ -46,8 +46,8 @@ struct CustomChips {
 
 /* the address of the custom chip register at offset `offset' ($DFF000 +
  * offset) and of a register of CIA A ($BFE001 + offset); the host build
- * has no hardware: the registers are fake ones in memory (host/custom.c),
- * which nothing reads back yet (docs/PORTING.md, phase 2) */
+ * has no hardware: the registers are fake ones in memory that host/custom.c
+ * gives their effect (blitter, beam position, DMACON; docs/PORTING.md) */
 #ifdef POD_HOST
 extern uint32_t HostCustomRegs[0x80];   /* $DFF000-$DFF1FF */
 extern uint8_t HostCiaaRegs[0x10];      /* $BFE001, $BFE101, ... */
