@@ -70,6 +70,8 @@ int main(int argc, char **argv)
 
     if (getenv("POD_TEST_DISPLAY") != NULL)   /* host/display_test.c */
         code = HostDisplayTest();
+    else if (getenv("POD_TEST_OBJECTS") != NULL)  /* host/objects_test.c */
+        code = HostObjectsTest();
     else
         code = HostRunGame(argc, argv);
 

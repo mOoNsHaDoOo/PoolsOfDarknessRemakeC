@@ -198,24 +198,9 @@ Fase 3 (file e record):
 * I campi dei record che nei file tengono numeri al posto di puntatori
   (`Player.items` come contatore in `read_character_file.c` e
   `import_character.c`).
-* Le letture che continuano negli oggetti successivi
-  (`FileRead(&PartyX, POSITION_SIZE)`, `DiseaseEffects[4]` "sic"): sull'host
-  gli oggetti non sono necessariamente contigui (allineamenti diversi).
-* La lista dei device di dos (`VolumeDeviceName`, `IsVolumeMounted`):
-  oggi vuota; i volumi `DISK1:`...`SAVE:` delle cartelle di `POD_DATA`.
 
-Oggetti dei dati che il generatore non può riprodurre esattamente
-(`build/host/hostdata.log`): tabelle che l'originale legge oltre la fine
-dichiarata dentro un altro oggetto con un altro tipo (`SpellTargets` e
-`MenuEntries`, `CombatantPos` e `DeployMasks`, `Bodies` e
-`CombatOccupancy`, `BlowsHit` e `SavedAttackTarget`, `CombatantViewX` e
-`CombatIconPic`, `CombatTileInfo` e `DirDY`, `JournalQuestions[20]` e
-`SpellNames`: sull'host sono oggetti separati); `SpellNames` che continua
-in `SpellTable[0]` (i puntatori restano a `SpellNames`, `SpellTable[0]` è
-zero); `ScreenSetups` (le strutture `NewScreen`/`NewWindow` tenute come
-byte: i loro puntatori sono 0 sull'host, `OpenScreen` legge solo
-dimensioni e profondità); dimensioni non intere di `SpellSlotTable`,
-`KeypadDigitKeys`, `ShopItems`, `FontExtraGlyphs` (arrotondate per difetto).
+Gli oggetti dei dati, la lista dei device di dos e le richieste dei dischi:
+fatto nella fase 3 (sotto, "Oggetti e volumi").
 
 ## Fase 2
 
@@ -473,3 +458,81 @@ viene salvato.
 Resta: il joystick (gameport.device con un game controller di SDL), le
 tastiere non US (la keymap è US e i tasti si leggono per posizione), il
 suono (fase 4).
+
+## Fase 3
+
+### Oggetti e volumi (p3c)
+
+`tools/gen_hostdata.py`, `host/dos.c`, `host/objects_test.c` (nuovo); nei
+sorgenti solo `init_game.c` (sotto `POD_HOST`).
+
+* **Gli oggetti in fila come nell'originale.**  Il gioco legge e scrive
+  oltre la fine di un oggetto nel successivo: gruppi di variabili salvati o
+  puliti insieme (`FileRead(&PartyX, POSITION_SIZE)`: 5 byte con un nome e
+  uno senza; `ClearMem(&CurrentWallSet, 4)`), tabelle lette un elemento
+  oltre (`DiseaseEffects[4]` è `CombatEndEffects[0]`, `KeypadDigitKeys[8]`
+  il tasto 9 del tastierino).  Prima ogni oggetto era una definizione C a
+  sé, e gcc lo allineava e separava i dati inizializzati dai BSS.  Ora il
+  generatore mette gli oggetti in **run**: strutture `packed`
+  (`HostRun_<indirizzo>`) con gli oggetti nell'ordine e alle distanze
+  dell'originale, i byte senza nome fra uno e l'altro (fino a 256, con il
+  loro valore), e ogni nome è un simbolo al suo posto nella run (`.set`,
+  come già i nomi dentro un altro oggetto).  Ciò che sull'host cresce
+  (puntatori da 8 byte, `int`, strutture con puntatori) sposta quello che
+  segue; una run si interrompe prima di un oggetto con puntatori che non
+  sarebbe allineato a 8 byte (38 punti, elencati in `hostdata.log` come
+  "not right after": nessuna delle letture oltre la fine trovate nei
+  sorgenti li attraversa).  I numeri e i byte di fila restano allineati
+  come nell'originale.  `HostDataCheck` verifica il posto di ogni nome
+  con `offsetof` nella sua run.
+* **Byte con due nomi.**  Dove un oggetto comincia dentro un altro e va
+  oltre la sua fine, i byte in comune ci sono una volta sola, di uno dei
+  due (`overlap_rule`): l'oggetto prima si ferma dove comincia il secondo
+  se fin lì sono solo numeri (`MenuEntries[38..39]` sono i primi byte di
+  `SpellTargets[0]`, `DirDY[5..7]` di `CombatTileInfo[0]`,
+  `DeployMasks` finisce in `CombatantPos[0]`, `CombatOccupancy` in
+  `Bodies[0]`, `BlowsHit[2]` è `BlowsTried[0]`); altrimenti i primi
+  elementi della tabella dopo sono quelli dell'oggetto prima
+  (`SpellNames[0]` è `JournalQuestions[20].word[2]`, `SpellTable[0]` la fine
+  di `SpellNames`, `BlowsHit[0]` e `CombatantViewX[0]` l'ultimo byte dei
+  puntatori `SavedAttackTarget` e `CombatIconPic`).  Così
+  `FirstSpellTarget` è `SpellTargets[1]` (prima erano due oggetti: i
+  bersagli degli incantesimi fuori dal combattimento si perdevano),
+  `AttacksLeft` è `BlowsHit[1]` e `WeaponShape` è `BlowsTried[1]` come
+  nell'originale.  Una tabella di numeri che finisce a metà di un elemento
+  dentro l'oggetto dopo ha un elemento in più (`KeypadDigitKeys[9]`,
+  `ShopItems[170]`).  In `hostdata.log` restano i casi in cui i byte in
+  comune hanno sull'host una forma diversa (un byte dentro un puntatore o
+  un numero: sono elementi `[0]` che il gioco non usa, o `SpellTable[0]`)
+  e `ScreenSetups`, le cui strutture `NewScreen`/`NewWindow` tenute come
+  byte hanno i puntatori a 0: l'host ne legge solo dimensioni, profondità
+  e schermo.
+* **Puntatori puliti come byte**: `InitGame` puliva `MapIconSets[0]` e
+  `BackdropPicture` + `SkyGroundPicture` con 4 e 8 byte; sull'host sono
+  assegnati a `NULL`.  Gli altri `SetMem`/`ClearMem`/`MoveMem` con una
+  dimensione numerica su un oggetto globale sono byte o numeri di fila
+  (le run li tengono) o record della parte p3b.
+* **La lista dei device di dos** (`HostDosListInit`, chiamata da
+  `HostExecInit`): `DF0:` con un disco che ha il nome della cartella di
+  `POD_DATA`, `DF1:` vuoto, un volume per ogni cartella di `POD_DATA`
+  (`DISK1`, `DISK2`, `DISK3`, `SAVE`, ...) in una partizione sua (`DH0:`,
+  `DH1:`, ...) e l'assign `SYS:` su `DF0:`, come un Amiga con il gioco sul
+  disco rigido.  `IsVolumeMounted("DF0")` è 1, `"DF1"` 0 (`TryLoadFile` non
+  prova `DF1:`), `VolumeDeviceName` trova i volumi e `SYS:`.
+* **Richieste dei dischi**: il gioco installato sul disco rigido cerca i
+  file in `DISK1/`...`SAVE/` (`UseDiskVolumes`), che sull'host ci sono
+  tutti: nessuna richiesta di cambiare disco, `RequestSaveDisk` trova
+  subito `SAVE/` e `CheckSaveDisk` vede il disco scrivibile (`Info`).  Se un
+  file manca il gioco fa quello che fa l'originale: prova `DF0:` (la stessa
+  cartella), salta `DF1:` vuoto e chiede il disco (Q esce, C rinuncia).
+* **Prova**: `POD_TEST_OBJECTS=1` (`host/objects_test.c`) controlla i
+  posti degli oggetti sopra (nomi doppi, letture oltre la fine, gruppi) e
+  la lista dei device; il codice di uscita è il numero di controlli
+  falliti:
+
+```bash
+SDL_VIDEODRIVER=dummy POD_TEST_OBJECTS=1 POD_DATA=build/uae/hd build/host/pod
+```
+
+Il gioco si ferma ancora dove si fermava (il crash di `UnpackLZ` dopo
+l'errore di `always.TLB`): i file big-endian sono la parte p3a.

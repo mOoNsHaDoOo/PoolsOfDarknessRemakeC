@@ -36,6 +36,9 @@ void HostBptrFree(int32_t bptr);
 /* host path of an AmigaDOS name (volume: and directories looked up in
  * POD_DATA without regard to case); 0 if it is too long */
 int HostPath(const char *amiga_name, char *out, size_t size, int must_exist);
+/* phase 3: the device list of dos (struct DosInfo) with the drives and the
+ * volumes of POD_DATA */
+void HostDosListInit(void *dos_info);
 
 /* ---- host/exec.c */
 void HostExecInit(void);
@@ -84,6 +87,9 @@ void HostDisplayPresent(void);
 /* POD_TEST_DISPLAY=1 (host/display_test.c): draws with the functions of
  * the display and the blitter, checks the results; the exit code */
 int HostDisplayTest(void);
+/* POD_TEST_OBJECTS=1 (host/objects_test.c, phase 3): the objects of the
+ * DATA hunk where the original has them, the device list; the exit code */
+int HostObjectsTest(void);
 
 /* ---- host/custom.c: the custom chips (beam position, DMACON, INTENA,
  * INTREQ kept by a thread of their own; the blitter) */

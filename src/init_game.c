@@ -103,7 +103,11 @@ void InitGame(void)
     ResetCombatants();
 
     Unused779FA = 0;
+#ifdef POD_HOST
+    MapIconSets[0] = NULL;              /* the 4 bytes of the original: a pointer */
+#else
     ClearMem(MapIconSets, 4);
+#endif
     SetMem(&CombatTilesetPic, sizeof(CombatTilesetPic), 0);  /* the pointer itself */
     SetMem(&GameVars->monster_hit_bonus, 0x400, 0);  /* all the ECL variables, from 1 */
     GameVars->difficulty = 3;
@@ -112,7 +116,12 @@ void InitGame(void)
     VaultSlot = VAULT_NONE;
     GameVars->print_colour = 11;
     SetMem(&EclCode[ECL_BASE], ECL_MEMORY_SIZE, 0);
+#ifdef POD_HOST
+    BackdropPicture = NULL;             /* two pointers of 4 bytes in the original */
+    SkyGroundPicture = NULL;
+#else
     ClearMem(&BackdropPicture, 8);    /* and SkyGroundPicture */
+#endif
     PrevSkyGroundFrame = 0;
     SkyGroundFrame = 0;
     CreateEmptyPicture(&CombatIconPic, 0x99);

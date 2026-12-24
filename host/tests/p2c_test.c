@@ -66,6 +66,10 @@ int32_t HostBptr(void *object)
     return ADDR_TO_LONG(object) >> 2;
 }
 
+void HostDosListInit(void *dos_info)    /* host/dos.c (phase 3) */
+{
+}
+
 /* ---- helpers */
 
 static const char *test_name;

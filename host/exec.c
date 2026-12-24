@@ -98,7 +98,8 @@ void HostExecInit(void)
     dos = (struct PodDosLibrary *)dos_base;
     root = HostAlloc(sizeof(*root));
     info = HostAlloc(sizeof(*info));
-    root->info = HostBptr(info);        /* no devices in the list (phase 3) */
+    root->info = HostBptr(info);
+    HostDosListInit(info);              /* host/dos.c (phase 3) */
     dos->root = root;
     intuition_base = HostAlloc(BASE_SIZE);
     other_base = HostAlloc(BASE_SIZE);

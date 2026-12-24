@@ -21,6 +21,7 @@
 #include <unistd.h>
 #include "host.h"
 #include "pod_amiga.h"
+#include "dir_paths.h"
 
 #define MODE_READWRITE   1004
 #define ID_VALIDATED     82
@@ -382,6 +383,78 @@ int32_t CreateDir(char *name)
     if (!HostPath(name, path, sizeof(path), 0) || (mkdir(path, 0755) != 0 && errno != EEXIST))
         return 0;
     return new_lock(path);
+}
+
+/* ---- the device list of dos (struct DosInfo, read by IsVolumeMounted and
+ * VolumeDeviceName in src/dir_paths.c): what an Amiga with the game
+ * installed on its hard disk would have.  DF0: holds a disk named after
+ * POD_DATA (the name HostPath gives to any volume that is not a folder),
+ * DF1: is an empty drive (TryLoadFile does not try it), each folder of
+ * POD_DATA is a volume (DISK1:, DISK2:, DISK3:, SAVE:, ...) in a hard disk
+ * partition of its own (DH0:, DH1:, ...), and SYS: is assigned to DF0:.
+ * The handler of a drive and of the volume in it is the same "task": here
+ * a number. */
+
+#define DLT_DEVICE       0
+#define DLT_DIRECTORY    1
+#define DLT_VOLUME       2
+#define MAX_VOLUMES      32
+
+static struct PodDosListEntry *dos_list_last;
+static struct PodDosInfo *dos_info;
+
+static void dos_list_add(const char *name, int32_t type, int32_t task)
+{
+    struct PodDosListEntry *e = HostAlloc(sizeof(*e));
+    size_t len = strlen(name);
+    struct PodBString *b;
+
+    if (len > 30)
+        len = 30;
+    b = HostAlloc(sizeof(*b) + len + 1);    /* cleared: the text ends with a zero */
+    b->length = (uint8_t)len;
+    memcpy(b->text, name, len);
+    e->type = type;
+    e->task = task;
+    e->name = HostBptr(b);
+    if (dos_list_last == NULL)
+        dos_info->dev_info = HostBptr(e);
+    else
+        dos_list_last->next = HostBptr(e);
+    dos_list_last = e;
+    HOST_TRACE("dos list: %s %s (handler %ld)", name,
+               type == DLT_DEVICE ? "device" : type == DLT_VOLUME ? "volume" : "assign",
+               (long)task);
+}
+
+void HostDosListInit(void *info)
+{
+    DIR *d = opendir(HostDataDir);
+    struct dirent *e;
+    struct stat st;
+    char path[1300], device[16];
+    const char *base = strrchr(HostDataDir, '/');
+    int32_t task = 3;
+    int n = 0;
+
+    dos_info = info;
+    dos_list_add("DF0", DLT_DEVICE, 1);
+    dos_list_add(base != NULL && base[1] != '\0' ? base + 1 : HostDataDir, DLT_VOLUME, 1);
+    dos_list_add("DF1", DLT_DEVICE, 2);
+    dos_list_add("SYS", DLT_DIRECTORY, 1);
+    while (d != NULL && (e = readdir(d)) != NULL && n < MAX_VOLUMES) {
+        if (e->d_name[0] == '.')
+            continue;
+        snprintf(path, sizeof(path), "%s/%s", HostDataDir, e->d_name);
+        if (stat(path, &st) != 0 || !S_ISDIR(st.st_mode))
+            continue;
+        snprintf(device, sizeof(device), "DH%d", n++);
+        dos_list_add(device, DLT_DEVICE, task);
+        dos_list_add(e->d_name, DLT_VOLUME, task);
+        task++;
+    }
+    if (d != NULL)
+        closedir(d);
 }
 
 int32_t CurrentDir(int32_t lock)
