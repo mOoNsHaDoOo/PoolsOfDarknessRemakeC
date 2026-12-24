@@ -285,8 +285,10 @@ static int16_t envelope_step(struct SndVoice *voice, int32_t ticks)
     }
     if (voice->state == SVS_SUSTAIN)
         return 1;
-    /* the tests below are signs of 32-bit sums (no overflow check) */
-    if ((int32_t)((uint32_t)ticks - (uint32_t)voice->seg_left) >= 0) {
+    /* the tests below are signs of 32-bit sums (no overflow check: as a
+     * signed comparison, ticks >= seg_left, the C would differ when the
+     * difference overflows) */
+    if (!NEGATIVE32((uint32_t)ticks - (uint32_t)voice->seg_left)) {
         /* end of the segment: its level, then the next point */
         env = voice->env;
         voice->level = env->level;

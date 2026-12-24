@@ -17,10 +17,11 @@ Ogni funzione dà `ok`, `FAIL` (con il primo punto di differenza),
 `nosym` (nessun simbolo con quel nome nell'eseguibile ricostruito) o
 `ERROR` (eccezione nel test stesso). Ultimo giro completo: 1564 `ok`, 27 `nosym`, 3 `FAIL`
 (`CreateStdIO`, `DeleteStdIO`, `DeleteExtIO`, sostituite da quelle di
-amiga.lib: il perché è nel `README.md`). `FindInArea`, `QuitGame`,
-`DumpResourceGroups`, `GlibInsertItem`, `GlibDeleteItem` e
-`GlibResizeItem` passano con gli ingressi che il gioco produce (regole
-di dominio: in fondo a questo file).
+amiga.lib: il perché è nel `README.md`); con 120 casi (in quattro parti)
+lo stesso risultato. `FindInArea`, `QuitGame`, `RunExitHandlers`,
+`DumpResourceGroups`, `GlibInsertItem`, `GlibDeleteItem`,
+`GlibResizeItem`, `CampFix` e `MakeHuffmanTable` passano con gli ingressi
+che il gioco produce (regole di dominio: in fondo a questo file).
 
 ## Test delle correzioni (`tools/fixtest.py`)
 
@@ -550,3 +551,77 @@ che scrive oltre `listed[]` sopra il proprio parametro o l'indirizzo di
 ritorno), una distanza di 255 o più (`FindInArea` usa D6/D7 del
 chiamante come indici dei suoi array locali), un gestore d'uscita preso
 dalla memoria casuale (`QuitGame`). Non è emersa nessuna differenza vera.
+
+### Giro con 120 casi
+
+Con 120 casi per funzione (invece dei soliti 48) tre funzioni davano
+differenze sempre nello stesso caso; nessuna era una differenza vera della
+ricostruzione in C, tutte venivano dal test:
+
+* **`CampFix`: gestore d'incantesimo preso dalla memoria casuale.**
+  `CampFix` chiama `SpellHandlers[SP_RESTORATION]` senza argomenti; la
+  tabella è BSS, e nel caso 115 la voce valeva `$70006`, un thunk ALV che
+  salta a `SetPartyOrderMoving`. Quella funzione legge come parametro una
+  word dello stack del chiamante, che Lattice e SAS/C dispongono in modo
+  diverso. Nel gioco `InitSpellHandlers` riempie la tabella prima di ogni
+  incantesimo, con `SpellRestoration` in quella voce: regola di dominio
+  (`DOMAIN`, `domain_camp_fix`), che mette lì l'indirizzo di
+  `SpellRestoration` dell'originale (le chiamate attraverso i puntatori
+  al codice originale sono intercettate per nome in tutte e due le
+  esecuzioni).
+* **`PlayModuleSong`: puntatore allo stack sopra un thunk ALV.** Il
+  driver musicale (eseguito, non intercettato) usa come richiesta di
+  audio.device un puntatore casuale `$70000` e mette in `ioa_Data` la
+  mappa dei canali, che sta sullo stack. La regola dei puntatori allo stack
+  rimasti in memoria non lo riconosceva, perché leggeva le longword dopo
+  aver azzerato i puntatori al codice rilocati del DATA (i bersagli dei
+  thunk), e `ioa_Data` ne copre in parte uno: ora legge i valori come sono
+  in memoria.
+* **`SpellEnergyDrain`: salto a metà di una funzione dell'originale.**
+  La funzione chiama un puntatore casuale `$E1602810`, cioè `$602810` con
+  gli indirizzi a 24 bit: il mezzo di un'istruzione di una funzione
+  dell'originale, che legge i suoi dati attraverso A4 (diverso in A e in
+  B) e chiama un thunk lasciando nello stack l'indirizzo di ritorno
+  `$E1602816`; il test lo leggeva a 32 bit e falliva con `MemoryError`.
+  Ora l'indirizzo di ritorno usato per contare gli argomenti spinti ha 24
+  bit, e un `jsr`/`jmp` attraverso `(An)` o `d16(An)` che arriva in
+  un'immagine di codice ma non all'ingresso di una funzione né a
+  un'etichetta con un nome chiude la parte confrontabile come un salto
+  nella memoria casuale (`('fault', 'jump')`), in tutte e due le
+  esecuzioni: i puntatori a codice del gioco indicano sempre un ingresso.
+
+Il giro completo con 120 casi (in quattro parti) ha trovato altre quattro
+differenze (oltre alle tre funzioni di amiga.lib); una sola era vera:
+
+* **`MakeHuffmanTable`: lunghezze dei codici casuali.** L'originale conta
+  le voci di una lunghezza con `ASL.W` (numero di posizioni modulo 64:
+  da 16 in su il risultato è 0), il C `1 << (8 - lunghezza)` diventa un
+  `BSET` (numero del bit modulo 32); per le lunghezze da 1 a 8 i due danno
+  lo stesso numero, per quelle più grandi lo spostamento in C non è
+  nemmeno definito. L'unico chiamante, `BuildTextHuffman`, passa le
+  lunghezze 3, 4, 5, 6 e 8: la regola di dominio (`domain_huffman`) dà da
+  0 a 5 coppie con lunghezze da 1 a 8 e testi nello heap, poi lo 0 finale.
+* **`TranslatePlanes4`: budget di passi.** L'originale trasforma i
+  quattro piani in un colore e ritorno con `ROXR`/`ROXL`, un bit per
+  istruzione; il C lo fa con spostamenti e maschere e usa circa 4,7 volte
+  i passi (`TranslatePlanes5` 4,9 volte), più dei 4 concessi: con un numero
+  di byte che l'originale traduce appena sotto `MAXSTEPS` la versione C
+  finiva i passi. Le due funzioni hanno ora 8 volte i passi dell'originale
+  (`B_STEPS`, come `MoveMemLong`).
+* **`RunExitHandlers`: gestore d'uscita preso dalla memoria casuale.**
+  Come in `CampFix`, un gestore della lista casuale era il thunk ALV di
+  `SetPartyOrderMoving`. Il dominio è quello di `QuitGame`
+  (`ExitHandlerList` e `ExitCleanupHook` NULL: nessuna istruzione del
+  programma li scrive).
+* **`SndTick`: differenza vera in `SndUpdateVoice`** (`src/sound_voices.c`,
+  eseguita dentro `SndTick`, non intercettata). La fine di un segmento
+  dell'inviluppo l'originale la decide dal segno della differenza
+  (`cmp.l` e `bmi`: il solo flag N); il C
+  `(int32_t)((uint32_t)ticks - (uint32_t)seg_left) >= 0` era compilato da
+  SAS/C come confronto con segno (`sub.l` e `blt`, che guarda anche
+  l'overflow), diverso quando la differenza trabocca (nel caso trovato
+  ticks = `$807815F8`, seg_left = `$4DA70000`). Ora il test usa
+  `NEGATIVE32`, che con `NEGATIVE8` e `NEGATIVE16` passa da
+  `src/sound_driver.c` a `include/sound_voices.h`. Gli altri confronti dei
+  due file con la stessa forma sono compilati con `tst` e `bmi`/`bpl` e
+  non cambiano; cambia solo `build/cobj/sound_voices.o`.

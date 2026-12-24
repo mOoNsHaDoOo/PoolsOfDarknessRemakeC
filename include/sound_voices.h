@@ -15,6 +15,13 @@
 
 #include "pod_shared.h"
 
+/* the sign of a difference, as the original tests it (sub/cmp then
+ * bmi/bpl: the N flag alone, not a signed comparison, which would also
+ * look at the overflow) */
+#define NEGATIVE8(x)    (((x) & 0x80) != 0)
+#define NEGATIVE16(x)   (((x) & 0x8000) != 0)
+#define NEGATIVE32(x)   (((x) & 0x80000000UL) != 0)
+
 /* voices */
 uint16_t __asm SndVoiceVolume(register __a0 struct SndVoice *voice);
 struct SndVoice *__asm SndAllocVoice(register __d0 uint16_t want, register __d1 uint16_t priority,

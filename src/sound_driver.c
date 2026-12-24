@@ -87,13 +87,6 @@ void SndBeginIO(struct PodIOAudio *request);
 #define MAX_SCORES      8
 #define PERF_MAGIC      0x4d585458   /* "MXTX" */
 
-/* the sign of a difference, as the original tests it (sub/cmp then
- * bmi/bpl: the N flag alone, not a signed comparison, which would also
- * look at the overflow) */
-#define NEGATIVE8(x)    (((x) & 0x80) != 0)
-#define NEGATIVE16(x)   (((x) & 0x8000) != 0)
-#define NEGATIVE32(x)   (((x) & 0x80000000UL) != 0)
-
 /* element n of a table as the original addresses it: the byte offset is
  * a 16-bit product added as a signed word (mulu.w + adda.w), so an index
  * out of range wraps like in the original */

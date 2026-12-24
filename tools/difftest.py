@@ -100,7 +100,13 @@ ACODE, BCODE = 0x600000, 0x700000                    # original runtime library 
 MAXSTEPS = 200000
 # B step budget: 4 times A's; more for the original's hand-written block
 # copies (movem.l 32 bytes per step) that the C does a long at a time
-B_STEPS = {0x557aa: 16}                # MoveMemLong
+B_STEPS = {0x557aa: 16,                # MoveMemLong
+           # the original turns the four (five) planes into a colour and
+           # back with ROXR/ROXL, one bit per instruction; the C does each
+           # bit with shifts and masks: about 4.7 (4.9) times the steps, so
+           # a count the original translates just within MAXSTEPS made the
+           # C time out
+           0x556aa: 8, 0x55722: 8}      # TranslatePlanes4, TranslatePlanes5
 # functions of the original whose real entry is a few bytes before the
 # address the disassembly gives them (their first pushes lie at the end of
 # the previous module, and the code pointers to them hold the real entry):
@@ -187,16 +193,50 @@ def domain_resource_groups(mem, args, rnd):
 
 def domain_quit_game(mem, args, rnd):
     # QuitGame: RunExitHandlers walks ExitHandlerList and calls
-    # ExitCleanupHook; nothing in the program writes either (BSS: NULL)
+    # ExitCleanupHook; nothing in the program writes either (BSS: NULL).
+    # Also for RunExitHandlers itself: a random handler can be the ALV
+    # thunk of SetPartyOrderMoving, which reads a word of the caller's
+    # frame as its parameter
     mem[0x77fb6:0x77fbe] = bytes(8)
     return args
+
+
+SPELL_HANDLERS = 0x758e4
+
+
+def domain_camp_fix(mem, args, rnd):
+    # CampFix calls SpellHandlers[SP_RESTORATION] (no arguments): the table
+    # is BSS that InitSpellHandlers fills before any spell is cast, with
+    # SpellRestoration there.  A random entry can be an ALV thunk ($70006:
+    # SetPartyOrderMoving), and that function then reads as its parameter
+    # a word of the caller's frame, which Lattice and SAS/C lay out
+    # differently
+    o = SPELL_HANDLERS + 4 * 0x66
+    mem[o:o + 4] = struct.pack('>I', 0x42f9e - 0x10000 + ACODE)   # SpellRestoration
+    return args
+
+
+def domain_huffman(mem, args, rnd):
+    # MakeHuffmanTable(table, length, symbols, ..., 0): its only caller,
+    # BuildTextHuffman, passes code lengths 3, 4, 5, 6, 8 (a table indexed
+    # by a byte: 1..8 bits).  The original counts the entries of a length
+    # with ASL.W (shift count modulo 64, 0 from 16 up), the C's 1 << (8 -
+    # length) is a BSET (bit number modulo 32): they differ only for
+    # lengths above 8, where the C shift is undefined anyway
+    out = args[:4]
+    for _ in range(rnd.randrange(6)):
+        out += struct.pack('>hI', rnd.randrange(1, 9), rnd.randrange(HEAP[0], HEAP[1] - 0x400))
+    return out + struct.pack('>h', 0) + args[4:]
 
 
 DOMAIN = {0x5277e: domain_glib_insert,       # GlibInsertItem
           0x528be: domain_glib_index,        # GlibDeleteItem
           0x529c6: domain_glib_index,        # GlibResizeItem
           0x50f72: domain_resource_groups,   # DumpResourceGroups
-          0x4892e: domain_quit_game}         # QuitGame
+          0x4892e: domain_quit_game,         # QuitGame
+          0x5ab88: domain_quit_game,         # RunExitHandlers
+          0x11f2e: domain_camp_fix,          # CampFix
+          0x52144: domain_huffman}           # MakeHuffmanTable
 # callees that run (their call still recorded and compared, with their
 # own calls) instead of getting a fake result: the Glib functions read the
 # archive header and its offsets through MoveMem into locals, and its
@@ -308,6 +348,19 @@ class Runner:
         if pc in getattr(self, 'thunks', ()):
             pc = self.thunks[pc]
             self.cpu.w_pc(pc)
+        if self.mid_code_jump(pc):
+            # jsr/jmp through a random code pointer into the middle of a
+            # function of one of the code images (24-bit addresses: a
+            # random $E1602810 is $602810, an extension word of an
+            # instruction of the original): the code there reads its data
+            # through A4, which is not the same in A and B, so what follows
+            # depends on the run, not on the function; ends the comparable
+            # part like a fault, in both runs (the game's code pointers
+            # always hold a function entry or a named label)
+            self.events.append(('fault', 'jump'))
+            self.stop = True
+            self.m.abort_execute()
+            return
         if (pc & 0xffffff) < ACODE and pc not in ALV_ADDRS:
             # (the 68000 has 24 address lines: $2D5F0000 is $5F0000)
             # jump through a random code pointer (a small number, a heap
@@ -389,8 +442,10 @@ class Runner:
                         fmt_va = 0
             # bytes the caller pushed, from the stack adjustment after the
             # call (addq.w #n,sp / lea n(sp),sp); 0 when it is not there
-            # (pops of several calls done at once)
-            ra0 = mem.r32(sp)
+            # (pops of several calls done at once); the return address has
+            # 24 bits like any address (a jump through a random pointer such
+            # as $E1602810 runs the code at $602810 and pushes $E16028xx)
+            ra0 = mem.r32(sp) & 0xffffff
             op0 = mem.r16(ra0)
             pushed = 0
             if op0 & 0xf1ff == 0x504f:
@@ -434,7 +489,7 @@ class Runner:
             if nm in VARIADIC:
                 # extra arguments: as many bytes as the caller pops after
                 # the call (addq.w #n,sp / lea n(sp),sp at the return address)
-                ra = mem.r32(sp)
+                ra = mem.r32(sp) & 0xffffff
                 op = mem.r16(ra)
                 npop = 0
                 if op & 0xf1ff == 0x504f:
@@ -462,6 +517,29 @@ class Runner:
             self.events.append(('call', nm, tuple(norm)))
             if not run:
                 self.ret(hash_ret(self.events))
+
+    def mid_code_jump(self, pc):
+        """pc is the target of the previous instruction, a jsr/jmp through
+        (An) or d16(An), and lies in a code image but not on a function
+        entry or a named label"""
+        prev = getattr(self, 'prev_pc', 0)
+        if not prev or prev + 4 > RAM_KB * 1024:
+            return False
+        op = self.mem.r16(prev)
+        if op & 7 == 7:
+            return False                     # through A7 (never in the game)
+        if op & 0xffb8 == 0x4e90:            # jsr/jmp (An)
+            tgt = self.cpu.r_reg(REGS[8 + (op & 7)])
+        elif op & 0xffb8 == 0x4ea8:          # jsr/jmp d16(An)
+            tgt = self.cpu.r_reg(REGS[8 + (op & 7)]) + self.mem.r16s(prev + 2)
+        else:
+            return False
+        if pc != tgt & 0xffffffff:
+            return False
+        p = pc & 0xffffff
+        if not (ACODE <= p < ACODE + 0x4d2e0 or B_CODE[0] <= p < B_CODE[1]):
+            return False
+        return pc not in self.entries and pc not in B_ENTRIES and pc not in getattr(self, 'labels', {})
 
     def norm_va(self, b, sizes=None):
         """variadic bytes: replace 4-byte stack/code pointers (at any even
@@ -939,6 +1017,7 @@ def test(addr, ncases=24):
         md = None
         for (s0, e0), x, y in zip(ranges, sa, sb):
             if x != y:
+                x0, y0 = x, y
                 x = bytearray(x); y = bytearray(y)
                 for q in g['codeptrs']:          # relocated code pointers differ legitimately
                     if s0 <= q < e0:
@@ -960,10 +1039,13 @@ def test(addr, ncases=24):
                         # a pointer to a local of the function stored in
                         # memory (e.g. the data of an I/O request): the
                         # frames differ, both are stack addresses (at any
-                        # offset: the structure may be at an odd address)
+                        # offset: the structure may be at an odd address);
+                        # the values as stored, not with the relocated code
+                        # pointers cleared above (a request at a random
+                        # $70000: ioa_Data overlaps an ALV thunk's target)
                         for st in range(max(0, i - 3), i + 1):
-                            va = int.from_bytes(x[st:st + 4], 'big')
-                            vb = int.from_bytes(y[st:st + 4], 'big')
+                            va = int.from_bytes(x0[st:st + 4], 'big')
+                            vb = int.from_bytes(y0[st:st + 4], 'big')
                             if st + 4 <= len(x) and all(STACK_TOP - 0x40000 <= v & 0xffffff < STACK_TOP + 0x10000
                                                         for v in (va, vb)):
                                 x[st:st + 4] = y[st:st + 4] = b'\0\0\0\0'
