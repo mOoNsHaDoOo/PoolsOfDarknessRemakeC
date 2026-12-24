@@ -10,6 +10,7 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 #include "pod_game.h"
+#include "pod_records.h"
 
 #define SAVE_FILE_SIZE   0x2a4c    /* save files are padded to this size */
 
@@ -37,13 +38,13 @@ int32_t WriteSaveGame(int16_t file)
     failed |= FileWrite(file, &PartyX, POSITION_SIZE) != POSITION_SIZE;
     failed |= FileWrite(file, &PrevGameMode, 1) != 1;
     failed |= FileWrite(file, &GameMode, 1) != 1;
-    failed |= FileWrite(file, &CurrentWallSet, 2) != 2;
-    failed |= FileWrite(file, &CurrentWallSlot, 2) != 2;
+    failed |= FILE_WRITE_RECORD(file, &CurrentWallSet, 2, Word) != 2;
+    failed |= FILE_WRITE_RECORD(file, &CurrentWallSlot, 2, Word) != 2;
 
     members = 0;
     for (pl = PartyList; pl != NULL && members < MAX_PARTY; pl = pl->next)
         members++;
-    failed |= FileWrite(file, &members, 2) != 2;
+    failed |= FILE_WRITE_RECORD(file, &members, 2, Word) != 2;
 
 #ifdef POD_FIX_BUGS
     /* fixed: the members counted are written, a party of 8 included */
@@ -66,7 +67,8 @@ int32_t WriteSaveGame(int16_t file)
 
     pos = FileSeek(file, 0, 1);
     if (pos < SAVE_FILE_SIZE &&
-        (int32_t)FileWrite(file, ItemDataBlock, (int16_t)(SAVE_FILE_SIZE - pos)) !=
+        (int32_t)FILE_WRITE_RECORDS(file, ItemDataBlock, (int16_t)(SAVE_FILE_SIZE - pos),
+                                    ItemRecord) !=
             SAVE_FILE_SIZE - pos)
         return 0;
     return !failed;

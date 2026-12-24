@@ -15,6 +15,7 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 #include "inventory_vars.h"
+#include "pod_records.h"
 
 
 /* messages of this module (code hunk) */
@@ -38,7 +39,7 @@ extern __far char MsgScrollsDropped2[];  /* $35FC6 */
 
 static int8_t read_item(int16_t file, struct Item *it)
 {
-    return (int8_t)(FileRead(file, it, sizeof(struct Item)) != sizeof(struct Item));
+    return (int8_t)(FILE_READ_RECORD(file, it, sizeof(struct Item), Item) != sizeof(struct Item));
 }
 
 /* the scroll gets the type and name words of this game */
@@ -103,7 +104,7 @@ int8_t ReadImportCharacter(int16_t file)
     struct Item *it, *prev, *scroll;
     struct Effect *ef;
 
-    error = FileRead(file, &record, IMPORT_RECORD) != IMPORT_RECORD;
+    error = FILE_READ_RECORD(file, &record, IMPORT_RECORD, ImportRecord) != IMPORT_RECORD;
     if (error)
         return 0;
     ConvertImportCharacter(&record, LoadTarget);
@@ -186,11 +187,12 @@ int8_t ReadImportCharacter(int16_t file)
     /* the effects */
     if (LoadTarget->effects != NULL && !error) {
         PoolAlloc(&LoadTarget->effects, sizeof(struct Effect), &EffectPool);
-        error = FileRead(file, LoadTarget->effects, sizeof(struct Effect)) !=
+        error = FILE_READ_RECORD(file, LoadTarget->effects, sizeof(struct Effect), Effect) !=
                 sizeof(struct Effect);
         for (ef = LoadTarget->effects; ef->next != NULL && !error; ef = ef->next) {
             PoolAlloc(&ef->next, sizeof(struct Effect), &EffectPool);
-            error = FileRead(file, ef->next, sizeof(struct Effect)) != sizeof(struct Effect);
+            error = FILE_READ_RECORD(file, ef->next, sizeof(struct Effect), Effect) !=
+                    sizeof(struct Effect);
         }
     }
     LoadTarget->turn = NULL;

@@ -8,6 +8,7 @@
  * POD_STOP_AT_SCREEN=1: the program ends when the game opens its first
  * screen (the goal of phase 1).
  * POD_SCREENSHOT=file.bmp, POD_TEST_DISPLAY=1: see host/display.c.
+ * POD_TEST_RECORDS=1: see host/records_test.c.
  *
  * main() does the work of CStartup (asm/m5a2da.asm): the BSS is cleared
  * by the C loader, the library bases are made (host/exec.c), dos.library
@@ -68,6 +69,8 @@ int main(int argc, char **argv)
     DOSBase = OpenLibrary("dos.library", 0);
     HOST_TRACE("start: data in %s", HostDataDir);
 
+    if (getenv("POD_TEST_RECORDS") != NULL)   /* host/records_test.c */
+        HostTestEntry = HostRecordsTest;
     if (getenv("POD_TEST_DISPLAY") != NULL)   /* host/display_test.c */
         code = HostDisplayTest();
     else if (getenv("POD_TEST_OBJECTS") != NULL)  /* host/objects_test.c */

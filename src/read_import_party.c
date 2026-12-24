@@ -8,6 +8,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_game.h"
+#include "pod_records.h"
 
 #define IMPORT_PARTY_POS 0x1415   /* offset of the member count in the file */
 
@@ -31,7 +32,7 @@ int16_t ReadImportParty(int16_t file)
     Effect *next_effect;
 
     failed  = FileSeek(file, IMPORT_PARTY_POS, 0) != IMPORT_PARTY_POS;
-    failed |= FileRead(file, &members, 2) != 2;
+    failed |= FILE_READ_RECORD(file, &members, 2, Word) != 2;
 
     for (i = 0; !failed && i < members; i++) {
         PoolAlloc(&pl, PLAYER_SIZE, &PlayerPool);

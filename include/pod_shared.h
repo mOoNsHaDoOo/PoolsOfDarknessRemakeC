@@ -15,11 +15,21 @@ struct Player;
 struct TextLine;
 #endif
 
-/* sizes of the records, as the original code counts them */
+/* sizes of the records, as the original code counts them.  The host
+ * structures are larger (pointers of 8 bytes): there these sizes are the
+ * ones in memory; the files are read and written with the record
+ * converters (pod_records.h) */
+#ifdef POD_HOST
+#define EFFECT_SIZE      ((int16_t)sizeof(struct Effect))
+#define TEXT_LINE_SIZE   ((int16_t)sizeof(struct TextLine))
+#define ITEM_SIZE        ((int16_t)sizeof(struct Item))
+#define PLAYER_SIZE      ((int16_t)sizeof(struct Player))
+#else
 #define EFFECT_SIZE      0x0a           /* struct Effect */
 #define TEXT_LINE_SIZE   0x2e           /* struct TextLine */
 #define ITEM_SIZE        0x46           /* struct Item */
 #define PLAYER_SIZE      0x194          /* struct Player (also on disk) */
+#endif
 #define ITEM_DISK_SIZE   0x14           /* an item in files (character, vault): from
                                          * Item.type to the end */
 

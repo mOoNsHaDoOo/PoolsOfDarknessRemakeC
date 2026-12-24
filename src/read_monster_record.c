@@ -8,6 +8,7 @@
  */
 #include "pod.h"
 #include "pod_vars.h"
+#include "pod_records.h"
 
 extern __far char MonsterFileName[];     /* $3684E name of the monster file */
 
@@ -37,12 +38,16 @@ void ReadMonsterRecord(int16_t monster, int16_t new_items, Player *pl)
     packed = &buf.raw[(int32_t)MONSTER_PACKED_END - (int32_t)packed_len];
     UnpackBits(packed, buf.raw, unpacked_len);
 
-    MoveMem(buf.record.player, pl, PLAYER_SIZE);
+    RECORD_FROM_PC(buf.record.player, pl, PLAYER_SIZE, Player);
     pl->items = NULL;
     pl->effects = NULL;
     pl->next = NULL;
     pl->turn = NULL;
     SetMem(pl->readied, sizeof(pl->readied), 0);
+#ifndef POD_HOST
+    /* (the host converter has read the PC byte order already, and the
+     * numbers of the effects and items copied below are in the byte order
+     * of the host) */
     pl->age = SwapWord(pl->age);
     pl->platinum = SwapWord(pl->platinum);
     pl->gems = SwapWord(pl->gems);
@@ -51,6 +56,7 @@ void ReadMonsterRecord(int16_t monster, int16_t new_items, Player *pl)
     pl->experience_max = SwapLong(pl->experience_max);
     pl->monster_xp = SwapWord(pl->monster_xp);
     pl->encumbrance = SwapWord(pl->encumbrance);
+#endif
 
     pos = 0;                        /* in buf.record.lists */
     ReadingRecord = 1;
@@ -63,7 +69,9 @@ void ReadMonsterRecord(int16_t monster, int16_t new_items, Player *pl)
         do {
             CopyBytes(&buf.record.lists[pos], ef, sizeof(struct MonsterFileEffect));
             ef->next = NULL;
+#ifndef POD_HOST
             ef->duration = SwapWord(ef->duration);
+#endif
             pos += sizeof(struct MonsterFileEffect);
             if (effects > 1) {
                 PoolAlloc(&ef->next, EFFECT_SIZE, &EffectPool);
@@ -84,8 +92,10 @@ void ReadMonsterRecord(int16_t monster, int16_t new_items, Player *pl)
             it->next = NULL;
             CopyBytes(&buf.record.lists[pos], &it->type, sizeof(struct MonsterFileItem));
             it->contents = NULL;
+#ifndef POD_HOST
             it->weight = SwapWord(it->weight);
             it->value = SwapWord(it->value);
+#endif
             pos += sizeof(struct MonsterFileItem);
             if (items > 1) {
                 if ((uint8_t)new_items)

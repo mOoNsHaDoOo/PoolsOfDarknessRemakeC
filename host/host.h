@@ -12,6 +12,12 @@
 #include <stddef.h>
 #include "pod.h"
 
+/* ---- host/runtime.c: a test run by RuntimeMain in place of GameMain (the
+ * files of the game opened as the game does: POD_TEST_RECORDS) */
+extern int (*HostTestEntry)(void);
+/* ---- phase 3, records (host/records_test.c): POD_TEST_RECORDS=1 */
+int HostRecordsTest(void);
+
 /* ---- host/main.c */
 extern int HostTraceOn;                 /* POD_TRACE set: every call is logged */
 extern const char *HostDataDir;         /* POD_DATA: the installation of the game */

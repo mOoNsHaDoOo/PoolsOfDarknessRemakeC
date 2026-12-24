@@ -28,6 +28,7 @@ extern char *CmdLineBuffer;
 extern int16_t CmdLineSize;
 
 static ucontext_t main_context, game_context;
+int (*HostTestEntry)(void);
 static uint8_t *game_stack;
 static int exit_code;
 static char *game_args;
@@ -93,6 +94,8 @@ void RuntimeMain(int32_t arg_length, char *args)
     UfbTable[1].handle = Output();
     if (process->console_task != NULL)
         UfbTable[2].handle = Open(StrConsoleStar2, 1005);
+    if (HostTestEntry != NULL)          /* a test in the context of the game */
+        HostExitGame(HostTestEntry());
     GameMain(StartupArgc, StartupArgv);
     RunExitHandlers(0);                 /* (D0 of GameMain, which returns nothing) */
 }

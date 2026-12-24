@@ -11,6 +11,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 #include "inventory_vars.h"
+#include "pod_records.h"
 
 
 /* messages of this module (code hunk) */
@@ -27,7 +28,7 @@ extern __far char PathDf0Save[];         /* $3550D */
  */
 int32_t ReadCharFileName(int16_t file)
 {
-    if (FileSeek(file, (int32_t)offsetof(struct Player, name), 0) < 0)
+    if (FileSeek(file, (int32_t)RECORD_OFFSET(Player, name), 0) < 0)
         return 0;
     return FileRead(file, CharNameDest, NAME_SIZE) == NAME_SIZE;
 }
