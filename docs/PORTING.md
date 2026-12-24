@@ -193,13 +193,7 @@ Fase 2 (schermo, input, tempo):
 * Strutture che sovrappongono byte e word (`struct WordBytes` in
   `menu_choice.c`, `dmaconr.high` in `blitter.h`): il byte alto è altrove
   su una macchina little-endian.
-* Lo schermo: convertire i bitplane dello schermo visibile nella finestra
-  SDL con la palette di `LoadRGB4`; `RectFill`, `ScrollRaster`, i puntatori
-  (`SetPointer`).
-* Il blitter (`BlitStart` copia `BlitShadow` per long nei registri: sull'host
-  `struct BlitRegs` ha puntatori da 8 byte), `VHPOSR` (il driver audio vi
-  aspetta il cambio di riga: con il registro finto si bloccherebbe), DMACON,
-  i registri audio, il filtro (CIA A).
+* I registri audio e il filtro (CIA A): scritti ma senza effetto (fase 4).
 * timer.device, input.device (`InputHandlerEntry`), console.device
   (tastiera), gameport.device, il task della musica (`AddTask`) e il server
   del vertical blank (`AddIntServer`): oggi non partono.
@@ -244,3 +238,66 @@ zero); `ScreenSetups` (le strutture `NewScreen`/`NewWindow` tenute come
 byte: i loro puntatori sono 0 sull'host, `OpenScreen` legge solo
 dimensioni e profondità); dimensioni non intere di `SpellSlotTable`,
 `KeypadDigitKeys`, `ShopItems`, `FontExtraGlyphs` (arrotondate per difetto).
+
+## Fase 2
+
+### Schermo (p2b)
+
+`host/display.c`, `host/custom.c`, `host/display_test.c`; nei sorgenti solo
+la forma host di `BlitStart` (`src/blit_start.c`).
+
+* `OpenScreen` dà una `struct DisplayScreen` disposta come la `struct
+  Screen` di AmigaOS: bitplane veri nella memoria bassa del gioco
+  (`bytes_per_row` × altezza per piano), `Width`/`Height` nella testa, la
+  `RastPort` con la `BitMap` (indirizzo a 32 bit), `Mask`, le penne e il
+  modo di disegno ai loro offset.  I bitplane tengono i byte dell'Amiga
+  (pixel più a sinistra nel bit 7).
+* `HostDisplayPresent()` converte lo schermo davanti (l'ultimo aperto o
+  portato davanti con `ScreenToFront`) con la palette di `LoadRGB4` in una
+  superficie 320x200 e la copia nella finestra SDL ingrandita 3 volte.  La
+  chiamano `ScreenToFront` e (fase 2, tempo) il vertical blank.
+* `POD_SCREENSHOT=file.bmp`: l'ultimo fotogramma (320x200, un pixel per
+  pixel) è salvato alla fine del programma, anche con
+  `POD_STOP_AT_SCREEN`; funziona con `SDL_VIDEODRIVER=dummy`.
+* `RectFill` (penna, `Mask`, `COMPLEMENT`), `ScrollRaster` (spostamento
+  verso 0,0 di dX, dY, lo spazio liberato con la penna di sfondo),
+  `SetAPen`, `SetBPen`, `SetDrMd`; `SetPointer` fa un cursore SDL a colori
+  dai dati dello sprite (colori 17-19, o quelli di Intuition se il gioco
+  non li ha caricati; lo sprite vuoto nasconde il cursore), `ClearPointer`
+  torna al cursore di sistema.  `SetRast`, `BltClear`, `Move`/`Draw`/`Text`
+  il gioco non li usa.
+* Il blitter (`HostBlitterRun`): canali A, B, C, D, minterm, shift, maschere
+  della prima e dell'ultima word, modulo, modo discendente, riempimento
+  (inclusivo, esclusivo, `FCI`), `BZERO` in DMACONR, i puntatori lasciati
+  dove li lascia l'hardware (`BlitPatternRows` continua dal punto in cui
+  finisce il blit precedente); le word in memoria sono lette e scritte
+  big-endian.  Il modo linea non c'è (il gioco non lo usa).  Le scritture
+  nei registri finti non si intercettano: il blit partito scrivendo
+  `BLTSIZE` si fa alla chiamata successiva di `OwnBlitter`, `WaitBlit` o
+  `DisownBlitter` (il gioco ne chiama sempre una prima di guardare il
+  risultato), e `BLTSIZE` torna a 0.  Sull'host `BlitStart` scrive i
+  registri uno per uno (i puntatori di `struct BlitRegs` sono da 8 byte, la
+  copia per long dell'originale non va).
+* `VPOSR`/`VHPOSR` (PAL, 312 righe da 64 µs), DMACON → DMACONR e
+  INTENA/INTREQ → INTENAR/INTREQR (bit 15 imposta o cancella) li aggiorna un
+  thread ogni millisecondo: il driver audio aspetta la riga successiva in un
+  ciclo che legge solo `VHPOSR`, senza nessuna chiamata dove l'host possa
+  intervenire.  Il bit 6 di DMACONR resta 0: il gioco legge l'occupato del
+  blitter come "bit 6 del byte alto" (`dmaconr.high`), che su una macchina
+  little-endian è il byte basso; così le attese finiscono comunque, anche
+  quando `dmaconr.high` avrà la sua forma host.
+* `POD_TEST_DISPLAY=1` (`host/display_test.c`): apre lo schermo con
+  `OpenDisplay` del gioco, disegna con `FillRect`, `ScrollArea`,
+  `PlotPixel` (il font di `POD_DATA`), `BlitCopy`, `BlitMasked`,
+  `BlitShifted`, `BlitTestOverlap`, `FillPlaneWords`, `BlitPatternRows` e un
+  blit discendente con riempimento, controlla ogni risultato nei bitplane,
+  il movimento di `VHPOSR`, DMACON → DMACONR e il cursore; il codice di
+  uscita è il numero di controlli falliti:
+
+```bash
+SDL_VIDEODRIVER=dummy POD_TEST_DISPLAY=1 POD_SCREENSHOT=test.bmp \
+    POD_DATA=build/uae/hd build/host/pod
+```
+
+Con il gioco vero lo schermo resta nero: il programma si ferma ancora in
+`FormatCore` alla prima stampa (parte "argomenti" della fase 2).

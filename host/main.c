@@ -7,6 +7,7 @@
  * POD_TRACE=1: every call of AmigaOS is logged on stderr.
  * POD_STOP_AT_SCREEN=1: the program ends when the game opens its first
  * screen (the goal of phase 1).
+ * POD_SCREENSHOT=file.bmp, POD_TEST_DISPLAY=1: see host/display.c.
  *
  * main() does the work of CStartup (asm/m5a2da.asm): the BSS is cleared
  * by the C loader, the library bases are made (host/exec.c), dos.library
@@ -67,7 +68,10 @@ int main(int argc, char **argv)
     DOSBase = OpenLibrary("dos.library", 0);
     HOST_TRACE("start: data in %s", HostDataDir);
 
-    code = HostRunGame(argc, argv);
+    if (getenv("POD_TEST_DISPLAY") != NULL)   /* host/display_test.c */
+        code = HostDisplayTest();
+    else
+        code = HostRunGame(argc, argv);
 
     HostDisplayQuit();
     SDL_Quit();
