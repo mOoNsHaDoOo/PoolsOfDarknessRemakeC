@@ -6,6 +6,9 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#ifdef POD_HOST
+#include "pod_amiga.h"             /* HostPoll */
+#endif
 
 #define ModuleLoad   MusicLoadPerf          /* loads the music module from a file */
 
@@ -36,8 +39,11 @@ void PlaySound(int16_t command)
         break;
     case SOUND_WAIT:
         if (MusicModuleLoaded && ModuleSongPlaying) {
-            while (MusicStatus & 1)
-                ;
+            while (MusicStatus & 1) {
+#ifdef POD_HOST
+                HostPoll();             /* the music driver runs only when the game polls */
+#endif
+            }
             ResumeMusic();
         } else {
             while (MusicVoicesActive())

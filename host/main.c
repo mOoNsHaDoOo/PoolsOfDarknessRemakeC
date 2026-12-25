@@ -9,6 +9,8 @@
  * screen (the goal of phase 1).
  * POD_SCREENSHOT=file.bmp, POD_TEST_DISPLAY=1: see host/display.c.
  * POD_TEST_RECORDS=1: see host/records_test.c.
+ * POD_WAV=file.wav, POD_MUTE=1, POD_STEREO, POD_FILTER, POD_AUDIO_MS: the
+ * sound, see host/audio.c; POD_TEST_SOUND=1: see host/sound_test.c.
  *
  * main() does the work of CStartup (asm/m5a2da.asm): the BSS is cleared
  * by the C loader, the library bases are made (host/exec.c), dos.library
@@ -66,11 +68,14 @@ int main(int argc, char **argv)
         HostFatal("SDL: %s", SDL_GetError());
     HostDisplayInit();
     HostExecInit();
+    HostAudioInit();
     DOSBase = OpenLibrary("dos.library", 0);
     HOST_TRACE("start: data in %s", HostDataDir);
 
     if (getenv("POD_TEST_RECORDS") != NULL)   /* host/records_test.c */
         HostTestEntry = HostRecordsTest;
+    if (getenv("POD_TEST_SOUND") != NULL)     /* host/sound_test.c */
+        HostTestEntry = HostSoundTest;
     if (getenv("POD_TEST_DISPLAY") != NULL)   /* host/display_test.c */
         code = HostDisplayTest();
     else if (getenv("POD_TEST_OBJECTS") != NULL)  /* host/objects_test.c */
@@ -78,6 +83,7 @@ int main(int argc, char **argv)
     else
         code = HostRunGame(argc, argv);
 
+    HostAudioQuit();
     HostDisplayQuit();
     SDL_Quit();
     HOST_TRACE("end: exit code %d", code);

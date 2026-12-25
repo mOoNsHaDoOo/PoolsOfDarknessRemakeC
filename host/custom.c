@@ -34,8 +34,11 @@
  *   busy (bit 14) when the game looks, BZERO (bit 13) is kept as on the
  *   Amiga.
  * - line mode (BLTCON1 bit 0) is not emulated: the game never uses it.
- * - the audio registers and the filter of CIA A have no effect yet
- *   (phase 4).
+ * - the audio registers, the audio bits of DMACON and the filter bit of
+ *   CIA A (PRA bit 1, the power LED) are given their effect by Paula in
+ *   host/audio.c (phase 4): it reads AUDxLC/LEN/PER/VOL as the hardware
+ *   does, takes the audio DMA bits with HostCustomAudioDma and the filter
+ *   with HostCustomFilterOn.
  */
 #include <SDL.h>
 #include <string.h>
@@ -66,10 +69,19 @@ uint8_t HostCiaaRegs[0x10];             /* $BFE001 + $100 * n */
 #define LINE_CLOCKS      227
 #define FRAME_MICROS     (PAL_LINES * LINE_MICROS)
 
+#define DMAF_AUDIO   0x000f             /* the DMA of the four audio channels */
+
 static SDL_Thread *beam;
 static SDL_atomic_t beam_stop;
 static Uint64 beam_start;
 static uint16_t dmacon_state, intena_state, intreq_state;
+/* DMACON is taken by the beam thread and by Paula (host/audio.c, main
+ * context): the lock keeps dmacon_state and audio_stopped whole */
+static SDL_SpinLock dmacon_lock;
+/* the audio channels the game switched off since Paula last looked: a
+ * channel switched off and on again between two looks restarts from its
+ * AUDxLC, as on the hardware */
+static uint16_t audio_stopped;
 
 /* the microseconds since the custom chips started */
 static Uint64 beam_micros(void)
@@ -106,15 +118,32 @@ static int take_setclr(int offset, uint16_t *state)
     return 1;
 }
 
+/* DMACONR from dmacon_state (with the lock held) */
+static void dmaconr_from_state(void)
+{
+    uint16_t enabled = dmacon_state & 0x07ff & ~DMAF_BLTEN;
+
+    __atomic_and_fetch(&REG(R_DMACONR), (uint16_t)~0x07ff, __ATOMIC_SEQ_CST);
+    __atomic_or_fetch(&REG(R_DMACONR), enabled, __ATOMIC_SEQ_CST);
+}
+
+/* a DMACON write of the game, if there is one (with the lock held) */
+static void take_dmacon(void)
+{
+    uint16_t before = dmacon_state;
+
+    if (take_setclr(R_DMACON, &dmacon_state)) {
+        audio_stopped |= before & ~dmacon_state & DMAF_AUDIO;
+        dmaconr_from_state();
+    }
+}
+
 /* the read registers that follow DMACON, INTENA and INTREQ */
 static void update_control(void)
 {
-    if (take_setclr(R_DMACON, &dmacon_state)) {
-        uint16_t enabled = dmacon_state & 0x07ff & ~DMAF_BLTEN;
-
-        __atomic_and_fetch(&REG(R_DMACONR), (uint16_t)~0x07ff, __ATOMIC_SEQ_CST);
-        __atomic_or_fetch(&REG(R_DMACONR), enabled, __ATOMIC_SEQ_CST);
-    }
+    SDL_AtomicLock(&dmacon_lock);
+    take_dmacon();
+    SDL_AtomicUnlock(&dmacon_lock);
     if (take_setclr(R_INTENA, &intena_state))
         REG(R_INTENAR) = intena_state;
     if (take_setclr(R_INTREQ, &intreq_state))
@@ -142,6 +171,42 @@ void HostCustomInit(void)
         if (beam == NULL)
             HostFatal("SDL thread of the beam position: %s", SDL_GetError());
     }
+}
+
+/* main context (host/audio.c): the audio DMA bits as they are now, after
+ * a DMACON write of the game not yet taken; *stopped: the channels the
+ * game switched off since the last call */
+uint16_t HostCustomAudioDma(uint16_t *stopped)
+{
+    uint16_t on;
+
+    SDL_AtomicLock(&dmacon_lock);
+    take_dmacon();
+    on = dmacon_state & DMAF_AUDIO;
+    *stopped = audio_stopped;
+    audio_stopped = 0;
+    SDL_AtomicUnlock(&dmacon_lock);
+    return on;
+}
+
+/* main context: a DMACON write of audio.device (host/audio.c), at once */
+void HostCustomSetAudioDma(uint16_t value)
+{
+    SDL_AtomicLock(&dmacon_lock);
+    take_dmacon();
+    if (value & SETCLR)
+        dmacon_state |= value & DMAF_AUDIO;
+    else
+        dmacon_state &= (uint16_t)~(value & DMAF_AUDIO);
+    dmaconr_from_state();
+    SDL_AtomicUnlock(&dmacon_lock);
+}
+
+/* the audio filter of the Amiga: on while bit 1 of CIA A PRA (the power
+ * LED, active low) is clear */
+int HostCustomFilterOn(void)
+{
+    return !(HostCiaaRegs[0] & 0x02);
 }
 
 void HostCustomQuit(void)

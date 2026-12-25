@@ -57,7 +57,7 @@ void InitSound(void)
     for (i = 0; i < 4; i++) {
         AUDIO[i].volume = 0;
         AUDIO[i].length = SHORT_WAVE / 2;
-        AUDIO[i].location = ToneWaveform;
+        AUDIO[i].location = AUDIO_LOCATION(ToneWaveform);
         AUDIO[i].period = 250;
         VoiceInstrument[i] = 0;
     }
@@ -166,15 +166,15 @@ void SoundTone(int16_t voice, int16_t period, int16_t volume)
         return;
     }
     if ((uint16_t)period < 375) {
-        AUDIO[voice].location = ToneWaveform;
+        AUDIO[voice].location = AUDIO_LOCATION(ToneWaveform);
         AUDIO[voice].length = SHORT_WAVE / 2;
         AUDIO[voice].period = period;
     } else if ((uint16_t)period < 750) {
-        AUDIO[voice].location = ToneWaveMid;
+        AUDIO[voice].location = AUDIO_LOCATION(ToneWaveMid);
         AUDIO[voice].length = MID_WAVE / 2;
         AUDIO[voice].period = (uint16_t)(period + 1) / 3;
     } else {
-        AUDIO[voice].location = ToneWaveLong;
+        AUDIO[voice].location = AUDIO_LOCATION(ToneWaveLong);
         AUDIO[voice].length = LONG_WAVE / 2;
         AUDIO[voice].period = (uint16_t)(period + 3) / 6;
     }

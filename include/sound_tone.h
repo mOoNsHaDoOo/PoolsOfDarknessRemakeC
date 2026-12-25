@@ -9,13 +9,25 @@
 /* the registers of one audio channel ($DFF0A0 + 16 * n); the same layout
  * as the aud[] array of struct CustomChips (include/pod_custom.h) */
 struct AudioRegs {
+#ifdef POD_HOST
+    uint32_t location;                    /* AUDxLC: the address (a host pointer has 8
+                                           * bytes, the register 4) */
+#else
     uint8_t *location;                    /* AUDxLC (32 bit) */
+#endif
     uint16_t length;                       /* AUDxLEN, in words */
     uint16_t period;                       /* AUDxPER */
     uint16_t volume;                       /* AUDxVOL */
     uint16_t data;                         /* AUDxDAT (not used) */
     uint16_t pad[2];
 };
+
+/* the value of AUDxLC for an address */
+#ifdef POD_HOST
+#define AUDIO_LOCATION(p)  ((uint32_t)ADDR_TO_LONG(p))
+#else
+#define AUDIO_LOCATION(p)  (p)
+#endif
 
 void InitSound(void);
 void CloseAudio(void);

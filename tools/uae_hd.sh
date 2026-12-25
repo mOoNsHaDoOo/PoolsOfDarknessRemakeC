@@ -3,10 +3,21 @@
 # POD: c/ l/ s/ devs/ DISK1/ DISK2/ DISK3/ SAVE/ and the executable "pod").
 # usage: uae_hd.sh HDDIR OUTDIR SECONDS [INTERVAL] [KEYSCRIPT]
 # Licensed Kickstart ROM path comes from $KICK (never part of the repo).
+# UAE_WAV=file.wav: the sound is recorded (FS-UAE plays through OpenAL, whose
+# "wave" driver writes 32-bit float stereo at 48000 Hz; docs/PORTING.md,
+# phase 4); without it there is no sound.
 HD=$(cd "$1" && pwd); OUT=$2; SECS=${3:-60}; IV=${4:-10}; KEYS=$5
 KICK=${KICK:-"/home/user/dl/tools/Kickstarts/Kickstart v1.3 rev 34.5 (1987)(Commodore)(A500-A1000-A2000-CDTV).rom"}
 UAE=${UAE:-/home/user/dl/tools/fsuae-inst/bin/fs-uae}
 mkdir -p "$OUT"; rm -f "$OUT"/shot_*.png
+SOUND="sound_output = none"; AUDIO_ENV="SDL_AUDIODRIVER=dummy"
+if [ -n "$UAE_WAV" ]; then
+  case $UAE_WAV in /*) ;; *) UAE_WAV=$(pwd)/$UAE_WAV ;; esac
+  printf '[general]\ndrivers = wave\n[wave]\nfile = %s\n' "$UAE_WAV" > "$OUT/alsoft.conf"
+  SOUND="sound_output = exact
+floppy_drive_volume = 0"
+  AUDIO_ENV="ALSOFT_CONF=$OUT/alsoft.conf ALSOFT_DRIVERS=wave"
+fi
 # test boot script: SAS/C code needs more stack than the Lattice original
 # (c/Stack comes from Workbench 1.3, not from the game disk)
 mkdir -p "$HD/s"
@@ -25,7 +36,7 @@ floppy_drive_speed = 0
 window_width = 768
 window_height = 576
 video_sync = 0
-sound_output = none
+$SOUND
 automatic_input_grab = 0
 initial_input_grab = 0
 end_config = 1
@@ -34,7 +45,7 @@ DISP=:${DISPLAY_NUM:-77}
 Xvfb $DISP -screen 0 800x620x24 >/dev/null 2>&1 &
 XP=$!
 sleep 2
-DISPLAY=$DISP SDL_AUDIODRIVER=dummy "$UAE" "$OUT/pod.fs-uae" > "$OUT/uae.log" 2>&1 &
+env DISPLAY=$DISP $AUDIO_ENV "$UAE" "$OUT/pod.fs-uae" > "$OUT/uae.log" 2>&1 &
 UP=$!
 t=0
 while [ $t -lt $SECS ]; do

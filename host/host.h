@@ -103,6 +103,34 @@ void HostCustomInit(void);
 void HostCustomQuit(void);
 /* does the blit started by writing BLTSIZE, if any (WaitBlit, ...) */
 void HostBlitterRun(void);
+/* phase 4 (host/audio.c): the audio DMA bits of DMACON, with the channels
+ * the game switched off since the last call; a write of audio.device; the
+ * filter bit of CIA A */
+uint16_t HostCustomAudioDma(uint16_t *stopped);
+void HostCustomSetAudioDma(uint16_t value);
+int HostCustomFilterOn(void);
+
+/* ---- host/audio.c (phase 4): Paula, the four audio channels, rendered in
+ * the main context up to the present at every poll and at every audio.device
+ * command, to SDL audio (POD_MUTE=1: none) and to POD_WAV=file.wav */
+void HostAudioInit(void);
+void HostAudioQuit(void);
+void HostAudioUpdate(uint64_t now);     /* plays up to now (microseconds) */
+uint64_t HostAudioNextDue(void);        /* when a write may end (~0: none) */
+int HostAudioPeak(void);                /* the loudest output since the last call */
+/* audio.device (host/devices.c): the writes of each channel are played by
+ * Paula one after the other; a write that ends (or is flushed) is given to
+ * HostAudioDone */
+void HostAudioWrite(void *request, int channel);
+void HostAudioFlush(int mask);          /* every write of the channels: aborted */
+void HostAudioFinish(int mask);         /* the write playing on each channel: done */
+void HostAudioPerVol(int mask, int period, int volume);
+void *HostAudioPlaying(int channel);    /* the write playing (CMD_READ), or NULL */
+void HostAudioRemove(void *request);    /* ended otherwise (AbortIO, CloseDevice) */
+void HostAudioDone(void *request, int error);   /* devices.c: reply it */
+/* POD_TEST_SOUND=1 (host/sound_test.c): every sample of SOUNDS.GLB and every
+ * song of POD.MX played as the game plays them; the exit code */
+int HostSoundTest(void);
 
 /* ---- host/runtime.c */
 int HostRunGame(int argc, char **argv);

@@ -173,9 +173,8 @@ e rilegge ciò che ha scritto (il blitter non è mai occupato).
 
 ### Da fare nelle fasi 2 e 3
 
-Fase 2 (schermo, input, tempo):
-
-* I registri audio e il filtro (CIA A): scritti ma senza effetto (fase 4).
+Fase 2 (schermo, input, tempo): fatta (sotto, "Fase 2"; i registri audio e
+il filtro della CIA A hanno effetto dalla fase 4, "Suono").
 
 Fase 3 (file e record): fatta (sotto, "Fase 3": risorse, record e
 salvataggi, oggetti e volumi).
@@ -381,7 +380,7 @@ Tutto in un solo thread (il codice del gioco non è rientrante), in
   console); `CMD_WRITE` (solo il cursore spento) è ignorata.
 * **gameport.device** (mai usato dal gioco): nessun joystick,
   `GPD_READEVENT` non finisce mai (finché `AbortIO`).
-* **audio.device** (senza suono, fase 4): allocazione dei canali
+* **audio.device** (il suono vero è della fase 4, "Suono"): allocazione dei canali
   (`alloc_key`, `io_Unit` dalla mappa), una `CMD_WRITE` finisce quando i
   suoi campioni sarebbero stati suonati (`lunghezza × periodo / 3546895`
   s per ciclo, una dopo l'altra sullo stesso canale; `cycles` 0 mai),
@@ -434,8 +433,8 @@ task della musica gira a ~100 Hz, la CPU è quasi ferma nelle attese,
 viene salvato.
 
 Resta: il joystick (gameport.device con un game controller di SDL), le
-tastiere non US (la keymap è US e i tasti si leggono per posizione), il
-suono (fase 4).
+tastiere non US (la keymap è US e i tasti si leggono per posizione).  Il
+suono è della fase 4 ("Suono").
 
 ## Fase 3
 
@@ -496,8 +495,8 @@ dell'introduzione con i testi, (Esc) la schermata della versione con PLAY
 DEMO QUIT, il menu del party (ADD/CREATE CHARACTER, LOAD SAVED GAME, ...),
 la scelta della partita salvata; la DEMO carica ECL, GEO, WALLDEF, cornici,
 cielo e terreno, immagini e ritratti e mostra i testi della storia.  Il
-modulo `pod.mx` è caricato (partiture e strumenti) e la musica gira (senza
-suono, fase 4).  Si ferma dove servono i record: caricando una partita
+modulo `pod.mx` è caricato (partiture e strumenti) e la musica gira (il
+suono è della fase 4, "Suono").  Si ferma dove servono i record: caricando una partita
 (`SavGamA.pty`: "out of dynamic memory", `Player.items` letto come
 puntatore) e nei valori dei personaggi della demo (CA e PF sbagliati).
 
@@ -680,3 +679,107 @@ SDL_VIDEODRIVER=dummy POD_TEST_OBJECTS=1 POD_DATA=build/uae/hd build/host/pod
 
 Con le parti risorse e record il gioco fa sull'host le stesse cose di
 prima dell'unione (menu, demo, partita A caricata e salvata).
+
+## Fase 4
+
+### Suono
+
+`host/audio.c` (nuovo), `host/devices.c`, `host/custom.c`,
+`host/sound_test.c` (nuovo); nei sorgenti solo la forma host di `struct
+AudioRegs` (`AUDxLC` è un `uint32_t`, con `AUDIO_LOCATION` in
+`sound_tone.h` e `sound_tone.c`) e un `HostPoll` nell'attesa della fine
+della canzone di `PlaySound(SOUND_WAIT)` (`play_sound.c`), che sull'Amiga
+aspetta un flag scritto dall'interrupt.
+
+Il gioco suona in due modi: direttamente sui registri (`SoundTone`,
+`ErrorBuzz`, `SoundStopAll` in `sound_tone.c`) e con audio.device (il
+driver MaxTrax della musica, `sound_driver.c` e `sound_voices.c`, e i
+campioni di `PlaySample`).  Nessun interrupt audio del gioco
+(`SetIntVector`): il driver lavora nel vertical blank e con richieste
+`IOF_QUICK`.
+
+* **Paula** (`host/audio.c`): quattro canali che leggono byte con segno
+  dalla memoria del gioco come l'hardware: all'accensione del DMA il canale
+  prende `AUDxLC` e `AUDxLEN` (word; 0 = 65536), suona un byte ogni
+  `AUDxPER` cicli del clock PAL (3546895 Hz; sotto 124 vale 124, il DMA
+  non va più veloce) al volume `AUDxVOL` (0..64) letto in quel momento, e
+  alla fine del blocco riprende `AUDxLC` e `AUDxLEN`.  I bit audio di
+  DMACON li prende `HostCustomAudioDma` (`host/custom.c`, con uno spinlock
+  verso il thread del raggio); un canale spento e riacceso fra due
+  sguardi riparte da `AUDxLC`.
+* **audio.device**: `CMD_WRITE` va nella coda del canale (il bit più basso
+  di `io_Unit`); quando tocca a lei scrive `AUDxLC`/`AUDxLEN` (e con
+  `ADIOF_PERVOL` periodo e volume) e accende il DMA, come il device vero.
+  Alla fine di ogni blocco Paula chiede al device il seguente (un altro
+  ciclo, la scrittura dopo, o DMA spento): sull'Amiga lo fa l'interrupt
+  audio del device, qui il codice host, senza buchi fra un blocco e
+  l'altro e senza codice del gioco.  Una scrittura finita (`cycles`
+  esauriti) risponde alla sua porta dopo il rendering di quei campioni;
+  `cycles` 0 suona finché `CMD_FLUSH`/`CMD_RESET` (abortita) o
+  `ADCMD_FINISH`.  `ADCMD_PERVOL` scrive periodo e volume nei registri;
+  `CMD_READ` dà in `ioa_Data` la scrittura che suona (o NULL:
+  `SndCheckSample`).  `AbortIO` e `CloseDevice` tolgono le scritture dalla
+  coda.  Come sull'Amiga, se il gioco spegne il DMA di un canale del
+  device (`SoundStopAll`) la scrittura resta in attesa finché non la si
+  toglie.
+* **Sincronia**: tutto nel contesto principale (o nel task della musica,
+  quando manda un comando), mai nel thread audio di SDL.
+  `HostAudioUpdate` fa il rendering dall'ultimo punto all'ora attuale a
+  ogni `HostPoll` (da `HostDevicesPoll`) e prima di ogni comando di
+  audio.device, così un comando cambia il suono al campione giusto; le
+  scritture del gioco nei registri si vedono al poll successivo (al più
+  qualche ms).  `HostDevicesNextDue` tiene conto della fine prevista delle
+  scritture (`WaitIO` di `PlaySample` dorme il giusto).
+* **Uscita**: 44100 Hz, stereo, S16, con `SDL_QueueAudio`, circa
+  `POD_AUDIO_MS` (50) ms di latenza; una frame per volta, la media del
+  gradino di Paula sulla durata della frame (filtro a box contro
+  l'aliasing).  Canali 0 e 3 a sinistra, 1 e 2 a destra (`POD_STEREO=0..100`
+  è la separazione, 100 di base come sull'Amiga, 0 mono).  Filtri come un
+  A500: passa basso fisso a 4,4 kHz (un polo) e il filtro "LED", due poli
+  Butterworth a 3,3 kHz acceso dal bit 1 di CIA A PRA (attivo basso; il
+  driver lo cambia con `SetAudioFilter`, il modulo lo vuole acceso);
+  `POD_FILTER=a1200` solo il LED, `POD_FILTER=off` niente.  La coda segue
+  l'orologio della scheda audio ripetendo o saltando una frame ogni 256 al
+  più; se si svuota (il gioco non fa poll per più della latenza) riparte
+  con la sua latenza, e le frame del buco sono calcolate (l'emulazione
+  resta in orario) ma non suonate.  `POD_MUTE=1`: niente SDL audio.
+  `POD_WAV=file.wav` registra tutto ciò che è calcolato (16 bit stereo a
+  44100 Hz, con l'orologio dell'host: va anche con `SDL_AUDIODRIVER=dummy`,
+  che consuma la coda circa il 5% più in fretta del tempo vero, quindi lì
+  la coda si svuota ogni tanto).  Con `POD_TRACE=1` alla fine: svuotamenti,
+  frame saltate o ripetute, il tempo più lungo senza aggiornamento (15-20 ms
+  nell'introduzione e nella demo).
+* **Prove**: `POD_TEST_SOUND=1` (`host/sound_test.c`, nel contesto del
+  gioco dopo l'inizializzazione di `GameMain`): il ronzio d'errore (i
+  registri), il silenzio dopo, gli 11 campioni di `SOUNDS.GLB` con
+  `PlaySound(3..13)` (ognuno dura quanto vuole lunghezza × periodo, entro
+  pochi ms) e le 8 canzoni di `POD.MX` con `PlaySound(14..21)`
+  (`POD_TEST_SOUND_SECONDS`, 6 di base): tutto deve sentirsi; il codice
+  di uscita è il numero di controlli falliti.  `tools/host_test_p2c.sh`
+  prova ora audio.device con Paula (due cicli in 200 ms, `CMD_READ`,
+  `ADCMD_PERVOL`, il livello dell'uscita, `CMD_FLUSH`).
+
+```bash
+SDL_VIDEODRIVER=dummy POD_TEST_SOUND=1 POD_WAV=suoni.wav POD_DATA=build/uae/hd build/host/pod
+SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy POD_WAV=intro.wav POD_DATA=build/uae/hd \
+    POD_KEYS="w70000 quit" build/host/pod                       # la musica dell'introduzione
+UAE_WAV=uae.wav tools/uae_hd.sh build/uae/hd out 90 30           # la stessa in FS-UAE
+python3 tools/audio_compare.py uae.wav intro.wav
+```
+
+**Confronto con l'originale**: `tools/uae_hd.sh` con `UAE_WAV` registra il
+suono di FS-UAE (A500, Kickstart 1.3) con il driver "wave" di OpenAL, e
+`tools/audio_compare.py` confronta due registrazioni.  La musica
+dell'introduzione sull'host e in FS-UAE: stesse note allo stesso tempo
+(gli attacchi allineati con lo stesso ritardo per 40 s e di nuovo da 54 s;
+fra 40 e 54 s note lunghe con pochi attacchi), rapporto di tempo 1,0000,
+intonazione uguale entro 0,26% (la risoluzione del confronto è 0,13%),
+spettro a bande uguale entro 1-1,5 dB fino a 8 kHz (gli stessi filtri);
+l'host è circa 3 dB più forte (scala dell'uscita diversa) e nessun
+campione satura.  Nella demo, in combattimento, si sentono gli effetti
+degli incantesimi (`PlaySample` sui canali 0 e 1).
+
+Resta: un filtro più fedele per i periodi bassi (sopra 22 kHz di frequenza
+dei campioni Paula ha aliasing che il filtro a box attenua solo in parte),
+la scelta del volume generale, l'audio con `SDL_AUDIODRIVER` veri non è
+provato qui (nessuna scheda audio nel contenitore).

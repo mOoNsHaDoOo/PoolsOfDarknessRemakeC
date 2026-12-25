@@ -114,7 +114,7 @@ $(HOST_DIR)/records_table.o: $(HOST_DIR)/records_table.c host/sasc_host.h
 	$(HOST_CC) $(HOST_CFLAGS) -c $< -o $@
 
 $(HOST_DIR)/pod: $(HOBJ)
-	$(HOST_CC) -no-pie -o $@ $(HOBJ) $(HOST_SDL_LIBS)
+	$(HOST_CC) -no-pie -o $@ $(HOBJ) $(HOST_SDL_LIBS) -lm
 
 host-clean:
 	rm -rf $(HOST_DIR)

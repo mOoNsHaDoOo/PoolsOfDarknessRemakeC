@@ -10,9 +10,10 @@
  *                    changes the keypad with CD_SETKEYMAP); CMD_WRITE is
  *                    thrown away
  *   gameport.device  no joystick: GPD_READEVENT never completes
- *   audio.device     no sound yet (phase 4): channels are allocated, a
- *                    write completes when its samples would have been
- *                    played (CMD_FLUSH and ADCMD_FINISH end them sooner)
+ *   audio.device     channels are allocated; the writes are played by
+ *                    Paula (host/audio.c, phase 4) and complete when their
+ *                    samples have been played; ADCMD_PERVOL, CMD_FLUSH,
+ *                    CMD_RESET, ADCMD_FINISH, CMD_READ
  *
  * On the Amiga every request starts with the same IORequest; on the host
  * each request structure of the game (struct TimeRequest, PodIOStdReq,
@@ -64,8 +65,8 @@
 #define ADCMD_FREE      9
 #define ADCMD_FINISH    11
 #define ADCMD_LOCK      13
+#define ADCMD_PERVOL    12
 #define ADCMD_ALLOCATE  32
-#define AUDIO_CLOCK     3546895ULL      /* PAL colour clock: one period unit */
 
 #define IECLASS_RAWKEY  1
 #define IEQUALIFIER_SHIFT     0x0003
@@ -179,8 +180,7 @@ struct Pending {
     void *request;
     int kind;
     uint64_t due;                       /* NEVER: until something ends it */
-    uint64_t length;                    /* audio: microseconds of the write (NEVER: loops) */
-    int channel;                        /* audio: 0..3 */
+    int lock;                           /* audio: ADCMD_LOCK (else a write, in host/audio.c) */
 };
 
 static struct Pending *pending;
@@ -217,8 +217,6 @@ static struct Pending *add_pending(void *request, int kind, uint64_t due)
     return p;
 }
 
-static void audio_next_on_channel(int channel, uint64_t now);
-
 /* ends a request in progress: the error, and the reply to its port */
 static void complete(int index, int error, uint64_t now)
 {
@@ -230,9 +228,9 @@ static void complete(int index, int error, uint64_t now)
     pending_count--;
     view_as(p.request, p.kind, &r);
     *r.error = (int8_t)error;
+    if (p.kind == DEV_AUDIO && !p.lock)
+        HostAudioRemove(p.request);     /* (AbortIO, CloseDevice: Paula lets it go) */
     HostPortPut(*r.reply_port, p.request);
-    if (p.kind == DEV_AUDIO)
-        audio_next_on_channel(p.channel, now);
 }
 
 /* forgets a request without replying it (CloseDevice) */
@@ -248,7 +246,7 @@ static void drop_pending(void *request)
 
 uint64_t HostDevicesNextDue(void)
 {
-    uint64_t due = NEVER;
+    uint64_t due = HostAudioNextDue();
     int i;
 
     for (i = 0; i < pending_count; i++)
@@ -612,84 +610,47 @@ static void audio_allocate(struct PodIOAudio *req)
     req->unit = req->data_length > 0 && map != NULL ? map[0] : 0x0f;
 }
 
-/* is a write in progress (playing) on the channel before this one? */
-static int audio_busy(int channel, int before)
+/* host/audio.c: a write ended (played, flushed, finished) */
+void HostAudioDone(void *request, int error)
 {
-    int i;
+    int i = find_pending(request);
 
-    for (i = 0; i < before; i++)
-        if (pending[i].kind == DEV_AUDIO && pending[i].channel == channel
-            && pending[i].length != 0)
-            return 1;
-    return 0;
-}
-
-/* the next write queued on a channel starts when the one before ends */
-static void audio_next_on_channel(int channel, uint64_t now)
-{
-    int i;
-
-    for (i = 0; i < pending_count; i++)
-        if (pending[i].kind == DEV_AUDIO && pending[i].channel == channel
-            && pending[i].length != 0) {
-            if (pending[i].due == NEVER && pending[i].length != NEVER)
-                pending[i].due = now + pending[i].length;
-            return;
-        }
-}
-
-/* ends the writes of the channels of a mask: all of them, or only the one
- * playing on each (ADCMD_FINISH) */
-static void audio_end_writes(int32_t mask, int error, int only_current, uint64_t now)
-{
-    int ch, i;
-
-    for (ch = 0; ch < 4; ch++) {
-        if (!(mask & (1 << ch)))
-            continue;
-        for (i = 0; i < pending_count; i++)
-            if (pending[i].kind == DEV_AUDIO && pending[i].channel == ch
-                && pending[i].length != 0) {
-                complete(i, error, now);
-                if (only_current)
-                    break;
-                i = -1;
-            }
-    }
+    if (i >= 0)
+        complete(i, error, HostMicros());
 }
 
 static int audio_begin(void *request, uint16_t command)
 {
     struct PodIOAudio *req = request;
     struct Pending *p;
-    uint64_t now = HostMicros(), cycle;
 
     switch (command) {
     case CMD_WRITE:
-        cycle = (uint64_t)req->data_length * req->period * 1000000 / AUDIO_CLOCK;
-        p = add_pending(request, DEV_AUDIO, NEVER);
-        p->channel = audio_channel(req->unit);
-        p->length = req->cycles == 0 ? NEVER : cycle * req->cycles;
-        if (p->length == 0)
-            p->length = 1;
-        if (!audio_busy(p->channel, pending_count - 1) && p->length != NEVER)
-            p->due = now + p->length;
+        /* replied by HostAudioDone, even when it ends at once */
+        add_pending(request, DEV_AUDIO, NEVER);
+        HostAudioWrite(request, audio_channel(req->unit));
         return 1;
+    case CMD_READ:                      /* the write playing on the channel */
+        req->data = HostAudioPlaying(audio_channel(req->unit));
+        return 0;
+    case ADCMD_PERVOL:
+        HostAudioPerVol((int)req->unit, req->period, req->volume);
+        return 0;
     case CMD_FLUSH:
     case CMD_RESET:
-        audio_end_writes(req->unit, IOERR_ABORTED, 0, now);
+        HostAudioFlush((int)req->unit);
         return 0;
     case ADCMD_FINISH:
-        audio_end_writes(req->unit, 0, 1, now);
+        HostAudioFinish((int)req->unit);
         return 0;
     case ADCMD_ALLOCATE:
         audio_allocate(req);
         return 0;
     case ADCMD_LOCK:
         p = add_pending(request, DEV_AUDIO, NEVER);     /* until the channels are freed */
-        p->length = 0;
+        p->lock = 1;
         return 1;
-    default:                            /* PERVOL, FREE, SETPREC, STOP, START, ... */
+    default:                            /* FREE, SETPREC, STOP, START, ... */
         return 0;
     }
 }
@@ -893,12 +854,14 @@ void SndBeginIO(struct PodIOAudio *request)
     begin_io(request, "SndBeginIO");
 }
 
-/* main context: the requests whose time has come, the keys for the
+/* main context: the sound up to now (host/audio.c, which ends the audio
+ * writes played), the requests whose time has come, the keys for the
  * console reads */
 void HostDevicesPoll(uint64_t now)
 {
     int i;
 
+    HostAudioUpdate(now);
     for (i = 0; i < pending_count; i++)
         if (pending[i].due <= now) {
             complete(i, 0, now);

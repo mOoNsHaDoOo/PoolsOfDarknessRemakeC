@@ -1,6 +1,6 @@
 /* p2c_test.c - tests of the time and input of the host layer (phase 2,
  * docs/PORTING.md): host/exec.c, host/devices.c and host/events.c without
- * the game.  Run by tools/host_test_p2c.sh:
+ * the game (with host/audio.c and host/custom.c for audio.device, phase 4).  Run by tools/host_test_p2c.sh:
  *
  *   p2c_test <name>       (POD_KEYS set by the script for some tests)
  *
@@ -14,6 +14,7 @@
 #include <string.h>
 #include "host.h"
 #include "pod_amiga.h"
+#include "pod_custom.h"
 
 #define CD_ASKKEYMAP  9
 #define CD_SETKEYMAP  10
@@ -357,23 +358,33 @@ static void test_audio(void)
     struct PodIOAudio *w1 = AllocMem(sizeof(*w1), MEMF_PUBLIC_CHIP_CLEAR);
     struct PodIOAudio *w2 = AllocMem(sizeof(*w2), MEMF_PUBLIC_CHIP_CLEAR);
     struct PodIOAudio *flush = AllocMem(sizeof(*flush), MEMF_PUBLIC_CHIP_CLEAR);
+    struct PodIOAudio *read = AllocMem(sizeof(*read), MEMF_PUBLIC_CHIP_CLEAR);
+    struct PodIOAudio *pervol = AllocMem(sizeof(*pervol), MEMF_PUBLIC_CHIP_CLEAR);
+    uint8_t *wave = AllocMem(3548, MEMF_PUBLIC_CHIP_CLEAR);
     struct TimeRequest *tr = open_timer();
     uint8_t map[1] = { 0x0f };
     void *port = CreatePort(NULL, 0);
     uint64_t t0;
+    int i;
 
+    HostAudioInit();                    /* (the script sets POD_MUTE) */
+    for (i = 0; i < 3548; i++)
+        wave[i] = (uint8_t)(i & 32 ? 0x40 : 0xc0);    /* a square wave of 64 bytes */
     open->reply_port = port;
     open->data = map;
     open->data_length = 1;
     if (OpenDevice("audio.device", 0, open, 0) != 0 || open->alloc_key == 0
         || open->unit != 0x0f || open->device == NULL)
         fail("OpenDevice with allocation");
-    /* 3547 bytes at period 100: 100 ms a cycle, two cycles */
+    /* 1775 bytes (887 words) at period 200: 100 ms a cycle, two cycles
+     * (Paula plays no period below 124) */
     memcpy(w1, open, sizeof(*w1));
     w1->command = CMD_WRITE;
     w1->unit = 1;
-    w1->data_length = 3547;
-    w1->period = 100;
+    w1->data = wave;
+    w1->data_length = 1775;
+    w1->period = 200;
+    w1->volume = 64;
     w1->cycles = 2;
     memcpy(w2, w1, sizeof(*w2));
     w2->cycles = 0;                     /* for ever, after w1 */
@@ -381,23 +392,47 @@ static void test_audio(void)
     flush->command = 8;                 /* CMD_FLUSH */
     flush->unit = 1;
     flush->flags = IOF_QUICK;
+    memcpy(read, flush, sizeof(*read));
+    read->command = CMD_READ;
+    memcpy(pervol, flush, sizeof(*pervol));
+    pervol->command = 12;               /* ADCMD_PERVOL */
+    pervol->period = 300;
+    pervol->volume = 20;
     t0 = sys_micros(tr);
-    w1->flags = IOF_QUICK;
+    w1->flags = IOF_QUICK | ADIOF_PERVOL;
     SndBeginIO(w1);
     SndBeginIO(w2);
     if (w1->flags & IOF_QUICK)
         fail("a write completed at once");
+    SndBeginIO(read);
+    if (read->data != (void *)w1)
+        fail("CMD_READ does not give the write playing");
     WaitIO(w1);
     if (sys_micros(tr) - t0 < 195000 || sys_micros(tr) - t0 > 240000)
         fail("two cycles of 100 ms took %lu us", (unsigned long)(sys_micros(tr) - t0));
+    SndBeginIO(read);
+    if (read->data != (void *)w2)
+        fail("CMD_READ does not give the next write");
+    SndBeginIO(pervol);
+    if (CUSTOM->aud[0].per != 300 || CUSTOM->aud[0].vol != 20)
+        fail("ADCMD_PERVOL: period %u volume %u", CUSTOM->aud[0].per, CUSTOM->aud[0].vol);
+    busy_wait(tr, 20000);               /* (the filters follow the new volume) */
+    HostAudioPeak();
     busy_wait(tr, 300000);
     if (CheckIO(w2) != 0)
         fail("a write of cycles 0 ended");
+    /* the square wave of +-64 at volume 20, filtered: about 64 * 20 * 2 */
+    i = HostAudioPeak();
+    if (i < 2000 || i > 3500)
+        fail("the output peak is %d", i);
     SndBeginIO(flush);
     if (!(flush->flags & IOF_QUICK))
         fail("the flush was not quick");
     if (GetMsg(port) != w2 || w2->error != -2)
         fail("the flush did not end the write");
+    SndBeginIO(read);
+    if (read->data != NULL)
+        fail("CMD_READ after the flush");
     CloseDevice(open);
 }
 
