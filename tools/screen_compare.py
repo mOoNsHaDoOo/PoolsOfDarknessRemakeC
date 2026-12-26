@@ -11,13 +11,22 @@ A screen is one of:
     its centre;
   * any other image whose size is a multiple of 320x200 (scaled down).
 
-Colours are compared at 4 bits per channel (the $0RGB of the Amiga
-palette), so the small rounding of the emulator does not count.
+Two pixels differ when a channel differs by more than TOLERANCE (16 of
+255, less than one step of the $0RGB palette of the Amiga): the emulator
+blurs the edges of the picture a little.  The Amiga pointer, which FS-UAE
+draws as a sprite at the top left corner (the host draws it as the SDL
+cursor, outside the frame), is not compared: the box POINTER_BOX
+(--mask adds boxes, --no-mask compares everything).
 
 usage:
   screen_compare.py A B [-o diff.png]          one pair
   screen_compare.py --dirs DIR_A DIR_B [-o OUTDIR] [--names a,b,...]
                                                every NAME present in both
+  screen_compare.py --match DIR_A DIR_B [-o OUTDIR]
+                                               for every screen of DIR_A the most
+                                               alike of DIR_B (timed screens such
+                                               as the intro, from POD_SHOTS and
+                                               uae_hd.sh INTERVAL shots; numpy)
   screen_compare.py --calibrate HOST.bmp UAE.png
   screen_compare.py --convert UAE.png OUT.png  the 320x200 Amiga picture
 
@@ -37,6 +46,8 @@ UAE_SIZE = (800, 620)
 UAE_SCALE = 32.0 / 15.0
 UAE_ORIGIN = (58.6, 37.0)
 EXTS = ('.bmp', '.png')
+TOLERANCE = 16
+POINTER_BOX = (0, 0, 9, 8)
 
 
 def quant(c):
@@ -63,15 +74,25 @@ def load(path, uae_map=None):
     raise SystemExit('%s: size %dx%d is not a known screen' % ((path,) + im.size))
 
 
-def compare(a, b):
+def differ(c, d):
+    return (abs(c[0] - d[0]) > TOLERANCE or abs(c[1] - d[1]) > TOLERANCE
+            or abs(c[2] - d[2]) > TOLERANCE)
+
+
+def compare(a, b, ignore=()):
     """(percentage of differing pixels, bounding box or None, mask)"""
     pa, pb = a.load(), b.load()
     mask = [[False] * W for _ in range(H)]
+    skip = [[False] * W for _ in range(H)]
+    for x0, y0, x1, y1 in ignore:
+        for y in range(max(y0, 0), min(y1 + 1, H)):
+            for x in range(max(x0, 0), min(x1 + 1, W)):
+                skip[y][x] = True
     n = 0
     box = None
     for y in range(H):
         for x in range(W):
-            if quant(pa[x, y]) != quant(pb[x, y]):
+            if not skip[y][x] and differ(pa[x, y], pb[x, y]):
                 mask[y][x] = True
                 n += 1
                 if box is None:
@@ -99,11 +120,14 @@ def diff_image(a, b, mask, path):
     out.save(path)
 
 
+IGNORE = [POINTER_BOX]
+
+
 def report(name, a_path, b_path, out, uae_map):
     a, b = load(a_path, uae_map), load(b_path, uae_map)
-    pct, box, mask = compare(a, b)
+    pct, box, mask = compare(a, b, IGNORE)
     where = 'box %d,%d-%d,%d' % tuple(box) if box else 'identical'
-    print('%-24s %7.3f%%  %s' % (name, pct, where))
+    print('%-30s %7.3f%%  %s' % (name, pct, where))
     if out:
         diff_image(a, b, mask, out)
     return pct
@@ -116,6 +140,28 @@ def screens_in(d):
         if ext.lower() in EXTS:
             found.setdefault(base, os.path.join(d, f))
     return found
+
+
+def match(dir_a, dir_b, out, uae_map):
+    """for each screen of dir_a, the screen of dir_b with fewest differences"""
+    import numpy as np
+    sa, sb = screens_in(dir_a), screens_in(dir_b)
+    names_b = sorted(sb)
+    arr_b = np.stack([np.asarray(load(sb[n], uae_map), dtype=np.int16) for n in names_b])
+    keep = np.ones((H, W), dtype=bool)
+    for x0, y0, x1, y1 in IGNORE:
+        keep[max(y0, 0):y1 + 1, max(x0, 0):x1 + 1] = False
+    worst = 0.0
+    if out:
+        os.makedirs(out, exist_ok=True)
+    for n in sorted(sa):
+        a = np.asarray(load(sa[n], uae_map), dtype=np.int16)
+        bad = (np.abs(arr_b - a) > TOLERANCE).any(axis=3) & keep
+        counts = bad.reshape(len(names_b), -1).sum(axis=1)
+        i = int(counts.argmin())
+        worst = max(worst, report('%s ~ %s' % (n, names_b[i]), sa[n], sb[names_b[i]],
+                                  os.path.join(out, n + '.png') if out else None, uae_map))
+    return worst
 
 
 def calibrate(host_path, uae_path):
@@ -147,14 +193,21 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('files', nargs='*')
     ap.add_argument('--dirs', nargs=2, metavar=('DIR_A', 'DIR_B'))
+    ap.add_argument('--match', nargs=2, metavar=('DIR_A', 'DIR_B'))
     ap.add_argument('--names', help='only these screens (comma separated)')
     ap.add_argument('-o', '--out', help='diff image (one pair) or folder (--dirs)')
     ap.add_argument('--max', type=float, default=0.0, help='largest %% that passes')
     ap.add_argument('--calibrate', action='store_true')
     ap.add_argument('--convert', action='store_true')
+    ap.add_argument('--mask', action='append', default=[], metavar='X0,Y0,X1,Y1',
+                    help='a box not compared (more than one may be given)')
+    ap.add_argument('--no-mask', action='store_true', help='compare the pointer box too')
     ap.add_argument('--uae-map', help='scale,x,y instead of the built-in mapping')
     args = ap.parse_args()
     uae_map = tuple(float(v) for v in args.uae_map.split(',')) if args.uae_map else None
+    if args.no_mask:
+        del IGNORE[:]
+    IGNORE.extend(tuple(int(v) for v in m.split(',')) for m in args.mask)
     if args.calibrate:
         calibrate(args.files[0], args.files[1])
         return 0
@@ -162,7 +215,9 @@ def main():
         load(args.files[0], uae_map).save(args.files[1])
         return 0
     worst = 0.0
-    if args.dirs:
+    if args.match:
+        worst = match(args.match[0], args.match[1], args.out, uae_map)
+    elif args.dirs:
         sa, sb = screens_in(args.dirs[0]), screens_in(args.dirs[1])
         names = [n for n in sa if n in sb]
         if args.names:

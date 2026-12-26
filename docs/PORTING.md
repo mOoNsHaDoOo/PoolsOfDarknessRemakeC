@@ -405,6 +405,8 @@ precedente (un tasto resta premuto 40 ms):
 | `lc` `rc` | clic del tasto sinistro / destro dove sta il puntatore |
 | `ld` `lu` `rd` `ru` | preme / rilascia il tasto sinistro / destro |
 | `quit` | chiude la finestra (`SDL_QUIT`) |
+| `ws` `ws2000` | aspetta che il fotogramma resti fermo 1500 / 2000 ms (fase 5) |
+| `shot:NOME` | salva il fotogramma in `NOME.bmp` (fase 5, `POD_SHOTS`) |
 
 Le parole diventano eventi SDL (`SDL_PushEvent`) che fanno la stessa strada
 di quelli veri (gli spostamenti del mouse dello script sono in pixel dello
@@ -783,3 +785,96 @@ Resta: un filtro più fedele per i periodi bassi (sopra 22 kHz di frequenza
 dei campioni Paula ha aliasing che il filtro a box attenua solo in parte),
 la scelta del volume generale, l'audio con `SDL_AUDIODRIVER` veri non è
 provato qui (nessuna scheda audio nel contenitore).
+
+## Fase 5
+
+### Schermate dei menu e dei personaggi (p5a)
+
+`host/display.c`, `host/events.c`, `host/dos.c`; `tools/screen_compare.py`,
+`tools/uae_keys.py` (nuovi), `tools/uae_hd.sh`; nei sorgenti solo
+`InitGadgets` (`gadget_handlers.c`, sotto `POD_HOST`).
+
+**Fotogrammi dell'host**:
+
+* `POD_KEYS` ha due parole nuove: `shot:NOME` salva il fotogramma di quel
+  momento in `NOME.bmp` (320x200, nella cartella di `POD_SHOTS` o di
+  `POD_SHOTDIR`, altrimenti in quella corrente); `ws` / `ws2000` aspetta che
+  il fotogramma resti uguale per 1500 / 2000 ms (al massimo 60 s).
+* `POD_SHOTS=cartella:ms` salva ogni `ms` millisecondi il fotogramma, se è
+  cambiato, come `shot_NNNNNNN.bmp` (i millisecondi dall'avvio): per le
+  schermate a tempo come l'introduzione.
+
+**Gli stessi tasti in FS-UAE**: `tools/uae_hd.sh HD OUT SECONDI 0 "parole"`
+batte le stesse parole di `POD_KEYS` nell'emulatore (`tools/uae_keys.py`,
+estensione XTEST del server X con ctypes; `shot:NOME` salva `OUT/NOME.png`,
+`ws` confronta lo schermo X finché è fermo, `wk` aspetta 1 s, il mouse non è
+guidato).  Nella configurazione di FS-UAE ora c'è `joystick_port_1 = none`:
+altrimenti i tasti cursore muovono il joystick emulato e il gioco non li
+vede.  L'emulatore è molto più lento dell'host a caricare (la partita A
+20-60 s, le icone dell'editor 10-20 s): nello script servono attese lunghe
+(`w60000 ws`), che sull'host costano solo tempo.
+
+**Confronto**: `tools/screen_compare.py` legge un fotogramma dell'host
+(320x200) o una foto di FS-UAE (lo schermo 800x620 di Xvfb: l'immagine
+Amiga è ingrandita di 32/15 con il pixel 0,0 a 58,6, 37,0, misurati con
+`--calibrate` sul titolo SSI; ogni pixel si legge al centro), confronta i
+colori con una tolleranza di 16/255 (l'emulatore sfuma un poco i bordi) e
+stampa la percentuale di pixel diversi e il riquadro che li contiene; `-o`
+scrive host | FS-UAE | differenze.  Il puntatore, che FS-UAE disegna come
+sprite nell'angolo in alto a sinistra e l'host come cursore SDL fuori dal
+fotogramma, non si confronta (`--no-mask` lo include, `--mask` aggiunge
+riquadri).  `--dirs A B` confronta i nomi presenti in tutte e due le
+cartelle, `--match A B` cerca per ogni schermata di A la più simile di B
+(per le schermate a tempo).
+
+```bash
+K="esc ws shot:version p w4000 ws3000 shot:party l w4000 ws3000 p w4000 ws3000 a w60000 ws shot:loaded"
+SDL_VIDEODRIVER=dummy POD_DATA=hd POD_SHOTDIR=h POD_KEYS="w3000 $K w500 quit" build/host/pod
+DISPLAY_NUM=81 tools/uae_hd.sh hd2 u 900 0 "w60000 $K"   # hd2: un'altra copia della cartella
+python3 tools/screen_compare.py --dirs h u -o diff
+SDL_VIDEODRIVER=dummy POD_DATA=hd POD_SHOTS=hi:100 POD_KEYS="w110000 quit" build/host/pod
+tools/uae_hd.sh hd2 ui 150 1 && python3 tools/screen_compare.py --match hi ui
+```
+
+**Risultato** (build Amiga del C in FS-UAE contro l'host; 0% salvo dove
+detto):
+
+* "Loading...", il titolo SSI e le nove immagini dell'introduzione con i
+  testi (e il ritorno al titolo): identici.  Sull'host "Loading..." resta
+  sullo schermo 40 ms invece di una decina di secondi.
+* La schermata della versione (PLAY DEMO QUIT), il menu del party vuoto e
+  pieno, "Load from where?", "Load which game", la partita A caricata, la
+  scelta di un personaggio con i tasti cursore, la scheda (CLARISSA), i suoi
+  oggetti, gli incantesimi in memoria, "Modify character" (togliere e
+  aggiungere punti, tenere le modifiche), "Save which game", la partita
+  salvata in B, "Quit game?", "Game not saved. Quit anyway?": identici.
+  L'uscita: FS-UAE torna alla CLI, l'host finisce con codice 0.
+* Creazione: la scelta di razza, classe, allineamento e sesso è identica;
+  le caratteristiche tirate, l'età e quindi i punti ferita sono casuali
+  (diversi a ogni partita anche sull'Amiga): differiscono solo quei numeri.
+  Nome, editor dell'icona, scelta del corpo, "Save TESTER?", poi "Add
+  character" (con "Add from where?"), "Remove character" ("Update ...?"),
+  "Delete character" con le due domande: uguali salvo i numeri casuali e le
+  icone animate dell'editor (fotogrammi diversi).
+* Il caveau non è nei menu: lo apre uno script ECL in città (parte p5b).
+
+**Corretti**:
+
+* `InitGadgets` riservava `MaxGadgets << 5` byte, 32 per gadget come
+  sull'Amiga; sull'host una `Gadget` ne ha 48 (puntatori da 8 byte): i
+  gadget oltre il ventiseiesimo (la creazione ne ha di più) scrivevano nel
+  blocco successivo, e alla fine del gioco ("Exit from game" dopo la
+  creazione di un personaggio) `FreeAllBlocks` seguiva un puntatore
+  rovinato e il programma cadeva.  Sull'host ora riserva
+  `MaxGadgets * sizeof(Gadget)`.
+* L'ordine dei file (`ExNext`, `host/dos.c`): l'host dava quello di
+  `readdir`, che dipende dal file system; il disco rigido a cartella di
+  FS-UAE dà i nomi in ordine alfabetico inverso (provato con cinque
+  personaggi `AAA`...`ZZZ` creati in un altro ordine), e l'host ora fa lo
+  stesso (`scandir`).  Le liste "Add character" e "Delete character" sono
+  così uguali.  Su un vero disco AmigaDOS l'ordine sarebbe quello della
+  tabella di hash.
+
+Resta: il mouse in FS-UAE (le scelte con i pulsanti radio della creazione,
+l'editor dell'icona con il mouse non sono provati in FS-UAE), il caveau,
+"Train character" e "Human change class" (grigi con la partita A).

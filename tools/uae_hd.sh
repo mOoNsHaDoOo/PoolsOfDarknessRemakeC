@@ -23,6 +23,8 @@ if [ -n "$UAE_WAV" ]; then
 floppy_drive_volume = 0"
   AUDIO_ENV="ALSOFT_CONF=$OUT/alsoft.conf ALSOFT_DRIVERS=wave"
 fi
+# joystick_port_1 = none: the cursor keys go to the Amiga keyboard, not to
+# the joystick that FS-UAE emulates with them by default.
 # test boot script: SAS/C code needs more stack than the Lattice original
 # (c/Stack comes from Workbench 1.3, not from the game disk)
 mkdir -p "$HD/s"
@@ -42,6 +44,7 @@ window_width = 768
 window_height = 576
 video_sync = 0
 $SOUND
+joystick_port_1 = none
 automatic_input_grab = 0
 initial_input_grab = 0
 end_config = 1

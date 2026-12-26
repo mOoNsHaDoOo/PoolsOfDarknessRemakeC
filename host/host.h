@@ -93,6 +93,8 @@ void HostDisplayPresent(void);
 /* phase 5: the frame on the screen now saved as NAME.bmp (POD_KEYS
  * "shot:NAME"), in the folder of POD_SHOTS or POD_SHOTDIR (else here) */
 void HostDisplaySaveShot(const char *name);
+/* microseconds since the frame last changed (POD_KEYS "ws") */
+uint64_t HostDisplayStillMicros(void);
 /* POD_TEST_DISPLAY=1 (host/display_test.c): draws with the functions of
  * the display and the blitter, checks the results; the exit code */
 int HostDisplayTest(void);

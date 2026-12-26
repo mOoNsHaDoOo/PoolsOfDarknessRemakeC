@@ -14,11 +14,14 @@ as in POD_KEYS (host/events.c):
   a 1 / ?  space return enter esc bs del tab up down left right
   f1..f10 kp0..kp9 kp. kp-  S-x C-x A-x  t:text  w500
   wk        no input wait can be seen in the emulator: waits 1000 ms
+  ws ws2000 wait until the screen has not changed for 2000 ms (1500 for
+            ws; at most 60 s), as on the host
   shot:NAME the X screen is saved as OUTDIR/NAME.png (ImageMagick import)
   m.. lc rc ld lu rd ru quit   ignored (the Amiga mouse is not driven)
 A key is held 40 ms and words are 100 ms apart, as on the host.
 """
 import ctypes
+import hashlib
 import os
 import subprocess
 import sys
@@ -100,12 +103,33 @@ def press(x, keysym, mods):
     time.sleep(GAP)
 
 
+def grab(display):
+    r = subprocess.run(['import', '-window', 'root', 'rgb:-'], capture_output=True,
+                       env=dict(os.environ, DISPLAY=display), check=False)
+    return hashlib.md5(r.stdout).digest()
+
+
+def wait_still(display, ms):
+    start = changed = time.time()
+    last = grab(display)
+    while time.time() - start < 60:
+        time.sleep(0.25)
+        cur = grab(display)
+        if cur != last:
+            last, changed = cur, time.time()
+        elif time.time() - changed >= ms / 1000.0:
+            break
+    time.sleep(GAP)
+
+
 def run(display, outdir, script):
     x = X(display)
     x.move(400, 300)                    # the focus follows the pointer
     for word in script.split():
         if word == 'wk':
             time.sleep(1.0)
+        elif word[:2] == 'ws' and (word[2:] == '' or word[2:].isdigit()):
+            wait_still(display, int(word[2:] or 1500))
         elif word[0] == 'w' and word[1:].isdigit():
             time.sleep(int(word[1:]) / 1000.0)
         elif word.startswith('shot:'):

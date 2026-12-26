@@ -258,8 +258,36 @@ int32_t DeleteFile(char *name)
 
 struct HostLock {
     char path[1024];
-    DIR *dir;                           /* ExNext */
+    struct dirent **entries;            /* ExNext: the entries, in order */
+    int entry_count, entry_next;
 };
+
+/* The order of ExNext (phase 5): readdir gives the order of the host file
+ * system, which is arbitrary and differs from machine to machine.  The
+ * directory hard drive of FS-UAE, the reference of the comparisons, gives
+ * the names in reverse alphabetical order (seen with the lists of
+ * characters, docs/PORTING.md): the host does the same.  (On a real
+ * AmigaDOS disk the order is the one of the hash table.) */
+static int not_hidden(const struct dirent *e)
+{
+    return e->d_name[0] != '.';
+}
+
+static int reverse_name_order(const struct dirent **a, const struct dirent **b)
+{
+    return strcasecmp((*b)->d_name, (*a)->d_name);
+}
+
+static void free_entries(struct HostLock *l)
+{
+    int i;
+
+    for (i = 0; i < l->entry_count; i++)
+        free(l->entries[i]);
+    free(l->entries);
+    l->entries = NULL;
+    l->entry_count = l->entry_next = 0;
+}
 
 static int32_t new_lock(const char *path)
 {
@@ -288,8 +316,7 @@ void UnLock(int32_t lock)
     HOST_TRACE("UnLock(%ld)", (long)lock);
     if (l == NULL)
         return;
-    if (l->dir != NULL)
-        closedir(l->dir);
+    free_entries(l);
     HostFree(l);
     HostBptrFree(lock);
 }
@@ -317,23 +344,25 @@ int32_t Examine(int32_t lock, void *fileInfoBlock)
         return 0;
     name = strrchr(l->path, '/');
     fill_info(fileInfoBlock, l->path, name != NULL ? name + 1 : l->path);
-    if (l->dir != NULL)
-        closedir(l->dir);
-    l->dir = opendir(l->path);
+    free_entries(l);
+    l->entry_count = scandir(l->path, &l->entries, not_hidden, reverse_name_order);
+    if (l->entry_count < 0) {
+        l->entries = NULL;
+        l->entry_count = 0;
+    }
     return 1;
 }
 
 int32_t ExNext(int32_t lock, void *fileInfoBlock)
 {
     struct HostLock *l = HostBaddr(lock);
-    struct dirent *e;
+    struct dirent *e = NULL;
     char path[1300];
 
-    if (l == NULL || l->dir == NULL)
+    if (l == NULL)
         return 0;
-    do {
-        e = readdir(l->dir);
-    } while (e != NULL && e->d_name[0] == '.');
+    if (l->entry_next < l->entry_count)
+        e = l->entries[l->entry_next++];
     HOST_TRACE("ExNext(%ld) = %s", (long)lock, e != NULL ? e->d_name : "(end)");
     if (e == NULL) {
         io_error = 232;                 /* ERROR_NO_MORE_ENTRIES */

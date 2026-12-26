@@ -25,6 +25,8 @@
  *   lc rc         click the left / right button where the pointer is
  *   ld lu rd ru   press / release the left / right button
  *   quit          the window is closed (SDL_QUIT)
+ *   ws ws2000     wait until the frame has not changed for 2000 ms (1500 for ws;
+ *                 at most 60 s), then 100 ms
  *   shot:NAME     the frame on the screen now is saved (HostDisplaySaveShot:
  *                 NAME.bmp in the folder of POD_SHOTS, or of POD_SHOTDIR)
  *
@@ -48,6 +50,7 @@
 #define SCRIPT_MOUSE    0x504f44u       /* "which" of the script's mouse events */
 #define KEY_HOLD_MS     40
 #define WORD_GAP_MS     100
+#define MAX_STILL_WAIT  60000000u       /* "ws" waits at most 60 s */
 
 #define INTB_VERTB      5
 #define IECLASS_RAWKEY    1
@@ -151,13 +154,14 @@ uint32_t HostEpochSeconds(void)
 
 /* ---- POD_KEYS */
 
-enum step_kind { STEP_EVENT, STEP_WAIT_INPUT, STEP_SHOT };
+enum step_kind { STEP_EVENT, STEP_WAIT_INPUT, STEP_SHOT, STEP_WAIT_STILL };
 
 struct Step {
     enum step_kind kind;
     uint32_t delay_ms;                  /* after the step before */
     SDL_Event event;
     char *name;                         /* STEP_SHOT: the file name */
+    uint32_t still_ms;                  /* STEP_WAIT_STILL: how long unchanged */
 };
 
 static struct Step *steps;
@@ -338,6 +342,12 @@ static void parse_word(const char *word)
         pending_delay = WORD_GAP_MS;
         return;
     }
+    if (word[0] == 'w' && word[1] == 's' && (word[2] == '\0' || isdigit((unsigned char)word[2]))) {
+        s = add_step(STEP_WAIT_STILL, pending_delay);
+        s->still_ms = word[2] != '\0' ? (uint32_t)strtoul(word + 2, NULL, 10) : 1500;
+        pending_delay = WORD_GAP_MS;
+        return;
+    }
     if (strncmp(word, "shot:", 5) == 0 && word[5] != '\0') {
         s = add_step(STEP_SHOT, pending_delay);
         s->name = strdup(word + 5);
@@ -407,6 +417,10 @@ static void run_script(uint64_t now)
         s = &steps[step_next];
         if (s->kind == STEP_WAIT_INPUT) {
             if (!input_looked_at)
+                return;
+        } else if (s->kind == STEP_WAIT_STILL) {
+            if (HostDisplayStillMicros() < (uint64_t)s->still_ms * 1000
+                && now < step_time + MAX_STILL_WAIT)
                 return;
         } else if (s->kind == STEP_SHOT) {
             HostDisplaySaveShot(s->name);

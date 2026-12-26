@@ -68,6 +68,7 @@ static struct {
 
 static void save_screenshot(void);
 static void periodic_shot(void);
+static void note_change(void);
 
 void HostDisplayInit(void)
 {
@@ -169,6 +170,7 @@ void HostDisplayPresent(void)
 
     HostBlitterRun();                   /* a blit the game left running */
     build_frame();
+    note_change();
     periodic_shot();
     if (window == NULL || frame == NULL)
         return;
@@ -236,6 +238,37 @@ void HostDisplaySaveShot(const char *name)
     if (!shots.init)
         shots_init();
     save_frame_as(name);
+}
+
+/* when the frame last changed (POD_KEYS "ws"): kept at every vertical blank */
+static struct {
+    uint32_t *pixels;
+    size_t size;
+    uint64_t changed_us;
+} still;
+
+static void note_change(void)
+{
+    size_t size;
+
+    if (frame == NULL)
+        return;
+    size = (size_t)frame->h * (size_t)frame->pitch;
+    if (still.pixels != NULL && still.size == size && memcmp(still.pixels, frame->pixels, size) == 0)
+        return;
+    if (still.size != size) {
+        free(still.pixels);
+        still.pixels = malloc(size);
+        still.size = still.pixels != NULL ? size : 0;
+    }
+    if (still.pixels != NULL)
+        memcpy(still.pixels, frame->pixels, size);
+    still.changed_us = HostMicros();
+}
+
+uint64_t HostDisplayStillMicros(void)
+{
+    return HostMicros() - still.changed_us;
 }
 
 /* POD_SHOTS: at a vertical blank, the frame if it is time and it changed */

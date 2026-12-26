@@ -726,7 +726,12 @@ void HotkeyGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t 
 void InitGadgets(int16_t max_gadgets)
 {
     MaxGadgets = max_gadgets;
+#ifdef POD_HOST
+    /* the gadget has 32 bytes on the Amiga, more with 64-bit pointers */
+    GadgetBuffer = (Gadget *)AllocBlockShort((int16_t)(MaxGadgets * sizeof(Gadget)));
+#else
     GadgetBuffer = (Gadget *)AllocBlockShort(MaxGadgets << 5);
+#endif
     if (GadgetBuffer == NULL) {
         ConsolePrintf(MsgGadgetNoMemory);
         RunExitHandlers(1);
