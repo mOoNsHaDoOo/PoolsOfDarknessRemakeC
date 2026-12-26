@@ -36,5 +36,7 @@ _BodyDoneText:
 	dc.b	'Done',0
 _BodyExitText:
 	dc.b	$45
+; the text goes on into the next module in the original: the same bytes
+	dc.b	$78,$69,$74,$00
 
 	end

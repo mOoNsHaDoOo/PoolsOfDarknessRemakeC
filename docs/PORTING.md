@@ -857,15 +857,18 @@ detto):
   "Delete character" con le due domande: uguali salvo i numeri casuali e le
   icone animate dell'editor (fotogrammi diversi).
 * Il caveau non è nei menu: lo apre uno script ECL in città (parte p5b).
-* Una differenza della ricostruzione, non dell'host (non corretta qui):
-  nella scelta del corpo e della testa dell'editor dell'icona la build
-  Amiga del C mostra "E" invece di "EXIT".  `BodyExitText` e `HeadExitText`
-  sono solo `$45` alla fine di `asm/m1cba4.asm` e `asm/m1c62c.asm`:
-  nell'originale il testo continua nel codice del modulo dopo (`moveq
-  #$69,d4`, `moveq #0,d2` = "xit", 0), nella build del C l'assemblatore mette
-  due byte 0 di allineamento fra i moduli (`build/pod`: `Done\0E\0\0xit\0`).
-  L'host, che tiene i byte dell'originale, e `orig/pod.exe` in FS-UAE
-  danno la stessa schermata (0%).
+* Una differenza della ricostruzione, non dell'host (corretta dopo, nel
+  generatore): nella scelta del corpo e della testa dell'editor dell'icona
+  la build Amiga del C mostrava "E" invece di "EXIT".  `BodyExitText` e
+  `HeadExitText` erano solo `$45` alla fine di `asm/m1cba4.asm` e
+  `asm/m1c62c.asm`: nell'originale il testo continua nel codice del modulo
+  dopo (`moveq #$69,d4`, `moveq #0,d2` = "xit", 0), nella build del C
+  l'assemblatore mette due byte 0 di allineamento fra i moduli
+  (`Done\0E\0\0xit\0`).  Ora `tools/modules.py` (`emit_text_tail`) copia
+  alla fine di un modulo di codice i byte che l'originale legge oltre la
+  sua fine, fino allo zero: `build/pod` ha `Done\0Exit\0`.  L'host, che
+  tiene i byte dell'originale, e `orig/pod.exe` in FS-UAE davano già la
+  stessa schermata (0%).
 
 **Corretti**:
 

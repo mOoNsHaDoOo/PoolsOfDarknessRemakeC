@@ -253,6 +253,33 @@ class ModEmitter(emit.Emitter):
             if nxt < e:
                 self.deflabel(w, nxt)
 
+    def emit_text_tail(self, w, t):
+        """A text at the end of a code module whose terminating zero is not in
+        the module: the original reads it on into the code of the next module
+        (BodyExitText: 'E' then the bytes of 'moveq #$69,d4; moveq #0,d2').
+        The linker puts alignment between modules, so the bytes the original
+        reads are copied here, up to and including the zero."""
+        p = self.p
+        if p.b(t - 1, 1)[0] in (0,) or (t - 1) in p.insn:
+            return
+        lab = max((x for x in self.need_label if x < t), default=None)
+        if lab is None or (t - lab) > 64 or any(a in p.insn for a in range(lab, t)):
+            return
+        if not all(32 <= c < 127 for c in p.b(lab, t - lab)):
+            return
+        tail = []
+        a = t
+        while len(tail) < 16:
+            c = p.b(a, 1)[0]
+            tail.append(c)
+            a += 1
+            if c == 0:
+                break
+        else:
+            return
+        w('; the text goes on into the next module in the original: the same bytes')
+        w('\tdc.b\t' + ','.join('$%02x' % c for c in tail))
+
     def module(self, path, title, body_fn):
         self.cur_refs = set(); self.defined = set()
         body = []
@@ -382,7 +409,8 @@ def main():
         e.module(os.path.join(a.outdir, name + '.asm'),
                  'module %s: code $%05x-$%05x, %d functions' % (name, s, t, len(fns)),
                  lambda w, s=s, t=t: (setattr(e, 'cur_range', (s, t)), w('\tsection\ttext,code'),
-                                      e.emit_range(w, s, t), setattr(e, 'cur_range', None)))
+                                      e.emit_range(w, s, t), e.emit_text_tail(w, t),
+                                      setattr(e, 'cur_range', None)))
     d = p.data
     # DATA hunk split into consecutive __MERGED pieces (cut only at 4-byte
     # aligned label addresses so slink adds no padding between pieces)
