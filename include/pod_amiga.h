@@ -28,6 +28,7 @@
 void *HostBaddr(int32_t bptr);          /* host/dos.c: the object of a BPTR */
 void HostPoll(void);                    /* host/events.c: time passes (busy waits) */
 void HostInputPoll(void);               /* host/events.c: the input is looked at */
+int32_t HostSeed(int32_t seed);         /* host/main.c: POD_SEED or the seed given */
 #define BADDR(bptr)      HostBaddr(bptr)
 #else
 #define BADDR(bptr)      ((void *)((uint32_t)(bptr) << 2))

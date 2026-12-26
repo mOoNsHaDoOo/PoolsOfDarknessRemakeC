@@ -11,6 +11,9 @@
  * POD_TEST_RECORDS=1: see host/records_test.c.
  * POD_WAV=file.wav, POD_MUTE=1, POD_STEREO, POD_FILTER, POD_AUDIO_MS: the
  * sound, see host/audio.c; POD_TEST_SOUND=1: see host/sound_test.c.
+ * POD_SEED=n: the seed of the random numbers (TimerSeed) is n instead of
+ * the time of the start, for comparisons with an Amiga build that does the
+ * same (phase 5).
  *
  * main() does the work of CStartup (asm/m5a2da.asm): the BSS is cleared
  * by the C loader, the library bases are made (host/exec.c), dos.library
@@ -47,6 +50,16 @@ void HostFatal(const char *fmt, ...)
     fputc('\n', stderr);
     va_end(ap);
     exit(70);
+}
+
+int32_t HostSeed(int32_t seed)
+{
+    const char *env = getenv("POD_SEED");
+
+    if (env != NULL && *env != '\0')
+        seed = (int32_t)strtol(env, NULL, 0);
+    HOST_TRACE("TimerSeed: %ld", (long)seed);
+    return seed;
 }
 
 int main(int argc, char **argv)

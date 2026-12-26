@@ -191,6 +191,16 @@ void RecordAttack(struct Player *attacker, struct Player *defender)
     defender->turn->off_facing_sum = (defender->turn->off_facing_sum + off) % 8;
 }
 
+/* the readied weapon is of this type.  Without a weapon the original reads
+ * the type from low memory (an exception vector of the 68000); the host
+ * takes it as no sling (phase 5: an unarmed monster crashed the demo) */
+#ifdef POD_HOST
+#define WEAPON_TYPE_IS(pl, t) \
+    ((pl)->readied[RD_WEAPON] != NULL && (pl)->readied[RD_WEAPON]->type == (t))
+#else
+#define WEAPON_TYPE_IS(pl, t) ((pl)->readied[RD_WEAPON]->type == (t))
+#endif
+
 /*
  * AttackTarget   [$1930c]
  * Shows the attack (facings, flying missile) and resolves it; the
@@ -227,8 +237,8 @@ void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from
     WaitMillis(100);
     if (ammo != NULL)
         ShowMissileAttack(attacker, defender, ammo);
-    if (attacker->readied[RD_WEAPON]->type == IT_SLING ||       /* sic: no NULL check */
-        attacker->readied[RD_WEAPON]->type == IT_STAFF_SLING)
+    if (WEAPON_TYPE_IS(attacker, IT_SLING) ||       /* sic: no NULL check */
+        WEAPON_TYPE_IS(attacker, IT_STAFF_SLING))
         ShowMissileAttack(attacker, defender, attacker->readied[RD_WEAPON]);
 
     *done = 1;

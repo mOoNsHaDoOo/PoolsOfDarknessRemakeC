@@ -890,3 +890,71 @@ detto):
 Resta: il mouse in FS-UAE (le scelte con i pulsanti radio della creazione,
 l'editor dell'icona con il mouse non sono provati in FS-UAE), il caveau,
 "Train character" e "Human change class" (grigi con la partita A).
+
+### Gioco e demo (p5b)
+
+`host/main.c`; nei sorgenti `TimerSeed` (`blitter.c`), `MonsterTurn`
+(`monster_turn.c`) e `AttackTarget` (`resolve_attack.c`), sotto `POD_HOST`
+o in macro che per l'Amiga restano l'espressione originale.
+
+**Gli stessi numeri casuali**: `POD_SEED=n` (`HostSeed`, `host/main.c`) fa
+rendere a `TimerSeed` il numero `n` invece dell'ora di avvio.  Per FS-UAE
+basta una copia di `build/pod` in cui `TimerSeed` (`move.l ...,d0; asl.l
+#8,d0; asl.l #2,d0; add.l ...,d0; rts`) diventa `move.l #n,d0; rts` (otto
+byte, nessuna rilocazione).  Con lo stesso seme le due build fanno le
+stesse scelte: la stessa domanda del diario, gli stessi combattimenti della
+demo colpo per colpo (il gioco non consuma numeri casuali col passare del
+tempo).
+
+**Risultato** (build Amiga del C in FS-UAE contro l'host, con
+`tools/screen_compare.py`; 0% salvo dove detto; nell'esplorazione il
+puntatore è largo 16 pixel ed esce dal riquadro mascherato: 0,089%,
+riquadro 10,0-16,8):
+
+```bash
+G="esc ws p w4000 ws3000 l w4000 ws3000 p w4000 ws3000 a w60000 ws shot:party b w25000 \
+   x return w30000 ws n w8000 ws return w20000 ws return w8000 ws shot:e0 up w3000 ws shot:e1 \
+   left w3000 ws shot:e2 a w3000 ws shot:area esc w3000 ws e w10000 ws shot:camp"
+SDL_VIDEODRIVER=dummy POD_SEED=0x1234 POD_DATA=hd POD_SHOTDIR=h POD_KEYS="w3000 $G w500 quit" \
+    build/host/pod
+DISPLAY_NUM=82 tools/uae_hd.sh hd2 u 1500 0 "w60000 $G"   # hd2/pod: build/pod con il seme
+python3 tools/screen_compare.py --dirs h u -o diff
+```
+
+* Partita A, "Begin Adventuring", la domanda del diario (con lo stesso
+  seme), il saluto del capitano del porto, la vista 3D in città (muri,
+  cielo, terreno, porte, il mare oltre la diga) dopo una serie fissa di
+  passi e svolte, la mappa dell'area, il campo (VIEW, MAGIC, ALT), la scelta
+  di un personaggio, gli incantesimi da memorizzare, la scheda e gli
+  oggetti: identici.
+* Il giro della città con la guida (sì alla domanda), il tempio di Sune
+  (il menu, la lista delle cure), le strade fino alla porta della città, il
+  parco, LOOK, SEARCH, CAST e VIEW nell'esplorazione: identici; durante il
+  giro alcune foto differiscono solo perché il testo della guida si stava
+  ancora scrivendo (gli invii arrivano in momenti diversi), le posizioni
+  dopo il giro sono le stesse.
+* La demo (con lo stesso seme): tutte le schermate del primo giro hanno
+  una gemella sull'host: storia, immagini, viste 3D, il combattimento con i
+  ragni (icone, mappa, cursore, pannello, messaggi, "Delayed blast
+  fireball", "Destruction" e le altre animazioni degli incantesimi), la
+  fine del combattimento e il ritorno al titolo.  Le sole differenze sono
+  fotogrammi presi a metà di un'animazione o di una dissolvenza (l'emulatore
+  carica i file molto più lentamente, quindi i tempi non coincidono).
+* Botteghe e combattimenti fuori dalla demo non sono stati raggiunti (le
+  botteghe sono nei bassifondi, un'altra area).
+
+**Corretti** (l'host cadeva nella demo; l'Amiga legge la memoria bassa e va
+avanti):
+
+* `MonsterTurn`: dopo tre passi bloccati `MonsterMove` lascia il bersaglio
+  a `NULL` e il test seguente lo legge (già annotato come "sic"); sull'host
+  `TARGET_GONE` vede il `NULL` (il risultato è comunque `NULL`).
+* `AttackTarget`: un mostro senz'arma legge il tipo dell'arma pronta da un
+  puntatore `NULL` (il byte di un vettore d'eccezione del 68000);
+  sull'host `WEAPON_TYPE_IS` lo prende come "nessuna fionda".
+
+Con `POD_SEED` la demo gira sull'host per 25 minuti con semi diversi senza
+cadere.
+
+Resta: le botteghe, il caveau e un combattimento in gioco (fuori dalla
+demo); il mouse nel combattimento in FS-UAE.

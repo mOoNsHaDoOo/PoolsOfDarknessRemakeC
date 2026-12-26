@@ -94,7 +94,13 @@ int16_t GetAudioTimeBase(void)
  */
 int32_t TimerSeed(void)
 {
+#ifdef POD_HOST
+    /* POD_SEED fixes the seed (phase 5: the same random numbers as an
+     * Amiga build whose TimerSeed returns that number) */
+    return HostSeed((int32_t)((TimerBaseSeconds << 10) + TimerBaseMicros));
+#else
     return (int32_t)((TimerBaseSeconds << 10) + TimerBaseMicros);
+#endif
 }
 
 /*

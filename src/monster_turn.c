@@ -23,6 +23,15 @@ extern __far char MsgMagicOff[];        /* $17471 */
 #define INIT_TURN_OVER     20   /* CombatTurn.initiative: the turn is given up */
 #define MAX_AI_ROUNDS      20   /* rounds of the loop before giving up */
 
+/* the target is not (or no longer) in the fight; the host does not follow
+ * a NULL target into low memory as the 68000 does (phase 5: the demo
+ * crashed here) */
+#ifdef POD_HOST
+#define TARGET_GONE(t)     ((t) == NULL || !(t)->active)
+#else
+#define TARGET_GONE(t)     (!(t)->active)
+#endif
+
 
 /*
  * MonsterTurn   [$16f84]
@@ -90,10 +99,10 @@ int8_t MonsterTurn(struct Player *mon)
          * test then reads low memory; target stays NULL either way */
 #ifdef POD_FIX_BUGS
         /* fix: drop the target only when it is on the combatant's own side */
-        if (!target->active || target->combat_side == mon->combat_side)
+        if (TARGET_GONE(target) || target->combat_side == mon->combat_side)
             target = NULL;
 #else
-        if (!target->active || target->combat_side == SIDE_PARTY)
+        if (TARGET_GONE(target) || target->combat_side == SIDE_PARTY)
             target = NULL;
 #endif
         if (target != NULL && CanAttack(mon, target, 0)) {
