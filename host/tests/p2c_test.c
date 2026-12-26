@@ -62,6 +62,16 @@ void HostDisplayPresent(void)
 {
 }
 
+void HostDisplaySaveShot(const char *name)
+{
+    (void)name;
+}
+
+uint64_t HostDisplayStillMicros(void)
+{
+    return 0;
+}
+
 int32_t HostBptr(void *object)
 {
     return ADDR_TO_LONG(object) >> 2;
