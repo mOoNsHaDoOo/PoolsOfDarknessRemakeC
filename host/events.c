@@ -25,6 +25,8 @@
  *   lc rc         click the left / right button where the pointer is
  *   ld lu rd ru   press / release the left / right button
  *   quit          the window is closed (SDL_QUIT)
+ *   shot:NAME     the frame on the screen now is saved (HostDisplaySaveShot:
+ *                 NAME.bmp in the folder of POD_SHOTS, or of POD_SHOTDIR)
  *
  * A key is held for 40 ms.  The words become SDL events (SDL_PushEvent)
  * that go the same way as the real ones; the mouse moves of the script are
@@ -149,12 +151,13 @@ uint32_t HostEpochSeconds(void)
 
 /* ---- POD_KEYS */
 
-enum step_kind { STEP_EVENT, STEP_WAIT_INPUT };
+enum step_kind { STEP_EVENT, STEP_WAIT_INPUT, STEP_SHOT };
 
 struct Step {
     enum step_kind kind;
     uint32_t delay_ms;                  /* after the step before */
     SDL_Event event;
+    char *name;                         /* STEP_SHOT: the file name */
 };
 
 static struct Step *steps;
@@ -289,6 +292,7 @@ static int named_key(const char *name, SDL_Scancode *scancode)
 
 static void parse_word(const char *word)
 {
+    struct Step *s;
     SDL_Scancode mods[4], scancode;
     int mod_count = 0, shift, x, y;
     const char *p;
@@ -332,6 +336,14 @@ static void parse_word(const char *word)
             add_mouse(SDL_MOUSEBUTTONUP, 0, 0, x, pending_delay);
         }
         pending_delay = WORD_GAP_MS;
+        return;
+    }
+    if (strncmp(word, "shot:", 5) == 0 && word[5] != '\0') {
+        s = add_step(STEP_SHOT, pending_delay);
+        s->name = strdup(word + 5);
+        if (s->name == NULL)
+            HostFatal("no memory for POD_KEYS");
+        pending_delay = 0;
         return;
     }
     if (strcmp(word, "quit") == 0) {
@@ -396,11 +408,14 @@ static void run_script(uint64_t now)
         if (s->kind == STEP_WAIT_INPUT) {
             if (!input_looked_at)
                 return;
+        } else if (s->kind == STEP_SHOT) {
+            HostDisplaySaveShot(s->name);
         } else {
             SDL_PushEvent(&s->event);
         }
         step_next++;
-        input_looked_at = 0;
+        if (s->kind != STEP_SHOT)       /* a shot is not an input */
+            input_looked_at = 0;
         if (step_next < step_count)
             step_time = now + (uint64_t)steps[step_next].delay_ms * 1000;
     }

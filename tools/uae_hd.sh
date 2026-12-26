@@ -2,6 +2,11 @@
 # Run FS-UAE headless (Xvfb) booting from a host directory (HD install of
 # POD: c/ l/ s/ devs/ DISK1/ DISK2/ DISK3/ SAVE/ and the executable "pod").
 # usage: uae_hd.sh HDDIR OUTDIR SECONDS [INTERVAL] [KEYSCRIPT]
+# A screenshot of the X screen every INTERVAL seconds (0: none) as
+# OUTDIR/shot_NNN.png.  KEYSCRIPT (phase 5): POD_KEYS words (or @file) typed
+# into the emulator by tools/uae_keys.py from the start of FS-UAE, with
+# "shot:NAME" saving OUTDIR/NAME.png; the run ends when the script ends
+# (or after SECONDS).
 # Licensed Kickstart ROM path comes from $KICK (never part of the repo).
 # UAE_WAV=file.wav: the sound is recorded (FS-UAE plays through OpenAL, whose
 # "wave" driver writes 32-bit float stereo at 48000 Hz; docs/PORTING.md,
@@ -47,10 +52,21 @@ XP=$!
 sleep 2
 env DISPLAY=$DISP $AUDIO_ENV "$UAE" "$OUT/pod.fs-uae" > "$OUT/uae.log" 2>&1 &
 UP=$!
+KP=
+if [ -n "$KEYS" ]; then
+  python3 "$(dirname "$0")/uae_keys.py" "$DISP" "$OUT" "$KEYS" > "$OUT/keys.log" 2>&1 &
+  KP=$!
+fi
 t=0
 while [ $t -lt $SECS ]; do
-  sleep $IV; t=$((t+IV))
-  DISPLAY=$DISP import -window root "$OUT/shot_$(printf %03d $t).png" 2>/dev/null
+  if [ "$IV" -gt 0 ]; then
+    sleep $IV; t=$((t+IV))
+    DISPLAY=$DISP import -window root "$OUT/shot_$(printf %03d $t).png" 2>/dev/null
+  else
+    sleep 1; t=$((t+1))
+  fi
+  if [ -n "$KP" ] && ! kill -0 $KP 2>/dev/null; then break; fi
 done
+[ -n "$KP" ] && kill $KP 2>/dev/null
 kill $UP 2>/dev/null; sleep 1; kill -9 $UP 2>/dev/null; kill $XP 2>/dev/null
 ls "$OUT"

@@ -17,9 +17,15 @@
  * POD_SCREENSHOT=file.bmp: the last frame (320x200, one pixel per pixel
  * of the Amiga) is saved at the end of the program, also when it stops
  * at POD_STOP_AT_SCREEN; it works with SDL_VIDEODRIVER=dummy.
+ * POD_SHOTS=dir:ms (phase 5): the frame is saved every ms milliseconds as
+ * dir/shot_NNNNNNN.bmp (NNNNNNN: the milliseconds since the start), only
+ * when it differs from the last one saved.  POD_KEYS "shot:NAME" saves the
+ * frame on the screen at that moment as NAME.bmp in dir (or in the folder
+ * of POD_SHOTDIR, else the current one).
  * POD_TEST_DISPLAY=1: see host/display_test.c.
  */
 #include <SDL.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "host.h"
@@ -61,6 +67,7 @@ static struct {
 } pointer;
 
 static void save_screenshot(void);
+static void periodic_shot(void);
 
 void HostDisplayInit(void)
 {
@@ -162,6 +169,7 @@ void HostDisplayPresent(void)
 
     HostBlitterRun();                   /* a blit the game left running */
     build_frame();
+    periodic_shot();
     if (window == NULL || frame == NULL)
         return;
     target = SDL_GetWindowSurface(window);
@@ -169,6 +177,93 @@ void HostDisplayPresent(void)
         return;
     SDL_BlitScaled(frame, NULL, target, NULL);
     SDL_UpdateWindowSurface(window);
+}
+
+/* ---- shots (phase 5) */
+
+static struct {
+    int init;
+    char dir[512];
+    uint32_t interval_ms;               /* POD_SHOTS: 0 = no periodic shots */
+    uint64_t next_us;
+    uint32_t *last;                     /* the last periodic frame saved */
+    size_t last_size;
+} shots;
+
+static void shots_init(void)
+{
+    const char *env = getenv("POD_SHOTS");
+    const char *colon;
+    size_t n;
+
+    shots.init = 1;
+    if (env != NULL && *env != '\0') {
+        colon = strrchr(env, ':');
+        n = colon != NULL ? (size_t)(colon - env) : strlen(env);
+        if (n >= sizeof(shots.dir))
+            n = sizeof(shots.dir) - 1;
+        memcpy(shots.dir, env, n);
+        shots.dir[n] = '\0';
+        shots.interval_ms = colon != NULL ? (uint32_t)strtoul(colon + 1, NULL, 10) : 1000;
+        return;
+    }
+    env = getenv("POD_SHOTDIR");
+    if (env != NULL && strlen(env) < sizeof(shots.dir))
+        strcpy(shots.dir, env);
+}
+
+static void save_frame_as(const char *name)
+{
+    char path[1024];
+
+    build_frame();
+    if (frame == NULL) {
+        HOST_TRACE("shot %s: no screen to save", name);
+        return;
+    }
+    if (shots.dir[0] != '\0' && name[0] != '/')
+        snprintf(path, sizeof(path), "%s/%s.bmp", shots.dir, name);
+    else
+        snprintf(path, sizeof(path), "%s.bmp", name);
+    if (SDL_SaveBMP(frame, path) != 0)
+        HOST_TRACE("shot %s: %s", path, SDL_GetError());
+    else
+        HOST_TRACE("shot: frame saved in %s", path);
+}
+
+void HostDisplaySaveShot(const char *name)
+{
+    if (!shots.init)
+        shots_init();
+    save_frame_as(name);
+}
+
+/* POD_SHOTS: at a vertical blank, the frame if it is time and it changed */
+static void periodic_shot(void)
+{
+    char name[32];
+    uint64_t now;
+    size_t size;
+
+    if (!shots.init)
+        shots_init();
+    if (shots.interval_ms == 0 || frame == NULL)
+        return;
+    now = HostMicros();
+    if (now < shots.next_us)
+        return;
+    shots.next_us = now + (uint64_t)shots.interval_ms * 1000;
+    size = (size_t)frame->h * (size_t)frame->pitch;
+    if (shots.last != NULL && shots.last_size == size
+        && memcmp(shots.last, frame->pixels, size) == 0)
+        return;
+    free(shots.last);
+    shots.last = malloc(size);
+    shots.last_size = shots.last != NULL ? size : 0;
+    if (shots.last != NULL)
+        memcpy(shots.last, frame->pixels, size);
+    snprintf(name, sizeof(name), "shot_%07lu", (unsigned long)(now / 1000));
+    save_frame_as(name);
 }
 
 static void save_screenshot(void)
