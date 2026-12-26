@@ -47,7 +47,7 @@ UAE_SCALE = 32.0 / 15.0
 UAE_ORIGIN = (58.6, 37.0)
 EXTS = ('.bmp', '.png')
 TOLERANCE = 16
-POINTER_BOX = (0, 0, 9, 8)
+POINTER_BOX = (0, 0, 16, 8)    # the explore pointer is 16 pixels wide
 
 
 def quant(c):

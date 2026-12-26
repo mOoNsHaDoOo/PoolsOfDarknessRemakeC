@@ -52,7 +52,11 @@ CFG
 DISP=:${DISPLAY_NUM:-77}
 Xvfb $DISP -screen 0 800x620x24 >/dev/null 2>&1 &
 XP=$!
-sleep 2
+# wait for the X server's socket (a fixed pause was sometimes too short:
+# "Failed to initialize OpenGL context" in uae.log), then a little more
+n=0
+while [ ! -S "/tmp/.X11-unix/X${DISP#:}" ] && [ $n -lt 50 ]; do sleep 0.2; n=$((n+1)); done
+sleep 1
 env DISPLAY=$DISP $AUDIO_ENV "$UAE" "$OUT/pod.fs-uae" > "$OUT/uae.log" 2>&1 &
 UP=$!
 KP=
