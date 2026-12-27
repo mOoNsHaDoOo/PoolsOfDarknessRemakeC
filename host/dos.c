@@ -8,17 +8,18 @@
  * on the host small numbers that HostBaddr turns back into the host
  * object.  The records of the files are read and written as they are
  * (big-endian): their conversion is phase 3.
+ * Phase 6: the same code on Windows (host/platform.h): files in binary
+ * mode, POD_DATA may use "\\" as separator, the listing of ExNext is made
+ * here (no scandir).
  */
 #define _GNU_SOURCE
 #include <dirent.h>
 #include <errno.h>
-#include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
-#include <sys/stat.h>
-#include <unistd.h>
+#include "platform.h"
 #include "host.h"
 #include "pod_amiga.h"
 #include "dir_paths.h"
@@ -63,6 +64,17 @@ void *HostBaddr(int32_t bptr)
 }
 
 /* ---- names */
+
+/* the last separator of a path (see HOST_IS_SEP), or NULL */
+static char *last_sep(const char *path)
+{
+    const char *p, *sep = NULL;
+
+    for (p = path; *p != '\0'; p++)
+        if (HOST_IS_SEP(*p))
+            sep = p;
+    return (char *)sep;
+}
 
 /* the entry of `dir' whose name is `name' without regard to case */
 static int find_entry(const char *dir, const char *name, char *out, size_t size)
@@ -109,7 +121,7 @@ int HostPath(const char *amiga_name, char *out, size_t size, int must_exist)
         memcpy(part, p, len);
         part[len] = '\0';
         if (len == 0) {                         /* "/" alone: the parent */
-            char *up = strrchr(path, '/');
+            char *up = last_sep(path);
             if (up != NULL && up != path)
                 *up = '\0';
         } else if (find_entry(path, part, real, sizeof(real))) {
@@ -153,11 +165,11 @@ int32_t Open(char *name, int32_t accessMode)
 
     if (HostPath(name, path, sizeof(path), accessMode != MODE_NEWFILE)) {
         if (accessMode == MODE_NEWFILE) {
-            fd = open(path, O_RDWR | O_CREAT | O_TRUNC, 0644);
+            fd = open(path, O_RDWR | O_CREAT | O_TRUNC | O_BINARY, 0644);
         } else {
-            fd = open(path, O_RDWR);
+            fd = open(path, O_RDWR | O_BINARY);
             if (fd < 0)
-                fd = open(path, O_RDONLY);
+                fd = open(path, O_RDONLY | O_BINARY);
         }
     }
     if (fd < 0) {
@@ -258,7 +270,7 @@ int32_t DeleteFile(char *name)
 
 struct HostLock {
     char path[1024];
-    struct dirent **entries;            /* ExNext: the entries, in order */
+    char **entries;                     /* ExNext: the names, in order */
     int entry_count, entry_next;
 };
 
@@ -268,14 +280,42 @@ struct HostLock {
  * the names in reverse alphabetical order (seen with the lists of
  * characters, docs/PORTING.md): the host does the same.  (On a real
  * AmigaDOS disk the order is the one of the hash table.) */
-static int not_hidden(const struct dirent *e)
+static int reverse_name_order(const void *a, const void *b)
 {
-    return e->d_name[0] != '.';
+    return strcasecmp(*(char *const *)b, *(char *const *)a);
 }
 
-static int reverse_name_order(const struct dirent **a, const struct dirent **b)
+/* the names of the folder, hidden ones (".") left out, in that order
+ * (scandir would do, but Windows has none) */
+static void list_entries(struct HostLock *l)
 {
-    return strcasecmp((*b)->d_name, (*a)->d_name);
+    DIR *d = opendir(l->path);
+    struct dirent *e;
+    int room = 0;
+    char **grown;
+
+    l->entries = NULL;
+    l->entry_count = l->entry_next = 0;
+    if (d == NULL)
+        return;
+    while ((e = readdir(d)) != NULL) {
+        if (e->d_name[0] == '.')
+            continue;
+        if (l->entry_count == room) {
+            room = room != 0 ? room * 2 : 32;
+            grown = realloc(l->entries, (size_t)room * sizeof(char *));
+            if (grown == NULL)
+                break;
+            l->entries = grown;
+        }
+        l->entries[l->entry_count] = strdup(e->d_name);
+        if (l->entries[l->entry_count] == NULL)
+            break;
+        l->entry_count++;
+    }
+    closedir(d);
+    if (l->entry_count > 1)
+        qsort(l->entries, (size_t)l->entry_count, sizeof(char *), reverse_name_order);
 }
 
 static void free_entries(struct HostLock *l)
@@ -342,34 +382,30 @@ int32_t Examine(int32_t lock, void *fileInfoBlock)
     HOST_TRACE("Examine(%ld)", (long)lock);
     if (l == NULL)
         return 0;
-    name = strrchr(l->path, '/');
+    name = last_sep(l->path);
     fill_info(fileInfoBlock, l->path, name != NULL ? name + 1 : l->path);
     free_entries(l);
-    l->entry_count = scandir(l->path, &l->entries, not_hidden, reverse_name_order);
-    if (l->entry_count < 0) {
-        l->entries = NULL;
-        l->entry_count = 0;
-    }
+    list_entries(l);
     return 1;
 }
 
 int32_t ExNext(int32_t lock, void *fileInfoBlock)
 {
     struct HostLock *l = HostBaddr(lock);
-    struct dirent *e = NULL;
+    const char *e = NULL;
     char path[1300];
 
     if (l == NULL)
         return 0;
     if (l->entry_next < l->entry_count)
         e = l->entries[l->entry_next++];
-    HOST_TRACE("ExNext(%ld) = %s", (long)lock, e != NULL ? e->d_name : "(end)");
+    HOST_TRACE("ExNext(%ld) = %s", (long)lock, e != NULL ? e : "(end)");
     if (e == NULL) {
         io_error = 232;                 /* ERROR_NO_MORE_ENTRIES */
         return 0;
     }
-    snprintf(path, sizeof(path), "%s/%s", l->path, e->d_name);
-    fill_info(fileInfoBlock, path, e->d_name);
+    snprintf(path, sizeof(path), "%s/%s", l->path, e);
+    fill_info(fileInfoBlock, path, e);
     return 1;
 }
 
@@ -397,7 +433,7 @@ int32_t ParentDir(int32_t lock)
     if (l == NULL || strcmp(l->path, HostDataDir) == 0)
         return 0;
     snprintf(path, sizeof(path), "%s", l->path);
-    up = strrchr(path, '/');
+    up = last_sep(path);
     if (up == NULL || up == path)
         return 0;
     *up = '\0';
@@ -409,7 +445,7 @@ int32_t CreateDir(char *name)
     char path[1024];
 
     HOST_TRACE("CreateDir(\"%s\")", name);
-    if (!HostPath(name, path, sizeof(path), 0) || (mkdir(path, 0755) != 0 && errno != EEXIST))
+    if (!HostPath(name, path, sizeof(path), 0) || (HOST_MKDIR(path) != 0 && errno != EEXIST))
         return 0;
     return new_lock(path);
 }
@@ -462,7 +498,7 @@ void HostDosListInit(void *info)
     struct dirent *e;
     struct stat st;
     char path[1300], device[16];
-    const char *base = strrchr(HostDataDir, '/');
+    const char *base = last_sep(HostDataDir);
     int32_t task = 3;
     int n = 0;
 

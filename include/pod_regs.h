@@ -11,7 +11,9 @@
  * the original really reads a value the caller left there (and not an
  * undefined one) the host build needs its own code: docs/PORTING.md. */
 long HostGetReg(int reg);
-#define __builtin_getreg  HostGetReg
+/* (as an intptr_t: a long has only 32 bits on 64-bit Windows, and the
+ * value is sometimes taken as a pointer) */
+#define __builtin_getreg(reg)  ((intptr_t)HostGetReg(reg))
 #else
 extern long __builtin_getreg(int);
 #endif

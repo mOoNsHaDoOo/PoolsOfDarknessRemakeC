@@ -57,7 +57,7 @@ int32_t HostSeed(int32_t seed)
     const char *env = getenv("POD_SEED");
 
     if (env != NULL && *env != '\0')
-        seed = (int32_t)strtol(env, NULL, 0);
+        seed = (int32_t)strtoll(env, NULL, 0);  /* (a long may have 32 bits) */
     HOST_TRACE("TimerSeed: %ld", (long)seed);
     return seed;
 }

@@ -8,7 +8,14 @@
 #define POD_LIBC_H
 
 char *strcpy(char *dst, const char *src);   /* was $5AB68 */
+#ifdef POD_HOST
+/* the host's own strlen: its size_t is not an unsigned long everywhere
+ * (64-bit Windows) */
+#include <stddef.h>
+size_t strlen(const char *s);
+#else
 unsigned long strlen(const char *s);         /* was $5AB76 */
+#endif
 
 void *CreatePort(char *name, int32_t pri);      /* was $5A950 */
 void  DeletePort(void *port);                /* was $5A9E2 */
