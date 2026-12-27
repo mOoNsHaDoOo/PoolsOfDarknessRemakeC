@@ -887,8 +887,8 @@ detto):
   così uguali.  Su un vero disco AmigaDOS l'ordine sarebbe quello della
   tabella di hash.
 
-Resta: il caveau, "Train character" e "Human change class" (grigi con la
-partita A).
+Resta: il caveau di una città e "Human change class" ("Train character" e
+il deposito del saggio: parte p6b).
 
 ### Gioco e demo (p5b)
 
@@ -955,8 +955,8 @@ avanti):
 Con `POD_SEED` la demo gira sull'host per 25 minuti con semi diversi senza
 cadere.
 
-Resta: le botteghe, il caveau e un combattimento in gioco (fuori dalla
-demo); il mouse nel combattimento in FS-UAE.
+Resta: il caveau di una città (botteghe e combattimento in gioco: parte
+p6b).
 
 ### Il mouse in FS-UAE (p6a)
 
@@ -1026,3 +1026,78 @@ python3 tools/screen_compare.py --dirs h u -o diff
 
 Resta: il mouse nel combattimento (la mappa del bersaglio) e nelle botteghe,
 non raggiunti con il mouse.
+
+### Botteghe, templi, combattimento e salvataggi (p6b)
+
+`tools/gen_hostdata.py` (correzione dell'host); nessun sorgente del gioco.
+Tutto con i tasti, `POD_SEED=0x1234` e la copia di `build/pod` con il
+seme in FS-UAE (p5b).
+Le partite B-E di `SAVE/` portano dove serve:
+
+* **C**: il saggio con HEAL TRAIN STORAGE REST MOVE ON (tempio, scuola,
+  deposito, riposo); **E**: in città, un passo avanti e un mercante
+  (BUY VIEW POOL APPRAISE); **D**: la mappa del mondo, dove un
+  riposo di tre giorni (`e r d a a a r`) porta un combattimento con i
+  giganti; **B**: un sotterraneo (non usato).
+
+**Risultato** (0% salvo dove detto):
+
+* Partita C: il menu del saggio, la lista delle cure, "Cast cure anyway?",
+  la scheda e gli oggetti da VIEW, il deposito (VIEW, POOL), TRAIN (il
+  menu del party con "Train character"), il campo e il tempo di riposo,
+  MOVE ON con le destinazioni: 24 schermate identiche.
+* Mercante della partita E: la lista delle merci, l'acquisto, la vendita
+  (con la sua domanda), l'identificazione a pagamento, la stima delle
+  gemme (APPRAISE, GEMS, il valore e la vendita), POOL, SHARE, l'uscita:
+  identici dopo la correzione qui sotto.
+* Combattimento della partita D: il campo, il tempo di riposo, la mappa
+  del combattimento, VIEW, AIM (anche il cursore spostato), CAST (gli
+  incantesimi in memoria), USE (gli oggetti), GUARD, SPEED, poi QUICK per
+  tutti (nove round, Wally cade): i menu di ogni personaggio, "Continue
+  battle?" alla fine, "The party has won" con l'esperienza, il tesoro
+  (VIEW, TAKE, POOL e l'avviso del tesoro lasciato): identici.  Diverso
+  solo il messaggio dell'incontro, che sull'host passa
+  prima della foto; durante le mosse dei mostri non si fotografa
+  (l'emulatore impiega una decina di minuti per il combattimento).
+* Salvare dal campo (SAVE, F, "Quit game?" no) e ricaricare (LOAD, POOLS,
+  F, la partita ricaricata e di nuovo in gioco): identici, salvo una foto
+  presa mentre l'emulatore leggeva ancora la cartella.  I due
+  `SavGamF.pty` differiscono solo nei campi puntatore dei personaggi
+  (indirizzi di memoria, diversi anche fra due Amiga) e nei 412 byte di
+  riempimento finali, che `WriteSaveGame` copia da `ItemDataBlock` senza
+  che nessuno li rilegga; `VaultF.DAT` è identico.
+
+**Corretto**: dopo il primo acquisto il mercante mostrava "Pooled funds:
+1" e il menu con TAKE e SHARE.  Le `MemPool` hanno la mappa dei blocchi
+liberi dentro la struttura (`used[1]`) e sull'Amiga i byte dopo, fino al
+simbolo seguente (348 per `ItemPool`), sono suoi; `gen_hostdata.py` dava
+sull'host solo la struttura (24 byte), e la mappa di `ItemPool` (448
+blocchi, 56 byte) e di `EffectPool` (400) scriveva nei simboli seguenti:
+il primo bit di un oggetto nuovo finiva in `PooledMoney[0]`.  Ora una
+struttura che finisce con un vettore di un elemento si porta dietro i byte
+dell'originale fino al simbolo seguente (`tail`), in coda alla sua run.
+
+Note sul metodo: le parole `ws` non bastano dove l'Amiga lavora a lungo
+senza fermare lo schermo (i caricamenti, i turni dei mostri, la lista dei
+salvataggi): servono attese fisse lunghe (`w25000 ws3000`), che sull'host
+costano solo tempo, altrimenti i tasti arrivano in un altro menu.  Con l'host
+rallentato (sotto gdb, o con `POD_SHOTS` ogni 250 ms) alcuni tasti dello
+script sono andati persi (il riposo di un giorno invece di tre): con le
+attese normali tre prove di fila danno le stesse schermate.
+
+```bash
+# il combattimento (le prove avevano anche VIEW, AIM, CAST, USE prima di GUARD)
+L="esc ws p w4000 ws3000 l w4000 ws3000 p w4000 ws3000"
+K="$L d w60000 ws b w25000 x return w30000 ws e w5000 ws r w3000 ws d w500 a w500 a w500 \
+   a w500 ws r w25000 ws3000 shot:fight s w3000 ws f w2000 ws esc w3000 ws g w25000 ws3000 \
+   q w25000 ws3000 q w25000 ws3000 q w25000 ws3000 q w25000 ws3000 q w200000 ws3000 \
+   q w600000 ws3000 shot:end n w30000 ws3000 shot:won return w30000 ws3000 shot:treasure"
+SDL_VIDEODRIVER=dummy POD_SEED=0x1234 POD_DATA=hd POD_SHOTDIR=h POD_KEYS="w3000 $K w500 quit" \
+    build/host/pod
+DISPLAY_NUM=84 tools/uae_hd.sh hd2 u 3000 0 "w60000 $K"   # hd2/pod: build/pod con il seme
+python3 tools/screen_compare.py --dirs h u -o diff
+```
+
+Resta: il caveau di una città (lo script ECL non è stato trovato), salire
+di livello ("Train character" con i personaggi della partita C non fa
+niente), la fuga dal combattimento, il mouse nelle botteghe.

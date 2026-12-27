@@ -358,6 +358,8 @@ class Obj:
         self.container = None   # (object, host offset) when it lies inside another
         self.size = None        # bytes of the original
         self.count = None       # dimension given to an array declared without one
+        self.tail = 0           # bytes of the original after a struct that ends in
+        #                         a one-element array (sizes)
 
 
 class Generator:
@@ -422,6 +424,13 @@ class Generator:
             t = o.t
             if t.kind != 'array' or t.count is not None:
                 o.size = t.size
+                if t.kind == 'struct' and t.fields and t.fields[-1][3].kind == 'array' \
+                        and t.fields[-1][3].count == 1:
+                    # a struct whose last array goes on past its end (the
+                    # bitmap of a MemPool): the bytes up to the next object
+                    # follow it on the host too
+                    nxt = order[i + 1].addr if i + 1 < len(order) else self.end_of(o.addr)
+                    o.tail = max(0, min(nxt, self.end_of(o.addr)) - o.addr - t.size)
                 continue
             esize = t.elem.size
             if esize == 1 and o.addr < 0x70000:
@@ -717,7 +726,14 @@ class Generator:
             not any(self.image.byte(a) for a in range(start, end)) and
             not any(a in self.image.relocs for a in range(start - 3, end)))
         value = zero_value(ft) if zero else self.value(ft, start)
-        return [(decl, ft.hsize, value, name)], alias, holds_pointers(ft), start, end
+        out = [(decl, ft.hsize, value, name)]
+        if o.tail:
+            # the rest of the last array (sizes): zero in the original
+            pad = 'f%d' % self.field_no
+            self.field_no += 1
+            out.append(('uint8_t %s[%d]' % (pad, o.tail), o.tail, None, pad))
+            end += o.tail
+        return out, alias, holds_pointers(ft), start, end
 
     def runs(self, order):
         """The objects that are not inside another one, in runs: packed
@@ -741,7 +757,7 @@ class Generator:
             parts = [self.pieces(o) for o in chain]
             first = parts[0][3]
             gap = None if run is None else first - run['end']
-            if run is None or gap < 0 or gap > RUN_GAP or \
+            if run is None or gap < 0 or gap > RUN_GAP or run['objs'][-1].tail or \
                     self.image.hunk_of(first) is not self.image.hunk_of(run['end'] - 1):
                 run, gap = None, 0
             # host offsets in the chain (from its first byte), and where
