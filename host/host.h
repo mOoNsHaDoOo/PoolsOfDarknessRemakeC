@@ -27,13 +27,26 @@ void HostFatal(const char *fmt, ...);
 /* the end of the program from inside the game (RuntimeExit) */
 void HostExitGame(int code);
 
-/* ---- host/memory.c: all the memory the game sees is below 2 GB, so that
- * an address fits the longs of the original (ADDR_TO_LONG, pod_types.h) */
+/* ---- host/memory.c: every address the game sees is in one window of
+ * 2 GB (the program and the arena), so that it fits the longs of the
+ * original as its offset from the base (ADDR_TO_LONG, pod_types.h) */
 void HostMemoryInit(void);
 void *HostAlloc(size_t size);           /* cleared, aligned to 16 bytes */
 void HostFree(void *p);
 size_t HostFreeBytes(void);
-int HostIsLow(const void *p);           /* the address fits in 31 bits */
+int HostInWindow(const void *p);        /* the address is in the window */
+extern uintptr_t HostWindowBase;
+
+/* ---- host/context.c: the contexts of the game and of its tasks, each
+ * on a stack of its own (from the arena) */
+struct HostContext {
+    void *sp;                           /* the saved registers are on its stack */
+};
+/* a context that will start in entry() on [stack, stack + size); entry
+ * must never return (it switches away for the last time) */
+void HostContextMake(struct HostContext *ctx, void *stack, size_t size, void (*entry)(void));
+/* saves the running context in `from' and resumes `to' */
+void HostContextSwitch(struct HostContext *from, struct HostContext *to);
 
 /* ---- host/dos.c: BCPL pointers (file handles, locks, ...) are numbers that
  * HostBaddr turns into the host object (pod_amiga.h) */

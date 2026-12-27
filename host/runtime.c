@@ -6,14 +6,14 @@
  * hunk, CStartup loads A4, clears the BSS, saves the stack pointer, opens
  * dos.library and calls RuntimeMain.  On the host main() (host/main.c)
  * does that work and HostRunGame calls RuntimeMain on a stack of the game
- * (allocated below 2 GB, host/memory.c).  RuntimeExit goes back to main()
- * by switching back to its context, as the original reloads the stack
+ * (from the arena of host/memory.c, in the window of the addresses of the
+ * game).  RuntimeExit goes back to main() by switching back to its context
+ * (host/context.c), as the original reloads the stack
  * pointer saved by CStartup.
  */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <ucontext.h>
 #include "host.h"
 
 #define GAME_STACK_SIZE  (1L << 20)     /* the original runs with "stack 200000" */
@@ -27,7 +27,7 @@ extern char **StartupArgv;
 extern char *CmdLineBuffer;
 extern int16_t CmdLineSize;
 
-static ucontext_t main_context, game_context;
+static struct HostContext main_context, game_context;
 int (*HostTestEntry)(void);
 static uint8_t *game_stack;
 static int exit_code;
@@ -129,7 +129,7 @@ void HostExitGame(int code)
 {
     HOST_TRACE("exit(%d)", code);
     exit_code = code;
-    swapcontext(&game_context, &main_context);
+    HostContextSwitch(&game_context, &main_context);
     HostFatal("the game went on after its end");
 }
 
@@ -157,14 +157,10 @@ int HostRunGame(int argc, char **argv)
     game_arg_length = (int32_t)strlen(game_args);
 
     game_stack = HostAlloc(GAME_STACK_SIZE);
-    if (game_stack == NULL || getcontext(&game_context) != 0)
+    if (game_stack == NULL)
         HostFatal("cannot prepare the stack of the game");
-    game_context.uc_stack.ss_sp = game_stack;
-    game_context.uc_stack.ss_size = GAME_STACK_SIZE;
-    game_context.uc_link = &main_context;
-    makecontext(&game_context, game_entry, 0);
-    if (swapcontext(&main_context, &game_context) != 0)
-        HostFatal("cannot start the game");
+    HostContextMake(&game_context, game_stack, GAME_STACK_SIZE, game_entry);
+    HostContextSwitch(&main_context, &game_context);
     return exit_code;
 }
 

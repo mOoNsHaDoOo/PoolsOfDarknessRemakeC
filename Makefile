@@ -72,11 +72,21 @@ fixed: build/pod_fixed
 # ---- host build (docs/PORTING.md): gcc, C89 for the game, SDL2 for host/.
 # The DATA hunk is generated from orig/pod.exe at build time (never committed).
 HOST_CC       ?= gcc
-HOST_DIR       = build/host
 HOST_OPT      ?= -O0 -g
+# HOST_PIE=1: a position-independent executable (as macOS always has it),
+# built in build/host-pie; the addresses of the game are then above 4 GB
+ifeq ($(HOST_PIE),1)
+HOST_DIR       = build/host-pie
+HOST_PIE_FLAGS = -fpie
+HOST_PIE_LINK  = -pie
+else
+HOST_DIR       = build/host
+HOST_PIE_FLAGS = -fno-pie
+HOST_PIE_LINK  = -no-pie
+endif
 HOST_SDL_CFLAGS := $(shell sdl2-config --cflags 2>/dev/null)
 HOST_SDL_LIBS   := $(shell sdl2-config --libs 2>/dev/null)
-HOST_FLAGS     = -DPOD_HOST -include host/sasc_host.h -Iinclude -Ihost -fno-pie \
+HOST_FLAGS     = -DPOD_HOST -include host/sasc_host.h -Iinclude -Ihost $(HOST_PIE_FLAGS) \
                  -fno-strict-aliasing -fwrapv -Wall -Wextra -Wno-unused-parameter $(HOST_OPT)
 HOST_CFLAGS    = -std=c89 $(HOST_FLAGS)
 HOST_LAYER_CFLAGS = -std=gnu99 $(HOST_FLAGS) $(HOST_SDL_CFLAGS)
@@ -114,7 +124,7 @@ $(HOST_DIR)/records_table.o: $(HOST_DIR)/records_table.c host/sasc_host.h
 	$(HOST_CC) $(HOST_CFLAGS) -c $< -o $@
 
 $(HOST_DIR)/pod: $(HOBJ)
-	$(HOST_CC) -no-pie -o $@ $(HOBJ) $(HOST_SDL_LIBS) -lm
+	$(HOST_CC) $(HOST_PIE_LINK) -o $@ $(HOBJ) $(HOST_SDL_LIBS) -lm
 
 host-clean:
 	rm -rf $(HOST_DIR)

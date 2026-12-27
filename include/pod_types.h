@@ -14,8 +14,15 @@
 #include "pod_endian.h"
 
 #ifndef EXEC_TYPES_H
+#ifdef POD_HOST
+/* 32 bits on every host (a long has 64 on Linux and macOS, 32 on Windows):
+ * one layout of the structures, the arithmetic of the Amiga */
+typedef int32_t         LONG;
+typedef uint32_t        ULONG;
+#else
 typedef long            LONG;
 typedef unsigned long   ULONG;
+#endif
 typedef short           WORD;
 typedef unsigned short  UWORD;
 typedef signed char     BYTE;
@@ -31,12 +38,21 @@ typedef void           *APTR;
 /* An address used as a 32-bit number, or a number used as an address,
  * where the original does so (an address kept in a long, passed as two
  * words, aligned or compared as a number).  On the Amiga they are plain
- * casts; the host build (docs/PORTING.md) keeps all the memory the game
- * sees below 2 GB (static data, the AmigaOS allocations, the stack of the
- * game: host/memory.c), so 32 bits still hold the whole address. */
+ * casts.  The host build (docs/PORTING.md) keeps every address the game
+ * sees in one window of 2 GB (the program, the AmigaOS allocations, the
+ * stacks of the game: host/memory.c); the number of an address is its
+ * offset in the window, and NULL is 0. */
+#ifdef POD_HOST
+int32_t HostAddrToLong(uintptr_t address);
+uintptr_t HostLongToAddr(uint32_t n);
+#define ADDR_TO_LONG(p)        HostAddrToLong((uintptr_t)(p))
+#define ADDR_TO_ULONG(p)       ((uint32_t)HostAddrToLong((uintptr_t)(p)))
+#define LONG_TO_ADDR(type, n)  ((type)HostLongToAddr((uint32_t)(n)))
+#else
 #define ADDR_TO_LONG(p)        ((int32_t)(intptr_t)(p))
 #define ADDR_TO_ULONG(p)       ((uint32_t)(uintptr_t)(p))
 #define LONG_TO_ADDR(type, n)  ((type)(intptr_t)(n))
+#endif
 
 /* va_arg of a word argument of a function with `...': SAS/C, whose int
  * has 16 bits, passes it as a word; with a 32-bit int it arrives as an int */
