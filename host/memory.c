@@ -1,21 +1,31 @@
 /* memory.c - the memory of the game on the host (docs/PORTING.md).
  *
- * The original keeps addresses in longs, passes them as two words and so
- * on (ADDR_TO_LONG in pod_types.h).  On a 64-bit host this works when
- * every address the game sees fits in 31 bits: the executable is linked
- * without PIE (its data is below 2 GB), the stack of the game is
- * allocated here (host/runtime.c), and so are all the AmigaOS objects and
- * allocations (AllocMem, screens, ports, ...).  The area is reserved once
- * with MAP_32BIT (Linux); the allocator is a first-fit list of free
- * blocks, merged when freed.
+ * The original keeps addresses in longs, passes them as two words, aligns
+ * and compares them as numbers, and writes them into saved records
+ * (ADDR_TO_LONG in pod_types.h).  On a 64-bit host this works when every
+ * address the game sees lies in one window of 2 GB: the 32-bit form of an
+ * address is its distance from the base of the window (NULL is 0), and the
+ * address of a number is the base plus the number.  The window holds the
+ * executable image (code, data, the string literals and the functions whose
+ * addresses the game stores) and the arena reserved here next to it: the
+ * stacks of the game and of its tasks (host/runtime.c, host/exec.c) and
+ * every AmigaOS object and allocation (AllocMem, screens, ports, ...) come
+ * from the arena.  The base is a multiple of 64 KB (the allocation
+ * granularity of Windows) below everything, so an offset is aligned as its
+ * address is, every offset is positive and none is 0.
+ *
+ * The image can be anywhere (a PIE on Linux, always on macOS, above 4 GB
+ * on Windows): the arena is reserved just below or just above it
+ * (host/sysmem.c: mmap or VirtualAlloc at a chosen address), and the
+ * start-up fails with a message if the two do not fit one window.  The
+ * allocator is a first-fit list of free blocks, merged when freed.
  *
  * exec.library: AllocMem, FreeMem, AvailMem, CopyMem.
  */
-#define _GNU_SOURCE
 #include <stdint.h>
 #include <string.h>
-#include <sys/mman.h>
 #include "host.h"
+#include "sysmem.h"
 
 #define ARENA_SIZE   (256UL << 20)
 #define ALIGN        16
@@ -23,6 +33,11 @@
 #define MEMF_CHIP    0x00002
 #define MEMF_LARGEST 0x20000
 #define CHIP_SIZE    (1UL << 20)        /* the chip memory AvailMem reports */
+
+#define WINDOW_SIZE  ((uintptr_t)1 << 31)
+#define GRANULE      ((uintptr_t)1 << 16)       /* the base is a multiple of it */
+#define GAP          ((uintptr_t)64 << 20)      /* left free next to the image */
+#define STEP         ((uintptr_t)16 << 20)      /* between two tries */
 
 struct Block {
     size_t size;                        /* bytes, header included */
@@ -34,33 +49,83 @@ static uint8_t *arena;
 static struct Block *free_list;
 static size_t free_bytes;
 
-void HostMemoryInit(void)
+uintptr_t HostWindowBase;               /* offset 0 of the window */
+static uintptr_t window_end;            /* the end of what is in it */
+
+/* the arena at `where', if the image [start, end) and it fit one window */
+static int try_arena(uintptr_t where, uintptr_t start, uintptr_t end)
 {
+    uintptr_t low = where < start ? where : start;
+    uintptr_t high = where + ARENA_SIZE > end ? where + ARENA_SIZE : end;
+    uintptr_t base;
     void *p;
 
-#ifdef MAP_32BIT
-    p = mmap(NULL, ARENA_SIZE, PROT_READ | PROT_WRITE,
-             MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE | MAP_32BIT, -1, 0);
-#else
-    p = mmap((void *)0x40000000UL, ARENA_SIZE, PROT_READ | PROT_WRITE,
-             MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
-#endif
-    if (p == MAP_FAILED)
-        HostFatal("cannot reserve the memory of the game");
-    if (!HostIsLow(p) || !HostIsLow((uint8_t *)p + ARENA_SIZE - 1))
-        HostFatal("the memory of the game is not below 2 GB (%p)", p);
-    if (!HostIsLow((void *)&arena))
-        HostFatal("the program must be linked without PIE (data at %p)", (void *)&arena);
+    if (low < 2 * GRANULE)
+        return 0;
+    base = (low & ~(GRANULE - 1)) - GRANULE;
+    if (high - base > WINDOW_SIZE)
+        return 0;
+    p = HostSysReserve(where, ARENA_SIZE);
+    if (p == NULL)
+        return 0;
     arena = p;
+    HostWindowBase = base;
+    window_end = high;
+    return 1;
+}
+
+void HostMemoryInit(void)
+{
+    uintptr_t start, end, where;
+    int found = 0;
+
+    HostSysImageRange(&start, &end);
+    if (end <= start || end - start > WINDOW_SIZE / 2)
+        HostFatal("the program (%p-%p) does not fit the window of the game",
+                  (void *)start, (void *)end);
+    /* below the image first (above it the heap of the C library grows),
+     * then above it, each time a bit farther */
+    where = (start & ~(GRANULE - 1)) - GAP - ARENA_SIZE;
+    for (; !found && where < start && start - where < WINDOW_SIZE; where -= STEP)
+        found = try_arena(where, start, end);
+    where = ((end + GRANULE - 1) & ~(GRANULE - 1)) + GAP;
+    for (; !found && where - start < WINDOW_SIZE; where += STEP)
+        found = try_arena(where, start, end);
+    if (!found)
+        HostFatal("cannot reserve %lu MB next to the program (%p-%p) in one window of 2 GB",
+                  (unsigned long)(ARENA_SIZE >> 20), (void *)start, (void *)end);
+    HOST_TRACE("memory: program %p-%p, arena %p, window from %p", (void *)start,
+               (void *)end, (void *)arena, (void *)HostWindowBase);
     free_list = (struct Block *)arena;
     free_list->size = ARENA_SIZE;
     free_list->next = NULL;
     free_bytes = ARENA_SIZE;
 }
 
-int HostIsLow(const void *p)
+/* the address is in the window (the program or the arena) */
+int HostInWindow(const void *p)
 {
-    return (uintptr_t)p < 0x80000000UL;
+    return (uintptr_t)p > HostWindowBase && (uintptr_t)p < window_end;
+}
+
+/* ADDR_TO_LONG and LONG_TO_ADDR of the host (pod_types.h): any 32-bit
+ * number goes to an address and back unchanged (the pointers of a record
+ * file, counts kept in a pointer) */
+int32_t HostAddrToLong(uintptr_t address)
+{
+    uintptr_t offset;
+
+    if (address == 0)
+        return 0;
+    offset = address - HostWindowBase;
+    if (offset > (uintptr_t)UINT32_MAX)
+        HostFatal("the address %p is not in the memory of the game", (void *)address);
+    return (int32_t)(uint32_t)offset;
+}
+
+uintptr_t HostLongToAddr(uint32_t n)
+{
+    return n == 0 ? 0 : HostWindowBase + n;
 }
 
 void *HostAlloc(size_t size)

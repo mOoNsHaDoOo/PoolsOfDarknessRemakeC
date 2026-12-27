@@ -24,7 +24,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <ucontext.h>
 #include "host.h"
 #include "sound_driver_init.h"
 
@@ -60,7 +59,7 @@ struct HostTask {
     void (*entry)(void);
     void (*final)(void);
     int32_t pri;
-    ucontext_t context;
+    struct HostContext context;
     uint8_t *stack;
     uint32_t sigs, sig_alloc;
     int (*ready)(void *);               /* TASK_BLOCKED: until ready(arg) */
@@ -69,7 +68,7 @@ struct HostTask {
 
 static struct HostTask tasks[MAX_TASKS];
 static struct HostTask *current;        /* NULL: the main context (the process) */
-static ucontext_t scheduler_context;    /* where a task goes back when it blocks */
+static struct HostContext scheduler_context;    /* where a task goes back when it blocks */
 static uint32_t process_sigs;
 static uint32_t process_sig_alloc = (1u << FIRST_USER_SIGNAL) - 1;
 static int forbid_count;
@@ -172,8 +171,7 @@ static void task_switch_out(void)
 {
     struct HostTask *t = current;
 
-    if (swapcontext(&t->context, &scheduler_context) != 0)
-        HostFatal("cannot leave a task");
+    HostContextSwitch(&t->context, &scheduler_context);
 }
 
 /* runs a task until it blocks (main context) */
@@ -181,8 +179,7 @@ static void task_run(struct HostTask *t)
 {
     current = t;
     t->state = TASK_READY;
-    if (swapcontext(&scheduler_context, &t->context) != 0)
-        HostFatal("cannot enter a task");
+    HostContextSwitch(&scheduler_context, &t->context);
     current = NULL;
 }
 
@@ -197,7 +194,8 @@ static void task_entry(void)
         t->final();
     HOST_TRACE("task %p ended", t->task);
     t->state = TASK_DONE;
-    setcontext(&scheduler_context);
+    HostContextSwitch(&t->context, &scheduler_context);     /* for good */
+    HostFatal("a task that ended was resumed");
 }
 
 /* main context: the tasks that are ready, until each one blocks */
@@ -268,12 +266,9 @@ int32_t AddTask(void *task, void *initPC, void *finalPC)
     t->pri = data->node_pri;
     t->sigs = 0;
     t->sig_alloc = (1u << FIRST_USER_SIGNAL) - 1;
-    if (t->stack == NULL || getcontext(&t->context) != 0)
+    if (t->stack == NULL)
         HostFatal("AddTask: no stack");
-    t->context.uc_stack.ss_sp = t->stack;
-    t->context.uc_stack.ss_size = TASK_STACK;
-    t->context.uc_link = NULL;
-    makecontext(&t->context, task_entry, 0);
+    HostContextMake(&t->context, t->stack, TASK_STACK, task_entry);
     starting_task = t;
     t->state = TASK_READY;
     HOST_TRACE("AddTask(%p, %p, %p): started", task, initPC, finalPC);

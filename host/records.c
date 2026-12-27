@@ -5,11 +5,13 @@
  * table that tools/gen_records.py generates from the C structure
  * (build/host/records_table.c): each number from big-endian (or little-endian:
  * the monster file of the PC version) into the host field of its size,
- * each pointer as the 32-bit value of the file (in a character file the
- * item pointer holds a count, the effect pointer "there are effects"; all
- * the memory of the game is below 2 GB, so a pointer written back is the
- * 32 bits of its address, as on the Amiga).  The bytes of the host
- * structure that the file does not have (alignment) are left as they are.
+ * each pointer as the address of the 32-bit value of the file
+ * (LONG_TO_ADDR: in a character file the item pointer holds a count, the
+ * effect pointer "there are effects"), and written back as the 32-bit
+ * number of its address (ADDR_TO_ULONG: its offset in the window of the
+ * memory of the game, host/memory.c), so that any value goes through
+ * unchanged.  The bytes of the host structure that the file does not have
+ * (alignment) are left as they are.
  */
 #include <string.h>
 #include "host.h"
@@ -41,6 +43,12 @@ static void store(uint8_t *h, const struct HostRecordField *f, uint32_t v)
 {
     uint64_t w = v;
 
+    if (f->kind == 2 && f->host_size == sizeof(void *)) {
+        void *ptr = LONG_TO_ADDR(void *, v);
+
+        memcpy(h, &ptr, sizeof(ptr));
+        return;
+    }
     if (f->kind == 1 && f->size < 4 && (v & (1u << (8 * f->size - 1))))
         w |= ~(uint64_t)0 << (8 * f->size);
     else if (f->kind == 1 && f->size == 4 && (v & 0x80000000u))
@@ -62,9 +70,13 @@ static uint32_t load(const uint8_t *h, const struct HostRecordField *f)
     default: {
         uint64_t x;
 
+        if (f->kind == 2) {
+            void *ptr;
+
+            memcpy(&ptr, h, sizeof(ptr));
+            return ADDR_TO_ULONG(ptr);
+        }
         memcpy(&x, h, 8);
-        if (f->kind == 2 && x > 0xffffffffu)
-            HostFatal("records: a pointer above 4 GB written to a file");
         return (uint32_t)x;
     }
     }

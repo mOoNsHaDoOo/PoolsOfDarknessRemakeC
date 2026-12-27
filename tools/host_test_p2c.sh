@@ -10,9 +10,9 @@ cd "$(dirname "$0")/.." || exit 1
 out=build/host/p2c_test
 mkdir -p build/host
 gcc -std=gnu99 -O0 -g -Wall -Wextra -Wno-unused-parameter -DPOD_HOST \
-    -include host/sasc_host.h -Iinclude -Ihost -fno-pie -no-pie $(sdl2-config --cflags) \
+    -include host/sasc_host.h -Iinclude -Ihost ${HOST_PIE_FLAGS:--fno-pie -no-pie} $(sdl2-config --cflags) \
     -o $out host/tests/p2c_test.c host/exec.c host/devices.c host/events.c host/memory.c \
-    host/audio.c host/custom.c $(sdl2-config --libs) -lm || { echo "build failed"; exit 1; }
+    host/audio.c host/custom.c host/context.c host/sysmem.c $(sdl2-config --libs) -lm || { echo "build failed"; exit 1; }
 failed=0
 run() {
     name=$1
