@@ -807,8 +807,8 @@ provato qui (nessuna scheda audio nel contenitore).
 **Gli stessi tasti in FS-UAE**: `tools/uae_hd.sh HD OUT SECONDI 0 "parole"`
 batte le stesse parole di `POD_KEYS` nell'emulatore (`tools/uae_keys.py`,
 estensione XTEST del server X con ctypes; `shot:NOME` salva `OUT/NOME.png`,
-`ws` confronta lo schermo X finché è fermo, `wk` aspetta 1 s, il mouse non è
-guidato).  Nella configurazione di FS-UAE ora c'è `joystick_port_1 = none`:
+`ws` confronta lo schermo X finché è fermo, `wk` aspetta 1 s; il mouse è
+guidato dalla parte p6a, sotto).  Nella configurazione di FS-UAE ora c'è `joystick_port_1 = none`:
 altrimenti i tasti cursore muovono il joystick emulato e il gioco non li
 vede.  L'emulatore è molto più lento dell'host a caricare (la partita A
 20-60 s, le icone dell'editor 10-20 s): nello script servono attese lunghe
@@ -887,9 +887,8 @@ detto):
   così uguali.  Su un vero disco AmigaDOS l'ordine sarebbe quello della
   tabella di hash.
 
-Resta: il mouse in FS-UAE (le scelte con i pulsanti radio della creazione,
-l'editor dell'icona con il mouse non sono provati in FS-UAE), il caveau,
-"Train character" e "Human change class" (grigi con la partita A).
+Resta: il caveau, "Train character" e "Human change class" (grigi con la
+partita A).
 
 ### Gioco e demo (p5b)
 
@@ -958,3 +957,72 @@ cadere.
 
 Resta: le botteghe, il caveau e un combattimento in gioco (fuori dalla
 demo); il mouse nel combattimento in FS-UAE.
+
+### Il mouse in FS-UAE (p6a)
+
+Solo `tools/uae_keys.py`: nessuna differenza da correggere, né nell'host né
+nei sorgenti.
+
+**Il mouse**: le parole `m160,100`, `lc`, `rc`, `ld`, `lu`, `rd`, `ru` di
+`POD_KEYS` ora guidano anche il mouse dell'Amiga in FS-UAE.  Con l'input non
+catturato (`automatic_input_grab = 0`) FS-UAE passa al mouse dell'Amiga gli
+spostamenti del puntatore X dentro la sua finestra (768x576 a 16,22 dello
+schermo di Xvfb) come movimenti relativi, un conteggio per pixel X
+(`mouse_speed` 100); Intuition sposta il suo puntatore di un pixel lowres
+ogni due conteggi, in orizzontale e in verticale (`PointerTicks` 1, senza
+accelerazione in `devs/system-configuration`), e lo ferma ai bordi dello
+schermo.  Quindi la prima parola `m` porta il puntatore X in basso a destra
+della finestra e poi a 24,30, il che lascia il puntatore dell'Amiga a 0,0;
+da lì il pixel x,y dello schermo è il punto X 24+2x, 30+2y.  Il puntatore X
+si muove a passi di 16 pixel ogni 25 ms (FS-UAE taglia un movimento a
+-128..127 e i contatori dell'Amiga sono di 8 bit per fotogramma).  I tasti
+con l'estensione XTEST (`XTestFakeButtonEvent`), premuti 40 ms come
+sull'host.  Provato al pixel: nella creazione il pulsante FEMALE risponde da
+x 12 e da y 172 a 179 sia sull'host sia in FS-UAE (clic a 11/12, 171/172,
+179/180).
+
+Nelle foto il puntatore di FS-UAE è uno sprite (la freccia o lo scudo, a
+seconda del gadget sotto) e quello dell'host è fuori dal fotogramma: prima di
+`shot:` lo script lo riporta a `m0,0`, nel riquadro che
+`tools/screen_compare.py` non confronta.  L'emulatore carica i file molto
+più lentamente: un clic che arriva mentre il gioco legge il disco, prima
+che abbia disegnato il menu seguente, va perso o tocca il menu sbagliato
+(il gioco tiene un solo clic per tasto), e `ws` in FS-UAE può finire
+durante una lettura che non cambia lo schermo.  Negli script quindi `lc w4000 ws3000` dopo ogni clic, `w10000`
+nelle scelte del corpo e della testa, attese fisse nell'editor dell'icona
+(le icone sono animate e lo schermo non è mai fermo).  Con `POD_SEED` e il
+`TimerSeed` modificato in FS-UAE (parte p5b) anche le caratteristiche tirate
+sono le stesse.
+
+**Risultato** (build Amiga del C in FS-UAE con il seme 0x1234 contro l'host
+con `POD_SEED=0x1234`, tutto con il mouse salvo il nome e la domanda del
+diario; tutte 0%):
+
+* Creazione con scelte non predefinite (DWARF, THIEF, CHAOTIC EVIL,
+  FEMALE), REROLL STATS, MODIFY (NEXT, SUB, ADD, KEEP), DONE, il nome.
+* L'editor dell'icona: TALL, i colori (2ND BODY, 1ST HEAD, la tavolozza),
+  le frecce dei due cursori (WEAPON, HEAD) e il trascinamento della
+  manopola, BODY PICK e HEAD PICK (scelta di un'icona, DONE, EXIT: la
+  scritta EXIT è ora identica a quella dell'originale, anche con
+  `orig/pod.exe` in FS-UAE), DONE, "Save MOUSE?" YES.
+* Menu del party: ADD CHARACTER, "Add from where?" POOLS, la lista di 31
+  personaggi con la barra di scorrimento (freccia, trascinamento della
+  manopola, clic sulla barra), un clic e un doppio clic su una voce, ADD,
+  EXIT; il clic su un membro del party (la scheda), ITEMS, RDY, EXIT,
+  TRADE; LOAD SAVED GAME, "Load anyway?" YES, POOLS, la partita A.
+* BEGIN ADVENTURING e il movimento con il mouse nella vista 3D (al centro
+  avanti, a sinistra e a destra si gira, in basso dietro-front), AREA due
+  volte, il clic su un personaggio della lista, VIEW, EXIT, ENCAMP.
+
+```bash
+# m, lc... come sull'host; hd2/pod: build/pod con il seme (parte p5b)
+K="esc ws p w4000 ws3000 c ws m16,43 lc ws m165,79 lc ws m40,111 lc ws m40,139 lc ws \
+   m40,175 lc ws m0,0 ws shot:c2 m20,191 lc ws m60,191 lc ws m0,0 shot:c4"
+SDL_VIDEODRIVER=dummy POD_SEED=0x1234 POD_DATA=hd POD_SHOTDIR=h POD_KEYS="w3000 $K w500 quit" \
+    build/host/pod
+DISPLAY_NUM=83 tools/uae_hd.sh hd2 u 900 0 "w60000 $K"
+python3 tools/screen_compare.py --dirs h u -o diff
+```
+
+Resta: il mouse nel combattimento (la mappa del bersaglio) e nelle botteghe,
+non raggiunti con il mouse.

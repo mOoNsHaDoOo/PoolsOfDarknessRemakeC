@@ -17,8 +17,23 @@ as in POD_KEYS (host/events.c):
   ws ws2000 wait until the screen has not changed for 2000 ms (1500 for
             ws; at most 60 s), as on the host
   shot:NAME the X screen is saved as OUTDIR/NAME.png (ImageMagick import)
-  m.. lc rc ld lu rd ru quit   ignored (the Amiga mouse is not driven)
-A key is held 40 ms and words are 100 ms apart, as on the host.
+  m160,100  the Amiga pointer goes to x 160, y 100 of the screen
+  lc rc     a click of the left / right button where the pointer is
+  ld lu rd ru  left / right button down / up
+  quit      ignored
+A key (or a click) is held 40 ms and words are 100 ms apart, as on the host.
+
+The mouse: with the input not grabbed FS-UAE passes the moves of the X
+pointer inside its window to the Amiga mouse as relative moves, one count
+per X pixel (mouse_speed 100), and Intuition moves its pointer one lowres
+pixel per two counts, both ways (PointerTicks 1 and no acceleration in
+devs/system-configuration).  The pointer is clamped to the screen, so the
+first m word sweeps the X pointer to the bottom right of the window and
+back to X_ORIGIN, which leaves the Amiga pointer at 0,0; from then on
+Amiga x, y is X_ORIGIN + 2 * (x, y).  The X pointer moves in steps of at
+most STEP pixels, one per STEP_S seconds, so that no move is lost or
+clipped (FS-UAE clips a move to -128..127, the Amiga counters are 8 bits
+per frame).
 """
 import ctypes
 import hashlib
@@ -44,6 +59,10 @@ NAMED.update({'kp%d' % i: 'KP_%d' % i for i in range(10)})
 NAMED.update({'f%d' % i: 'F%d' % i for i in range(1, 11)})
 MODS = {'S': 'Shift_L', 'C': 'Control_L', 'A': 'Alt_L'}
 HOLD, GAP = 0.040, 0.100
+X_ORIGIN = (24, 30)             # X pixel of the Amiga pointer at 0,0
+X_FAR = (776, 590)              # the window of FS-UAE is 768x576 at 16,22
+STEP, STEP_S = 16, 0.025
+BUTTONS = {'l': 1, 'r': 3}
 
 
 class X:
@@ -61,9 +80,13 @@ class X:
                                                 ctypes.c_int, ctypes.c_ulong]
         self.xtst.XTestFakeMotionEvent.argtypes = [ctypes.c_void_p, ctypes.c_int,
                                                    ctypes.c_int, ctypes.c_int, ctypes.c_ulong]
+        self.xtst.XTestFakeButtonEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint,
+                                                   ctypes.c_int, ctypes.c_ulong]
         self.d = self.x11.XOpenDisplay(display.encode())
         if not self.d:
             raise SystemExit('uae_keys: cannot open display %s' % display)
+        self.pos = (0, 0)
+        self.homed = False
 
     def code(self, keysym):
         k = self.x11.XStringToKeysym(keysym.encode())
@@ -79,6 +102,30 @@ class X:
     def move(self, x, y):
         self.xtst.XTestFakeMotionEvent(self.d, -1, x, y, 0)
         self.x11.XFlush(self.d)
+        self.pos = (x, y)
+
+    def button(self, number, down):
+        self.xtst.XTestFakeButtonEvent(self.d, number, 1 if down else 0, 0)
+        self.x11.XFlush(self.d)
+
+    def glide(self, tx, ty):
+        """the X pointer to tx, ty in small steps"""
+        x, y = self.pos
+        while (x, y) != (tx, ty):
+            x += max(-STEP, min(STEP, tx - x))
+            y += max(-STEP, min(STEP, ty - y))
+            self.move(x, y)
+            time.sleep(STEP_S)
+        time.sleep(GAP)
+
+    def amiga_move(self, ax, ay):
+        """the Amiga pointer to ax, ay (lowres pixels of the screen)"""
+        if not self.homed:
+            self.glide(*X_FAR)
+            self.glide(*X_ORIGIN)
+            self.homed = True
+        ax, ay = max(0, min(319, ax)), max(0, min(199, ay))
+        self.glide(X_ORIGIN[0] + 2 * ax, X_ORIGIN[1] + 2 * ay)
 
 
 def char_keysym(c):
@@ -141,8 +188,17 @@ def run(display, outdir, script):
             for c in word[2:]:
                 k, shift = char_keysym(c)
                 press(x, k, ['Shift_L'] if shift else [])
-        elif word in ('lc', 'rc', 'ld', 'lu', 'rd', 'ru', 'quit') or (
-                word[0] == 'm' and ',' in word):
+        elif word in ('lc', 'rc', 'ld', 'lu', 'rd', 'ru'):
+            if word[1] != 'u':
+                x.button(BUTTONS[word[0]], True)
+                time.sleep(HOLD)
+            if word[1] != 'd':
+                x.button(BUTTONS[word[0]], False)
+            time.sleep(GAP)
+        elif word[0] == 'm' and ',' in word:
+            ax, ay = word[1:].split(',')
+            x.amiga_move(int(ax), int(ay))
+        elif word == 'quit':
             print('uae_keys: ignored', word, flush=True)
         else:
             mods = []
