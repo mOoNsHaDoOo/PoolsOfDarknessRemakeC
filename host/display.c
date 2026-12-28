@@ -201,6 +201,9 @@ static void shots_init(void)
     shots.init = 1;
     if (env != NULL && *env != '\0') {
         colon = strrchr(env, ':');
+        /* (only digits after it: the colon of a Windows drive is the path's) */
+        if (colon != NULL && strspn(colon + 1, "0123456789") != strlen(colon + 1))
+            colon = NULL;
         n = colon != NULL ? (size_t)(colon - env) : strlen(env);
         if (n >= sizeof(shots.dir))
             n = sizeof(shots.dir) - 1;

@@ -1236,3 +1236,89 @@ contesti, `alloca` di 200 KB con le sonde dello stack sullo stack nuovo,
 un'eccezione e un accesso a `NULL` presi da un gestore vettoriale mentre
 gira il contesto, xmm6 conservato, il TEB rimesso a posto; l'area riservata
 sotto l'immagine a 0x140000000).  La build completa è della parte che segue.
+
+### Windows (mingw-w64, prove sotto wine)
+
+Il `Makefile` (`make win`), `host/platform.h` (nuovo), `host/dos.c`,
+`host/main.c`, `host/display.c`, `tools/host_test_p2c.sh`; nei sorgenti `src/disk_requests.c`,
+`include/pod_libc.h` e `include/pod_regs.h` (forme host o espressioni che
+per l'Amiga danno lo stesso codice).
+
+```bash
+make win          # build/win/pod.exe e build/win/SDL2.dll (oggetti in build/win/)
+make win SDL2_MINGW=<SDL2-2.x.y/x86_64-w64-mingw32 del pacchetto "devel mingw" di SDL2>
+SDL_VIDEODRIVER=dummy POD_DATA='Z:\percorso\della\copia' wine64 build/win/pod.exe
+WINE=/usr/lib/wine/wine64 tools/host_test_p2c.sh win
+```
+
+* **La build**: `x86_64-w64-mingw32-gcc` con gli stessi avvisi della build
+  Linux (nessuno), gli stessi `src/*.c` e `host/*.c`; `hostdata.c` e
+  `records_table.c` sono rigenerati in `build/win/` (con `LONG` a 32 bit
+  sono uguali a quelli di Linux).  Si collega con `-lmingw32 -lSDL2main
+  -lSDL2`, sottosistema console (`stdout` e `stderr` restano visibili per
+  le tracce e le prove); `SDL2.dll` è copiata accanto a `pod.exe` durante
+  la build e non va nel repository, il pacchetto di SDL2 si indica con
+  `SDL2_MINGW` (di default l'ultimo in `/home/user/sdl2-mingw`).
+* **La memoria**: l'eseguibile resta all'indirizzo di default (0x140000000)
+  con ASLR (`DYNAMIC_BASE`, `HIGH_ENTROPY_VA`): la finestra di 2 GB della
+  parte precedente si adatta a qualunque posto dell'immagine, quindi non
+  serve un `--image-base` basso né togliere l'ASLR, che dipenderebbero da
+  cosa il sistema ha già caricato là.  Sotto wine: programma a
+  0x140000000, area a 0x12c000000, finestra da 0x12bff0000.
+* **POSIX** (`host/platform.h`): `mkdir` con un argomento solo, `O_BINARY`
+  in ogni `open` (`fopen` erano già `"rb"` e `"wb"`), `access`/`W_OK` da
+  `<io.h>`; `POD_DATA` può usare `\` (`Z:\home\...`) o `/`: `host/dos.c`
+  cerca l'ultimo separatore con `HOST_IS_SEP`.  L'elenco di `ExNext`
+  (cartella in ordine alfabetico inverso, senza i nomi nascosti) è ora
+  fatto in `host/dos.c` con `readdir` e `qsort`, su ogni sistema (Windows
+  non ha `scandir`).  Thread, mutex, tempo e attese erano già di SDL
+  (`custom.c`, `events.c`); segnali non ce ne sono; `getenv` funziona.
+* **`long` a 32 bit (LLP64)**: controllati tutti i `long`, `%ld` e
+  `unsigned long` di `host/` e `include/`: le tracce passano per casti
+  espliciti, `LONG`/`ULONG` sono `int32_t`/`uint32_t` (parte precedente).
+  Corretti: `getreg()` (`HostGetReg` rende un `long`, che a volte il gioco
+  prende come puntatore) passa per `intptr_t`; `strlen` di `pod_libc.h` ha
+  sull'host il `size_t` del sistema; `POD_SEED` letto con `strtoll`
+  (`strtol` si ferma a 0x7fffffff); in `CheckSaveDisk` l'allineamento
+  `& ~3UL` (0xfffffffc a 32 bit, esteso con zeri a 64) toglieva la metà alta
+  dell'indirizzo del buffer sullo stack del gioco, che su Windows sta sopra
+  i 4 GB: il programma cadeva in `Info` all'apertura del menu del party.
+  Ora `& ~(uintptr_t)3` (sull'Amiga la stessa costante).  Gli altri
+  allineamenti di `src/` usano `~3L` e `~1L`, con segno, che si estendono
+  bene.
+* `POD_SHOTS=cartella:ms`: i due punti separano l'intervallo solo se
+  dopo ci sono cifre (`POD_SHOTS='Z:\foto:2000'`, `POD_SHOTS='Z:\foto'`).
+
+**Risultato** (wine 9, `SDL_VIDEODRIVER=dummy`, `SDL_AUDIODRIVER=dummy`,
+`POD_MUTE=1`, ogni prova su una copia nuova di `build/uae/hd`, `POD_DATA`
+sia con `/home/...` sia con `Z:\home\...`):
+
+* `POD_TEST_OBJECTS`, `POD_TEST_DISPLAY`, `POD_TEST_RECORDS`,
+  `POD_TEST_SOUND`: codice 0, stesso testo che su Linux (salvo le durate
+  misurate dei campioni); `tools/host_test_p2c.sh win`: 0 falliti.
+* I file scritti da `POD_TEST_RECORDS` su Windows e su Linux:
+  `tools/check_records.py` campo per campo, nessuna differenza (i byte
+  diversi sono solo i campi puntatore).
+* Gli stessi script `POD_SEED=0x1234 POD_KEYS` su Linux e su Windows,
+  foto confrontate pixel per pixel, tutte identiche: partita A, party,
+  esplorazione, mappa, campo (p5b); creazione col mouse (p6a); il mercante
+  della partita E (sì, BUY con l'acquisto, VIEW, APPRAISE, POOL); il
+  combattimento della partita D fino a tesoro (p6b, una ventina di minuti);
+  SAVE dal campo in F.
+* Salvataggi incrociati: `SavGamF.pty` di Windows e di Linux senza
+  differenze per `tools/check_records.py`, `VaultF.DAT` identico; la
+  partita F salvata da Windows caricata su Linux e quella di Linux caricata
+  su Windows danno le stesse schermate di ognuna caricata dalla sua build
+  (salvo il cursore lampeggiante della domanda del diario, preso in
+  momenti diversi).
+* La demo con `POD_SEED=0x4321` per 6 minuti, una foto ogni 2 s
+  (`POD_SHOTS`) e `POD_WAV`, insieme su Linux e su Windows: nessun errore;
+  66 foto di Linux su 82 hanno una gemella identica fra quelle di Windows,
+  63 su 82 fra due esecuzioni su Linux (le altre sono animazioni prese in
+  momenti diversi).  `tools/audio_compare.py` sui due WAV: rapporto di
+  tempo 1,0001, stessa altezza, spettro entro 0,4 dB.
+
+Resta da provare su un Windows vero: la finestra e il suono (sotto wine
+solo i driver `dummy` di SDL), la tastiera e il mouse reali, un percorso con
+lettere accentate in `POD_DATA` (le funzioni ANSI della libreria C usano la
+code page del sistema).
