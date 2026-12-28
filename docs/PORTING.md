@@ -106,7 +106,7 @@ esiste (vedi sotto, fase 2).
 * `host/main.c`: `main()` fa il lavoro di `CStartup` (basi delle librerie,
   `dos.library`) e controlla i dati generati (`HostDataCheck`);
   `host/runtime.c`: `RuntimeMain` e `RuntimeExit` in C, il gioco gira su
-  uno stack suo (`makecontext`) e `RuntimeExit` torna a `main()` come
+  uno stack suo (`host/context.c`, fase 6) e `RuntimeExit` torna a `main()` come
   l'originale ricarica lo stack pointer salvato; `StartupCode`, `CStartup`,
   `GetA4`, `CallSavingA4`, `ReturnRestoringA4`, `RuntimeExitTail`,
   `CharmedEffectTail`, `HighlightedEffectTail`; `host/arith.c`: `LongMul`,
@@ -144,13 +144,15 @@ esiste (vedi sotto, fase 2).
 ### Puntatori e interi a 32 bit
 
 Il gioco tiene indirizzi in long, li passa come due word, li allinea e li
-confronta come numeri.  La build host tiene **tutta la memoria che il gioco
-vede sotto i 2 GB**: l'eseguibile è collegato senza PIE (dati statici
-bassi), tutte le allocazioni di AmigaOS (AllocMem, schermi, porte, richieste)
-e lo stack del gioco vengono da un'area riservata con `MAP_32BIT`
-(`host/memory.c`; su macOS e Windows servirà un altro modo).  Così un
-indirizzo sta in 32 bit, e i 106 casti segnalati da gcc su x86-64 sono
-diventati espliciti: `ADDR_TO_LONG`, `ADDR_TO_ULONG`, `LONG_TO_ADDR`
+confronta come numeri.  La build host tiene **ogni indirizzo che il gioco
+vede in una finestra di 2 GB**: l'eseguibile (codice, dati, testi) e
+un'area riservata accanto a lui, da cui vengono tutte le allocazioni di
+AmigaOS (AllocMem, schermi, porte, richieste) e gli stack del gioco e dei
+suoi task (`host/memory.c`).  Il numero a 32 bit di un indirizzo è la sua
+distanza dalla base della finestra (all'inizio della fase 6 era
+l'indirizzo stesso, con tutto sotto i 2 GB: eseguibile senza PIE e area
+`MAP_32BIT`, che c'è solo su Linux; vedi "Fase 6").  I 106 casti segnalati
+da gcc su x86-64 sono diventati espliciti: `ADDR_TO_LONG`, `ADDR_TO_ULONG`, `LONG_TO_ADDR`
 (`pod_types.h`) dove l'originale usa davvero l'indirizzo come numero,
 `intptr_t`/`uintptr_t` per allineamenti e confronti, `BADDR` e
 `GADGET_INDEX` con una forma host sotto `#ifdef POD_HOST`.  Con
@@ -320,9 +322,9 @@ Tutto in un solo thread (il codice del gioco non è rientrante), in
 `host/exec.c`, `host/devices.c` (nuovo) e `host/events.c` (nuovo):
 
 * **Il task della musica** (`AddTask`) è una coroutine con uno stack suo
-  da 256K (`ucontext`, come lo stack del gioco; i 768 byte di
-  `MUSIC_STACK_SIZE` non bastano sull'host).  Parte subito, come
-  sull'Amiga (priorità 1), e gira finché si blocca (`DoIO` del timer,
+  da 256K (prima `ucontext`, dalla fase 6 `host/context.c`, come lo stack
+  del gioco; i 768 byte di `MUSIC_STACK_SIZE` non bastano sull'host).
+  Parte subito, come sull'Amiga (priorità 1), e gira finché si blocca (`DoIO` del timer,
   `WaitIO`, `Wait`); poi riprende quando il contesto principale fa un poll
   e ciò che aspetta è arrivato.  `SetTaskPri(task, -1)` del task su se
   stesso (alla fine di `InitMusicTimer`, prima del `for (;;)`) lo
@@ -532,9 +534,10 @@ file scritto dalla build host è quello che scrive l'Amiga.
   `host/records.c` converte: i numeri dal big-endian nel campo host della
   loro dimensione (`ULONG` diventa 8 byte), i puntatori come il valore a
   32 bit del file (nei file dei personaggi `Player.items` è il numero di
-  oggetti e `Player.effects` "ci sono effetti": restano numeri; scritto,
-  un puntatore è l'indirizzo a 32 bit, come sull'Amiga, perché la memoria
-  del gioco è sotto i 2 GB).
+  oggetti e `Player.effects` "ci sono effetti": restano numeri, letti come
+  `LONG_TO_ADDR` e riscritti come `ADDR_TO_ULONG`, quindi invariati;
+  scritto, un puntatore vero è il suo numero a 32 bit nella finestra della
+  memoria del gioco, fase 6).
 * **Nei sorgenti** (`include/pod_records.h`, per l'Amiga le chiamate
   originali): `FILE_READ_RECORD(file, p, lunghezza, Record)` e
   `FILE_WRITE_RECORD` al posto di `FileRead`/`FileWrite` di un record
@@ -1101,3 +1104,135 @@ python3 tools/screen_compare.py --dirs h u -o diff
 Resta: il caveau di una città (lo script ECL non è stato trovato), salire
 di livello ("Train character" con i personaggi della partita C non fa
 niente), la fuga dal combattimento, il mouse nelle botteghe.
+
+## Fase 6 (macOS e Windows)
+
+### Indirizzi, contesti e macOS
+
+`include/pod_types.h`, `host/memory.c`, `host/sysmem.c` e `host/sysmem.h`
+(nuovi), `host/context.c` (nuovo), `host/runtime.c`, `host/exec.c`,
+`host/records.c`, `tools/gen_hostdata.py`, il `Makefile`; nei sorgenti le
+chiamate dei gestori e delle callback dei gadget (`src/gadget_handlers.c`,
+`wait_gadget_event.c`, `draw_gadgets.c`, `slider.c`, con macro che per
+l'Amiga sono l'espressione originale).
+
+Fino alla fase 5 la build host funzionava perché tutta la memoria del
+gioco stava sotto i 2 GB: eseguibile senza PIE e area `MAP_32BIT`.  Su
+macOS arm64 il PIE è obbligatorio e l'immagine sta sopra i 4 GB (dopo
+`__PAGEZERO`); su Windows x64 l'eseguibile parte da 0x140000000 (o da un
+indirizzo casuale con ASLR); nessuno dei due ha `MAP_32BIT`.
+
+* **La finestra**: ogni indirizzo che il gioco vede sta in una finestra di
+  2 GB che non comincia per forza da 0.  `ADDR_TO_LONG(p)` è sull'host la
+  distanza di `p` dalla base della finestra (`HostAddrToLong`: `NULL` dà
+  0, un indirizzo fuori dalla finestra ferma il programma con un
+  messaggio), `LONG_TO_ADDR(tipo, n)` la base più `n` (0 dà `NULL`); per
+  l'Amiga restano i casti di prima.  La base è un multiplo di 64 KB (la
+  granularità di `VirtualAlloc`) sotto tutto: le distanze sono positive,
+  mai 0, e allineate come gli indirizzi, quindi allineamenti, confronti
+  con segno, sottrazioni (`GlibReadItem`), le due word di un puntatore e i
+  long passati al driver della musica (`SndCommandArg`) funzionano come
+  prima.  Ogni numero a 32 bit va in un indirizzo e torna uguale: i
+  puntatori dei record (`host/records.c`) si leggono con `LONG_TO_ADDR` e
+  si scrivono con `ADDR_TO_ULONG`, così il numero di oggetti tenuto in
+  `Player.items` di un file di personaggio o un puntatore vecchio di una
+  partita salvata ripassano invariati.  Gli altri usi controllati: `BADDR`
+  (sull'host numeri di `host/dos.c`), `GADGET_INDEX` (sottrazione di
+  puntatori), `VA_ADDR` (puntatore intero), il blitter e Paula (`BLTxPT`,
+  `AUDxLC` scritti e riletti con le due macro), `CheckIO`, `AddTask`, il
+  gestore di input (il valore reso torna con `LONG_TO_ADDR`), gli
+  allineamenti con `uintptr_t` (indirizzi veri).  `LONG` e `ULONG` sono
+  sull'host `int32_t` e `uint32_t` (prima `long`: 8 byte su Linux e macOS,
+  4 su Windows): una sola disposizione delle strutture e l'aritmetica a 32
+  bit dell'Amiga (cambia solo `Player.experience` e i dati `LONG` di
+  `hostdata.c`, che ora hanno la dimensione dell'originale).
+* **Cosa c'è nella finestra**: l'immagine dell'eseguibile (codice, dati, i
+  testi e le funzioni di cui il gioco tiene l'indirizzo) e l'area di 256 MB
+  di `host/memory.c` (stack del gioco e dei task, tutte le allocazioni di
+  AmigaOS).  `host/sysmem.c` trova l'immagine (Linux: `__executable_start`
+  e `_end` del linker; macOS: i segmenti dell'immagine 0 di dyld con il suo
+  slide; Windows: `GetModuleHandleW(NULL)` e `SizeOfImage`) e riserva l'area
+  a un indirizzo scelto (`mmap` con `MAP_FIXED_NOREPLACE` su Linux, `mmap`
+  con l'indirizzo come suggerimento su macOS, `VirtualAlloc` su Windows),
+  prima 64 MB sotto l'immagine e poi sempre più in basso a passi di 16 MB,
+  poi sopra; si prende il primo posto libero in cui immagine e area stanno
+  in 2 GB, altrimenti il programma si ferma con un messaggio.
+  `host/sysmem.c` include solo intestazioni di sistema (`<windows.h>` non
+  si può mescolare con i nomi del gioco).  Con `POD_TRACE=1` la prima riga
+  dice dove sono immagine, area e base.
+* **I contesti** (`host/context.c`): al posto di `ucontext` (deprecato su
+  macOS, assente su Windows) un cambio di contesto nostro, in assembler
+  dentro il file C: salva sullo stack che lascia i registri che una
+  chiamata deve conservare, ne tiene lo stack pointer e prende quello
+  dell'altro (`HostContextMake`, `HostContextSwitch`).  x86-64 System V:
+  rbx, rbp, r12-r15, MXCSR, control word x87.  Win64: in più rdi, rsi,
+  xmm6-xmm15 e i campi del TEB che descrivono lo stack del thread (base,
+  limite, `DeallocationStack`), che seguono lo stack del contesto: le sonde
+  dello stack e il dispatcher delle eccezioni guardano lì.  AArch64:
+  x19-x29, lr, sp, d8-d15, FPCR; x18 non si tocca (è del sistema su macOS).
+  Un contesto nuovo parte da un piccolo stub che azzera il frame pointer
+  (fine del backtrace) e ferma il programma se la funzione d'ingresso
+  ritorna.  Gli stack vengono dall'area.  Linux usa lo stesso codice (la
+  versione System V è provata da tutte le prove dell'host).
+* **I gadget**: `GadgetHandler` e `GadgetCallback` erano tipi con `...`,
+  mentre i gestori e le callback sono definiti con parametri fissi.  Su
+  macOS arm64 gli argomenti variabili vanno sullo stack e quelli fissi nei
+  registri: le chiamate attraverso quei tipi non sarebbero arrivate.
+  Sull'host i due tipi hanno ora i parametri fissi (il messaggio o
+  l'indice e due word) e le 32 chiamate passano per `GADGET_HANDLERn` e
+  `GADGET_CALLBACKn` (n argomenti; sull'host le word mancanti sono 0, sulle
+  altre piattaforme erano un valore indefinito, sull'Amiga ciò che c'era
+  sullo stack).
+* **Il generatore dei dati**: i nomi dentro le run (`.set` in
+  `hostdata.c`) passano per `SYM("nome")`, che aggiunge il prefisso dei
+  simboli C dell'assemblatore (`__USER_LABEL_PREFIX__`: `_` su macOS, niente
+  su Linux e Windows).
+
+**Linux**: `make host` resta senza PIE (le stesse schermate di prima, la
+finestra parte da sotto 0x400000); `make host HOST_PIE=1` fa un PIE in
+`build/host-pie` (immagine a 0x55..., area sotto di lei, tutto sopra i 4 GB:
+quello che succede su macOS).  Prove fatte con le due build:
+`POD_TEST_DISPLAY`, `POD_TEST_OBJECTS`, `POD_TEST_SOUND`, `POD_TEST_RECORDS`
+con `tools/check_records.py` (0 differenze), `tools/host_test_p2c.sh` (con
+`HOST_PIE_FLAGS="-fpie -pie"` per il PIE), le schermate degli script di p5a,
+p5b e p6a (party, partita A caricata, esplorazione, mappa, campo,
+creazione col mouse) e della demo con `POD_SEED`, confrontate byte per
+byte con quelle della build di prima: identiche.  Nella demo, presa ogni
+250 ms per 4 minuti, le foto senza una gemella identica nell'altra serie
+sono tante quante fra due esecuzioni della build di prima (animazioni
+prese in momenti diversi); due demo di 10 minuti con altri semi (PIE e no)
+finiscono senza errori.  "Load saved game" A e "Save current game" in B:
+`tools/check_records.py` non trova differenze.  `make host` resta senza
+PIE (la configurazione confrontata con FS-UAE nelle fasi 2-5); il PIE si
+prova con `HOST_PIE=1`.
+
+**macOS** (non provato: qui non c'è un Mac né l'SDK):
+
+```bash
+brew install sdl2 python && pip3 install pycparser
+make mac                                    # build/mac/pod, clang, sempre PIE
+SDL_VIDEODRIVER=dummy POD_TEST_OBJECTS=1 POD_DATA=<cartella del gioco> build/mac/pod
+POD_DATA=<cartella del gioco> build/mac/pod
+```
+
+`make mac` è `make host HOST_MAC=1 HOST_CC=clang` con `sdl2-config` di
+Homebrew; clang non ha `-fno-toplevel-reorder` (tiene comunque l'ordine
+delle definizioni, e `HostDataCheck` controlla i posti all'avvio).  Provato
+quanto si può qui: `make mac` con il clang di Linux (PIE, senza
+`-fno-toplevel-reorder`) passa tutte le prove `POD_TEST_*`; `src/*.c`,
+`hostdata.c`, `records_table.c` e i file host di questa parte compilano
+senza errori con `clang --target=arm64-apple-macos11 -fsyntax-only` (con
+le sole intestazioni del compilatore e piccole intestazioni sostitutive per
+la libreria C); `host/context.c` e `host/sysmem.c` si assemblano per
+`arm64-apple-macos11`, `x86_64-apple-macos11` e `aarch64-linux-gnu`
+(`host/sysmem.c` con intestazioni Mach-O sostitutive scritte a mano).  Da
+provare su un Mac: il cambio di contesto AArch64, il posto dell'area
+(il suggerimento di `mmap`), il resto dello strato host con l'SDK vero, il
+suono e la finestra.
+
+**Windows**: il ramo di `host/sysmem.c` e il cambio di contesto Win64 sono
+provati sotto wine con programmi di prova a parte (200000 cambi fra due
+contesti, `alloca` di 200 KB con le sonde dello stack sullo stack nuovo,
+un'eccezione e un accesso a `NULL` presi da un gestore vettoriale mentre
+gira il contesto, xmm6 conservato, il TEB rimesso a posto; l'area riservata
+sotto l'immagine a 0x140000000).  La build completa è della parte che segue.

@@ -92,9 +92,10 @@ void HostSysImageRange(uintptr_t *start, uintptr_t *end)
 
 #endif
 
-/* mmap with the address as a hint (MAP_FIXED_NOREPLACE where there is one:
- * it never takes the place of something else); a block elsewhere is given
- * back */
+/* mmap with the address as a hint: with MAP_FIXED_NOREPLACE (Linux) there
+ * or nowhere, never in the place of something else; elsewhere the system
+ * may put it at another address (macOS: the first free place from the
+ * hint up), which the caller checks */
 void *HostSysReserve(uintptr_t where, size_t size)
 {
     int flags = MAP_PRIVATE | MAP_ANONYMOUS;
@@ -109,10 +110,12 @@ void *HostSysReserve(uintptr_t where, size_t size)
     p = mmap((void *)where, size, PROT_READ | PROT_WRITE, flags, -1, 0);
     if (p == MAP_FAILED)
         return NULL;
-    if ((uintptr_t)p != where) {
+#ifdef MAP_FIXED_NOREPLACE
+    if ((uintptr_t)p != where) {        /* (a kernel older than 4.17) */
         munmap(p, size);
         return NULL;
     }
+#endif
     return p;
 }
 

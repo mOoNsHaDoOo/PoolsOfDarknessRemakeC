@@ -214,7 +214,7 @@ int8_t SliderArrowRepeat(Gadget *slider, int16_t y, int16_t x, int16_t picture, 
             next = GetTicks() + REPEAT_TICKS;
             value = *slider->value;
             if (slider->callback)
-                slider->callback(GADGET_INDEX(slider), step);
+                GADGET_CALLBACK2(slider, GADGET_INDEX(slider), step);
             SliderUpdate(slider, value);
             if (picture < 0) {
                 /* the region ends at the knob now */
@@ -289,7 +289,7 @@ int8_t SliderDragKnob(Gadget *slider, int16_t grab_offset)
     *slider->value = ((int32_t)(pos - min) * (slider->width - 1)
                               + (int16_t)((max - min) >> 1)) / (max - min);
     if (slider->callback)
-        slider->callback(GADGET_INDEX(slider), 0);
+        GADGET_CALLBACK2(slider, GADGET_INDEX(slider), 0);
     drawn = SliderKnobPos(slider, *slider->value);
     if (drawn != pos)
         SliderDrawKnob(slider, pos, drawn);
