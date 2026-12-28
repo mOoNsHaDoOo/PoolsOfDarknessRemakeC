@@ -8,6 +8,7 @@
 #                   original corrected (POD_FIX_BUGS, see docs/BUGS.md)
 #   make host       build/host/pod: the same sources for the PC (Linux x86-64,
 #                   gcc, SDL2), with the host layer of host/ (docs/PORTING.md)
+#   make mac        build/mac/pod: the same on macOS (clang, SDL2 of Homebrew)
 #   make win        build/win/pod.exe: the same for Windows x64 (mingw-w64,
 #                   SDL2 for mingw in SDL2_MINGW), SDL2.dll next to it
 #
@@ -77,7 +78,12 @@ HOST_CC       ?= gcc
 HOST_OPT      ?= -O0 -g
 # HOST_PIE=1: a position-independent executable (as macOS always has it),
 # built in build/host-pie; the addresses of the game are then above 4 GB
-ifeq ($(HOST_PIE),1)
+# HOST_MAC=1 (make mac): macOS, where the executable is always a PIE
+ifeq ($(HOST_MAC),1)
+HOST_DIR       = build/mac
+HOST_PIE_FLAGS =
+HOST_PIE_LINK  =
+else ifeq ($(HOST_PIE),1)
 HOST_DIR       = build/host-pie
 HOST_PIE_FLAGS = -fpie
 HOST_PIE_LINK  = -pie
@@ -86,11 +92,18 @@ HOST_DIR       = build/host
 HOST_PIE_FLAGS = -fno-pie
 HOST_PIE_LINK  = -no-pie
 endif
+# (clang has no -fno-toplevel-reorder: it keeps the order of the
+# definitions; HostDataCheck verifies the places at the start)
+HOST_DATA_ORDER ?= $(if $(findstring clang,$(HOST_CC)),,-fno-toplevel-reorder)
 HOST_SDL_CFLAGS := $(shell sdl2-config --cflags 2>/dev/null)
 HOST_SDL_LIBS   := $(shell sdl2-config --libs 2>/dev/null)
 HOST_FLAGS     = -DPOD_HOST -include host/sasc_host.h -Iinclude -Ihost $(HOST_PIE_FLAGS) \
                  -fno-strict-aliasing -fwrapv -Wall -Wextra -Wno-unused-parameter $(HOST_OPT)
-HOST_CFLAGS    = -std=c89 $(HOST_FLAGS)
+# clang also flags what the original does on purpose (va_start after a
+# word, values set and not read, the "sic" register of SndLoadPerf)
+HOST_CLANG_NO  = $(if $(findstring clang,$(HOST_CC)),-Wno-varargs -Wno-unused-but-set-variable \
+                 -Wno-sometimes-uninitialized)
+HOST_CFLAGS    = -std=c89 $(HOST_FLAGS) $(HOST_CLANG_NO)
 HOST_LAYER_CFLAGS = -std=gnu99 $(HOST_FLAGS) $(HOST_SDL_CFLAGS)
 HSRC           = $(wildcard host/*.c)
 HOBJ           = $(patsubst src/%.c,$(HOST_DIR)/src/%.o,$(CSRC)) \
@@ -115,7 +128,7 @@ $(HOST_DIR)/hostdata.c: orig/pod.exe tools/gen_hostdata.py tools/names.json $(CS
 
 # (in the order of the original: the game reads past the end of some tables)
 $(HOST_DIR)/hostdata.o: $(HOST_DIR)/hostdata.c host/sasc_host.h
-	$(HOST_CC) $(HOST_CFLAGS) -fno-toplevel-reorder -c $< -o $@
+	$(HOST_CC) $(HOST_CFLAGS) $(HOST_DATA_ORDER) -c $< -o $@
 
 # phase 3: the tables of the records of the files (host/records.c)
 $(HOST_DIR)/records_table.c: tools/gen_records.py tools/gen_hostdata.py tools/structs.json \
@@ -130,6 +143,11 @@ $(HOST_DIR)/pod: $(HOBJ)
 
 host-clean:
 	rm -rf $(HOST_DIR)
+
+# macOS (arm64 or x86-64): Apple clang and SDL2 from Homebrew (brew install
+# sdl2 python; pip install pycparser), build/mac/pod (docs/PORTING.md, phase 6)
+mac:
+	$(MAKE) host HOST_MAC=1 HOST_CC=clang
 
 # ---- Windows x64 build (docs/PORTING.md, phase 6): the same sources with
 # mingw-w64 and the official SDL2 development package for mingw (its path
@@ -191,4 +209,4 @@ clean:
 	rm -rf build/obj build/cobj build/fobj build/pod build/pod.with build/pod.map \
 	      build/pod_fixed build/pod_fixed.with build/pod_fixed.map
 
-.PHONY: all fixed check verify clean host host-clean win win-clean
+.PHONY: all fixed check verify clean host host-clean mac win win-clean

@@ -52,22 +52,26 @@ static size_t free_bytes;
 uintptr_t HostWindowBase;               /* offset 0 of the window */
 static uintptr_t window_end;            /* the end of what is in it */
 
-/* the arena at `where', if the image [start, end) and it fit one window */
+/* the arena at `where' (or near it: an mmap hint that the system moved),
+ * if the image [start, end) and it fit one window */
 static int try_arena(uintptr_t where, uintptr_t start, uintptr_t end)
 {
-    uintptr_t low = where < start ? where : start;
-    uintptr_t high = where + ARENA_SIZE > end ? where + ARENA_SIZE : end;
-    uintptr_t base;
+    uintptr_t low, high, base, at;
     void *p;
 
-    if (low < 2 * GRANULE)
-        return 0;
-    base = (low & ~(GRANULE - 1)) - GRANULE;
-    if (high - base > WINDOW_SIZE)
+    if (where < 2 * GRANULE)
         return 0;
     p = HostSysReserve(where, ARENA_SIZE);
     if (p == NULL)
         return 0;
+    at = (uintptr_t)p;
+    low = at < start ? at : start;
+    high = at + ARENA_SIZE > end ? at + ARENA_SIZE : end;
+    base = (low & ~(GRANULE - 1)) - GRANULE;
+    if (low < 2 * GRANULE || high - base > WINDOW_SIZE) {
+        HostSysRelease(p, ARENA_SIZE);
+        return 0;
+    }
     arena = p;
     HostWindowBase = base;
     window_end = high;

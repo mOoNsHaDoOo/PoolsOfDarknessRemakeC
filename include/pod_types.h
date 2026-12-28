@@ -77,8 +77,30 @@ uintptr_t HostLongToAddr(uint32_t n);
  * negative code) and up to two words; both are called with as many
  * arguments as each message needs */
 struct Gadget;
+#ifdef POD_HOST
+/* On the host both always get the two words, 0 where the original passes
+ * fewer: every handler and callback is defined with fixed parameters, and
+ * on some ABIs (arm64 macOS) the arguments of a call through a type with
+ * `...' are not where a function with fixed parameters looks for them.
+ * GADGET_HANDLERn and GADGET_CALLBACKn are the calls with n arguments. */
+typedef int32_t GadgetHandler(struct Gadget *gadget, int16_t message, int16_t arg1, int16_t arg2);
+typedef int32_t GadgetCallback(int16_t index, int16_t arg1, int16_t arg2);
+#define GADGET_HANDLER2(g, m)           (g)->handler((g), (m), 0, 0)
+#define GADGET_HANDLER3(g, m, a1)       (g)->handler((g), (m), (a1), 0)
+#define GADGET_HANDLER4(g, m, a1, a2)   (g)->handler((g), (m), (a1), (a2))
+#define GADGET_CALLBACK1(g, i)          (g)->callback((i), 0, 0)
+#define GADGET_CALLBACK2(g, i, a1)      (g)->callback((i), (a1), 0)
+#define GADGET_CALLBACK3(g, i, a1, a2)  (g)->callback((i), (a1), (a2))
+#else
 typedef int32_t GadgetHandler(struct Gadget *gadget, int16_t message, ...);
 typedef int32_t GadgetCallback(int16_t index, ...);
+#define GADGET_HANDLER2(g, m)           (g)->handler((g), (m))
+#define GADGET_HANDLER3(g, m, a1)       (g)->handler((g), (m), (a1))
+#define GADGET_HANDLER4(g, m, a1, a2)   (g)->handler((g), (m), (a1), (a2))
+#define GADGET_CALLBACK1(g, i)          (g)->callback((i))
+#define GADGET_CALLBACK2(g, i, a1)      (g)->callback((i), (a1))
+#define GADGET_CALLBACK3(g, i, a1, a2)  (g)->callback((i), (a1), (a2))
+#endif
 
 /* A function used as one of another type, where the original really does
  * so: a FileCallback that returns a word or a long, an EffectHandler that

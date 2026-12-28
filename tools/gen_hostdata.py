@@ -830,8 +830,8 @@ class Generator:
                                           for f in fields) + '}'
             body.append('struct %s %s __attribute__((aligned(8)))%s;' % (name, name, init))
             for o in run['objs']:
-                body.append('__asm__(".globl %s\\n\\t.set %s,%s+%d");'
-                            % (o.name, o.name, name, base + o.run_off))
+                body.append('__asm__(".globl " SYM("%s") "\\n\\t.set " SYM("%s") ","'
+                            ' SYM("%s") "+%d");' % (o.name, o.name, name, base + o.run_off))
                 fname = fields[o.run_field + (1 if base else 0)][3]
                 if o.decl is not None:
                     self.extra_decls.append(self.declaration(o, ['extern']) + ';')
@@ -846,9 +846,9 @@ class Generator:
             if o.container is None:
                 continue
             top, hoff = o.container
-            body.append('__asm__(".globl %s\\n\\t.set %s,%s+%d");'
-                        % (o.name, o.name, top.run['name'],
-                           top.run['base'] + top.run_off + hoff))
+            body.append('__asm__(".globl " SYM("%s") "\\n\\t.set " SYM("%s") ","'
+                        ' SYM("%s") "+%d");' % (o.name, o.name, top.run['name'],
+                                                top.run['base'] + top.run_off + hoff))
             if o.name not in self.declared:
                 self.extra_decls.append(self.declaration(o, ['extern']) + ';')
             past = o.addr - (top.addr + top.size)
@@ -869,7 +869,10 @@ class Generator:
         out += ['#include "%s"' % h for h in headers]
         out += ['', '/* host/runtime.c */', 'void HostDataProblem(const char *name);',
                 'void HostDataPlace(const char *name, const void *alias, const void *place);',
-                'int HostDataCheck(void);', '']
+                'int HostDataCheck(void);', '',
+                '/* the assembler name of a C symbol (an underscore before it on macOS) */',
+                '#define SYM_STR2(x) #x', '#define SYM_STR(x) SYM_STR2(x)',
+                '#define SYM(name) SYM_STR(__USER_LABEL_PREFIX__) name', '']
         out += self.extra_decls + [''] + body
         out += ['', '/* the layout of the host computed by the generator, checked by the',
                 ' * compiler: called by the host main() before the game starts */',

@@ -277,25 +277,25 @@ int32_t GadgetDefaultHandler(Gadget *gadget, int16_t message, int32_t arg)
     case GMSG_TRACK:
         /* show it pressed while the mouse is on it, until released */
         inside = 1;
-        gadget->handler(gadget, GMSG_SET_FLAG + 3);
-        gadget->handler(gadget, GMSG_DRAW);
-        gadget->handler(gadget, GMSG_TICK);
+        GADGET_HANDLER2(gadget, GMSG_SET_FLAG + 3);
+        GADGET_HANDLER2(gadget, GMSG_DRAW);
+        GADGET_HANDLER2(gadget, GMSG_TICK);
         do {
             released = InputMouseRelease(&y, &x);
-            now = (int16_t)gadget->handler(gadget, GMSG_HIT, y, x) != 0;
+            now = (int16_t)GADGET_HANDLER4(gadget, GMSG_HIT, y, x) != 0;
             if (inside != now) {
                 inside = now;
-                gadget->handler(gadget, inside ? GMSG_SET_FLAG + 3 : GMSG_CLEAR_FLAG + 3);
-                gadget->handler(gadget, GMSG_DRAW);
+                GADGET_HANDLER2(gadget, inside ? GMSG_SET_FLAG + 3 : GMSG_CLEAR_FLAG + 3);
+                GADGET_HANDLER2(gadget, GMSG_DRAW);
             }
             if (inside && !released)
-                gadget->handler(gadget, GMSG_TICK);
+                GADGET_HANDLER2(gadget, GMSG_TICK);
         } while (!released);
-        gadget->handler(gadget, GMSG_CLEAR_FLAG + 3);
+        GADGET_HANDLER2(gadget, GMSG_CLEAR_FLAG + 3);
         return inside;
     case GMSG_ACTIVATE:
         if (gadget->callback)
-            gadget->callback(GADGET_INDEX(gadget));
+            GADGET_CALLBACK1(gadget, GADGET_INDEX(gadget));
         break;
     case GMSG_HOTKEY:
         if (gadget->flags & (GADF_DISABLED | GADF_HIDDEN))
@@ -495,7 +495,7 @@ int32_t ButtonGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16
         if (GadgetRepeatTicks != 0 && GetTicks() >= GadgetRepeatTicks) {
             GadgetRepeatTicks = GetTicks() + 12;
             if (gadget->callback)
-                gadget->callback(GADGET_INDEX(gadget));
+                GADGET_CALLBACK1(gadget, GADGET_INDEX(gadget));
         }
         return 0;
     }
@@ -527,7 +527,7 @@ void RadioGroupGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int1
         if (arg1 != 0)
             RadioButtonGadgetHandler(gadget + arg1, GMSG_SET_FLAG + 2, 0, 0);
         if (gadget->callback)
-            gadget->callback(GADGET_INDEX(gadget), arg1);
+            GADGET_CALLBACK2(gadget, GADGET_INDEX(gadget), arg1);
         return;
     case 0x10: case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16:
     case 0x18: case 0x19: case 0x1a: case 0x1b: case 0x1c: case 0x1d: case 0x1e:
@@ -578,7 +578,7 @@ int32_t RadioButtonGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, 
             number++;
         RadioGroupGadgetHandler(group, GMSG_ACTIVATE, number, 0);
         if (gadget->callback)
-            gadget->callback(GADGET_INDEX(gadget));
+            GADGET_CALLBACK1(gadget, GADGET_INDEX(gadget));
         return 0;
     }
     return GadgetDefaultHandler(gadget, message, ARG(arg1, arg2));
@@ -608,7 +608,7 @@ void CheckBoxGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_
         if (gadget->value)
             *gadget->value = (gadget->flags & GADF_ON) ? 1 : 0;
         if (gadget->callback)
-            gadget->callback(GADGET_INDEX(gadget));
+            GADGET_CALLBACK1(gadget, GADGET_INDEX(gadget));
         return;
     case GMSG_SET_FLAG + 2:
         gadget->flags |= GADF_ON;
@@ -647,7 +647,7 @@ int16_t AreaGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t
         VirtualDistance(gadget->top, gadget->left, arg1, arg2, &y, &x);
         if (y >= 0 && y < gadget->height && x >= 0 && x < gadget->width) {
             if (!(gadget->flags & GADF_HORIZONTAL) || !gadget->callback
-                || (int16_t)gadget->callback(-2, arg1, arg2) != 0)
+                || (int16_t)GADGET_CALLBACK3(gadget, -2, arg1, arg2) != 0)
                 return 1;
         }
         return 0;
@@ -660,7 +660,7 @@ int16_t AreaGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t
         item = -1;
         do {
             if (gadget->callback) {
-                here = (int16_t)gadget->callback(-2, y, x);
+                here = (int16_t)GADGET_CALLBACK3(gadget, -2, y, x);
                 if (item < 0)
                     item = here;
                 now = here == item;
@@ -669,16 +669,16 @@ int16_t AreaGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t
             }
             if (inside != now) {
                 if (gadget->callback)
-                    gadget->callback(-3, item, (int16_t)inside);
+                    GADGET_CALLBACK3(gadget, -3, item, (int16_t)inside);
                 inside = now;
             }
         } while (!InputMouseRelease(&y, &x));
         if (inside && gadget->callback)
-            gadget->callback(-4, item);
+            GADGET_CALLBACK2(gadget, -4, item);
         return inside;
     case GMSG_ACTIVATE:
         if (gadget->callback)
-            gadget->callback(GADGET_INDEX(gadget), arg1, arg2);
+            GADGET_CALLBACK3(gadget, GADGET_INDEX(gadget), arg1, arg2);
         return 0;
     }
     return (int16_t)GadgetDefaultHandler(gadget, message, ARG(arg1, arg2));
@@ -711,7 +711,7 @@ void HotkeyGadgetHandler(Gadget *gadget, int16_t message, int16_t arg1, int16_t 
 {
     if (message == GMSG_HOTKEY && gadget->callback
         && !(gadget->flags & (GADF_DISABLED | GADF_HIDDEN))) {
-        gadget->callback(GADGET_INDEX(gadget), arg1);
+        GADGET_CALLBACK2(gadget, GADGET_INDEX(gadget), arg1);
         return;
     }
     if (message == GMSG_ACTIVATE)

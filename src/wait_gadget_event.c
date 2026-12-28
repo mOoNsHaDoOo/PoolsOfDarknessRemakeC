@@ -58,15 +58,15 @@ int16_t WaitGadgetEvent(void)
     clicked = InputMouseClick(MOUSE_ANY, py, px);
     message = GMSG_HIT;
     for (i = 0, g = GadgetTable; i < GadgetCount; i++, g++) {
-        if ((int16_t)g->handler(g, message, y, x))
+        if ((int16_t)GADGET_HANDLER4(g, message, y, x))
             break;
     }
     if (clicked) {
         if (i < GadgetCount) {
             message = GMSG_TRACK;
-            if ((int16_t)g->handler(g, message, y, x)) {
+            if ((int16_t)GADGET_HANDLER4(g, message, y, x)) {
                 message = GMSG_ACTIVATE;
-                g->handler(g, message, y, x);
+                GADGET_HANDLER4(g, message, y, x);
                 if (g->flags & GADF_EXIT)
                     return i;
                 g->flags &= ~GADF_DRAWN;
@@ -80,20 +80,20 @@ int16_t WaitGadgetEvent(void)
         key = InputGetKey();
         message = GMSG_HOTKEY;
         for (i = 0, g = GadgetTable; i < GadgetCount; i++, g++) {
-            if ((int16_t)g->handler(g, message, key))
+            if ((int16_t)GADGET_HANDLER3(g, message, key))
                 break;
         }
         if (i < GadgetCount) {
             /* flash it pressed and choose it */
             message = GMSG_SET_FLAG + 3;
-            g->handler(g, message);
+            GADGET_HANDLER2(g, message);
             message = GMSG_DRAW;
-            g->handler(g, message);
+            GADGET_HANDLER2(g, message);
             message = GMSG_ACTIVATE;
             arg = -1;
-            g->handler(g, message, arg);
+            GADGET_HANDLER3(g, message, arg);
             message = GMSG_CLEAR_FLAG + 3;
-            g->handler(g, message);
+            GADGET_HANDLER2(g, message);
             if (g->flags & GADF_EXIT)
                 return i;
         } else {
@@ -119,7 +119,7 @@ int16_t UpdateGadgetPointer(void)
 
     InputMousePos(py, px);
     for (i = 0, g = GadgetTable; i < GadgetCount; i++, g++) {
-        if ((int16_t)g->handler(g, message, y, x))
+        if ((int16_t)GADGET_HANDLER4(g, message, y, x))
             break;
     }
     if (i < GadgetCount) {
@@ -165,5 +165,5 @@ void GadgetMessage(int16_t index, int16_t message, ...)
     arg2 = VA_ARG_WORD(ap);
     va_end(ap);
     g = &GadgetTable[index];
-    g->handler(g, message, arg1, arg2);
+    GADGET_HANDLER4(g, message, arg1, arg2);
 }
