@@ -72,7 +72,8 @@ static uint16_t ref_peek(const uint8_t *mem, uint32_t base, uint32_t a)
 static int ref_blit(struct Blit *b, uint8_t *mem, uint32_t base)
 {
     int desc = (b->con1 >> 1) & 1, fill = (b->con1 & 0x18) != 0, excl = (b->con1 >> 4) & 1;
-    int use[4] = { (b->con0 >> 11) & 1, (b->con0 >> 10) & 1, (b->con0 >> 9) & 1, (b->con0 >> 8) & 1 };
+    int use[4] = { (b->con0 >> 11) & 1, (b->con0 >> 10) & 1,
+                   (b->con0 >> 9) & 1, (b->con0 >> 8) & 1 };
     int ash = (int)(b->con0 >> 12), bsh = (int)(b->con1 >> 12), step = desc ? -2 : 2;
     uint16_t aprev = 0, bprev = 0, adat = b->adat, bdat = b->bdat, cdat = b->cdat;
     unsigned r, w;

@@ -45,7 +45,8 @@ unsigned TestSwitchChecked(struct HostContext *from, struct HostContext *to, uin
 #define FUNC_BEGIN(name) ".text\n.globl " SYM(name) "\n.type " SYM(name) ",@function\n" \
                          ".p2align 4\n" SYM(name) ":\n"
 #elif defined(_WIN32)
-#define FUNC_BEGIN(name) ".text\n.globl " SYM(name) "\n.def " SYM(name) "; .scl 2; .type 32; .endef\n" \
+#define FUNC_BEGIN(name) ".text\n.globl " SYM(name) "\n" \
+                         ".def " SYM(name) "; .scl 2; .type 32; .endef\n" \
                          ".p2align 4\n" SYM(name) ":\n"
 #else
 #define FUNC_BEGIN(name) ".text\n.globl " SYM(name) "\n.p2align 4\n" SYM(name) ":\n"
@@ -63,7 +64,8 @@ unsigned TestSwitchChecked(struct HostContext *from, struct HostContext *to, uin
 /* rcx from, rdx to, r8 pattern.  Callee-saved: rbx rbp rdi rsi r12-r15
  * xmm6-xmm15 (both halves of each xmm are checked). */
 #define SET_XMM(n, k) \
-    "    leaq " #k "(%rcx), %rax\n    movq %rax, %xmm" #n "\n    punpcklqdq %xmm" #n ", %xmm" #n "\n"
+    "    leaq " #k "(%rcx), %rax\n    movq %rax, %xmm" #n "\n" \
+    "    punpcklqdq %xmm" #n ", %xmm" #n "\n"
 #define CMP_XMM(n, k, bit) \
     "    leaq " #k "(%rcx), %rdx\n" \
     "    movq %xmm" #n ", %r8\n    cmpq %rdx, %r8\n    jne 2f\n" \
