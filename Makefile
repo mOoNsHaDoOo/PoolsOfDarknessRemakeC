@@ -89,6 +89,10 @@ HOST_CC       ?= gcc
 # own (build/host-debug, ...).  HOST_SANITIZE=undefined (or
 # address,undefined): the sanitizers, in build/host-san (...).
 HOST_CLANG_OPT = $(if $(findstring clang,$(HOST_CC)),-fno-vectorize -fno-slp-vectorize)
+# (the game optimised, HOST_GAME_OPT=-O2: gcc flags 14 locals "maybe used
+# uninitialized", reads that the original also does or that cannot happen,
+# see docs/PORTING.md; not warned)
+HOST_GAME_WNO = $(if $(findstring clang,$(HOST_CC)),,$(if $(filter-out -O0,$(filter -O%,$(HOST_GAME_OPT))),-Wno-maybe-uninitialized))
 ifeq ($(HOST_DEBUG),1)
 HOST_OPT      ?= -O0 -g
 HOST_GAME_OPT ?= -O0 -g
@@ -129,7 +133,7 @@ HOST_FLAGS     = -DPOD_HOST -include host/sasc_host.h -Iinclude -Ihost $(HOST_PI
 # word, values set and not read, the "sic" register of SndLoadPerf)
 HOST_CLANG_NO  = $(if $(findstring clang,$(HOST_CC)),-Wno-varargs -Wno-unused-but-set-variable \
                  -Wno-sometimes-uninitialized)
-HOST_CFLAGS    = -std=c89 $(HOST_FLAGS) $(HOST_CLANG_NO) $(HOST_GAME_OPT)
+HOST_CFLAGS    = -std=c89 $(HOST_FLAGS) $(HOST_CLANG_NO) $(HOST_GAME_OPT) $(HOST_GAME_WNO)
 # (POD_HOST_LAYER: host/sasc_host.h leaves the SAS/C keywords to host/host.h)
 HOST_LAYER_CFLAGS = -std=gnu99 -DPOD_HOST_LAYER $(HOST_FLAGS) $(HOST_SDL_CFLAGS) $(HOST_OPT)
 HSRC           = $(wildcard host/*.c)
@@ -184,7 +188,7 @@ WIN_DIR        = build/win$(HOST_VARIANT)
 SDL2_MINGW    ?= $(lastword $(sort $(wildcard /home/user/sdl2-mingw/SDL2-*/x86_64-w64-mingw32)))
 WIN_FLAGS      = -DPOD_HOST -include host/sasc_host.h -Iinclude -Ihost \
                  -fno-strict-aliasing -fwrapv -Wall -Wextra -Wno-unused-parameter
-WIN_CFLAGS     = -std=c89 $(WIN_FLAGS) $(HOST_GAME_OPT)
+WIN_CFLAGS     = -std=c89 $(WIN_FLAGS) $(HOST_GAME_OPT) $(HOST_GAME_WNO)
 WIN_LAYER_CFLAGS = -std=gnu99 -DPOD_HOST_LAYER $(WIN_FLAGS) -I$(SDL2_MINGW)/include/SDL2 $(HOST_OPT)
 WIN_LDFLAGS    = -mconsole
 WIN_LIBS       = -L$(SDL2_MINGW)/lib -lmingw32 -lSDL2main -lSDL2 -lm

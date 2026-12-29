@@ -1672,3 +1672,195 @@ dell'area, `make mac` con l'SDK vero, il gioco con suono e finestra,
 l'applicazione dal Finder; un binario universale (`lipo` di arm64 e
 x86-64), un'icona (`.icns`), la firma con un Developer ID e la
 notarizzazione non ci sono.
+
+### Robustezza e rilascio (r2)
+
+Il `Makefile` (ottimizzazione, sanitizer, pacchetti), `host/main.c`,
+`host/dos.c`, `host/hostfs.c` e `host/hostfs.h` (nuovi),
+`host/sasc_host.h` e `host/sasc_keywords.h` (nuovo), `host/host.h`,
+`host/memory.c`, `host/audio.c` (una riga), `host/objects_test.c`,
+`include/pod_vars.h` (sotto `POD_HOST`), `tools/uae_check.py`,
+`tools/host_test_p2c.sh` (`-DPOD_HOST_LAYER`), `tools/dist/NOTE.txt`,
+`docs/PLAYING.md` (nuovo: come si gioca la versione PC) e un rimando nel
+`README.md`.
+
+**`POD_HOST_LAYER`**: le macro vuote delle parole chiave di SAS/C (`__asm`,
+`__far`, `__chip`, `__saveds`, `__d0` ... `__a6`) sono ora in
+`host/sasc_keywords.h`.  `host/sasc_host.h`, sempre incluso con
+`-include`, le dà solo ai file del gioco; i file dello strato host
+(`host/*.c`) si compilano con `-DPOD_HOST_LAYER` e le ricevono da
+`host/host.h`, subito prima di `pod.h`, cioè dopo le intestazioni di
+sistema, che un file dello strato host deve quindi includere prima di
+`host.h` (tutti lo fanno).  Prima `#define __asm` toglieva i nomi dei
+simboli che le intestazioni di sistema danno con `__asm` (glibc
+`<wchar.h>` con `-O2`, da `SDL_stdinc.h`; `__DARWIN_ALIAS` dell'SDK di
+macOS): con `-O2` lo strato host non compilava.  Gli oggetti del gioco non
+cambiano (con `-O0` codice e dati dell'eseguibile identici a prima).
+
+**Build ottimizzata**: `HOST_OPT` vale per lo strato host (blitter,
+schermo, mixer del suono), `HOST_GAME_OPT` per il gioco (`src/`,
+`hostdata.c`, `records_table.c`).  Di default `HOST_OPT=-O2 -g` e
+`HOST_GAME_OPT=-O0 -g`, in `make host`, `make win` e `make mac`;
+`HOST_DEBUG=1` dà tutto `-O0 -g` in `build/host-debug`, `build/win-debug`,
+...; `HOST_SANITIZE=undefined` (o `address`) i sanitizer in
+`build/host-san`.  Cambiando `HOST_OPT` nella stessa cartella serve
+`make host-clean` (gli oggetti non dipendono dalle opzioni).
+
+Perché il gioco resta a `-O0`:
+
+* L'originale legge e scrive alcuni oggetti con il nome di quello prima
+  (una tabella e le variabili dopo di lei: `SpellTargets` e
+  `FirstSpellTarget`, `RestTimeField` e `RestDays`, `Bodies` e
+  `BodyCount`, `BlowsHit` e `BlowsTried`, ...): nella build host sono
+  nomi diversi dentro la stessa run di `hostdata.c` (`.set`), 92
+  sovrapposizioni in tutto.  gcc e clang da `-O1` in su considerano
+  diversi due oggetti `extern` diversi e riordinano o eliminano le
+  letture: con `extern int yy; extern struct {int x, y;} s;` la funzione
+  `yy = 1; s.y = 5; return yy;` rende 1 anche se `s.y` è `yy`.
+  `-fno-strict-aliasing` non c'entra.
+* clang (quindi `make mac`) prende ogni array globale di 16 byte o più
+  come allineato a 16 (regola dell'ABI x86-64) e usa `movaps`/`movdqa`:
+  gli oggetti del gioco stanno agli indirizzi dell'originale.  Con tutto
+  `-O2` la build clang cade subito (`ConvertPalette`, `src/screen_blit.c`,
+  e `host/display_test.c` su `DefaultPointer`).  Per clang lo strato host
+  è compilato senza vettorizzatori (`-fno-vectorize -fno-slp-vectorize`,
+  aggiunti da soli): dopo, nessuna istruzione SSE allineata dello strato
+  host tocca un simbolo del gioco (controllato con `objdump`).
+* Non serve: la demo con `POD_SEED` per 60 s usa 25 s di CPU con tutto
+  `-O0`, 19,4 s con tutto `-O2` e 19,3 s con lo strato host a `-O2` e il
+  gioco a `-O0` (il resto è il poll del gioco).
+
+**Prove con `-O2`, `-O3` e clang** (tutte su copie nuove di
+`build/uae/hd`): `POD_TEST_OBJECTS`, `POD_TEST_DISPLAY`, `POD_TEST_SOUND`,
+`POD_TEST_RECORDS`, tre script `POD_SEED=0x1234 POD_KEYS` (la partita A
+con esplorazione, mappa e campo di p5b; la creazione col mouse di p6a; il
+riposo di tre giorni della partita D fino al combattimento di p6b) e 3
+minuti di demo con `POD_SEED=0x4321`, confrontati byte per byte con la
+build `-O0` di prima:
+
+* gcc, configurazione di default (Linux con e senza PIE, Windows sotto
+  wine): tutte le foto identiche, prove a codice 0;
+* gcc con anche il gioco a `-O2` (`HOST_GAME_OPT=-O2`): identiche dopo
+  la correzione di `DiseaseEffects` qui sotto; gcc avvisa di 14 variabili
+  locali "maybe uninitialized" del gioco (letture che l'originale fa
+  davvero, come `target_pos` di `CombatSweep`, "sic", o che non possono
+  capitare, come `dir` di `MoveAimCursorTo`), non segnalate quando il gioco
+  è ottimizzato;
+* gcc `-O3` per tutto: foto identiche; avvisi nello strato host
+  (`host/devices.c` `*r.error` con una richiesta `NULL`, `host/display.c`
+  `snprintf` con destinazione e argomento sovrapposti, `host/events.c`
+  `scancode`/`shift` forse non impostati), non con `-O2`;
+* clang con tutto `-O2`: cade (sopra); clang di default: identiche.
+
+**Corretti**: `DiseaseEffects` è letta come `[1..4]` (il quinto byte è
+il primo della tabella seguente, "sic"); gcc `-O2` lo vedeva
+(`-Waggressive-loop-optimizations`, `combat_map.c` e `sky_ground.c`) e
+poteva togliere l'ultimo giro: sull'host è dichiarata senza dimensione.
+`host/objects_test.c` confronta gli indirizzi oltre una variabile come
+numeri (`-Warray-bounds` con `-O2`).
+
+**Sanitizer**: `make host HOST_SANITIZE=undefined` e
+`HOST_SANITIZE="address -fsanitize-recover=address"` con le stesse prove.
+
+* UBSan: nessun errore nello strato host; le foto identiche.  Nel gioco
+  (tutti comportamenti dell'originale, innocui con il gioco a `-O0`
+  perché `hostdata.c` mette dopo ogni tabella ciò che c'era sull'Amiga):
+  letture di long e strutture `GlibFile` a indirizzi pari ma non
+  multipli di 4 (`mem_planes.c`, `glib_*.c`; il 68000 lo permette, x86
+  pure); indici oltre la fine in `ClassLevel` (`level[7]`),
+  `DrawMapIcon` (`MapIconSets[3]`, che è `MapIconSetLoaded`) e
+  `DirDY[8]` (`combat_map.c`, la direzione 8 "nessuna").
+* ASan funziona con l'area e il cambio di contesto, con
+  `ASAN_OPTIONS=detect_leaks=0:detect_stack_use_after_return=0:halt_on_error=0`:
+  il cambio di contesto non avvisa ASan (niente
+  `__sanitizer_start_switch_fiber`), quindi lo stack "finto" di
+  use-after-return non si può usare, e le allocazioni di AmigaOS fatte
+  nell'area (`HostAlloc`) non sono controllate (ASan vede solo globali,
+  stack e heap della libreria C).  Trovato e corretto nello strato host:
+  un canale audio lasciato all'indirizzo 0 (silenzio) dopo 4 KB leggeva
+  oltre, nel buco della finestra fra la base e il programma, e cadeva
+  (`POD_TEST_DISPLAY`, a seconda dei tempi): ora suona silenzio ogni
+  indirizzo che non sia del programma o dell'area (`HostMapped`,
+  `host/memory.c`).  Nel gioco: `AppendToLastGroup` copia `length + 1`
+  byte (per lo zero di una stringa) anche da una struttura (un byte
+  oltre `header` in `CreateEmptyGlib`); `FormatPackArgs` (solo host)
+  legge sempre `FORMAT_ARGS_SLOTS` argomenti; letture oltre la fine di
+  una run in `LoadPicture`/`FreePicture` e `DrawMapIcon` (le run sono
+  separate dalle zone rosse di ASan, non nella build normale); il
+  blitter di `POD_TEST_DISPLAY` (`BlitShifted`) legge una word oltre
+  l'immagine, come l'hardware (mascherata dall'ultima maschera).
+
+**La cartella dei dati** (`host/main.c`): con `--data CARTELLA` (o
+`--data=CARTELLA`) o `POD_DATA` si usa quella; altrimenti la prima fra la
+cartella del programma (`SDL_GetBasePath`), la cartella corrente e una
+cartella dell'utente (`%APPDATA%\Pools of Darkness`, `~/Library/Application
+Support/Pools of Darkness`, `$XDG_DATA_HOME/pools-of-darkness` o
+`~/.local/share/pools-of-darkness`) in cui ci sono `DISK1`, `DISK2`,
+`DISK3` (senza badare alle maiuscole) con `pod.fon`, `TITLE.TLB`,
+`ITEMS.DAT`, `WALLDEF.GLB`, `PIC.TLB`, `ECL.GLB` e `GEO.GLB`.  Se non c'è,
+il messaggio dice cosa serve e dove ha guardato (stderr e
+`SDL_ShowSimpleMessageBox`, non con i driver `dummy`/`offscreen`, dove
+sotto wine aspetterebbe un clic) e il programma esce con 66.  `SAVE`
+mancante viene creata; se non si può scrivere (prova vera: un file creato
+e cancellato, perché `access` non vede i supporti di sola lettura né i
+permessi di Windows) un avviso, e si gioca lo stesso.  `--help` stampa le
+opzioni; gli altri argomenti vanno al gioco come prima.  Prima, senza
+`POD_DATA`, la cartella era quella corrente.
+
+**Percorsi Unicode su Windows** (`host/hostfs.c`): tutti i percorsi dello
+strato host sono UTF-8 (`argv` lo è già con `SDL2main`, `SDL_GetBasePath`
+anche); su Windows `POD_DATA` si legge con `_wgetenv` e i file passano per
+`_wopen`, `_wstat64`, `_wunlink`, `_wmkdir`, `_waccess`, `_wopendir`/`_wreaddir`
+con la conversione UTF-8/UTF-16; su Linux e macOS le chiamate POSIX di
+prima.  `host/hostfs.c` include solo intestazioni di sistema.  Provato
+sotto wine (`LANG=C.UTF-8`; senza, wine stesso rovina le variabili
+d'ambiente non ASCII): con la cartella "Pòols дата 池" `POD_TEST_OBJECTS`,
+`POD_TEST_RECORDS` e `POD_TEST_DISPLAY` passano (la build di prima: 3
+prove fallite, il cirillico non sta nella code page); con lettere solo
+accentate ("Pòols dàta") passavano già.  `pod.exe` in una cartella così con
+i file accanto, senza `POD_DATA`: la partita salvata in F dal campo,
+`SavGamF.pty` uguale campo per campo a quello di Linux, foto identiche.
+Resta in ANSI su Windows: `POD_SHOTDIR`, `POD_SHOTS`, `POD_SCREENSHOT` e
+`POD_WAV` (`getenv` in `host/display.c` e `host/audio.c`), che servono
+solo alle prove.
+
+**Tasti persi con l'host rallentato** (p6b): nessuna perdita nell'host.
+Ogni evento SDL arriva all'input handler e alla console (buffer di 256
+caratteri) anche quando pressione e rilascio cadono nello stesso
+vertical blank; un clic resta preso (`LeftClickTaken`) anche se il
+rilascio arriva subito.  È il gioco che butta via i tasti in attesa in
+certi punti, come sull'Amiga: `FlushInput` dopo una pausa a tempo
+(`WaitTicks`), dopo il caricamento di un'immagine (`FlushKeys` in
+`pic_file.c`), prima delle domande, ecc.  Gli script di `POD_KEYS` sono
+in tempo reale (r1): se l'host è lento un tasto può cadere in una di
+quelle finestre, e lo stesso vale per un tasto vero premuto mentre il
+gioco carica.  Provato: lo script del riposo della partita D sotto gdb
+con `POD_SHOTS` ogni 250 ms (con `dprintf` su `HostConsoleRawKey`,
+`FlushInput`, `InputGetKey`): ogni tasto di `d a a a` è letto dal menu,
+nessuno nei `FlushInput`, e la foto del riposo di tre giorni è identica a
+quella della prova normale.  Niente da cambiare in `host/events.c`.
+
+**`tools/uae_check.py`**: `tools/uae_hd.sh` aspetta già il socket di
+Xvfb; in più, una prova senza Guru con foto tutte di un colore (FS-UAE o
+Xvfb non pronti) si ripete, fino a `UAE_CHECK_TRIES` volte (3); un Guru
+non si ripete.  Il conteggio dei colori usa `getcolors` (`getdata` sarà
+tolto da Pillow).  `DISPLAY_NUM` come per `uae_hd.sh`.  La prova con
+`build/pod`: "ok colours 18867" al primo giro.
+
+**Pacchetti**: `make dist-win` fa `build/dist/pod-pc-<git describe>-win64.zip`
+(`pod.exe` senza simboli, `SDL2.dll`, `PLAYING.txt`, `NOTE.txt` e
+`SDL2-LICENSE.txt` con fine riga CR LF), `make dist-linux`
+`build/dist/pod-pc-<versione>-linux-x86_64.tar.gz` (`pod` senza PIE e senza
+simboli, SDL2 del sistema, gli stessi testi).  Nessun file del gioco;
+`build/` non va nel repository.  Lo zip, aperto in una cartella nuova
+("Pòols дата 池 zip") con `DISK1`-`DISK3` e `SAVE` copiate accanto, sotto
+wine: partita F salvata dal campo, foto e `SavGamF.pty` identici a quelli
+di Linux.
+
+Resta: provare su Windows e macOS veri la cartella del programma, i
+percorsi Unicode e i messaggi in una finestra (qui wine e il driver
+`dummy`); la cartella di sola lettura (qui si gira come root: provato solo
+con `SAVE` che non può essere una cartella); i sanitizer sulla build
+Windows; per ottimizzare anche il gioco bisognerebbe dare a gcc e clang
+oggetti che possono sovrapporsi (per esempio dichiarare le tabelle senza
+dimensione), una modifica di molte intestazioni.
