@@ -114,7 +114,9 @@ start_xvfb() {                  # an Xvfb of our own from display $1 on: sets N,
 }
 
 start_uae() {                   # FS-UAE with its window up and running: sets UP
-  env DISPLAY=$DISP $AUDIO_ENV "$UAE" "$OUT/pod.fs-uae" > "$OUT/uae.log" 2>&1 &
+  # (SDL_VIDEODRIVER is dropped: the host tests set it to dummy, and
+  # FS-UAE needs the real X11 driver for its OpenGL window)
+  env -u SDL_VIDEODRIVER DISPLAY=$DISP $AUDIO_ENV "$UAE" "$OUT/pod.fs-uae" > "$OUT/uae.log" 2>&1 &
   UP=$!
   n=0
   while [ $n -lt 300 ]; do      # (30 s: much more than it takes)
