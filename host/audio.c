@@ -225,7 +225,9 @@ static void fetch(int ch)
         if (!c->on)
             return;
     }
-    if (c->ptr < 0x1000) {              /* no samples there (address 0): silence */
+    /* no samples there (address 0, and what follows it up to the program,
+     * where a block started at 0 goes on): silence */
+    if (c->ptr < 0x1000 || !HostMapped(LONG_TO_ADDR(const void *, c->ptr))) {
         c->value = 0;
     } else {
         c->value = *LONG_TO_ADDR(const int8_t *, c->ptr);

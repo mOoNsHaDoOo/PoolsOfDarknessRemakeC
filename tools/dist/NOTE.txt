@@ -1,0 +1,15 @@
+Pools of Darkness per PC
+========================
+
+Questo pacchetto contiene il programma per PC (pod.exe o pod), costruito
+dal sorgente ricostruito della versione Amiga di Pools of Darkness, e i
+suoi testi.
+
+NON contiene i file del gioco: servono le cartelle DISK1, DISK2, DISK3 e
+SAVE della propria copia di Pools of Darkness per Amiga, installata su un
+disco rigido.  Pools of Darkness (SSI, 1992) e i suoi file appartengono ai
+loro proprietari.  Come metterle e come giocare: PLAYING.txt.
+
+SDL2 (SDL2.dll nel pacchetto per Windows; su Linux quella del sistema) è
+di Sam Lantinga e degli altri autori di SDL, distribuita con la licenza
+zlib: vedi SDL2-LICENSE.txt.

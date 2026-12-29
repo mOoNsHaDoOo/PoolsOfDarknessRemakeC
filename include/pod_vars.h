@@ -233,7 +233,14 @@ extern int8_t DirDX[9];                          /* $71C2C step of each directio
 extern int8_t DirDY[8];                          /* $71C35 step of each direction (y); [5..7] are
                                                     also the first bytes of CombatTileInfo */
 #define DISEASE_EFFECT_COUNT 4                  /* DiseaseEffects */
-extern uint8_t DiseaseEffects[DISEASE_EFFECT_COUNT]; /* $71DA2 the effects a temple cure of disease
+#ifdef POD_HOST
+/* (host: no size, the loops read [4] on purpose and gcc -O2 would drop that
+ * iteration, -Waggressive-loop-optimizations; phase 7) */
+extern uint8_t DiseaseEffects[];
+#else
+extern uint8_t DiseaseEffects[DISEASE_EFFECT_COUNT];
+#endif
+                                                /* $71DA2 the effects a temple cure of disease
                                                     removes (EF_HELPLESS, EF_DISEASED, the two
                                                     drains), but read as [1..4]: [0] is skipped
                                                     and [4] is the first byte of the next table
