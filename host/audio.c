@@ -44,6 +44,13 @@
  * two-pole Butterworth at 3.3 kHz switched by bit 1 of CIA A PRA (the music
  * driver switches it, SetAudioFilter).  POD_FILTER=a1200: only the LED
  * filter; POD_FILTER=off: none.
+ *
+ * Phase 7: POD_VOLUME=0..100 (default 100), the volume of the SDL output
+ * (not of POD_WAV, which stays the sound of the Amiga): the amplitude is
+ * (volume / 100) squared, so that 50 sounds about half as loud; PageUp and
+ * PageDown change it by 10, F12 mutes (host/events.c); POD_FOCUS_MUTE=1
+ * mutes while the window has not the focus.  The gain moves to a new value
+ * in about 10 ms (no click).  The emulation goes on when muted.
  */
 #include <SDL.h>
 #include <math.h>
@@ -100,6 +107,9 @@ static unsigned long underruns, dropped_frames, adjusted_frames;
 static int frames_since_adjust;
 static int peak;
 static uint64_t longest_gap, last_update;
+/* phase 7: the volume of the SDL output */
+static int volume = 100, muted, focus_muted;
+static double gain = 1.0, gain_target = 1.0;
 
 #define REGS(ch)  (CUSTOM->aud[ch])
 
@@ -410,6 +420,26 @@ static void output(const int16_t *frames, int n, int *skip, int adjust)
     *skip = 0;
     if (adjust < 0 && n > 1)
         n--;
+    if (gain != 1.0 || gain_target != 1.0) {
+        static int16_t scaled[(CHUNK + 1) * 2];
+        int i;
+
+        for (i = 0; i < n; i++) {
+            gain += (gain_target - gain) * 0.0025;      /* ~10 ms */
+            if (gain_target - gain < 1e-4 && gain - gain_target < 1e-4)
+                gain = gain_target;
+            scaled[2 * i] = (int16_t)lrint(frames[2 * i] * gain);
+            scaled[2 * i + 1] = (int16_t)lrint(frames[2 * i + 1] * gain);
+        }
+        if (adjust > 0) {
+            scaled[2 * n] = scaled[2 * n - 2];
+            scaled[2 * n + 1] = scaled[2 * n - 1];
+            n++;
+            adjust = 0;
+        }
+        SDL_QueueAudio(device, scaled, (Uint32)n * 4);
+        return;
+    }
     SDL_QueueAudio(device, frames, (Uint32)n * 4);
     if (adjust > 0)
         SDL_QueueAudio(device, frames + 2 * (n - 1), 4);
@@ -426,6 +456,43 @@ static int env_int(const char *name, int def, int lo, int hi)
     return n < lo ? lo : n > hi ? hi : n;
 }
 
+/* ---- phase 7: the volume */
+
+static void set_gain(void)
+{
+    gain_target = muted || focus_muted ? 0.0 : (volume / 100.0) * (volume / 100.0);
+}
+
+int HostAudioChangeVolume(int delta)
+{
+    volume += delta;
+    volume = volume < 0 ? 0 : volume > 100 ? 100 : volume;
+    muted = 0;
+    set_gain();
+    HOST_TRACE("audio: volume %d%%", volume);
+    return volume;
+}
+
+int HostAudioToggleMute(void)
+{
+    muted = !muted;
+    set_gain();
+    HOST_TRACE("audio: %s", muted ? "muted" : "sound on");
+    return muted ? -1 : volume;
+}
+
+void HostAudioFocusMute(int on)
+{
+    focus_muted = on;
+    set_gain();
+}
+
+void HostAudioPause(int paused)
+{
+    if (device != 0)
+        SDL_PauseAudioDevice(device, paused);
+}
+
 void HostAudioInit(void)
 {
     const char *v;
@@ -437,6 +504,9 @@ void HostAudioInit(void)
     clocks_per_frame = PAULA_CLOCK / OUT_RATE;
     separation = env_int("POD_STEREO", 100, 0, 100) / 100.0;
     latency_frames = env_int("POD_AUDIO_MS", 50, 10, 1000) * OUT_RATE / 1000;
+    volume = env_int("POD_VOLUME", 100, 0, 100);
+    set_gain();
+    gain = gain_target;
     v = getenv("POD_FILTER");
     if (v != NULL && strcmp(v, "off") == 0)
         fixed_filter = led_filter = 0;

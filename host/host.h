@@ -101,6 +101,13 @@ uint64_t HostDevicesNextDue(void);      /* when something is due (~0: nothing) *
 void *HostReplyPortOf(void *message);   /* mn_ReplyPort, whatever the request type */
 void HostInputEvent(int ie_class, int code, int qualifier, int x, int y);
 void HostConsoleRawKey(int code, int qualifier);
+/* phase 7: the characters of a raw key (none typed; out: 8 at least),
+ * characters typed (the layout of the host); the joystick of
+ * gameport.device (the game set a joystick type), its state now */
+int HostConsoleConvert(int code, int qualifier, char *out);
+void HostConsoleChars(const char *chars, int n);
+int HostGameportJoystickOpen(void);
+void HostGameportJoystick(int button, int x, int y);
 /* events.c: the clock, the SDL events, POD_KEYS */
 void HostEventsInit(void);
 uint64_t HostMicros(void);              /* microseconds since the start */
@@ -121,6 +128,17 @@ void HostDisplayPresent(void);
 void HostDisplaySaveShot(const char *name);
 /* microseconds since the frame last changed (POD_KEYS "ws") */
 uint64_t HostDisplayStillMicros(void);
+/* phase 7 (the window, the input): the pixel of the frame under a point
+ * of the window and back (0: no window); the host pointer moved to a pixel
+ * of the frame; the window resized, minimized (1) or shown again (0); full
+ * screen on and off; a note after the title (NULL: none) */
+void HostDisplayWindowToScreen(int wx, int wy, int *x, int *y);
+int HostDisplayScreenToWindow(int x, int y, int *wx, int *wy);
+void HostDisplayWarpPointer(int x, int y);
+void HostDisplayResized(void);
+void HostDisplayHidden(int hidden);
+void HostDisplayToggleFullscreen(void);
+void HostDisplaySetStatus(const char *text);
 /* POD_TEST_DISPLAY=1 (host/display_test.c): draws with the functions of
  * the display and the blitter, checks the results; the exit code */
 int HostDisplayTest(void);
@@ -149,6 +167,14 @@ void HostAudioQuit(void);
 void HostAudioUpdate(uint64_t now);     /* plays up to now (microseconds) */
 uint64_t HostAudioNextDue(void);        /* when a write may end (~0: none) */
 int HostAudioPeak(void);                /* the loudest output since the last call */
+/* phase 7: the volume of the SDL output (POD_VOLUME, not POD_WAV): changed
+ * by delta (percent), mute on and off; both give the volume, -1 if muted;
+ * no sound while the window has not the focus (POD_FOCUS_MUTE); the
+ * output paused (the window minimized) */
+int HostAudioChangeVolume(int delta);
+int HostAudioToggleMute(void);
+void HostAudioFocusMute(int on);
+void HostAudioPause(int paused);
 /* audio.device (host/devices.c): the writes of each channel are played by
  * Paula one after the other; a write that ends (or is flushed) is given to
  * HostAudioDone */

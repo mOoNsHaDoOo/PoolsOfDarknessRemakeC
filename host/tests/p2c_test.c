@@ -72,6 +72,52 @@ uint64_t HostDisplayStillMicros(void)
     return 0;
 }
 
+/* phase 7: a window 3 times the screen, no black bars */
+void HostDisplayWindowToScreen(int wx, int wy, int *x, int *y)
+{
+    *x = wx / 3;
+    *y = wy / 3;
+}
+
+int HostDisplayScreenToWindow(int x, int y, int *wx, int *wy)
+{
+    (void)x;
+    (void)y;
+    (void)wx;
+    (void)wy;
+    return 0;
+}
+
+static int warps, resized, hidden_now, fullscreen_toggles;
+static char status_text[64];
+
+void HostDisplayWarpPointer(int x, int y)
+{
+    (void)x;
+    (void)y;
+    warps++;
+}
+
+void HostDisplayResized(void)
+{
+    resized++;
+}
+
+void HostDisplayHidden(int hidden)
+{
+    hidden_now = hidden;
+}
+
+void HostDisplayToggleFullscreen(void)
+{
+    fullscreen_toggles++;
+}
+
+void HostDisplaySetStatus(const char *text)
+{
+    snprintf(status_text, sizeof(status_text), "%s", text != NULL ? text : "");
+}
+
 int32_t HostBptr(void *object)
 {
     return ADDR_TO_LONG(object) >> 2;
@@ -446,6 +492,354 @@ static void test_audio(void)
     CloseDevice(open);
 }
 
+
+/* ---- phase 7 */
+
+static void push_key(SDL_Scancode scancode, int down)
+{
+    SDL_Event e;
+
+    memset(&e, 0, sizeof(e));
+    e.type = down ? SDL_KEYDOWN : SDL_KEYUP;
+    e.key.state = down ? SDL_PRESSED : SDL_RELEASED;
+    e.key.keysym.scancode = scancode;
+    SDL_PushEvent(&e);
+}
+
+static void push_text(const char *text)
+{
+    SDL_Event e;
+
+    memset(&e, 0, sizeof(e));
+    e.type = SDL_TEXTINPUT;
+    snprintf(e.text.text, sizeof(e.text.text), "%s", text);
+    SDL_PushEvent(&e);
+}
+
+/* a key of the user and the text SDL gives for it (NULL: none) */
+static void push_typed(SDL_Scancode scancode, const char *text)
+{
+    push_key(scancode, 1);
+    if (text != NULL)
+        push_text(text);
+    push_key(scancode, 0);
+}
+
+static uint8_t console_c;              /* the character of the console read */
+
+/* the characters a console read gets in `micros' */
+static int console_read(struct PodIOStdReq *req, struct TimeRequest *tr, uint8_t *got, int room,
+                        uint32_t micros)
+{
+    uint64_t end = sys_micros(tr) + micros;
+    int n = 0;
+
+    while (sys_micros(tr) < end) {
+        if (GetMsg(req->reply_port) != NULL) {
+            if (n < room)
+                got[n++] = console_c;
+            SendIO(req);
+        }
+    }
+    return n;
+}
+
+static struct PodIOStdReq *open_console(void)
+{
+    static const int8_t keypad[10] = { 0x0f, 0x1d, 0x1e, 0x1f, 0x2d, 0x2e, 0x2f, 0x3d, 0x3e, 0x3f };
+    struct PodIOStdReq *req = CreateStdIO(CreatePort(NULL, 0));
+    struct PodKeyMap keymap;
+    struct PodKeyMapEntry *map;
+    int i;
+
+    if (OpenDevice("console.device", 0, req, 0) != 0)
+        fail("console.device");
+    req->command = CD_ASKKEYMAP;
+    req->data = &keymap;
+    req->io_length = sizeof(keymap);
+    DoIO(req);
+    map = AllocMem(0x100, MEMF_PUBLIC_CHIP_CLEAR);
+    memcpy(map, keymap.lo_map, 0x100);
+    for (i = 0; i <= 9; i++)
+        map[keypad[i]].chars[3] = map[keypad[i]].chars[2] = (uint8_t)(0xb0 + i);
+    keymap.lo_map = map;
+    req->command = CD_SETKEYMAP;
+    DoIO(req);
+    req->command = CMD_READ;
+    req->data = &console_c;
+    req->io_length = 1;
+    SendIO(req);
+    return req;
+}
+
+static void check_chars(const uint8_t *got, int n, const uint8_t *want, int count, const char *what)
+{
+    int i;
+
+    if (n != count || memcmp(got, want, (size_t)count) != 0) {
+        printf("got:");
+        for (i = 0; i < n; i++)
+            printf(" %02x", got[i]);
+        putchar('\n');
+        fail("%s: %d characters, not those expected", what, n);
+    }
+}
+
+/* the characters typed follow the layout (SDL text input); the keypad,
+ * Ctrl and the space are read by position; a key with no text before SDL
+ * has given any text: the US character */
+static void test_layout(void)
+{
+    static const uint8_t want1[] = { '2' };
+    static const uint8_t want2[] = { 'a', 'm', 'Z', 0x03, 0xb5, ' ', '@' };
+    struct TimeRequest *tr = open_timer();
+    struct PodIOStdReq *req = open_console();
+    uint8_t got[32];
+    int n;
+
+    push_typed(SDL_SCANCODE_2, NULL);           /* (no text yet: by position) */
+    n = console_read(req, tr, got, sizeof(got), 400000);
+    check_chars(got, n, want1, sizeof(want1), "a key with no text");
+    push_typed(SDL_SCANCODE_Q, "a");            /* AZERTY */
+    push_typed(SDL_SCANCODE_SEMICOLON, "m");
+    push_key(SDL_SCANCODE_LSHIFT, 1);
+    push_typed(SDL_SCANCODE_W, "Z");
+    push_key(SDL_SCANCODE_LSHIFT, 0);
+    push_typed(SDL_SCANCODE_LEFTBRACKET, NULL); /* a dead key: nothing */
+    push_key(SDL_SCANCODE_LCTRL, 1);
+    push_typed(SDL_SCANCODE_C, NULL);           /* Ctrl-C by position */
+    push_key(SDL_SCANCODE_LCTRL, 0);
+    push_typed(SDL_SCANCODE_KP_5, "5");         /* the keypad of the game, not "5" */
+    push_typed(SDL_SCANCODE_SPACE, " ");        /* one space */
+    push_key(SDL_SCANCODE_RALT, 1);             /* AltGr (Italian @) */
+    push_typed(SDL_SCANCODE_APOSTROPHE, "@");
+    push_key(SDL_SCANCODE_RALT, 0);
+    n = console_read(req, tr, got, sizeof(got), 600000);
+    check_chars(got, n, want2, sizeof(want2), "the layout");
+    AbortIO(req);
+    CloseDevice(req);
+}
+
+/* POD_KEYMAP=us: the same keys, all by position */
+static void test_keymap_us(void)
+{
+    static const uint8_t want[] = { 'q', ';' };
+    struct TimeRequest *tr = open_timer();
+    struct PodIOStdReq *req = open_console();
+    uint8_t got[32];
+    int n;
+
+    push_typed(SDL_SCANCODE_Q, "a");
+    push_typed(SDL_SCANCODE_SEMICOLON, "m");
+    n = console_read(req, tr, got, sizeof(got), 400000);
+    check_chars(got, n, want, sizeof(want), "POD_KEYMAP=us");
+    AbortIO(req);
+    CloseDevice(req);
+}
+
+static struct PodIOStdReq *add_handler(void)
+{
+    static struct PodInterrupt is;
+    struct PodIOStdReq *req = CreateStdIO(CreatePort(NULL, 0));
+
+    memset(&is, 0, sizeof(is));
+    is.code = (void *)handler;
+    is.pri = 49;
+    OpenDevice("input.device", 0, req, 0);
+    req->command = 9;                   /* IND_ADDHANDLER */
+    req->data = &is;
+    DoIO(req);
+    return req;
+}
+
+static void push_pad_button(int button, int down)
+{
+    SDL_Event e;
+
+    memset(&e, 0, sizeof(e));
+    e.type = down ? SDL_CONTROLLERBUTTONDOWN : SDL_CONTROLLERBUTTONUP;
+    e.cbutton.button = (Uint8)button;
+    e.cbutton.state = down ? SDL_PRESSED : SDL_RELEASED;
+    SDL_PushEvent(&e);
+}
+
+static void push_pad_axis(int axis, int value)
+{
+    SDL_Event e;
+
+    memset(&e, 0, sizeof(e));
+    e.type = SDL_CONTROLLERAXISMOTION;
+    e.caxis.axis = (Uint8)axis;
+    e.caxis.value = (Sint16)value;
+    SDL_PushEvent(&e);
+}
+
+/* the game controller as mouse and keys: d-pad, A, X, the left stick */
+static void test_pad(void)
+{
+    static const int want[][4] = {
+        { 1, 0x4f, 0, 0 }, { 1, 0xcf, 0, 0 }, { 2, 0x68, 0, 0 }, { 2, 0xe8, 0, 0 },
+        { 1, 0x44, 0, 0 }, { 1, 0xc4, 0, 0 },
+    };
+    struct TimeRequest *tr = open_timer();
+    int i, last_x = 0, moves = 0;
+
+    add_handler();
+    push_pad_button(SDL_CONTROLLER_BUTTON_DPAD_LEFT, 1);
+    push_pad_button(SDL_CONTROLLER_BUTTON_DPAD_LEFT, 0);
+    push_pad_button(SDL_CONTROLLER_BUTTON_A, 1);
+    push_pad_button(SDL_CONTROLLER_BUTTON_A, 0);
+    push_pad_button(SDL_CONTROLLER_BUTTON_X, 1);
+    push_pad_button(SDL_CONTROLLER_BUTTON_X, 0);
+    busy_wait(tr, 100000);
+    if (event_count != 6 || memcmp(events, want, sizeof(want)) != 0) {
+        for (i = 0; i < event_count; i++)
+            printf("event %d: class %d code %02x %d,%d\n", i, events[i][0], events[i][1],
+                   events[i][2], events[i][3]);
+        fail("%d events, not those expected", event_count);
+    }
+    event_count = 0;
+    push_pad_axis(SDL_CONTROLLER_AXIS_LEFTX, 32767);  /* full right: 6 pixels a frame */
+    busy_wait(tr, 200000);
+    push_pad_axis(SDL_CONTROLLER_AXIS_LEFTX, 0);
+    busy_wait(tr, 100000);
+    for (i = 0; i < event_count; i++)
+        if (events[i][0] == 2 && events[i][1] == 0xff && events[i][2] > last_x) {
+            last_x = events[i][2];
+            moves++;
+        }
+    if (moves < 5 || last_x < 30 || last_x > 90 || warps != moves)
+        fail("the stick moved the pointer %d times to x %d (%d warps)", moves, last_x, warps);
+}
+
+/* gameport.device: a joystick type set, the d-pad and A as its events */
+static void test_gameport(void)
+{
+    static const int want[][3] = { { 0xff, 0, -1 }, { 0x68, 0, -1 }, { 0xff, 0, 0 },
+                                   { 0xe8, 0, 0 } };
+    struct IOStdRequest *req = AllocMem(sizeof(*req), MEMF_PUBLIC_CHIP_CLEAR);
+    struct TimeRequest *tr = open_timer();
+    struct GamePortTrigger trigger;
+    struct JoyEvent ev;
+    uint8_t type = 3;                   /* GPCT_ABSJOYSTICK */
+    int n = 0;
+    uint64_t end;
+
+    req->reply_port = CreatePort(NULL, 0);
+    if (OpenDevice("gameport.device", 1, req, 0) != 0)
+        fail("OpenDevice");
+    req->command = 11;                  /* GPD_SETCTYPE */
+    req->data = &type;
+    req->length = 1;
+    DoIO(req);
+    type = 0;
+    req->command = 10;                  /* GPD_ASKCTYPE */
+    DoIO(req);
+    if (type != 3)
+        fail("GPD_ASKCTYPE gives %d", type);
+    trigger.keys = 3;
+    trigger.timeout = 0;
+    trigger.x_delta = trigger.y_delta = 1;
+    req->command = 13;                  /* GPD_SETTRIGGER */
+    req->data = &trigger;
+    req->length = sizeof(trigger);
+    DoIO(req);
+    req->command = 9;                   /* GPD_READEVENT */
+    req->data = &ev;
+    req->length = sizeof(ev);
+    SendIO(req);
+    push_pad_button(SDL_CONTROLLER_BUTTON_DPAD_UP, 1);
+    push_pad_button(SDL_CONTROLLER_BUTTON_A, 1);
+    push_pad_button(SDL_CONTROLLER_BUTTON_DPAD_UP, 0);
+    push_pad_button(SDL_CONTROLLER_BUTTON_A, 0);
+    end = sys_micros(tr) + 300000;
+    while (sys_micros(tr) < end && n < 4) {
+        if (GetMsg(req->reply_port) == NULL)
+            continue;
+        if (ev.event_class != 2 || ev.code != want[n][0] || ev.x != want[n][1]
+            || ev.y != want[n][2])
+            fail("event %d: class %d code %02x %d,%d", n, ev.event_class, ev.code, ev.x, ev.y);
+        n++;
+        SendIO(req);
+    }
+    if (n != 4)
+        fail("%d joystick events", n);
+    if (event_count != 0)
+        fail("the joystick reached the input handler (%d events)", event_count);
+    AbortIO(req);
+    WaitIO(req);
+    CloseDevice(req);
+}
+
+static Uint32 push_restored(Uint32 interval, void *param)
+{
+    SDL_Event e;
+
+    (void)param;
+    memset(&e, 0, sizeof(e));
+    e.type = SDL_WINDOWEVENT;
+    e.window.event = SDL_WINDOWEVENT_RESTORED;
+    SDL_PushEvent(&e);
+    return 0;
+}
+
+/* the window minimized: the clock of the game stops until it is restored */
+static void test_pause(void)
+{
+    SDL_Event e;
+    Uint32 wall;
+    uint64_t game;
+
+    open_timer();
+    if (SDL_InitSubSystem(SDL_INIT_TIMER) != 0)
+        fail("SDL timer");
+    memset(&e, 0, sizeof(e));
+    e.type = SDL_WINDOWEVENT;
+    e.window.event = SDL_WINDOWEVENT_MINIMIZED;
+    wall = SDL_GetTicks();
+    game = HostMicros();
+    SDL_PushEvent(&e);
+    SDL_AddTimer(400, push_restored, NULL);
+    while (resized == 0 && SDL_GetTicks() - wall < 3000)
+        HostPoll();
+    wall = SDL_GetTicks() - wall;
+    game = (HostMicros() - game) / 1000;
+    if (resized == 0 || hidden_now)
+        fail("not restored");
+    if (wall < 380 || game > 100)
+        fail("%lu ms passed, %lu ms for the game", (unsigned long)wall, (unsigned long)game);
+}
+
+/* the keys of the host: not for the game */
+static void test_host_keys(void)
+{
+    struct TimeRequest *tr = open_timer();
+
+    add_handler();
+    push_typed(SDL_SCANCODE_PAGEDOWN, NULL);
+    push_typed(SDL_SCANCODE_PAGEDOWN, NULL);
+    busy_wait(tr, 100000);
+    if (strcmp(status_text, "volume 80%") != 0)
+        fail("PageDown: \"%s\"", status_text);
+    push_typed(SDL_SCANCODE_F12, NULL);
+    busy_wait(tr, 100000);
+    if (strcmp(status_text, "muted") != 0)
+        fail("F12: \"%s\"", status_text);
+    push_typed(SDL_SCANCODE_F11, NULL);
+    busy_wait(tr, 100000);
+    if (fullscreen_toggles != 1)
+        fail("F11");
+    if (event_count != 0)
+        fail("%d events reached the game", event_count);
+    push_typed(SDL_SCANCODE_PAGEUP, NULL);
+    busy_wait(tr, 100000);
+    if (strcmp(status_text, "volume 90%") != 0)
+        fail("PageUp: \"%s\"", status_text);
+    busy_wait(tr, 2200000);
+    if (status_text[0] != '\0')
+        fail("the volume stays in the title");
+}
+
 static void test_quit(void)
 {
     struct TimeRequest *tr = open_timer();
@@ -463,7 +857,9 @@ int main(int argc, char **argv)
     static const struct { const char *name; void (*run)(void); } tests[] = {
         { "timer", test_timer }, { "vblank", test_vblank }, { "task", test_task },
         { "signals", test_signals }, { "console", test_console }, { "input", test_input },
-        { "audio", test_audio }, { "quit", test_quit },
+        { "audio", test_audio }, { "quit", test_quit }, { "layout", test_layout },
+        { "keymap_us", test_keymap_us }, { "pad", test_pad }, { "gameport", test_gameport },
+        { "pause", test_pause }, { "host_keys", test_host_keys },
     };
     size_t i;
 
