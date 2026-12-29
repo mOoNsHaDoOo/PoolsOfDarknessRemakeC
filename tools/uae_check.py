@@ -33,7 +33,7 @@ def run_once():
         if red > 50:
             ok = False
     late = [f for f in shots if int(f[5:8]) >= 20]
-    cols = max(len(set(Image.open(os.path.join(out, f)).convert('RGB').getdata()))
+    cols = max(len(Image.open(os.path.join(out, f)).convert('RGB').getcolors(1 << 24) or [])
                for f in late) if late else 0
     return ok, cols, len(shots)
 

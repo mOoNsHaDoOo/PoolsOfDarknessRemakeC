@@ -322,6 +322,9 @@ Il risultato è `build/pod`. Con smake di SAS/C (su Amiga, o sotto vamos con
 Build per PC (in corso, `docs/PORTING.md`): `make host` compila gli stessi
 sorgenti con gcc e SDL2 in `build/host/pod` (serve `orig/pod.exe`, da cui
 si generano i dati, e Python 3 con pycparser).
+Per giocare la versione PC (Linux, Windows, macOS: dove mettere i file del
+gioco, tasti, opzioni, pacchetti con `make dist-win` e `make dist-linux`):
+`docs/PLAYING.md`.
 Per il round trip byte-exact dell'originale:
 
 ```bash

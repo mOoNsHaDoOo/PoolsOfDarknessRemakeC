@@ -1320,9 +1320,7 @@ sia con `/home/...` sia con `Z:\home\...`):
   tempo 1,0001, stessa altezza, spettro entro 0,4 dB.
 
 Resta da provare su un Windows vero: la finestra e il suono (sotto wine
-solo i driver `dummy` di SDL), la tastiera e il mouse reali, un percorso con
-lettere accentate in `POD_DATA` (le funzioni ANSI della libreria C usano la
-code page del sistema).
+solo i driver `dummy` di SDL), la tastiera e il mouse reali.
 
 ## Fase 7 (rifinitura)
 

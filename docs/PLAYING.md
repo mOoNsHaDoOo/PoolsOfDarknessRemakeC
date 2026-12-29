@@ -95,27 +95,40 @@ cartella di sola lettura, `C:\Program Files`, un CD) il programma lo dice
 all'avvio, si può giocare ma non salvare.  In quel caso si copiano le
 quattro cartelle in una cartella propria.
 
-## 3. I tasti e il mouse
+## 3. I tasti, il mouse e il controller
 
-Il gioco si comanda come sull'Amiga, con la tastiera e il mouse; la
-finestra è la schermata dell'Amiga (320x200) ingrandita tre volte.
+Il gioco si comanda come sull'Amiga, con la tastiera e il mouse.  La
+finestra si può ridimensionare: l'immagine dell'Amiga (320x200) la riempie
+mantenendo le proporzioni, con bande nere ai lati.
 
 | PC | Amiga |
 |---|---|
-| lettere, cifre, punteggiatura (tastiera US) | gli stessi tasti |
+| lettere, cifre, punteggiatura | i caratteri della propria tastiera (italiana, AZERTY, ...) |
 | frecce, Invio, Esc, Backspace, Canc, Tab | gli stessi |
 | F1 ... F10 | F1 ... F10 |
-| F11 | Help |
-| tastierino numerico | il tastierino dell'Amiga |
+| tastierino numerico | il tastierino dell'Amiga (per posizione) |
 | Maiusc, Ctrl, Bloc Maiusc | gli stessi |
 | Alt sinistro / destro | Alt sinistro / destro |
 | Windows / Cmd sinistro e destro | Amiga sinistro e destro |
 | tasto sinistro e destro del mouse | gli stessi |
 
+Tasti del programma (non arrivano al gioco):
+
+| Tasto | |
+|---|---|
+| F11, Alt+Invio | schermo intero / finestra |
+| PagSu, PagGiù | volume più alto / più basso |
+| F12 | suono spento / acceso |
+
+Un game controller (collegabile anche a gioco avviato) fa da mouse e da
+tasti: lo stick muove il puntatore, A e B sono i tasti sinistro e destro
+del mouse, la croce le frecce, X e Start Invio, Y e Back Esc.
+
 I tasti del gioco sono quelli del manuale originale (le iniziali delle voci
 dei menu, Invio per confermare, Esc per uscire).  Come sull'Amiga, il gioco
 butta via i tasti premuti mentre carica o mostra un messaggio a tempo: si
 aspetta che abbia finito di disegnare prima di premere il tasto seguente.
+Ridotta a icona la finestra, il gioco si ferma.
 
 Chiudere la finestra termina il programma (senza salvare: si salva dal
 campo, "Encamp" e poi "Save").
@@ -129,11 +142,20 @@ Riga di comando:
 | `--data CARTELLA` | la cartella dei file del gioco (vedi sopra) |
 | `--help` | un riassunto delle opzioni |
 
-Variabili d'ambiente (per il suono e per le prove):
+Variabili d'ambiente:
 
 | Variabile | |
 |---|---|
 | `POD_DATA=cartella` | la cartella dei file del gioco |
+| `POD_FULLSCREEN=1` | schermo intero all'avvio |
+| `POD_SCALE=n` | la finestra n volte l'immagine all'avvio (di default la più grande che sta nello schermo) |
+| `POD_ASPECT=amiga` | i pixel alti come su un monitor dell'epoca (di default quadrati) |
+| `POD_INTEGER=1` | solo ingrandimenti interi (pixel tutti uguali) |
+| `POD_KEYMAP=us` | i caratteri per posizione, come su una tastiera US |
+| `POD_JOYSTICK=0` | nessun controller |
+| `POD_PAUSE=0` | il gioco non si ferma quando la finestra è ridotta a icona |
+| `POD_VOLUME=0..100` | il volume all'avvio (di default 100) |
+| `POD_FOCUS_MUTE=1` | niente suono quando la finestra non è attiva |
 | `POD_MUTE=1` | niente suono |
 | `POD_STEREO=0..100` | la separazione dei canali (100: come l'Amiga, 0: mono) |
 | `POD_FILTER=off` / `a1200` | i filtri dell'uscita audio: nessuno / solo quello del LED (di default quelli dell'A500) |
