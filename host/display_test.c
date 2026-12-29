@@ -334,7 +334,7 @@ static void test_window(void)
         return;
     }
     for (k = 0; k < sizeof(sizes) / sizeof(sizes[0]); k++) {
-        int x0, y0, x1, y1, w, h, ww, wh, x, y;
+        int x0 = 0, y0 = 0, x1 = 0, y1 = 0, w, h, ww, wh, x, y;
 
         SDL_SetWindowSize(window, sizes[k][0], sizes[k][1]);
         HostDisplayResized();
