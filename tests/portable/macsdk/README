@@ -1,0 +1,9 @@
+Stand-in system headers for tests/portable/cross_check.sh (make check-cross):
+just enough of the C library of macOS (and of a generic POSIX system for
+aarch64-linux-gnu) to check the syntax of src/*.c, host/*.c and the tests
+with clang --target=arm64-apple-macos11 / x86_64-apple-macos10.13 on a
+machine without the macOS SDK.  Written for this project from the public
+interfaces (POSIX, the Mach-O format); they keep the symbol renaming of the
+SDK (__asm("_" "name" "$INODE64"), __DARWIN_EXTSN) that a macro named
+__asm would break.  Not a replacement for the SDK: a real Mac builds with
+its own headers (make mac).

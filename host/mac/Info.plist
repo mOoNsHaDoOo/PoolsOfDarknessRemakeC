@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- host/mac/Info.plist: the application bundle of the macOS build
+     (make mac-app, host/mac/make_app.sh; docs/PORTING.md, phase 7).
+     The executable of the bundle is host/mac/launcher.sh, which finds the
+     folder of the game and starts Contents/MacOS/pod. -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Pools of Darkness</string>
+	<key>CFBundleName</key>
+	<string>Pools of Darkness</string>
+	<key>CFBundleExecutable</key>
+	<string>Pools of Darkness</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.pod.poolsofdarkness</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.7</string>
+	<key>CFBundleVersion</key>
+	<string>7</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>10.13</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.role-playing-games</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSSupportsAutomaticGraphicsSwitching</key>
+	<true/>
+</dict>
+</plist>
