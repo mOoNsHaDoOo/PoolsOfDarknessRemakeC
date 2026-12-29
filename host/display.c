@@ -42,6 +42,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "hostfs.h"
 #include "host.h"
 
 #define MAX_SCREENS   4
@@ -419,7 +420,8 @@ void HostDisplaySetStatus(const char *text)
 {
     char title[sizeof(win.status) + 32];
 
-    snprintf(win.status, sizeof(win.status), "%s", text != NULL ? text : "");
+    if (text != win.status)             /* (OpenScreen gives the note it has) */
+        snprintf(win.status, sizeof(win.status), "%s", text != NULL ? text : "");
     if (window == NULL)
         return;
     if (win.status[0] != '\0')
@@ -542,7 +544,7 @@ static struct {
 
 static void shots_init(void)
 {
-    const char *env = getenv("POD_SHOTS");
+    const char *env = HostFsGetenv("POD_SHOTS");      /* (UTF-8: hostfs.c) */
     const char *colon;
     size_t n;
 
@@ -560,7 +562,7 @@ static void shots_init(void)
         shots.interval_ms = colon != NULL ? (uint32_t)strtoul(colon + 1, NULL, 10) : 1000;
         return;
     }
-    env = getenv("POD_SHOTDIR");
+    env = HostFsGetenv("POD_SHOTDIR");
     if (env != NULL && strlen(env) < sizeof(shots.dir))
         strcpy(shots.dir, env);
 }
@@ -578,6 +580,7 @@ static void save_frame_as(const char *name)
         snprintf(path, sizeof(path), "%s/%s.bmp", shots.dir, name);
     else
         snprintf(path, sizeof(path), "%s.bmp", name);
+    /* (SDL opens a UTF-8 name: CreateFileW on Windows) */
     if (SDL_SaveBMP(frame, path) != 0)
         HOST_TRACE("shot %s: %s", path, SDL_GetError());
     else
@@ -652,7 +655,7 @@ static void periodic_shot(void)
 
 static void save_screenshot(void)
 {
-    const char *file = getenv("POD_SCREENSHOT");
+    const char *file = HostFsGetenv("POD_SCREENSHOT");
 
     if (file == NULL || *file == '\0')
         return;

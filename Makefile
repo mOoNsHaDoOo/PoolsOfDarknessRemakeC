@@ -366,9 +366,9 @@ $(PT_DIR)/test_records$(PT_X): $(PT_SRC)/test_records.c $(PT_SRC)/test.h $(PT_DI
 	    host/sysmem.c $(PT_DIR)/records_table.o
 
 $(PT_DIR)/test_blitter$(PT_X): $(PT_SRC)/test_blitter.c $(PT_SRC)/test.h host/custom.c host/audio.c \
-                               host/memory.c host/sysmem.c | $(PT_DIR)
+                               host/hostfs.c host/memory.c host/sysmem.c | $(PT_DIR)
 	$(PT_CC) $(PT_FLAGS) $(PT_SDL_CFLAGS) -O2 -o $@ $(PT_SRC)/test_blitter.c host/custom.c \
-	    host/audio.c host/memory.c host/sysmem.c $(PT_SDL_LIBS) -lm
+	    host/audio.c host/hostfs.c host/memory.c host/sysmem.c $(PT_SDL_LIBS) -lm
 
 $(PT_DIR)/SDL2.dll: $(SDL2_MINGW)/bin/SDL2.dll | $(PT_DIR)
 	cp $< $@
@@ -417,6 +417,12 @@ mac-app: mac
 
 mac-app-ci: mac-ci
 	sh host/mac/make_app.sh build/mac/pod-ci "$(MAC_APP)"
+
+# phase 8 (g3): a universal application from an arm64 and an x86-64 build
+# (make mac-app-universal MAC_ARM64=... MAC_X86_64=...), with the icon
+mac-app-universal:
+	sh host/mac/make_app.sh "$(MAC_ARM64)" "$(MAC_X86_64)" "$(MAC_APP)"
+.PHONY: mac-app-universal
 
 .PHONY: check-portable check-portable-win pt-run check-cross host-ci mac-ci win-ci \
         mac-app mac-app-ci

@@ -9,7 +9,11 @@ usage: uae_check.py [EXE] [OUTDIR]
 Phase 7: a run with no Guru whose screenshots are all of one colour (FS-UAE
 or Xvfb not ready: "colours 1", seen on the first run after a while) is
 tried again, up to UAE_CHECK_TRIES times (default 3); a Guru is never
-retried.  The display is DISPLAY_NUM, as for tools/uae_hd.sh."""
+retried.  The display is DISPLAY_NUM, as for tools/uae_hd.sh.
+
+Phase 8: tools/uae_hd.sh now checks the start itself (its own X server,
+FS-UAE's window, no OpenGL failure; it starts FS-UAE again if needed) and
+says so on stderr, printed here; the retries here are only a last resort."""
 import sys, os, subprocess, shutil
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,8 +25,13 @@ tries = int(os.environ.get('UAE_CHECK_TRIES', '3'))
 
 def run_once():
     """(no guru, most colours of a screenshot from 20 s on, number of shots)"""
-    subprocess.run([os.path.join(ROOT, 'tools/uae_hd.sh'), hd, out, '70', '10'],
-                   capture_output=True)
+    r = subprocess.run([os.path.join(ROOT, 'tools/uae_hd.sh'), hd, out, '70', '10'],
+                       capture_output=True, text=True)
+    for line in r.stderr.splitlines():          # (phase 8: what the start did)
+        if line.startswith('uae_hd:'):
+            print(line)
+    if r.returncode == 2:
+        return True, 0, 0
     ok = True
     shots = sorted(f for f in os.listdir(out) if f.startswith('shot_'))
     for f in shots:

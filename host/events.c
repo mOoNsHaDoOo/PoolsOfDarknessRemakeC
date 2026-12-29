@@ -340,8 +340,8 @@ static int named_key(const char *name, SDL_Scancode *scancode)
 static void parse_word(const char *word)
 {
     struct Step *s;
-    SDL_Scancode mods[4], scancode;
-    int mod_count = 0, shift, x, y;
+    SDL_Scancode mods[4], scancode = SDL_SCANCODE_UNKNOWN;
+    int mod_count = 0, shift = 0, x, y;
     const char *p;
     char *end;
     unsigned long ms;
