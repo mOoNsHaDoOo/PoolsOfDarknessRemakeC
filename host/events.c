@@ -32,7 +32,27 @@
  *
  * A key is held for 40 ms.  The words become SDL events (SDL_PushEvent)
  * that go the same way as the real ones; the mouse moves of the script are
- * in screen pixels (SDL "which" field SCRIPT_MOUSE), not in window pixels.
+ * in screen pixels (SDL "which" field SCRIPT_MOUSE), not in window pixels,
+ * and its keys (windowID SCRIPT_MOUSE) are always read by position.
+ *
+ * Phase 7:
+ * - The keys reach the input handler by position (the raw key of the
+ *   Amiga key in the same place, a US keyboard), but the characters typed
+ *   follow the layout of the user: the console gets the character of the
+ *   SDL text input event of a key of the main block, not the one of the
+ *   US keymap (an AZERTY "a" gives "a", not "q").  Ctrl (without AltGr), the
+ *   keypad, the cursor and function keys and the script are read by
+ *   position as before.  POD_KEYMAP=us: everything by position.
+ * - Keys of the host, not given to the game: F11 and Alt+Enter full screen,
+ *   PageUp / PageDown the volume, F12 mute (host/audio.c).
+ * - The window minimized pauses the game (POD_PAUSE=0: it does not): the
+ *   clock of the host stops, so the game sees no time pass.
+ *   POD_FOCUS_MUTE=1: no sound while the window has not the focus.
+ * - A game controller (SDL_GameController): the left stick (or the right)
+ *   moves the pointer, A and B are the left and right mouse buttons, the
+ *   d-pad the cursor keys, X and Start Return, Y and Back Esc.  When the
+ *   game opens the joystick of gameport.device (it never does), the d-pad,
+ *   the left stick and A are its joystick instead (host/devices.c).
  */
 #include <SDL.h>
 #include <ctype.h>
@@ -51,6 +71,13 @@
 #define KEY_HOLD_MS     40
 #define WORD_GAP_MS     100
 #define MAX_STILL_WAIT  60000000u       /* "ws" waits at most 60 s */
+#define TEXT_WAIT       100000u         /* a key waits so long for its text */
+#define STATUS_MICROS   2000000u        /* the volume shown in the title */
+#define PAD_REPEAT_US   400000u         /* the d-pad repeats after... */
+#define PAD_RATE_US     100000u         /* ...every... */
+#define STICK_DEAD      8000            /* of 32767 */
+#define STICK_SPEED     6.0             /* pixels a vertical blank at full tilt */
+#define MAX_PADS        4
 
 #define INTB_VERTB      5
 #define IECLASS_RAWKEY    1
@@ -62,6 +89,8 @@
 #define IEQUALIFIER_LSHIFT    0x0001
 #define IEQUALIFIER_RSHIFT    0x0002
 #define IEQUALIFIER_CAPSLOCK  0x0004
+#define IEQUALIFIER_CONTROL   0x0008
+#define IEQUALIFIER_RALT      0x0020
 #define IEQUALIFIER_NUMERICPAD 0x0100
 #define IEQUALIFIER_REPEAT    0x0200
 #define IEQUALIFIER_RBUTTON   0x2000
@@ -76,6 +105,19 @@ static int idle_polls;
 static int input_looked_at;             /* for "wk" */
 static int qualifier;                   /* of the keyboard and mouse buttons */
 static int mouse_x, mouse_y;
+
+/* phase 7: the characters of the layout (see above) */
+static int text_mode = 1;               /* POD_KEYMAP=us: 0 */
+static int text_owner;                  /* the last key down gives its text */
+static int text_works;                  /* SDL has given text: no fallback */
+static struct {
+    int count;
+    char chars[8];
+    uint64_t due;
+} text_wait;                            /* the US characters, until the text comes */
+static int pause_minimized = 1;         /* POD_PAUSE */
+static int focus_mute;                  /* POD_FOCUS_MUTE */
+static uint64_t status_until;
 
 /* ---- raw keys of the Amiga keyboard for the SDL scan codes */
 
@@ -116,7 +158,7 @@ static const struct KeyCode raw_keys[] = {
     { SDL_SCANCODE_F8, 0x57 }, { SDL_SCANCODE_F9, 0x58 }, { SDL_SCANCODE_F10, 0x59 },
     { SDL_SCANCODE_NUMLOCKCLEAR, 0x5a }, { SDL_SCANCODE_KP_DIVIDE, 0x5c },
     { SDL_SCANCODE_KP_MULTIPLY, 0x5d }, { SDL_SCANCODE_KP_PLUS, 0x5e },
-    { SDL_SCANCODE_F11, 0x5f }, { SDL_SCANCODE_HELP, 0x5f },
+    { SDL_SCANCODE_HELP, 0x5f },
     { SDL_SCANCODE_LSHIFT, 0x60 }, { SDL_SCANCODE_RSHIFT, 0x61 },
     { SDL_SCANCODE_CAPSLOCK, 0x62 }, { SDL_SCANCODE_LCTRL, 0x63 }, { SDL_SCANCODE_RCTRL, 0x63 },
     { SDL_SCANCODE_LALT, 0x64 }, { SDL_SCANCODE_RALT, 0x65 }, { SDL_SCANCODE_LGUI, 0x66 },
@@ -193,6 +235,7 @@ static void add_key(SDL_Scancode scancode, int down, uint32_t delay)
     s->event.type = down ? SDL_KEYDOWN : SDL_KEYUP;
     s->event.key.state = down ? SDL_PRESSED : SDL_RELEASED;
     s->event.key.keysym.scancode = scancode;
+    s->event.key.windowID = SCRIPT_MOUSE;     /* read by position */
 }
 
 static void add_mouse(Uint32 type, int x, int y, int button, uint32_t delay)
@@ -451,16 +494,14 @@ static int is_keypad(int raw)
         || (raw >= 0x3d && raw <= 0x3f) || (raw >= 0x5a && raw <= 0x5e);
 }
 
-static void key_event(const SDL_KeyboardEvent *key)
+/* a raw key to the input handler and (pressed) to the console; chars:
+ * whether the console gets its characters */
+static void raw_key_event(int raw, int down, int repeat, int chars)
 {
-    int raw = raw_key(key->keysym.scancode);
-    int down = key->type == SDL_KEYDOWN;
     int qual;
 
-    if (raw < 0)
-        return;
     if (raw == 0x62) {                  /* caps lock toggles */
-        if (down && !key->repeat)
+        if (down && !repeat)
             qualifier ^= IEQUALIFIER_CAPSLOCK;
     } else if (qualifier_bit(raw) != 0) {
         if (down)
@@ -471,27 +512,121 @@ static void key_event(const SDL_KeyboardEvent *key)
     qual = qualifier;
     if (is_keypad(raw))
         qual |= IEQUALIFIER_NUMERICPAD;
-    if (key->repeat)
+    if (repeat)
         qual |= IEQUALIFIER_REPEAT;
     HOST_TRACE("key: raw $%02x %s, qualifier $%04x", raw, down ? "down" : "up", qual);
     HostInputEvent(IECLASS_RAWKEY, down ? raw : raw | IECODE_UP_PREFIX, qual, 0, 0);
-    if (down)
+    if (down && chars)
         HostConsoleRawKey(raw, qual);
 }
 
-/* the screen pixel of a window pixel */
+/* the US characters of a key that waits for its text, now */
+static void text_wait_flush(void)
+{
+    if (text_wait.count > 0)
+        HostConsoleChars(text_wait.chars, text_wait.count);
+    text_wait.count = 0;
+}
+
+static void show_status(const char *text, int timed)
+{
+    HostDisplaySetStatus(text);
+    status_until = timed ? HostMicros() + STATUS_MICROS : 0;
+}
+
+static void show_volume(int volume)
+{
+    char text[32];
+
+    if (volume < 0) {
+        show_status("muted", 0);
+        return;
+    }
+    snprintf(text, sizeof(text), "volume %d%%", volume);
+    show_status(text, 1);
+}
+
+/* the keys of the host (not for the game): 1 if taken */
+static int host_key(const SDL_KeyboardEvent *key)
+{
+    SDL_Scancode sc = key->keysym.scancode;
+    int down = key->type == SDL_KEYDOWN;
+
+    if (key->windowID == SCRIPT_MOUSE)
+        return 0;
+    if (sc == SDL_SCANCODE_F11
+        || (sc == SDL_SCANCODE_RETURN && (SDL_GetModState() & KMOD_ALT))) {
+        if (down && !key->repeat)
+            HostDisplayToggleFullscreen();
+        return 1;
+    }
+    if (sc == SDL_SCANCODE_PAGEUP || sc == SDL_SCANCODE_PAGEDOWN) {
+        if (down)
+            show_volume(HostAudioChangeVolume(sc == SDL_SCANCODE_PAGEUP ? 10 : -10));
+        return 1;
+    }
+    if (sc == SDL_SCANCODE_F12) {
+        if (down && !key->repeat)
+            show_volume(HostAudioToggleMute());
+        return 1;
+    }
+    return 0;
+}
+
+static void key_event(const SDL_KeyboardEvent *key)
+{
+    int raw, down = key->type == SDL_KEYDOWN, chars = 1;
+
+    if (host_key(key))
+        return;
+    raw = raw_key(key->keysym.scancode);
+    if (key->windowID != SCRIPT_MOUSE && down) {
+        /* a key of the main block gives the character of the layout (its
+         * SDL_TEXTINPUT), unless Ctrl is held without AltGr */
+        text_owner = text_mode && (raw < 0 || (raw < 0x40 && !is_keypad(raw)))
+                     && (!(qualifier & IEQUALIFIER_CONTROL) || (qualifier & IEQUALIFIER_RALT));
+        if (text_owner && raw >= 0) {
+            chars = 0;
+            text_wait_flush();
+            if (!text_works) {          /* (until SDL has shown it gives text) */
+                text_wait.count = HostConsoleConvert(raw, qualifier, text_wait.chars);
+                text_wait.due = HostMicros() + TEXT_WAIT;
+            }
+        }
+    } else if (key->windowID == SCRIPT_MOUSE && down) {
+        text_owner = 0;
+    }
+    if (raw < 0)
+        return;
+    raw_key_event(raw, down, key->repeat, chars);
+}
+
+/* SDL_TEXTINPUT: the characters of the key the user pressed (only those
+ * the console has: printable ASCII) */
+static void text_event(const SDL_TextInputEvent *text)
+{
+    char chars[SDL_TEXTINPUTEVENT_TEXT_SIZE];
+    int n = 0;
+    const char *p;
+
+    if (!text_mode || !text_owner)
+        return;
+    text_works = 1;
+    text_wait.count = 0;
+    for (p = text->text; *p != '\0'; p++)
+        if (*p > ' ' && *p < 0x7f)
+            chars[n++] = *p;
+    HOST_TRACE("text: \"%s\", %d characters", text->text, n);
+    if (n > 0)
+        HostConsoleChars(chars, n);
+}
+
+/* the screen pixel of a window pixel (host/display.c: through the
+ * scaling and the black bars) */
 static void window_to_screen(Uint32 window_id, int wx, int wy, int *x, int *y)
 {
-    SDL_Window *window = SDL_GetWindowFromID(window_id);
-    int w = SCREEN_WIDTH, h = SCREEN_HEIGHT, scale;
-
-    if (window != NULL)
-        SDL_GetWindowSize(window, &w, &h);
-    scale = w / SCREEN_WIDTH;
-    if (scale < 1)
-        scale = 1;
-    *x = wx / scale;
-    *y = wy / scale;
+    (void)window_id;
+    HostDisplayWindowToScreen(wx, wy, x, y);
 }
 
 static void mouse_move(int x, int y)
@@ -511,24 +646,12 @@ static void mouse_move(int x, int y)
     HostInputEvent(IECLASS_RAWMOUSE, IECODE_NOBUTTON, qualifier, x, y);
 }
 
-static void mouse_button(const SDL_MouseButtonEvent *button)
+/* a mouse button (0 left, 1 right) where the pointer is */
+static void button_event(int right, int down)
 {
-    int x, y, code, bit;
-    int down = button->type == SDL_MOUSEBUTTONDOWN;
+    int code = right ? IECODE_RBUTTON : IECODE_LBUTTON;
+    int bit = right ? IEQUALIFIER_RBUTTON : IEQUALIFIER_LEFTBUTTON;
 
-    if (button->button == SDL_BUTTON_LEFT) {
-        code = IECODE_LBUTTON;
-        bit = IEQUALIFIER_LEFTBUTTON;
-    } else if (button->button == SDL_BUTTON_RIGHT) {
-        code = IECODE_RBUTTON;
-        bit = IEQUALIFIER_RBUTTON;
-    } else {
-        return;
-    }
-    if (button->which != SCRIPT_MOUSE) {
-        window_to_screen(button->windowID, button->x, button->y, &x, &y);
-        mouse_move(x, y);
-    }
     if (down)
         qualifier |= bit;
     else
@@ -536,6 +659,276 @@ static void mouse_button(const SDL_MouseButtonEvent *button)
     HOST_TRACE("mouse: button $%02x %s at %d,%d", code, down ? "down" : "up", mouse_x, mouse_y);
     HostInputEvent(IECLASS_RAWMOUSE, down ? code : code | IECODE_UP_PREFIX, qualifier,
                    mouse_x, mouse_y);
+}
+
+static void mouse_button(const SDL_MouseButtonEvent *button)
+{
+    int x, y;
+
+    if (button->button != SDL_BUTTON_LEFT && button->button != SDL_BUTTON_RIGHT)
+        return;
+    if (button->which != SCRIPT_MOUSE) {
+        window_to_screen(button->windowID, button->x, button->y, &x, &y);
+        mouse_move(x, y);
+    }
+    button_event(button->button == SDL_BUTTON_RIGHT, button->type == SDL_MOUSEBUTTONDOWN);
+}
+
+/* ---- phase 7: the game controller */
+
+static struct {
+    SDL_GameController *open[MAX_PADS];
+    int axis[SDL_CONTROLLER_AXIS_MAX];
+    double fx, fy;                      /* the pointer, with its fractions */
+    int dpad;                           /* the d-pad buttons held (bits 0-3) */
+    int repeat_raw;                     /* the cursor key repeating, or -1 */
+    uint64_t repeat_due;
+    int joy_button, joy_x, joy_y;       /* what gameport.device was told */
+} pad = { { NULL }, { 0 }, 0, 0, 0, -1, 0, 0, 0, 0 };
+
+static void pad_added(int index)
+{
+    int i;
+
+    for (i = 0; i < MAX_PADS && pad.open[i] != NULL; i++)
+        ;
+    if (i == MAX_PADS || !SDL_IsGameController(index))
+        return;
+    pad.open[i] = SDL_GameControllerOpen(index);
+    HOST_TRACE("game controller %d: %s", index,
+               pad.open[i] != NULL ? SDL_GameControllerName(pad.open[i]) : SDL_GetError());
+}
+
+static void pad_removed(SDL_JoystickID id)
+{
+    int i;
+
+    for (i = 0; i < MAX_PADS; i++)
+        if (pad.open[i] != NULL
+            && SDL_JoystickInstanceID(SDL_GameControllerGetJoystick(pad.open[i])) == id) {
+            SDL_GameControllerClose(pad.open[i]);
+            pad.open[i] = NULL;
+            HOST_TRACE("game controller removed");
+        }
+}
+
+/* the joystick of gameport.device: the d-pad (or the left stick) and A */
+static void pad_joystick(void)
+{
+    int x = 0, y = 0;
+
+    if (pad.dpad & 1)
+        y = -1;
+    if (pad.dpad & 2)
+        y = 1;
+    if (pad.dpad & 4)
+        x = -1;
+    if (pad.dpad & 8)
+        x = 1;
+    if (x == 0 && y == 0) {
+        if (pad.axis[SDL_CONTROLLER_AXIS_LEFTX] < -16000)
+            x = -1;
+        else if (pad.axis[SDL_CONTROLLER_AXIS_LEFTX] > 16000)
+            x = 1;
+        if (pad.axis[SDL_CONTROLLER_AXIS_LEFTY] < -16000)
+            y = -1;
+        else if (pad.axis[SDL_CONTROLLER_AXIS_LEFTY] > 16000)
+            y = 1;
+    }
+    if (x != pad.joy_x || y != pad.joy_y) {
+        pad.joy_x = x;
+        pad.joy_y = y;
+        HostGameportJoystick(pad.joy_button, x, y);
+    }
+}
+
+static void pad_button(const SDL_ControllerButtonEvent *e)
+{
+    static const int dpad_raw[4] = { 0x4c, 0x4d, 0x4f, 0x4e };     /* up down left right */
+    int down = e->state == SDL_PRESSED, bit, raw = -1;
+    int joystick = HostGameportJoystickOpen();
+
+    switch (e->button) {
+    case SDL_CONTROLLER_BUTTON_DPAD_UP:
+    case SDL_CONTROLLER_BUTTON_DPAD_DOWN:
+    case SDL_CONTROLLER_BUTTON_DPAD_LEFT:
+    case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:
+        bit = e->button - SDL_CONTROLLER_BUTTON_DPAD_UP;
+        if (down)
+            pad.dpad |= 1 << bit;
+        else
+            pad.dpad &= ~(1 << bit);
+        if (joystick) {
+            pad_joystick();
+            return;
+        }
+        raw = dpad_raw[bit];
+        if (down) {
+            pad.repeat_raw = raw;
+            pad.repeat_due = HostMicros() + PAD_REPEAT_US;
+        } else if (pad.repeat_raw == raw) {
+            pad.repeat_raw = -1;
+        }
+        break;
+    case SDL_CONTROLLER_BUTTON_A:
+        if (joystick) {
+            pad.joy_button = down;
+            HostGameportJoystick(down, pad.joy_x, pad.joy_y);
+            return;
+        }
+        button_event(0, down);
+        return;
+    case SDL_CONTROLLER_BUTTON_B:
+        button_event(1, down);
+        return;
+    case SDL_CONTROLLER_BUTTON_X:
+    case SDL_CONTROLLER_BUTTON_START:
+        raw = 0x44;                     /* Return */
+        break;
+    case SDL_CONTROLLER_BUTTON_Y:
+    case SDL_CONTROLLER_BUTTON_BACK:
+        raw = 0x45;                     /* Esc */
+        break;
+    default:
+        return;
+    }
+    HOST_TRACE("game controller: button %d %s", e->button, down ? "down" : "up");
+    raw_key_event(raw, down, 0, 1);
+}
+
+static void pad_axis(const SDL_ControllerAxisEvent *e)
+{
+    if (e->axis >= SDL_CONTROLLER_AXIS_MAX)
+        return;
+    pad.axis[e->axis] = e->value;
+    if (HostGameportJoystickOpen()
+        && (e->axis == SDL_CONTROLLER_AXIS_LEFTX || e->axis == SDL_CONTROLLER_AXIS_LEFTY))
+        pad_joystick();
+}
+
+/* the speed of the pointer for a stick position, pixels a vertical blank */
+static double stick_speed(int value)
+{
+    double v = value < 0 ? -(double)value : (double)value;
+
+    if (v <= STICK_DEAD)
+        return 0;
+    v = (v - STICK_DEAD) / (32767.0 - STICK_DEAD);
+    if (v > 1)
+        v = 1;
+    return (value < 0 ? -1 : 1) * v * v * STICK_SPEED;
+}
+
+/* at each vertical blank: the pointer moved by the sticks, the d-pad
+ * repeated */
+static void pad_tick(uint64_t now)
+{
+    int stick = HostGameportJoystickOpen() ? 1 : 0;     /* the left one is the joystick's */
+    double dx = stick_speed(pad.axis[SDL_CONTROLLER_AXIS_RIGHTX]);
+    double dy = stick_speed(pad.axis[SDL_CONTROLLER_AXIS_RIGHTY]);
+    int x, y;
+
+    if (!stick) {
+        dx += stick_speed(pad.axis[SDL_CONTROLLER_AXIS_LEFTX]);
+        dy += stick_speed(pad.axis[SDL_CONTROLLER_AXIS_LEFTY]);
+    }
+    if (dx != 0 || dy != 0) {
+        if ((int)pad.fx != mouse_x || (int)pad.fy != mouse_y) {
+            pad.fx = mouse_x + 0.5;     /* the mouse moved it meanwhile */
+            pad.fy = mouse_y + 0.5;
+        }
+        pad.fx += dx;
+        pad.fy += dy;
+        if (pad.fx < 0)
+            pad.fx = 0;
+        if (pad.fx >= SCREEN_WIDTH)
+            pad.fx = SCREEN_WIDTH - 0.5;
+        if (pad.fy < 0)
+            pad.fy = 0;
+        if (pad.fy >= SCREEN_HEIGHT)
+            pad.fy = SCREEN_HEIGHT - 0.5;
+        x = (int)pad.fx;
+        y = (int)pad.fy;
+        if (x != mouse_x || y != mouse_y) {
+            mouse_move(x, y);
+            HostDisplayWarpPointer(x, y);
+        }
+    }
+    if (pad.repeat_raw >= 0 && now >= pad.repeat_due) {
+        raw_key_event(pad.repeat_raw, 1, 1, 1);
+        pad.repeat_due = now + PAD_RATE_US;
+    }
+}
+
+/* ---- phase 7: the window minimized (the game paused) and the focus */
+
+static void pause_minimized_game(void)
+{
+    uint64_t start = SDL_GetPerformanceCounter();
+    SDL_Event event;
+    int done = 0;
+
+    HOST_TRACE("window minimized: the game pauses");
+    HostAudioPause(1);
+    HostDisplayHidden(1);
+    while (!done) {
+        if (SDL_WaitEventTimeout(&event, 200) != 1)
+            continue;
+        if (event.type == SDL_QUIT) {
+            quit_asked = 1;
+            done = 1;
+        } else if (event.type == SDL_WINDOWEVENT) {
+            switch (event.window.event) {
+            case SDL_WINDOWEVENT_RESTORED:
+            case SDL_WINDOWEVENT_MAXIMIZED:
+            case SDL_WINDOWEVENT_SHOWN:
+            case SDL_WINDOWEVENT_FOCUS_GAINED:
+                done = 1;
+                break;
+            default:
+                break;
+            }
+        } else if (event.type == SDL_CONTROLLERDEVICEADDED) {
+            pad_added(event.cdevice.which);
+        } else if (event.type == SDL_CONTROLLERDEVICEREMOVED) {
+            pad_removed(event.cdevice.which);
+        }
+    }
+    /* the time of the pause did not happen for the game */
+    counter_start += SDL_GetPerformanceCounter() - start;
+    HostDisplayHidden(0);
+    HostAudioPause(0);
+    HOST_TRACE("window restored: the game goes on");
+    HostDisplayResized();
+}
+
+static void window_event(const SDL_WindowEvent *e)
+{
+    switch (e->event) {
+    case SDL_WINDOWEVENT_SIZE_CHANGED:
+        HostDisplayResized();
+        break;
+    case SDL_WINDOWEVENT_MINIMIZED:
+        if (pause_minimized)
+            pause_minimized_game();
+        else
+            HostDisplayHidden(1);
+        break;
+    case SDL_WINDOWEVENT_RESTORED:
+    case SDL_WINDOWEVENT_SHOWN:
+        HostDisplayHidden(0);
+        break;
+    case SDL_WINDOWEVENT_FOCUS_LOST:
+        if (focus_mute)
+            HostAudioFocusMute(1);
+        break;
+    case SDL_WINDOWEVENT_FOCUS_GAINED:
+        if (focus_mute)
+            HostAudioFocusMute(0);
+        break;
+    default:
+        break;
+    }
 }
 
 static void pump_events(uint64_t now)
@@ -567,9 +960,35 @@ static void pump_events(uint64_t now)
         case SDL_MOUSEBUTTONUP:
             mouse_button(&event.button);
             break;
+        case SDL_TEXTINPUT:
+            text_event(&event.text);
+            break;
+        case SDL_WINDOWEVENT:
+            window_event(&event.window);
+            break;
+        case SDL_CONTROLLERDEVICEADDED:
+            pad_added(event.cdevice.which);
+            break;
+        case SDL_CONTROLLERDEVICEREMOVED:
+            pad_removed(event.cdevice.which);
+            break;
+        case SDL_CONTROLLERBUTTONDOWN:
+        case SDL_CONTROLLERBUTTONUP:
+            pad_button(&event.cbutton);
+            break;
+        case SDL_CONTROLLERAXISMOTION:
+            pad_axis(&event.caxis);
+            break;
         default:
             break;
         }
+    }
+    if (text_wait.count > 0 && HostMicros() >= text_wait.due)
+        text_wait_flush();              /* no text came: the US characters */
+    pad_tick(now);
+    if (status_until != 0 && now >= status_until) {
+        status_until = 0;
+        HostDisplaySetStatus(NULL);
     }
 }
 
@@ -583,6 +1002,10 @@ void HostEventsInit(void)
         return;
     if (SDL_InitSubSystem(SDL_INIT_EVENTS | SDL_INIT_TIMER) != 0)
         HostFatal("SDL events: %s", SDL_GetError());
+    /* (before the clock starts: it may take a while) */
+    script = getenv("POD_JOYSTICK");
+    if ((script == NULL || *script != '0') && SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER) != 0)
+        HOST_TRACE("SDL game controller: %s", SDL_GetError());
     counter_rate = SDL_GetPerformanceFrequency();
     counter_start = SDL_GetPerformanceCounter();
     epoch_seconds = (uint32_t)time(NULL);
@@ -590,6 +1013,12 @@ void HostEventsInit(void)
     script = getenv("POD_KEYS");
     if (script != NULL && *script != '\0')
         parse_script(script);
+    script = getenv("POD_KEYMAP");
+    text_mode = script == NULL || SDL_strcasecmp(script, "us") != 0;
+    script = getenv("POD_PAUSE");
+    pause_minimized = script == NULL || *script != '0';
+    script = getenv("POD_FOCUS_MUTE");
+    focus_mute = script != NULL && *script != '\0' && *script != '0';
 }
 
 /* one vertical blank */

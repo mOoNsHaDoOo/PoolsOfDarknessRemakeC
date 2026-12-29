@@ -253,6 +253,7 @@ static void test_registers(void)
     while ((CUSTOM->dmaconr & 3) != 2 && SDL_GetTicks() - start < 200)
         ;
     check((CUSTOM->dmaconr & 3) == 2, "DMACON clear reaches DMACONR");
+    CUSTOM->dmacon = 0x0002;                            /* audio 1 off: no sound left on */
     check(!(DMACONR_HIGH_BYTE & BLITTER_BUSY_BIT), "blitter not busy as the game reads it");
 }
 
@@ -268,6 +269,109 @@ static void test_pointer(void)
     }
     SetPointer(ScreenWindow0, &sprite, 16, 16, -1, 0);
     check(SDL_WasInit(SDL_INIT_VIDEO) == 0 || SDL_GetCursor() != NULL, "SetPointer (SDL cursor)");
+}
+
+/* the pixels drawn in the window (read back from the renderer) are those
+ * of the frame (saved as a shot), the bars black */
+static int window_pixels(SDL_Window *window)
+{
+    SDL_Renderer *renderer = SDL_GetRenderer(window);
+    SDL_Surface *shot, *rgb;
+    SDL_Rect one;
+    uint32_t got, want;
+    int i, x, y, ok = 1;
+
+    if (renderer == NULL)
+        return 1;                       /* (the window surface: not checked) */
+    HostDisplaySaveShot("pod_display_test");
+    shot = SDL_LoadBMP("pod_display_test.bmp");
+    remove("pod_display_test.bmp");
+    if (shot == NULL)
+        return 0;
+    rgb = SDL_ConvertSurfaceFormat(shot, SDL_PIXELFORMAT_ARGB8888, 0);
+    SDL_FreeSurface(shot);
+    if (rgb == NULL)
+        return 0;
+    HostDisplayPresent();
+    for (i = 0; i < 200 && ok; i++) {
+        int sx = (i * 41 + 3) % 320, sy = (i * 29 + 1) % 200;
+
+        HostDisplayScreenToWindow(sx, sy, &x, &y);
+        one.x = x;
+        one.y = y;
+        one.w = one.h = 1;
+        SDL_RenderReadPixels(renderer, &one, SDL_PIXELFORMAT_ARGB8888, &got, 4);
+        want = ((uint32_t *)((uint8_t *)rgb->pixels + sy * rgb->pitch))[sx];
+        ok = (got & 0xffffff) == (want & 0xffffff);
+    }
+    one.x = one.y = 0;                  /* a corner: in a bar */
+    one.w = one.h = 1;
+    SDL_RenderReadPixels(renderer, &one, SDL_PIXELFORMAT_ARGB8888, &got, 4);
+    SDL_FreeSurface(rgb);
+    return ok && (got & 0xffffff) == 0;
+}
+
+/* phase 7: the window of the dummy driver at a few sizes; the picture is
+ * centred, with the proportions of POD_ASPECT, whole multiples with
+ * POD_INTEGER=1, and the mouse positions map back to the pixels */
+static void test_window(void)
+{
+    static const int sizes[][2] = { { 1000, 500 }, { 640, 480 }, { 1920, 1080 }, { 400, 300 },
+                                    { 960, 600 }, { 1333, 1000 } };
+    const char *aspect = getenv("POD_ASPECT");
+    const char *integer = getenv("POD_INTEGER");
+    double want = aspect != NULL && strcmp(aspect, "amiga") == 0 ? 320.0 / 240 : 320.0 / 200;
+    int whole = integer != NULL && *integer == '1';
+    SDL_Window *window = NULL;
+    char what[96];
+    size_t k;
+    int id, i, ok;
+
+    for (id = 1; id < 16 && window == NULL; id++)
+        window = SDL_GetWindowFromID((Uint32)id);
+    if (window == NULL) {
+        printf("display test: no window (no SDL video)\n");
+        return;
+    }
+    for (k = 0; k < sizeof(sizes) / sizeof(sizes[0]); k++) {
+        int x0, y0, x1, y1, w, h, ww, wh, x, y;
+
+        SDL_SetWindowSize(window, sizes[k][0], sizes[k][1]);
+        HostDisplayResized();
+        SDL_GetWindowSize(window, &ww, &wh);
+        ok = HostDisplayScreenToWindow(0, 0, &x0, &y0)
+             && HostDisplayScreenToWindow(319, 199, &x1, &y1);
+        /* (the centres of the corner pixels: the picture is one pixel more) */
+        w = (x1 - x0) * 320 / 319;
+        h = (y1 - y0) * 200 / 199;
+        ok = ok && w > 0 && h > 0 && w <= ww && h <= wh;
+        ok = ok && (w >= ww - 2 || h >= wh - 2 || whole);              /* as large as it fits */
+        if (whole && want < 1.5) {      /* n x round(1.2 n) for a pixel */
+            int n = (w + 1) / 320;
+
+            ok = ok && (h + 1) / 200 == (n * 6 + 2) / 5;
+        } else {
+            ok = ok && (double)w / h > want * 0.98 && (double)w / h < want * 1.02;
+        }
+        ok = ok && abs((x0 + x1) - ww) <= 2 && abs((y0 + y1) - wh) <= 2;      /* centred */
+        if (whole && ww >= 320 && wh >= 240)
+            ok = ok && (w + 1) / 320 * 320 >= w - 1 && (x1 - x0) % 319 <= 1;
+        for (i = 0; i < 64 && ok; i++) {
+            int sx = (i * 37) % 320, sy = (i * 23) % 200;
+
+            HostDisplayScreenToWindow(sx, sy, &x, &y);
+            HostDisplayWindowToScreen(x, y, &x, &y);
+            ok = x == sx && y == sy;
+        }
+        HostDisplayWindowToScreen(0, 0, &x, &y);
+        /* (the black bars: their pixels are outside the picture) */
+        ok = ok && (x0 - w / 640.0 >= 1 ? x < 0 : x == 0) && (y0 - h / 400.0 >= 1 ? y < 0 : y == 0);
+        if (ok && k == 0)
+            ok = window_pixels(window);
+        snprintf(what, sizeof(what), "window %dx%d: picture %dx%d at %d,%d", ww, wh, w, h,
+                 x0, y0);
+        check(ok, what);
+    }
 }
 
 int HostDisplayTest(void)
@@ -296,6 +400,7 @@ int HostDisplayTest(void)
     test_fill();
     test_registers();
     test_pointer();
+    test_window();
 
     if (font) {
         text(4, 8, "HOST DISPLAY TEST", 0x18);

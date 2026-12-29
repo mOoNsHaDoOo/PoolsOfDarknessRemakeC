@@ -196,7 +196,8 @@ la forma host di `BlitStart` (`src/blit_start.c`).
   (pixel più a sinistra nel bit 7).
 * `HostDisplayPresent()` converte lo schermo davanti (l'ultimo aperto o
   portato davanti con `ScreenToFront`) con la palette di `LoadRGB4` in una
-  superficie 320x200 e la copia nella finestra SDL ingrandita 3 volte.  La
+  superficie 320x200 e la copia nella finestra SDL ingrandita 3 volte
+  (fase 7: finestra ridimensionabile, schermo intero).  La
   chiamano `ScreenToFront` e (fase 2, tempo) il vertical blank.
 * `POD_SCREENSHOT=file.bmp`: l'ultimo fotogramma (320x200, un pixel per
   pixel) è salvato alla fine del programma, anche con
@@ -381,7 +382,8 @@ Tutto in un solo thread (il codice del gioco non è rientrante), in
   preso il carattere precedente, così l'ordine resta giusto fra le due
   console); `CMD_WRITE` (solo il cursore spento) è ignorata.
 * **gameport.device** (mai usato dal gioco): nessun joystick,
-  `GPD_READEVENT` non finisce mai (finché `AbortIO`).
+  `GPD_READEVENT` non finisce mai (finché `AbortIO`).  Fase 7: il joystick
+  di un game controller di SDL.
 * **audio.device** (il suono vero è della fase 4, "Suono"): allocazione dei canali
   (`alloc_key`, `io_Unit` dalla mappa), una `CMD_WRITE` finisce quando i
   suoi campioni sarebbero stati suonati (`lunghezza × periodo / 3546895`
@@ -436,9 +438,8 @@ task della musica gira a ~100 Hz, la CPU è quasi ferma nelle attese,
 `SDL_QUIT` (anche SIGINT/SIGTERM) chiude con codice 0 e `POD_SCREENSHOT`
 viene salvato.
 
-Resta: il joystick (gameport.device con un game controller di SDL), le
-tastiere non US (la keymap è US e i tasti si leggono per posizione).  Il
-suono è della fase 4 ("Suono").
+Il suono è della fase 4 ("Suono"); il joystick e le tastiere non US della
+fase 7 ("Finestra, tastiera, controller e suono").
 
 ## Fase 3
 
@@ -1325,7 +1326,159 @@ code page del sistema).
 
 ## Fase 7 (rifinitura)
 
-### macOS e prove senza i file del gioco
+### Finestra, tastiera, controller e suono (r1)
+
+Ciò che il giocatore vede e tocca: `host/display.c`, `host/events.c`,
+`host/audio.c`, `host/devices.c` (console e gameport), con le prove in
+`host/display_test.c` e `host/tests/p2c_test.c`.  Il comportamento di
+default resta scriptabile: le foto (`POD_SCREENSHOT`, `POD_SHOTS`,
+`shot:`) sono sempre il fotogramma 320x200 del gioco, non la finestra
+ingrandita, e i tasti di `POD_KEYS` si leggono per posizione come prima.
+
+**Finestra** (`host/display.c`):
+
+* Ridimensionabile; il fotogramma è disegnato con un `SDL_Renderer` (una
+  texture 320x200 ingrandita senza filtro, pixel più vicino; se il renderer
+  non c'è, con `SDL_BlitScaled` nella superficie della finestra) nel
+  rettangolo più grande con le sue proporzioni, centrato, con bande nere.
+* `POD_ASPECT=square` (default: un pixel dell'Amiga è un quadrato del PC,
+  i pixel restano tutti uguali) o `amiga` (320x200 riempie un'immagine 4:3
+  come su un monitor NTSC: il pixel è 1,2 volte più alto che largo; con un
+  ingrandimento non intero alcune righe sono più alte di altre).
+* `POD_INTEGER=1`: solo ingrandimenti interi (con `amiga` ogni pixel è
+  n × round(1,2 n), cioè 4×5 su 1920x1080); se la finestra è più piccola
+  del fotogramma, quello che ci sta.
+* `POD_SCALE=n`: la finestra n volte il fotogramma all'avvio; senza, il
+  più grande multiplo intero che sta nell'area utile del desktop con 40
+  pixel per la barra del titolo (5 su 1920x1080, 3 su 1024x768).
+* `POD_FULLSCREEN=1`: schermo intero all'avvio (`SDL_WINDOW_FULLSCREEN_DESKTOP`,
+  la risoluzione del desktop non cambia); **F11** e **Alt+Invio**
+  passano da finestra a schermo intero e ritorno.  F11 prima era il tasto
+  Help dell'Amiga: il gioco non lo usa (`GetKey` dà 0 per `CSI ? ~`).
+* Il mouse: le posizioni della finestra tornano ai pixel del fotogramma
+  attraverso lo stesso rettangolo (`HostDisplayWindowToScreen`), le bande
+  nere vanno al bordo più vicino.  Il puntatore resta quello di prima: il
+  cursore SDL fatto dallo sprite di `SetPointer` (sprite vuoto = nessun
+  cursore, `ClearPointer` = cursore di sistema, come l'Amiga mostra e
+  nasconde lo sprite 0), ora ingrandito come l'immagine (rifatto quando la
+  finestra cambia misura).
+* Il titolo della finestra mostra per 2 s il volume cambiato ("volume
+  60%") e "muted" finché il suono è spento.
+
+**Tastiera** (`host/events.c`, `host/devices.c`): il gioco legge i
+caratteri dalla console (`GetKey`) e dall'input handler solo lo shift.  I
+tasti vanno all'input handler per posizione (il codice raw del tasto
+Amiga nello stesso posto, tastiera US), ma i **caratteri** seguono la
+tastiera dell'utente: per un tasto del blocco principale (raw `$00-$3A`,
+non il tastierino) la console riceve il carattere dell'evento
+`SDL_TEXTINPUT` di SDL invece di quello della keymap US, così su AZERTY,
+QWERTZ o italiana si ottiene la lettera (o il simbolo, anche con AltGr)
+che si preme; solo l'ASCII stampabile (il gioco non ha altro).  Restano
+per posizione: Ctrl senza AltGr (Ctrl-C), il tastierino (rimappato dal
+gioco per i movimenti), frecce, tasti funzione, Esc, Invio, spazio, e i
+tasti di `POD_KEYS` (campo `windowID` degli eventi dello script).  Il
+testo di un tasto letto per posizione è scartato (il tastierino non
+scrive anche la cifra).  Finché SDL non ha dato nessun testo (un sistema
+che non lo manda) un tasto senza testo dopo 100 ms dà il carattere US;
+dopo, un tasto senza testo (un tasto morto) non scrive niente.  Le
+lettere accentate composte non arrivano (non sono ASCII).
+`POD_KEYMAP=us`: tutto per posizione, come prima.  Scelta: la keymap
+posizionale tiene i tasti del gioco (tastierino, frecce) dove stanno sulla
+tastiera dell'Amiga, il testo di SDL dà i caratteri giusti dei nomi e
+delle risposte senza tabelle per ogni tastiera.
+
+**Tasti dell'host** (non arrivano al gioco, che non li usa): F11 e
+Alt+Invio schermo intero, **PagSu**/**PagGiù** volume ±10, **F12** suono
+spento/acceso.
+
+**Game controller** (`SDL_GameController`, aggiunto e tolto a caldo;
+`POD_JOYSTICK=0`: il sottosistema non parte): il gioco non apre mai il
+joystick (`OpenGamePort` non è chiamata, docs/UNUSED.md), quindi il
+controller fa mouse e tasti:
+
+| controller | gioco |
+|---|---|
+| stick sinistro (o destro) | puntatore (fino a 6 pixel per vertical blank, risposta quadratica, zona morta 8000) |
+| A / B | tasto sinistro / destro del mouse |
+| croce | frecce (ripetute dopo 400 ms, ogni 100 ms) |
+| X, Start | Invio |
+| Y, Back | Esc |
+
+Lo stick sposta anche il cursore dell'host (`SDL_WarpMouseInWindow`, solo
+con la finestra attiva), perché il puntatore che si vede è il cursore SDL.
+`gameport.device` ora c'è davvero: `GPD_SETCTYPE`/`GPD_ASKCTYPE`,
+`GPD_SETTRIGGER`/`GPD_ASKTRIGGER`, `CMD_CLEAR`; con un tipo joystick
+impostato dal gioco (`GPCT_ABSJOYSTICK` come in `OpenGamePort`) la croce
+(o lo stick sinistro) e A diventano il joystick: `GPD_READEVENT` finisce
+al cambio successivo di direzione o tasto voluto dal trigger, con una
+`struct JoyEvent` (`IECLASS_RAWMOUSE`, `IECODE_LBUTTON` e rilascio,
+x/y −1, 0, 1), e non vanno più a mouse e frecce.  Il timeout del trigger
+non è fatto.
+
+**Suono** (`host/audio.c`): `POD_VOLUME=0..100` (default 100) è il volume
+dell'uscita SDL, non di `POD_WAV` (che resta il suono dell'Amiga, per i
+confronti); l'ampiezza è (volume/100)², così 50 suona circa la metà
+(−12 dB); il guadagno arriva al valore nuovo in circa 10 ms (nessun
+clic); spento, l'emulazione continua.  `POD_FOCUS_MUTE=1`: niente suono
+mentre la finestra non ha il focus (non è il default: non serve
+all'emulazione).
+
+**Finestra ridotta a icona**: il gioco si ferma (`POD_PAUSE=0`: no).
+L'orologio dell'host si ferma con lui (`counter_start` avanza del tempo
+della pausa), quindi per il gioco non passa tempo: vertical blank,
+`TR_ADDREQUEST`, musica e `TR_GETSYSTIME` riprendono da dove erano, il
+dispositivo audio è in pausa e riparte con la coda che aveva.  Innocuo
+per i tempi del gioco; l'ora di `TR_GETSYSTIME` resta indietro della
+durata della pausa (il gioco la usa solo per il seme).
+
+**Correzioni**: `POD_TEST_DISPLAY` lasciava acceso il DMA del canale audio
+1 (prova di DMACON).  Il sottosistema dei controller parte prima che
+l'orologio cominci: sotto wine ci mette quasi 100 ms, e partito dopo
+faceva recuperare al primo poll i vertical blank di quel tempo (la prova
+`vblank` ne contava 28 invece di 25).
+
+**Prove**:
+
+* `tools/host_test_p2c.sh` (anche `win`): oltre alle prove di prima,
+  `layout` (tasti con il loro `SDL_TEXTINPUT`: AZERTY, shift, AltGr, un
+  tasto morto, Ctrl-C, il tastierino, lo spazio, il carattere US prima
+  che arrivi testo), `keymap_us`, `pad` (croce, A, X, lo stick che sposta
+  il puntatore), `gameport` (`GPD_READEVENT` dal controller), `pause` (400
+  ms da ridotta a icona: il gioco ne vede meno di 100), `host_keys`
+  (volume, muto, F11: niente al gioco); eventi SDL iniettati con
+  `SDL_PushEvent`.
+* `POD_TEST_DISPLAY=1` prova anche la finestra (driver dummy) a sei
+  misure: immagine centrata, proporzioni di `POD_ASPECT`, multipli interi
+  con `POD_INTEGER=1`, il viaggio pixel → finestra → pixel, i pixel letti
+  dal renderer uguali a quelli del fotogramma, le bande nere; da provare
+  con le quattro combinazioni:
+
+```bash
+for a in "" POD_ASPECT=amiga POD_INTEGER=1 "POD_INTEGER=1 POD_ASPECT=amiga"; do
+    env $a SDL_VIDEODRIVER=dummy POD_TEST_DISPLAY=1 POD_DATA=hd build/host/pod
+done
+```
+
+* Su un X vero (Xvfb con `SDL_VIDEODRIVER=x11`, clic di `xdotool`): con la
+  finestra portata a 1000x700 i clic al centro e negli angoli arrivano al
+  gioco a 160,100, 0,0 e 319,199; F11 porta a 1280x1024 (immagine
+  1280x800 a 0,112) e il clic al centro dà ancora 160,100; Alt+Invio
+  torna alla finestra.  Gli eventi `SDL_TEXTINPUT` arrivano subito dopo il
+  tasto e la console usa il loro carattere (la tastiera di Xvfb qui non si
+  lascia cambiare in AZERTY: la parte della tastiera è provata con gli
+  eventi iniettati).
+* Suono con `SDL_AUDIODRIVER=disk`: con `POD_VOLUME=50` il file del driver
+  ha RMS e picco 0,25 volte quelli con 100, il WAV di `POD_WAV` è uguale.
+* Gli script `POD_SEED=0x1234 POD_KEYS` della partita A (p5b) e della
+  creazione col mouse (p6a, fino al nome): foto identiche byte per byte a
+  quelle di prima, su Linux e su Windows (wine).
+
+Resta: provare tastiere vere non US, un controller vero, la riduzione a
+icona con un window manager e l'audio su una scheda vera (qui solo
+eventi iniettati, Xvfb e i driver `dummy`/`disk`); il timeout del trigger
+di gameport.device.
+
+### macOS e prove senza i file del gioco (r3)
 
 `tests/portable/` (nuovo), `.github/workflows/port.yml` (nuovo),
 `host/mac/` (nuovo: `Info.plist`, `launcher.sh`, `make_app.sh`),
