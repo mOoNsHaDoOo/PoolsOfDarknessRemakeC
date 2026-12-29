@@ -104,7 +104,8 @@ HOST_FLAGS     = -DPOD_HOST -include host/sasc_host.h -Iinclude -Ihost $(HOST_PI
 HOST_CLANG_NO  = $(if $(findstring clang,$(HOST_CC)),-Wno-varargs -Wno-unused-but-set-variable \
                  -Wno-sometimes-uninitialized)
 HOST_CFLAGS    = -std=c89 $(HOST_FLAGS) $(HOST_CLANG_NO)
-HOST_LAYER_CFLAGS = -std=gnu99 $(HOST_FLAGS) $(HOST_SDL_CFLAGS)
+# (POD_HOST_LAYER: host/sasc_host.h leaves the SAS/C keywords to host/host.h)
+HOST_LAYER_CFLAGS = -std=gnu99 -DPOD_HOST_LAYER $(HOST_FLAGS) $(HOST_SDL_CFLAGS)
 HSRC           = $(wildcard host/*.c)
 HOBJ           = $(patsubst src/%.c,$(HOST_DIR)/src/%.o,$(CSRC)) \
                  $(patsubst host/%.c,$(HOST_DIR)/host/%.o,$(HSRC)) $(HOST_DIR)/hostdata.o \
@@ -115,7 +116,7 @@ host: $(HOST_DIR)/pod
 $(HOST_DIR)/src $(HOST_DIR)/host:
 	mkdir -p $@
 
-$(HOST_DIR)/src/%.o: src/%.c $(wildcard include/*.h) host/sasc_host.h | $(HOST_DIR)/src
+$(HOST_DIR)/src/%.o: src/%.c $(wildcard include/*.h) host/sasc_host.h host/sasc_keywords.h | $(HOST_DIR)/src
 	$(HOST_CC) $(HOST_CFLAGS) -c $< -o $@
 
 $(HOST_DIR)/host/%.o: host/%.c $(wildcard include/*.h) $(wildcard host/*.h) | $(HOST_DIR)/host
@@ -127,7 +128,7 @@ $(HOST_DIR)/hostdata.c: orig/pod.exe tools/gen_hostdata.py tools/names.json $(CS
 	python3 tools/gen_hostdata.py orig/pod.exe $@ 2> $(HOST_DIR)/hostdata.log
 
 # (in the order of the original: the game reads past the end of some tables)
-$(HOST_DIR)/hostdata.o: $(HOST_DIR)/hostdata.c host/sasc_host.h
+$(HOST_DIR)/hostdata.o: $(HOST_DIR)/hostdata.c host/sasc_host.h host/sasc_keywords.h
 	$(HOST_CC) $(HOST_CFLAGS) $(HOST_DATA_ORDER) -c $< -o $@
 
 # phase 3: the tables of the records of the files (host/records.c)
@@ -135,7 +136,7 @@ $(HOST_DIR)/records_table.c: tools/gen_records.py tools/gen_hostdata.py tools/st
                              $(wildcard include/*.h) | $(HOST_DIR)/src
 	python3 tools/gen_records.py $@
 
-$(HOST_DIR)/records_table.o: $(HOST_DIR)/records_table.c host/sasc_host.h
+$(HOST_DIR)/records_table.o: $(HOST_DIR)/records_table.c host/sasc_host.h host/sasc_keywords.h
 	$(HOST_CC) $(HOST_CFLAGS) -c $< -o $@
 
 $(HOST_DIR)/pod: $(HOBJ)
@@ -158,7 +159,7 @@ SDL2_MINGW    ?= $(lastword $(sort $(wildcard /home/user/sdl2-mingw/SDL2-*/x86_6
 WIN_FLAGS      = -DPOD_HOST -include host/sasc_host.h -Iinclude -Ihost \
                  -fno-strict-aliasing -fwrapv -Wall -Wextra -Wno-unused-parameter $(HOST_OPT)
 WIN_CFLAGS     = -std=c89 $(WIN_FLAGS)
-WIN_LAYER_CFLAGS = -std=gnu99 $(WIN_FLAGS) -I$(SDL2_MINGW)/include/SDL2
+WIN_LAYER_CFLAGS = -std=gnu99 -DPOD_HOST_LAYER $(WIN_FLAGS) -I$(SDL2_MINGW)/include/SDL2
 WIN_LDFLAGS    = -mconsole
 WIN_LIBS       = -L$(SDL2_MINGW)/lib -lmingw32 -lSDL2main -lSDL2 -lm
 WOBJ           = $(patsubst src/%.c,$(WIN_DIR)/src/%.o,$(CSRC)) \
@@ -170,7 +171,7 @@ win: $(WIN_DIR)/pod.exe $(WIN_DIR)/SDL2.dll
 $(WIN_DIR)/src $(WIN_DIR)/host:
 	mkdir -p $@
 
-$(WIN_DIR)/src/%.o: src/%.c $(wildcard include/*.h) host/sasc_host.h | $(WIN_DIR)/src
+$(WIN_DIR)/src/%.o: src/%.c $(wildcard include/*.h) host/sasc_host.h host/sasc_keywords.h | $(WIN_DIR)/src
 	$(WIN_CC) $(WIN_CFLAGS) -c $< -o $@
 
 $(WIN_DIR)/host/%.o: host/%.c $(wildcard include/*.h) $(wildcard host/*.h) | $(WIN_DIR)/host
@@ -180,14 +181,14 @@ $(WIN_DIR)/hostdata.c: orig/pod.exe tools/gen_hostdata.py tools/names.json $(CSR
                        $(wildcard include/*.h) | $(WIN_DIR)/src
 	python3 tools/gen_hostdata.py orig/pod.exe $@ 2> $(WIN_DIR)/hostdata.log
 
-$(WIN_DIR)/hostdata.o: $(WIN_DIR)/hostdata.c host/sasc_host.h
+$(WIN_DIR)/hostdata.o: $(WIN_DIR)/hostdata.c host/sasc_host.h host/sasc_keywords.h
 	$(WIN_CC) $(WIN_CFLAGS) -fno-toplevel-reorder -c $< -o $@
 
 $(WIN_DIR)/records_table.c: tools/gen_records.py tools/gen_hostdata.py tools/structs.json \
                             $(wildcard include/*.h) | $(WIN_DIR)/src
 	python3 tools/gen_records.py $@
 
-$(WIN_DIR)/records_table.o: $(WIN_DIR)/records_table.c host/sasc_host.h
+$(WIN_DIR)/records_table.o: $(WIN_DIR)/records_table.c host/sasc_host.h host/sasc_keywords.h
 	$(WIN_CC) $(WIN_CFLAGS) -c $< -o $@
 
 $(WIN_DIR)/pod.exe: $(WOBJ)
