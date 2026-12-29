@@ -891,9 +891,6 @@ detto):
   così uguali.  Su un vero disco AmigaDOS l'ordine sarebbe quello della
   tabella di hash.
 
-Resta: il caveau di una città e "Human change class" ("Train character" e
-il deposito del saggio: parte p6b).
-
 ### Gioco e demo (p5b)
 
 `host/main.c`; nei sorgenti `TimerSeed` (`blitter.c`), `MonsterTurn`
@@ -958,9 +955,6 @@ avanti):
 
 Con `POD_SEED` la demo gira sull'host per 25 minuti con semi diversi senza
 cadere.
-
-Resta: il caveau di una città (botteghe e combattimento in gioco: parte
-p6b).
 
 ### Il mouse in FS-UAE (p6a)
 
@@ -1102,9 +1096,7 @@ DISPLAY_NUM=84 tools/uae_hd.sh hd2 u 3000 0 "w60000 $K"   # hd2/pod: build/pod c
 python3 tools/screen_compare.py --dirs h u -o diff
 ```
 
-Resta: il caveau di una città (lo script ECL non è stato trovato), salire
-di livello ("Train character" con i personaggi della partita C non fa
-niente), la fuga dal combattimento, il mouse nelle botteghe.
+Resta: la fuga dal combattimento, il mouse nelle botteghe.
 
 ## Fase 6 (macOS e Windows)
 
@@ -1864,3 +1856,130 @@ con `SAVE` che non può essere una cartella); i sanitizer sulla build
 Windows; per ottimizzare anche il gioco bisognerebbe dare a gcc e clang
 oggetti che possono sovrapporsi (per esempio dichiarare le tabelle senza
 dimensione), una modifica di molte intestazioni.
+
+## Fase 8 (copertura del gioco)
+
+### Crescita dei personaggi e caveau (g1)
+
+`tools/edit_save.py` (nuovo: modifica una copia di una partita salvata);
+nessuna differenza da correggere, né nell'host né nei sorgenti.  Tutto con
+i tasti, `POD_SEED=0x1234` sull'host e in FS-UAE la copia di `build/pod`
+con il seme (p5b: a `$A990` del file, `move.l #$1234,d0; rts`).
+
+**Dove sono** (`tools/ecldis.py` su `ECL.GLB`, le mappe da `GEO.GLB`):
+
+* Il caveau è `VaultMenu`: lo apre `COMBAT` senza mostri quando lo script
+  ha messo `building_is_vault` ($31) a 1.  Lo fanno tre programmi: l'area
+  18 (blocco 7), il saggio Elminster, con STORAGE (il "deposito del
+  saggio" è quindi il caveau); l'area 24 (blocco 13), Phlan dopo la
+  vittoria, dove Rolf al molo offre CHALLENGE SHIP, FINE SHIP, HOLD,
+  LEAVE e HOLD apre il caveau; l'area 1 (blocco 1), il "jumper" dei
+  programmatori (TRAIN, VAULT, STORE...), che si raggiunge solo dalle sue
+  arene (aree 2 e 3), a loro volta raggiungibili solo da lì: non fa parte
+  del gioco.  L'area 24 c'è solo con `bane_crystal_destroyed` ($2EE)
+  diverso da 0, cioè alla fine del gioco: prima lo stesso script manda
+  all'area 16 (la Phlan di sempre) e la mappa del mondo (17) alla 25.
+  Rolf è l'evento 1 della mappa 16 (riga 0, colonna 13): arrivando lì
+  verso nord, con il muro davanti.  Il caveau legge `Vault<partita>.DAT`
+  la prima volta, poi scrive e rilegge `VaultT.DAT`; salvando, la partita
+  ne fa `Vault<lettera>.DAT`.
+* L'addestramento: gli script mettono `training_allowed` ($30) a 127 e
+  chiamano `PROGRAM 0`, il menu del party con TRAIN CHARACTER e HUMAN
+  CHANGE CLASS attivi (aree 16, 17, 18, 19, 21, 24, 25, 26, 27, 39, 40,
+  52; da Elminster è TRAIN).  `TrainCharacter` alza una classe quando
+  l'esperienza arriva al livello seguente (`ExperienceForLevel`:
+  `XpTable` fino all'11, poi una somma fissa per livello).  Nella partita
+  C nessuno ci arriva: Saint Eric, paladino 28, ha 7.195.272 punti e il 29
+  ne chiede 7.350.000; gli altri sono tutti sotto di 100.000-700.000.  Il
+  gioco quindi dice che l'esperienza non basta e passa al seguente: per
+  questo "Train character" sembrava non fare niente (lo stesso
+  sull'Amiga).
+* HUMAN CHANGE CLASS (`DualClassMenu`): un umano che non ha mai cambiato
+  classe, con 15 in ogni caratteristica della sua classe e 17 in quelle
+  della nuova, e l'allineamento adatto.  Nella partita C tutti gli umani
+  hanno 18 ovunque: basta la partita com'è.
+
+**Le partite di prova** (copie, fuori da git; `hd`: una copia di
+`build/uae/hd`):
+
+```bash
+C=build/uae/hd/SAVE/SavGamC.pty
+# addestramento: esperienza per il livello seguente a 4 dei 6 membri
+python3 tools/edit_save.py $C hdT/SAVE/SavGamC.pty m0.experience=7400000 \
+    m1.experience=6900000 m2.experience=6800000 m4.experience=3800000
+# caveau di Phlan: area 24 (mappa 16, aspetto 4), cristallo distrutto,
+# il party a 13,1 verso nord (un passo sotto Rolf)
+python3 tools/edit_save.py $C hdV/SAVE/SavGamC.pty v013=16 v0C6=16 v016=24 \
+    v03A=4 v2EE=1 pos=13,1,0
+python3 tools/edit_save.py $C      # i membri: nome, razza, esperienza, livelli
+```
+
+La partita caricata con l'area 24 riprende come se il party fosse
+arrivato a Phlan a piedi: `ReadSaveGame` rilegge la mappa e i muri
+(`area_map_request`, il gruppo di muri 1 è quello di Phlan e della
+partita C), e lo script d'inizio dell'area 24, con `current_area` già 24,
+non rifà l'ingresso.
+
+**Risultato** (build Amiga del C in FS-UAE contro l'host, tutte 0%; i
+file salvati con `tools/check_records.py`):
+
+* Addestramento (partita `hdT`): Saint Eric paladino 29, Wally ranger 30
+  (nessuna lista di incantesimi: non ce n'è da imparare), Jimmi mago 28 (la
+  lista "spells to choose", impara BLINK), Donald e Rev senza esperienza
+  sufficiente, Goofey ladro 27, poi HUMAN CHANGE CLASS (la lista delle
+  classi, FIGHTER: Wally guerriero di livello 1 con il ranger 30 come
+  classe precedente), SAVE CURRENT GAME nella partita F: 20 schermate
+  identiche; `SavGamF.pty` e `VaultF.DAT` uguali campo per campo (i punti
+  ferita nuovi sono tirati a caso: stesso seme, stessi numeri).
+* Il caveau di Phlan (partita `hdV`): Rolf e i suoi tre testi, HOLD, il
+  menu (VIEW POOL MONEY ITEMS EXIT), VIEW, ITEMS con DEPOSIT dell'arco,
+  MONEY con 100 platini depositati, POOL, TAKE (la lista degli oggetti,
+  MONEY, 50 gioielli ripresi), EXIT, "Anything else?", LEAVE, il campo e
+  SAVE nella partita F: 31 schermate identiche; `VaultF.DAT` identico
+  byte per byte, `VaultT.DAT` e `SavGamF.pty` uguali campo per campo.
+* Il deposito del saggio (partita C com'è): STORAGE, DEPOSIT dell'arco
+  (un secondo DEPOSIT, sulla corazza indossata, la lascia dov'è), MONEY
+  100 platini, TAKE dell'arco, l'uscita, REST e SAVE nella partita F: 17
+  schermate identiche, i tre file uguali.
+* Come sull'Amiga, dopo NO alla domanda dell'addestramento o dopo
+  l'ultimo membro la riga evidenziata della lista non segue il membro
+  corrente (che è già il seguente: HUMAN CHANGE CLASS subito dopo vale per
+  lui), e uscendo dalle liste del caveau resta sullo schermo il testo di
+  prima.
+
+```bash
+L="esc ws p w4000 ws3000 l w4000 ws3000 p w4000 ws3000"
+G="$L c w60000 ws b w25000 x return w30000 ws"     # partita C, il diario
+# addestramento e cambio di classe (partita hdT)
+T="$G t w4000 ws3000 t w4000 ws3000 y w4000 ws3000 t w4000 ws3000 y w4000 ws3000 \
+   t w4000 ws3000 y w4000 ws3000 return w4000 ws3000 t w4000 ws3000 t w4000 ws3000 \
+   y w4000 ws3000 t w4000 ws3000 t w4000 ws3000 n w4000 ws3000 h w4000 ws3000 \
+   down w4000 ws3000 return w4000 ws3000 s w4000 ws3000 f w10000 ws3000 n w10000 ws3000"
+# il caveau di Phlan (partita hdV)
+V="$G up w4000 ws3000 return w4000 ws3000 return w4000 ws3000 return w4000 ws3000 \
+   h w10000 ws3000 v w4000 ws3000 esc w4000 ws3000 i w4000 ws3000 d w4000 ws3000 \
+   esc w4000 ws3000 m w4000 ws3000 return w4000 ws3000 t:100 return w4000 ws3000 \
+   esc w4000 ws3000 p w4000 ws3000 t w4000 ws3000 i w4000 ws3000 esc w4000 ws3000 \
+   m w4000 ws3000 return w4000 ws3000 t:50 return w4000 ws3000 esc w4000 ws3000 \
+   esc w4000 ws3000 e w10000 ws3000 l w4000 ws3000 return w10000 ws3000 \
+   e w10000 ws3000 s w4000 ws3000 f w25000 ws3000 n w10000 ws3000"
+# il deposito del saggio (partita C)
+D="$G s w10000 ws3000 i w4000 ws3000 d w4000 ws3000 down w4000 ws3000 down w4000 ws3000 \
+   d w4000 ws3000 esc w4000 ws3000 m w4000 ws3000 return w4000 ws3000 t:100 return \
+   w4000 ws3000 esc w4000 ws3000 t w4000 ws3000 i w4000 ws3000 t w4000 ws3000 \
+   esc w4000 ws3000 esc w4000 ws3000 e w10000 ws3000 r w10000 ws3000 s w4000 ws3000 \
+   f w25000 ws3000 n w10000 ws3000"
+SDL_VIDEODRIVER=dummy POD_SEED=0x1234 POD_DATA=hdT POD_SHOTDIR=h POD_KEYS="w3000 $T w500 quit" \
+    build/host/pod
+DISPLAY_NUM=61 tools/uae_hd.sh hdUT u 3000 0 "w60000 $T"   # hdUT: hdT con pod col seme
+python3 tools/screen_compare.py --dirs h u -o diff
+python3 tools/check_records.py hdUT/SAVE/SavGamF.pty hdT/SAVE/SavGamF.pty \
+    hdUT/SAVE/VaultF.DAT hdT/SAVE/VaultF.DAT
+```
+
+(Nelle prove c'era un `shot:` dopo ogni passo.)  Sull'host le attese
+lunghe si possono accorciare (`w4000` al posto di `w25000`-`w60000`): le
+schermate e i file restano gli stessi, l'host ci mette 40 secondi invece
+di 5 minuti; FS-UAE vuole le attese intere (12-15 minuti a prova).
+
+Resta: il "jumper" dell'area 1 (fuori dal gioco) non è stato provato.
