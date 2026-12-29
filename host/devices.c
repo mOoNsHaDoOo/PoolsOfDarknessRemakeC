@@ -9,7 +9,10 @@
  *                    with the key map (CD_ASKKEYMAP gives a US map, the game
  *                    changes the keypad with CD_SETKEYMAP); CMD_WRITE is
  *                    thrown away
- *   gameport.device  no joystick: GPD_READEVENT never completes
+ *   gameport.device  the joystick of an SDL game controller (phase 7,
+ *                    host/events.c): GPD_SETCTYPE, GPD_ASKCTYPE,
+ *                    GPD_SETTRIGGER, GPD_ASKTRIGGER, GPD_READEVENT
+ *                    completed with the next change of button or direction
  *   audio.device     channels are allocated; the writes are played by
  *                    Paula (host/audio.c, phase 4) and complete when their
  *                    samples have been played; ADCMD_PERVOL, CMD_FLUSH,
@@ -61,6 +64,18 @@
 
 #define GPD_READEVENT  9
 #define GPD_ASKCTYPE   10
+#define GPD_SETCTYPE   11
+#define GPD_ASKTRIGGER 12
+#define GPD_SETTRIGGER 13
+#define GPCT_ABSJOYSTICK  3
+#define GPCT_RELJOYSTICK  2
+#define GPTF_DOWNKEYS  1
+#define GPTF_UPKEYS    2
+#define IECLASS_RAWMOUSE  2
+#define IECODE_LBUTTON    0x68
+#define IECODE_UP_PREFIX  0x80
+#define IECODE_NOBUTTON   0xff
+#define JOY_QUEUE      16
 
 #define ADCMD_FREE      9
 #define ADCMD_FINISH    11
@@ -505,6 +520,20 @@ void HostConsoleRawKey(int code, int qualifier)
     console_put(chars, n);
 }
 
+/* phase 7: the characters of a raw key with the key map, without typing
+ * them (out: at least 8); the characters typed by the layout of the host
+ * (host/events.c, the SDL text input) */
+int HostConsoleConvert(int code, int qualifier, char *out)
+{
+    return console_convert(code, qualifier, out);
+}
+
+void HostConsoleChars(const char *chars, int n)
+{
+    if (console_open)
+        console_put(chars, n);
+}
+
 /* gives the next character to a read waiting, unless the game has not
  * taken the last one yet (the order of the keys is kept across the two
  * consoles) */
@@ -567,7 +596,81 @@ static int console_begin(void *request, uint16_t command)
     }
 }
 
-/* ---- gameport.device */
+/* ---- gameport.device (phase 7: the joystick of a game controller) */
+
+static struct {
+    uint8_t type;                       /* GPD_SETCTYPE */
+    struct GamePortTrigger trigger;
+    struct { uint16_t code; int16_t x, y; } queue[JOY_QUEUE];
+    int count;
+    int button, x, y;                   /* the state last reported */
+} gameport;
+
+/* the game reads a joystick (host/events.c: the controller is the
+ * joystick, not the mouse and the cursor keys) */
+int HostGameportJoystickOpen(void)
+{
+    return gameport.type == GPCT_ABSJOYSTICK || gameport.type == GPCT_RELJOYSTICK;
+}
+
+static void gameport_deliver(uint64_t now)
+{
+    struct IOStdRequest *req;
+    struct JoyEvent *ev;
+    int i;
+
+    if (gameport.count == 0)
+        return;
+    for (i = 0; i < pending_count; i++) {
+        if (pending[i].kind != DEV_GAMEPORT)
+            continue;
+        req = pending[i].request;
+        ev = req->data;
+        if (ev != NULL && req->length >= sizeof(*ev)) {
+            memset(ev, 0, sizeof(*ev));
+            ev->event_class = IECLASS_RAWMOUSE;
+            ev->code = gameport.queue[0].code;
+            ev->x = gameport.queue[0].x;
+            ev->y = gameport.queue[0].y;
+            req->actual = sizeof(*ev);
+        }
+        gameport.count--;
+        memmove(&gameport.queue[0], &gameport.queue[1],
+                (size_t)gameport.count * sizeof(gameport.queue[0]));
+        complete(i, 0, now);
+        return;
+    }
+}
+
+/* the button and the direction (-1, 0, 1) of the joystick now: an event
+ * for the reads if the trigger asks for this change */
+void HostGameportJoystick(int button, int x, int y)
+{
+    uint16_t code = IECODE_NOBUTTON;
+    int report = 0;
+
+    if (!HostGameportJoystickOpen())
+        return;
+    if (button != gameport.button) {
+        code = button ? IECODE_LBUTTON : IECODE_LBUTTON | IECODE_UP_PREFIX;
+        report = (gameport.trigger.keys & (button ? GPTF_DOWNKEYS : GPTF_UPKEYS)) != 0;
+    }
+    if ((x != gameport.x && gameport.trigger.x_delta != 0)
+        || (y != gameport.y && gameport.trigger.y_delta != 0))
+        report = 1;
+    gameport.button = button;
+    gameport.x = x;
+    gameport.y = y;
+    HOST_TRACE("gameport: button %d, direction %d,%d%s", button, x, y,
+               report ? "" : " (no trigger)");
+    if (!report || gameport.count == JOY_QUEUE)
+        return;
+    gameport.queue[gameport.count].code = code;
+    gameport.queue[gameport.count].x = (int16_t)x;
+    gameport.queue[gameport.count].y = (int16_t)y;
+    gameport.count++;
+    gameport_deliver(HostMicros());
+}
 
 static int gameport_begin(void *request, uint16_t command)
 {
@@ -575,11 +678,30 @@ static int gameport_begin(void *request, uint16_t command)
 
     switch (command) {
     case GPD_READEVENT:
-        add_pending(request, DEV_GAMEPORT, NEVER);      /* no joystick */
+        add_pending(request, DEV_GAMEPORT, NEVER);      /* until the joystick changes */
+        gameport_deliver(HostMicros());
         return 1;
     case GPD_ASKCTYPE:
         if (req->data != NULL)
-            *(uint8_t *)req->data = 0;  /* GPCT_NOCONTROLLER */
+            *(uint8_t *)req->data = gameport.type;
+        return 0;
+    case GPD_SETCTYPE:
+        if (req->data != NULL)
+            gameport.type = *(uint8_t *)req->data;
+        gameport.count = 0;
+        gameport.button = gameport.x = gameport.y = 0;
+        HOST_TRACE("gameport: controller type %d", gameport.type);
+        return 0;
+    case GPD_ASKTRIGGER:
+        if (req->data != NULL && req->length >= sizeof(gameport.trigger))
+            *(struct GamePortTrigger *)req->data = gameport.trigger;
+        return 0;
+    case GPD_SETTRIGGER:
+        if (req->data != NULL && req->length >= sizeof(gameport.trigger))
+            gameport.trigger = *(struct GamePortTrigger *)req->data;
+        return 0;
+    case CMD_CLEAR:
+        gameport.count = 0;
         return 0;
     default:
         return 0;
@@ -868,4 +990,5 @@ void HostDevicesPoll(uint64_t now)
             i = -1;                     /* the list changed */
         }
     console_deliver(now);
+    gameport_deliver(now);
 }

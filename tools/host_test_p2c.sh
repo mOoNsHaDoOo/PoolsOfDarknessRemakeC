@@ -47,5 +47,11 @@ run console POD_KEYS="a S-b t:Hi return up f1 kp5 S-left esc C-c"
 run input POD_KEYS="m100,50 lc esc rd"
 run audio POD_MUTE=1
 run quit POD_KEYS="w200 quit"
+run layout
+run keymap_us POD_KEYMAP=us
+run pad POD_JOYSTICK=0
+run gameport POD_JOYSTICK=0
+run pause
+run host_keys POD_MUTE=1
 echo "host tests p2c: $failed failed"
 [ $failed -eq 0 ]
