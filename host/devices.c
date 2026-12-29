@@ -11,7 +11,8 @@
  *                    thrown away
  *   gameport.device  the joystick of an SDL game controller (phase 7,
  *                    host/events.c): GPD_SETCTYPE, GPD_ASKCTYPE,
- *                    GPD_SETTRIGGER, GPD_ASKTRIGGER, GPD_READEVENT
+ *                    GPD_SETTRIGGER (with its timeout, phase 8),
+ *                    GPD_ASKTRIGGER, GPD_READEVENT
  *                    completed with the next change of button or direction
  *   audio.device     channels are allocated; the writes are played by
  *                    Paula (host/audio.c, phase 4) and complete when their
@@ -601,10 +602,13 @@ static int console_begin(void *request, uint16_t command)
 static struct {
     uint8_t type;                       /* GPD_SETCTYPE */
     struct GamePortTrigger trigger;
-    struct { uint16_t code; int16_t x, y; } queue[JOY_QUEUE];
+    struct { uint16_t code; int16_t x, y; uint16_t frames; } queue[JOY_QUEUE];
     int count;
     int button, x, y;                   /* the state last reported */
+    uint64_t last;                      /* the time of the last event (or setting) */
 } gameport;
+
+#define GAMEPORT_FRAME_MICROS 20000     /* the trigger counts PAL vertical blanks */
 
 /* the game reads a joystick (host/events.c: the controller is the
  * joystick, not the mouse and the cursor keys) */
@@ -613,12 +617,54 @@ int HostGameportJoystickOpen(void)
     return gameport.type == GPCT_ABSJOYSTICK || gameport.type == GPCT_RELJOYSTICK;
 }
 
+/* an event for the reads: the change, and in the time stamp the vertical
+ * blanks since the last event (the Amiga gives the delta time of a
+ * gameport event in ie_TimeStamp.tv_secs, in frames) */
+static void gameport_queue(uint16_t code, int x, int y, uint64_t now)
+{
+    uint64_t frames = (now - gameport.last) / GAMEPORT_FRAME_MICROS;
+
+    gameport.last = now;
+    if (gameport.count == JOY_QUEUE)
+        return;
+    gameport.queue[gameport.count].code = code;
+    gameport.queue[gameport.count].x = (int16_t)x;
+    gameport.queue[gameport.count].y = (int16_t)y;
+    gameport.queue[gameport.count].frames = frames > 0xffff ? 0xffff : (uint16_t)frames;
+    gameport.count++;
+}
+
+/* the trigger's timeout (GPD_SETTRIGGER, in vertical blanks; 0: none): a
+ * read waiting that long with no change ends with an event that has no
+ * change (IECODE_NOBUTTON, the direction held) and the timeout as its
+ * time, as the Amiga reports the joystick at least that often */
+static void gameport_timeout(uint64_t now)
+{
+    int i;
+
+    if (gameport.trigger.timeout == 0 || gameport.count != 0 || !HostGameportJoystickOpen()
+        || now - gameport.last < (uint64_t)gameport.trigger.timeout * GAMEPORT_FRAME_MICROS)
+        return;
+    for (i = 0; i < pending_count; i++)
+        if (pending[i].kind == DEV_GAMEPORT)
+            break;
+    if (i == pending_count) {
+        gameport.last = now;            /* (no read: the count starts again) */
+        return;
+    }
+    HOST_TRACE("gameport: timeout (%u frames)", gameport.trigger.timeout);
+    gameport_queue(IECODE_NOBUTTON, gameport.x, gameport.y,
+                   gameport.last + (uint64_t)gameport.trigger.timeout * GAMEPORT_FRAME_MICROS);
+}
+
 static void gameport_deliver(uint64_t now)
 {
     struct IOStdRequest *req;
     struct JoyEvent *ev;
+    uint32_t secs;
     int i;
 
+    gameport_timeout(now);
     if (gameport.count == 0)
         return;
     for (i = 0; i < pending_count; i++) {
@@ -632,6 +678,8 @@ static void gameport_deliver(uint64_t now)
             ev->code = gameport.queue[0].code;
             ev->x = gameport.queue[0].x;
             ev->y = gameport.queue[0].y;
+            secs = gameport.queue[0].frames;
+            memcpy(ev->time, &secs, sizeof(secs));      /* tv_secs, tv_micro 0 */
             req->actual = sizeof(*ev);
         }
         gameport.count--;
@@ -663,12 +711,9 @@ void HostGameportJoystick(int button, int x, int y)
     gameport.y = y;
     HOST_TRACE("gameport: button %d, direction %d,%d%s", button, x, y,
                report ? "" : " (no trigger)");
-    if (!report || gameport.count == JOY_QUEUE)
+    if (!report)
         return;
-    gameport.queue[gameport.count].code = code;
-    gameport.queue[gameport.count].x = (int16_t)x;
-    gameport.queue[gameport.count].y = (int16_t)y;
-    gameport.count++;
+    gameport_queue(code, x, y, HostMicros());
     gameport_deliver(HostMicros());
 }
 
@@ -690,6 +735,7 @@ static int gameport_begin(void *request, uint16_t command)
             gameport.type = *(uint8_t *)req->data;
         gameport.count = 0;
         gameport.button = gameport.x = gameport.y = 0;
+        gameport.last = HostMicros();
         HOST_TRACE("gameport: controller type %d", gameport.type);
         return 0;
     case GPD_ASKTRIGGER:
@@ -699,9 +745,11 @@ static int gameport_begin(void *request, uint16_t command)
     case GPD_SETTRIGGER:
         if (req->data != NULL && req->length >= sizeof(gameport.trigger))
             gameport.trigger = *(struct GamePortTrigger *)req->data;
+        gameport.last = HostMicros();
         return 0;
     case CMD_CLEAR:
         gameport.count = 0;
+        gameport.last = HostMicros();
         return 0;
     default:
         return 0;
@@ -881,6 +929,10 @@ static void begin_io(void *request, const char *how)
     struct Req r;
     int result;
 
+    if (request == NULL) {              /* (an Amiga would crash: nothing to do) */
+        HOST_TRACE("%s(NULL)", how);
+        return;
+    }
     view(request, &r);
     *r.error = 0;
     switch (r.kind) {

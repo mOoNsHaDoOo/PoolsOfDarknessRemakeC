@@ -14,7 +14,7 @@
  * screen (the goal of phase 1).
  * POD_SCREENSHOT=file.bmp, POD_TEST_DISPLAY=1: see host/display.c.
  * POD_TEST_RECORDS=1: see host/records_test.c.
- * POD_WAV=file.wav, POD_MUTE=1, POD_STEREO, POD_FILTER, POD_AUDIO_MS: the
+ * POD_WAV=file.wav, POD_MUTE=1, POD_STEREO, POD_FILTER, POD_RESAMPLE, POD_AUDIO_MS: the
  * sound, see host/audio.c; POD_TEST_SOUND=1: see host/sound_test.c.
  * POD_SEED=n: the seed of the random numbers (TimerSeed) is n instead of
  * the time of the start, for comparisons with an Amiga build that does the

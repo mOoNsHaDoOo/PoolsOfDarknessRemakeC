@@ -785,9 +785,7 @@ l'host è circa 3 dB più forte (scala dell'uscita diversa) e nessun
 campione satura.  Nella demo, in combattimento, si sentono gli effetti
 degli incantesimi (`PlaySample` sui canali 0 e 1).
 
-Resta: un filtro più fedele per i periodi bassi (sopra 22 kHz di frequenza
-dei campioni Paula ha aliasing che il filtro a box attenua solo in parte),
-la scelta del volume generale, l'audio con `SDL_AUDIODRIVER` veri non è
+Resta: la scelta del volume generale, l'audio con `SDL_AUDIODRIVER` veri non è
 provato qui (nessuna scheda audio nel contenitore).
 
 ## Fase 5
@@ -1411,7 +1409,7 @@ impostato dal gioco (`GPCT_ABSJOYSTICK` come in `OpenGamePort`) la croce
 al cambio successivo di direzione o tasto voluto dal trigger, con una
 `struct JoyEvent` (`IECLASS_RAWMOUSE`, `IECODE_LBUTTON` e rilascio,
 x/y −1, 0, 1), e non vanno più a mouse e frecce.  Il timeout del trigger
-non è fatto.
+è venuto nella fase 8 (g3).
 
 **Suono** (`host/audio.c`): `POD_VOLUME=0..100` (default 100) è il volume
 dell'uscita SDL, non di `POD_WAV` (che resta il suono dell'Amiga, per i
@@ -1473,8 +1471,7 @@ done
 
 Resta: provare tastiere vere non US, un controller vero, la riduzione a
 icona con un window manager e l'audio su una scheda vera (qui solo
-eventi iniettati, Xvfb e i driver `dummy`/`disk`); il timeout del trigger
-di gameport.device.
+eventi iniettati, Xvfb e i driver `dummy`/`disk`).
 
 ### macOS e prove senza i file del gioco (r3)
 
@@ -1669,9 +1666,8 @@ make mac-app                  # su un Mac: build/mac/Pools of Darkness.app
 Resta: far girare tutto su un Mac vero (lo fa il workflow quando il
 repository va su GitHub): il cambio di contesto AArch64, il posto
 dell'area, `make mac` con l'SDK vero, il gioco con suono e finestra,
-l'applicazione dal Finder; un binario universale (`lipo` di arm64 e
-x86-64), un'icona (`.icns`), la firma con un Developer ID e la
-notarizzazione non ci sono.
+l'applicazione dal Finder; la firma con un Developer ID e la
+notarizzazione non ci sono (il binario universale e l'icona: fase 8, g3).
 
 ### Robustezza e rilascio (r2)
 
@@ -1820,9 +1816,8 @@ prove fallite, il cirillico non sta nella code page); con lettere solo
 accentate ("Pòols dàta") passavano già.  `pod.exe` in una cartella così con
 i file accanto, senza `POD_DATA`: la partita salvata in F dal campo,
 `SavGamF.pty` uguale campo per campo a quello di Linux, foto identiche.
-Resta in ANSI su Windows: `POD_SHOTDIR`, `POD_SHOTS`, `POD_SCREENSHOT` e
-`POD_WAV` (`getenv` in `host/display.c` e `host/audio.c`), che servono
-solo alle prove.
+`POD_SHOTDIR`, `POD_SHOTS`, `POD_SCREENSHOT` e `POD_WAV`, che restavano
+in ANSI, sono in UTF-8 dalla fase 8 (g3).
 
 **Tasti persi con l'host rallentato** (p6b): nessuna perdita nell'host.
 Ogni evento SDL arriva all'input handler e alla console (buffer di 256
@@ -1864,3 +1859,172 @@ con `SAVE` che non può essere una cartella); i sanitizer sulla build
 Windows; per ottimizzare anche il gioco bisognerebbe dare a gcc e clang
 oggetti che possono sovrapporsi (per esempio dichiarare le tabelle senza
 dimensione), una modifica di molte intestazioni.
+
+## Fase 8 (copertura del gioco)
+
+### Piccoli resti del port (g3)
+
+`tools/uae_hd.sh`, `tools/uae_check.py`, `host/audio.c`,
+`host/devices.c` (gameport.device e una richiesta `NULL`),
+`host/display.c` (le variabili d'ambiente e uno `snprintf`),
+`host/events.c` (due variabili inizializzate), `host/tests/p2c_test.c`,
+`tools/host_test_p2c.sh`, `tests/portable/test_blitter.c`, `host/mac/`
+(`make_app.sh`, `Info.plist`, `make_icon.py` nuovo), due righe del
+`Makefile` (`hostfs.c` in `test_blitter`, `mac-app-universal`), una riga
+di `docs/PLAYING.md` e del commento di `host/main.c`.
+
+**FS-UAE che parte male** (`tools/uae_hd.sh`): le prove che finivano con
+"colours 1" avevano in `uae.log` `FATAL: [GLAD] Failed to initialize
+OpenGL context`: FS-UAE moriva subito e le foto erano lo schermo vuoto di
+Xvfb.  Riprodotto qui in due modi: con un altro server X già sullo
+stesso numero (un `Xvfb :63 -screen 0 640x480x8` lasciato acceso: il
+nostro Xvfb esce subito, "server already active", FS-UAE apre la finestra
+su quello vecchio, a 8 bit non trova una visuale OpenGL: "fail colours
+1"; un Xvfb rimasto da una prova interrotta, o di un altro agente sullo
+stesso numero, fa lo stesso o fotografa lo schermo di un altro), e con
+FS-UAE che si collega prima che il server sia pronto (la causa vista
+nella fase 7).  Ora lo script:
+
+* salta un numero di display con un server vivo (il file
+  `/tmp/.X<n>-lock` con un processo che c'è) e prova il seguente,
+  dicendolo; un lock di un server morto è tolto con il suo socket;
+* avvia Xvfb con `-displayfd` e aspetta che dica di essere pronto, e che
+  sia ancora vivo (altrimenti il numero seguente);
+* aspetta la finestra di FS-UAE (`xdotool search --onlyvisible --class
+  fs-uae`), poi 2 s, e la vuole ancora lì senza `FATAL` in `uae.log`;
+  altrimenti ferma FS-UAE e Xvfb e riprova con un server nuovo
+  (`UAE_START_TRIES`, 3); i tasti di `uae_keys.py` partono solo dopo;
+* dà a FS-UAE una sua cartella (`base_dir` nella cartella di uscita):
+  log, cache e stati non sono più quelli di `~/FS-UAE` comuni a tutte le
+  prove che girano insieme;
+* ferma Xvfb, FS-UAE e lo script dei tasti anche se viene interrotto
+  (`trap`); codice 2 se FS-UAE non è partito.  `uae_check.py` stampa le
+  righe `uae_hd:` e conta un codice 2 come una prova da ripetere.
+
+Risultato: `uae_check.py` dieci volte di fila con `UAE_CHECK_TRIES=1`
+(nessuna ripetizione) su `DISPLAY_NUM=63`, con altre build in corso:
+10 "ok colours 18867" al primo tentativo.  Con l'Xvfb a 8 bit acceso su
+:63 la prova usa :64 e passa; con un lock di un processo morto su :64 il
+lock è tolto e :64 usato; con un FS-UAE che la prima volta muore con
+`FATAL` (un finto FS-UAE) lo script lo riavvia e le foto ci sono.
+
+**Il suono a banda limitata** (`host/audio.c`): Paula tiene ogni byte fino
+al seguente, un'onda a gradini che con i periodi bassi (fino a 28,6 kHz di
+campioni) ha armoniche ben oltre i 22,05 kHz dell'uscita; la media di ogni
+frame della fase 4 (filtro a box) ne lascia tornare indietro una parte come
+aliasing.  Ora ogni gradino di ogni canale va nell'uscita come un gradino a
+banda limitata (BLEP): l'integrale di un seno cardinale con finestra di
+Kaiser (β 8) su 32 frame, taglio a 20,5 kHz (−6 dB), messo al ciclo di
+clock esatto del gradino (256 posizioni per frame, interpolate).  Risposta:
+piatta fino a 17 kHz, −3,7 dB a 20 kHz, −80 dB da 24 kHz; un ritardo di
+17 frame (0,4 ms).  Il volume e l'accensione o lo spegnimento del DMA sono
+gradini anche loro.  La tabella si calcola con un seno e una funzione di
+Bessel nostri (solo somme, prodotti e divisioni, niente libm), quindi è la
+stessa ovunque: i WAV della prova sono identici byte per byte con gcc e
+clang su Linux e con mingw-w64 sotto wine.  `POD_RESAMPLE=box` dà il modo
+della fase 4 (per i confronti).
+
+* Prova sintetica (`tests/portable/test_blitter.c`, nuova): un seno di 32
+  byte al periodo 124 (28604 Hz, 894 Hz): le immagini dei gradini a 28604 ∓
+  894 Hz tornano a 16390 e 14602 Hz; filtri spenti.  Box: −36,5 dB sotto
+  il tono; a banda limitata: −119,7 dB; l'ampiezza del tono giusta entro
+  l'1% in tutti e due.
+* L'onda quadra della prova di prima (fase 7) gira ora in tutti e due i
+  modi.  Valori attesi cambiati, con la ragione: a banda limitata un'onda
+  quadra supera il suo livello fino al 9% del salto (Gibbs: picco 15003
+  invece di 12800), e prima del primo gradino ci sono piccole oscillazioni:
+  i cambi di segno si contano oltre ±3000 (±1500 a destra) e il picco
+  deve stare fra 12800 e 12800 + il 10% del salto; con `box` i controlli
+  esatti di prima.
+* Costo (60 s di suono, 4 canali, `-O2`, misurato con una piccola prova
+  fuori dal repository): periodo 124, 0,41 s contro 0,13 s del box (0,7%
+  di un processore); periodo 400, 0,15 s contro 0,08 s.  Nel gioco non si
+  distingue dal rumore della misura.
+* La musica dell'introduzione (`POD_WAV`, 40 s dal primo suono) contro
+  FS-UAE (`UAE_WAV`, 48 kHz), potenza per banda rispetto al totale, in dB:
+
+  | banda | FS-UAE | box | banda limitata |
+  |---|---|---|---|
+  | 0-1 kHz | −0,5 | −0,7 | −0,7 |
+  | 1-2 kHz | −10,1 | −9,3 | −9,2 |
+  | 2-4 kHz | −17,5 | −16,8 | −16,8 |
+  | 4-8 kHz | −29,9 | −29,7 | −29,5 |
+  | 8-12 kHz | −36,5 | −35,4 | −34,7 |
+  | 12-16 kHz | −38,7 | −36,6 | −35,3 |
+  | 16-20 kHz | −43,5 | −40,2 | −38,8 |
+  | 20-22 kHz | −50,9 | −46,2 | −51,8 |
+
+  Fra 20 e 22 kHz (dove finisce l'aliasing) la banda limitata è come
+  FS-UAE; fra 8 e 20 kHz ha un po' più dei due: il box toglieva anche una
+  parte del segnale vero (−3 dB a 20 kHz), e FS-UAE ha un suo modello dei
+  filtri dell'A500.  Tempo e intonazione come nella fase 4
+  (`audio_compare.py`: rapporto 1,0000, −0,13%).
+* `POD_TEST_SOUND`, la prova audio di `host_test_p2c.sh` e `make
+  check-portable` (anche clang e Windows) passano.
+
+**Avvisi con `-O3`** (trovati da r2): `begin_io` con una richiesta `NULL`
+ora la scarta (sull'Amiga cadrebbe; prima gcc vedeva `*r.error` a un
+indirizzo vicino a 0); `HostDisplaySetStatus` non copia la nota su sé
+stessa (`OpenScreen` le passa `win.status`); `scancode` e `shift` di
+`parse_word` inizializzati (gcc non sa che `HostFatal` non ritorna).
+`make host HOST_OPT="-O3 -g"`, anche con `HOST_GAME_OPT="-O3 -g"`, `make
+win` con `-O3` e la build clang: 0 avvisi.
+
+**Variabili delle prove in UTF-8 su Windows**: `POD_SHOTS`, `POD_SHOTDIR`,
+`POD_SCREENSHOT` e `POD_WAV` si leggono con `HostFsGetenv` (`_wgetenv`) e
+il WAV si apre con `HostFsFopen` (`_wfopen`); le foto le scrive
+`SDL_SaveBMP`, che apre già i nomi UTF-8 (con `CreateFileW` su Windows).
+Provato sotto wine (`LANG=C.UTF-8`) con la cartella "Pòols дата 池": la
+foto di `shot:`, `POD_SCREENSHOT`, il WAV e le foto di `POD_SHOTS` (con
+il `:2000` dopo `Z:/...`) ci sono tutte.  `host/hostfs.c` va ora anche in
+`test_blitter` e in `p2c_test` (usano `host/audio.c`).
+
+**Il timeout del trigger di gameport.device** (`host/devices.c`): con
+`gpt_Timeout` diverso da 0 (in vertical blank, 50 al secondo) una lettura
+`GPD_READEVENT` che aspetta tanto senza cambi finisce con un evento senza
+cambio (`IECODE_NOBUTTON`, la direzione tenuta), come l'Amiga che riporta
+il joystick almeno così spesso; ogni evento ha in `ie_TimeStamp.tv_secs` i
+vertical blank dall'evento prima (il timeout, per un timeout), come il
+device dell'Amiga.  Il conteggio riparte a ogni evento, a
+`GPD_SETTRIGGER`, `GPD_SETCTYPE` e `CMD_CLEAR`, e senza letture in attesa
+non si accumulano timeout.  Prova `gameport_timeout` di
+`host_test_p2c.sh` (anche `win`), con eventi del controller iniettati: due
+timeout di fila dopo 100 ms ciascuno (5 frame, `tv_secs` 5), un cambio
+subito con il suo tempo, un timeout con la croce tenuta (x 1), nessun
+evento in 300 ms con timeout 0.  Provata a rovescio: senza il timeout
+fallisce.  Il gioco non apre mai gameport.device (`OpenGamePort` non è
+chiamata).
+
+**macOS** (`host/mac/make_app.sh`): `make_app.sh POD_ARM64 POD_X86_64 APP`
+(o `make mac-app-universal MAC_ARM64=... MAC_X86_64=...`) fa
+un'applicazione universale: i due eseguibili uniti con `lipo`, e le due
+SDL2 con cui sono collegati unite allo stesso modo (da una libreria già
+universale si prende la fetta dell'architettura; un `@rpath` si cerca nei
+`LC_RPATH` dell'eseguibile); `install_name_tool -change` per il nome di
+ciascuna.  Controlla che ogni eseguibile abbia una sola architettura e che
+siano diverse.  Con un solo eseguibile tutto come prima.  **Icona**:
+`host/mac/make_icon.py` disegna la nostra (uno stagno viola scuro visto di
+sbieco con un bordo di luce e qualche increspatura, in un quadrato
+arrotondato: niente della grafica del gioco), in Python senza moduli da
+installare, e scrive `Contents/Resources/pod.icns` (PNG da 32 a 1024 pixel,
+tipi `ic07`-`ic14`); `Info.plist` ha `CFBundleIconFile`.  Senza
+`python3` l'icona si salta (con un messaggio).  Provato qui come nella fase
+7: eseguibili arm64 e x86-64 finti collegati con `ld64.lld` a due SDL2
+finte (una per percorso assoluto, una per `@rpath`), `llvm-lipo`,
+`llvm-otool`, `llvm-install-name-tool`, `codesign` simulato: pacchetto
+universale con le due fette, i nomi giusti in ognuna; anche con una SDL2
+già universale, e l'errore con due eseguibili arm64; Pillow legge il
+`.icns` (tutte le misure).  `make check-cross`: 0 falliti.
+
+**Prove dopo tutto questo**: Amiga `make` con `build/pod` identico a
+`pod_before` e gli oggetti di `obj_md5.txt`; `tools/checkall.sh`; Linux
+senza PIE, PIE e Windows a 0 avvisi; `POD_TEST_OBJECTS`, `DISPLAY`,
+`SOUND`, `RECORDS` sulle tre; `host_test_p2c.sh` e `host_test_p2c.sh
+win`; `make check-portable` (gcc, clang), `check-portable-win`,
+`check-cross`; gli script `POD_SEED=0x1234 POD_KEYS` della partita A (p5b)
+e della creazione col mouse (p6a): foto identiche byte per byte a quelle
+di prima, su Linux senza PIE, con PIE e sotto wine.
+
+Resta: provare su un Mac vero l'applicazione universale e l'icona; il
+suono a banda limitata con una scheda audio vera (qui `POD_WAV` e i
+driver `dummy`); la firma con un Developer ID e la notarizzazione.
