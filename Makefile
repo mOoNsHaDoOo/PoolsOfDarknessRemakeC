@@ -259,6 +259,164 @@ dist-linux: $(HOST_DIR)/pod
 	cd $(DIST_DIR) && tar czf $(DIST_LINUX).tar.gz $(DIST_LINUX)
 	@echo $(DIST_DIR)/$(DIST_LINUX).tar.gz
 
+# ---- phase 7 (docs/PORTING.md): the tests that need neither the game data
+# nor orig/ (tests/portable), the builds of continuous integration and the
+# macOS application.
+#   make check-portable      the tests built with HOST_CC and run here (Linux,
+#                            macOS, MSYS2 on Windows)
+#   make check-portable-win  the same with mingw-w64 (WIN_CC, SDL2_MINGW), run
+#                            under wine (PT_WINE, PT_WINEPREFIX; XDG_RUNTIME_DIR
+#                            must be a writable directory)
+#   make check-cross         clang for macOS arm64/x86-64 and aarch64 Linux
+#                            without the SDK (tests/portable/cross_check.sh)
+#   make host-ci, mac-ci, win-ci   the executable without orig/pod.exe: a stub
+#                            in place of hostdata.c (it links, it cannot run)
+#   make mac-app             build/mac/Pools of Darkness.app (on a Mac)
+PT_SRC        = tests/portable
+PT_OS        := $(shell uname -s 2>/dev/null)
+PT_FLAGS      = -std=gnu99 -DPOD_HOST -DPOD_HOST_LAYER -include host/sasc_host.h -Iinclude \
+                -Ihost -I$(PT_SRC) -I$(PT_DIR) -fno-strict-aliasing -fwrapv -Wall -Wextra \
+                -Wno-unused-parameter -g
+PT_GAME_FLAGS = -std=c89 -DPOD_HOST -include host/sasc_host.h -Iinclude -Ihost \
+                -fno-strict-aliasing -fwrapv -Wall -Wextra -Wno-unused-parameter -g -O2
+PT_WINE      ?= $(firstword $(wildcard /usr/lib/wine/wine64) $(shell command -v wine64 wine 2>/dev/null))
+PT_WINEPREFIX ?= $(CURDIR)/build/wineprefix
+ifeq ($(PT_WIN),1)
+PT_DIR        = build/portable-win
+PT_CC         = $(WIN_CC)
+PT_X          = .exe
+PT_SDL_CFLAGS = -I$(SDL2_MINGW)/include/SDL2
+PT_SDL_LIBS   = -L$(SDL2_MINGW)/lib -lSDL2
+PT_RUN        = env WINEDEBUG=-all WINEPREFIX=$(PT_WINEPREFIX) $(PT_WINE)
+PT_EXTRA      = $(PT_DIR)/SDL2.dll
+else
+PT_DIR        = build/portable
+PT_CC         = $(HOST_CC)
+PT_X          = $(if $(filter MINGW% MSYS%,$(PT_OS)),.exe,)
+PT_SDL_CFLAGS = $(HOST_SDL_CFLAGS)
+PT_SDL_LIBS   = $(HOST_SDL_LIBS)
+PT_RUN        =
+PT_EXTRA      =
+endif
+# the window with and without PIE, and with the mmap address as a hint only
+# (as on macOS), where the system lets us choose (Linux)
+PT_WINDOWS    = test_window $(if $(filter 1,$(PT_WIN)),,$(if $(filter Linux,$(PT_OS)), \
+                test_window_nopie test_window_pie test_window_hint))
+PT_TESTS      = test_context test_context_O0 $(PT_WINDOWS) test_records test_blitter
+PT_PROGS      = $(patsubst %,$(PT_DIR)/%$(PT_X),$(PT_TESTS))
+
+check-portable:
+	$(MAKE) pt-run
+
+check-portable-win:
+	$(MAKE) pt-run PT_WIN=1
+
+pt-run: $(PT_PROGS) $(PT_EXTRA)
+	@failed=0; \
+	for t in $(PT_TESTS); do \
+	    case $$t in test_blitter) arg=$(PT_DIR)/paula.wav ;; *) arg= ;; esac; \
+	    $(PT_RUN) $(PT_DIR)/$$t$(PT_X) $$arg || { echo "FAILED $$t"; failed=$$((failed + 1)); }; \
+	done; \
+	$(PT_RUN) $(PT_DIR)/test_context$(PT_X) --return 2> /dev/null; \
+	if [ $$? -eq 70 ]; then echo "test_context --return: code 70: ok"; \
+	else echo "FAILED test_context --return"; failed=$$((failed + 1)); fi; \
+	echo "portable ($(PT_DIR)): $$failed failed"; [ $$failed -eq 0 ]
+
+$(PT_DIR):
+	mkdir -p $@
+
+$(PT_DIR)/test_context$(PT_X): $(PT_SRC)/test_context.c $(PT_SRC)/test.h host/context.c | $(PT_DIR)
+	$(PT_CC) $(PT_FLAGS) -O2 -o $@ $(PT_SRC)/test_context.c host/context.c -lm
+
+$(PT_DIR)/test_context_O0$(PT_X): $(PT_SRC)/test_context.c $(PT_SRC)/test.h host/context.c | $(PT_DIR)
+	$(PT_CC) $(PT_FLAGS) -O0 -o $@ $(PT_SRC)/test_context.c host/context.c -lm
+
+PT_WINDOW_SRC = $(PT_SRC)/test_window.c host/memory.c host/sysmem.c
+PT_WINDOW_DEP = $(PT_WINDOW_SRC) $(PT_SRC)/test.h host/sysmem.h host/host.h | $(PT_DIR)
+
+$(PT_DIR)/test_window$(PT_X): $(PT_WINDOW_DEP)
+	$(PT_CC) $(PT_FLAGS) -O2 -o $@ $(PT_WINDOW_SRC)
+
+$(PT_DIR)/test_window_nopie$(PT_X): $(PT_WINDOW_DEP)
+	$(PT_CC) $(PT_FLAGS) -O2 -fno-pie -no-pie -o $@ $(PT_WINDOW_SRC)
+
+$(PT_DIR)/test_window_pie$(PT_X): $(PT_WINDOW_DEP)
+	$(PT_CC) $(PT_FLAGS) -O2 -fpie -pie -o $@ $(PT_WINDOW_SRC)
+
+$(PT_DIR)/test_window_hint$(PT_X): $(PT_WINDOW_DEP)
+	$(PT_CC) $(PT_FLAGS) -O2 -fpie -pie -DPOD_SYSMEM_HINT_ONLY -o $@ $(PT_WINDOW_SRC)
+
+$(PT_DIR)/records_table.c: tools/gen_records.py tools/gen_hostdata.py tools/structs.json \
+                           $(wildcard include/*.h) | $(PT_DIR)
+	python3 tools/gen_records.py $@
+
+$(PT_DIR)/records_table.o: $(PT_DIR)/records_table.c host/sasc_host.h host/sasc_keywords.h
+	$(PT_CC) $(PT_GAME_FLAGS) -c $< -o $@
+
+$(PT_DIR)/records_expect.h: $(PT_SRC)/gen_records_expect.py tools/structs.json | $(PT_DIR)
+	python3 $(PT_SRC)/gen_records_expect.py $@
+
+$(PT_DIR)/test_records$(PT_X): $(PT_SRC)/test_records.c $(PT_SRC)/test.h $(PT_DIR)/records_expect.h \
+                               $(PT_DIR)/records_table.o host/records.c host/memory.c host/sysmem.c
+	$(PT_CC) $(PT_FLAGS) -O2 -o $@ $(PT_SRC)/test_records.c host/records.c host/memory.c \
+	    host/sysmem.c $(PT_DIR)/records_table.o
+
+$(PT_DIR)/test_blitter$(PT_X): $(PT_SRC)/test_blitter.c $(PT_SRC)/test.h host/custom.c host/audio.c \
+                               host/memory.c host/sysmem.c | $(PT_DIR)
+	$(PT_CC) $(PT_FLAGS) $(PT_SDL_CFLAGS) -O2 -o $@ $(PT_SRC)/test_blitter.c host/custom.c \
+	    host/audio.c host/memory.c host/sysmem.c $(PT_SDL_LIBS) -lm
+
+$(PT_DIR)/SDL2.dll: $(SDL2_MINGW)/bin/SDL2.dll | $(PT_DIR)
+	cp $< $@
+
+check-cross:
+	tests/portable/cross_check.sh
+
+# continuous integration: everything of make host / win but hostdata.c,
+# which needs orig/pod.exe (licensed, not in the repository)
+HOST_CI_OBJ = $(filter-out $(HOST_DIR)/hostdata.o,$(HOBJ)) $(HOST_DIR)/hostdata_stub.o
+WIN_CI_OBJ  = $(filter-out $(WIN_DIR)/hostdata.o,$(WOBJ)) $(WIN_DIR)/hostdata_stub.o
+
+host-ci: $(HOST_DIR)/pod-ci
+
+mac-ci:
+	$(MAKE) host-ci HOST_MAC=1 HOST_CC=clang
+
+win-ci: $(WIN_DIR)/pod-ci.exe $(WIN_DIR)/SDL2.dll
+
+$(HOST_DIR)/hostdata_stub.c: tests/portable/gen_link_stub.py tools/gen_hostdata.py \
+                             tools/names.json $(CSRC) $(wildcard include/*.h) | $(HOST_DIR)/src
+	python3 tests/portable/gen_link_stub.py $@
+
+$(HOST_DIR)/hostdata_stub.o: $(HOST_DIR)/hostdata_stub.c
+	$(HOST_CC) $(HOST_CFLAGS) -c $< -o $@
+
+$(HOST_DIR)/pod-ci: $(HOST_CI_OBJ)
+	$(HOST_CC) $(HOST_PIE_LINK) -o $@ $(HOST_CI_OBJ) $(HOST_SDL_LIBS) -lm
+
+$(WIN_DIR)/hostdata_stub.c: tests/portable/gen_link_stub.py tools/gen_hostdata.py \
+                            tools/names.json $(CSRC) $(wildcard include/*.h) | $(WIN_DIR)/src
+	python3 tests/portable/gen_link_stub.py $@
+
+$(WIN_DIR)/hostdata_stub.o: $(WIN_DIR)/hostdata_stub.c
+	$(WIN_CC) $(WIN_CFLAGS) -c $< -o $@
+
+$(WIN_DIR)/pod-ci.exe: $(WIN_CI_OBJ)
+	$(WIN_CC) $(WIN_LDFLAGS) -o $@ $(WIN_CI_OBJ) $(WIN_LIBS)
+
+# macOS: the application bundle (host/mac/make_app.sh: Info.plist, the
+# executable, libSDL2 copied in and relinked with install_name_tool)
+MAC_APP ?= build/mac/Pools of Darkness.app
+
+mac-app: mac
+	sh host/mac/make_app.sh build/mac/pod "$(MAC_APP)"
+
+mac-app-ci: mac-ci
+	sh host/mac/make_app.sh build/mac/pod-ci "$(MAC_APP)"
+
+.PHONY: check-portable check-portable-win pt-run check-cross host-ci mac-ci win-ci \
+        mac-app mac-app-ci
+
 check:
 	tools/checkall.sh
 

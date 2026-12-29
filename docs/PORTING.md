@@ -1151,8 +1151,8 @@ indirizzo casuale con ASLR); nessuno dei due ha `MAP_32BIT`.
   testi e le funzioni di cui il gioco tiene l'indirizzo) e l'area di 256 MB
   di `host/memory.c` (stack del gioco e dei task, tutte le allocazioni di
   AmigaOS).  `host/sysmem.c` trova l'immagine (Linux: `__executable_start`
-  e `_end` del linker; macOS: i segmenti dell'immagine 0 di dyld con il suo
-  slide; Windows: `GetModuleHandleW(NULL)` e `SizeOfImage`) e riserva l'area
+  e `_end` del linker; macOS: i segmenti dell'eseguibile, dall'intestazione
+  Mach-O `_mh_execute_header`, fase 7; Windows: `GetModuleHandleW(NULL)` e `SizeOfImage`) e riserva l'area
   a un indirizzo scelto (`mmap` con `MAP_FIXED_NOREPLACE` su Linux, `mmap`
   con l'indirizzo come suggerimento su macOS, `VirtualAlloc` su Windows),
   prima 64 MB sotto l'immagine e poi sempre più in basso a passi di 16 MB,
@@ -1475,3 +1475,200 @@ Resta: provare tastiere vere non US, un controller vero, la riduzione a
 icona con un window manager e l'audio su una scheda vera (qui solo
 eventi iniettati, Xvfb e i driver `dummy`/`disk`); il timeout del trigger
 di gameport.device.
+
+### macOS e prove senza i file del gioco (r3)
+
+`tests/portable/` (nuovo), `.github/workflows/port.yml` (nuovo),
+`host/mac/` (nuovo: `Info.plist`, `launcher.sh`, `make_app.sh`),
+`host/sysmem.c`, la sezione "phase 7" del `Makefile`.  Lo scopo: poter
+verificare il port su un Mac o su un Windows vero, e in integrazione
+continua, senza i file del gioco e senza `orig/`.
+
+```bash
+make check-portable           # le prove compilate con HOST_CC ed eseguite qui
+make check-portable HOST_CC=clang
+make check-portable-win       # mingw-w64, eseguite sotto wine (XDG_RUNTIME_DIR scrivibile)
+make check-cross              # macOS arm64/x86-64 e AArch64 Linux con clang, senza SDK
+make host-ci                  # (e mac-ci, win-ci) l'eseguibile senza orig/: si collega, non gira
+make mac-app                  # su un Mac: build/mac/Pools of Darkness.app
+```
+
+* **Le prove** (`tests/portable/`, una riga di riassunto ciascuna, codice
+  0 se tutto passa; nessun dato del gioco, nessuna finestra):
+  * `test_context`: `host/context.c` da solo.  Un milione di cambi fra due
+    contesti e un anello di 64 contesti; i registri che una chiamata deve
+    conservare riempiti in assembler con valori noti attorno a ogni cambio
+    e confrontati al ritorno, ciascun contesto con i suoi (System V: rbx,
+    rbp, r12-r15; Win64: in più rdi, rsi e xmm6-xmm15 nelle due metà;
+    AArch64: x19-x28, x29, d8-d15), 40000 cambi; il modo di arrotondamento
+    di ogni contesto (MXCSR e x87, FPCR) e quello ereditato da un contesto
+    nuovo; ricorsione profonda con `alloca` sullo stack nuovo e cambi a
+    metà, più un `alloca` di 256 KB (su Windows le sonde dello stack contro
+    i limiti del TEB); `test_context --return`: una funzione d'ingresso
+    che ritorna chiude il programma con codice 70.  Compilata a `-O2` e a
+    `-O0`.  Provata a rovescio: senza `ldmxcsr` nel cambio la prova del
+    modo fallisce, senza il ripristino di rbx il programma cade.
+  * `test_window`: `host/memory.c` e `host/sysmem.c`.  La base è un
+    multiplo di 64 KB sotto l'immagine e la finestra sta in 2 GB; primo e
+    ultimo byte dell'immagine, una funzione, dati, BSS, un letterale, le
+    allocazioni (allineate, azzerate, fino all'ultimo byte dell'area) hanno
+    distanze positive, allineate come l'indirizzo, e tornano uguali;
+    `NULL` è 0 nei due sensi; ogni numero a 32 bit (i bordi 1, 0x7fffffff,
+    0x80000000, 0xffffffff e 100000 a caso) va in un indirizzo e torna;
+    un indirizzo sotto la base o 4 GB sopra ferma il programma
+    (`HostFatal`); `AvailMem`.  Su Linux in quattro versioni: quella di
+    default del compilatore, senza PIE, con PIE (immagine sopra i 4 GB come
+    su macOS) e con `POD_SYSMEM_HINT_ONLY` (l'indirizzo di `mmap` è solo un
+    suggerimento, come su macOS; la prova occupa prima i 512 MB sotto
+    l'immagine, così i primi tentativi finiscono altrove e vanno scartati).
+  * `test_records`: le macro di `include/pod_endian.h` (anche non
+    allineate) e i convertitori di `host/records.c` con le tabelle di
+    `tools/gen_records.py`, su record sintetici: `gen_records_expect.py`
+    legge `tools/structs.json` (nostro) e scrive per Effect, Item e Player
+    un record di byte inventati e il valore atteso di ogni campo, calcolato
+    indipendentemente dal generatore (che legge le intestazioni C).
+    Controllati: ogni campo in big-endian e in little-endian (il file dei
+    mostri della versione PC), il ritorno al formato del file byte per
+    byte, la parte di un Item (`REC_ItemDisk`) senza toccare il resto,
+    `FILE_READ_RECORD`/`FILE_WRITE_RECORD` anche con una lettura corta, gli
+    array di numeri girati sul posto, `RECORD_OFFSET`.
+  * `test_blitter`: il blitter di `host/custom.c` con blit noti (copia,
+    cancellazione con BZERO, copia spostata con le maschere, riempimento
+    inclusivo ed esclusivo) e 3000 blit a caso (canali, minterm,
+    spostamenti, maschere, moduli, discendenti, riempimento) confrontati con
+    un blitter di riferimento scritto bit per bit nella prova, puntatori
+    finali compresi; Paula (`host/audio.c`) con un'onda quadra di 4 byte
+    suonata dal DMA del canale 0 dai soli registri, filtri spenti, verso un
+    WAV: frequenza (clock / (periodo * byte)), livello (campione * volume),
+    il canale 0 solo a sinistra, il canale 1 a metà volume solo a destra.
+    Provata a rovescio: un minterm sbagliato o il riempimento senza FCI
+    falliscono.  Usa SDL solo per gli atomici (niente audio: `POD_MUTE`).
+
+  Risultato qui: `make check-portable` con gcc e con clang e `make
+  check-portable-win` sotto wine, 0 falliti (Linux: 6 registri controllati,
+  Win64: 18).
+
+* **AArch64**: qui non ci sono né un compilatore incrociato né qemu-user
+  (e non si installano).  La parte AArch64 di `test_context` (registri
+  x19-x29 e d8-d15, FPCR) si assembla con `make check-cross` per
+  `arm64-apple-macos11` e `aarch64-linux-gnu`, e si collega per macOS con
+  `ld64.lld`; gira su un Mac con `make check-portable` (o nel lavoro
+  `macos-latest` dell'integrazione continua).
+
+* **`make check-cross`** (`tests/portable/cross_check.sh`): `clang
+  -fsyntax-only` per `arm64-apple-macos11` e `x86_64-apple-macos10.13` di
+  tutti i `src/*.c` (con le opzioni degli oggetti del gioco), `host/*.c`
+  (con `POD_HOST_LAYER`), `records_table.c`, `hostdata.c` se c'è
+  `orig/pod.exe`, e delle prove, con gli avvisi come errori; `clang -c` di
+  `host/context.c`, `host/sysmem.c` e `test_context.c` per i due macOS e
+  per `aarch64-linux-gnu`, con i simboli che devono definire (e
+  `__mh_execute_header` usato da `sysmem.c`); infine `test_context` e
+  `test_window` collegati per macOS con `ld64.lld` contro una
+  `libSystem` inventata (solo per vedere che ogni simbolo si risolve: qui
+  non girano).  Le intestazioni di sistema sono quelle sostitutive di
+  `tests/portable/macsdk/` (scritte per il progetto dalle interfacce
+  pubbliche, con i rinomi dell'SDK vero: `__asm("_" "opendir"
+  "$INODE64")` su x86-64, `__DARWIN_EXTSN`); SDL2 è quella installata, con
+  una configurazione macOS sostitutiva.  Senza `POD_HOST_LAYER` (parte di
+  rilascio di questa fase: le parole chiave SAS/C di
+  `host/sasc_keywords.h` definite dopo le intestazioni di sistema) la
+  prova x86-64 si ferma su `dirent.h`, come farebbe l'SDK vero.  Risultato:
+  0 falliti.
+
+* **Integrazione continua** (`.github/workflows/port.yml`; il repository
+  non ha ancora un remoto: il workflow gira quando lo si mette su GitHub).
+  Di `orig/` ha bisogno solo `hostdata.c` (`tools/gen_hostdata.py` legge la
+  hunk DATA di `orig/pod.exe`); `records_table.c` viene dalle intestazioni.
+  Senza `hostdata.c` l'eseguibile non si collega: `make host-ci`,
+  `mac-ci` e `win-ci` usano al suo posto `tests/portable/gen_link_stub.py`,
+  che definisce gli stessi simboli (gli oggetti `extern` dei sorgenti che
+  `tools/names.json` nomina) come byte a zero e un `HostDataCheck` che
+  ferma il programma con codice 70: si prova che tutto compila e che ogni
+  simbolo si risolve, non il gioco.  I lavori: Linux con gcc e clang
+  (`check-portable`, `host-ci` senza PIE e con PIE con `-Werror`, il
+  programma che si ferma con 70, `tools/host_test_p2c.sh`, `check-cross`);
+  mingw-w64 su Linux con il pacchetto mingw di SDL2 e le prove sotto
+  wine; Windows con MSYS2 mingw64 (prove native, `win-ci`,
+  `host_test_p2c.sh win` con `WINE=env`); macOS `macos-latest` (arm64) e
+  `macos-15-intel` (l'etichetta dei runner Intel può cambiare) con SDL2 di
+  Homebrew: prove, `host_test_p2c.sh`, `mac-ci`, `mac-app-ci` con la firma
+  verificata e l'eseguibile del pacchetto che carica la SDL2 del pacchetto.
+  La build Amiga (SAS/C sotto vamos) non c'è.  Con `-O2` gcc trova tre
+  avvisi in `src/` (`combat_map.c`: `DiseaseEffects[4]` letto fuori dalla
+  tabella, segnato "sic"; due variabili forse non inizializzate in
+  `combat_spell_targets.c` e `combat_sweep.c`), per questo l'integrazione
+  continua usa `-O0 -g -Werror`, l'ottimizzazione della build host.
+  Provato qui in un clone pulito senza `orig/`: `host-ci` (gcc e clang,
+  con e senza PIE), `win-ci`, `check-portable`, `check-cross` passano; il
+  YAML è letto senza errori da PyYAML.
+
+* **macOS, `host/sysmem.c` e `host/context.c` riletti**:
+  * l'immagine si trova ora dall'intestazione Mach-O dell'eseguibile
+    (`_mh_execute_header`, il simbolo del linker) e lo slide dal segmento
+    che mappa l'inizio del file (`__TEXT`): l'immagine 0 di dyld non è
+    garantita essere l'eseguibile.  `__PAGEZERO` e ogni segmento senza
+    accesso restano fuori;
+  * `mmap` senza `MAP_FIXED` prende l'indirizzo come suggerimento: se il
+    posto è libero lo usa, altrimenti cerca il primo posto libero più in
+    alto.  Il primo tentativo di `host/memory.c` (sotto l'immagine, dentro
+    `__PAGEZERO`, i primi 4 GB) dà quindi il primo posto libero sopra,
+    di norma subito dopo l'immagine o le sue librerie, che `try_arena`
+    accetta se la finestra lo contiene (altrimenti lo rilascia e prova
+    oltre).  Mai `MAP_FIXED` (sostituirebbe quello che c'è);
+  * `MAP_JIT` non serve (nessun codice generato); le pagine di 16 KB di
+    arm64 dividono la granularità di 64 KB, i passi di 16 MB e l'area;
+  * `MAP_ANONYMOUS` è definito dall'SDK (e da qui in poi, se mancasse,
+    `MAP_ANON`);
+  * `host/context.c`: x18 non è toccato, sp resta allineato a 16, il frame
+    pointer di un contesto nuovo è 0, FPCR salvato; per x86-64 su macOS lo
+    stesso codice System V di Linux.  Nessuna correzione necessaria;
+    `___chkstk_darwin` sonda le pagine senza confrontarle con i limiti del
+    thread, quindi gli stack dell'area vanno bene.
+  * Da provare su un Mac vero: SDL (finestra, eventi di Cocoa) chiamata
+    dal contesto del gioco, che gira sul thread principale ma su uno stack
+    dell'area.
+
+* **`make mac-app`** (su un Mac, dopo `make mac`; `host/mac/make_app.sh`):
+
+  ```
+  build/mac/Pools of Darkness.app/Contents/
+      Info.plist                 host/mac/Info.plist
+      MacOS/Pools of Darkness    host/mac/launcher.sh
+      MacOS/pod                  build/mac/pod
+      Frameworks/libSDL2-2.0.0.dylib
+  ```
+
+  La libreria SDL2 con cui `pod` è collegato (quella di Homebrew, trovata
+  con `otool -L`) è copiata nel pacchetto; `install_name_tool -id` le dà
+  il nome `@executable_path/../Frameworks/libSDL2-2.0.0.dylib` e
+  `install_name_tool -change` fa caricare quella a `pod`, così
+  l'applicazione gira anche senza Homebrew (lo script controlla che non
+  resti altro fuori dal sistema).  `install_name_tool` invalida le firme:
+  libreria, eseguibile e pacchetto sono firmati di nuovo "ad hoc"
+  (`codesign --sign -`; su Apple silicon ogni programma deve avere una
+  firma).  Nessun dato del gioco va nel pacchetto.  Il lanciatore cerca la
+  cartella del gioco (quella con `DISK1`, `DISK2`, `DISK3`, `SAVE`, come
+  `build/uae/hd`): `POD_DATA` se è impostata, poi `~/Library/Application
+  Support/Pools of Darkness`, poi una cartella `Pools of Darkness Data`
+  accanto all'applicazione; se non la trova lo dice con una finestra di
+  avviso.  I messaggi del programma vanno in `~/Library/Logs/Pools of
+  Darkness.log`.
+
+  L'applicazione non è firmata con un Developer ID né autenticata da
+  Apple: la prima volta Gatekeeper la blocca se è stata scaricata.  Si
+  apre con clic destro (o Ctrl-clic) e "Apri", oppure da Impostazioni di
+  Sistema > Privacy e sicurezza > "Apri comunque", oppure togliendo la
+  quarantena: `xattr -dr com.apple.quarantine "Pools of Darkness.app"`.
+
+  Provato qui quanto si può: `make_app.sh` con `llvm-otool` e
+  `llvm-install-name-tool` (al posto di `otool` e `install_name_tool`) su
+  un eseguibile arm64 collegato con `ld64.lld` a una SDL2 finta:
+  pacchetto completo, nomi della libreria corretti, `codesign` simulato;
+  il lanciatore con una cartella trovata, con `POD_DATA` e senza cartella.
+
+Resta: far girare tutto su un Mac vero (lo fa il workflow quando il
+repository va su GitHub): il cambio di contesto AArch64, il posto
+dell'area, `make mac` con l'SDK vero, il gioco con suono e finestra,
+l'applicazione dal Finder; un binario universale (`lipo` di arm64 e
+x86-64), un'icona (`.icns`), la firma con un Developer ID e la
+notarizzazione non ci sono.

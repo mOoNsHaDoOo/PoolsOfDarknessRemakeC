@@ -1,0 +1,136 @@
+# The PC port (docs/PORTING.md, phase 7): builds and tests that need neither
+# the game files nor orig/ (the original executable is licensed and is not in
+# the repository).  Without orig/pod.exe the generated hostdata.c (the DATA
+# hunk of the original) cannot be made: the executables are linked with the
+# stub of tests/portable/gen_link_stub.py (make host-ci, mac-ci, win-ci),
+# which proves that every source compiles and every symbol resolves, but
+# cannot run the game.  The Amiga build (SAS/C under vamos) is not here.
+name: port
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux (${{ matrix.cc }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-dev python3-pycparser clang lld llvm
+      - name: Portable tests (context switch, window, records, blitter, Paula)
+        run: make check-portable HOST_CC=${{ matrix.cc }}
+      - name: Host build without orig/ (no PIE)
+        run: |
+          make -j4 host-ci HOST_CC=${{ matrix.cc }} HOST_OPT="-O0 -g -Werror"
+          set +e
+          SDL_VIDEODRIVER=dummy build/host/pod-ci
+          test $? -eq 70
+      - name: Host build without orig/ (PIE, as on macOS)
+        run: make -j4 host-ci HOST_PIE=1 HOST_CC=${{ matrix.cc }} HOST_OPT="-O0 -g -Werror"
+      - name: Time and input of the host layer (tools/host_test_p2c.sh)
+        if: matrix.cc == 'gcc'
+        run: tools/host_test_p2c.sh
+      - name: macOS and AArch64 without the SDK (make check-cross)
+        if: matrix.cc == 'clang'
+        run: make check-cross
+
+  linux-mingw:
+    name: Windows build with mingw-w64, tests under wine
+    runs-on: ubuntu-24.04
+    env:
+      SDL2_VERSION: 2.32.10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-mingw-w64-x86-64 wine64 python3-pycparser
+          curl -sSLf -o sdl2.tar.gz \
+            https://github.com/libsdl-org/SDL/releases/download/release-$SDL2_VERSION/SDL2-devel-$SDL2_VERSION-mingw.tar.gz
+          tar xzf sdl2.tar.gz
+          echo "SDL2_MINGW=$PWD/SDL2-$SDL2_VERSION/x86_64-w64-mingw32" >> $GITHUB_ENV
+          mkdir -p -m 700 $RUNNER_TEMP/xdg
+          echo "XDG_RUNTIME_DIR=$RUNNER_TEMP/xdg" >> $GITHUB_ENV
+          echo "WINEPREFIX=$RUNNER_TEMP/wine" >> $GITHUB_ENV
+      - name: Windows build without orig/
+        run: make -j4 win-ci SDL2_MINGW=$SDL2_MINGW HOST_OPT="-O0 -g -Werror"
+      - name: Portable tests under wine
+        run: make check-portable-win SDL2_MINGW=$SDL2_MINGW PT_WINEPREFIX=$WINEPREFIX
+      - name: Time and input under wine
+        run: WINE=$(command -v wine64 || command -v wine) tools/host_test_p2c.sh win
+
+  windows:
+    name: Windows (MSYS2 mingw64)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            make
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-SDL2
+            mingw-w64-x86_64-python
+            mingw-w64-x86_64-python-pycparser
+      # (sdl2-config of MSYS2 adds -Dmain=SDL_main: the tests have their own main)
+      - name: Portable tests
+        run: make check-portable HOST_CC=gcc PT_SDL_CFLAGS=-I/mingw64/include/SDL2 PT_SDL_LIBS=-lSDL2
+      - name: Windows build without orig/
+        run: |
+          make -j4 win-ci WIN_CC=gcc SDL2_MINGW=/mingw64 HOST_OPT="-O0 -g -Werror"
+          set +e
+          SDL_VIDEODRIVER=dummy build/win/pod-ci.exe
+          test $? -eq 70
+      - name: Time and input of the host layer
+        run: WINE=env WIN_CC=gcc SDL2_MINGW=/mingw64 tools/host_test_p2c.sh win
+
+  macos:
+    name: macOS (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # Apple silicon and Intel (the label of the Intel runner may change)
+        os: [macos-latest, macos-15-intel]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Packages
+        run: |
+          brew install sdl2
+          python3 -m pip install pycparser
+      - name: Portable tests (the AArch64 context switch on Apple silicon)
+        run: make check-portable HOST_CC=clang
+      - name: Time and input of the host layer
+        run: HOST_PIE_FLAGS=-fpie tools/host_test_p2c.sh
+      - name: make mac without orig/
+        run: make -j4 mac-ci HOST_OPT="-O0 -g -Werror"
+      - name: Application bundle (make mac-app-ci) with the SDL2 inside
+        run: |
+          make mac-app-ci
+          otool -L "build/mac/Pools of Darkness.app/Contents/MacOS/pod"
+          codesign --verify --verbose "build/mac/Pools of Darkness.app/Contents/MacOS/pod"
+          # the executable loads the SDL2 of the bundle, nothing of Homebrew
+          ! otool -L "build/mac/Pools of Darkness.app/Contents/MacOS/pod" | grep -E '/opt/homebrew|/usr/local'
+          set +e
+          SDL_VIDEODRIVER=dummy DYLD_PRINT_LIBRARIES=1 "build/mac/Pools of Darkness.app/Contents/MacOS/pod"
+          test $? -eq 70
