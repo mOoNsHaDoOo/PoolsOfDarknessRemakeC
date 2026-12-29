@@ -81,15 +81,20 @@ HOST_CC       ?= gcc
 # the original reads and writes some objects through the name of the one
 # before (a table and the variables after it, see the overlaps in
 # docs/PORTING.md) and gcc/clang at -O1 and above assume two different
-# objects never overlap.  HOST_DEBUG=1: everything -O0 -g, in a
-# directory of its own (build/host-debug, ...).  HOST_SANITIZE=undefined
-# (or address,undefined): the sanitizers, in build/host-san (...).
+# objects never overlap.  clang also takes every global array of 16 bytes
+# or more as aligned to 16 (the x86-64 ABI), which the objects of the game,
+# at the offsets of the original, are not: its vectorizers would use
+# aligned SSE loads on them (a crash in host/display_test.c), so they are
+# off for clang.  HOST_DEBUG=1: everything -O0 -g, in a directory of its
+# own (build/host-debug, ...).  HOST_SANITIZE=undefined (or
+# address,undefined): the sanitizers, in build/host-san (...).
+HOST_CLANG_OPT = $(if $(findstring clang,$(HOST_CC)),-fno-vectorize -fno-slp-vectorize)
 ifeq ($(HOST_DEBUG),1)
 HOST_OPT      ?= -O0 -g
 HOST_GAME_OPT ?= -O0 -g
 HOST_VARIANT   = -debug
 else
-HOST_OPT      ?= -O2 -g
+HOST_OPT      ?= -O2 -g $(HOST_CLANG_OPT)
 HOST_GAME_OPT ?= -O0 -g
 HOST_VARIANT   =
 endif
