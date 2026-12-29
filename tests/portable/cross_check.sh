@@ -21,9 +21,9 @@
 cd "$(dirname "$0")/../.." || exit 1
 CLANG=${CLANG:-clang}
 # llvm-nm and ld64.lld: in PATH, or next to clang (Debian, Ubuntu: /usr/lib/llvm-N/bin)
-if ! command -v llvm-nm > /dev/null 2>&1; then
+if ! command -v llvm-nm > /dev/null 2>&1 || ! command -v ld64.lld > /dev/null 2>&1; then
     for d in "$(dirname "$(readlink -f "$(command -v "$CLANG")")")" /usr/lib/llvm-*/bin; do
-        if [ -x "$d/llvm-nm" ]; then
+        if [ -x "$d/llvm-nm" ] && [ -x "$d/ld64.lld" ]; then
             PATH=$PATH:$d
             break
         fi

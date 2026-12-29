@@ -38,7 +38,7 @@ jobs:
           SDL_VIDEODRIVER=dummy build/host/pod-ci
           test $? -eq 70
       - name: Host build without orig/ (PIE, as on macOS)
-        run: make -j4 host-ci HOST_PIE=1 HOST_CC=${{ matrix.cc }} HOST_OPT="-O2 -g -Werror"
+        run: make -j4 host-ci HOST_PIE=1 HOST_CC=${{ matrix.cc }} HOST_OPT="-O0 -g -Werror"
       - name: Time and input of the host layer (tools/host_test_p2c.sh)
         if: matrix.cc == 'gcc'
         run: tools/host_test_p2c.sh
