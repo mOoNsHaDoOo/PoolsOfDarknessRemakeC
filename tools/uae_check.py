@@ -45,5 +45,5 @@ for attempt in range(1, tries + 1):
         break
     print('colours %d in %d screenshots (attempt %d): the emulator was not ready, again'
           % (cols, count, attempt))
-print('guru' if not ok else 'ok', 'colours', cols)
+print('guru' if not ok else 'ok' if cols > 1000 else 'fail', 'colours', cols)
 sys.exit(0 if ok and cols > 1000 else 1)
