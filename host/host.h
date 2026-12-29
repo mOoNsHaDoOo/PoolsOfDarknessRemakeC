@@ -10,6 +10,11 @@
 #define POD_HOST_H
 
 #include <stddef.h>
+/* (POD_HOST_LAYER: the SAS/C keywords of the game headers, after the system
+ * headers of the file, see host/sasc_keywords.h) */
+#ifdef POD_HOST_LAYER
+#include "sasc_keywords.h"
+#endif
 #include "pod.h"
 
 /* ---- host/runtime.c: a test run by RuntimeMain in place of GameMain (the

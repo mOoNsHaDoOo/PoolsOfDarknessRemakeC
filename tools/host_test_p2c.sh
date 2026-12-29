@@ -16,7 +16,7 @@ if [ "$1" = win ]; then
     mkdir -p build/win
     cp "$sdl/bin/SDL2.dll" build/win/ || exit 1
     ${WIN_CC:-x86_64-w64-mingw32-gcc} -std=gnu99 -O0 -g -Wall -Wextra -Wno-unused-parameter \
-        -DPOD_HOST -include host/sasc_host.h -Iinclude -Ihost -I"$sdl/include/SDL2" -mconsole \
+        -DPOD_HOST -DPOD_HOST_LAYER -include host/sasc_host.h -Iinclude -Ihost -I"$sdl/include/SDL2" -mconsole \
         -o $out host/tests/p2c_test.c host/exec.c host/devices.c host/events.c host/memory.c \
         host/audio.c host/custom.c host/context.c host/sysmem.c \
         -L"$sdl/lib" -lmingw32 -lSDL2main -lSDL2 -lm || { echo "build failed"; exit 1; }
@@ -26,7 +26,7 @@ else
 out=build/host/p2c_test
 runner=
 mkdir -p build/host
-gcc -std=gnu99 -O0 -g -Wall -Wextra -Wno-unused-parameter -DPOD_HOST \
+gcc -std=gnu99 -O0 -g -Wall -Wextra -Wno-unused-parameter -DPOD_HOST -DPOD_HOST_LAYER \
     -include host/sasc_host.h -Iinclude -Ihost ${HOST_PIE_FLAGS:--fno-pie -no-pie} $(sdl2-config --cflags) \
     -o $out host/tests/p2c_test.c host/exec.c host/devices.c host/events.c host/memory.c \
     host/audio.c host/custom.c host/context.c host/sysmem.c $(sdl2-config --libs) -lm || { echo "build failed"; exit 1; }
