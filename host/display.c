@@ -10,9 +10,23 @@
  *
  * The planes hold the bytes of the Amiga (leftmost pixel in bit 7), the
  * colours are the $0RGB words of LoadRGB4.  HostDisplayPresent turns the
- * screen in front (the last opened or brought to front) into the SDL
- * window, WINDOW_SCALE times bigger; the vertical blank of the host calls
- * it 50 times a second, and ScreenToFront when a screen comes to the front.
+ * screen in front (the last opened or brought to front) into a 320x200
+ * frame and draws it in the SDL window; the vertical blank of the host
+ * calls it 50 times a second, and ScreenToFront when a screen comes to the
+ * front.
+ *
+ * The window (phase 7): resizable, the frame scaled without filtering
+ * (nearest pixel) to the largest size that keeps its proportions, centred,
+ * black bars around it.  POD_ASPECT=square (default: an Amiga pixel is a
+ * square of the PC) or amiga (320x200 fills a 4:3 picture, as on an NTSC
+ * monitor: the pixels are 1.2 times taller than wide); POD_INTEGER=1: only
+ * whole multiples (with amiga, n x round(1.2 n) for each pixel); POD_SCALE=n:
+ * the window n times the frame at the start (default: the largest whole
+ * multiple that fits the desktop); POD_FULLSCREEN=1: full screen at the
+ * start; F11 and Alt+Enter switch between window and full screen
+ * (host/events.c).  The mouse positions of the window are mapped back
+ * through the same rectangle (HostDisplayWindowToScreen), and the pointer
+ * of the game (an SDL cursor) is scaled with the picture.
  *
  * POD_SCREENSHOT=file.bmp: the last frame (320x200, one pixel per pixel
  * of the Amiga) is saved at the end of the program, also when it stops
@@ -30,8 +44,10 @@
 #include <string.h>
 #include "host.h"
 
-#define WINDOW_SCALE  3
 #define MAX_SCREENS   4
+#define FRAME_WIDTH   320               /* before the first screen */
+#define FRAME_HEIGHT  200
+#define TITLE         "Pools of Darkness"
 
 /* struct RastPort of AmigaOS: the fields after Mask (+$18) that the host
  * keeps, as offsets into RastPortData.pens_and_more */
@@ -55,8 +71,23 @@ struct HostScreen {
 static struct HostScreen *screens[MAX_SCREENS];
 static struct HostScreen *front;        /* the screen shown */
 static SDL_Window *window;
+static SDL_Renderer *renderer;          /* NULL: the window surface instead */
+static SDL_Texture *texture;
 static SDL_Surface *frame;              /* the last frame, 1:1 */
 static int sdl_video;
+
+/* phase 7: how the frame is shown in the window */
+static struct {
+    int amiga_aspect;                   /* POD_ASPECT=amiga */
+    int integer;                        /* POD_INTEGER=1 */
+    int scale;                          /* POD_SCALE (0: what fits) */
+    int fullscreen;                     /* POD_FULLSCREEN=1, F11, Alt+Enter */
+    int hidden;                         /* minimized: nothing to draw */
+    SDL_Rect view;                      /* where the frame is, output pixels */
+    int out_w, out_h;                   /* the output the view was computed for */
+    int frame_w, frame_h;               /* and the frame */
+    char status[64];                    /* after the title (volume, ...) */
+} win;
 
 /* the pointer as the game last set it (SetPointer) */
 static struct {
@@ -64,15 +95,33 @@ static struct {
     uint16_t lines[POINTER_LINES][2];
     uint16_t colours[3];                /* the colours it was made with */
     SDL_Cursor *cursor;
+    int scale_x, scale_y;               /* window pixels of a sprite pixel */
 } pointer;
 
 static void save_screenshot(void);
 static void periodic_shot(void);
 static void note_change(void);
 
+static int env_flag(const char *name)
+{
+    const char *v = getenv(name);
+
+    return v != NULL && *v != '\0' && *v != '0';
+}
+
 void HostDisplayInit(void)
 {
+    const char *v;
+
     HostCustomInit();
+    v = getenv("POD_ASPECT");
+    win.amiga_aspect = v != NULL && SDL_strcasecmp(v, "amiga") == 0;
+    win.integer = env_flag("POD_INTEGER");
+    win.fullscreen = env_flag("POD_FULLSCREEN");
+    v = getenv("POD_SCALE");
+    win.scale = v != NULL ? atoi(v) : 0;
+    if (win.scale < 0 || win.scale > 16)
+        win.scale = 0;
     if (SDL_InitSubSystem(SDL_INIT_VIDEO) != 0) {
         HOST_TRACE("SDL video: %s", SDL_GetError());
         return;
@@ -90,6 +139,12 @@ void HostDisplayQuit(void)
     if (frame != NULL)
         SDL_FreeSurface(frame);
     frame = NULL;
+    if (texture != NULL)
+        SDL_DestroyTexture(texture);
+    texture = NULL;
+    if (renderer != NULL)
+        SDL_DestroyRenderer(renderer);
+    renderer = NULL;
     if (window != NULL)
         SDL_DestroyWindow(window);
     window = NULL;
@@ -163,22 +218,315 @@ static void build_frame(void)
     SDL_UnlockSurface(frame);
 }
 
+/* ---- the window (phase 7) */
+
+static int frame_width(void)
+{
+    return frame != NULL ? frame->w : front != NULL ? front->width : FRAME_WIDTH;
+}
+
+static int frame_height(void)
+{
+    return frame != NULL ? frame->h : front != NULL ? front->height : FRAME_HEIGHT;
+}
+
+/* the height of a pixel for a width of 1 (the Amiga aspect: 6/5) */
+static double aspect_y(void)
+{
+    return win.amiga_aspect ? 1.2 : 1.0;
+}
+
+/* the size of the output (pixels of the renderer or of the window surface) */
+static void output_size(int *w, int *h)
+{
+    *w = *h = 0;
+    if (renderer != NULL)
+        SDL_GetRendererOutputSize(renderer, w, h);
+    else if (window != NULL)
+        SDL_GetWindowSize(window, w, h);
+}
+
+/* where the frame goes in an output of out_w x out_h: the largest size
+ * with its proportions (whole multiples with POD_INTEGER), centred */
+static void compute_view(int out_w, int out_h)
+{
+    int fw = frame_width(), fh = frame_height(), n, w = fw, h = fh;
+    double s;
+
+    win.out_w = out_w;
+    win.out_h = out_h;
+    win.frame_w = fw;
+    win.frame_h = fh;
+    if (out_w <= 0 || out_h <= 0) {
+        win.view.x = win.view.y = 0;
+        win.view.w = fw;
+        win.view.h = fh;
+        return;
+    }
+    w = 0;
+    if (win.integer) {
+        for (n = 16; n >= 1 && w == 0; n--) {
+            int sy = win.amiga_aspect ? (n * 6 + 2) / 5 : n;
+
+            if (fw * n <= out_w && fh * sy <= out_h) {
+                w = fw * n;
+                h = fh * sy;
+            }
+        }
+    }
+    if (w == 0) {                       /* (also a window smaller than the frame) */
+        s = (double)out_w / fw;
+        if ((double)out_h / (fh * aspect_y()) < s)
+            s = (double)out_h / (fh * aspect_y());
+        w = (int)(fw * s + 0.5);
+        h = (int)(fh * aspect_y() * s + 0.5);
+        if (w < 1)
+            w = 1;
+        if (h < 1)
+            h = 1;
+    }
+    win.view.w = w;
+    win.view.h = h;
+    win.view.x = (out_w - w) / 2;
+    win.view.y = (out_h - h) / 2;
+}
+
+static void update_view(void)
+{
+    int w, h;
+
+    output_size(&w, &h);
+    if (w != win.out_w || h != win.out_h || win.view.w == 0 || frame_width() != win.frame_w
+        || frame_height() != win.frame_h)
+        compute_view(w, h);
+}
+
+/* a point of the window (in window coordinates) to the output and back */
+static void window_scale(double *kx, double *ky)
+{
+    int ww = 0, wh = 0;
+
+    *kx = *ky = 1;
+    if (window == NULL)
+        return;
+    SDL_GetWindowSize(window, &ww, &wh);
+    update_view();
+    if (ww > 0 && wh > 0 && win.out_w > 0 && win.out_h > 0) {
+        *kx = (double)win.out_w / ww;
+        *ky = (double)win.out_h / wh;
+    }
+}
+
+/* the pixel of the frame under a point of the window (outside the picture:
+ * beyond its edges; host/events.c clamps the position) */
+void HostDisplayWindowToScreen(int wx, int wy, int *x, int *y)
+{
+    double kx, ky, px, py;
+
+    if (window == NULL) {
+        *x = wx;
+        *y = wy;
+        return;
+    }
+    window_scale(&kx, &ky);
+    px = (wx + 0.5) * kx - win.view.x;
+    py = (wy + 0.5) * ky - win.view.y;
+    px = px * frame_width() / win.view.w;
+    py = py * frame_height() / win.view.h;
+    *x = px < 0 ? -1 : (int)px;
+    *y = py < 0 ? -1 : (int)py;
+}
+
+/* the point of the window at the centre of a pixel of the frame; 0 if
+ * there is no window */
+int HostDisplayScreenToWindow(int x, int y, int *wx, int *wy)
+{
+    double kx, ky;
+
+    if (window == NULL)
+        return 0;
+    window_scale(&kx, &ky);
+    *wx = (int)((win.view.x + (x + 0.5) * win.view.w / frame_width()) / kx);
+    *wy = (int)((win.view.y + (y + 0.5) * win.view.h / frame_height()) / ky);
+    return 1;
+}
+
+/* the pointer of the host moved to a pixel of the frame (the game
+ * controller moves the pointer: host/events.c) */
+void HostDisplayWarpPointer(int x, int y)
+{
+    int wx, wy;
+
+    if (HostDisplayScreenToWindow(x, y, &wx, &wy)
+        && (SDL_GetWindowFlags(window) & SDL_WINDOW_INPUT_FOCUS))
+        SDL_WarpMouseInWindow(window, wx, wy);
+}
+
+static void make_cursor(void);
+
+/* the window pixels of a pixel of the frame, rounded (for the pointer) */
+static void cursor_scale(int *sx, int *sy)
+{
+    double kx, ky;
+
+    *sx = *sy = 3;
+    if (window == NULL)
+        return;
+    window_scale(&kx, &ky);
+    *sx = (int)((double)win.view.w / frame_width() / kx + 0.5);
+    *sy = (int)((double)win.view.h / frame_height() / ky + 0.5);
+    if (*sx < 1)
+        *sx = 1;
+    if (*sy < 1)
+        *sy = 1;
+}
+
+/* the size of the window changed (or its full screen state): a new view,
+ * and the pointer at the new scale */
+void HostDisplayResized(void)
+{
+    int sx, sy;
+
+    if (window == NULL)
+        return;
+    win.out_w = win.out_h = 0;
+    cursor_scale(&sx, &sy);
+    HOST_TRACE("window: output %dx%d, picture %dx%d at %d,%d", win.out_w, win.out_h,
+               win.view.w, win.view.h, win.view.x, win.view.y);
+    if (pointer.set && (sx != pointer.scale_x || sy != pointer.scale_y))
+        make_cursor();
+    HostDisplayPresent();
+}
+
+void HostDisplayHidden(int hidden)
+{
+    win.hidden = hidden;
+}
+
+void HostDisplayToggleFullscreen(void)
+{
+    if (window == NULL)
+        return;
+    win.fullscreen = !win.fullscreen;
+    HOST_TRACE("window: %s", win.fullscreen ? "full screen" : "windowed");
+    if (SDL_SetWindowFullscreen(window, win.fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0) != 0)
+        HOST_TRACE("window: %s", SDL_GetError());
+    HostDisplayResized();
+}
+
+/* a note after the title of the window ("volume 60%"); NULL or "" for none */
+void HostDisplaySetStatus(const char *text)
+{
+    char title[sizeof(win.status) + 32];
+
+    snprintf(win.status, sizeof(win.status), "%s", text != NULL ? text : "");
+    if (window == NULL)
+        return;
+    if (win.status[0] != '\0')
+        snprintf(title, sizeof(title), "%s - %s", TITLE, win.status);
+    else
+        snprintf(title, sizeof(title), "%s", TITLE);
+    SDL_SetWindowTitle(window, title);
+}
+
+/* the size of the window at the start: POD_SCALE, else the largest whole
+ * multiple of the frame that fits the usable area of the desktop (with
+ * room for the title bar) */
+static void initial_size(int fw, int fh, int *w, int *h)
+{
+    SDL_Rect usable;
+    int n = win.scale;
+
+    if (n == 0) {
+        n = 3;
+        if (SDL_GetDisplayUsableBounds(0, &usable) == 0) {
+            for (n = 16; n > 1; n--)
+                if (fw * n <= usable.w && (int)(fh * n * aspect_y() + 0.5) + 40 <= usable.h)
+                    break;
+        }
+    }
+    *w = fw * n;
+    *h = (int)(fh * n * aspect_y() + 0.5);
+}
+
+static void open_window(int fw, int fh)
+{
+    Uint32 flags = SDL_WINDOW_RESIZABLE;
+    int w, h;
+
+    initial_size(fw, fh, &w, &h);
+    if (win.fullscreen)
+        flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
+    window = SDL_CreateWindow(TITLE, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, w, h, flags);
+    HOST_TRACE("SDL window: %s (%dx%d%s)", window != NULL ? "open" : SDL_GetError(), w, h,
+               win.fullscreen ? ", full screen" : "");
+    if (window == NULL)
+        return;
+    SDL_SetWindowMinimumSize(window, fw, fh);
+    SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "nearest");
+    renderer = SDL_CreateRenderer(window, -1, 0);
+    if (renderer == NULL) {
+        HOST_TRACE("SDL renderer: %s (the window surface instead)", SDL_GetError());
+    } else {
+        SDL_RendererInfo info;
+
+        if (SDL_GetRendererInfo(renderer, &info) == 0)
+            HOST_TRACE("SDL renderer: %s", info.name);
+    }
+    HostDisplaySetStatus(win.status);
+    SDL_StartTextInput();               /* the characters typed (host/events.c) */
+    HostDisplayResized();
+}
+
+/* the frame into the window: through the renderer (a texture scaled by
+ * it), or scaled into the window surface */
+static void draw_window(void)
+{
+    SDL_Surface *target;
+    SDL_Rect r;
+
+    update_view();
+    r = win.view;
+    if (renderer != NULL) {
+        if (texture != NULL) {
+            int tw, th;
+
+            SDL_QueryTexture(texture, NULL, NULL, &tw, &th);
+            if (tw != frame->w || th != frame->h) {
+                SDL_DestroyTexture(texture);
+                texture = NULL;
+            }
+        }
+        if (texture == NULL)
+            texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888,
+                                        SDL_TEXTUREACCESS_STREAMING, frame->w, frame->h);
+        if (texture == NULL)
+            return;
+        SDL_UpdateTexture(texture, NULL, frame->pixels, frame->pitch);
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+        SDL_RenderClear(renderer);
+        SDL_RenderCopy(renderer, texture, NULL, &r);
+        SDL_RenderPresent(renderer);
+        return;
+    }
+    target = SDL_GetWindowSurface(window);
+    if (target == NULL)
+        return;
+    SDL_FillRect(target, NULL, SDL_MapRGB(target->format, 0, 0, 0));
+    SDL_BlitScaled(frame, NULL, target, &r);
+    SDL_UpdateWindowSurface(window);
+}
+
 /* redraws the window from the bitmap of the screen in front */
 void HostDisplayPresent(void)
 {
-    SDL_Surface *target;
-
     HostBlitterRun();                   /* a blit the game left running */
     build_frame();
     note_change();
     periodic_shot();
-    if (window == NULL || frame == NULL)
+    if (window == NULL || frame == NULL || win.hidden)
         return;
-    target = SDL_GetWindowSurface(window);
-    if (target == NULL)
-        return;
-    SDL_BlitScaled(frame, NULL, target, NULL);
-    SDL_UpdateWindowSurface(window);
+    draw_window();
 }
 
 /* ---- shots (phase 5) */
@@ -390,12 +738,8 @@ void *OpenScreen(void *OSargs)
     front = s;                          /* a new screen opens in front */
     HOST_TRACE("OpenScreen(%dx%d, %d planes at %d,%d) = %p", s->width, s->height, s->depth,
                ns->left, ns->top, (void *)s);
-    if (sdl_video && window == NULL) {
-        window = SDL_CreateWindow("Pools of Darkness", SDL_WINDOWPOS_UNDEFINED,
-                                  SDL_WINDOWPOS_UNDEFINED, s->width * WINDOW_SCALE,
-                                  s->height * WINDOW_SCALE, 0);
-        HOST_TRACE("SDL window: %s", window != NULL ? "open" : SDL_GetError());
-    }
+    if (sdl_video && window == NULL)
+        open_window(s->width, s->height);
     if (getenv("POD_STOP_AT_SCREEN") != NULL) {
         HOST_TRACE("POD_STOP_AT_SCREEN: the first screen is open, the program ends");
         HostExitGame(0);
@@ -478,25 +822,28 @@ static void make_cursor(void)
     SDL_Surface *image;
     SDL_Cursor *cursor;
     uint32_t argb[4];
-    int x, y, i, blank = 1;
+    int x, y, i, sx, sy, blank = 1;
 
     if (!sdl_video || !pointer.set)
         return;
     pointer_colours(pointer.colours);
+    cursor_scale(&sx, &sy);
+    pointer.scale_x = sx;
+    pointer.scale_y = sy;
     argb[0] = 0;                        /* transparent */
     for (i = 0; i < 3; i++)
         argb[i + 1] = rgb4_to_argb(pointer.colours[i]);
-    image = SDL_CreateRGBSurfaceWithFormat(0, 16 * WINDOW_SCALE, pointer.height * WINDOW_SCALE,
-                                           32, SDL_PIXELFORMAT_ARGB8888);
+    image = SDL_CreateRGBSurfaceWithFormat(0, 16 * sx, pointer.height * sy, 32,
+                                           SDL_PIXELFORMAT_ARGB8888);
     if (image == NULL)
         return;
     SDL_LockSurface(image);
-    for (y = 0; y < pointer.height * WINDOW_SCALE; y++) {
+    for (y = 0; y < pointer.height * sy; y++) {
         uint32_t *row = (uint32_t *)((uint8_t *)image->pixels + (size_t)y * image->pitch);
-        const uint16_t *line = pointer.lines[y / WINDOW_SCALE];
+        const uint16_t *line = pointer.lines[y / sy];
 
-        for (x = 0; x < 16 * WINDOW_SCALE; x++) {
-            int bit = 15 - x / WINDOW_SCALE;
+        for (x = 0; x < 16 * sx; x++) {
+            int bit = 15 - x / sx;
             int colour = ((line[0] >> bit) & 1) | (((line[1] >> bit) & 1) << 1);
 
             row[x] = argb[colour];
@@ -507,7 +854,7 @@ static void make_cursor(void)
     SDL_UnlockSurface(image);
     cursor = NULL;
     if (!blank) {
-        int hot_x = -pointer.x_offset * WINDOW_SCALE, hot_y = -pointer.y_offset * WINDOW_SCALE;
+        int hot_x = -pointer.x_offset * sx, hot_y = -pointer.y_offset * sy;
 
         if (hot_x < 0 || hot_x >= image->w)
             hot_x = 0;
