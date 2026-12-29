@@ -159,6 +159,7 @@ Variabili d'ambiente:
 | `POD_MUTE=1` | niente suono |
 | `POD_STEREO=0..100` | la separazione dei canali (100: come l'Amiga, 0: mono) |
 | `POD_FILTER=off` / `a1200` | i filtri dell'uscita audio: nessuno / solo quello del LED (di default quelli dell'A500) |
+| `POD_RESAMPLE=box` | il suono come nelle versioni prima della fase 8 (media su ogni campione, con un po' di aliasing; di default i gradini di Paula a banda limitata) |
 | `POD_AUDIO_MS=n` | la latenza del suono in millisecondi (di default 50) |
 | `POD_SEED=n` | i numeri casuali partono sempre da n (partite ripetibili) |
 | `POD_SCREENSHOT=file.bmp` | l'ultima schermata salvata all'uscita |

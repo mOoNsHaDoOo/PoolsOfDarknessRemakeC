@@ -771,6 +771,91 @@ static void test_gameport(void)
     CloseDevice(req);
 }
 
+/* gameport.device, phase 8: the trigger's timeout.  With no change for
+ * the timeout (5 vertical blanks, 100 ms) a read ends with an event with
+ * no change (IECODE_NOBUTTON, the direction held) and the timeout in
+ * tv_secs of the time stamp; a change ends it at once; timeout 0 waits */
+static void gameport_set(struct IOStdRequest *req, uint16_t timeout)
+{
+    static struct GamePortTrigger trigger;
+    static uint8_t type = 3;            /* GPCT_ABSJOYSTICK */
+
+    req->command = 11;                  /* GPD_SETCTYPE */
+    req->data = &type;
+    req->length = 1;
+    DoIO(req);
+    trigger.keys = 3;
+    trigger.timeout = timeout;
+    trigger.x_delta = trigger.y_delta = 1;
+    req->command = 13;                  /* GPD_SETTRIGGER */
+    req->data = &trigger;
+    req->length = sizeof(trigger);
+    DoIO(req);
+}
+
+/* a read: the microseconds until it ends (-1: not in limit) */
+static long gameport_read(struct IOStdRequest *req, struct TimeRequest *tr, struct JoyEvent *ev,
+                          uint64_t limit)
+{
+    uint64_t start, end;
+
+    memset(ev, 0x55, sizeof(*ev));
+    req->command = 9;                   /* GPD_READEVENT */
+    req->data = ev;
+    req->length = sizeof(*ev);
+    SendIO(req);
+    start = sys_micros(tr);
+    end = start + limit;
+    while (sys_micros(tr) < end)
+        if (GetMsg(req->reply_port) != NULL)
+            return (long)(sys_micros(tr) - start);
+    AbortIO(req);
+    WaitIO(req);
+    GetMsg(req->reply_port);
+    return -1;
+}
+
+static void test_gameport_timeout(void)
+{
+    struct IOStdRequest *req = AllocMem(sizeof(*req), MEMF_PUBLIC_CHIP_CLEAR);
+    struct TimeRequest *tr = open_timer();
+    struct JoyEvent ev;
+    uint32_t secs;
+    long t;
+    int i;
+
+    req->reply_port = CreatePort(NULL, 0);
+    if (OpenDevice("gameport.device", 1, req, 0) != 0)
+        fail("OpenDevice");
+    gameport_set(req, 5);
+    for (i = 0; i < 2; i++) {           /* two timeouts in a row */
+        t = gameport_read(req, tr, &ev, 400000);
+        memcpy(&secs, ev.time, sizeof(secs));
+        if (t < 80000 || t > 170000 || ev.event_class != 2 || ev.code != 0xff || ev.x != 0
+            || ev.y != 0 || secs != 5)
+            fail("timeout %d after %ld us: class %d code %02x %d,%d time %u", i, t,
+                 ev.event_class, ev.code, ev.x, ev.y, (unsigned)secs);
+    }
+    busy_wait(tr, 40000);               /* a change: at once, 2 frames after the last */
+    push_pad_button(SDL_CONTROLLER_BUTTON_DPAD_RIGHT, 1);
+    t = gameport_read(req, tr, &ev, 400000);
+    memcpy(&secs, ev.time, sizeof(secs));
+    if (t < 0 || t > 40000 || ev.code != 0xff || ev.x != 1 || ev.y != 0 || secs > 3)
+        fail("the change after %ld us: code %02x %d,%d time %u", t, ev.code, ev.x, ev.y,
+             (unsigned)secs);
+    t = gameport_read(req, tr, &ev, 400000);    /* held: the timeout has the direction */
+    memcpy(&secs, ev.time, sizeof(secs));
+    if (t < 80000 || t > 170000 || ev.code != 0xff || ev.x != 1 || ev.y != 0 || secs != 5)
+        fail("timeout held after %ld us: code %02x %d,%d time %u", t, ev.code, ev.x, ev.y,
+             (unsigned)secs);
+    push_pad_button(SDL_CONTROLLER_BUTTON_DPAD_RIGHT, 0);
+    gameport_set(req, 0);               /* no timeout: nothing in 300 ms */
+    t = gameport_read(req, tr, &ev, 300000);
+    if (t >= 0)
+        fail("an event after %ld us with no timeout: code %02x", t, ev.code);
+    CloseDevice(req);
+}
+
 static Uint32 push_restored(Uint32 interval, void *param)
 {
     SDL_Event e;
@@ -859,6 +944,7 @@ int main(int argc, char **argv)
         { "signals", test_signals }, { "console", test_console }, { "input", test_input },
         { "audio", test_audio }, { "quit", test_quit }, { "layout", test_layout },
         { "keymap_us", test_keymap_us }, { "pad", test_pad }, { "gameport", test_gameport },
+        { "gameport_timeout", test_gameport_timeout },
         { "pause", test_pause }, { "host_keys", test_host_keys },
     };
     size_t i;

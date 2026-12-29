@@ -13,8 +13,11 @@
  * from the registers (AUDxLC/LEN/PER/VOL, DMACON) with the filters off:
  * the frequency is the colour clock / (period * bytes), the level the
  * sample times the volume, the channel goes to the left only; channel 1 at
- * half volume to the right.
+ * half volume to the right; with the box filter of phase 4 and with the
+ * band-limited steps of phase 8 (POD_RESAMPLE).  Phase 8: the aliases of a
+ * sine at the highest Paula rate, box against band-limited.
  */
+#include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -340,7 +343,58 @@ static void test_random(void)
 
 /* ---- Paula */
 
-static long sign_changes(const int16_t *s, int n, int stride, int *peak)
+/* one second of the channels set up in the registers by `setup' (DMACON
+ * bits `dma'), into the WAV file at path; the frames (left, right) are
+ * returned, NULL if the file is wrong.  The filters are off; resample is
+ * POD_RESAMPLE ("" for the default) */
+static int16_t *paula_run(const char *path, const char *resample, uint16_t dma)
+{
+    static char env_wav[1024], env_resample[64];
+    FILE *f;
+    uint8_t *data;
+    int16_t *s = NULL;
+    long size, frames, i;
+
+    putenv("POD_MUTE=1");
+    putenv("POD_FILTER=off");
+    putenv("POD_STEREO=100");
+    snprintf(env_wav, sizeof(env_wav), "POD_WAV=%s", path);
+    putenv(env_wav);
+    snprintf(env_resample, sizeof(env_resample), "POD_RESAMPLE=%s", resample);
+    putenv(env_resample);
+    now_micros = 0;
+    HostAudioInit();
+    CUSTOM->dmacon = (uint16_t)(0x8000 | dma);  /* the audio DMA on */
+    now_micros = 1000000;
+    HostAudioUpdate(now_micros);        /* one second */
+    CUSTOM->dmacon = dma;               /* and off */
+    HostAudioQuit();
+
+    f = fopen(path, "rb");
+    CHECK(f != NULL);
+    if (f == NULL)
+        return NULL;
+    fseek(f, 0, SEEK_END);
+    size = ftell(f);
+    fseek(f, 0, SEEK_SET);
+    data = malloc((size_t)size);
+    CHECK_EQ(fread(data, 1, (size_t)size, f), size);
+    fclose(f);
+    frames = (size - 44) / 4;
+    CHECK(memcmp(data, "RIFF", 4) == 0 && memcmp(data + 8, "WAVE", 4) == 0);
+    CHECK_EQ(frames, 44100);
+    if (frames == 44100) {
+        s = malloc((size_t)frames * 4);
+        for (i = 0; i < 2 * frames; i++)        /* little-endian in the file */
+            s[i] = (int16_t)(data[44 + 2 * i] | data[44 + 2 * i + 1] << 8);
+    }
+    free(data);
+    return s;
+}
+
+/* the sign changes of the samples beyond +-limit (the band-limited
+ * resampler rings a little around a step) */
+static long sign_changes(const int16_t *s, int n, int stride, int limit, int *peak)
 {
     long changes = 0;
     int i, prev = 0;
@@ -351,7 +405,7 @@ static long sign_changes(const int16_t *s, int n, int stride, int *peak)
 
         if (abs(v) > *peak)
             *peak = abs(v);
-        if (v != 0) {
+        if (abs(v) > limit) {
             if (prev != 0 && (v > 0) != (prev > 0))
                 changes++;
             prev = v;
@@ -360,21 +414,19 @@ static long sign_changes(const int16_t *s, int n, int stride, int *peak)
     return changes;
 }
 
-static void test_paula(const char *wav_path)
+/* the square waves: channel 0, 100 * 64 * 2 at the top, a full period
+ * every 4 bytes of `period' colour clocks, to the left; channel 1, 50 * 32
+ * * 2, half the frequency, to the right.  With the box filter the levels
+ * are exact; band-limited, a square wave overshoots by up to 9% of its
+ * jump (Gibbs) */
+static void test_paula_square(const char *path, const char *resample)
 {
-    static char env_wav[1024];
     int8_t *wave = HostAlloc(8);
-    FILE *f;
-    uint8_t *data;
-    long size, frames, changes;
-    int peak, right_peak, period = 400;
+    int16_t *s;
+    long changes;
+    int peak, right_peak, period = 400, box = strcmp(resample, "box") == 0;
     double want;
 
-    putenv("POD_MUTE=1");
-    putenv("POD_FILTER=off");
-    putenv("POD_STEREO=100");
-    snprintf(env_wav, sizeof(env_wav), "POD_WAV=%s", wav_path);
-    putenv(env_wav);
     wave[0] = wave[1] = 100;
     wave[2] = wave[3] = -100;
     wave[4] = wave[5] = 50;
@@ -387,47 +439,86 @@ static void test_paula(const char *wav_path)
     CUSTOM->aud[1].len = 2;
     CUSTOM->aud[1].per = (uint16_t)(2 * period);
     CUSTOM->aud[1].vol = 32;
-    now_micros = 0;
-    HostAudioInit();
-    CUSTOM->dmacon = 0x8003;            /* audio DMA of channels 0 and 1 on */
-    now_micros = 1000000;
-    HostAudioUpdate(now_micros);        /* one second */
-    HostAudioQuit();
-
-    f = fopen(wav_path, "rb");
-    CHECK(f != NULL);
-    if (f == NULL)
+    s = paula_run(path, resample, 0x0003);
+    if (s == NULL)
         return;
-    fseek(f, 0, SEEK_END);
-    size = ftell(f);
-    fseek(f, 0, SEEK_SET);
-    data = malloc((size_t)size);
-    CHECK_EQ(fread(data, 1, (size_t)size, f), size);
-    fclose(f);
-    CHECK(memcmp(data, "RIFF", 4) == 0 && memcmp(data + 8, "WAVE", 4) == 0);
-    frames = (size - 44) / 4;
-    CHECK_EQ(frames, 44100);
-    {
-        int16_t *s = malloc((size_t)frames * 4);
-        long i;
-
-        for (i = 0; i < 2 * frames; i++)        /* little-endian in the file */
-            s[i] = (int16_t)(data[44 + 2 * i] | data[44 + 2 * i + 1] << 8);
-        /* channel 0, left: 100 * 64 * 2 at the top of the wave, a full
-         * period every 4 bytes of `period' colour clocks */
-        changes = sign_changes(s, (int)frames, 2, &peak);
-        want = 2 * 3546895.0 / (4.0 * period);
-        printf("test_blitter: Paula left %ld sign changes (expected %.0f), peak %d\n",
-               changes, want, peak);
-        CHECK(changes > want - 4 && changes < want + 4);
+    changes = sign_changes(s, 44100, 2, box ? 0 : 3000, &peak);
+    want = 2 * 3546895.0 / (4.0 * period);
+    printf("test_blitter: Paula (%s) left %ld sign changes (expected %.0f), peak %d\n",
+           box ? "box" : "band-limited", changes, want, peak);
+    CHECK(changes > want - 4 && changes < want + 4);
+    if (box)
         CHECK_EQ(peak, 100 * 64 * 2);
-        /* channel 1, right: 50 * 32 * 2, half the frequency */
-        changes = sign_changes(s + 1, (int)frames, 2, &right_peak);
-        CHECK(changes > want / 2 - 4 && changes < want / 2 + 4);
+    else
+        CHECK(peak >= 100 * 64 * 2 && peak <= 100 * 64 * 2 + 100 * 64 * 4 / 10);
+    changes = sign_changes(s + 1, 44100, 2, box ? 0 : 1500, &right_peak);
+    CHECK(changes > want / 2 - 4 && changes < want / 2 + 4);
+    if (box)
         CHECK_EQ(right_peak, 50 * 32 * 2);
-        free(s);
+    else
+        CHECK(right_peak >= 50 * 32 * 2 && right_peak <= 50 * 32 * 2 + 50 * 32 * 4 / 10);
+    free(s);
+}
+
+/* the amplitude of frequency f (Hz) in one side of one second, Hann window */
+static double amplitude(const int16_t *s, int side, double f)
+{
+    double re = 0, im = 0, wsum = 0, w;
+    int i;
+
+    for (i = 0; i < 44100; i++) {
+        w = 0.5 - 0.5 * cos(2 * M_PI * i / 44100);
+        re += w * s[2 * i + side] * cos(2 * M_PI * f * i / 44100);
+        im -= w * s[2 * i + side] * sin(2 * M_PI * f * i / 44100);
+        wsum += w;
     }
-    free(data);
+    return 2 * sqrt(re * re + im * im) / wsum;
+}
+
+/* phase 8, aliasing: a sine of 32 bytes at the shortest period (124, a
+ * Paula rate of 28604 Hz: 894 Hz).  Paula's staircase has images at 28604
+ * -+ 894 Hz, which an output at 44100 Hz folds to 16390 and 14602 Hz.
+ * The box filter leaves them about 36 dB under the tone; the band-limited
+ * steps must leave them under -80 dB (the pass band at 894 Hz exact) */
+static double test_paula_alias(const char *path, const char *resample)
+{
+    int8_t *wave = HostAlloc(32);
+    int16_t *s;
+    double rate = 3546895.0 / 124, f0 = rate / 32, a0, a1, a2, db;
+    int i;
+
+    for (i = 0; i < 32; i++)
+        wave[i] = (int8_t)lrint(127 * sin(2 * M_PI * i / 32));
+    CUSTOM->aud[0].lc = ADDR_TO_ULONG(wave);
+    CUSTOM->aud[0].len = 16;
+    CUSTOM->aud[0].per = 124;
+    CUSTOM->aud[0].vol = 64;
+    s = paula_run(path, resample, 0x0001);
+    if (s == NULL)
+        return 0;
+    a0 = amplitude(s, 0, f0);
+    a1 = amplitude(s, 0, 44100 - (rate - f0));
+    a2 = amplitude(s, 0, 44100 - (rate + f0));
+    db = 20 * log10((a1 > a2 ? a1 : a2) / a0);
+    printf("test_blitter: Paula (%s) sine of %.1f Hz at %.0f: amplitude %.0f, "
+           "aliases %.1f dB\n", resample[0] != '\0' ? resample : "band-limited", f0, rate,
+           a0, db);
+    /* the staircase of a sampled sine is the sine times sinc(f0 / rate) */
+    CHECK(fabs(a0 - 127 * 64 * 2 * sin(M_PI * f0 / rate) / (M_PI * f0 / rate)) < 127 * 64 * 2 / 100.0);
+    free(s);
+    return db;
+}
+
+static void test_paula(const char *wav_path)
+{
+    char path[1100];
+
+    snprintf(path, sizeof(path), "%s", wav_path);
+    test_paula_square(path, "box");
+    test_paula_square(path, "");
+    snprintf(path, sizeof(path), "%s.alias.wav", wav_path);
+    CHECK(test_paula_alias(path, "box") > -45);
+    CHECK(test_paula_alias(path, "") < -80);
 }
 
 int main(int argc, char **argv)

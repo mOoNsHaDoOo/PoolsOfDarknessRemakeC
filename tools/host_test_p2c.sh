@@ -18,7 +18,7 @@ if [ "$1" = win ]; then
     ${WIN_CC:-x86_64-w64-mingw32-gcc} -std=gnu99 -O0 -g -Wall -Wextra -Wno-unused-parameter \
         -DPOD_HOST -DPOD_HOST_LAYER -include host/sasc_host.h -Iinclude -Ihost -I"$sdl/include/SDL2" -mconsole \
         -o $out host/tests/p2c_test.c host/exec.c host/devices.c host/events.c host/memory.c \
-        host/audio.c host/custom.c host/context.c host/sysmem.c \
+        host/audio.c host/custom.c host/context.c host/sysmem.c host/hostfs.c \
         -L"$sdl/lib" -lmingw32 -lSDL2main -lSDL2 -lm || { echo "build failed"; exit 1; }
     runner=${WINE:-$(command -v wine64 || echo /usr/lib/wine/wine64)}
     export WINEDEBUG=${WINEDEBUG:--all}
@@ -29,7 +29,7 @@ mkdir -p build/host
 gcc -std=gnu99 -O0 -g -Wall -Wextra -Wno-unused-parameter -DPOD_HOST -DPOD_HOST_LAYER \
     -include host/sasc_host.h -Iinclude -Ihost ${HOST_PIE_FLAGS:--fno-pie -no-pie} $(sdl2-config --cflags) \
     -o $out host/tests/p2c_test.c host/exec.c host/devices.c host/events.c host/memory.c \
-    host/audio.c host/custom.c host/context.c host/sysmem.c $(sdl2-config --libs) -lm || { echo "build failed"; exit 1; }
+    host/audio.c host/custom.c host/context.c host/sysmem.c host/hostfs.c $(sdl2-config --libs) -lm || { echo "build failed"; exit 1; }
 fi
 failed=0
 run() {
@@ -51,6 +51,7 @@ run layout
 run keymap_us POD_KEYMAP=us
 run pad POD_JOYSTICK=0
 run gameport POD_JOYSTICK=0
+run gameport_timeout POD_JOYSTICK=0
 run pause
 run host_keys POD_MUTE=1
 echo "host tests p2c: $failed failed"

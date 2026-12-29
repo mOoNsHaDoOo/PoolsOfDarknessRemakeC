@@ -37,9 +37,11 @@
  * and the output starts again with its latency.
  *
  * Output: channels 0 and 3 left, 1 and 2 right, as on the Amiga
- * (POD_STEREO=0..100, default 100: the separation; 0 is mono); each frame
- * is the mean of the channel's output over the frame (the area of the
- * steps Paula outputs, a box filter against aliasing).  Filters as on an
+ * (POD_STEREO=0..100, default 100: the separation; 0 is mono).  Phase 8:
+ * every step of Paula's output goes into the frames as a band-limited step
+ * (see "the band-limited resampler" below); POD_RESAMPLE=box gives the way
+ * of phase 4, each frame the mean of the channel's output over the frame
+ * (the area of the steps, a box filter: some aliasing).  Filters as on an
  * A500: a fixed low-pass of 4.4 kHz (one pole) and the "LED" filter, a
  * two-pole Butterworth at 3.3 kHz switched by bit 1 of CIA A PRA (the music
  * driver switches it, SetAudioFilter).  POD_FILTER=a1200: only the LED
@@ -57,6 +59,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "hostfs.h"
 #include "host.h"
 #include "pod_amiga.h"
 #include "pod_custom.h"
@@ -79,6 +82,7 @@ struct Channel {
     int half;                   /* bytes of the current word fetched */
     double until;               /* colour clocks until the next byte */
     int value;                  /* the byte playing, -128..127 */
+    int level;                  /* phase 8: value times volume as output (0: off) */
     /* audio.device: queue[0] is the write playing */
     struct PodIOAudio *queue[QUEUE_MAX];
     int count;
@@ -112,6 +116,19 @@ static int volume = 100, muted, focus_muted;
 static double gain = 1.0, gain_target = 1.0;
 
 #define REGS(ch)  (CUSTOM->aud[ch])
+
+/* phase 8: the band-limited resampler (see "Phase 8" below) */
+#define BLEP_TAPS       32              /* output frames a step is spread over */
+#define BLEP_PHASES     256             /* positions of a step within a frame */
+#define BLEP_RING       64              /* (a power of two above BLEP_TAPS) */
+#define BLEP_CUTOFF     20500.0         /* Hz: -6 dB; stop band from about 24 kHz */
+#define BLEP_BETA       8.0             /* Kaiser window: about -80 dB */
+static int resample_box;                /* POD_RESAMPLE=box: the box filter of phase 4 */
+static double blep_table[BLEP_PHASES + 1][BLEP_TAPS];
+static double blep_ring[BLEP_RING][2];  /* corrections of the frames to come */
+static double blep_level[2];            /* the sum of all the steps so far */
+static unsigned blep_frame;             /* the frame being rendered (modulo BLEP_RING) */
+static double side_weight[4][2];        /* channel to left and right */
 
 /* ---- audio.device: the writes of a channel */
 
@@ -267,6 +284,176 @@ static double channel_frame(int ch)
     return acc / clocks_per_frame * volume;
 }
 
+/* ---- Phase 8: the band-limited resampler
+ *
+ * Paula holds every byte until the next one: its output is a staircase,
+ * whose steps (at sample rates up to 28.6 kHz) have harmonics far above
+ * the 22.05 kHz an output at 44100 Hz can carry.  The box filter of phase
+ * 4 (the mean of the staircase over each frame) lets part of them fold
+ * back as aliases.  Here instead every step of every channel is added to
+ * the output as a band-limited step (BLEP): the integral of a windowed
+ * sinc (Kaiser, BLEP_TAPS frames, cut-off BLEP_CUTOFF), placed at the
+ * exact colour clock of the step.  What the output frames get is then the
+ * staircase filtered by a low-pass with its stop band above the Nyquist
+ * frequency, sampled: no aliases above about -80 dB, the pass band flat to
+ * about 17 kHz.  The output is BLEP_TAPS / 2 + 1 frames late (0.4 ms).
+ *
+ * The table is made with additions, multiplications and divisions only
+ * (our own sine and Bessel function, no libm), so it is the same on every
+ * system; with the steps rendered in the same order, POD_WAV stays the
+ * same from run to run.  Cost: BLEP_TAPS multiply-adds per side per step;
+ * at most about three steps per frame with four channels playing. */
+
+/* sin(x) for |x| <= pi, Taylor series (exact to the last bits or so) */
+static double det_sin(double x)
+{
+    double term, sum, x2;
+    int n;
+
+    if (x > M_PI / 2)
+        x = M_PI - x;
+    else if (x < -M_PI / 2)
+        x = -M_PI - x;
+    x2 = x * x;
+    term = sum = x;
+    for (n = 1; n < 14; n++) {
+        term *= -x2 / ((2 * n) * (2 * n + 1));
+        sum += term;
+    }
+    return sum;
+}
+
+/* the modified Bessel function I0, series */
+static double det_i0(double x)
+{
+    double term = 1, sum = 1, q = x * x / 4;
+    int n;
+
+    for (n = 1; n < 60; n++) {
+        term *= q / ((double)n * n);
+        sum += term;
+    }
+    return sum;
+}
+
+/* blep_table[i][k-1]: the band-limited unit step minus 1 at output frame
+ * k (1..BLEP_TAPS) after a step i / BLEP_PHASES of a frame before the end
+ * of the frame it is in; the step is centred BLEP_TAPS / 2 frames on */
+static void blep_init(void)
+{
+    static double fine[BLEP_TAPS * BLEP_PHASES + 1];
+    const int n = BLEP_TAPS * BLEP_PHASES;
+    const double half = BLEP_TAPS / 2.0, fc = BLEP_CUTOFF / OUT_RATE;
+    double sum = 0, prev = 0, h, x, r, arg;
+    int j, i, k;
+
+    for (j = 0; j <= n; j++) {
+        x = (double)j / BLEP_PHASES - half;             /* frames from the centre */
+        if (j == n / 2) {
+            h = 2 * fc;
+        } else {
+            /* sin(2 pi fc x) / (pi x): reduce the argument to -pi..pi */
+            arg = 2 * fc * x;                           /* in half turns */
+            arg -= 2 * (double)(long)(arg / 2);
+            if (arg > 1)
+                arg -= 2;
+            else if (arg < -1)
+                arg += 2;
+            h = det_sin(arg * M_PI) / (M_PI * x);
+        }
+        r = x / half;
+        r = 1 - r * r;
+        h *= det_i0(BLEP_BETA * (r > 0 ? sqrt(r) : 0)) / det_i0(BLEP_BETA);
+        if (j > 0)
+            sum += (h + prev) / 2;                      /* the integral (trapezoids) */
+        fine[j] = sum;
+        prev = h;
+    }
+    for (j = 0; j <= n; j++)
+        fine[j] = fine[j] / sum - 1;
+    for (i = 0; i <= BLEP_PHASES; i++)
+        for (k = 1; k <= BLEP_TAPS; k++)
+            blep_table[i][k - 1] = fine[k * BLEP_PHASES - i];
+}
+
+/* a step of a channel's output by delta at clock `at' of the frame */
+static void blep_step(int ch, double at, int delta)
+{
+    double pos = at / clocks_per_frame * BLEP_PHASES;
+    int i = (int)pos, k;
+    double a = pos - i, dl = delta * side_weight[ch][0], dr = delta * side_weight[ch][1];
+    const double *t0, *t1;
+    unsigned f;
+
+    if (i >= BLEP_PHASES) {             /* (rounding) */
+        i = BLEP_PHASES - 1;
+        a = 1;
+    }
+    t0 = blep_table[i];
+    t1 = blep_table[i + 1];
+    blep_level[0] += dl;
+    blep_level[1] += dr;
+    for (k = 0; k < BLEP_TAPS; k++) {
+        double t = t0[k] + a * (t1[k] - t0[k]);
+
+        f = (blep_frame + 1 + (unsigned)k) & (BLEP_RING - 1);
+        blep_ring[f][0] += dl * t;
+        blep_ring[f][1] += dr * t;
+    }
+}
+
+/* the steps of a channel during one frame */
+static void channel_steps(int ch)
+{
+    struct Channel *c = &chans[ch];
+    double left = clocks_per_frame, step;
+    unsigned period, volume;
+    int level;
+
+    volume = REGS(ch).vol & 0x7f;
+    if (volume > 64)
+        volume = 64;
+    level = c->on ? c->value * (int)volume : 0;
+    if (level != c->level) {            /* volume, or the DMA switched */
+        blep_step(ch, 0, level - c->level);
+        c->level = level;
+    }
+    if (!c->on)
+        return;
+    while (left > 0) {
+        if (c->until <= 0) {
+            fetch(ch);
+            level = c->on ? c->value * (int)volume : 0;
+            if (level != c->level) {
+                blep_step(ch, clocks_per_frame - left, level - c->level);
+                c->level = level;
+            }
+            if (!c->on)
+                break;
+            period = REGS(ch).per;
+            c->until += period < MIN_PERIOD ? MIN_PERIOD : period;
+        }
+        step = c->until < left ? c->until : left;
+        c->until -= step;
+        left -= step;
+    }
+}
+
+/* the next output frame (left, right; separation included) */
+static void blep_mix(double *l, double *r)
+{
+    unsigned f;
+    int ch;
+
+    for (ch = 0; ch < 4; ch++)
+        channel_steps(ch);
+    f = (blep_frame + 1) & (BLEP_RING - 1);
+    *l = blep_level[0] + blep_ring[f][0];
+    *r = blep_level[1] + blep_ring[f][1];
+    blep_ring[f][0] = blep_ring[f][1] = 0;
+    blep_frame++;
+}
+
 /* the DMA bits of the game (DMACON): channels started latch their block */
 static void take_dma(void)
 {
@@ -322,12 +509,21 @@ static void render(int16_t *out, int frames)
     int i;
 
     for (i = 0; i < frames; i++) {
-        double c0 = channel_frame(0), c1 = channel_frame(1);
-        double c2 = channel_frame(2), c3 = channel_frame(3);
-        /* two channels at full scale and volume fill the 16 bits */
-        double l = (c0 + c3) * 2, r = (c1 + c2) * 2;
-        double k = (1 - separation) / 2;
-        double ml = l * (1 - k) + r * k, mr = r * (1 - k) + l * k;
+        double l, r, ml, mr;
+
+        if (resample_box) {
+            double c0 = channel_frame(0), c1 = channel_frame(1);
+            double c2 = channel_frame(2), c3 = channel_frame(3);
+            double k = (1 - separation) / 2;
+
+            /* two channels at full scale and volume fill the 16 bits */
+            l = (c0 + c3) * 2;
+            r = (c1 + c2) * 2;
+            ml = l * (1 - k) + r * k;
+            mr = r * (1 - k) + l * k;
+        } else {
+            blep_mix(&ml, &mr);         /* (the same scale and separation) */
+        }
 
         if (fixed_filter) {
             fixed_l += fixed_a * (ml - fixed_l);
@@ -507,6 +703,30 @@ void HostAudioInit(void)
     volume = env_int("POD_VOLUME", 100, 0, 100);
     set_gain();
     gain = gain_target;
+    {
+        double k = (1 - separation) / 2;
+        int ch;
+
+        for (ch = 0; ch < 4; ch++) {    /* 0 and 3 left, 1 and 2 right */
+            int left_side = ch == 0 || ch == 3;
+
+            side_weight[ch][0] = 2 * (left_side ? 1 - k : k);
+            side_weight[ch][1] = 2 * (left_side ? k : 1 - k);
+        }
+    }
+    v = getenv("POD_RESAMPLE");
+    resample_box = v != NULL && strcmp(v, "box") == 0;
+    if (!resample_box)
+        blep_init();
+    memset(blep_ring, 0, sizeof(blep_ring));
+    blep_level[0] = blep_level[1] = 0;
+    blep_frame = 0;
+    {
+        int ch;
+
+        for (ch = 0; ch < 4; ch++)
+            chans[ch].level = 0;
+    }
     v = getenv("POD_FILTER");
     if (v != NULL && strcmp(v, "off") == 0)
         fixed_filter = led_filter = 0;
@@ -523,9 +743,10 @@ void HostAudioInit(void)
     led.a1 = -2 * cos(w0) / a0;
     led.a2 = (1 - alpha) / a0;
 
-    v = getenv("POD_WAV");
+    v = HostFsGetenv("POD_WAV");        /* (UTF-8 also on Windows: hostfs.c) */
     if (v != NULL && *v != '\0') {
-        wav = fopen(v, "wb");
+        wav = HostFsFopen(v, "wb");
+        wav_frames = 0;
         if (wav == NULL)
             HostFatal("POD_WAV: cannot create %s", v);
         wav_header(0);
