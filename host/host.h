@@ -40,6 +40,7 @@ void *HostAlloc(size_t size);           /* cleared, aligned to 16 bytes */
 void HostFree(void *p);
 size_t HostFreeBytes(void);
 int HostInWindow(const void *p);        /* the address is in the window */
+int HostMapped(const void *p);          /* ... and in the program or the arena */
 extern uintptr_t HostWindowBase;
 
 /* ---- host/context.c: the contexts of the game and of its tasks, each
@@ -60,6 +61,13 @@ void HostBptrFree(int32_t bptr);
 /* host path of an AmigaDOS name (volume: and directories looked up in
  * POD_DATA without regard to case); 0 if it is too long */
 int HostPath(const char *amiga_name, char *out, size_t size, int must_exist);
+/* phase 7, the data folder (host/main.c): the path of an entry of `dir'
+ * found without regard to case, a folder, a folder where a file can be
+ * written, a new folder (1: yes) */
+int HostDataEntry(const char *dir, const char *name, char *out, size_t size);
+int HostIsDir(const char *path);
+int HostDirWritable(const char *dir);
+int HostMakeDir(const char *path);
 /* phase 3: the device list of dos (struct DosInfo) with the drives and the
  * volumes of POD_DATA */
 void HostDosListInit(void *dos_info);

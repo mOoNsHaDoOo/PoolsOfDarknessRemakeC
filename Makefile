@@ -75,20 +75,41 @@ fixed: build/pod_fixed
 # ---- host build (docs/PORTING.md): gcc, C89 for the game, SDL2 for host/.
 # The DATA hunk is generated from orig/pod.exe at build time (never committed).
 HOST_CC       ?= gcc
+# Phase 7, optimisation (docs/PORTING.md): HOST_OPT for the host layer
+# (host/*.c: blitter, screen, sound mixing), HOST_GAME_OPT for the game
+# (src/, hostdata.c, records_table.c).  The game stays at -O0 by default:
+# the original reads and writes some objects through the name of the one
+# before (a table and the variables after it, see the overlaps in
+# docs/PORTING.md) and gcc/clang at -O1 and above assume two different
+# objects never overlap.  HOST_DEBUG=1: everything -O0 -g, in a
+# directory of its own (build/host-debug, ...).  HOST_SANITIZE=undefined
+# (or address,undefined): the sanitizers, in build/host-san (...).
+ifeq ($(HOST_DEBUG),1)
 HOST_OPT      ?= -O0 -g
+HOST_GAME_OPT ?= -O0 -g
+HOST_VARIANT   = -debug
+else
+HOST_OPT      ?= -O2 -g
+HOST_GAME_OPT ?= -O0 -g
+HOST_VARIANT   =
+endif
+ifneq ($(HOST_SANITIZE),)
+HOST_SAN_FLAGS = -fsanitize=$(HOST_SANITIZE) -fno-omit-frame-pointer
+HOST_VARIANT   = -san
+endif
 # HOST_PIE=1: a position-independent executable (as macOS always has it),
 # built in build/host-pie; the addresses of the game are then above 4 GB
 # HOST_MAC=1 (make mac): macOS, where the executable is always a PIE
 ifeq ($(HOST_MAC),1)
-HOST_DIR       = build/mac
+HOST_DIR       = build/mac$(HOST_VARIANT)
 HOST_PIE_FLAGS =
 HOST_PIE_LINK  =
 else ifeq ($(HOST_PIE),1)
-HOST_DIR       = build/host-pie
+HOST_DIR       = build/host-pie$(HOST_VARIANT)
 HOST_PIE_FLAGS = -fpie
 HOST_PIE_LINK  = -pie
 else
-HOST_DIR       = build/host
+HOST_DIR       = build/host$(HOST_VARIANT)
 HOST_PIE_FLAGS = -fno-pie
 HOST_PIE_LINK  = -no-pie
 endif
@@ -98,14 +119,14 @@ HOST_DATA_ORDER ?= $(if $(findstring clang,$(HOST_CC)),,-fno-toplevel-reorder)
 HOST_SDL_CFLAGS := $(shell sdl2-config --cflags 2>/dev/null)
 HOST_SDL_LIBS   := $(shell sdl2-config --libs 2>/dev/null)
 HOST_FLAGS     = -DPOD_HOST -include host/sasc_host.h -Iinclude -Ihost $(HOST_PIE_FLAGS) \
-                 -fno-strict-aliasing -fwrapv -Wall -Wextra -Wno-unused-parameter $(HOST_OPT)
+                 -fno-strict-aliasing -fwrapv -Wall -Wextra -Wno-unused-parameter $(HOST_SAN_FLAGS)
 # clang also flags what the original does on purpose (va_start after a
 # word, values set and not read, the "sic" register of SndLoadPerf)
 HOST_CLANG_NO  = $(if $(findstring clang,$(HOST_CC)),-Wno-varargs -Wno-unused-but-set-variable \
                  -Wno-sometimes-uninitialized)
-HOST_CFLAGS    = -std=c89 $(HOST_FLAGS) $(HOST_CLANG_NO)
+HOST_CFLAGS    = -std=c89 $(HOST_FLAGS) $(HOST_CLANG_NO) $(HOST_GAME_OPT)
 # (POD_HOST_LAYER: host/sasc_host.h leaves the SAS/C keywords to host/host.h)
-HOST_LAYER_CFLAGS = -std=gnu99 -DPOD_HOST_LAYER $(HOST_FLAGS) $(HOST_SDL_CFLAGS)
+HOST_LAYER_CFLAGS = -std=gnu99 -DPOD_HOST_LAYER $(HOST_FLAGS) $(HOST_SDL_CFLAGS) $(HOST_OPT)
 HSRC           = $(wildcard host/*.c)
 HOBJ           = $(patsubst src/%.c,$(HOST_DIR)/src/%.o,$(CSRC)) \
                  $(patsubst host/%.c,$(HOST_DIR)/host/%.o,$(HSRC)) $(HOST_DIR)/hostdata.o \
@@ -140,7 +161,7 @@ $(HOST_DIR)/records_table.o: $(HOST_DIR)/records_table.c host/sasc_host.h host/s
 	$(HOST_CC) $(HOST_CFLAGS) -c $< -o $@
 
 $(HOST_DIR)/pod: $(HOBJ)
-	$(HOST_CC) $(HOST_PIE_LINK) -o $@ $(HOBJ) $(HOST_SDL_LIBS) -lm
+	$(HOST_CC) $(HOST_PIE_LINK) $(HOST_SAN_FLAGS) -o $@ $(HOBJ) $(HOST_SDL_LIBS) -lm
 
 host-clean:
 	rm -rf $(HOST_DIR)
@@ -154,12 +175,12 @@ mac:
 # mingw-w64 and the official SDL2 development package for mingw (its path
 # in SDL2_MINGW); SDL2.dll is copied next to build/win/pod.exe.
 WIN_CC        ?= x86_64-w64-mingw32-gcc
-WIN_DIR        = build/win
+WIN_DIR        = build/win$(HOST_VARIANT)
 SDL2_MINGW    ?= $(lastword $(sort $(wildcard /home/user/sdl2-mingw/SDL2-*/x86_64-w64-mingw32)))
 WIN_FLAGS      = -DPOD_HOST -include host/sasc_host.h -Iinclude -Ihost \
-                 -fno-strict-aliasing -fwrapv -Wall -Wextra -Wno-unused-parameter $(HOST_OPT)
-WIN_CFLAGS     = -std=c89 $(WIN_FLAGS)
-WIN_LAYER_CFLAGS = -std=gnu99 -DPOD_HOST_LAYER $(WIN_FLAGS) -I$(SDL2_MINGW)/include/SDL2
+                 -fno-strict-aliasing -fwrapv -Wall -Wextra -Wno-unused-parameter
+WIN_CFLAGS     = -std=c89 $(WIN_FLAGS) $(HOST_GAME_OPT)
+WIN_LAYER_CFLAGS = -std=gnu99 -DPOD_HOST_LAYER $(WIN_FLAGS) -I$(SDL2_MINGW)/include/SDL2 $(HOST_OPT)
 WIN_LDFLAGS    = -mconsole
 WIN_LIBS       = -L$(SDL2_MINGW)/lib -lmingw32 -lSDL2main -lSDL2 -lm
 WOBJ           = $(patsubst src/%.c,$(WIN_DIR)/src/%.o,$(CSRC)) \
@@ -200,6 +221,39 @@ $(WIN_DIR)/SDL2.dll: $(SDL2_MINGW)/bin/SDL2.dll | $(WIN_DIR)/src
 win-clean:
 	rm -rf $(WIN_DIR)
 
+# ---- release packages (phase 7, docs/PLAYING.md): build/dist/, never
+# committed, no game files.  make dist-win: a zip with pod.exe, SDL2.dll and
+# the texts (CR LF); make dist-linux: a tar.gz with pod (non-PIE, SDL2 of
+# the system) and the same texts.  The programs are stripped.
+DIST_DIR      = build/dist
+DIST_VERSION ?= $(shell git describe --always --dirty 2>/dev/null || echo local)
+DIST_WIN      = pod-pc-$(DIST_VERSION)-win64
+DIST_LINUX    = pod-pc-$(DIST_VERSION)-linux-x86_64
+SDL2_LICENSE ?= $(firstword $(wildcard $(SDL2_MINGW)/../LICENSE.txt) \
+                $(wildcard /usr/share/doc/libsdl2-2.0-0/copyright))
+WIN_STRIP    ?= $(WIN_CC:gcc=strip)
+
+dist-win: $(WIN_DIR)/pod.exe $(WIN_DIR)/SDL2.dll
+	rm -rf $(DIST_DIR)/$(DIST_WIN) $(DIST_DIR)/$(DIST_WIN).zip
+	mkdir -p $(DIST_DIR)/$(DIST_WIN)
+	$(WIN_STRIP) -o $(DIST_DIR)/$(DIST_WIN)/pod.exe $(WIN_DIR)/pod.exe
+	cp $(WIN_DIR)/SDL2.dll $(DIST_DIR)/$(DIST_WIN)/
+	sed 's/$$/\r/' docs/PLAYING.md > $(DIST_DIR)/$(DIST_WIN)/PLAYING.txt
+	sed 's/$$/\r/' tools/dist/NOTE.txt > $(DIST_DIR)/$(DIST_WIN)/NOTE.txt
+	sed 's/$$/\r/' $(SDL2_LICENSE) > $(DIST_DIR)/$(DIST_WIN)/SDL2-LICENSE.txt
+	cd $(DIST_DIR) && zip -qr $(DIST_WIN).zip $(DIST_WIN)
+	@echo $(DIST_DIR)/$(DIST_WIN).zip
+
+dist-linux: $(HOST_DIR)/pod
+	rm -rf $(DIST_DIR)/$(DIST_LINUX) $(DIST_DIR)/$(DIST_LINUX).tar.gz
+	mkdir -p $(DIST_DIR)/$(DIST_LINUX)
+	strip -o $(DIST_DIR)/$(DIST_LINUX)/pod $(HOST_DIR)/pod
+	cp docs/PLAYING.md $(DIST_DIR)/$(DIST_LINUX)/PLAYING.txt
+	cp tools/dist/NOTE.txt $(DIST_DIR)/$(DIST_LINUX)/NOTE.txt
+	cp $(SDL2_LICENSE) $(DIST_DIR)/$(DIST_LINUX)/SDL2-LICENSE.txt
+	cd $(DIST_DIR) && tar czf $(DIST_LINUX).tar.gz $(DIST_LINUX)
+	@echo $(DIST_DIR)/$(DIST_LINUX).tar.gz
+
 check:
 	tools/checkall.sh
 
@@ -210,4 +264,4 @@ clean:
 	rm -rf build/obj build/cobj build/fobj build/pod build/pod.with build/pod.map \
 	      build/pod_fixed build/pod_fixed.with build/pod_fixed.map
 
-.PHONY: all fixed check verify clean host host-clean mac win win-clean
+.PHONY: all fixed check verify clean host host-clean mac win win-clean dist-win dist-linux

@@ -51,6 +51,7 @@ static size_t free_bytes;
 
 uintptr_t HostWindowBase;               /* offset 0 of the window */
 static uintptr_t window_end;            /* the end of what is in it */
+static uintptr_t image_start, image_end;    /* the program */
 
 /* the arena at `where' (or near it: an mmap hint that the system moved),
  * if the image [start, end) and it fit one window */
@@ -84,6 +85,8 @@ void HostMemoryInit(void)
     int found = 0;
 
     HostSysImageRange(&start, &end);
+    image_start = start;
+    image_end = end;
     if (end <= start || end - start > WINDOW_SIZE / 2)
         HostFatal("the program (%p-%p) does not fit the window of the game",
                   (void *)start, (void *)end);
@@ -110,6 +113,17 @@ void HostMemoryInit(void)
 int HostInWindow(const void *p)
 {
     return (uintptr_t)p > HostWindowBase && (uintptr_t)p < window_end;
+}
+
+/* phase 7: the byte is memory that is there, in the program or in the arena
+ * (the window also holds the gaps between them: a sound channel the game
+ * left at address 0 plays on into the gap, see host/audio.c) */
+int HostMapped(const void *p)
+{
+    uintptr_t a = (uintptr_t)p;
+
+    return (a >= image_start && a < image_end)
+        || (a >= (uintptr_t)arena && a < (uintptr_t)arena + ARENA_SIZE);
 }
 
 /* ADDR_TO_LONG and LONG_TO_ADDR of the host (pod_types.h): any 32-bit

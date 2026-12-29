@@ -11,15 +11,17 @@
  * Phase 6: the same code on Windows (host/platform.h): files in binary
  * mode, POD_DATA may use "\\" as separator, the listing of ExNext is made
  * here (no scandir).
+ * Phase 7: every path is UTF-8 and goes through host/hostfs.c (the wide
+ * calls on Windows: folders with accented names).
  */
 #define _GNU_SOURCE
-#include <dirent.h>
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
 #include "platform.h"
+#include "hostfs.h"
 #include "host.h"
 #include "pod_amiga.h"
 #include "dir_paths.h"
@@ -79,20 +81,20 @@ static char *last_sep(const char *path)
 /* the entry of `dir' whose name is `name' without regard to case */
 static int find_entry(const char *dir, const char *name, char *out, size_t size)
 {
-    DIR *d = opendir(dir);
-    struct dirent *e;
+    struct HostFsDir *d = HostFsOpenDir(dir);
+    const char *e;
     int found = 0;
 
     if (d == NULL)
         return 0;
-    while ((e = readdir(d)) != NULL) {
-        if (strcasecmp(e->d_name, name) == 0) {
-            snprintf(out, size, "%s", e->d_name);
+    while ((e = HostFsReadDir(d)) != NULL) {
+        if (strcasecmp(e, name) == 0) {
+            snprintf(out, size, "%s", e);
             found = 1;
             break;
         }
     }
-    closedir(d);
+    HostFsCloseDir(d);
     return found;
 }
 
@@ -141,6 +143,46 @@ int HostPath(const char *amiga_name, char *out, size_t size, int must_exist)
     return 1;
 }
 
+/* ---- the data folder (phase 7, host/main.c) */
+
+/* the path of the entry `name' of `dir' (found without regard to case) */
+int HostDataEntry(const char *dir, const char *name, char *out, size_t size)
+{
+    char real[256];
+
+    if (!find_entry(dir, name, real, sizeof(real)))
+        return 0;
+    return snprintf(out, size, "%s/%s", dir, real) < (int)size;
+}
+
+int HostIsDir(const char *path)
+{
+    int is_dir = 0;
+
+    return HostFsStat(path, &is_dir, NULL) == 0 && is_dir;
+}
+
+/* a file can be made in the folder (a file written and deleted: access()
+ * does not see read-only media nor, on Windows, the permissions) */
+int HostDirWritable(const char *dir)
+{
+    char path[1100];
+    int fd;
+
+    snprintf(path, sizeof(path), "%s/pod_write_test.tmp", dir);
+    fd = HostFsOpen(path, O_RDWR | O_CREAT | O_TRUNC | O_BINARY, 0644);
+    if (fd < 0)
+        return 0;
+    close(fd);
+    HostFsUnlink(path);
+    return 1;
+}
+
+int HostMakeDir(const char *path)
+{
+    return HostFsMkdir(path) == 0;
+}
+
 /* ---- files */
 
 struct HostFile {
@@ -165,11 +207,11 @@ int32_t Open(char *name, int32_t accessMode)
 
     if (HostPath(name, path, sizeof(path), accessMode != MODE_NEWFILE)) {
         if (accessMode == MODE_NEWFILE) {
-            fd = open(path, O_RDWR | O_CREAT | O_TRUNC | O_BINARY, 0644);
+            fd = HostFsOpen(path, O_RDWR | O_CREAT | O_TRUNC | O_BINARY, 0644);
         } else {
-            fd = open(path, O_RDWR | O_BINARY);
+            fd = HostFsOpen(path, O_RDWR | O_BINARY, 0);
             if (fd < 0)
-                fd = open(path, O_RDONLY | O_BINARY);
+                fd = HostFsOpen(path, O_RDONLY | O_BINARY, 0);
         }
     }
     if (fd < 0) {
@@ -260,7 +302,7 @@ int32_t IoErr(void)
 int32_t DeleteFile(char *name)
 {
     char path[1024];
-    int ok = HostPath(name, path, sizeof(path), 1) && unlink(path) == 0;
+    int ok = HostPath(name, path, sizeof(path), 1) && HostFsUnlink(path) == 0;
 
     HOST_TRACE("DeleteFile(\"%s\") = %d", name, ok);
     return ok;
@@ -289,8 +331,8 @@ static int reverse_name_order(const void *a, const void *b)
  * (scandir would do, but Windows has none) */
 static void list_entries(struct HostLock *l)
 {
-    DIR *d = opendir(l->path);
-    struct dirent *e;
+    struct HostFsDir *d = HostFsOpenDir(l->path);
+    const char *e;
     int room = 0;
     char **grown;
 
@@ -298,8 +340,8 @@ static void list_entries(struct HostLock *l)
     l->entry_count = l->entry_next = 0;
     if (d == NULL)
         return;
-    while ((e = readdir(d)) != NULL) {
-        if (e->d_name[0] == '.')
+    while ((e = HostFsReadDir(d)) != NULL) {
+        if (e[0] == '.')
             continue;
         if (l->entry_count == room) {
             room = room != 0 ? room * 2 : 32;
@@ -308,12 +350,12 @@ static void list_entries(struct HostLock *l)
                 break;
             l->entries = grown;
         }
-        l->entries[l->entry_count] = strdup(e->d_name);
+        l->entries[l->entry_count] = strdup(e);
         if (l->entries[l->entry_count] == NULL)
             break;
         l->entry_count++;
     }
-    closedir(d);
+    HostFsCloseDir(d);
     if (l->entry_count > 1)
         qsort(l->entries, (size_t)l->entry_count, sizeof(char *), reverse_name_order);
 }
@@ -340,10 +382,9 @@ static int32_t new_lock(const char *path)
 int32_t Lock(char *name, int32_t type)
 {
     char path[1024];
-    struct stat st;
     int32_t lock = 0;
 
-    if (HostPath(name, path, sizeof(path), 1) && stat(path, &st) == 0)
+    if (HostPath(name, path, sizeof(path), 1) && HostFsStat(path, NULL, NULL) == 0)
         lock = new_lock(path);
     HOST_TRACE("Lock(\"%s\", %ld) = %ld", name, (long)type, (long)lock);
     return lock;
@@ -363,14 +404,17 @@ void UnLock(int32_t lock)
 
 static void fill_info(struct PodFileInfoBlock *fib, const char *path, const char *name)
 {
-    struct stat st;
-    int is_dir = stat(path, &st) == 0 && S_ISDIR(st.st_mode);
+    int64_t size = 0;
+    int is_dir = 0;
+
+    if (HostFsStat(path, &is_dir, &size) != 0)
+        is_dir = 0;
 
     memset(fib, 0, sizeof(*fib));
     snprintf(fib->file_name, sizeof(fib->file_name), "%s", name);
     fib->dir_entry_type = is_dir ? 2 : -3;
     fib->entry_type = fib->dir_entry_type;
-    fib->size = is_dir ? 0 : (int32_t)st.st_size;
+    fib->size = is_dir ? 0 : (int32_t)size;
     fib->num_blocks = (fib->size + 511) / 512;
 }
 
@@ -418,7 +462,7 @@ int32_t Info(int32_t lock, void *parameterBlock)
     if (l == NULL)
         return 0;
     memset(info, 0, sizeof(*info));
-    info->disk_state = access(l->path, W_OK) == 0 ? ID_VALIDATED : ID_WRITE_PROTECTED;
+    info->disk_state = HostFsWritable(l->path) ? ID_VALIDATED : ID_WRITE_PROTECTED;
     info->num_blocks = 1760;
     info->bytes_per_block = 512;
     return 1;
@@ -445,7 +489,7 @@ int32_t CreateDir(char *name)
     char path[1024];
 
     HOST_TRACE("CreateDir(\"%s\")", name);
-    if (!HostPath(name, path, sizeof(path), 0) || (HOST_MKDIR(path) != 0 && errno != EEXIST))
+    if (!HostPath(name, path, sizeof(path), 0) || (HostFsMkdir(path) != 0 && errno != EEXIST))
         return 0;
     return new_lock(path);
 }
@@ -494,9 +538,9 @@ static void dos_list_add(const char *name, int32_t type, int32_t task)
 
 void HostDosListInit(void *info)
 {
-    DIR *d = opendir(HostDataDir);
-    struct dirent *e;
-    struct stat st;
+    struct HostFsDir *d = HostFsOpenDir(HostDataDir);
+    const char *e;
+    int is_dir;
     char path[1300], device[16];
     const char *base = last_sep(HostDataDir);
     int32_t task = 3;
@@ -507,19 +551,19 @@ void HostDosListInit(void *info)
     dos_list_add(base != NULL && base[1] != '\0' ? base + 1 : HostDataDir, DLT_VOLUME, 1);
     dos_list_add("DF1", DLT_DEVICE, 2);
     dos_list_add("SYS", DLT_DIRECTORY, 1);
-    while (d != NULL && (e = readdir(d)) != NULL && n < MAX_VOLUMES) {
-        if (e->d_name[0] == '.')
+    while (d != NULL && (e = HostFsReadDir(d)) != NULL && n < MAX_VOLUMES) {
+        if (e[0] == '.')
             continue;
-        snprintf(path, sizeof(path), "%s/%s", HostDataDir, e->d_name);
-        if (stat(path, &st) != 0 || !S_ISDIR(st.st_mode))
+        snprintf(path, sizeof(path), "%s/%s", HostDataDir, e);
+        if (HostFsStat(path, &is_dir, NULL) != 0 || !is_dir)
             continue;
         snprintf(device, sizeof(device), "DH%d", n++);
         dos_list_add(device, DLT_DEVICE, task);
-        dos_list_add(e->d_name, DLT_VOLUME, task);
+        dos_list_add(e, DLT_VOLUME, task);
         task++;
     }
     if (d != NULL)
-        closedir(d);
+        HostFsCloseDir(d);
 }
 
 int32_t CurrentDir(int32_t lock)

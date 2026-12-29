@@ -37,7 +37,10 @@ static void check(int ok, const char *what)
         failures++;
 }
 
-#define SAME(a, b)   check((const char *)(a) == (const char *)(b), #a " == " #b)
+#define SAME(a, b)   check((uintptr_t)(a) == (uintptr_t)(b), #a " == " #b)
+/* (an address past the end of a variable as a number: gcc -O2 warns about the
+ * pointer, -Warray-bounds) */
+#define PAST(var, n) ((uintptr_t)&(var) + (n))
 
 static void objects(void)
 {
@@ -56,8 +59,8 @@ static void objects(void)
     check(KeypadDigitKeys[8] == 0x81, "KeypadDigitKeys[8] == 0x81 (the keypad 9)");
     /* a group of variables read, written or cleared at once */
     SAME(&PartyY, &PartyX + 1);
-    SAME(&SquareFlagsHere, (char *)&PartyX + 4);    /* and a byte with no name: */
-    SAME(&CombatWallWest, &PartyX + 6);             /* POSITION_SIZE stops before */
+    SAME(&SquareFlagsHere, PAST(PartyX, 4));       /* and a byte with no name: */
+    SAME(&CombatWallWest, PAST(PartyX, 6));         /* POSITION_SIZE stops before */
     SAME(&CurrentWallSlot, &CurrentWallSet + 1);
 }
 
